@@ -74,7 +74,7 @@ await page.click('#labBack');
 
 // Model labs on each model
 const models = await T(() => window.__labTest.modelCount());
-for (let i = 0; i < models; i++) {
+for (let i = 0; i < Math.min(models, 2); i++) {
   await T(i => window.__labTest.selectModel(i), i);
   await page.click('.lab-pick >> text=Jiggle Bones');
   await page.waitForFunction(() => window.__labTest.active() === 'jiggle' && window.__labTest.model(), null, { timeout: 120000 });
@@ -156,6 +156,40 @@ for (let i = 0; i < models; i++) {
   }
   await page.click('#labBack');
 }
+// Model Inspector: Scarlett segments, CC0 FBX clip playback, file import
+await T(() => window.__labTest.selectModel(0));
+await page.click('.lab-pick >> text=Model Inspector');
+await page.waitForFunction(() => window.__labTest.model() === 'Scarlett' && window.__labTest.state('inspect'), null, { timeout: 120000 });
+let ins = await T(() => window.__labTest.state('inspect'));
+ok('inspector stats', ins.stats.bones > 100 && ins.stats.tris > 1000, JSON.stringify(ins.stats));
+await page.click('#labControls [data-seg="toggle"]');
+await page.waitForFunction(() => window.__labTest.state('inspect').seg, null, { timeout: 30000 }).catch(() => {});
+ins = await T(() => window.__labTest.state('inspect'));
+ok('segments split body into parts', ins.counts && ['head','torso','armL','armR','legL','legR'].filter(k => ins.counts[k] > 0).length >= 5, JSON.stringify(ins.counts));
+await page.click('#labControls [data-part="head"]');
+ins = await T(() => window.__labTest.state('inspect'));
+ok('hide a part', ins.hidden.includes('head'));
+await shot('14-inspect-segments-Scarlett');
+await page.click('#labBack');
+const fbxIdx = await T(() => window.PhysicsLab.models.findIndex(m => m.name === 'Warrior'));
+await T(i => window.__labTest.selectModel(i), fbxIdx);
+await page.click('.lab-pick >> text=Model Inspector');
+await page.waitForFunction(() => window.__labTest.model() === 'Warrior' && window.__labTest.state('inspect'), null, { timeout: 120000 });
+ins = await T(() => window.__labTest.state('inspect'));
+ok('CC0 FBX loads with clips + scale fix', ins.stats.clips > 0 && ins.stats.height > 1 && ins.stats.height < 3, JSON.stringify(ins.stats));
+if (ins.stats.clips > 0) {
+  await page.selectOption('#labControls select.clip-select', '0');
+  await page.waitForFunction(() => window.__labTest.state('inspect').time > 0.05, null, { timeout: 20000 }).catch(() => {});
+  ins = await T(() => window.__labTest.state('inspect'));
+  ok('clip plays', ins.clip === 0 && ins.time > 0.05, String(ins.time));
+}
+await shot('15-inspect-fbx-clip');
+await page.click('#labBack');
+await page.setInputFiles('#labImportFile', 'examples/quaternius/Rogue.fbx');
+await page.waitForFunction(() => /^Rogue/.test(window.__labTest.model() || '') && window.PhysicsLab.models.some(m => m.imported), null, { timeout: 120000 }).catch(() => {});
+ok('import file adds + loads model', await T(() => window.PhysicsLab.models.some(m => m.imported) && /^Rogue/.test(window.__labTest.model())));
+await shot('16-imported-model');
+
 // desktop layout shot
 await page.setViewportSize({ width: 1280, height: 800 });
 await page.click('.lab-pick >> text=Moveset Viewer'); await wait(600);

@@ -583,3 +583,8 @@ body {
 .vis-name { min-width: 3em; font: 700 15px/1 ui-monospace, Menlo, monospace; color: var(--accent-2); }
 .vis-bar { flex: 1; height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
 .vis-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .08s linear; }
+.model-chip-import { border-style: dashed; color: var(--accent); }
+.seg-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+/* keep "‹ Labs" + title reachable while the control sheet scrolls */
+.lab-side .lab-bar { position: sticky; top: -10px; z-index: 3; background: var(--panel); padding-top: 8px; padding-bottom: 6px; }
+.lab-side .lab-bar .btn-back { margin-bottom: 0; }

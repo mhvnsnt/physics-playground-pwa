@@ -17,7 +17,7 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'rig', 'moveset'];
+Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'rig', 'moveset'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
@@ -25,6 +25,7 @@ Lab.titles = {
   ragdoll: 'Ragdoll',
   face: 'Face / Visemes',
   rig: 'Rig & IK',
+  inspect: 'Model Inspector',
   moveset: 'Moveset Viewer'
 };
 
@@ -158,9 +159,14 @@ function showLoading(on) {
 var hintEl = document.getElementById('labHint');
 
 /* ---------- models ---------- */
-var MODELS = (window.MODELS_DATA && window.MODELS_DATA.models) || [];
+var MODELS = ((window.MODELS_DATA && window.MODELS_DATA.models) || []).slice();
+/* CC0 Quaternius test characters (FBX, with animation clips) for the lab */
+['Warrior', 'Rogue'].forEach(function (n) {
+  MODELS.push({ name: n, kind: 'fbx', base: 'examples/quaternius/', file: n + '.fbx', license: 'CC0 (Quaternius)', cc0: true });
+});
+Lab.models = MODELS;
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
-var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, rig: 1 };
+var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, rig: 1, inspect: 1 };
 
 var ctx = {
   THREE: THREE,
@@ -172,6 +178,7 @@ var ctx = {
   frameObject: frameObject
 };
 Lab.ctx = ctx;
+Lab.restoreModel = function () { restoreModel(); };
 
 /* Unit-agnostic import: models exported in cm (0.01 scale) or huge units are
  * rescaled to ~1.7 m tall and stood on the grid, so cameras/physics behave. */
@@ -251,11 +258,13 @@ function ensureModel(entry, cb) {
   if (!entry) { if (cb) cb(); return; }
   if (modelCache[entry.name]) { setModel(entry, modelCache[entry.name]); if (cb) cb(); return; }
   showLoading(true);
-  new THREE.GLTFLoader().load(
-    (entry.base || '') + entry.file,
-    function (gltf) {
-      var obj = gltf.scene;
-      obj.animations = gltf.animations || [];
+  var isFbx = /fbx/i.test(entry.kind || '') || /\.fbx$/i.test(entry.file || '');
+  var loader = isFbx ? new THREE.FBXLoader() : new THREE.GLTFLoader();
+  loader.load(
+    entry.url || ((entry.base || '') + entry.file),
+    function (res) {
+      var obj = isFbx ? res : res.scene;
+      obj.animations = (isFbx ? res.animations : res.animations) || [];
       /* skinned meshes: bind-pose bounds can be wrong (cm rigs) -> never frustum-cull */
       obj.traverse(function (o) { if (o.isMesh) { o.castShadow = false; if (o.isSkinnedMesh) o.frustumCulled = false; } });
       normalizeScale(obj);
@@ -275,9 +284,22 @@ function ensureModel(entry, cb) {
     function () {
       showLoading(false);
       labToast('Could not load ' + entry.name);
+      if (cb && entry.imported) { MODELS.splice(MODELS.indexOf(entry), 1); buildModelChips(); }
     }
   );
 }
+/* Import a user model (GLB / single-file glTF / FBX) from the device. */
+function importFile(file) {
+  var ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (['glb', 'gltf', 'fbx'].indexOf(ext) < 0) { labToast('Use .glb, .gltf or .fbx'); return; }
+  var base = file.name.replace(/\.[^.]+$/, ''), name = base, n = 2;
+  while (MODELS.some(function (m) { return m.name === name; })) name = base + ' ' + (n++);
+  var entry = { name: name, kind: ext === 'fbx' ? 'fbx' : 'glb', url: URL.createObjectURL(file), file: file.name, imported: true, license: 'imported' };
+  MODELS.push(entry);
+  buildModelChips();
+  selectModel(MODELS.length - 1);
+}
+Lab.importFile = importFile;
 
 /* ---------- lab switching ---------- */
 var pickerEl = document.getElementById('labPicker');
@@ -343,7 +365,7 @@ function buildPicker() {
 function markModelChips() {
   if (!modelListEl) return;
   Array.prototype.forEach.call(modelListEl.children, function (c, i) {
-    c.classList.toggle('is-active', !!(ctx.modelEntry && MODELS[i] === ctx.modelEntry));
+    if (i < MODELS.length) c.classList.toggle('is-active', !!(ctx.modelEntry && MODELS[i] === ctx.modelEntry));
   });
 }
 function buildModelChips() {
@@ -357,8 +379,17 @@ function buildModelChips() {
     b.querySelector('.mc-name').textContent = m.name;
     b.setAttribute('aria-label', m.name);
     b.addEventListener('click', function () { selectModel(i); });
+    if (m.cc0) b.querySelector('.mc-badge').textContent = 'CC0';
+    if (m.imported) b.querySelector('.mc-badge').textContent = 'NEW';
     modelListEl.appendChild(b);
   });
+  var imp = document.createElement('button');
+  imp.type = 'button'; imp.className = 'model-chip model-chip-import'; imp.setAttribute('aria-label', 'Import model');
+  imp.innerHTML = '<span class="mc-name">+ Import</span><span class="mc-badge">GLB/FBX</span>';
+  var fi = document.createElement('input'); fi.type = 'file'; fi.accept = '.glb,.gltf,.fbx'; fi.hidden = true; fi.id = 'labImportFile';
+  fi.addEventListener('change', function () { if (fi.files[0]) importFile(fi.files[0]); fi.value = ''; });
+  imp.addEventListener('click', function () { fi.click(); });
+  modelListEl.appendChild(imp); modelListEl.appendChild(fi);
   markModelChips();
 }
 function selectModel(i) {

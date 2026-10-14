@@ -14,3 +14,7 @@ Optional CI deploy: add repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCO
 ## Auto-deploy (GitHub Actions)
 `.github/workflows/deploy.yml` deploys every push to `main` to https://physics-playground-pwa.pages.dev using wrangler@3 on Node 20.
 Required repo secrets (Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (permission: Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`.
+
+## Private assets never deploy
+Anything under `private/`, `assets-private/`, or with `teardown`/`ripped` in its path is excluded from the Pages upload, and the job fails if any slips through.
+Cloudflare Access (owner-only) is **not yet enabled** on this account: open Zero Trust in the Cloudflare dashboard → pick a team name → Free plan, then add a self-hosted Access application for `physics-playground-pwa.pages.dev` with an "Emails: owner" allow policy. The API token also needs `Access: Apps and Policies: Edit` to automate this.

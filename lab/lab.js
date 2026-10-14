@@ -107,6 +107,7 @@ var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputEncoding = THREE.sRGBEncoding;
 var scene = new THREE.Scene();
+if (window.ModelPrep) { renderer.toneMapping = THREE.ACESFilmicToneMapping; scene.environment = ModelPrep.env(renderer); }
 scene.background = new THREE.Color(0x0a0e14);
 var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 camera.position.set(0, 1.6, 4.2);
@@ -273,6 +274,8 @@ function loadModel(entry, cb) {
       obj.animations = (isFbx ? res.animations : res.animations) || [];
       /* skinned meshes: bind-pose bounds can be wrong (cm rigs) -> never frustum-cull */
       obj.traverse(function (o) { if (o.isMesh) { o.castShadow = false; if (o.isSkinnedMesh) o.frustumCulled = false; } });
+      if (window.ModelRestore) ModelRestore.restore(obj, { ModelPrep: window.ModelPrep });
+      else if (window.ModelPrep) ModelPrep.fixMaterials(obj);
       normalizeScale(obj);
       prepModel(obj);
       modelCache[entry.name] = obj;

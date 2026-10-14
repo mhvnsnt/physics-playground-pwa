@@ -132,6 +132,27 @@ function buildControls(el) {
   ].forEach(function (r) { var dt = document.createElement('dt'); dt.textContent = r[0]; var dd = document.createElement('dd'); dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
   el.appendChild(dl);
 
+  /* auto-restore pipeline report (lab/core/model-restore.js) */
+  var rp = model.userData.restoreReport;
+  if (rp) {
+    var hr = document.createElement('div'); hr.className = 'lab-sub'; hr.textContent = 'Auto-restore'; el.appendChild(hr);
+    var dr = document.createElement('dl'); dr.className = 'mv-stats restore-report';
+    [['Skinned meshes', rp.skinned], ['Weights renormalized', rp.renormalized.toLocaleString() + ' verts'], ['Unweighted fixed', rp.unweighted],
+     ['Bad influences zeroed', rp.badInfluences], ['>4-influence meshes', rp.extraInfluenceSets], ['Bind inverses rebuilt', rp.rebound],
+     ['Morph targets kept', rp.morphTargets + ' on ' + rp.morphMeshes + ' mesh(es)'], ['Bone roles mapped', rp.roles], ['Skin unit scale', rp.skinScale ? '×' + rp.skinScale.toFixed(2) + ' (bind vs rest; uniform, not deformation)' : '1 (matches)'],
+     ['Rest stretch', rp.stretchBefore.toFixed(2) + '× → ' + rp.stretchAfter.toFixed(2) + '×' + (rp.rebindToRest ? ' (re-bound ' + rp.rebindToRest + ')' : '')],
+     ['Status', rp.overStretchedAfter ? rp.overStretchedAfter + ' stretched edges remain' : 'Clean: no unintended deformation']
+    ].forEach(function (r) { var dt = document.createElement('dt'); dt.textContent = r[0]; var dd = document.createElement('dd'); dd.textContent = r[1]; dr.appendChild(dt); dr.appendChild(dd); });
+    el.appendChild(dr);
+    rp.issues.forEach(function (t) { U.note(el, '⚠ ' + t); });
+    var cr = U.row(el), out = document.createElement('span'); out.className = 'restore-live';
+    U.button(cr, 'Check deformation now', function () {
+      var d = ModelRestore.checkDeformation(model); lab._lastCheck = d;
+      out.textContent = d.overStretched ? '⚠ ' + d.overStretched + ' edges stretched (worst ' + d.worstRatio.toFixed(2) + '×)' : '✓ No stretch (worst ' + d.worstRatio.toFixed(2) + '×)';
+    }).dataset.act = 'deform';
+    cr.appendChild(out);
+  }
+
   var h = document.createElement('div'); h.className = 'lab-sub'; h.textContent = 'Animation'; el.appendChild(h);
   if (s.clips) {
     var row = U.row(el);

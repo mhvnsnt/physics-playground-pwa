@@ -588,6 +588,33 @@ body {
 /* keep "‹ Labs" + title reachable while the control sheet scrolls */
 .lab-side .lab-bar { position: sticky; top: -10px; z-index: 3; background: var(--panel); padding-top: 8px; padding-bottom: 6px; }
 .lab-side .lab-bar .btn-back { margin-bottom: 0; }
+/* ---------- archive (legacy 2D) ---------- */
+.tab-bar .archive-tab { display: none; }
+.archive-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-weight: 600; color: var(--ink-dim); }
+.archive-bar .btn-back { margin: 0; }
+.archive-body { padding: 4px 12px 24px; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.archive-card { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 16px; min-height: 64px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+.archive-card span { color: var(--ink-dim); font-size: 13px; }
+.archive-card:active { transform: scale(.99); }
+#tab-demos, #tab-drills, #tab-archive { flex-direction: column; }
+#tab-demos > .demo-layout { flex: 1; min-height: 0; }
+.brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.restore-live { align-self: center; font-size: 13px; color: var(--ink-dim); }
+/* ---------- local-only model loader ---------- */
+.local-load { border: 1px solid rgba(88,166,255,.35); background: linear-gradient(180deg, rgba(88,166,255,.10), rgba(88,166,255,.03)); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.ll-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; align-items: baseline; }
+.ll-priv { font-size: 12px; color: var(--ink-dim); }
+.ll-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ll-actions .btn { min-height: 44px; margin: 0; }
+.btn-primary { background: var(--accent, #58a6ff); color: #0a0e14; border-color: transparent; font-weight: 700; }
+.btn-danger { color: #ff7b72; border-color: rgba(255,123,114,.4); }
+.ll-drop { border: 1.5px dashed rgba(255,255,255,.18); border-radius: 10px; padding: 10px; text-align: center; font-size: 12px; color: var(--ink-dim); }
+.ll-drop.is-over { border-color: var(--accent, #58a6ff); color: var(--ink); background: rgba(88,166,255,.08); }
+.ll-current { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.ll-current span { flex: 1 1 100%; color: var(--ink); font-weight: 600; }
+.ll-current .btn { margin: 0; min-height: 40px; flex: 1; }
+.mc-badge.is-device { background: rgba(88,166,255,.18); color: #79c0ff; }
+@media (pointer: coarse) { .ll-drop { display: none; } }
 /* ---------- fight & AI ---------- */
 .fight-hud { position: absolute; top: 60px; left: 10px; right: 10px; z-index: 4; display: flex; align-items: center; gap: 8px; pointer-events: none; }
 .fh-side { flex: 1; display: flex; flex-direction: column; gap: 3px; }

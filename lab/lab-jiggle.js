@@ -15,12 +15,21 @@ var CATS = [
   { id: 'breast', label: 'Chest', re: /breast|bust|boob/i, depth: 6 },
   { id: 'butt',   label: 'Butt',  re: /butt|glute|cheek/i, depth: 4 },
   { id: 'thigh',  label: 'Thighs',re: /thigh/i, depth: 1 },
+  { id: 'belly',  label: 'Belly', re: /belly|stomach|tummy|abdom/i, depth: 3 },
   { id: 'hair',   label: 'Hair',  re: /hair|ponytail|pigtail|bun/i, depth: 6 },
   { id: 'tail',   label: 'Tail',  re: /tail/i, depth: 6 },
   { id: 'skirt',  label: 'Skirt', re: /skirt/i, depth: 4 }
 ];
 
 var params = { stiffness: 60, damping: 1.4, gravity: 1.0, procedural: false };
+/* Size-adaptive jiggle: per-region size (0.5 = small/firm .. 2.5 = large/soft).
+ * Larger regions carry more mass: fewer constraint iterations (softer),
+ * less damping (longer settle) and more gravity sag. 1.0 = old behaviour. */
+var sizes = { breast: 1, butt: 1, thigh: 1, belly: 1, hair: 1, tail: 1, skirt: 1 };
+function sizeFactors(id) {
+  var s = sizes[id] == null ? 1 : sizes[id];
+  return { iterMul: 1 / s, dampMul: 1 / Math.sqrt(s), gravMul: 0.6 + 0.4 * s };
+}
 var chains = [];      // {id,label,bones[],pts[],lens[],restDirs[],restQuats[],enabled}
 var model = null;
 var elapsed = 0;
@@ -212,6 +221,10 @@ var lab = {
     ui.slider(el, 'Stiffness', 1, 200, 1, params.stiffness, function (v) { params.stiffness = v; });
     ui.slider(el, 'Damping', 0.1, 5, 0.1, params.damping, function (v) { params.damping = v; });
     ui.slider(el, 'Gravity', 0, 2, 0.05, params.gravity, function (v) { params.gravity = v; });
+    ['breast', 'butt', 'thigh', 'belly'].forEach(function (id) {
+      var lbl = { breast: 'Chest', butt: 'Glutes', thigh: 'Thighs', belly: 'Belly' }[id];
+      ui.slider(el, lbl + ' size', 0.5, 2.5, 0.05, sizes[id], function (v) { sizes[id] = v; });
+    });
     var r = ui.row(el);
     ui.button(r, 'Impulse!', function () {
       for (var c = 0; c < chains.length; c++) {
@@ -248,10 +261,13 @@ var lab = {
     for (var c = 0; c < chains.length; c++) {
       var ch = chains[c];
       if (!ch.enabled) continue;
+      var sf = sizeFactors(ch.id.split('_')[0]);
+      var cIters = Math.max(1, Math.round(iters * sf.iterMul));
+      var cDamp = Math.min(0.995, Math.max(0.5, 1 - params.damping * 0.09 * sf.dampMul));
       /* anchor follows the live chain-root bone */
       ch.bones[0].getWorldPosition(ch.pts[0].p);
       ch.pts[0].pp.copy(ch.pts[0].p);
-      for (var s = 0; s < sub; s++) stepRope(ch, sdt, iters, dampF, params.gravity);
+      for (var s = 0; s < sub; s++) stepRope(ch, sdt, cIters, cDamp, params.gravity * sf.gravMul);
       poseBones(lab._THREE || window.THREE, ch);
     }
   },
@@ -327,5 +343,6 @@ lab.exit = function () {
   this._ctx = null; this._THREE = null;
   _baseExit.call(this);
 };
+lab.sizes = sizes; /* exposed for presets / Western-heart bridge */
 Lab.labs.jiggle = lab;
 })();

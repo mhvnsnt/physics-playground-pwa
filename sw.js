@@ -1,5 +1,5 @@
 /* Ragdoll Wrestler service worker — offline app shell */
-const CACHE = 'ragdoll-wrestler-v1';
+const CACHE = 'ragdoll-wrestler-v2';
 const ASSETS = [
   './',
   'index.html',

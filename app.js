@@ -20,16 +20,14 @@ function toast(msg) {
 
 /* ---------------- tabs ---------------- */
 const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
-const panels = {
-  'tab-demos': document.getElementById('tab-demos'),
-  'tab-drills': document.getElementById('tab-drills'),
-  'tab-about': document.getElementById('tab-about')
-};
+const panels = {};
+Array.from(document.querySelectorAll('.tab-panel')).forEach(el => { panels[el.id] = el; });
 tabBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     tabBtns.forEach(b => b.classList.toggle('is-active', b === btn));
     Object.entries(panels).forEach(([id, el]) => el.classList.toggle('is-active', id === btn.dataset.tab));
     if (btn.dataset.tab === 'tab-demos') requestAnimationFrame(fitCanvas);
+    if (btn.dataset.tab === 'tab-models' && window.__viewerFit) requestAnimationFrame(window.__viewerFit);
   });
 });
 
@@ -499,7 +497,10 @@ const DRILLS = [
   { file: 'content/drills/01-pose-playground.md', desc: 'Pose chains, weight feel, first Blender play' },
   { file: 'content/drills/02-jiggle-bone-lab.md', desc: 'Spring physics on bones — tails, hair, chains' },
   { file: 'content/drills/03-cloth-softbody-rigidbody.md', desc: 'Cloth, soft bodies, rigid bodies' },
-  { file: 'content/drills/04-ragdoll-lab.md', desc: 'Drop a character, watch it collapse, bring it back' }
+  { file: 'content/drills/04-ragdoll-lab.md', desc: 'Drop a character, watch it collapse, bring it back' },
+  { file: 'content/drills/05-binding-lab.md', desc: 'Skin binding: envelope, auto weights, voxel heat' },
+  { file: 'content/drills/06-rigging-lab.md', desc: 'Rigify, BlenRig, Mixamo auto-rigger pipeline' },
+  { file: 'content/drills/07-softbody-deformation-lab.md', desc: 'Soft-body sim, corrective smooth, mesh deform' }
 ];
 const drillList = document.getElementById('drillList');
 const drillReader = document.getElementById('drillReader');

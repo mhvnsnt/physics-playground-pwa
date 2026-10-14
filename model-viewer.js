@@ -230,10 +230,21 @@ window.__viewerTest = {
       return { ok: false, error: String((e && e.message) || e) };
     }
   },
+  showBuffer: function (buffer, name) {
+    try {
+      var loader = new THREE.FBXLoader();
+      var obj = loader.parse(buffer, '');
+      onModelLoaded(obj, { name: name, kind: 'fbx', source: 'local', file: name });
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: String((e && e.message) || e) };
+    }
+  },
   modelCount: function () { return MODELS.length; }
 };
 
 initThree();
 renderModelList();
 if (MODELS.length) selectModel(0);
+window.__viewerFit = fitViewer;
 })();

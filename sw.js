@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v3';
+const CACHE = 'physics-playground-v4';
 const ASSETS = [
   './',
   'index.html',

@@ -189,9 +189,15 @@ function selectModel(i) {
   loadEl.classList.remove('is-hidden');
   loadBar.style.width = '0%'; loadPct.textContent = '0%';
   if (viewerHead) viewerHead.textContent = 'Loading ' + entry.name + '…';
-  var loader = new THREE.FBXLoader();
-  loader.load(MODELS_BASE + entry.file,
-    function (obj) { onModelLoaded(obj, entry); },
+  var modelURL = (entry.base || MODELS_BASE) + entry.file;
+  var loader, isGLB = /\.glb$/i.test(entry.file);
+  if (isGLB && window.THREE.GLTFLoader) { loader = new THREE.GLTFLoader(); }
+  else { loader = new THREE.FBXLoader(); }
+  loader.load(modelURL,
+    function (obj) {
+      if (isGLB && obj && obj.scene) { obj.scene.animations = obj.animations || []; obj = obj.scene; }
+      onModelLoaded(obj, entry);
+    },
     function (xhr) {
       if (xhr.total) {
         var p = Math.round(xhr.loaded / xhr.total * 100);

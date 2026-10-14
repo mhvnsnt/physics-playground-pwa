@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v2';
+const CACHE = 'physics-playground-v3';
 const ASSETS = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const ASSETS = [
   'vendor/three/three.min.js',
   'vendor/three/fflate.min.js',
   'vendor/three/FBXLoader.js',
+  'vendor/three/GLTFLoader.js',
   'vendor/three/OrbitControls.js',
   'vendor/SOURCES.md',
   'content/models-data.js',

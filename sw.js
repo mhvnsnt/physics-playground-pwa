@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v10';
+const CACHE = 'physics-playground-v12';
 const ASSETS = [
   './',
   'index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   'model-viewer.js',
   'lab/core/xpbd.js',
   'lab/core/rig.js',
+  'lab/core/model-prep.js',
   'lab/core/moveset.js',
   'lab/core/capture.js',
   'lab/core/rapier-loader.js',

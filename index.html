@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Physics Playground</title>
+<title>Western Heart Dev Sandbox</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
 <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
@@ -21,14 +21,15 @@
       <ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="#58a6ff" stroke-width="2" transform="rotate(-24 16 16)"/>
       <circle cx="27" cy="10" r="2.4" fill="#f778ba"/>
     </svg>
-    <span class="brand-name">Physics Playground</span>
+    <span class="brand-name">Western Heart Dev Sandbox</span>
   </div>
-  <div class="scene-name" id="sceneName">Ragdoll Drop</div>
+  <div class="scene-name" id="sceneName">Models</div>
 </header>
 
 <main class="app-main">
   <!-- DEMOS -->
-  <section id="tab-demos" class="tab-panel is-active" aria-label="Demos">
+  <section id="tab-demos" class="tab-panel" aria-label="Demos">
+    <div class="archive-bar"><button class="btn btn-back" type="button" data-goto="tab-archive">‹ Archive</button><span>2D demos (legacy)</span></div>
     <div class="demo-layout">
       <div class="canvas-wrap" id="canvasWrap">
         <canvas id="world"></canvas>
@@ -48,7 +49,7 @@
   </section>
 
   <!-- MODELS -->
-  <section id="tab-models" class="tab-panel" aria-label="3D Models">
+  <section id="tab-models" class="tab-panel is-active" aria-label="3D Models">
     <div class="demo-layout">
       <div class="canvas-wrap" id="viewerWrap">
         <canvas id="viewer"></canvas>
@@ -66,6 +67,21 @@
       <div class="demo-side">
         <div class="hint-bar"><b>1 finger</b> rotate &middot; <b>2 fingers</b> pinch zoom + pan</div>
         <div class="viewer-name" id="viewerName">Models</div>
+        <div class="local-load" id="localLoad">
+          <div class="ll-head"><b>Load from this device</b><span class="ll-priv">Stays on your device · never uploaded</span></div>
+          <div class="ll-actions">
+            <button class="btn btn-primary" id="llFiles" type="button">Open files…</button>
+            <button class="btn" id="llFolder" type="button">Open folder…</button>
+          </div>
+          <div class="ll-drop" id="llDrop">or drop .glb / .gltf / .fbx (+ textures) here</div>
+          <input type="file" id="llInput" multiple accept=".glb,.gltf,.fbx,.bin,.png,.jpg,.jpeg,.webp,.ktx2,.tga" hidden>
+          <input type="file" id="llDirInput" webkitdirectory multiple hidden>
+          <div class="ll-current is-hidden" id="llCurrent">
+            <span id="llCurName"></span>
+            <button class="btn" id="llToLab" type="button">Test in Lab ›</button>
+            <button class="btn btn-danger" id="llForget" type="button">Remove</button>
+          </div>
+        </div>
         <div class="model-list" id="modelList" role="listbox" aria-label="Models"></div>
         <div class="control-row">
           <select class="clip-select" id="clipSelect" aria-label="Animation clip" disabled></select>
@@ -130,6 +146,7 @@
 
   <!-- DRILLS -->
   <section id="tab-drills" class="tab-panel" aria-label="Drills">
+    <div class="archive-bar"><button class="btn btn-back" type="button" data-goto="tab-archive">‹ Archive</button><span>Practice drills (legacy)</span></div>
     <div class="drill-list" id="drillList"></div>
     <article class="drill-reader is-hidden" id="drillReader">
       <button class="btn btn-back" id="drillBack" type="button">← All drills</button>
@@ -137,13 +154,24 @@
     </article>
   </section>
 
+  <!-- ARCHIVE: legacy 2D prototype content, kept intact but out of the main flow -->
+  <section id="tab-archive" class="tab-panel" aria-label="Archive">
+    <div class="archive-body">
+      <div class="archive-bar"><button class="btn btn-back" type="button" data-goto="tab-models">‹ Models</button><span>Archive</span></div>
+      <p class="fine">Earlier 2D prototypes, kept for reference. The sandbox itself is 3D and built around real models: use <b>Models</b> and <b>Lab</b>.</p>
+      <button class="archive-card" type="button" data-goto="tab-demos"><b>2D physics demos</b><span>Matter.js ragdoll, jiggle tower, zero-g orbit</span></button>
+      <button class="archive-card" type="button" data-goto="tab-drills"><b>Practice drills</b><span>Markdown drill notes</span></button>
+    </div>
+  </section>
+
   <!-- ABOUT -->
   <section id="tab-about" class="tab-panel" aria-label="About">
     <div class="about-body">
-      <h1>Physics Playground</h1>
-      <p>A pocket physics lab. Three interactive Matter.js demos with full
-      multi-touch gestures, plus the playground's practice drills to read
-      on the go.</p>
+      <h1>Western Heart Dev Sandbox</h1>
+      <p>A mobile-first 3D dev sandbox for Western Heart and other games. Inspect
+      real rigged models, tune jiggle, soft-body (XPBD), ragdoll (Rapier), face and visemes,
+      foot IK, and moveset frame data, and run two-model fights with an AI test harness.
+      Stills and video can be captured from any lab. The older 2D demos and drills are under <b>Archive</b>.</p>
       <h2>Gestures</h2>
       <ul class="gesture-list">
         <li><b>Tap</b> — spawn a ball (or select a body)</li>
@@ -168,11 +196,11 @@
 </main>
 
 <nav class="tab-bar" aria-label="Main tabs">
-  <button class="tab-btn is-active" data-tab="tab-demos" type="button">
+  <button class="tab-btn archive-tab" data-tab="tab-demos" type="button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-24 12 12)"/></svg>
     <span>Demos</span>
   </button>
-  <button class="tab-btn" data-tab="tab-models" type="button">
+  <button class="tab-btn is-active" data-tab="tab-models" type="button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 2v10m0 0l9-5m-9 5L3 7" stroke="currentColor" stroke-width="1.8"/></svg>
     <span>Models</span>
   </button>
@@ -180,13 +208,17 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.2L4.6 17.6a2 2 0 0 0 1.8 2.9h11.2a2 2 0 0 0 1.8-2.9L14 8.2V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 14.5h8.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     <span>Lab</span>
   </button>
-  <button class="tab-btn" data-tab="tab-drills" type="button">
+  <button class="tab-btn archive-tab" data-tab="tab-drills" type="button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     <span>Drills</span>
   </button>
   <button class="tab-btn" data-tab="tab-library" type="button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM10 4h5v16h-5zM16 4h4v16h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
     <span>Library</span>
+  </button>
+  <button class="tab-btn" data-tab="tab-archive" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Archive</span>
   </button>
   <button class="tab-btn" data-tab="tab-about" type="button">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg>
@@ -206,12 +238,15 @@
 <script src="app.js"></script>
 <script src="lab/core/rig.js"></script>
 <script src="lab/core/model-prep.js"></script>
+<script src="lab/core/model-restore.js"></script>
 <script src="model-viewer.js"></script>
+<script src="local-models.js"></script>
 <script src="lab/core/xpbd.js"></script>
 <script src="lab/core/moveset.js"></script>
 <script src="lab/core/capture.js"></script>
 <script src="lab/core/rapier-loader.js"></script>
 <script src="lab/core/face.js"></script>
+<script src="lab/core/fight-ai.js"></script>
 <script src="lab/lab.js"></script>
 <script src="lab/lab-jiggle.js"></script>
 <script src="lab/lab-softbody.js"></script>
@@ -221,6 +256,7 @@
 <script src="lab/lab-inspect.js"></script>
 <script src="lab/lab-rig.js"></script>
 <script src="lab/lab-moveset.js"></script>
+<script src="lab/lab-fight.js"></script>
 <script src="lab/lab-capture.js"></script>
 </body>
 </html>

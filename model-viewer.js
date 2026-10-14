@@ -111,7 +111,7 @@ function renderModelList() {
     b.type = 'button';
     b.className = 'model-chip' + (m.source === 'terabox' ? ' is-remote' : '');
     b.innerHTML = '<span class="mc-name"></span>' +
-      (m.source === 'terabox' ? '<span class="mc-badge">TeraBox</span>' : '<span class="mc-badge is-local">3D</span>');
+      (m.source === 'terabox' ? '<span class="mc-badge">TeraBox</span>' : m.local ? '<span class="mc-badge is-device">Device</span>' : '<span class="mc-badge is-local">3D</span>');
     b.querySelector('.mc-name').textContent = m.name;
     b.setAttribute('aria-label', m.name + (m.source === 'terabox' ? ' (in TeraBox)' : ' (3D model)'));
     b.addEventListener('click', function () { selectModel(i); });
@@ -155,7 +155,8 @@ function onModelLoaded(obj, entry) {
   obj.traverse(function (o) { if (o.isMesh) { meshes++; o.castShadow = false; if (o.isSkinnedMesh) o.frustumCulled = false; } if (o.isBone) bones++; });
   if (!obj.userData.vprep) {
     obj.userData.vprep = true;
-    if (window.ModelPrep) ModelPrep.fixMaterials(obj);
+    if (window.ModelRestore) ModelRestore.restore(obj, { ModelPrep: window.ModelPrep });
+    else if (window.ModelPrep) ModelPrep.fixMaterials(obj);
     if (window.__normalizeScale) window.__normalizeScale(obj);
   }
   scene.add(obj);
@@ -194,6 +195,7 @@ function selectModel(i) {
   Array.prototype.forEach.call(listEl.children, function (c, j) {
     c.classList.toggle('is-active', j === i);
   });
+  if (entry.lazy) return; /* device model: local-models.js opens it from IndexedDB */
   if (entry.source === 'terabox') {
     clearScene();
     if (viewerHead) viewerHead.textContent = entry.name;
@@ -207,10 +209,17 @@ function selectModel(i) {
   loadEl.classList.remove('is-hidden');
   loadBar.style.width = '0%'; loadPct.textContent = '0%';
   if (viewerHead) viewerHead.textContent = 'Loading ' + entry.name + '…';
-  var modelURL = (entry.base || MODELS_BASE) + entry.file;
-  var loader, isGLB = /\.glb$/i.test(entry.file);
-  if (isGLB && window.THREE.GLTFLoader) { loader = new THREE.GLTFLoader(); }
-  else { loader = new THREE.FBXLoader(); }
+  var modelURL = entry.url || ((entry.base || MODELS_BASE) + entry.file);
+  var loader, isGLB = /\.(glb|gltf)$/i.test(entry.file);
+  /* local multi-file models (glTF + .bin + textures, FBX + textures): resolve by file name */
+  var mgr = new THREE.LoadingManager();
+  if (entry.files) mgr.setURLModifier(function (u) {
+    if (/^(blob:|data:)/.test(u) && u === entry.url) return u;
+    var nm = decodeURIComponent(u.split(/[\\/]/).pop().split('?')[0]).toLowerCase();
+    return entry.files[nm] || u;
+  });
+  if (isGLB && window.THREE.GLTFLoader) { loader = new THREE.GLTFLoader(mgr); }
+  else { loader = new THREE.FBXLoader(mgr); }
   loader.load(modelURL,
     function (obj) {
       if (isGLB && obj && obj.scene) { obj.scene.animations = obj.animations || []; obj = obj.scene; }
@@ -230,7 +239,7 @@ function selectModel(i) {
 }
 
 btnPlay.addEventListener('click', function () {
-  if (!mixer) return;
+  if (!mixer && !idle) return;
   playing = !playing;
   btnPlay.textContent = playing ? 'Pause' : 'Play';
   btnPlay.setAttribute('aria-pressed', String(playing));
@@ -264,7 +273,18 @@ window.__viewerTest = {
       return { ok: false, error: String((e && e.message) || e) };
     }
   },
-  modelCount: function () { return MODELS.length; }
+  modelCount: function () { return MODELS.length; },
+  /* used by local-models.js: add a device-only entry and show it */
+  addLocal: function (entry, noSelect) {
+    var i = MODELS.findIndex(function (m) { return m.local && m.name === entry.name; });
+    if (i >= 0) MODELS[i] = entry; else { MODELS.push(entry); i = MODELS.length - 1; }
+    renderModelList(); if (!noSelect) selectModel(i); return i;
+  },
+  removeLocal: function (name) {
+    var i = MODELS.findIndex(function (m) { return m.local && m.name === name; });
+    if (i >= 0) { MODELS.splice(i, 1); renderModelList(); if (currentEntry && currentEntry.name === name && MODELS.length) selectModel(0); }
+  },
+  current: function () { return currentGroup ? { entry: currentEntry, obj: currentGroup } : null; }
 };
 
 initThree();

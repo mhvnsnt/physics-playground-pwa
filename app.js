@@ -27,10 +27,22 @@ tabBtns.forEach(btn => {
     tabBtns.forEach(b => b.classList.toggle('is-active', b === btn));
     Object.entries(panels).forEach(([id, el]) => el.classList.toggle('is-active', id === btn.dataset.tab));
     if (btn.dataset.tab === 'tab-demos') requestAnimationFrame(fitCanvas);
+    const sn = document.getElementById('sceneName');
+    if (btn.dataset.tab !== 'tab-demos') sn.textContent = ({ 'tab-models': 'Models', 'tab-lab': 'Lab', 'tab-library': 'Library', 'tab-archive': 'Archive', 'tab-drills': 'Drills', 'tab-about': 'About' })[btn.dataset.tab] || '';
+    else if (typeof SCENES !== 'undefined' && window.__sceneTitle) sn.textContent = window.__sceneTitle;
     if (btn.dataset.tab === 'tab-models' && window.__viewerFit) requestAnimationFrame(window.__viewerFit);
     if (btn.dataset.tab === 'tab-lab' && window.__labFit) requestAnimationFrame(window.__labFit);
   });
 });
+
+/* in-app links (Archive cards, back buttons) switch tabs through the same handler */
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-goto]'); if (!g) return;
+  const b = tabBtns.find(x => x.dataset.tab === g.dataset.goto); if (b) b.click();
+});
+/* hidden archive tabs keep the nav highlighting on Archive */
+tabBtns.forEach(btn => { if (btn.classList.contains('archive-tab')) btn.addEventListener('click', () => {
+  const a = tabBtns.find(x => x.dataset.tab === 'tab-archive'); if (a) a.classList.add('is-active'); }); });
 
 /* ---------------- matter setup ---------------- */
 const canvas = document.getElementById('world');
@@ -272,7 +284,8 @@ function setScene(i, silent) {
   if (s.id === 'orbit') orbitAttraction = true;
   const built = s.build();
   currentScene = { ...s, home: built.home };
-  sceneNameEl.textContent = s.name;
+  window.__sceneTitle = s.name;
+  if (panels['tab-demos'].classList.contains('is-active')) sceneNameEl.textContent = s.name;
   hintBar.innerHTML = s.hint;
   btnGravity.style.display = s.gravity ? '' : 'none';
   btnGravity.setAttribute('aria-pressed', String(gravityOn));

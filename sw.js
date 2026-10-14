@@ -1,14 +1,16 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v12';
+const CACHE = 'physics-playground-v15';
 const ASSETS = [
   './',
   'index.html',
   'styles.css',
   'app.js',
   'model-viewer.js',
+  'local-models.js',
   'lab/core/xpbd.js',
   'lab/core/rig.js',
   'lab/core/model-prep.js',
+  'lab/core/model-restore.js',
   'lab/core/moveset.js',
   'lab/core/capture.js',
   'lab/core/rapier-loader.js',
@@ -23,6 +25,8 @@ const ASSETS = [
   'lab/lab-inspect.js',
   'lab/lab-rig.js',
   'lab/lab-moveset.js',
+  'lab/lab-fight.js',
+  'lab/core/fight-ai.js',
   'lab/lab-capture.js',
   'content/movesets/index.json',
   'content/movesets/sample-brawler.json',

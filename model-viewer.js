@@ -40,13 +40,16 @@ try {
 var canvas = document.getElementById('viewer');
 var wrap = document.getElementById('viewerWrap');
 var renderer, scene, camera, controls, mixer = null, clock = null;
-var currentGroup = null, currentEntry = null, playing = true, actions = [];
+var currentGroup = null, currentEntry = null, playing = true, actions = [], idle = null;
 
 function initThree() {
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
   scene = new THREE.Scene();
+  if (window.ModelPrep) scene.environment = ModelPrep.env(renderer);
   scene.background = new THREE.Color(0x0a0e14);
   camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
   camera.position.set(0, 1.6, 4.5);
@@ -80,6 +83,7 @@ function animate() {
   requestAnimationFrame(animate);
   var dt = clock ? Math.min(clock.getDelta(), 0.05) : 0;
   if (mixer && playing) mixer.update(dt);
+  if (idle && playing) idle.apply(clock.elapsedTime);
   if (controls) controls.update();
   if (renderer) renderer.render(scene, camera);
 }
@@ -117,17 +121,19 @@ function renderModelList() {
 
 function clearScene() {
   if (currentGroup) { scene.remove(currentGroup); currentGroup = null; }
-  mixer = null; actions = [];
+  if (idle) idle.reset();
+  mixer = null; actions = []; idle = null;
   clipSel.innerHTML = '';
   clipSel.disabled = true;
 }
 
 function frameObject(obj) {
-  var box = new THREE.Box3().setFromObject(obj);
+  obj.updateMatrixWorld(true);
+  var box = (window.PhysicsLab && PhysicsLab.boxOf) ? PhysicsLab.boxOf(obj) : new THREE.Box3().setFromObject(obj);
   var size = box.getSize(new THREE.Vector3());
   var center = box.getCenter(new THREE.Vector3());
   var maxDim = Math.max(size.x, size.y, size.z) || 1;
-  var dist = maxDim * 2.2;
+  var dist = Math.max(size.y * 1.6, maxDim * 1.2);
   camera.position.set(center.x + dist * 0.55, center.y + dist * 0.35, center.z + dist);
   controls.target.copy(center);
   controls.update();
@@ -146,10 +152,22 @@ function onModelLoaded(obj, entry) {
   currentGroup = obj;
   currentEntry = entry;
   var meshes = 0, bones = 0;
-  obj.traverse(function (o) { if (o.isMesh) { meshes++; o.castShadow = false; } if (o.isBone) bones++; });
+  obj.traverse(function (o) { if (o.isMesh) { meshes++; o.castShadow = false; if (o.isSkinnedMesh) o.frustumCulled = false; } if (o.isBone) bones++; });
+  if (!obj.userData.vprep) {
+    obj.userData.vprep = true;
+    if (window.ModelPrep) ModelPrep.fixMaterials(obj);
+    if (window.__normalizeScale) window.__normalizeScale(obj);
+  }
   scene.add(obj);
   frameObject(obj);
-  var clips = obj.animations || [];
+  var clips = window.ModelPrep ? ModelPrep.realClips(obj) : (obj.animations || []);
+  if (!clips.length && window.ModelPrep) {
+    idle = new ModelPrep.IdlePose(obj);
+    var opt0 = document.createElement('option');
+    opt0.value = 0; opt0.textContent = idle.ok ? 'Idle (procedural)' : 'Rest pose';
+    clipSel.appendChild(opt0);
+    if (!idle.ok) idle = null;
+  }
   if (clips.length && window.THREE.AnimationMixer) {
     mixer = new THREE.AnimationMixer(obj);
     actions = clips.map(function (c) { return mixer.clipAction(c); });

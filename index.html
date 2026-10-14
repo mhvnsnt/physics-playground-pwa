@@ -67,6 +67,21 @@
       <div class="demo-side">
         <div class="hint-bar"><b>1 finger</b> rotate &middot; <b>2 fingers</b> pinch zoom + pan</div>
         <div class="viewer-name" id="viewerName">Models</div>
+        <div class="local-load" id="localLoad">
+          <div class="ll-head"><b>Load from this device</b><span class="ll-priv">Stays on your device · never uploaded</span></div>
+          <div class="ll-actions">
+            <button class="btn btn-primary" id="llFiles" type="button">Open files…</button>
+            <button class="btn" id="llFolder" type="button">Open folder…</button>
+          </div>
+          <div class="ll-drop" id="llDrop">or drop .glb / .gltf / .fbx (+ textures) here</div>
+          <input type="file" id="llInput" multiple accept=".glb,.gltf,.fbx,.bin,.png,.jpg,.jpeg,.webp,.ktx2,.tga" hidden>
+          <input type="file" id="llDirInput" webkitdirectory multiple hidden>
+          <div class="ll-current is-hidden" id="llCurrent">
+            <span id="llCurName"></span>
+            <button class="btn" id="llToLab" type="button">Test in Lab ›</button>
+            <button class="btn btn-danger" id="llForget" type="button">Remove</button>
+          </div>
+        </div>
         <div class="model-list" id="modelList" role="listbox" aria-label="Models"></div>
         <div class="control-row">
           <select class="clip-select" id="clipSelect" aria-label="Animation clip" disabled></select>
@@ -223,7 +238,9 @@
 <script src="app.js"></script>
 <script src="lab/core/rig.js"></script>
 <script src="lab/core/model-prep.js"></script>
+<script src="lab/core/model-restore.js"></script>
 <script src="model-viewer.js"></script>
+<script src="local-models.js"></script>
 <script src="lab/core/xpbd.js"></script>
 <script src="lab/core/moveset.js"></script>
 <script src="lab/core/capture.js"></script>

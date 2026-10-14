@@ -274,7 +274,8 @@ function loadModel(entry, cb) {
       obj.animations = (isFbx ? res.animations : res.animations) || [];
       /* skinned meshes: bind-pose bounds can be wrong (cm rigs) -> never frustum-cull */
       obj.traverse(function (o) { if (o.isMesh) { o.castShadow = false; if (o.isSkinnedMesh) o.frustumCulled = false; } });
-      if (window.ModelPrep) ModelPrep.fixMaterials(obj);
+      if (window.ModelRestore) ModelRestore.restore(obj, { ModelPrep: window.ModelPrep });
+      else if (window.ModelPrep) ModelPrep.fixMaterials(obj);
       normalizeScale(obj);
       prepModel(obj);
       modelCache[entry.name] = obj;

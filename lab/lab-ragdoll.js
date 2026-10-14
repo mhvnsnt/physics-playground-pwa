@@ -45,7 +45,115 @@ function sideRe(s) {
   return s === 'L' ? /(\.L$|_L$|\.l$|Left|_left)/ : /(\.R$|_R$|\.r$|Right|_right)/;
 }
 
-var params = { pinHips: false, walk: false };
+var params = { pinHips: false, walk: false, engine: 'verlet' };
+var flatRig = false, flatNote = null;
+function isAnc(a, b) { for (var p = b && b.parent; p; p = p.parent) if (p === a) return true; return false; }
+
+/* ---------- Rapier rigid-body engine (lab/core/rapier-loader.js) ----------
+ * One capsule rigid body per skeleton link, spherical impulse joints where
+ * links share a joint, ragdoll self-collision off (no jitter), static ground.
+ * Particle positions are read back from capsule endpoints so the same
+ * bone-posing / viz code drives the model for both engines. */
+var RW = null;   // { R, world, bodies[], half[], jointsAt, owner[] }
+function rapierBuild() {
+  var R = window.RAPIER;
+  var world = new R.World({ x: 0, y: -9.81, z: 0 });
+  world.createCollider(R.ColliderDesc.cuboid(20, 0.05, 20).setTranslation(0, -0.05, 0).setFriction(0.9));
+  var T = _THREE, bodies = [], half = [], owner = new Array(P.length);
+  var up = new T.Vector3(0, 1, 0), dir = new T.Vector3(), q = new T.Quaternion(), mid = new T.Vector3();
+  links.forEach(function (lk, li) {
+    var a = P[lk.a].p, b = P[lk.b].p;
+    dir.subVectors(b, a); var len = Math.max(dir.length(), 0.02); dir.multiplyScalar(1 / len);
+    q.setFromUnitVectors(up, dir); mid.addVectors(a, b).multiplyScalar(0.5);
+    var rad = Math.min(0.06, len * 0.25), hh = Math.max(len / 2 - rad, 0.005);
+    var body = world.createRigidBody(R.RigidBodyDesc.dynamic()
+      .setTranslation(mid.x, mid.y, mid.z).setRotation({ x: q.x, y: q.y, z: q.z, w: q.w })
+      .setLinearDamping(0.15).setAngularDamping(1.2));
+    world.createCollider(R.ColliderDesc.capsule(hh, rad).setDensity(900).setFriction(0.8)
+      .setCollisionGroups(0x00020001), body);       // member 2, collides only with ground (1)
+    bodies.push(body); half.push(len / 2);
+    if (owner[lk.a] === undefined) owner[lk.a] = { li: li, end: -1 };
+    if (owner[lk.b] === undefined || owner[lk.b].end === 1) owner[lk.b] = owner[lk.b] || { li: li, end: 1 };
+  });
+  /* joints: at each particle, connect the incoming link (or first outgoing) to the others */
+  for (var i = 0; i < P.length; i++) {
+    var touching = [];
+    links.forEach(function (lk, li) { if (lk.a === i) touching.push({ li: li, end: -1 }); if (lk.b === i) touching.unshift({ li: li, end: 1 }); });
+    for (var k = 1; k < touching.length; k++) {
+      var A = touching[0], B = touching[k];
+      var a1 = { x: 0, y: A.end * half[A.li], z: 0 }, a2 = { x: 0, y: B.end * half[B.li], z: 0 };
+      /* knees + elbows are hinges with limits; everything else is a ball joint */
+      var hinge = /^(shin|farm)/.test(P[i].slot) && R.JointData.revolute;
+      var jd = hinge ? R.JointData.revolute(a1, a2, { x: 1, y: 0, z: 0 }) : R.JointData.spherical(a1, a2);
+      if (hinge) { jd.limitsEnabled = true; jd.limits = [-2.3, 2.3]; }
+      var j = world.createImpulseJoint(jd, bodies[A.li], bodies[B.li], true);
+      if (hinge && j.setLimits) j.setLimits(-2.3, 2.3);
+      if (j.setContactsEnabled) j.setContactsEnabled(false);
+    }
+  }
+  RW = { R: R, world: world, bodies: bodies, half: half, owner: owner, t: new T.Vector3(), q: new T.Quaternion() };
+}
+function rapierDestroy() { if (RW) { RW.world.free(); RW = null; } }
+function rapierRead() {
+  var T = RW.t, Q = RW.q;
+  for (var i = 0; i < P.length; i++) {
+    var o = RW.owner[i]; if (!o) continue;
+    var b = RW.bodies[o.li], tr = b.translation(), ro = b.rotation();
+    Q.set(ro.x, ro.y, ro.z, ro.w);
+    T.set(0, o.end * RW.half[o.li], 0).applyQuaternion(Q);
+    P[i].pp.copy(P[i].p);
+    P[i].p.set(tr.x + T.x, tr.y + T.y, tr.z + T.z);
+  }
+}
+function rapierStep(dt) {
+  var R = RW.R, hipsLink = -1;
+  links.forEach(function (lk, li) { if (hipsLink < 0 && P[lk.a].slot === 'hips') hipsLink = li; });
+  RW.bodies.forEach(function (b, li) {
+    var want = (params.pinHips && li === hipsLink) ? R.RigidBodyType.KinematicPositionBased : R.RigidBodyType.Dynamic;
+    if (b.bodyType() !== want) b.setBodyType(want, true);
+  });
+  if (dragIdx >= 0 && dragPlane && RW.owner[dragIdx]) {
+    var b = RW.bodies[RW.owner[dragIdx].li], cur = P[dragIdx].p;
+    b.setLinvel({ x: (dragPlane.x - cur.x) * 14, y: (dragPlane.y - cur.y) * 14, z: (dragPlane.z - cur.z) * 14 }, true);
+  }
+  if (params.walk) {
+    /* alternating knee drive: impulses on the shins, 180 deg out of phase */
+    var ph = Math.sin(elapsed * 5);
+    links.forEach(function (lk, li) {
+      var s = P[lk.a].slot;
+      if (s === 'shinL' || s === 'shinR') {
+        var sign = s === 'shinL' ? ph : -ph;
+        RW.bodies[li].applyImpulse({ x: 0, y: Math.max(0, sign) * 0.35, z: sign * 0.25 }, true);
+      }
+    });
+  }
+  /* fixed 60 Hz steps (deterministic, frame-rate independent) */
+  RW.world.timestep = 1 / 60;
+  RW.acc = (RW.acc || 0) + dt;
+  var n = 0;
+  while (RW.acc >= 1 / 60 && n < 4) { RW.world.step(); RW.acc -= 1 / 60; n++; }
+  if (n === 4) RW.acc = 0;
+  rapierRead();
+}
+function rapierDrop() {
+  if (!RW) return;
+  /* rebuild from current particle rest layout (drop() already lifted particles) */
+  rapierDestroy(); rapierBuild();
+}
+function setEngine(name, ctx) {
+  if (name === params.engine) return Promise.resolve();
+  if (name === 'rapier') {
+    if (ctx) ctx.toast('Loading Rapier physics…');
+    return window.RapierLoader.load().then(function () {
+      if (!_ctx) return;
+      params.engine = 'rapier';
+      drop(); rapierBuild();
+      _ctx.toast('Rapier rigid-body ragdoll: ' + RW.bodies.length + ' capsules');
+    }).catch(function () { if (_ctx) _ctx.toast('Rapier failed to load'); });
+  }
+  rapierDestroy(); params.engine = 'verlet'; drop();
+  return Promise.resolve();
+}
 var P = [];            // particles: {p:Vector3, pp:Vector3, bone:Bone|null, slot, r}
 var links = [];        // {a, b, rest}
 var slotOf = {};       // slot id -> particle index
@@ -91,6 +199,16 @@ function buildFromModel(THREE, ctx) {
   var bones = collectBones(model);
   var mapped = {};
   SLOTS.forEach(function (s) { mapped[s.id] = findBone(bones, s); });
+  /* rig.js semantic mapping handles Rigify/Mixamo/ARP and three.js-sanitized
+   * names (DEF-thighL); prefer it where it finds a bone */
+  if (window.RigCore) {
+    var byName = {}; bones.forEach(function (b) { if (!byName[b.name]) byName[b.name] = b; });
+    var rm = window.RigCore.analyze(Object.keys(byName));
+    var ROLE = { hips: 'hips', spine: 'spine', chest: 'chest', neck: 'neck', head: 'head',
+      uarmL: 'leftUpperArm', farmL: 'leftLowerArm', handL: 'leftHand', uarmR: 'rightUpperArm', farmR: 'rightLowerArm', handR: 'rightHand',
+      thighL: 'leftUpperLeg', shinL: 'leftLowerLeg', footL: 'leftFoot', thighR: 'rightUpperLeg', shinR: 'rightLowerLeg', footR: 'rightFoot' };
+    Object.keys(ROLE).forEach(function (id) { if (rm[ROLE[id]]) mapped[id] = byName[rm[ROLE[id]]]; });
+  }
   var count = Object.keys(mapped).filter(function (k) { return mapped[k]; }).length;
   if (count < 8) return false;
   model.updateMatrixWorld(true);
@@ -194,6 +312,7 @@ function clearViz(ctx) {
 function drop() {
   /* reset to bind pose first (bones may be mid-pose from the sim) */
   if (model) {
+    if (model.userData.basePos) model.position.copy(model.userData.basePos);
     model.traverse(function (o) {
       if (o.isBone && o.userData.restPos) {
         o.position.copy(o.userData.restPos);
@@ -289,12 +408,16 @@ function poseModel() {
         pt.bone.quaternion.copy(_q0).multiply(_q1);
       }
     }
-    if (slot === 'hips') {
-      /* translate hips bone to the particle */
-      _m0.copy(pt.bone.parent.matrixWorld).invert();
-      _v0.copy(pt.p).applyMatrix4(_m0);
-      pt.bone.position.copy(_v0);
-    }
+  }
+  /* translate the whole model so the hips bone sits on the hips particle.
+   * (Moving the hips bone itself fails on exports where the deform bones
+   * aren't children of it, e.g. flattened Rigify/ARP hierarchies.) */
+  var hi = slotOf.hips;
+  if (hi !== undefined && P[hi].bone) {
+    model.updateMatrixWorld(true);
+    P[hi].bone.getWorldPosition(_v0);
+    _v1.subVectors(P[hi].p, _v0);
+    model.position.add(_v1);
   }
   model.updateMatrixWorld(true);
 }
@@ -332,6 +455,15 @@ var lab = {
     P = []; links = []; slotOf = {}; elapsed = 0; dragIdx = -1;
     var ok = model ? buildFromModel(_THREE, ctx) : false;
     hasBones = ok;
+    flatRig = false;
+    if (ok) {
+      var pairs = [['thighL', 'shinL'], ['thighR', 'shinR'], ['uarmL', 'farmL'], ['uarmR', 'farmR']], bad = 0;
+      pairs.forEach(function (pr) { var a = P[slotOf[pr[0]]], b = P[slotOf[pr[1]]]; if (a && b && !isAnc(a.bone, b.bone)) bad++; });
+      flatRig = bad >= 2;
+    }
+    if (flatNote) {
+      flatNote.hidden = !flatRig;
+    }
     if (!ok) buildFallback(_THREE, ctx);
     else if (model) ctx.toast('Ragdoll: ' + P.length + ' bones mapped');
     buildViz(_THREE, ctx);
@@ -341,6 +473,7 @@ var lab = {
 
   exit: function () {
     if (_ctx) clearViz(_ctx);
+    rapierDestroy(); params.engine = 'verlet';
     P = []; links = []; jointMeshes = [];
     dragIdx = -1; params.walk = false;
     _ctx = null; model = null;
@@ -349,7 +482,19 @@ var lab = {
   buildControls: function (el) {
     var ui = UI;
     var r = ui.row(el);
-    ui.button(r, 'Drop', function () { drop(); });
+    if (window.RapierLoader) {
+      var er = ui.row(el, 'chip-row'), chips = {};
+      [['verlet', 'Verlet'], ['rapier', 'Rapier rigid bodies']].forEach(function (e) {
+        chips[e[0]] = ui.chip(er, e[1], params.engine === e[0], function () {
+          setEngine(e[0], _ctx).then(function () {
+            Object.keys(chips).forEach(function (k) { chips[k].classList.toggle('is-active', k === params.engine); });
+          });
+          Object.keys(chips).forEach(function (k) { chips[k].classList.toggle('is-active', k === params.engine); });
+        });
+        chips[e[0]].dataset.engine = e[0];
+      });
+    }
+    ui.button(r, 'Drop', function () { drop(); if (params.engine === 'rapier') rapierDrop(); });
     ui.button(r, 'Pin hips: off', function (on, b) {
       params.pinHips = on;
       b.textContent = on ? 'Pin hips: on' : 'Pin hips: off';
@@ -358,15 +503,19 @@ var lab = {
       params.walk = on;
       b.textContent = on ? 'Walk: on' : 'Walk: off';
     }, true);
-    ui.note(el, 'Verlet ragdoll driven from the model\u2019s own skeleton. Blue joints are grabbable.');
+    flatNote = ui.note(el, 'This export\u2019s limb bones are not parented to each other (flattened hierarchy), so the mesh follows the hips but its limbs can\u2019t bend with the ragdoll. The joint skeleton still simulates. Re-export with a connected deform hierarchy for full mesh follow.');
+    flatNote.className += ' lab-warn';
+    flatNote.hidden = !flatRig;
+    ui.note(el, 'Ragdoll driven from the model\u2019s own skeleton: Verlet (light) or Rapier rigid-body capsules + ball joints. Blue joints are grabbable.');
   },
 
   update: function (dt) {
     if (!_ctx || !P.length) return;
     elapsed += dt;
     var sub = dt > 0.025 ? 2 : 1, sdt = dt / sub;
-    for (var s = 0; s < sub; s++) step(sdt);
-    if (dragIdx >= 0 && dragPlane) {
+    if (params.engine === 'rapier' && RW) rapierStep(dt);
+    else for (var s = 0; s < sub; s++) step(sdt);
+    if (params.engine !== 'rapier' && dragIdx >= 0 && dragPlane) {
       P[dragIdx].p.lerp(dragPlane, 0.6);
       P[dragIdx].pp.copy(P[dragIdx].p);
     }
@@ -406,5 +555,10 @@ var lab = {
   onPointerUp: function () { dragIdx = -1; this._dragPlaneObj = null; }
 };
 
+lab._state = function () {
+  var hips = slotOf.hips !== undefined ? P[slotOf.hips].p.y : null, finite = true;
+  for (var i = 0; i < P.length; i++) if (!isFinite(P[i].p.x + P[i].p.y + P[i].p.z)) finite = false;
+  return { engine: params.engine, flatRig: flatRig, mapped: hasBones, particles: P.length, bodies: RW ? RW.bodies.length : 0, hipsY: hips, finite: finite };
+};
 Lab.labs.ragdoll = lab;
 })();

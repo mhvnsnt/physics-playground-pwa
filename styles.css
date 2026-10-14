@@ -576,3 +576,5 @@ body {
   #tab-lab .canvas-wrap { flex: 1 0 45vh; min-height: 45vh; }
   #tab-lab .lab-side { flex: 0 1 auto; min-height: 0; max-height: calc(55vh - var(--tabbar-h) - var(--header-h)); }
 }
+.lab-note.lab-warn { color: #f2cc60; border-left: 3px solid #f2cc60; padding-left: 10px; }
+.lab-note[hidden] { display: none; }

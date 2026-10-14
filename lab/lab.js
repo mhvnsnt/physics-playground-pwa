@@ -17,7 +17,7 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'rig', 'moveset'];
+Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'rig', 'moveset', 'fight'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
@@ -26,7 +26,8 @@ Lab.titles = {
   face: 'Face / Visemes',
   rig: 'Rig & IK',
   inspect: 'Model Inspector',
-  moveset: 'Moveset Viewer'
+  moveset: 'Moveset Viewer',
+  fight: 'Fight & AI'
 };
 
 var canvas = document.getElementById('labCanvas');
@@ -257,7 +258,12 @@ function setModel(entry, obj) {
 }
 function ensureModel(entry, cb) {
   if (!entry) { if (cb) cb(); return; }
-  if (modelCache[entry.name]) { setModel(entry, modelCache[entry.name]); if (cb) cb(); return; }
+  loadModel(entry, function (obj) { if (obj) setModel(entry, obj); if (cb) cb(); });
+}
+/* Load (or fetch from cache) a model without making it the current one.
+ * Used by labs that stage several models (Fight). cb(obj|null). */
+function loadModel(entry, cb) {
+  if (modelCache[entry.name]) { cb(modelCache[entry.name]); return; }
   showLoading(true);
   var isFbx = /fbx/i.test(entry.kind || '') || /\.fbx$/i.test(entry.file || '');
   var loader = isFbx ? new THREE.FBXLoader() : new THREE.GLTFLoader();
@@ -273,10 +279,9 @@ function ensureModel(entry, cb) {
       normalizeScale(obj);
       prepModel(obj);
       modelCache[entry.name] = obj;
-      setModel(entry, obj);
       showLoading(false);
       labToast(entry.name + ' loaded');
-      if (cb) cb();
+      cb(obj);
     },
     function (xhr) {
       if (xhr.total && loadBar) {
@@ -287,10 +292,19 @@ function ensureModel(entry, cb) {
     function () {
       showLoading(false);
       labToast('Could not load ' + entry.name);
-      if (cb && entry.imported) { MODELS.splice(MODELS.indexOf(entry), 1); buildModelChips(); }
+      if (entry.imported) { MODELS.splice(MODELS.indexOf(entry), 1); buildModelChips(); }
+      cb(null);
     }
   );
 }
+Lab.loadModel = loadModel;
+/* restore any cached model's bones/transform to its rest snapshot */
+Lab.restoreObject = function (m) {
+  if (!m || !m.userData.basePos) return;
+  m.position.copy(m.userData.basePos); m.rotation.copy(m.userData.baseRot); m.scale.copy(m.userData.baseScale);
+  m.traverse(function (o) { if (o.isBone && o.userData.restPos) { o.position.copy(o.userData.restPos); o.quaternion.copy(o.userData.restQuat); } });
+  m.updateMatrixWorld(true);
+};
 /* Import a user model (GLB / single-file glTF / FBX) from the device. */
 function importFile(file) {
   var ext = (file.name.split('.').pop() || '').toLowerCase();

@@ -444,3 +444,81 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ---------- physics lab ---------- */
+.is-hidden { display: none !important; }
+
+#labCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;       /* LAW: labs route gestures; OrbitControls owns camera */
+}
+.lab-side {
+  overflow-y: auto;         /* lab controls scroll inside the bottom sheet */
+  -webkit-overflow-scrolling: touch;
+}
+.lab-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.lab-pick {
+  min-height: 56px;         /* LAW: thumb targets, big lab buttons */
+  font-size: clamp(15px, 4vw, 17px);
+}
+.lab-pick:last-child { grid-column: 1 / -1; }
+.lab-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.lab-bar .btn-back { margin-bottom: 0; }
+.lab-title {
+  font-weight: 700;
+  font-size: clamp(16px, 4.4vw, 19px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lab-controls { display: flex; flex-direction: column; gap: 4px; }
+.lab-row { display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
+.lab-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: clamp(13px, 3.6vw, 15px);
+  font-weight: 600;
+  color: var(--ink);
+}
+.lab-val { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lab-range {
+  width: 100%;
+  min-height: 48px;         /* LAW: thumb-sized slider hit area */
+  accent-color: var(--accent);
+  touch-action: pan-x;      /* horizontal slider drag must not scroll the sheet */
+  margin: 0;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0 8px;
+}
+.chip-row .model-chip { flex: 1 1 auto; justify-content: center; }
+.lab-note {
+  color: var(--ink-dim);
+  font-size: clamp(12px, 3.4vw, 14px);
+  margin: 6px 0;
+  line-height: 1.45;
+}
+.lab-btn { touch-action: manipulation; }
+
+/* landscape: lab controls get a scrollable side panel like demos */
+@media (orientation: landscape) {
+  .lab-picker { grid-template-columns: 1fr; }
+  .lab-pick:last-child { grid-column: auto; }
+}

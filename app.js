@@ -28,6 +28,7 @@ tabBtns.forEach(btn => {
     Object.entries(panels).forEach(([id, el]) => el.classList.toggle('is-active', id === btn.dataset.tab));
     if (btn.dataset.tab === 'tab-demos') requestAnimationFrame(fitCanvas);
     if (btn.dataset.tab === 'tab-models' && window.__viewerFit) requestAnimationFrame(window.__viewerFit);
+    if (btn.dataset.tab === 'tab-lab' && window.__labFit) requestAnimationFrame(window.__labFit);
   });
 });
 

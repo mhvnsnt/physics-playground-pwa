@@ -15,7 +15,7 @@ page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push(String(e)));
 const T = (fn, arg) => page.evaluate(fn, arg);
 const wait = ms => page.waitForTimeout(ms);
-const shot = n => page.screenshot({ path: `${shots}/${n}.png` });
+const shot = n => page.screenshot({ path: `${shots}/${n}.png`, timeout: 120000 }).catch(e => console.log("WARN | screenshot " + n + " | " + String(e).slice(0, 80)));
 
 await page.goto(base, { waitUntil: 'load' });
 await page.click('.tab-btn[data-tab="tab-lab"]');

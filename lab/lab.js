@@ -17,13 +17,15 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['jiggle', 'softbody', 'fluid', 'ragdoll', 'face'];
+Lab.order = ['jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'rig', 'moveset'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
   fluid: 'Fluids',
   ragdoll: 'Ragdoll',
-  face: 'Face / Visemes'
+  face: 'Face / Visemes',
+  rig: 'Rig & IK',
+  moveset: 'Moveset Viewer'
 };
 
 var canvas = document.getElementById('labCanvas');
@@ -158,7 +160,7 @@ var hintEl = document.getElementById('labHint');
 /* ---------- models ---------- */
 var MODELS = (window.MODELS_DATA && window.MODELS_DATA.models) || [];
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
-var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1 };
+var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, rig: 1 };
 
 var ctx = {
   THREE: THREE,
@@ -169,7 +171,36 @@ var ctx = {
   setHint: function (html) { if (hintEl) hintEl.innerHTML = html; },
   frameObject: frameObject
 };
+Lab.ctx = ctx;
 
+/* Unit-agnostic import: models exported in cm (0.01 scale) or huge units are
+ * rescaled to ~1.7 m tall and stood on the grid, so cameras/physics behave. */
+/* Skinned meshes render where their bones are, not where their bind-pose
+ * geometry box says (cm-unit rigs differ by 100x), so measure bones. */
+function boxOf(obj, box) {
+  box = box || new THREE.Box3();
+  box.makeEmpty();
+  var p = new THREE.Vector3(), n = 0;
+  obj.traverse(function (o) { if (o.isBone) { box.expandByPoint(o.getWorldPosition(p)); n++; } });
+  if (n < 4) box.setFromObject(obj);
+  else { var sz = box.getSize(p); box.expandByScalar(Math.max(sz.x, sz.y, sz.z) * 0.06); }
+  return box;
+}
+Lab.boxOf = boxOf;
+function normalizeScale(obj) {
+  obj.updateMatrixWorld(true);
+  var box = boxOf(obj);
+  var h = box.max.y - box.min.y;
+  if (!(h > 0) || !isFinite(h)) return;
+  if (h < 0.5 || h > 5) {
+    obj.scale.multiplyScalar(1.7 / h);
+    obj.updateMatrixWorld(true);
+    boxOf(obj, box);
+  }
+  obj.position.y -= box.min.y;
+  obj.updateMatrixWorld(true);
+}
+window.__normalizeScale = normalizeScale;
 function prepModel(obj) {
   obj.traverse(function (o) {
     if (o.isBone) {
@@ -197,7 +228,8 @@ function restoreModel() {
   m.updateMatrixWorld(true);
 }
 function frameObject(obj) {
-  var box = new THREE.Box3().setFromObject(obj);
+  obj.updateMatrixWorld(true);
+  var box = boxOf(obj);
   var size = box.getSize(new THREE.Vector3());
   var center = box.getCenter(new THREE.Vector3());
   var maxDim = Math.max(size.x, size.y, size.z) || 1;
@@ -225,6 +257,7 @@ function ensureModel(entry, cb) {
       var obj = gltf.scene;
       obj.animations = gltf.animations || [];
       obj.traverse(function (o) { if (o.isMesh) o.castShadow = false; });
+      normalizeScale(obj);
       prepModel(obj);
       modelCache[entry.name] = obj;
       setModel(entry, obj);
@@ -407,6 +440,10 @@ window.__labTest = {
   labs: function () { return Object.keys(Lab.labs); },
   enter: enterLab,
   exit: exitLab,
-  modelCount: function () { return MODELS.length; }
+  modelCount: function () { return MODELS.length; },
+  active: function () { return activeLabName; },
+  state: function (n) { var l = Lab.labs[n || activeLabName]; return l && l._state ? l._state() : null; },
+  selectModel: function (i) { selectModel(i); },
+  model: function () { return ctx.modelEntry && ctx.modelEntry.name; }
 };
 })();

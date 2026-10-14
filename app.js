@@ -1,4 +1,4 @@
-/* Ragdoll Wrestler — mobile PWA
+/* Physics Playground — mobile PWA
  * Matter.js scenes + Hammer.js gestures. Vanilla, no build step. */
 (function () {
 'use strict';

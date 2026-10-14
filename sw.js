@@ -1,5 +1,5 @@
-/* Ragdoll Wrestler service worker — offline app shell */
-const CACHE = 'ragdoll-wrestler-v2';
+/* Physics Playground service worker — offline app shell */
+const CACHE = 'physics-playground-v5';
 const ASSETS = [
   './',
   'index.html',

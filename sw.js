@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v12';
+const CACHE = 'physics-playground-v13';
 const ASSETS = [
   './',
   'index.html',
@@ -23,6 +23,8 @@ const ASSETS = [
   'lab/lab-inspect.js',
   'lab/lab-rig.js',
   'lab/lab-moveset.js',
+  'lab/lab-fight.js',
+  'lab/core/fight-ai.js',
   'lab/lab-capture.js',
   'content/movesets/index.json',
   'content/movesets/sample-brawler.json',

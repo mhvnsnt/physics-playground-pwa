@@ -18,3 +18,21 @@ jobs:
         run: |
           D=$(git diff --diff-filter=D --name-only origin/${{ github.base_ref }}...HEAD)
           if [ -n "$D" ]; then echo "Deleted files:"; echo "$D"; exit 1; fi
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Install Playwright Chromium (Apache-2.0)
+        run: |
+          npm i --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Headless browser smoke test (all labs, both models)
+        run: |
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 1
+          node e2e/smoke.mjs http://127.0.0.1:8123/ e2e-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: e2e-screenshots, path: e2e-shots }

@@ -22,3 +22,19 @@ test('two-bone IK preserves lengths and reaches target', () => {
   assert.ok(Math.abs(d(a,r.mid)-d(a,b))<1e-6); assert.ok(Math.abs(d(r.mid,r.end)-d(b,c))<1e-6);
   assert.ok(d(r.end,t)<1e-5); assert.ok(r.mid[2]>0, 'bends toward pole');
 });
+
+test('Auto-Rig Pro .x names and sided pelvis', () => {
+  assert.equal(R.classify('head.x'), 'head');
+  assert.equal(R.classify('root.x'), 'hips');
+  assert.equal(R.classify('DEF-pelvis.L'), 'accessory');
+  assert.equal(R.analyze(['c_thigh_b.l', 'thigh.l']).leftUpperLeg, 'thigh.l');
+});
+
+test('three.js-sanitized names (dots stripped)', () => {
+  assert.equal(R.classify('DEF-thighL'), 'leftUpperLeg');
+  assert.equal(R.classify('DEF-shinR'), 'rightLowerLeg');
+  assert.equal(R.classify('thighl'), 'leftUpperLeg');
+  assert.equal(R.classify('headx'), 'head');
+  assert.equal(R.classify('DEF-thighL001'), 'accessory');
+  assert.equal(R.analyze(['root', 'hips']).hips, 'hips');
+});

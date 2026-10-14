@@ -1,0 +1,125 @@
+// Headless end-to-end check of the Lab tab. Usage:
+//   node e2e/smoke.mjs [baseUrl] [screenshotDir]
+// Needs `playwright` (chromium). Fails (exit 1) on any console error or broken control.
+import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+const base = process.argv[2] || 'http://127.0.0.1:8123/';
+const shots = process.argv[3] || 'e2e-shots';
+mkdirSync(shots, { recursive: true });
+const errors = [], results = [];
+const ok = (name, cond, info = '') => { results.push([cond ? 'PASS' : 'FAIL', name, info]); };
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, acceptDownloads: true });
+page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('pageerror', e => errors.push(String(e)));
+const T = (fn, arg) => page.evaluate(fn, arg);
+const wait = ms => page.waitForTimeout(ms);
+const shot = n => page.screenshot({ path: `${shots}/${n}.png` });
+
+await page.goto(base, { waitUntil: 'load' });
+await page.click('.tab-btn[data-tab="tab-lab"]');
+await wait(500);
+const labs = await T(() => window.__labTest.labs());
+ok('all labs registered', ['jiggle','softbody','fluid','ragdoll','face','rig','moveset'].every(l => labs.includes(l)), labs.join(','));
+ok('capture bar present', await page.locator('.cap-btn[data-cap="snap"]').isVisible());
+await shot('00-lab-picker');
+
+// Soft body on XPBD
+await page.click('.lab-pick >> text=Soft Body');
+await wait(400);
+const s0 = await T(() => window.__labTest.state('softbody'));
+await page.click('#labControls button:has-text("Poke!")');
+await wait(1200);
+const s1 = await T(() => window.__labTest.state('softbody'));
+ok('softbody uses XPBD by default', s0.engine === 'xpbd', s0.engine);
+ok('softbody simulates + stays finite', s1.finite && s1.y < s0.y - 0.05, `${s0.y} -> ${s1.y}`);
+await shot('01-softbody-xpbd');
+await page.click('#labControls [data-engine="verlet"]');
+await wait(500);
+const s2 = await T(() => window.__labTest.state('softbody'));
+ok('engine switch to verlet', s2.engine === 'verlet' && s2.finite);
+await page.click('#labControls [data-engine="xpbd"]');
+await page.click('#labBack');
+
+// Capture: snapshot + record
+const [dl1] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), page.click('.cap-btn[data-cap="snap"]')]);
+ok('snapshot downloads PNG', !!dl1 && /\.png$/.test(dl1.suggestedFilename()), dl1 && dl1.suggestedFilename());
+const hasRec = await page.locator('.cap-btn[data-cap="rec"]').count();
+if (hasRec) {
+  await page.click('.cap-btn[data-cap="rec"]');
+  await wait(1500);
+  ok('recording indicator', await page.locator('.cap-btn.is-rec').count() === 1);
+  await shot('02-recording');
+  const [dl2] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }).catch(() => null), page.click('.cap-btn[data-cap="rec"]')]);
+  ok('recording downloads clip', !!dl2 && /\.(webm|mp4)$/.test(dl2.suggestedFilename()), dl2 && dl2.suggestedFilename());
+}
+
+// Moveset viewer
+await page.click('.lab-pick >> text=Moveset Viewer');
+await wait(1200);
+let m = await T(() => window.__labTest.state('moveset'));
+ok('moveset loaded', m.sets >= 1 && m.move === 'jab', JSON.stringify(m));
+await page.click('#labControls button:has-text("⏭")');
+m = await T(() => window.__labTest.state('moveset'));
+ok('frame step', m.frame === 1);
+await page.click('#labControls .model-chip:has-text("Body Hook")');
+await page.click('#labControls button:has-text("Play")');
+await wait(500);
+m = await T(() => window.__labTest.state('moveset'));
+ok('play advances', m.playing && m.frame > 0 && m.move === 'body', JSON.stringify(m));
+ok('stats shown', (await page.locator('.mv-stats dt').count()) >= 5);
+await shot('03-moveset');
+await page.click('#labBack');
+
+// Model labs on each model
+const models = await T(() => window.__labTest.modelCount());
+for (let i = 0; i < models; i++) {
+  await T(i => window.__labTest.selectModel(i), i);
+  await page.click('.lab-pick >> text=Jiggle Bones');
+  await page.waitForFunction(() => window.__labTest.active() === 'jiggle' && window.__labTest.model(), null, { timeout: 120000 });
+  await wait(800);
+  const name = await T(() => window.__labTest.model());
+  ok(`${name}: jiggle size sliders`, await page.locator('#labControls .lab-label:has-text("Glutes size")').count() === 1 && await page.locator('#labControls .lab-label:has-text("Belly size")').count() === 1);
+  const sl = page.locator('#labControls .lab-row:has-text("Chest size") input');
+  await sl.fill('2.5'); await sl.dispatchEvent('input');
+  await page.click('#labControls button:has-text("Impulse!")');
+  await wait(800);
+  ok(`${name}: chest size applied`, await T(() => window.PhysicsLab.labs.jiggle.sizes.breast) === 2.5);
+  await shot(`10-jiggle-${name}`);
+  await page.click('#labBack');
+
+  await page.click('.lab-pick >> text=Rig & IK');
+  await wait(800);
+  const r0 = await T(() => window.__labTest.state('rig'));
+  ok(`${name}: rig roles mapped`, r0.roles >= 10, JSON.stringify(r0));
+  if (r0.legs === 2) {
+    const lift = page.locator('#labControls .lab-row:has-text("Left foot lift") input');
+    await lift.fill('1'); await lift.dispatchEvent('input');
+    await page.waitForFunction(y => window.__labTest.state('rig').feet.left > y + 0.05, r0.feet.left, { timeout: 15000 }).catch(() => {});
+    const r1 = await T(() => window.__labTest.state('rig'));
+    ok(`${name}: foot IK lifts left foot`, r1.feet.left > r0.feet.left + 0.05 && Math.abs(r1.feet.right - r0.feet.right) < 0.02, `${r0.feet.left.toFixed(3)} -> ${r1.feet.left.toFixed(3)}`);
+    await page.click('#labControls button:has-text("Skeleton")');
+    await wait(300);
+    await shot(`11-rig-ik-${name}`);
+    await page.click('#labControls button:has-text("Reset feet")');
+    await page.waitForFunction(y => Math.abs(window.__labTest.state('rig').feet.left - y) < 0.01, r0.feet.left, { timeout: 15000 }).catch(() => {});
+    const r2 = await T(() => window.__labTest.state('rig'));
+    ok(`${name}: reset feet`, Math.abs(r2.feet.left - r0.feet.left) < 0.01);
+  } else {
+    ok(`${name}: IK explains missing leg chain`, r0.noChain > 0 && await page.locator('#labControls .lab-note:has-text("Foot IK unavailable")').count() === 1);
+    await page.click('#labControls button:has-text("Skeleton")');
+    await wait(300);
+    await shot(`11-rig-${name}`);
+  }
+  await page.click('#labBack');
+}
+// desktop layout shot
+await page.setViewportSize({ width: 1280, height: 800 });
+await page.click('.lab-pick >> text=Moveset Viewer'); await wait(600);
+await shot('20-desktop-moveset');
+await browser.close();
+
+for (const e of errors) results.push(['FAIL', 'console error', e]);
+for (const r of results) console.log(r.join(' | '));
+process.exit(results.some(r => r[0] === 'FAIL') ? 1 : 0);

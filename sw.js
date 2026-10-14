@@ -1,17 +1,26 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v6';
+const CACHE = 'physics-playground-v7';
 const ASSETS = [
   './',
   'index.html',
   'styles.css',
   'app.js',
   'model-viewer.js',
+  'lab/core/xpbd.js',
+  'lab/core/rig.js',
+  'lab/core/moveset.js',
+  'lab/core/capture.js',
   'lab/lab.js',
   'lab/lab-jiggle.js',
   'lab/lab-softbody.js',
   'lab/lab-fluid.js',
   'lab/lab-ragdoll.js',
   'lab/lab-face.js',
+  'lab/lab-rig.js',
+  'lab/lab-moveset.js',
+  'lab/lab-capture.js',
+  'content/movesets/index.json',
+  'content/movesets/sample-brawler.json',
   'manifest.json',
   'vendor/matter-js/matter.min.js',
   'vendor/hammerjs/hammer.min.js',

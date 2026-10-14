@@ -11,7 +11,9 @@ if (!window.PhysicsLab) return;
 var Lab = window.PhysicsLab;
 var UI = Lab.ui;
 
-var params = { stiffness: 12, damping: 0.12, pressure: 0.8 };
+var params = { stiffness: 12, damping: 0.12, pressure: 0.8, engine: window.XPBD ? 'xpbd' : 'verlet' };
+/* XPBD engine (lab/core/xpbd.js): shares the edge list, own state arrays. */
+var xb = null, xs = null, xStiff = -1;
 var N = 0;                    // welded vertex count
 var pos = null, prev = null, base = null;   // Float32Array(3N)
 var edges = null, edgeRest = null;          // Int32Array(2E), Float32Array(E)
@@ -75,7 +77,6 @@ function buildBlob(THREE, scene) {
     edgeRest[i] = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6;
     incident[a].push(i); incident[b].push(i);
   }
-  restVol = volume();
   geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   var cols = new Float32Array(N * 3);
@@ -84,6 +85,7 @@ function buildBlob(THREE, scene) {
   geo.setAttribute('color', colorAttr);
   geo.setIndex(new THREE.BufferAttribute(new Uint32Array(w.index), 1));
   geo.computeVertexNormals();
+  restVol = volume();   /* needs geo.index: was computed before geo existed (threw on first entry) */
   var mat = new THREE.MeshStandardMaterial({
     vertexColors: true, roughness: 0.35, metalness: 0.05
   });
@@ -193,8 +195,55 @@ function step(dt) {
   }
 }
 
+function xpbdInit() {
+  xb = new XPBD.Body(pos);
+  XPBD.addEdges(xb, edges, 0);
+  xs = new XPBD.Solver({ substeps: 6 });
+  xs.add(xb);
+  xStiff = -1;
+}
+function xpbdStep(dt) {
+  if (!xb) xpbdInit();
+  if (xStiff !== params.stiffness) {
+    /* slider 1..30 -> compliance: soft (1e-3) .. near-rigid (1e-7) */
+    var c = Math.pow(10, -3 - 4 * (params.stiffness - 1) / 29);
+    for (var k = 0; k < xb.constraints.length; k++) xb.constraints[k].c = c;
+    xStiff = params.stiffness;
+  }
+  xs.damping = params.damping * 0.08;
+  xs.ground = groundY - mesh.position.y + 0.02;
+  var g3 = grabbed * 3, i, i3;
+  if (grabbed >= 0) {
+    xb.w[grabbed] = 0;
+    xb.x[g3] += (grabPlane.x - xb.x[g3]) * 0.5;
+    xb.x[g3 + 1] += (grabPlane.y - xb.x[g3 + 1]) * 0.5;
+    xb.x[g3 + 2] += (grabPlane.z - xb.x[g3 + 2]) * 0.5;
+  }
+  xs.step(dt);
+  if (grabbed >= 0) { xb.w[grabbed] = 1; xb.v[g3] = xb.v[g3 + 1] = xb.v[g3 + 2] = 0; }
+  pos.set(xb.x);
+  if (params.pressure > 0.001) {
+    var corr = (restVol - volume()) / restVol * params.pressure * 0.5;
+    var nrm = geo.attributes.normal.array;
+    for (i = 0; i < N; i++) {
+      if (i === grabbed) continue;
+      i3 = i * 3;
+      pos[i3] += nrm[i3] * corr; pos[i3 + 1] += nrm[i3 + 1] * corr; pos[i3 + 2] += nrm[i3 + 2] * corr;
+    }
+    xb.x.set(pos);
+  }
+}
+function setEngine(name) {
+  if (name === 'xpbd' && !window.XPBD) return;
+  if (name === params.engine) return;
+  if (name === 'xpbd') { if (!xb) xpbdInit(); xb.x.set(pos); xb.v.fill(0); }
+  else prev.set(pos);
+  params.engine = name;
+}
+
 function reset() {
   pos.set(base); prev.set(base);
+  if (xb) { xb.x.set(base); xb.v.fill(0); }
   grabbed = -1;
   paintStrain();
 }
@@ -225,6 +274,18 @@ var lab = {
     ui.slider(el, 'Stiffness', 1, 30, 1, params.stiffness, function (v) { params.stiffness = v; });
     ui.slider(el, 'Damping', 0, 0.5, 0.01, params.damping, function (v) { params.damping = v; });
     ui.slider(el, 'Pressure', 0, 2, 0.05, params.pressure, function (v) { params.pressure = v; });
+    if (window.XPBD) {
+      var er = ui.row(el, 'chip-row');
+      er.setAttribute('role', 'radiogroup');
+      var chips = {};
+      [['xpbd', 'XPBD solver'], ['verlet', 'Classic verlet']].forEach(function (e) {
+        chips[e[0]] = ui.chip(er, e[1], params.engine === e[0], function () {
+          setEngine(e[0]);
+          Object.keys(chips).forEach(function (k) { chips[k].classList.toggle('is-active', k === params.engine); });
+        });
+        chips[e[0]].dataset.engine = e[0];
+      });
+    }
     var r = ui.row(el);
     ui.button(r, 'Poke!', function () {
       for (var i = 0; i < N; i++) {
@@ -232,6 +293,11 @@ var lab = {
         prev[i3] -= (Math.random() - 0.5) * 0.09;
         prev[i3 + 1] -= Math.random() * 0.07;
         prev[i3 + 2] -= (Math.random() - 0.5) * 0.09;
+        if (xb && params.engine === 'xpbd') {
+          xb.v[i3] += (Math.random() - 0.5) * 5;
+          xb.v[i3 + 1] += Math.random() * 4;
+          xb.v[i3 + 2] += (Math.random() - 0.5) * 5;
+        }
       }
     });
     ui.button(r, 'Reset', function () { reset(); });
@@ -240,7 +306,7 @@ var lab = {
   update: function (dt) {
     if (!mesh || !mesh.visible) return;
     var sub = dt > 0.025 ? 2 : 1, sdt = dt / sub;
-    for (var s = 0; s < sub; s++) step(sdt);
+    for (var s = 0; s < sub; s++) { if (params.engine === 'xpbd') xpbdStep(sdt); else step(sdt); }
     _ctx.scene.updateMatrixWorld();
     geo.attributes.position.needsUpdate = true;
     geo.computeVertexNormals();
@@ -283,5 +349,6 @@ var lab = {
   onPointerUp: function () { grabbed = -1; this._plane = null; }
 };
 
+lab._state = function () { return { engine: params.engine, y: pos ? pos[1] : 0, n: N, finite: pos ? Array.prototype.every.call(pos, isFinite) : true }; };
 Lab.labs.softbody = lab;
 })();

@@ -8,34 +8,49 @@
 }(typeof self !== 'undefined' ? self : this, function () {
 'use strict';
 var ROLES = [
-  ['hips', /^(hips?|pelvis)$/],
+  ['hips', /^(hips?|pelvis|root)$/],
   ['chest', /^(chest|upper_?chest|spine_?0?[23]|spine_00[23])$/], ['spine', /^spine(_?0?[01])?$/],
   ['neck', /^neck/], ['head', /^head$/],
   ['upperArm', /^(upper_?arm|arm)$/], ['lowerArm', /^(lower_?arm|fore_?arm)$/], ['hand', /^hand$/],
   ['upperLeg', /^(upper_?leg|thigh|up_?leg)$/], ['lowerLeg', /^(lower_?leg|shin|calf|leg)$/], ['foot', /^(foot|ankle)$/],
   ['shoulder', /^(shoulder|clavicle)$/], ['tail', /^tail/]
 ];
+function stripPrefix(name) {
+  return String(name).replace(/^(mixamorig\d*:?|DEF-|ORG-|MCH-|CC_Base_|Bip0?1_?)/i, '').replace(/[._]?x$/, '');
+}
+function roleOf(base) {
+  base = base.toLowerCase().replace(/[ .-]/g, '_');
+  for (var i = 0; i < ROLES.length; i++) if (ROLES[i][1].test(base)) return ROLES[i][0];
+  return null;
+}
+/* Handles both raw Blender names (thigh.L) and three.js-sanitized names
+ * (GLTFLoader strips dots: thighL, thighl, spine001). */
 function normalize(name) {
-  var side = null, n = String(name).replace(/^(mixamorig\d*:|DEF-|ORG-|MCH-|CC_Base_|Bip0?1_?)/i, '');
+  var side = null, n = stripPrefix(name);
   var m = n.match(/[._ -](l|r|left|right)$/i) || n.match(/^(l|r)[._ -]/i);
   if (m) { side = m[1][0].toLowerCase() === 'l' ? 'left' : 'right'; n = n.replace(m[0], ''); }
   else if (/^left/i.test(n)) { side = 'left'; n = n.slice(4); }
   else if (/^right/i.test(n)) { side = 'right'; n = n.slice(5); }
+  else {
+    var g = n.match(/^(.*[a-z])([LlRr])$/);
+    if (g && roleOf(g[1])) { side = g[2].toLowerCase() === 'l' ? 'left' : 'right'; n = g[1]; }
+  }
+  if (!m && !side) n = n.replace(/^spine(\d{3})$/i, 'spine_$1');
   return { side: side, base: n.toLowerCase().replace(/[ .-]/g, '_') };
 }
 function classify(name) {
-  var nm = normalize(name);
-  for (var i = 0; i < ROLES.length; i++) if (ROLES[i][1].test(nm.base)) {
-    var r = ROLES[i][0];
-    return nm.side ? nm.side + r[0].toUpperCase() + r.slice(1) : r;
-  }
-  return 'accessory';
+  var nm = normalize(name), r = roleOf(nm.base);
+  if (!r) return 'accessory';
+  if (r === 'hips' && nm.side) return 'accessory'; /* pelvis.L etc. are not the hips */
+  return nm.side ? nm.side + r[0].toUpperCase() + r.slice(1) : r;
+}
+function rank(n) {
+  var p = /^DEF-/.test(n) ? 0 : /^(c_|MCH-|ORG-|VIS_)/.test(n) ? 20 : 10;
+  if (/^root/i.test(stripPrefix(n))) p += 5;   /* prefer real hips/pelvis over root */
+  return p;
 }
 function analyze(names) {
-  var map = {}, sorted = names.slice().sort(function (a, b) {
-    var ad = /^DEF-/.test(a) ? 0 : 1, bd = /^DEF-/.test(b) ? 0 : 1;
-    return ad - bd || a.length - b.length;
-  });
+  var map = {}, sorted = names.slice().sort(function (a, b) { return rank(a) - rank(b) || a.length - b.length; });
   sorted.forEach(function (n) { var r = classify(n); if (r !== 'accessory' && !map[r]) map[r] = n; });
   return map;
 }

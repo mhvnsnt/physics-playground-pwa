@@ -256,7 +256,8 @@ function ensureModel(entry, cb) {
     function (gltf) {
       var obj = gltf.scene;
       obj.animations = gltf.animations || [];
-      obj.traverse(function (o) { if (o.isMesh) o.castShadow = false; });
+      /* skinned meshes: bind-pose bounds can be wrong (cm rigs) -> never frustum-cull */
+      obj.traverse(function (o) { if (o.isMesh) { o.castShadow = false; if (o.isSkinnedMesh) o.frustumCulled = false; } });
       normalizeScale(obj);
       prepModel(obj);
       modelCache[entry.name] = obj;

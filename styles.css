@@ -578,3 +578,8 @@ body {
 }
 .lab-note.lab-warn { color: #f2cc60; border-left: 3px solid #f2cc60; padding-left: 10px; }
 .lab-note[hidden] { display: none; }
+.lab-sub { margin: 10px 0 2px; font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); }
+.vis-meter { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.vis-name { min-width: 3em; font: 700 15px/1 ui-monospace, Menlo, monospace; color: var(--accent-2); }
+.vis-bar { flex: 1; height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
+.vis-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .08s linear; }

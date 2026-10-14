@@ -108,6 +108,29 @@ for (let i = 0; i < models; i++) {
   ok(`${name}: Rapier drop resets`, g3.hipsY > g2.hipsY + 0.3, `${g3.hipsY.toFixed(2)}`);
   await page.click('#labBack');
 
+  await page.click('.lab-pick >> text=Face / Visemes');
+  await wait(600);
+  const f0 = await T(() => window.__labTest.state('face'));
+  ok(`${name}: face rig found (morphs or bones)`, f0.morphChannels > 0 || f0.bones.length > 0, JSON.stringify(f0));
+  const explicitShown = await page.locator('#labControls .lab-label').evaluateAll(ls => ls.filter(l => /puss|anus|nipple/i.test(l.textContent)).length);
+  ok(`${name}: no explicit shape keys exposed`, explicitShown === 0);
+  await page.click('#labControls [data-expr="Surprise"]');
+  await page.waitForFunction(() => window.__labTest.state('face').jaw > 0.3, null, { timeout: 15000 }).catch(() => {});
+  const f1 = await T(() => window.__labTest.state('face'));
+  ok(`${name}: expression drives channels`, f1.expression === 'Surprise' && f1.jaw > 0.3, JSON.stringify(f1));
+  await page.click('#labControls [data-expr="Neutral"]');
+  await page.click('#labControls [data-src="demo"]');
+  await page.waitForFunction(() => { const s = window.__labTest.state('face'); return s.audio === 'demo' && s.viseme !== 'sil' && s.level > 0.1; }, null, { timeout: 15000 }).catch(() => {});
+  const f2 = await T(() => window.__labTest.state('face'));
+  ok(`${name}: demo voice -> live visemes`, f2.audio === 'demo' && f2.viseme !== 'sil', JSON.stringify(f2));
+  const seen = new Set();
+  for (let k = 0; k < 60 && seen.size < 3; k++) { seen.add((await T(() => window.__labTest.state("face"))).viseme); await wait(150); }
+  ok(`${name}: visemes vary with audio`, seen.size >= 3, [...seen].join(','));
+  await shot(`13-face-${name}`);
+  await page.click('#labControls button:has-text("Reset face")');
+  ok(`${name}: reset stops audio`, (await T(() => window.__labTest.state('face'))).audio === null);
+  await page.click('#labBack');
+
   await page.click('.lab-pick >> text=Rig & IK');
   await wait(800);
   const r0 = await T(() => window.__labTest.state('rig'));

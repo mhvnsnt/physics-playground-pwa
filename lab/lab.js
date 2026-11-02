@@ -17,7 +17,7 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'rig', 'moveset', 'fight'];
+Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'rig', 'moveset', 'fight', 'funnel', 'autonomic'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
@@ -27,7 +27,9 @@ Lab.titles = {
   rig: 'Rig & IK',
   inspect: 'Model Inspector',
   moveset: 'Moveset Viewer',
-  fight: 'Fight & AI'
+  fight: 'Fight & AI',
+  funnel: 'Funnel Sandbox',
+  autonomic: 'Autonomic & Bio'
 };
 
 var canvas = document.getElementById('labCanvas');

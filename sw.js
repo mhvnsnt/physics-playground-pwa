@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v17';
+const CACHE = 'physics-playground-v18';
 const ASSETS = [
   './',
   'index.html',
@@ -34,6 +34,18 @@ const ASSETS = [
   'lab/lab-autonomic.js',
   'content/movesets/index.json',
   'content/movesets/sample-brawler.json',
+  'content/movesets/pond.json',
+  'content/movesets/ryusan.json',
+  'content/movesets/tobi.json',
+  'content/movesets/menajerii.json',
+  'content/movesets/megami.json',
+  'content/movesets/chatur.json',
+  'content/profiles/pond.json',
+  'content/profiles/ryusan.json',
+  'content/profiles/tobi.json',
+  'content/profiles/menajerii.json',
+  'content/profiles/megami.json',
+  'content/profiles/chatur.json',
   'manifest.json',
   'vendor/matter-js/matter.min.js',
   'vendor/hammerjs/hammer.min.js',
@@ -42,6 +54,7 @@ const ASSETS = [
   'vendor/three/fflate.min.js',
   'vendor/three/FBXLoader.js',
   'vendor/three/GLTFLoader.js',
+  'vendor/three/meshopt_decoder.mjs',
   'vendor/three/OrbitControls.js',
   'vendor/SOURCES.md',
   'content/models-data.js',

@@ -195,6 +195,7 @@ var lab = {
   hint: '<b>Tap the model</b> for an impulse · <b>drag</b> empty space to orbit · toggles pick which chains jiggle.',
 
   enter: function (ctx) {
+    if (window.Lab && Lab.currentProfile) lab.applyProfile(Lab.currentProfile);
     temps(ctx.THREE);
     model = ctx.model;
     chains = [];
@@ -344,5 +345,13 @@ lab.exit = function () {
   _baseExit.call(this);
 };
 lab.sizes = sizes; /* exposed for presets / Western-heart bridge */
+lab.applyProfile = function (p) {
+  if (!p || !p.jiggle) return;
+  var j = p.jiggle;
+  if (typeof j.stiffness === 'number') params.stiffness = j.stiffness;
+  if (typeof j.damping === 'number') params.damping = j.damping;
+  if (typeof j.gravity === 'number') params.gravity = j.gravity;
+  if (j.sizes) for (var k in j.sizes) if (typeof j.sizes[k] === 'number' && k in sizes) sizes[k] = j.sizes[k];
+};
 Lab.labs.jiggle = lab;
 })();

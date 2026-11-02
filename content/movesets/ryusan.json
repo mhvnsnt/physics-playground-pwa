@@ -1,0 +1,2073 @@
+{
+ "name": "RYUSAN \u2014 Lucky Chloe (Tekken 7) (Western Heart data)",
+ "_meta": {
+  "fighter": "ryusan",
+  "tekkenBase": "Lucky Chloe (Tekken 7)",
+  "source": "western-heart game/assets/movesets/ryusan.json (converted: damage/startup/active/recovery seconds + props; 166 of 211 moves had startup data)",
+  "movesWithRealActive": 211,
+  "movesWithRealRecovery": 211,
+  "note": "Frame data is real Western Heart data. Animation clips for these moves live in WH's T3/T7 motbin banks, not in the PWA; the two embedded GLB clips (ryusan/tobi: CMU135_04_boxing) are in the character GLBs."
+ },
+ "moves": {
+  "1": {
+   "name": "RYUSAN 1",
+   "dmg": 7,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.506,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "1"
+  },
+  "1_2": {
+   "name": "RYUSAN 1+2",
+   "dmg": 6,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.498,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "1+2"
+  },
+  "1_2_1": {
+   "name": "RYUSAN (1), (2), 1",
+   "dmg": 20,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "(1),(2),1"
+  },
+  "1_2_2": {
+   "name": "RYUSAN (1), (2), 2",
+   "dmg": 20,
+   "startup": 0.483,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "(1),(2),2"
+  },
+  "1_2_1_2": {
+   "name": "RYUSAN (1), (2), 1+2",
+   "dmg": 6,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.498,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(1),(2),1+2"
+  },
+  "2": {
+   "name": "RYUSAN 2",
+   "dmg": 10,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "2"
+  },
+  "2_2": {
+   "name": "RYUSAN 2:2",
+   "dmg": 15,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "2:2"
+  },
+  "2_3": {
+   "name": "RYUSAN (2):3",
+   "dmg": 10,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "(2):3"
+  },
+  "3": {
+   "name": "RYUSAN 3",
+   "dmg": 14,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "3"
+  },
+  "3_4": {
+   "name": "RYUSAN (3), 4",
+   "dmg": 20,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "(3),4"
+  },
+  "4": {
+   "name": "RYUSAN 4",
+   "dmg": 15,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "4"
+  },
+  "u_3_4": {
+   "name": "RYUSAN u+3+4",
+   "dmg": 5,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.49,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "u+3+4"
+  },
+  "u_f_3": {
+   "name": "RYUSAN u/f+3",
+   "dmg": 13,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.554,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/f+3"
+  },
+  "u_f_3_4": {
+   "name": "RYUSAN u/f+3+4",
+   "dmg": 15,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/f+3+4"
+  },
+  "u_f_3_4_3": {
+   "name": "RYUSAN (u/f+3+4), 3",
+   "dmg": 17,
+   "startup": 0.517,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(u/f+3+4),3"
+  },
+  "u_f_3_4_3_4_4": {
+   "name": "RYUSAN (u/f+3+4), (3+4), 4",
+   "dmg": 20,
+   "startup": 0.417,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "(u/f+3+4),(3+4),4"
+  },
+  "f_2": {
+   "name": "RYUSAN f+2",
+   "dmg": 12,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.546,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+2"
+  },
+  "f_2_1": {
+   "name": "RYUSAN (f+2), 1",
+   "dmg": 20,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "(f+2),1"
+  },
+  "f_2_2": {
+   "name": "RYUSAN (f+2), 2",
+   "dmg": 20,
+   "startup": 0.483,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "(f+2),2"
+  },
+  "f_2_1_2": {
+   "name": "RYUSAN (f+2), 1+2",
+   "dmg": 6,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.498,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(f+2),1+2"
+  },
+  "f_3": {
+   "name": "RYUSAN f+3",
+   "dmg": 15,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+3"
+  },
+  "f_4": {
+   "name": "RYUSAN f+4",
+   "dmg": 14,
+   "startup": 0.45,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+4"
+  },
+  "f_4_4": {
+   "name": "RYUSAN (f+4), 4",
+   "dmg": 10,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(f+4),4"
+  },
+  "f_1_2": {
+   "name": "RYUSAN f+1+2",
+   "dmg": 32,
+   "startup": 0.45,
+   "active": 0.05,
+   "recovery": 0.706,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+1+2"
+  },
+  "f_3_4": {
+   "name": "RYUSAN f+3+4",
+   "dmg": 14,
+   "startup": 0.483,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+3+4"
+  },
+  "f_3_4_3": {
+   "name": "RYUSAN (f+3+4), 3",
+   "dmg": 10,
+   "startup": 0.5,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(f+3+4),3"
+  },
+  "f_f_3": {
+   "name": "RYUSAN f, F+3",
+   "dmg": 25,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.65,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,F+3"
+  },
+  "f_f_f_3_or_wr_3": {
+   "name": "RYUSAN f, f, f+3 (or WR 3)",
+   "dmg": 27,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.666,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,f,f+3 (or WR 3)"
+  },
+  "f_f_f_3_4_or_wr_3_4": {
+   "name": "RYUSAN f, f, f+3+4 (or WR 3+4)",
+   "dmg": 15,
+   "startup": 0.383,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "f,f,f+3+4 (or WR 3+4)"
+  },
+  "f_f_f_3_4_or_wr_3_4_second_hit_only": {
+   "name": "RYUSAN f, f, f+3+4 (or WR 3+4) (second hit only)",
+   "dmg": 20,
+   "startup": 0.383,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,f,f+3+4 (or WR 3+4) (second hit only)"
+  },
+  "d_f_1": {
+   "name": "RYUSAN d/f+1",
+   "dmg": 13,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.554,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+1"
+  },
+  "d_f_2_or_ws_2": {
+   "name": "RYUSAN d/f+2 (or WS 2)",
+   "dmg": 14,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+2 (or WS 2)"
+  },
+  "d_f_2_4_or_ws_2_4": {
+   "name": "RYUSAN d/f+2:4 (or WS 2:4)",
+   "dmg": 14,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+2:4 (or WS 2:4)"
+  },
+  "d_f_2_4_3_or_ws_2_4_3": {
+   "name": "RYUSAN d/f+2:4:3 (or WS 2:4:3)",
+   "dmg": 14,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+2:4:3 (or WS 2:4:3)"
+  },
+  "d_f_2_4_3_1_or_ws_2_4_3_1": {
+   "name": "RYUSAN d/f+2:4:3:1 (or WS 2:4:3:1)",
+   "dmg": 14,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+2:4:3:1 (or WS 2:4:3:1)"
+  },
+  "d_f_3": {
+   "name": "RYUSAN d/f+3",
+   "dmg": 15,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+3"
+  },
+  "d_f_3_2": {
+   "name": "RYUSAN (d/f+3), 2",
+   "dmg": 21,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.618,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "(d/f+3),2"
+  },
+  "d_f_3_3": {
+   "name": "RYUSAN (d/f+3), 3",
+   "dmg": 15,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(d/f+3),3"
+  },
+  "d_f_4": {
+   "name": "RYUSAN d/f+4",
+   "dmg": 19,
+   "startup": 0.417,
+   "active": 0.05,
+   "recovery": 0.602,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+4"
+  },
+  "d_2": {
+   "name": "RYUSAN d+2",
+   "dmg": 17,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+2"
+  },
+  "d_3_4": {
+   "name": "RYUSAN d+3+4",
+   "dmg": 10,
+   "startup": 0.383,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+3+4"
+  },
+  "d_3_4_d_3_4": {
+   "name": "RYUSAN d+3+4:d+3+4",
+   "dmg": 10,
+   "startup": 0.383,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+3+4:d+3+4"
+  },
+  "d_3_4_d_3_4_f": {
+   "name": "RYUSAN d+3+4:d+3+4, F",
+   "dmg": 10,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "d+3+4:d+3+4,F"
+  },
+  "d_3_4_d_3_4_f_3_4": {
+   "name": "RYUSAN d+3+4:d+3+4, F, 3+4",
+   "dmg": 10,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "d+3+4:d+3+4,F,3+4"
+  },
+  "d_b_3_4": {
+   "name": "RYUSAN d/b+3~4",
+   "dmg": 17,
+   "startup": 0.25,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "low, low",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+3~4"
+  },
+  "d_b_4": {
+   "name": "RYUSAN d/b+4",
+   "dmg": 15,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+4"
+  },
+  "d_b_4_4": {
+   "name": "RYUSAN (d/b+4), 4",
+   "dmg": 15,
+   "startup": 0.583,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(d/b+4),4"
+  },
+  "d_b_1_2": {
+   "name": "RYUSAN d/b+1+2",
+   "dmg": 20,
+   "startup": 0.417,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b+1+2"
+  },
+  "b_1": {
+   "name": "RYUSAN b+1",
+   "dmg": 20,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+1"
+  },
+  "b_2": {
+   "name": "RYUSAN b+2",
+   "dmg": 20,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+2"
+  },
+  "b_3": {
+   "name": "RYUSAN b+3",
+   "dmg": 15,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+3"
+  },
+  "b_4": {
+   "name": "RYUSAN b+4",
+   "dmg": 17,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+4"
+  },
+  "fc_1": {
+   "name": "RYUSAN FC 1",
+   "dmg": 5,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.49,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "FC 1"
+  },
+  "fc_2": {
+   "name": "RYUSAN FC 2",
+   "dmg": 8,
+   "startup": 0.183,
+   "active": 0.05,
+   "recovery": 0.514,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "FC 2"
+  },
+  "fc_3": {
+   "name": "RYUSAN FC 3",
+   "dmg": 12,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.546,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "FC 3"
+  },
+  "fc_4": {
+   "name": "RYUSAN FC 4",
+   "dmg": 10,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "FC 4"
+  },
+  "fc_d_f_1": {
+   "name": "RYUSAN FC d/f+1",
+   "dmg": 15,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "FC d/f+1"
+  },
+  "fc_d_f_2": {
+   "name": "RYUSAN FC d/f+2",
+   "dmg": 15,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "FC d/f+2"
+  },
+  "fc_d_f_4": {
+   "name": "RYUSAN FC d/f+4",
+   "dmg": 24,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.642,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "FC d/f+4"
+  },
+  "wr_f_f_f_full_screen": {
+   "name": "RYUSAN WR f, f, F (Full Screen)",
+   "dmg": 30,
+   "startup": 0.133,
+   "active": 0.05,
+   "recovery": 0.69,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WR f,f,F (Full Screen)"
+  },
+  "wr_f_f_f_full_screen_on_grounded_opponen": {
+   "name": "RYUSAN WR f, f, F (Full Screen) (On Grounded Opponent)",
+   "dmg": 8,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.514,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "WR f,f,F (Full Screen) (On Grounded Opponent)"
+  },
+  "wr_4": {
+   "name": "RYUSAN WR 4",
+   "dmg": 17,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "WR 4"
+  },
+  "wr_1_2": {
+   "name": "RYUSAN WR 1+2",
+   "dmg": 24,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.642,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WR 1+2"
+  },
+  "ws_1": {
+   "name": "RYUSAN WS 1",
+   "dmg": 10,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "WS 1"
+  },
+  "ws_1_4": {
+   "name": "RYUSAN WS (1), 4",
+   "dmg": 10,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "WS (1),4"
+  },
+  "ws_2": {
+   "name": "RYUSAN WS 2",
+   "dmg": 20,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS 2"
+  },
+  "ws_3": {
+   "name": "RYUSAN WS 3",
+   "dmg": 25,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.65,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS 3"
+  },
+  "ws_4": {
+   "name": "RYUSAN WS 4",
+   "dmg": 15,
+   "startup": 0.183,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "WS 4"
+  },
+  "f_3_1_2_1_2_3_2_4_3_1": {
+   "name": "RYUSAN f+3, 1, 2, 1+2, 3, 2:4, 3, 1",
+   "dmg": 82,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 1.106,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+3,1,2,1+2,3,2:4,3,1"
+  },
+  "face_up_feet_towards_3_or_after_rolling_": {
+   "name": "RYUSAN Face Up, Feet Towards+3 or (After Rolling Forward)",
+   "dmg": 10,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "Face Up,Feet Towards+3 or (After Rolling Forward)"
+  },
+  "face_up_feet_towards_4_or_after_rolling_": {
+   "name": "RYUSAN Face Up, Feet Towards+4 or (After Rolling Forward)",
+   "dmg": 18,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.594,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "Face Up,Feet Towards+4 or (After Rolling Forward)"
+  },
+  "face_up_feet_towards_d_3_or_4": {
+   "name": "RYUSAN Face Up, Feet Towards, d+3 (or 4)",
+   "dmg": 5,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.49,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "Face Up,Feet Towards,d+3 (or 4)"
+  },
+  "face_up_feet_towards_3_4": {
+   "name": "RYUSAN Face Up, Feet Towards+3+4",
+   "dmg": 20,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "Face Up,Feet Towards+3+4"
+  },
+  "face_up_feet_towards_roll_forward_1_2": {
+   "name": "RYUSAN Face Up, Feet Towards, Roll Forward+1+2",
+   "dmg": 15,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "Face Up,Feet Towards,Roll Forward+1+2"
+  },
+  "face_down_feet_away_3": {
+   "name": "RYUSAN Face Down, Feet Away+3",
+   "dmg": 10,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "Face Down,Feet Away+3"
+  },
+  "face_down_feet_away_4_close": {
+   "name": "RYUSAN Face Down, Feet Away+4 (close)",
+   "dmg": 15,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "Face Down,Feet Away+4 (close)"
+  },
+  "face_down_feet_away_4_far": {
+   "name": "RYUSAN Face Down, Feet Away+4 (far)",
+   "dmg": 10,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.53,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "Face Down,Feet Away+4 (far)"
+  },
+  "upon_landing_f": {
+   "name": "RYUSAN (Upon Landing) f",
+   "dmg": 4,
+   "startup": 0.55,
+   "active": 0.05,
+   "recovery": 0.482,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "(Upon Landing) f"
+  },
+  "b_3_4": {
+   "name": "RYUSAN b+3+4",
+   "dmg": 0,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.45,
+   "props": [
+    "strike"
+   ],
+   "input": "b+3+4"
+  },
+  "3_b": {
+   "name": "RYUSAN 3, B",
+   "dmg": 14,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "3,B"
+  },
+  "f_4_b": {
+   "name": "RYUSAN f+4, B",
+   "dmg": 14,
+   "startup": 0.45,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "f+4,B"
+  },
+  "f_4_4_b": {
+   "name": "RYUSAN f+4, 4, B",
+   "dmg": 14,
+   "startup": 0.45,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "f+4,4,B"
+  },
+  "f_3_4_b": {
+   "name": "RYUSAN f+3+4, B",
+   "dmg": 14,
+   "startup": 0.483,
+   "active": 0.05,
+   "recovery": 0.562,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "f+3+4,B"
+  },
+  "b_3_b": {
+   "name": "RYUSAN b+3, B",
+   "dmg": 15,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "b+3,B"
+  },
+  "d_b_3_b": {
+   "name": "RYUSAN d/b+3, B",
+   "dmg": 17,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "d/b+3,B"
+  },
+  "ss_4": {
+   "name": "RYUSAN SS 4",
+   "dmg": 17,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "SS 4"
+  },
+  "bt_1": {
+   "name": "RYUSAN BT 1",
+   "dmg": 12,
+   "startup": 0.133,
+   "active": 0.05,
+   "recovery": 0.546,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "BT 1"
+  },
+  "bt_2": {
+   "name": "RYUSAN BT 2",
+   "dmg": 17,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "BT 2"
+  },
+  "bt_3": {
+   "name": "RYUSAN BT 3",
+   "dmg": 20,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "BT 3"
+  },
+  "bt_3_3_4": {
+   "name": "RYUSAN BT (3), 3+4",
+   "dmg": 25,
+   "startup": 0.55,
+   "active": 0.05,
+   "recovery": 0.65,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "BT (3),3+4"
+  },
+  "bt_4": {
+   "name": "RYUSAN BT 4",
+   "dmg": 24,
+   "startup": 0.383,
+   "active": 0.05,
+   "recovery": 0.642,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "BT 4"
+  },
+  "bt_3_4": {
+   "name": "RYUSAN BT 3+4",
+   "dmg": 20,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "BT 3+4"
+  },
+  "bt_3_4_4": {
+   "name": "RYUSAN BT (3+4), 4",
+   "dmg": 20,
+   "startup": 0.417,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "BT (3+4),4"
+  },
+  "bt_1_2": {
+   "name": "RYUSAN BT 1+2",
+   "dmg": 7,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.506,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "BT 1+2"
+  },
+  "bt_f_3_4": {
+   "name": "RYUSAN BT f+3+4",
+   "dmg": 0,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.45,
+   "props": [
+    "strike"
+   ],
+   "input": "BT f+3+4"
+  },
+  "bt_f_3_4_3_4": {
+   "name": "RYUSAN BT f+3+4, 3+4",
+   "dmg": 17,
+   "startup": 0.1,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "BT f+3+4,3+4"
+  },
+  "bt_f_3_4_3_4_3_4": {
+   "name": "RYUSAN BT (f+3+4), (3+4), 3+4",
+   "dmg": 30,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.69,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "BT (f+3+4),(3+4),3+4"
+  },
+  "bt_d_4": {
+   "name": "RYUSAN BT d+4",
+   "dmg": 18,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.594,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "BT d+4"
+  },
+  "bt_d_4_4": {
+   "name": "RYUSAN BT (d+4), 4",
+   "dmg": 15,
+   "startup": 0.583,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "BT (d+4),4"
+  },
+  "bt_d_3_4": {
+   "name": "RYUSAN BT d+3+4",
+   "dmg": 20,
+   "startup": 0.383,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "BT d+3+4"
+  },
+  "d_b_3": {
+   "name": "RYUSAN d/b+3",
+   "dmg": 17,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+3"
+  },
+  "ltwist_1": {
+   "name": "RYUSAN LTWIST 1",
+   "dmg": 12,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.546,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "LTWIST 1"
+  },
+  "ltwist_1_2": {
+   "name": "RYUSAN LTWIST (1), 2",
+   "dmg": 12,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.546,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "LTWIST (1),2"
+  },
+  "ltwist_1_2_1": {
+   "name": "RYUSAN LTWIST (1), (2), 1",
+   "dmg": 20,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "LTWIST (1),(2),1"
+  },
+  "ltwist_1_2_2": {
+   "name": "RYUSAN LTWIST (1), (2), 2",
+   "dmg": 20,
+   "startup": 0.483,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "LTWIST (1),(2),2"
+  },
+  "ltwist_1_2_1_2": {
+   "name": "RYUSAN LTWIST (1), (2), 1+2",
+   "dmg": 6,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.498,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "LTWIST (1),(2),1+2"
+  },
+  "ltwist_f_2": {
+   "name": "RYUSAN LTWIST f+2",
+   "dmg": 15,
+   "startup": 0.45,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "LTWIST f+2"
+  },
+  "ltwist_2_1": {
+   "name": "RYUSAN LTWIST (2), 1",
+   "dmg": 20,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "LTWIST (2),1"
+  },
+  "ltwist_2_2": {
+   "name": "RYUSAN LTWIST (2), 2",
+   "dmg": 20,
+   "startup": 0.483,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "LTWIST (2),2"
+  },
+  "ltwist_2_1_2": {
+   "name": "RYUSAN LTWIST (2), 1+2",
+   "dmg": 6,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.498,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "LTWIST (2),1+2"
+  },
+  "ltwist_3": {
+   "name": "RYUSAN LTWIST 3",
+   "dmg": 17,
+   "startup": 0.567,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "LTWIST 3"
+  },
+  "ltwist_4": {
+   "name": "RYUSAN LTWIST 4",
+   "dmg": 21,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.618,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "LTWIST 4"
+  },
+  "ltwist_d_b_4": {
+   "name": "RYUSAN LTWIST:d/b+4",
+   "dmg": 17,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.586,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "LTWIST:d/b+4"
+  },
+  "ltwist_d_b_4_4": {
+   "name": "RYUSAN LTWIST (d/b+4), 4",
+   "dmg": 15,
+   "startup": 0.583,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "LTWIST (d/b+4),4"
+  },
+  "rtwist_d_b_3": {
+   "name": "RYUSAN RTWIST:d/b+3",
+   "dmg": 19,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.602,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "RTWIST:d/b+3"
+  },
+  "f_f_4": {
+   "name": "RYUSAN f, F+4",
+   "dmg": 21,
+   "startup": 0.383,
+   "active": 0.05,
+   "recovery": 0.618,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,F+4"
+  },
+  "sct_4": {
+   "name": "RYUSAN SCT 4",
+   "dmg": 15,
+   "startup": 0.683,
+   "active": 0.05,
+   "recovery": 0.57,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "SCT 4"
+  },
+  "sct_4_4": {
+   "name": "RYUSAN SCT (4), 4",
+   "dmg": 25,
+   "startup": 0.667,
+   "active": 0.05,
+   "recovery": 0.65,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "SCT (4),4"
+  },
+  "sct_3_4": {
+   "name": "RYUSAN SCT 3+4",
+   "dmg": 20,
+   "startup": 0.583,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "SCT 3+4"
+  },
+  "sct_3_4_4": {
+   "name": "RYUSAN SCT 3+4, 4",
+   "dmg": 20,
+   "startup": 0.583,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "SCT 3+4,4"
+  },
+  "sct_d_b_4": {
+   "name": "RYUSAN SCT d/b+4",
+   "dmg": 13,
+   "startup": 0.567,
+   "active": 0.05,
+   "recovery": 0.554,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "SCT d/b+4"
+  },
+  "sct_d_b_4_4": {
+   "name": "RYUSAN SCT d/b+4, 4",
+   "dmg": 13,
+   "startup": 0.567,
+   "active": 0.05,
+   "recovery": 0.554,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "SCT d/b+4,4"
+  },
+  "d_b_1": {
+   "name": "RYUSAN d/b+1",
+   "dmg": 20,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.61,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b+1"
+  },
+  "b_1_2": {
+   "name": "RYUSAN b+1+2",
+   "dmg": 5,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.49,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+1+2"
+  },
+  "during_rage_3_4": {
+   "name": "RYUSAN (During Rage) 3+4",
+   "dmg": 50,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.85,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "(During Rage) 3+4"
+  },
+  "during_rage_3_4_3_3_3_3_3_3": {
+   "name": "RYUSAN (During Rage) 3+4, 3:3:3:3:3:3",
+   "dmg": 65,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.97,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "(During Rage) 3+4,3:3:3:3:3:3"
+  },
+  "during_rage_d_f_3_4_b": {
+   "name": "RYUSAN (During Rage) d/f+3+4, B",
+   "dmg": 12,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.546,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(During Rage) d/f+3+4,B"
+  },
+  "during_rage_d_f_3_4_1_2": {
+   "name": "RYUSAN (During Rage) d/f+3+4:1+2",
+   "dmg": 12,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.546,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "(During Rage) d/f+3+4:1+2"
+  },
+  "during_rage_fc_d_f_3_4_1_2": {
+   "name": "RYUSAN (During Rage) FC d/f+3+4:1+2",
+   "dmg": 12,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.546,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "(During Rage) FC d/f+3+4:1+2"
+  },
+  "u_b_4": {
+   "name": "RYUSAN u/b+4",
+   "dmg": 60,
+   "startup": 1.267,
+   "active": 0.05,
+   "recovery": 0.93,
+   "props": [
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/b+4"
+  },
+  "1_3": {
+   "name": "RYUSAN 1+3",
+   "dmg": 35,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.73,
+   "props": [
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+3"
+  },
+  "2_4": {
+   "name": "RYUSAN 2+4",
+   "dmg": 35,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.73,
+   "props": [
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "2+4"
+  },
+  "f_1_3": {
+   "name": "RYUSAN f+1+3",
+   "dmg": 35,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.73,
+   "props": [
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+1+3"
+  },
+  "f_2_4": {
+   "name": "RYUSAN f+2+4",
+   "dmg": 35,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.73,
+   "props": [
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+2+4"
+  },
+  "d_f_1_2": {
+   "name": "RYUSAN d/f+1+2",
+   "dmg": 0,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.45,
+   "props": [
+    "throw"
+   ],
+   "input": "d/f+1+2"
+  },
+  "1_3_left_side": {
+   "name": "RYUSAN 1+3 (left side)",
+   "dmg": 40,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.77,
+   "props": [
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+3 (left side)"
+  },
+  "1_3_right_side": {
+   "name": "RYUSAN 1+3 (right side)",
+   "dmg": 40,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.77,
+   "props": [
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+3 (right side)"
+  },
+  "1_3_back": {
+   "name": "RYUSAN 1+3 (back)",
+   "dmg": 50,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.85,
+   "props": [
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+3 (back)"
+  },
+  "wr_f_f_f": {
+   "name": "RYUSAN WR,f,f,F",
+   "dmg": 5,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.49,
+   "props": [
+    "throw",
+    "knockdown"
+   ],
+   "input": "WR,f,f,F"
+  },
+  "during_tackle_1_or_2": {
+   "name": "RYUSAN (During Tackle) 1 (or 2)",
+   "dmg": 5,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.49,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "(During Tackle) 1 (or 2)"
+  },
+  "during_tackle_1_2_1_2": {
+   "name": "RYUSAN (During Tackle) 1/2, 1/2",
+   "dmg": 5,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.49,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(During Tackle) 1/2,1/2"
+  },
+  "during_tackle_1_2_1_2_1_2": {
+   "name": "RYUSAN (During Tackle) 1/2, 1/2, 1/2",
+   "dmg": 5,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.49,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(During Tackle) 1/2,1/2,1/2"
+  },
+  "during_tackle_1_2_1_2_1_2_1_2": {
+   "name": "RYUSAN (During Tackle) 1/2, 1/2, 1/2, 1/2",
+   "dmg": 5,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.49,
+   "props": [
+    "string",
+    "knockdown"
+   ],
+   "input": "(During Tackle) 1/2,1/2,1/2,1/2"
+  },
+  "1_2_3": {
+   "name": "RYUSAN 1+2+3",
+   "dmg": 0,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.45,
+   "props": [
+    "strike"
+   ],
+   "input": "1+2+3"
+  },
+  "1_2_4": {
+   "name": "RYUSAN 1+2+4",
+   "dmg": 0,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.45,
+   "props": [
+    "strike"
+   ],
+   "input": "1+2+4"
+  },
+  "qcf_1": {
+   "name": "Vitriol Spit",
+   "dmg": 18,
+   "startup": 0.33,
+   "active": 0.05,
+   "recovery": 0.6,
+   "props": [
+    "special",
+    "knockdown"
+   ],
+   "input": "qcf+1"
+  },
+  "b_2_3": {
+   "name": "Don't Tell Me To Calm Down",
+   "dmg": 25,
+   "startup": 0.42,
+   "active": 0.08,
+   "recovery": 0.7,
+   "props": [
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+2+3"
+  },
+  "sct_b_3_4": {
+   "name": "Acid Rain Dance",
+   "dmg": 28,
+   "startup": 0.3,
+   "active": 0.06,
+   "recovery": 0.6,
+   "props": [
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "SCT,b+3+4"
+  },
+  "hcb_1": {
+   "name": "Jotei's Receipt",
+   "dmg": 40,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.5,
+   "props": [
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "hcb+1"
+  },
+  "d_1_2": {
+   "name": "Meltdown",
+   "dmg": 45,
+   "startup": 0.55,
+   "active": 0.1,
+   "recovery": 0.9,
+   "props": [
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d+1+2"
+  },
+  "r_d_f_3_4": {
+   "name": "Rage Drive",
+   "dmg": 29,
+   "startup": 0.283,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "mid, mid, mid",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "R.d/f+3+4"
+  },
+  "d_f_1_3": {
+   "name": "RYUSAN d/f+1,3",
+   "dmg": 16,
+   "startup": 0.217,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "mid, low",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+1,3"
+  },
+  "u_f_4": {
+   "name": "RYUSAN u/f+4",
+   "dmg": 8,
+   "startup": 0.25,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/f+4"
+  },
+  "bt_d_b_4": {
+   "name": "RYUSAN BT.d/b+4",
+   "dmg": 11,
+   "startup": 0.317,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "low",
+    "special",
+    "knockdown"
+   ],
+   "input": "BT.d/b+4"
+  },
+  "f_1": {
+   "name": "RYUSAN f+1",
+   "dmg": 4,
+   "startup": 0.167,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+1"
+  },
+  "d_1": {
+   "name": "RYUSAN d+1",
+   "dmg": 3,
+   "startup": 0.167,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "special mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+1"
+  },
+  "d_4": {
+   "name": "RYUSAN d+4",
+   "dmg": 4,
+   "startup": 0.217,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "low",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+4"
+  },
+  "d_b_2": {
+   "name": "RYUSAN d/b+2",
+   "dmg": 5,
+   "startup": 0.183,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "special mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+2"
+  },
+  "u_4": {
+   "name": "RYUSAN u+4",
+   "dmg": 9,
+   "startup": 0.25,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u+4"
+  },
+  "ss_1": {
+   "name": "RYUSAN SS.1",
+   "dmg": 4,
+   "startup": 0.167,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "high",
+    "special",
+    "knockdown"
+   ],
+   "input": "SS.1"
+  },
+  "ss_2": {
+   "name": "RYUSAN SS.2",
+   "dmg": 7,
+   "startup": 0.2,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "high",
+    "special",
+    "knockdown"
+   ],
+   "input": "SS.2"
+  },
+  "ss_3": {
+   "name": "RYUSAN SS.3",
+   "dmg": 10,
+   "startup": 0.25,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "mid",
+    "special",
+    "knockdown"
+   ],
+   "input": "SS.3"
+  },
+  "bt_d_3": {
+   "name": "RYUSAN BT.d+3",
+   "dmg": 7,
+   "startup": 0.167,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "low",
+    "special",
+    "knockdown"
+   ],
+   "input": "BT.d+3"
+  },
+  "fc_d_b_1": {
+   "name": "RYUSAN FC.d/b+1",
+   "dmg": 3,
+   "startup": 0.167,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "special mid",
+    "special",
+    "knockdown"
+   ],
+   "input": "FC.d/b+1"
+  },
+  "bt_d_1": {
+   "name": "RYUSAN BT.d+1",
+   "dmg": 6,
+   "startup": 0.167,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "special mid",
+    "special",
+    "knockdown"
+   ],
+   "input": "BT.d+1"
+  },
+  "u_b_1": {
+   "name": "RYUSAN u/b+1",
+   "dmg": 7,
+   "startup": 0.3,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/b+1"
+  }
+ }
+}

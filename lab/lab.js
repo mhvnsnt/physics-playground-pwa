@@ -250,10 +250,27 @@ function frameObject(obj) {
   controls.target.copy(center);
   controls.update();
 }
+/* Per-character physics profiles (content/profiles/<id>.json, authored per
+ * fighter build): fetched when a model becomes current; jiggle/softbody labs
+ * apply the values to their params. Models without a profile keep defaults. */
+function loadProfileFor(entry) {
+  Lab.currentProfile = null;
+  if (!entry || !entry.profile) return;
+  fetch('content/profiles/' + entry.profile + '.json')
+    .then(function (r) { return r.json(); })
+    .then(function (p) {
+      if (ctx.modelEntry !== entry) return;
+      Lab.currentProfile = p;
+      if (Lab.labs.jiggle && Lab.labs.jiggle.applyProfile) Lab.labs.jiggle.applyProfile(p);
+      if (Lab.labs.softbody && Lab.labs.softbody.applyProfile) Lab.labs.softbody.applyProfile(p);
+    })
+    .catch(function () {});
+}
 function setModel(entry, obj) {
   if (ctx.model) scene.remove(ctx.model);
   ctx.model = obj;
   ctx.modelEntry = entry;
+  loadProfileFor(entry);
   restoreModel();
   scene.add(obj);
   frameObject(obj);
@@ -270,6 +287,7 @@ function loadModel(entry, cb) {
   showLoading(true);
   var isFbx = /fbx/i.test(entry.kind || '') || /\.fbx$/i.test(entry.file || '');
   var loader = isFbx ? new THREE.FBXLoader() : new THREE.GLTFLoader();
+  if (!isFbx && window.MeshoptDecoder) { try { loader.setMeshoptDecoder(window.MeshoptDecoder); } catch (e) {} }
   loader.load(
     entry.url || ((entry.base || '') + entry.file),
     function (res) {

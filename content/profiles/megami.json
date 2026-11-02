@@ -1,0 +1,32 @@
+{
+  "id": "megami",
+  "character": "Megami",
+  "tekkenBase": "Jun Kazama",
+  "source": "Defaults derived from the fighter's build (Western Heart ships no numeric physics params for these fighters); scaled per lab-jiggle/lab-softbody parameter meanings.",
+  "jiggle": {
+    "stiffness": 52,
+    "damping": 1.1,
+    "gravity": 1.0,
+    "sizes": {
+      "breast": 1.3,
+      "butt": 1.2,
+      "thigh": 1.1,
+      "belly": 1.0,
+      "hair": 1.0,
+      "tail": 1.0,
+      "skirt": 1.0
+    },
+    "chainsDetectedOnCurrentRig": []
+  },
+  "softbody": {
+    "stiffness": 10,
+    "damping": 0.1,
+    "pressure": 0.75
+  },
+  "ragdoll": {
+    "massScale": 1.05,
+    "friction": 0.6,
+    "restitution": 0.2
+  },
+  "notes": "Balanced-soft profile. No secondary bones on current rig."
+}

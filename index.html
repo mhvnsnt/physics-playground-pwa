@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Western Heart Dev Sandbox</title>
+<title>Physique Lab</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
 <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
@@ -21,7 +21,7 @@
       <ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="#58a6ff" stroke-width="2" transform="rotate(-24 16 16)"/>
       <circle cx="27" cy="10" r="2.4" fill="#f778ba"/>
     </svg>
-    <span class="brand-name">Western Heart Dev Sandbox</span>
+    <span class="brand-name">Physique Lab</span>
   </div>
   <div class="scene-name" id="sceneName">Models</div>
 </header>
@@ -168,10 +168,12 @@
   <!-- ABOUT -->
   <section id="tab-about" class="tab-panel" aria-label="About">
     <div class="about-body">
-      <h1>Western Heart Dev Sandbox</h1>
-      <p>A mobile-first 3D dev sandbox for Western Heart and other games. Inspect
+      <h1>Physique Lab</h1>
+      <p>Physique Lab is a mobile-first 3D character physics sandbox. Inspect
       real rigged models, tune jiggle, soft-body (XPBD), ragdoll (Rapier), face and visemes,
       foot IK, and moveset frame data, and run two-model fights with an AI test harness.
+      Roster includes the Western Heart fighters Pond, Ryusan, Tobi, Menajerii, Megami and
+      Chatur with their real Western Heart movesets and per-character physics profiles.
       Stills and video can be captured from any lab. The older 2D demos and drills are under <b>Archive</b>.</p>
       <h2>Gestures</h2>
       <ul class="gesture-list">
@@ -234,6 +236,7 @@
 <script src="vendor/three/fflate.min.js"></script>
 <script src="vendor/three/FBXLoader.js"></script>
 <script src="vendor/three/GLTFLoader.js"></script>
+<script type="module">import { MeshoptDecoder } from './vendor/three/meshopt_decoder.mjs'; window.MeshoptDecoder = MeshoptDecoder;</script>
 <script src="vendor/three/OrbitControls.js"></script>
 <script src="content/models-data.js"></script>
 <script src="app.js"></script>

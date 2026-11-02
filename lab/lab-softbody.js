@@ -253,6 +253,7 @@ var lab = {
   hint: '<b>Drag the blob</b> to poke &amp; stretch it · <b>drag</b> empty space to orbit · color shows strain (blue calm → magenta stressed).',
 
   enter: function (ctx) {
+    if (window.Lab && Lab.currentProfile) lab.applyProfile(Lab.currentProfile);
     _THREE = ctx.THREE; _ctx = ctx;
     temps(_THREE);
     if (!mesh) buildBlob(_THREE, ctx.scene);
@@ -350,5 +351,12 @@ var lab = {
 };
 
 lab._state = function () { return { engine: params.engine, y: pos ? pos[1] : 0, n: N, finite: pos ? Array.prototype.every.call(pos, isFinite) : true }; };
+lab.applyProfile = function (p) {
+  if (!p || !p.softbody) return;
+  var s = p.softbody;
+  if (typeof s.stiffness === 'number') params.stiffness = s.stiffness;
+  if (typeof s.damping === 'number') params.damping = s.damping;
+  if (typeof s.pressure === 'number') params.pressure = s.pressure;
+};
 Lab.labs.softbody = lab;
 })();

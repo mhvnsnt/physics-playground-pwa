@@ -219,6 +219,7 @@ function selectModel(i) {
     return entry.files[nm] || u;
   });
   if (isGLB && window.THREE.GLTFLoader) { loader = new THREE.GLTFLoader(mgr); }
+  if (isGLB && loader && window.MeshoptDecoder) { try { loader.setMeshoptDecoder(window.MeshoptDecoder); } catch (e) {} }
   else { loader = new THREE.FBXLoader(mgr); }
   loader.load(modelURL,
     function (obj) {

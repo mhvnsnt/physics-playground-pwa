@@ -17,13 +17,14 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'rig', 'moveset', 'fight', 'funnel', 'autonomic'];
+Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'morph', 'rig', 'moveset', 'fight', 'funnel', 'autonomic'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
   fluid: 'Fluids',
   ragdoll: 'Ragdoll',
   face: 'Face / Visemes',
+  morph: 'Morph Studio',
   rig: 'Rig & IK',
   inspect: 'Model Inspector',
   moveset: 'Moveset Viewer',
@@ -170,7 +171,7 @@ var MODELS = ((window.MODELS_DATA && window.MODELS_DATA.models) || []).slice();
 });
 Lab.models = MODELS;
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
-var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, rig: 1, inspect: 1 };
+var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, rig: 1, inspect: 1, morph: 1 };
 
 var ctx = {
   THREE: THREE,
@@ -320,6 +321,169 @@ function importFile(file) {
 }
 Lab.importFile = importFile;
 
+/* ---------- View pack (shared by every lab) ----------
+ * Camera bookmarks (3 slots, session-only), focal/FOV slider, grid /
+ * wireframe / X-ray / clay material overrides, and a Cascadeur-AutoPhysics
+ * style center-of-mass ground marker (green = COM over the feet support
+ * box, red = off balance). EVERY override is reversible and all of them
+ * are reset by exitLab() — leaving a lab or switching models always
+ * restores materials, FOV and grid to defaults. */
+var viewEl = document.getElementById('labView');
+var view = { slots: [null, null, null], saveMode: false, wire: false, xray: false, clay: false, com: false, gridOn: true };
+var matStore = new Map();   // material -> {wireframe, transparent, opacity, depthTest}
+var meshStore = new Map();  // mesh -> original material (clay)
+var clayMat = new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: 0.95, metalness: 0 });
+function storeMat(m) {
+  if (!matStore.has(m)) matStore.set(m, { wireframe: m.wireframe, transparent: m.transparent, opacity: m.opacity, depthTest: m.depthTest });
+}
+function eachModelMat(fn) {
+  if (!ctx.model) return;
+  ctx.model.traverse(function (o) {
+    if (!o.isMesh) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(fn);
+  });
+}
+function applyWire(on) { eachModelMat(function (m) { storeMat(m); m.wireframe = on; m.needsUpdate = true; }); }
+function applyXray(on) {
+  eachModelMat(function (m) {
+    storeMat(m);
+    if (on) { m.transparent = true; m.opacity = 0.35; m.depthTest = false; }
+    else { var s = matStore.get(m); m.transparent = s.transparent; m.opacity = s.opacity; m.depthTest = s.depthTest; }
+    m.needsUpdate = true;
+  });
+}
+function applyClay(on) {
+  if (!ctx.model) return;
+  if (on) {
+    ctx.model.traverse(function (o) { if (o.isMesh && !meshStore.has(o)) { meshStore.set(o, o.material); o.material = clayMat; } });
+  } else {
+    meshStore.forEach(function (m, mesh) { mesh.material = m; });
+    meshStore.clear();
+  }
+}
+function restoreViewMaterials() {
+  meshStore.forEach(function (m, mesh) { mesh.material = m; });
+  meshStore.clear();
+  matStore.forEach(function (s, m) {
+    m.wireframe = s.wireframe; m.transparent = s.transparent; m.opacity = s.opacity; m.depthTest = s.depthTest;
+    m.needsUpdate = true;
+  });
+  matStore.clear();
+}
+/* COM marker */
+var comGroup = new THREE.Group();
+var comDiscMat = new THREE.MeshBasicMaterial({ color: 0x3fb950, transparent: true, opacity: 0.85, depthTest: false });
+var comLineMat = new THREE.LineBasicMaterial({ color: 0x3fb950, transparent: true, opacity: 0.85, depthTest: false });
+var comDisc = new THREE.Mesh(new THREE.CircleGeometry(0.09, 24), comDiscMat);
+comDisc.rotation.x = -Math.PI / 2; comDisc.renderOrder = 12;
+var comLineGeo = new THREE.BufferGeometry();
+comLineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+var comLine = new THREE.Line(comLineGeo, comLineMat);
+comLine.renderOrder = 12; comLine.frustumCulled = false;
+comGroup.add(comDisc); comGroup.add(comLine);
+comGroup.visible = false;
+scene.add(comGroup);
+var comBonesCache = { model: null, bones: [], feet: [] };
+function updateCOM() {
+  if (!view.com || !ctx.model) { comGroup.visible = false; return; }
+  if (comBonesCache.model !== ctx.model) {
+    var bones = [], feet = [];
+    ctx.model.traverse(function (o) {
+      if (!o.isBone) return;
+      bones.push(o);
+      var role = window.RigCore ? RigCore.classify(o.name) : '';
+      if (/Foot$|Toes$/.test(role) || role === 'leftFoot' || role === 'rightFoot') feet.push(o);
+    });
+    comBonesCache = { model: ctx.model, bones: bones, feet: feet };
+  }
+  if (!comBonesCache.bones.length) { comGroup.visible = false; return; }
+  var p = new THREE.Vector3(), com = new THREE.Vector3();
+  comBonesCache.bones.forEach(function (b) { b.getWorldPosition(p); com.add(p); });
+  com.multiplyScalar(1 / comBonesCache.bones.length);
+  var minx = Infinity, maxx = -Infinity, minz = Infinity, maxz = -Infinity;
+  if (comBonesCache.feet.length) {
+    comBonesCache.feet.forEach(function (b) {
+      b.getWorldPosition(p);
+      minx = Math.min(minx, p.x); maxx = Math.max(maxx, p.x);
+      minz = Math.min(minz, p.z); maxz = Math.max(maxz, p.z);
+    });
+  } else {
+    var bb = boxOf(ctx.model); minx = bb.min.x; maxx = bb.max.x; minz = bb.min.z; maxz = bb.max.z;
+  }
+  var inside = com.x >= minx - 0.05 && com.x <= maxx + 0.05 && com.z >= minz - 0.05 && com.z <= maxz + 0.05;
+  var col = inside ? 0x3fb950 : 0xf85149;
+  comDiscMat.color.setHex(col); comLineMat.color.setHex(col);
+  comDisc.position.set(com.x, 0.02, com.z);
+  var lp = comLineGeo.attributes.position.array;
+  lp[0] = com.x; lp[1] = com.y; lp[2] = com.z; lp[3] = com.x; lp[4] = 0.02; lp[5] = com.z;
+  comLineGeo.attributes.position.needsUpdate = true;
+  comGroup.visible = true;
+  view._com = { x: com.x, y: com.y, z: com.z, balanced: inside };
+}
+function saveSlot(i) {
+  view.slots[i] = { pos: camera.position.clone(), tgt: controls.target.clone(), fov: camera.fov };
+  labToast('Camera ' + (i + 1) + ' saved');
+}
+function recallSlot(i) {
+  var s = view.slots[i];
+  if (!s) { labToast('Camera ' + (i + 1) + ' empty — arm Save, then tap a slot'); return; }
+  camera.position.copy(s.pos); controls.target.copy(s.tgt);
+  camera.fov = s.fov; camera.updateProjectionMatrix();
+  controls.update();
+}
+function buildViewUI() {
+  if (!viewEl) return;
+  viewEl.innerHTML = '';
+  var ui = Lab.ui;
+  ui.note(viewEl, 'View — bookmarks: tap slot to recall, keys 1/2/3 (Shift = save)');
+  Lab.ui.slider(viewEl, 'Focal / FOV', 30, 90, 1, camera.fov, function (v) {
+    camera.fov = v; camera.updateProjectionMatrix();
+  });
+  var r1 = ui.row(viewEl);
+  function tog(label, key, fn) {
+    var b = ui.button(r1, label + ': off', function (on, btn) {
+      view[key] = on; fn(on);
+      btn.textContent = label + (on ? ': on' : ': off');
+    }, true);
+    b.setAttribute('aria-pressed', String(!!view[key]));
+    if (view[key]) b.textContent = label + ': on';
+    return b;
+  }
+  tog('Grid', 'gridOn', function (on) { grid.visible = on; });
+  tog('Wireframe', 'wire', function (on) { applyWire(on); });
+  tog('X-ray', 'xray', function (on) { applyXray(on); });
+  tog('Clay', 'clay', function (on) { applyClay(on); });
+  tog('COM marker', 'com', function () {});
+  var r2 = ui.row(viewEl);
+  var sm = ui.button(r2, 'Save cam: off', function (on, b) {
+    view.saveMode = on; b.textContent = on ? 'Save cam: ON — tap a slot' : 'Save cam: off';
+  }, true);
+  sm.setAttribute('aria-pressed', 'false');
+  [0, 1, 2].forEach(function (i) {
+    ui.button(r2, 'Cam ' + (i + 1), function () {
+      if (view.saveMode) { saveSlot(i); view.saveMode = false; sm.setAttribute('aria-pressed', 'false'); sm.textContent = 'Save cam: off'; }
+      else recallSlot(i);
+    });
+  });
+}
+function resetView() {
+  restoreViewMaterials();
+  view.wire = view.xray = view.clay = view.com = false;
+  view.gridOn = true; grid.visible = true;
+  view.saveMode = false;
+  camera.fov = 45; camera.updateProjectionMatrix();
+  comGroup.visible = false;
+  buildViewUI();
+}
+window.addEventListener('keydown', function (e) {
+  if (!panel.classList.contains('is-active') || !activeLabName) return;
+  var tag = document.activeElement && document.activeElement.tagName;
+  if (/INPUT|TEXTAREA|SELECT/.test(tag || '')) return;
+  var i = ['1', '2', '3'].indexOf(e.key);
+  if (i < 0) return;
+  if (e.shiftKey) saveSlot(i); else recallSlot(i);
+});
+
 /* ---------- lab switching ---------- */
 var pickerEl = document.getElementById('labPicker');
 var activeEl = document.getElementById('labActive');
@@ -331,6 +495,7 @@ var activeLab = null, activeLabName = null;
 function exitLab() {
   if (activeLab && activeLab.exit) { try { activeLab.exit(ctx); } catch (e) {} }
   activeLab = null; activeLabName = null;
+  resetView();
   restoreModel();
   if (ctx.model) ctx.model.visible = true;
   controls.enabled = true;
@@ -467,6 +632,7 @@ function animate() {
   if (!isActive()) return;
   var dt = Math.min(clock.getDelta(), 0.05);
   if (activeLab && activeLab.update) { try { activeLab.update(dt); } catch (e) {} }
+  updateCOM();
   controls.update();
   renderer.render(scene, camera);
 }
@@ -474,6 +640,7 @@ function animate() {
 function initLabUI() {
   buildPicker();
   buildModelChips();
+  buildViewUI();
   ctx.setHint('Pick a model, then a lab to begin.');
 }
 /* lab-*.js register after this script; wait for parse completion so the
@@ -495,6 +662,21 @@ window.__labTest = {
   active: function () { return activeLabName; },
   state: function (n) { var l = Lab.labs[n || activeLabName]; return l && l._state ? l._state() : null; },
   selectModel: function (i) { selectModel(i); },
-  model: function () { return ctx.modelEntry && ctx.modelEntry.name; }
+  model: function () { return ctx.modelEntry && ctx.modelEntry.name; },
+  view: function () {
+    return { fov: camera.fov, grid: grid.visible, wire: view.wire, xray: view.xray, clay: view.clay,
+      com: view.com, comState: view._com || null, slots: view.slots.map(function (s) { return !!s; }) };
+  },
+  viewSet: function (patch) {
+    if (!patch) return;
+    if (patch.fov) { camera.fov = patch.fov; camera.updateProjectionMatrix(); }
+    if (patch.grid !== undefined) { view.gridOn = patch.grid; grid.visible = patch.grid; }
+    if (patch.wire !== undefined) { view.wire = patch.wire; applyWire(patch.wire); }
+    if (patch.xray !== undefined) { view.xray = patch.xray; applyXray(patch.xray); }
+    if (patch.clay !== undefined) { view.clay = patch.clay; applyClay(patch.clay); }
+    if (patch.com !== undefined) { view.com = patch.com; updateCOM(); }
+    if (patch.saveSlot !== undefined) saveSlot(patch.saveSlot);
+    if (patch.recallSlot !== undefined) recallSlot(patch.recallSlot);
+  }
 };
 })();

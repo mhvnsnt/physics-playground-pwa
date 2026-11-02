@@ -28,6 +28,12 @@ def parse_args():
     p = argparse.ArgumentParser()
     p.add_argument("--frames", nargs=2, type=int, default=[1, 120])
     p.add_argument("--out", default="funnel_rig.glb")
+    # Top-50 #12: Khronos glTF-Validator gate (tools/blender5/validate_gltf.py).
+    # --validate runs the gate after export; a failed gate fails the bake so
+    # a broken GLB never reaches the PWA silently. --strict also fails on
+    # warnings. Can also be forced with env VALIDATE_GLTF=1.
+    p.add_argument("--validate", action="store_true")
+    p.add_argument("--strict", action="store_true")
     return p.parse_args(argv)
 
 
@@ -70,10 +76,35 @@ def export_glb(path):
     print("bake_and_export: wrote", path)
 
 
+def validate_export(path, strict=False):
+    """Post-export glTF-Validator gate (Top-50 #12). Runs the standalone
+    wrapper as a subprocess so it works from Blender's bundled Python too
+    (the wrapper itself is bpy-free)."""
+    import os
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    wrapper = os.path.join(here, "validate_gltf.py")
+    cmd = [sys.executable, wrapper] + (["--strict"] if strict else []) + [path]
+    print("bake_and_export: validation gate:", " ".join(cmd))
+    rc = subprocess.call(cmd)
+    if rc == 2:
+        print("bake_and_export: WARNING — validator unavailable, gate "
+              "skipped (see validate_gltf.py acquisition steps)")
+    elif rc != 0:
+        raise RuntimeError(
+            "glTF validation FAILED for %s — fix the export before "
+            "shipping it to the PWA" % path)
+    else:
+        print("bake_and_export: validation gate passed for", path)
+
+
 def main():
+    import os
     args = parse_args()
     bake(args)
     export_glb(args.out)
+    if args.validate or os.environ.get("VALIDATE_GLTF") == "1":
+        validate_export(args.out, strict=args.strict)
 
 
 if __name__ == "__main__":

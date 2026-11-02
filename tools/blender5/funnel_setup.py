@@ -152,6 +152,49 @@ def build_aperture_ring(params):
     return ring
 
 
+# ---------------------------------------------------------------------------
+# KHR_physics_rigid_bodies export config (Top-50 #50)
+#
+# The funnel scene's Blender rigid bodies map onto the glTF
+# KHR_physics_rigid_bodies extension via the staged exporter
+# (eoineoineoin/gltf_physics_blender_exporter, GPL-3.0 — staged at
+# ~/workspace/model-intake/top50-assets/tools/gltf_physics_blender_exporter/,
+# install per tools/blender5/TOOLCHAIN.md). With the addon enabled, Blender
+# rigid-body settings export as physics nodes the PWA can translate into
+# Rapier colliders 1:1:
+#
+#   Blender rigid body            KHR_physics_rigid_bodies     PWA / Rapier
+#   --------------------------    -------------------------    ----------------
+#   type PASSIVE                  isTrigger=false, static      fixed body
+#   type ACTIVE                   rigid body, mass             dynamic body
+#   collision shape BOX           implicit shape box           cuboid
+#   collision shape SPHERE        implicit shape sphere        ball
+#   collision shape CAPSULE       implicit shape capsule       capsule
+#   collision shape CYLINDER      implicit shape cylinder      cylinder
+#   friction / restitution        physics material           friction/restitution
+#   collision margin              shape margin                 contact skin
+#
+# Funnel-specific notes: the funnel cloth itself is NOT a rigid body (it is
+# the PWA mass-spring sim, Blender Cloth for bakes only) — do not tag it.
+# The Rod exports as an ACTIVE capsule (kinematic in the PWA: the pointer
+# drives it), the ApertureRing as a PASSIVE cylinder shell, the Floor as a
+# PASSIVE box. Keep `physics_export` enabled below when the addon is
+# installed; without the addon the flag is inert metadata in the .blend.
+PHYSICS_EXPORT = {
+    "extension": "KHR_physics_rigid_bodies",
+    "exporter_addon": "KHR_physics_rigid_bodies (eoineoineoin, GPL-3.0)",
+    "bodies": {
+        "Rod":         {"type": "ACTIVE",  "shape": "CAPSULE",
+                        "pwa_role": "kinematic pointer-driven rod"},
+        "ApertureRing": {"type": "PASSIVE", "shape": "CYLINDER",
+                         "pwa_role": "static ring collider"},
+        "Floor":       {"type": "PASSIVE", "shape": "BOX",
+                        "pwa_role": "fixed ground"},
+    },
+    "note": "Funnel cloth excluded: live mass-spring in the PWA, never a rigid body.",
+}
+
+
 def main():
     args = parse_args()
     params = dict(PARAMS)
@@ -169,6 +212,7 @@ def main():
     bpy.ops.rigidbody.object_add(type="PASSIVE")
     bpy.context.scene.rigidbody_world.time_scale = 1.0
     bpy.context.scene["pwa_funnel_params"] = str(params)
+    bpy.context.scene["pwa_physics_export"] = str(PHYSICS_EXPORT)
     bpy.ops.wm.save_as_mainfile(filepath=args.out)
     print("funnel_setup: saved", args.out)
 

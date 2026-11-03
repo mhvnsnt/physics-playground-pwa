@@ -103,26 +103,28 @@ var drop = $('llDrop'), wrap = $('viewerWrap');
 
 /* ---------- current-model actions ---------- */
 function importRecordToLab(rec, alias, cb) {
-  if (!rec || !window.PhysicsLab || !PhysicsLab.importFile) { if (cb) cb(false); return false; }
+  if (!rec || !window.PhysicsLab || !PhysicsLab.importFile) { if (cb) cb(false, 'lab-unavailable'); return false; }
   var main = rec.files.filter(function (f) { return f.name === rec.main; })[0];
-  if (!main || !/\.glb$/i.test(main.name)) { if (cb) cb(false); return false; }
+  if (!main || !/\.glb$/i.test(main.name)) { if (cb) cb(false, 'unsupported-file'); return false; }
   var name = alias || rec.name;
   var fileName = name + '.glb';
   var f = new File([main.blob], fileName, { type: main.blob.type || 'model/gltf-binary' });
-  var entry = PhysicsLab.importFile(f, { name: name, replace: true, localOnly: true, onLoaded: cb });
+  var entry = PhysicsLab.importFile(f, { name: name, replace: true, localOnly: true, onLoaded: function (ok, obj, modelEntry) { if (cb) cb(!!ok, ok ? 'loaded' : 'load-failed', obj, modelEntry); } });
   return !!entry;
 }
 function importCurrentToLab(alias, cb) {
-  return current ? importRecordToLab(current, alias, cb) : false;
+  if (current) return importRecordToLab(current, alias, cb);
+  if (cb) cb(false, 'no-current');
+  return false;
 }
 function importStoredMatching(pattern, alias, cb) {
   var q = String(pattern || '').toLowerCase();
   return LocalStore.all().then(function (all) {
     var rec = all.filter(function (x) { return String(x.name || '').toLowerCase().indexOf(q) >= 0; })[0];
-    if (!rec) { if (cb) cb(false); return false; }
+    if (!rec) { if (cb) cb(false, 'not-found'); return false; }
     current = rec;
     return importRecordToLab(rec, alias, cb);
-  }).catch(function () { if (cb) cb(false); return false; });
+  }).catch(function () { if (cb) cb(false, 'storage-error'); return false; });
 }
 window.PhysiqueLabLocalModels = {
   currentName: function () { return current && current.name; },

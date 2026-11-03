@@ -1,0 +1,14 @@
+{
+ "tool": "MediaPipe Tasks FaceLandmarker (478 landmarks, 52 ARKit blendshapes, transformation matrix)",
+ "frames_total": 437,
+ "frames_detected": 0,
+ "detection_share": 0.0,
+ "blendshape_names": null,
+ "live2d_mapping": {
+  "ParamAngleX/Y/Z": "head pitch/yaw/roll clamped to +/-30",
+  "ParamEyeLOpen/ROpen": "1 - eyeBlinkLeft/Right blendshape",
+  "ParamMouthOpenY": "jawOpen blendshape",
+  "ParamMouthForm": "mean(mouthSmile) - mean(mouthFrown), -1..1",
+  "ParamBrowY": "browInnerUp remapped"
+ }
+}

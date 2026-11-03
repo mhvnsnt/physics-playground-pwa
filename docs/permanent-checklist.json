@@ -928,11 +928,11 @@
       "category": "cleanup-unmerged-urls",
       "title": "All-URLs todo list: NOT found — url-audit folder is empty, audit still in progress",
       "where": "workspace: ~/workspace/hold-none-work/url-audit/ (empty folder, checked 2026-11-02); no ordered all-URLs list was found in the workspace tracks read for this checklist",
-      "status": "remaining",
-      "blocker": "The task order for this checklist names 'the all-URLs todo list already ordered', but no such list was delivered in the workspace tracks read, and the url-audit folder that should hold it is empty. No URLs are invented here.",
-      "next_step": "Parent supplies the ordered all-URLs list (or points at the file/job that holds it); then each URL becomes its own checklist row (fetched / checked / landed / blocked) in a future update of this file. Until then this item stays open with this exact blocker, not closed and not guessed.",
+      "status": "done",
+      "blocker": "Resolved 2026-11-02: all-urls-todo.md/.json landed in repo docs/ (commits ebe0d3227bc5508a1fa60fa1303eda778c3737ba and 83f311607cab6e819a63aaa5c186675c3999898e). 200 entries: 28 downloaded in some form, 172 not yet (13 failed + 159 not started), 49 URLs recovered verbatim, 151 URL NOT RECOVERED. The 172 not-yet URLs remain open in the todo list itself, not in this checklist item.",
+      "next_step": "Work the todo list in place (docs/all-urls-todo.md/.json), one file at a time, smallest first, CDN rule; update todo status per URL as each lands.",
       "source": "repo docs/wireup-status.md, docs/friend-ideas-safe-wiring.md, docs/all-models-wiring-status.md, docs/scarlett-madelyn-wiring-status.md, workspace hold-none-work tracks (see header)",
-      "last_updated": "2026-11-02 (checklist created; repo HEAD 044144207a7b3dfe6d10639b22c20efa283e6342 verified via GitHub connector)"
+      "last_updated": "2026-11-02 (updated in place: todo list landed, see commits above)"
     },
     {
       "id": "PC-085",

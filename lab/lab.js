@@ -581,7 +581,7 @@ function exitLab() {
 }
 function enterLab(name) {
   var lab = Lab.labs[name];
-  if (!lab) return;
+  if (!lab) return false;
   function go() {
     exitLab();
     activeLab = lab; activeLabName = name;
@@ -590,16 +590,20 @@ function enterLab(name) {
     if (titleEl) titleEl.textContent = lab.title || Lab.titles[name] || name;
     if (controlsEl) {
       controlsEl.innerHTML = '';
-      if (lab.buildControls) { try { lab.buildControls(controlsEl, ctx); } catch (e) {} }
+      if (lab.buildControls) { try { lab.buildControls(controlsEl, ctx); } catch (e) { labToast('Lab controls failed to build'); } }
     }
     if (modelListEl) modelListEl.style.display = MODEL_LABS[name] ? '' : 'none';
     if (ctx.model) ctx.model.visible = !!MODEL_LABS[name];
     ctx.setHint(lab.hint || '');
-    try { lab.enter(ctx); } catch (e) { labToast('Lab failed to start'); }
+    try { lab.enter(ctx); } catch (e) { labToast('Lab failed to start'); return false; }
     fitLab();
+    return true;
   }
-  if (MODEL_LABS[name] && !ctx.model && MODELS.length) ensureModel(MODELS[0], go);
-  else go();
+  if (MODEL_LABS[name] && !ctx.model && MODELS.length) {
+    ensureModel(MODELS[0], function (obj) { if (obj) go(); });
+    return true;
+  }
+  return go();
 }
 if (document.getElementById('labBack')) {
   document.getElementById('labBack').addEventListener('click', exitLab);
@@ -619,6 +623,11 @@ function buildPicker() {
     pickerEl.appendChild(b);
   });
 }
+/* Lazy-loaded Lab modules register after the first picker build. Expose one
+ * canonical refresh hook so both the tab loader and the main-menu world
+ * entry can rebuild the visible list after registration completes. */
+Lab.refreshPicker = buildPicker;
+window.__labPickerRefresh = buildPicker;
 function markModelChips() {
   if (!modelListEl) return;
   Array.prototype.forEach.call(modelListEl.children, function (c, i) {
@@ -652,10 +661,21 @@ function buildModelChips() {
 function selectModel(i) {
   var entry = MODELS[i];
   if (!entry || ctx.modelEntry === entry) return;
+  selectModelByName(entry.name);
+}
+function selectModelByName(name, cb) {
+  var i = MODELS.findIndex(function (m) { return m.name === name; });
+  var entry = MODELS[i];
+  if (!entry) { if (cb) cb(false, null); return false; }
+  if (ctx.modelEntry === entry && ctx.model) { if (cb) cb(true, ctx.model); return true; }
   var labName = activeLabName;
   exitLab();
-  ensureModel(entry, function () { if (labName) enterLab(labName); });
+  ensureModel(entry, function (obj) {
+    if (obj && labName) enterLab(labName);
+    if (cb) cb(!!obj, obj || null);
+  });
   markModelChips();
+  return true;
 }
 
 /* ---------- pointer routing ----------
@@ -735,6 +755,7 @@ window.__labTest = {
   active: function () { return activeLabName; },
   state: function (n) { var l = Lab.labs[n || activeLabName]; return l && l._state ? l._state() : null; },
   selectModel: function (i) { selectModel(i); },
+  selectModelByName: selectModelByName,
   model: function () { return ctx.modelEntry && ctx.modelEntry.name; },
   view: function () {
     return { fov: camera.fov, grid: grid.visible, wire: view.wire, xray: view.xray, clay: view.clay,

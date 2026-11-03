@@ -43,20 +43,39 @@
     isLive: function (c) { return !!c.file; }
   };
   function card(c, pose) {
-    var live = c.file;
-    var body = live
-      ? '<div class="mini-figure mini-' + pose + '" title="Live mini — ' + pose + '"><div class="mini-face"><div class="mini-eye"></div><div class="mini-eye"></div></div><div class="mini-body"></div></div>'
-      : '<div class="mini-missing">?<br><small>No portrait yet<br>model file not on disk</small></div>';
-    var img = live && c.portrait ? '<img src="' + c.portrait + '" alt="' + c.name + ' portrait (fallback, not the live mini)" onerror="this.style.display=\'none\'">' : '';
-    return '<div class="mini-card" data-mini="' + c.id + '">' + img + body +
-      '<strong>' + c.name + '</strong><br><small>' + (live ? 'LIVE mini · ' + pose : 'NOT PLAYABLE yet') +
+    // REAL mini = a real GLB rendered in a real canvas by the app/demo loader.
+    // This lab only reserves the canvas element; it never draws a figure.
+    // No file = plain text only. No CSS figure, no ghost, no silhouette.
+    if (!c.file) {
+      // No-lazy-label rule (AGENTS.md 2026-11-03): a no-file card is only a
+      // TEMPORARY status while its download is queued/running, with the
+      // exact source URL. URLs below are Jay's original SmutBase links,
+      // recovered verbatim — never guessed. Queue: Daldri first (smallest),
+      // then Kasumi, Melanie, Chun-li Summer, Conduit, Qhala last.
+      var QUEUE = {
+        qhala: 'https://smutba.se/project/4c7cfba9-6c9e-47ac-a450-8bd7cda0a52e/',
+        daldri: 'https://smutba.se/project/4c4e873f-ffe1-4322-bd23-b671b06ac848/',
+        conduit: 'https://smutba.se/project/a575b642-a674-4afe-936b-e2cba9fdc7d7/',
+        melanie: 'https://smutba.se/project/53d11e6b-83c5-4113-a923-3caed1ff571b/',
+        kasumi: 'https://smutba.se/project/f608229b-c1c6-4ee5-bfdd-1181774fd04e/',
+        chunli: 'https://smutba.se/project/dbcad576-a02a-4573-ae7e-6ae8558d6c80/'
+      };
+      var q = QUEUE[c.id] || '';
+      return '<div class="mini-card mini-no-model" data-mini="' + c.id + '">' +
+        '<strong>' + c.name + '</strong><br><small>No model yet — download queued<br>' +
+        (q ? 'Source: ' + q + '<br>' : '') +
+        'Next: live-browser download, one file at a time, Daldri first</small></div>';
+    }
+    return '<div class="mini-card" data-mini="' + c.id + '">' +
+      '<canvas class="mini-canvas" data-mini-canvas="' + c.id + '" width="180" height="220" aria-label="Live 3D mini of ' + c.name + ' — loads from its GLB file"></canvas>' +
+      '<strong>' + c.name + '</strong><br><small>LIVE 3D mini · ' + pose +
       '<br>Clip: ' + window.PhysiqueLiveMinis.clipLabel(c) + '</small></div>';
   }
   function build(el) {
     var pose = 'idle';
     el.innerHTML = '<p>Tap a mini to select that character in the main viewer. ' +
       'Minis move: breath, sway, blink, gaze. T-pose is only the first showcase — after that, motion only. ' +
-      'Static portraits below are fallbacks, NOT the mini itself; a live mini needs its GLB loaded from this device.</p>' +
+      'There are NO portrait fallbacks in this grid and NO drawn figures. A live mini is a real GLB in a real canvas; a character with no file on disk gets plain text only.</p>' +
       '<div class="mini-poses">' + POSES.map(function (p) { return '<button data-pose="' + p.id + '">' + p.label + '</button>'; }).join(' ') + '</div>' +
       '<div class="mini-grid">' + ROSTER.map(function (c) { return card(c, pose); }).join('') + '</div>' +
       '<details><summary>Technical detail (collapsed by default)</summary><p>Mini loop: breath 14–18/min, blink every 3–6 s (~150 ms), ' +

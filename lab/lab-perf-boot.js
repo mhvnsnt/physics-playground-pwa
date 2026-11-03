@@ -16,7 +16,8 @@
 
   /* ---------- 1. Readable error panel, never a black screen ---------- */
   var errorBox = null;
-  function showError(title, detail) {
+  var errorRetryAction = null;
+  function showError(title, detail, retryAction) {
     if (!errorBox) {
       errorBox = document.createElement('div');
       errorBox.id = 'plError';
@@ -26,7 +27,16 @@
         '<button type="button" class="pl-error-retry">Retry</button> ' +
         '<button type="button" class="pl-error-dismiss">Dismiss</button></div>';
       errorBox.querySelector('.pl-error-retry').addEventListener('click', function () {
-        window.location.reload();
+        if (errorRetryAction) {
+          var retry = errorRetryAction;
+          errorRetryAction = null;
+          errorBox.classList.add('is-hidden');
+          Promise.resolve().then(retry).catch(function (e) {
+            showError('Retry failed', String(e && e.message || e));
+          });
+        } else {
+          window.location.reload();
+        }
       });
       errorBox.querySelector('.pl-error-dismiss').addEventListener('click', function () {
         errorBox.classList.add('is-hidden');
@@ -35,6 +45,7 @@
     }
     errorBox.querySelector('h2').textContent = title;
     errorBox.querySelector('.pl-error-detail').textContent = detail || '';
+    errorRetryAction = (typeof retryAction === 'function') ? retryAction : null;
     errorBox.classList.remove('is-hidden');
   }
   window.addEventListener('error', function (e) {
@@ -98,11 +109,13 @@
       'lab/lab-live-minis.js', 'lab/lab-all-menus.js', 'lab/lab-livemenu.js']
   };
   var loadedGroups = {};
+  var loadedScripts = {};
   function loadScript(src) {
+    if (loadedScripts[src]) return Promise.resolve();
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
       s.src = src;
-      s.onload = resolve;
+      s.onload = function () { loadedScripts[src] = true; resolve(); };
       s.onerror = function () { reject(new Error('Could not load ' + src)); };
       document.body.appendChild(s);
     });
@@ -112,13 +125,22 @@
     var list = GROUPS[name] || [];
     var p = list.reduce(function (chain, src) {
       return chain.then(function () { return loadScript(src); });
-    }, Promise.resolve());
+    }, Promise.resolve()).then(function () {
+      // Lazy-loaded lab scripts register after lab.js has built its first
+      // picker. Refresh only after the entire ordered group is registered.
+      if (window.__refreshLabPicker) window.__refreshLabPicker();
+      return { ok: true, name: name };
+    });
     loadedGroups[name] = p;
-    p.catch(function (e) { showError('A feature failed to load', e.message); });
+    p.catch(function (e) {
+      delete loadedGroups[name];
+      showError('A feature failed to load', e.message, function () { return loadGroup(name); });
+    });
     return p;
   }
   window.PerfLoad = {
     loadGroup: loadGroup, loadScript: loadScript, groups: GROUPS,
+    retryGroup: function (name) { delete loadedGroups[name]; return loadGroup(name); },
     loaded: function () { return Object.keys(loadedGroups); }
   };
 

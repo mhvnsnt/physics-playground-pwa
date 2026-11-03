@@ -113,29 +113,58 @@
   function loadSelected() {
     var f = state.selected;
     if (!f.servedName) {
-      /* Device-only: go to the real Models screen and point at the
-       * device-load buttons. Never pretend a served file exists. */
+      /* Device-only models remain private and are never presented as served. */
       dismissToApp(); goTab('tab-models');
       setTimeout(function () {
         var ll = document.getElementById('localLoad');
         if (ll) ll.scrollIntoView({ block: 'nearest' });
         statusCard(f.name + ' — load from this device',
-          f.name + ' is not served by the app. Her file stays on your device and is never uploaded. Tap "Open files" and pick her file, then she will appear in the Models list.',
+          f.name + ' is not in the public model catalog. Her file stays on this device and is never uploaded. Pick the file, then select a served character to enter Live World v6.',
           [{ label: 'Open files', fn: function () { var b = document.getElementById('llFiles'); if (b) b.click(); } },
            { label: 'Back to menu', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); show('menu'); } }]);
       }, 150);
       return;
     }
-    /* Served: click the real row, then watch for a failed load. */
-    dismissToApp(); goTab('tab-models');
-    var tries = 0;
-    (function tick() {
-      if (clickModelChip(f.servedName)) { watchLoad(f); return; }
-      if (++tries < 40) setTimeout(tick, 250);
-      else statusCard('Could not open ' + f.name,
-        'Her row did not appear in the Models list. Tap Retry to try again, or load her file from this device.',
+    if (!window.PhysiqueLabGameFlow) {
+      statusCard('Game startup is unavailable',
+        'The gameplay flow module did not load. Retry after checking your connection.',
         [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); loadSelected(); } }]);
-    })();
+      return;
+    }
+    var playButton = document.getElementById('pl2-s-play');
+    if (playButton) playButton.disabled = true;
+    window.PhysiqueLabGameFlow.prepareCharacter(f).then(function () {
+      if (playButton) playButton.disabled = false;
+      var hn = document.getElementById('pl2-hud-name'); if (hn) hn.textContent = f.name;
+      var hi = document.getElementById('pl2-hud-initials'); if (hi) hi.textContent = initials(f.name);
+      var hs = document.getElementById('pl2-hud-status');
+      if (hs) hs.textContent = f.name + ' is loaded in the Lab runtime. Open the world when ready.';
+      show('hud');
+    }).catch(function (err) {
+      if (playButton) playButton.disabled = false;
+      statusCard('Could not prepare ' + f.name,
+        String(err && err.message || err) + ' Nothing is marked ready until the model is loaded. Tap Retry to try again.',
+        [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); loadSelected(); } }]);
+    });
+  }
+  function openLabWorld() {
+    var f = state.selected;
+    if (!window.PhysiqueLabGameFlow) {
+      statusCard('Game startup is unavailable', 'The gameplay flow module did not load. Retry after checking your connection.',
+        [{ label: 'Retry', fn: openLabWorld }]);
+      return;
+    }
+    var b = document.getElementById('pl2-hud-openworld');
+    if (b) { b.disabled = true; b.textContent = 'Opening Live World v6…'; }
+    window.PhysiqueLabGameFlow.openWorld(f).then(function () {
+      if (b) { b.disabled = false; b.textContent = 'Open Lab world'; }
+      dismissToApp();
+    }).catch(function (err) {
+      if (b) { b.disabled = false; b.textContent = 'Open Lab world'; }
+      statusCard('Live World v6 did not become ready',
+        String(err && err.message || err) + ' The world is not being reported as playable. Tap Retry to try again.',
+        [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }]);
+    });
   }
   function watchLoad(f) {
     var seen = 0;
@@ -179,7 +208,7 @@
     if (window.__boot && window.__boot.hideAll) { try { window.__boot.hideAll(); } catch (e) {} }
     var root = document.createElement('div'); root.id = 'pl2-root';
     root.innerHTML =
-      '<div id="pl2-screen-boot" class="pl2-screen pl2-boot"><div class="pl2-boot-text"><h1>PHYSIQUE LAB</h1><p>Private 3D physics sandbox</p><button class="pl2-bigbtn" id="pl2-boot-start" type="button">' + ICON.play + ' Tap to start</button><button class="pl2-menubtn" id="pl2-boot-app" type="button">Go to the app (no menu)</button></div></div>' +
+      '<div id="pl2-screen-boot" class="pl2-screen pl2-boot"><div class="pl2-boot-text"><h1>PHYSIQUE LAB</h1><p>Private 3D physics sandbox</p><button class="pl2-bigbtn" id="pl2-boot-start" type="button">' + ICON.play + ' Tap to start</button><button class="pl2-menubtn" id="pl2-boot-app" type="button">Open main menu</button></div></div>' +
       '<div id="pl2-screen-menu" class="pl2-screen is-hidden"><div class="pl2-menu-col"><h1>Main menu</h1>' +
       '<button class="pl2-menubtn" id="pl2-m-play" type="button">' + ICON.play + ' Play</button>' +
       '<button class="pl2-menubtn" id="pl2-m-select" type="button">' + ICON.person + ' Character Select</button>' +
@@ -194,7 +223,7 @@
       '<button type="button" data-nav="collection">' + ICON.grid + ' Collection</button>' +
       '<button type="button" data-nav="settings">' + ICON.gear + ' Settings</button></nav></div>' +
       '<div id="pl2-screen-select" class="pl2-screen is-hidden"><h1>Character Select</h1><div class="pl2-select-head"><div class="pl2-avatar pl2-avatar-lg" id="pl2-select-hero-initials">KI</div><div><div id="pl2-select-hero-name">Kiriko (original)</div><div id="pl2-select-hero-status">Load from this device · SultryRenders</div></div></div><button class="pl2-bigbtn" id="pl2-s-play" type="button">' + ICON.play + ' Play this character</button> <button class="pl2-menubtn" id="pl2-s-back" type="button">Back to menu</button><div id="pl2-select-list" class="pl2-grid"></div></div>' +
-      '<div id="pl2-screen-hud" class="pl2-screen is-hidden"><div class="pl2-hudtop"><div class="pl2-avatar" id="pl2-hud-initials">KI</div><div class="pl2-hudbars"><b id="pl2-hud-name">Kiriko (original)</b><div class="pl2-bar"><i style="width:100%"></i></div><div class="pl2-bar pl2-bar2"><i style="width:82%"></i></div></div><button class="pl2-iconbtn" id="pl2-hud-pause" type="button" aria-label="Pause">' + ICON.pause + '</button></div><p class="pl2-hint">1 finger rotate · 2 fingers pinch zoom</p><p class="pl2-hint">Play loads the picked character in the Models screen. If nothing loads, the status card explains why.</p><button class="pl2-menubtn" id="pl2-hud-play" type="button">' + ICON.play + ' Load this character now</button><button class="pl2-menubtn" id="pl2-hud-menu" type="button">' + ICON.home + ' Main menu</button></div>' +
+      '<div id="pl2-screen-hud" class="pl2-screen is-hidden"><div class="pl2-hudtop"><div class="pl2-avatar" id="pl2-hud-initials">QH</div><div class="pl2-hudbars"><b id="pl2-hud-name">Qhala</b><div class="pl2-bar"><i style="width:100%"></i></div><div class="pl2-bar pl2-bar2"><i style="width:82%"></i></div></div><button class="pl2-iconbtn" id="pl2-hud-pause" type="button" aria-label="Pause">' + ICON.pause + '</button></div><p class="pl2-hint" id="pl2-hud-status">Character is loaded and ready.</p><button class="pl2-bigbtn" id="pl2-hud-openworld" type="button">' + ICON.play + ' Open Lab world</button><button class="pl2-menubtn" id="pl2-hud-menu" type="button">' + ICON.home + ' Main menu</button></div>' +
       '<div id="pl2-screen-settings" class="pl2-screen is-hidden"><h1>Settings</h1><label class="pl2-row">Quality <select id="pl2-set-quality"><option>Low</option><option selected>Medium</option><option>High</option><option>Epic</option></select></label><label class="pl2-row"><input type="checkbox" checked> Sound on</label><label class="pl2-row"><input type="checkbox" checked> Touch hints on</label><button class="pl2-menubtn" id="pl2-set-update" type="button">Check for app update</button><p class="pl2-hint" id="pl2-set-update-note"></p><button class="pl2-bigbtn" id="pl2-set-back" type="button">Save &amp; back</button></div>' +
       '<div id="pl2-screen-saves" class="pl2-screen is-hidden"><h1>Save / Load</h1><p class="pl2-row">No saves yet in this demo. Play, then save here.</p><button class="pl2-bigbtn" id="pl2-save-back" type="button">Back</button></div>' +
       '<div id="pl2-screen-pause" class="pl2-screen is-hidden"><h1>Paused</h1><button class="pl2-bigbtn" id="pl2-p-resume" type="button">' + ICON.play + ' Resume</button><button class="pl2-menubtn" id="pl2-p-menu" type="button">' + ICON.home + ' Main menu</button><button class="pl2-menubtn" id="pl2-p-boot" type="button">Boot screen</button></div>';
@@ -206,7 +235,7 @@
     style.textContent = '#pl2-root{position:fixed;inset:0;z-index:9999;background:#e8eef6;color:#16202e;font-family:system-ui,sans-serif;overflow:auto}.pl2-screen{position:relative;min-height:100%;padding:20px;box-sizing:border-box}.pl2-screen.is-hidden{display:none}.pl2-boot-text,.pl2-menu-col{position:relative;z-index:2;padding-top:30vh}.pl2-boot-text h1,.pl2-menu-col h1,.pl2-screen h1{font-size:34px;letter-spacing:2px;color:#16202e}.pl2-bigbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0;padding:16px 28px;font-size:19px;font-weight:700;color:#fff;background:#2f7fe0;border:2px solid #2f7fe0;border-radius:16px;cursor:pointer}.pl2-bigbtn svg,.pl2-menubtn svg,.pl2-bottomnav svg,.pl2-iconbtn svg{width:22px;height:22px;flex-shrink:0}.pl2-menubtn{display:flex;align-items:center;gap:10px;width:100%;max-width:420px;margin:10px 0;padding:15px 18px;font-size:18px;color:#16202e;background:#ffffff;border:1.5px solid #2f7fe0;border-radius:14px;text-align:left;cursor:pointer}.pl2-bottomnav{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-around;gap:2px;padding:12px 4px;background:#ffffff;border-top:1px solid #c7d3e2;font-size:11px;box-sizing:border-box}.pl2-bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:#16202e;font-size:11px;cursor:pointer;padding:6px 4px}.pl2-select-head{display:flex;gap:12px;align-items:center}.pl2-avatar{width:56px;height:56px;border-radius:50%;background:#2f7fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}.pl2-avatar-lg{width:84px;height:84px;font-size:26px}.pl2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pl2-card{background:#ffffff;border:1.5px solid #c7d3e2;border-radius:14px;overflow:hidden;color:#16202e;text-align:left;padding:12px;cursor:pointer}.pl2-card-name{display:block;font-weight:700;padding:8px 0 0}.pl2-card-status{display:block;font-size:12px;color:#4a5a6e;padding:2px 0 0}.pl2-hudtop{display:flex;gap:12px;align-items:center;background:#ffffff;border:1px solid #c7d3e2;border-radius:14px;padding:10px}.pl2-hudbars{flex:1}.pl2-bar{height:12px;background:#dbe3ec;border-radius:8px;overflow:hidden;margin:5px 0}.pl2-bar i{display:block;height:100%;background:#22c55e}.pl2-bar2 i{background:#f59e0b}.pl2-iconbtn{display:inline-flex;background:#ffffff;color:#16202e;border:1px solid #c7d3e2;border-radius:12px;padding:10px 14px;cursor:pointer}.pl2-row{display:block;margin:14px 0;font-size:18px}.pl2-hint{color:#4a5a6e}#pl2-status{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(232,238,246,.92)}.pl2-status-card{background:#fff;border:2px solid #2f7fe0;border-radius:12px;padding:20px;max-width:420px;color:#16202e}.pl2-status-actions{display:flex;flex-direction:column;gap:8px}.pl2-float-menu{position:fixed;right:14px;bottom:86px;z-index:9998;padding:12px 18px;border-radius:999px;border:0;background:#2f7fe0;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.pl2-float-menu.is-hidden{display:none}.pl2-float-menu svg{width:20px;height:20px}';
     document.head.appendChild(style);
     document.getElementById('pl2-boot-start').onclick = function () { show('menu'); };
-    document.getElementById('pl2-boot-app').onclick = dismissToApp;
+    document.getElementById('pl2-boot-app').onclick = function () { show('menu'); };
     document.getElementById('pl2-m-play').onclick = loadSelected;
     document.getElementById('pl2-m-select').onclick = function () { renderSelect(); show('select'); };
     document.getElementById('pl2-m-studio').onclick = function () { dismissToApp(); goTab('tab-lab'); if (window.PerfLoad) { window.PerfLoad.loadGroup('lab-menus'); window.PerfLoad.loadGroup('physics'); } };
@@ -216,7 +245,7 @@
     document.getElementById('pl2-s-play').onclick = loadSelected;
     document.getElementById('pl2-s-back').onclick = function () { show('menu'); };
     document.getElementById('pl2-hud-pause').onclick = function () { show('pause'); };
-    document.getElementById('pl2-hud-play').onclick = loadSelected;
+    document.getElementById('pl2-hud-openworld').onclick = openLabWorld;
     document.getElementById('pl2-hud-menu').onclick = function () { show('menu'); };
     document.getElementById('pl2-set-back').onclick = function () { show('menu'); };
     document.getElementById('pl2-save-back').onclick = function () { show('menu'); };
@@ -245,7 +274,7 @@
     renderSelect();
     var hash = (location.hash || '').replace('#', '');
     show(['boot', 'menu', 'select', 'hud', 'settings', 'saves', 'pause'].indexOf(hash) >= 0 ? hash : 'boot');
-    window.PhysiqueLabMainMenuV2 = { show: show, dismissToApp: dismissToApp, loadSelected: loadSelected, favorites: FAVORITES };
+    window.PhysiqueLabMainMenuV2 = { show: show, dismissToApp: dismissToApp, loadSelected: loadSelected, openLabWorld: openLabWorld, favorites: FAVORITES };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

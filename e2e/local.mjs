@@ -7,7 +7,15 @@ const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 const r = []; const ok = (n, c, d = '') => { r.push([n, !!c]); console.log((c ? 'PASS' : 'FAIL') + ' | ' + n + ' | ' + d); };
 const head = () => p.evaluate(() => document.getElementById('viewerName').textContent);
+async function enterModelsFromMenu() {
+  await p.waitForSelector('#pl2-boot-start', { timeout: 10000 });
+  await p.click('#pl2-boot-start');
+  await p.waitForSelector('#pl2-screen-menu:not(.is-hidden)', { timeout: 5000 });
+  await p.click('#pl2-m-app');
+  await p.waitForFunction(() => document.querySelector('.tab-btn[data-tab="tab-models"]')?.classList.contains('is-active'), null, { timeout: 10000 });
+}
 await p.goto(base);
+await enterModelsFromMenu();
 await p.waitForFunction(() => /^Scarlett —/.test(document.getElementById('viewerName').textContent), null, { timeout: 120000 }).catch(() => {});
 ok('local loader visible on Models', await p.isVisible('#localLoad'));
 await p.setInputFiles('#llInput', 'examples/quaternius/Monk.fbx');
@@ -19,14 +27,16 @@ const saved = await p.evaluate(() => window.__localModels.store.all().then(a => 
 ok('saved to IndexedDB only', saved.includes('Monk'), JSON.stringify(saved));
 const net = []; p.on('request', q => { if (q.method() !== 'GET') net.push(q.method() + ' ' + q.url()); });
 await p.reload();
+await enterModelsFromMenu();
 await p.waitForSelector('#modelList .is-device', { timeout: 30000 }).catch(() => {});
 ok('device chip restored after reload', await p.isVisible('#modelList .model-chip:has(.is-device):has-text("Monk")'));
 await p.click('#modelList .model-chip:has-text("Monk")');
 await p.waitForFunction(() => /^Monk —/.test(document.getElementById('viewerName').textContent), null, { timeout: 60000 }).catch(() => {});
 ok('reopens from IndexedDB', /^Monk —/.test(await head()), await head());
 await p.click('#llToLab');
-await p.waitForFunction(() => window.PhysicsLab && PhysicsLab.labs && document.querySelector('#tab-lab.is-active'), null, { timeout: 30000 }).catch(() => {});
-await p.click('.lab-pick >> text=Model Inspector').catch(() => {});
+await p.waitForFunction(() => window.PhysicsLab && document.querySelector('#tab-lab.is-active'), null, { timeout: 30000 }).catch(() => {});
+await p.waitForFunction(() => !!document.querySelector('#labPicker [data-lab="inspect"]'), null, { timeout: 60000 });
+await p.click('.lab-pick[data-lab="inspect"]');
 await p.waitForFunction(() => { const s = window.__labTest && window.__labTest.state('inspect'); return s && s.stats && s.stats.clips > 0; }, null, { timeout: 60000 }).catch(() => {});
 ok('Test in Lab opens it in the Inspector', await p.evaluate(() => { const s = window.__labTest.state('inspect'); return !!(s && s.stats.clips > 0); }));
 ok('auto-restore report shown', await p.isVisible('.restore-report'));

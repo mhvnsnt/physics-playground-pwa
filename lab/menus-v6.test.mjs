@@ -78,6 +78,19 @@ check('player pushed out of House 1 obstacle', Math.hypot(V6.world.player.x + 8,
 V6.world.player.x = 0; V6.world.player.z = 3;
 V6.movePlayer(100, 0);
 check('player clamped to ground bounds', V6.world.player.x <= 21);
+// Held input moves continuously, release stops, and Stop always wins.
+V6.world.player.x = 0; V6.world.player.z = 3;
+V6.world.input.x = 1; V6.world.input.z = 0;
+V6.world.tick(0.5);
+const heldX = V6.world.player.x;
+check('held input moves continuously', heldX > 1 && V6.world.player.moving, String(heldX));
+V6.world.input.x = 0; V6.world.input.z = 0;
+V6.world.tick(0.5);
+check('released input stops movement', V6.world.player.x === heldX && !V6.world.player.moving);
+V6.world.stopped = true; V6.world.input.x = 1;
+const stopX = V6.world.player.x; V6.world.tick(0.5);
+check('Stop blocks movement input', V6.world.player.x === stopX && !V6.world.player.moving);
+V6.world.stopped = false; V6.world.input.x = 0;
 // 6. Poke, needs actions, quests.
 check('poke player counts', V6.pokeFigure('player').pokeCount >= 1);
 const qBefore = V6.world.quests[0].complete;
@@ -86,6 +99,8 @@ check('visit quest completes on visiting lots', V6.world.quests[0].complete === 
 check('eat raises hunger', V6.doAction('eat').needs.hunger > 0);
 check('unknown action rejected', V6.doAction('nope').ok === false);
 // 7. Camera modes: god vs first-person distinct, VR never faked, GTA bounce same world.
+check('third-person follow camera is the default', V6.world.cameraMode === 'follow');
+check('follow camera is a real mode', !!V6.CAMERA_MODES.follow && V6.CAMERA_MODES.follow.visibleAvatar === true);
 check('god mode ok', V6.setCameraMode('invisibleGod').ok === true);
 check('first-person ok', V6.setCameraMode('firstPerson').ok === true);
 const vr = V6.setCameraMode('vrFuture');

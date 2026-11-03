@@ -1,0 +1,23 @@
+{
+  "feature": "PL_LifeSim",
+  "mode": "Life-sim",
+  "experience": "EXP_LifeSim",
+  "map": "L_World_Town_v1",
+  "screens": [
+    "S04",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S12"
+  ],
+  "components": [
+    "Clock/schedule/needs (clock-needs.js pattern: 5 needs, critical <25 overrides schedule)",
+    "Smart Objects (bed, shower, kitchen, chair/sofa, stage, desk, mirror, doors; queuing, no two characters on one use point)",
+    "Yarn Spinner dialogue ONLY (not Ink)",
+    "Relationships -100 to +100",
+    "Day summary results (no win/lose)"
+  ],
+  "status": "SPEC ONLY. Life-sim code in PWA is web-lab only so far; Unreal form is this spec."
+}

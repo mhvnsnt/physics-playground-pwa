@@ -1,0 +1,20 @@
+# Config changes to apply in the 5.8 Editor — NOT a full DefaultEngine.ini
+# Keep the 5.3 DefaultEngine.ini values (LyraGameEngine, LyraGameViewportClient,
+# LyraAssetManager, LyraLocalPlayer, LyraSettingsLocal, B_LyraGameInstance,
+# B_LyraGameMode, L_LyraFrontEnd, Iris filters) and change only these:
+
+# 1. Online Services (5.5 deprecation, 5.6 replacement) — VERIFY against the
+#    5.8 Editor log warning text before applying:
+# [/Script/Engine.OnlineEngineInterface]
+# ; bUseOnlineServicesV2=true  <- REMOVE / comment out (deprecated)
+# ClassName=/Script/OnlineSubsystemUtils.OnlineServicesEngineInterfaceImpl
+
+# 2. Mobile (set deliberately for the phone build, do not leave at 5.3 default):
+# DefaultTouchInterface in DefaultInput.ini was None in 5.3.
+# For the mobile build, set a touch interface / virtual joystick config and
+# test it on device — do not assume the PC input config works on touch.
+
+# 3. Target.cs (NOT an .ini change, in Source/):
+# DefaultBuildSettings = BuildSettingsVersion.V7;
+# IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8;
+# in both LyraGameTarget.cs and LyraEditorTarget.cs (names per the 5.8 sample).

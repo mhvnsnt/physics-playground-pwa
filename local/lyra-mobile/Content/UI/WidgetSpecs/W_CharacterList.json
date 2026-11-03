@@ -1,0 +1,15 @@
+{
+  "widget": "W_CharacterList",
+  "screen": "S06 fallback",
+  "lyra_status": "OURS",
+  "type": "ListMenu",
+  "buttons": [
+    "One row per character",
+    "Confirm",
+    "Back"
+  ],
+  "layout_mobile": "Rows >=64dp: name, activity, location, lowest need. Greyed out if model missing.",
+  "returns_to": "Same switch flow as wheel",
+  "notes": "Always available as fallback/accessibility alternative to the wheel.",
+  "status": "SPEC ONLY - not a .uasset, create in Unreal Editor (CommonUI Activatable Widget) from this spec"
+}

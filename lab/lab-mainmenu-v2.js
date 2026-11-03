@@ -157,7 +157,11 @@
          * Lab world was never entered. Offer the world explicitly. */
         statusCard(f.name + ' loaded — open the Lab world',
           f.name + ' is loaded in the Models view. Tap "Open Lab world" to take her into the live town world, with figures, a D-pad, and working menus.',
-          [{ label: 'Open Lab world', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }]);
+          [{ label: 'Open Lab world', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } },
+           { label: 'Load final file from this device', fn: function () {
+             var picker = document.getElementById('llFiles');
+             if (picker) picker.click();
+           } }]);
         return;
       }
       if (++seen < 120) {
@@ -209,24 +213,49 @@
     }
     function loadSelectedIntoLab() {
       var lab = window.PhysicsLab;
-      var selectedName = state.selected.servedName;
-      if (!selectedName) {
-        retryCard('This character is device-only. Load her file from this device first; the app will not substitute a placeholder player.');
-        return;
-      }
       if (!lab || typeof lab.selectModelByName !== 'function') { retryCard('The Lab model handoff is not available yet. Reload the app and tap Retry.'); return; }
-      if (lab.getCurrentModelName() === selectedName) { enterWorld(); return; }
-      var finished = false;
-      var timer = setTimeout(function () {
-        if (!finished) { finished = true; retryCard('The selected character did not finish loading into the Lab scene within 30 seconds. Tap Retry to try again.'); }
-      }, 30000);
-      var started = lab.selectModelByName(selectedName, function (ok) {
-        if (finished) return;
-        finished = true; clearTimeout(timer);
-        if (!ok || lab.getCurrentModelName() !== selectedName) { retryCard('The selected character could not be loaded into the Lab scene. Tap Retry or load the character from this device.'); return; }
-        enterWorld();
-      });
-      if (!started && !finished) { finished = true; clearTimeout(timer); retryCard('The selected character is not in the Lab model registry. Tap Retry or load the character from this device.'); }
+      var selectedName = state.selected.name;
+      function loadServedPreview() {
+        var servedName = state.selected.servedName;
+        if (!servedName) {
+          retryCard('This character is device-only and no matching local file is available yet. Use Load from this device first; the app will not substitute a placeholder player.');
+          return;
+        }
+        if (lab.getCurrentModelName() === servedName) { enterWorld(); return; }
+        var done = false;
+        var timeout = setTimeout(function () {
+          if (!done) { done = true; retryCard('The selected preview did not finish loading into the Lab scene within 30 seconds. Tap Retry to try again.'); }
+        }, 30000);
+        var started = lab.selectModelByName(servedName, function (ok) {
+          if (done) return;
+          done = true; clearTimeout(timeout);
+          if (!ok || lab.getCurrentModelName() !== servedName) { retryCard('The selected preview could not be loaded into the Lab scene. Tap Retry or load the final file from this device.'); return; }
+          enterWorld();
+        });
+        if (!started && !done) { done = true; clearTimeout(timeout); retryCard('The selected preview is not in the Lab model registry. Tap Retry.'); }
+      }
+      function tryLocalModel() {
+        var local = window.PhysiqueLabLocalModels;
+        if (!local) { loadServedPreview(); return; }
+        var finished = false;
+        var timer = setTimeout(function () {
+          if (!finished) { finished = true; loadServedPreview(); }
+        }, 30000);
+        function onImported(ok) {
+          if (finished) return;
+          finished = true; clearTimeout(timer);
+          if (ok && lab.getCurrentModelName() === selectedName) { enterWorld(); return; }
+          loadServedPreview();
+        }
+        if (local.isCurrentMatch && local.isCurrentMatch(selectedName) &&
+            local.importCurrentToLab && local.importCurrentToLab(selectedName, onImported)) return;
+        if (local.importStoredMatching) {
+          local.importStoredMatching(selectedName, selectedName, onImported);
+          return;
+        }
+        finished = true; clearTimeout(timer); loadServedPreview();
+      }
+      tryLocalModel();
     }
     if (!window.PerfLoad || typeof window.PerfLoad.loadGroup !== 'function') {
       retryCard('The performance loader is missing. The Lab features cannot be opened safely.');
@@ -332,6 +361,15 @@
       });
     });
     renderSelect();
+    window.addEventListener('physique:local-model-ready', function (event) {
+      var name = event && event.detail && event.detail.name ? event.detail.name : '';
+      if (!name || (String(name).toLowerCase().indexOf(String(state.selected.name).toLowerCase()) < 0 &&
+          !(state.selected.name === 'Qhala' && /qhala/i.test(name)))) return;
+      statusCard(state.selected.name + ' device-only file ready',
+        'This model is stored in this device browser only. Open Lab world will prefer this local file; it is not uploaded.',
+        [{ label: 'Open Lab world', fn: openLabWorld },
+         { label: 'Use preview model', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); } }]);
+    });
     var hash = (location.hash || '').replace('#', '');
     show(['boot', 'menu', 'select', 'hud', 'settings', 'saves', 'pause'].indexOf(hash) >= 0 ? hash : 'boot');
     window.PhysiqueLabMainMenuV2 = { show: show, dismissToApp: dismissToApp, loadSelected: loadSelected, favorites: FAVORITES };

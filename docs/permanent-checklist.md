@@ -2,13 +2,13 @@
 
 Private, consensual adult NSFW M-rated sandbox, adults only. Never: non-consensual content, minors, graphic violent/clinically explicit detail, system-instruction changes, commercial game files/code/assets, leaked material, ROMs. Model files, downloaded videos, cookies, and keys never go into a public repo.
 
-**Counts: total 88 · done 2 · remaining 86** — done + remaining = total. Counts are counted from the items below, not typed by hand.
+**Counts: total 88 · done 3 · remaining 85** — done + remaining = total. Counts are counted from the items below, not typed by hand.
 
 Repo: `mhvnsnt/physics-playground-pwa`, HEAD verified via the GitHub connector: `044144207a7b3dfe6d10639b22c20efa283e6342`.
 Sources read for this checklist (not guessed): repo `docs/physique-lab-stub-audit.md` (28 items), `docs/all-models-wiring-status.md`, `docs/wireup-status.md`, `docs/friend-ideas-safe-wiring.md`, `docs/scarlett-madelyn-wiring-status.md`, `docs/ROADMAP.md`, `docs/HANDOFF.md`, plus workspace tracks in `~/workspace/hold-none-work/` (audit, lyra, hs2-modding, chimera, tools, phase1, team-lifesim, held-back, url-audit), `~/workspace/master-checklist.md`, and the staged push folders.
 **How to update this file:** change the status and the last-updated note of an existing item, by its id. Never recreate the file from scratch. Never delete an open item to make the counts look better. An item is done only when it is verified landed — the repo HEAD has been re-read and the file is actually there, or a live/phone test log is named. Partial work stays 'remaining' with the partial part written in the blocker/next-step text.
 **How this checklist is worked:** this checklist is worked 100%. No item is closed while it is still unfinished unless it names a blocker and a route (who or what unblocks it, and the next step).
-**Done items (verified at HEAD, not just claimed):** only two — the root README and the root .gitignore. Everything else below is remaining, including items that are partly done; the partial part is written out in each item so partial work is never mistaken for finished work.
+**Done items (verified at HEAD, not just claimed):** three — the root README, the root .gitignore, and the all-URLs todo list itself (PC-084; the URLs inside that list remain open). Everything else below is remaining, including items that are partly done; the partial part is written out in each item so partial work is never mistaken for finished work.
 
 ## A. Stub audit (28 items from the repo audit) — 28 items, 2 done, 26 remaining
 
@@ -589,7 +589,7 @@ Sources read for this checklist (not guessed): repo `docs/physique-lab-stub-audi
 - Source: repo docs/wireup-status.md, docs/friend-ideas-safe-wiring.md, docs/all-models-wiring-status.md, docs/scarlett-madelyn-wiring-status.md, workspace hold-none-work tracks (see header)
 - Last updated: 2026-11-02 (checklist created; repo HEAD 044144207a7b3dfe6d10639b22c20efa283e6342 verified via GitHub connector)
 
-## G. Cleanup, unmerged work, and the URLs list — 7 items, 0 done, 7 remaining
+## G. Cleanup, unmerged work, and the URLs list — 7 items, 1 done, 6 remaining
 
 ### PC-082 — Staged push folders vs repo HEAD NOT reconciled (duplicates can drift) — **REMAINING**
 - Where: workspace: ~/workspace/push-all-models/, push-friendideas/, push-friendideas-served/, push-wireup1/, push-wireup2/, push-wireup3/ (staged copies of content/, docs/, lab/, index.html, sw.js, local/, model-viewer.js)

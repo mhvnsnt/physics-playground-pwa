@@ -133,13 +133,13 @@ window.MODELS_DATA = [
   {
     "name": "Halloween toys (HTST)",
     "kind": "glb",
-    "file": "htst_phone.glb",
+    "file": "htst_variant2_phone.glb",
     "source": "device-only",
     "local": true,
     "deviceOnly": true,
     "license": "As reported in Batch E",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB htst_phone.glb (14179156 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Armature 9 + ball_gag 53 + condom armatures 2+7. Polys: 38146. Moving: NOT DONE — 0-frame action only. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB htst_variant2_phone.glb (14503888 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Armature 9 + ball_gag 53 + condom armatures 2+7. Polys: 38146. Moving: NOT DONE — 0-frame action only. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "Overwatch themed plugs (OWTBP)",

@@ -47,20 +47,29 @@ picker):
 
 ## Wave 2 — characters
 
-The four downloaded SmutBase models (Essi, Poppy, Qhala, O'rn) convert
-from their intake `.blend` originals (which stay in model-intake — never
-deleted) to textured, rigged GLBs under `examples/<name>/` and register
-in `content/models.json` with their license + author and a physics
-profile (spring params shaped like the Jiggle lab's, per each manifest
-entry's `intended_test`). Poppy is labelled truthfully as the BigGreen
-League of Legends fan model she is (CC BY-NC-ND 4.0), not a World of
-Vaira original — see the corrected manifest entry.
+All ten batch-2 models — the original four (Essi, Poppy, Qhala, O'rn)
+plus the six refills (MrSmith, KirillVolkov, Baigo, Lestya, SultryRenders
+Bio Female, Succubus) — converted from their intake `.blend` originals
+(which stay in model-intake — never deleted) with Blender 5.2.3:
+character objects isolated (stage/backdrop junk excluded), deform-only
+rigs where control+deform armature pairs existed, external textures
+collected and packed, shape-key morphs kept, meshopt/KTX2 compression
+under the 20 MB jsDelivr ceiling. They live under `examples/<name>/` and
+register in `content/models.json` with author + license and a physics
+profile in `content/profiles/<name>.json` (spring params in the Jiggle
+lab's shape, per each manifest entry's `intended_test` — the refill six
+carry `body_type` instead, and their profiles follow the audited build).
+Poppy is labelled truthfully as the BigGreen League of Legends fan model
+she is (CC BY-NC-ND 4.0), not a World of Vaira original — see the
+corrected manifest entry.
 
-## Wave 3 — pending other lanes
+## Wave 3 — expansion + hand-pick (pending other lanes)
 
-Six refill models (browser lane) and the owner's hand-picked SmutBase
-project (its own full-treatment lane) join the same structure when their
-lanes land them; they are tracked in
+The owner's 2026-11-02 expansion (+10 more models — females or
+dual-gender only from here on; +20 more props/environments staged into
+`model-intake/batch3/`) and his hand-picked SmutBase project (its own
+full-treatment lane) join this same structure when their lanes land
+them; they are tracked in
 `~/workspace/agent-ops/checkpoints/collection-landing.json`.
 
 ## Regenerating the data files

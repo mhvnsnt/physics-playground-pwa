@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v22';
+const CACHE = 'physics-playground-v23';
 const ASSETS = [
   './',
   'index.html',
@@ -56,6 +56,16 @@ const ASSETS = [
   'content/profiles/menajerii.json',
   'content/profiles/megami.json',
   'content/profiles/chatur.json',
+  'content/profiles/essi.json',
+  'content/profiles/poppy.json',
+  'content/profiles/qhala.json',
+  'content/profiles/orn.json',
+  'content/profiles/mrsmith.json',
+  'content/profiles/kirillvolkov.json',
+  'content/profiles/baigo.json',
+  'content/profiles/lestya.json',
+  'content/profiles/biofemale.json',
+  'content/profiles/succubus.json',
   'manifest.json',
   'vendor/matter-js/matter.min.js',
   'vendor/hammerjs/hammer.min.js',

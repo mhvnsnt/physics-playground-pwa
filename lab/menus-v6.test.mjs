@@ -42,8 +42,13 @@ function check(name, ok, extra = '') { if (ok) pass++; else { fail++; console.lo
 // 1. No emoji anywhere in the file (emoji placeholders are banned).
 check('no emoji in v6 file', !/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(code));
 // 2. Icons present for every window, plus text labels (icon + text, not icon alone).
-check('27 windows', V6.WINDOWS.length === 27, String(V6.WINDOWS.length));
+check('29 windows', V6.WINDOWS.length === 29, String(V6.WINDOWS.length));
 check('every window has icon + kind + pattern + measured', V6.WINDOWS.every((w) => w.icon && w.kind && w.pattern && w.measured && w.layer));
+check('Library, Archive and About are separate windows',
+  ['library', 'archive', 'about'].every((id) => V6.WINDOWS.some((w) => w.id === id)));
+check('Library and Archive have searchable entries',
+  V6.windowContent('library').controls.some((c) => c.type === 'search') &&
+  V6.windowContent('archive').controls.some((c) => c.type === 'search'));
 check('icons dictionary has 20+ icons', Object.keys(V6.ICONS).length >= 20, String(Object.keys(V6.ICONS).length));
 check('icon() returns an svg', V6.icon('play').includes('<svg') && V6.icon('settings').includes('<svg'));
 // 3. Every window has at least one real control (never only a handoff card).
@@ -69,6 +74,8 @@ check('frames increase', V6.world.frameCount === f0 + 2);
 let sawDwell = false;
 for (let i = 0; i < 200; i++) { V6.world.tick(5); if (V6.world.npcs.some((n) => n.state === 'dwell')) { sawDwell = true; break; } }
 check('npcs dwell at lots (schedule)', sawDwell);
+const selected = V6.setPlayerCharacter('Qhala');
+check('selected character is the world player', selected.ok && V6.world.selectedCharacter === 'Qhala' && V6.world.player.name === 'Qhala');
 const p0 = { x: V6.world.player.x, z: V6.world.player.z };
 const mv = V6.movePlayer(1, 0);
 check('player moves', mv.x !== p0.x || mv.z !== p0.z);

@@ -368,7 +368,7 @@
       statusCard(state.selected.name + ' device-only file ready',
         'This model is stored in this device browser only. Open Lab world will prefer this local file; it is not uploaded.',
         [{ label: 'Open Lab world', fn: openLabWorld },
-         { label: 'Use preview model', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); } }]);
+         { label: 'Dismiss', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); } }]);
     });
     var hash = (location.hash || '').replace('#', '');
     show(['boot', 'menu', 'select', 'hud', 'settings', 'saves', 'pause'].indexOf(hash) >= 0 ? hash : 'boot');

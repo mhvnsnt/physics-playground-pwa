@@ -129,3 +129,51 @@ and it does not re-export anything.
   for the exact Pages Settings step). Local route:
   `python3 -m http.server`, then `http://127.0.0.1:8000/`.
 - No GLB/blend/rar/texture/video is pushed via snapshot push.
+
+## Kiriko full-file reference — 2026-11-03, Blender 5.2.0, non-destructive
+
+One full original file, loaded as-is, no regeneration, no re-rig, original
+untouched on disk. Source: Kiriko Blacked .blend + textures folder (28 MB
+blend, 169 MB textures, local only, NOT pushed to the repo).
+
+Measured, not claimed:
+- Opens in Blender 5.2.0, no OOM on this 7.7 GB RAM VM (load + inspect
+  in seconds; a full GLB export of body+hair+brows+lashes took ~37 s).
+- Armatures: Kiriko (Genesis) 246 bones, Kiriko_RIGIFY 624 bones.
+  Rigify drives Genesis via Copy Transforms — pose Genesis bones
+  directly and you read 0.0; pose via Rigify FK controls (see Rigify
+  finished lane, 5/5 pose PASS).
+- Character meshes: Kiriko Mesh 20,516 verts / 20,330 polys, 175 vertex
+  groups, 415 shapekeys; Kiriko Hair Mesh 217,516 verts / 153,025 polys;
+  Kiriko Eyebrowns Mesh 18,680 verts / 8,406 polys, 12 shapekeys;
+  Genesis 8 Eyelashes Mesh 464 verts / 352 polys, 12 shapekeys.
+  Total file: 263,671 verts / 184,364 polys including Rigify widget
+  meshes — do NOT quote that total as the character; the character
+  meshes above are the character.
+- Images: 74 in file, 0 packed, 0 missing on disk (textures folder
+  present beside the .blend). The .blend is textured when loaded
+  directly — this is the perfect original Jay described.
+- Actions: 0. No embedded clip. Movement must come from a retarget,
+  labelled retargeted — never claimed as embedded.
+- Phone copy derived from it (local only, NOT pushed): body+hair+
+  brows+lashes + both armatures, glTF GLB, 140,996,100 bytes,
+  4 meshes, 629 nodes, 1 skin, 624 joints, 29 materials,
+  0 textures / 0 images in the GLB, 0 animations.
+  That 0-texture GLB result is a glTF/Daz-material export gap, NOT
+  a broken download: the .blend loads textured, the GLB export drops
+  the Daz material texture links. Do NOT ship that GLB as "textured".
+  Fix the texture step (pack, bake to Principled BSDF, or keep the
+  .blend as the textured source) — do NOT re-rig the model to fix it.
+- Draco compression export FAILED in Blender 5.2 on this file
+  (exporter error in the Draco scene-encode step, no file produced).
+  Draco is available in Blender's glTF exporter, meshopt library is
+  present, but neither was proven on this file in this job — do NOT
+  claim a compressed phone GLB until one actually exports and parses.
+- Phone-size warning: hair alone is 153,025 polys. A phone copy
+  needs hair decimation / LOD for the phone copy ONLY. The original
+  is never decimated.
+
+Rule restated from this reference: if the original loads like this —
+rig, textures, shapekeys present — DO NOT regenerate it. Link it,
+verify it, derive a phone copy, done. See
+docs/no-regeneration-pipeline.md.

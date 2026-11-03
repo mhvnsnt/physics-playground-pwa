@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v23';
+const CACHE = 'physics-playground-v24';
 const ASSETS = [
   './',
   'index.html',
@@ -41,6 +41,14 @@ const ASSETS = [
   'lab/lab-glbimport.js',
   'lab/lab-biomech.js',
   'lab/lab-original-viewer.js',
+  'lab/lab-mocap.js',
+  'lab/lab-faceparams.js',
+  'lab/lab-showcase.js',
+  'content/mocap/flip.bvh',
+  'content/mocap/events.json',
+  'content/mocap/spring-fit-v1.json',
+  'content/mocap/spring-fit-v2.json',
+  'data/video-study/index.json',
   'content/profiles/laezel.json',
   'content/movesets/index.json',
   'content/movesets/sample-brawler.json',

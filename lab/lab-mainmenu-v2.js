@@ -185,9 +185,9 @@
         [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }]);
     }
     function verifyWorld(attempt) {
-      var tester = window.__labTest;
-      var worldState = tester && tester.state ? tester.state('menusv6') : null;
-      var active = tester && tester.active ? tester.active() : null;
+      var lab = window.PhysicsLab;
+      var worldState = lab && lab.getLabState ? lab.getLabState('menusv6') : null;
+      var active = lab && lab.getActiveLabName ? lab.getActiveLabName() : null;
       var ready = active === 'menusv6' && worldState &&
         worldState.renderState === 'ready' && worldState.frameCount > 0 &&
         worldState.townObjectCount >= 20 && worldState.npcFigureCount >= 1 &&
@@ -199,27 +199,27 @@
       retryCard('The Live World v6 entry point ran, but the town, figures, or selected character did not pass its ready check. Tap Retry; no incomplete world is being reported as playable.');
     }
     function enterWorld() {
-      var tester = window.__labTest;
-      if (!tester || typeof tester.enter !== 'function') { retryCard('The Lab controller did not finish loading. Tap Retry to reload the Lab features.'); return; }
+      var lab = window.PhysicsLab;
+      if (!lab || typeof lab.enterLab !== 'function') { retryCard('The Lab controller did not finish loading. Tap Retry to reload the Lab features.'); return; }
       var menus = window.PhysicsLabMenusV6;
       if (menus && typeof menus.setPlayerCharacter === 'function') menus.setPlayerCharacter(state.selected.name);
-      var entered = tester.enter('menusv6');
-      if (!entered || tester.active() !== 'menusv6') { retryCard('Live World v6 did not register as an enterable Lab. Tap Retry to try again.'); return; }
+      var entered = lab.enterLab('menusv6');
+      if (!entered || lab.getActiveLabName() !== 'menusv6') { retryCard('Live World v6 did not register as an enterable Lab. Tap Retry to try again.'); return; }
       verifyWorld(0);
     }
     function loadSelectedIntoLab() {
-      var tester = window.__labTest;
+      var lab = window.PhysicsLab;
       var selectedName = state.selected.servedName;
-      if (!selectedName || tester.model() === selectedName) { enterWorld(); return; }
-      if (typeof tester.selectModelByName !== 'function') { retryCard('The Lab model handoff is not available yet. Reload the app and tap Retry.'); return; }
+      if (!lab || typeof lab.selectModelByName !== 'function') { retryCard('The Lab model handoff is not available yet. Reload the app and tap Retry.'); return; }
+      if (!selectedName || lab.getCurrentModelName() === selectedName) { enterWorld(); return; }
       var finished = false;
       var timer = setTimeout(function () {
         if (!finished) { finished = true; retryCard('The selected character did not finish loading into the Lab scene within 30 seconds. Tap Retry to try again.'); }
       }, 30000);
-      var started = tester.selectModelByName(selectedName, function (ok) {
+      var started = lab.selectModelByName(selectedName, function (ok) {
         if (finished) return;
         finished = true; clearTimeout(timer);
-        if (!ok || tester.model() !== selectedName) { retryCard('The selected character could not be loaded into the Lab scene. Tap Retry or load the character from this device.'); return; }
+        if (!ok || lab.getCurrentModelName() !== selectedName) { retryCard('The selected character could not be loaded into the Lab scene. Tap Retry or load the character from this device.'); return; }
         enterWorld();
       });
       if (!started && !finished) { finished = true; clearTimeout(timer); retryCard('The selected character is not in the Lab model registry. Tap Retry or load the character from this device.'); }

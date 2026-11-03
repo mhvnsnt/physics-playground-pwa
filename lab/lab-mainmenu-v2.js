@@ -183,10 +183,11 @@
     if (!goTab('tab-lab')) { retryCard('The Lab tab is missing from the app shell.'); return; }
     dismissToApp();
 
-    function retryCard(message) {
+    function retryCard(message, extraActions) {
+      var actions = [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }];
+      (extraActions || []).forEach(function (action) { actions.push(action); });
       statusCard('Lab world is not ready',
-        message || 'The world did not finish loading. Tap Retry to try again.',
-        [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }]);
+        message || 'The world did not finish loading. Tap Retry to try again.', actions);
     }
     function verifyWorld(attempt) {
       var lab = window.PhysicsLab;
@@ -196,8 +197,8 @@
         worldState.renderState === 'ready' && worldState.frameCount > 0 &&
         worldState.townObjectCount >= 20 && worldState.npcFigureCount >= 1 &&
         worldState.figureCount >= 2 &&
-        (!state.selected.servedName || (worldState.playerModelName === state.selected.servedName &&
-          worldState.playerModelAttached && worldState.playerModelMeshes > 0 && worldState.playerModelBones > 0));
+        worldState.playerModelName === state.selected.name && worldState.playerModelAttached &&
+        worldState.playerModelMeshes > 0 && worldState.playerModelBones > 0;
       if (ready) return;
       if (attempt < 20) { setTimeout(function () { verifyWorld(attempt + 1); }, 100); return; }
       retryCard('The Live World v6 entry point ran, but the town, figures, or selected character did not pass its ready check. Tap Retry; no incomplete world is being reported as playable.');
@@ -239,16 +240,30 @@
         if (!local) { loadServedPreview(); return; }
         var finished = false;
         var timer = setTimeout(function () {
-          if (!finished) { finished = true; loadServedPreview(); }
+          if (!finished) {
+            finished = true;
+            retryCard('The device-only character file has not finished loading into the Lab. No preview or placeholder has been substituted. Tap Retry to try again.');
+          }
         }, 30000);
-        function onImported(ok) {
+        function usePreviewAction() {
+          return { label: 'Use served preview instead', fn: function () {
+            var s = document.getElementById('pl2-status'); if (s) s.remove();
+            loadServedPreview();
+          } };
+        }
+        function onImported(ok, reason) {
           if (finished) return;
           finished = true; clearTimeout(timer);
           if (ok && lab.getCurrentModelName() === selectedName) { enterWorld(); return; }
-          loadServedPreview();
+          if (reason === 'not-found') { loadServedPreview(); return; }
+          retryCard('A matching device-only file was found but could not be loaded (' + (reason || 'unknown error') + '). The app has not silently switched to the public preview.',
+            [usePreviewAction()]);
         }
         if (local.isCurrentMatch && local.isCurrentMatch(selectedName) &&
-            local.importCurrentToLab && local.importCurrentToLab(selectedName, onImported)) return;
+            local.importCurrentToLab) {
+          var currentStarted = local.importCurrentToLab(selectedName, onImported);
+          if (currentStarted || finished) return;
+        }
         if (local.importStoredMatching) {
           local.importStoredMatching(selectedName, selectedName, onImported);
           return;

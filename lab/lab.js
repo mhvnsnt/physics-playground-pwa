@@ -381,16 +381,49 @@ Lab.restoreObject = function (m) {
   m.traverse(function (o) { if (o.isBone && o.userData.restPos) { o.position.copy(o.userData.restPos); o.quaternion.copy(o.userData.restQuat); } });
   m.updateMatrixWorld(true);
 };
-/* Import a user model (GLB / single-file glTF / FBX) from the device. */
-function importFile(file) {
+/* Import a user model (GLB / single-file glTF / FBX) from the device.
+ * The optional options object supports a local-only alias and an explicit
+ * replacement of a preview entry without uploading the file. */
+function disposeModelObject(obj) {
+  if (!obj) return;
+  if (obj.parent) obj.parent.remove(obj);
+  if (obj.traverse) obj.traverse(function (o) {
+    if (o.geometry && o.geometry.dispose) o.geometry.dispose();
+    if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(function (m) {
+      if (m && m.dispose) m.dispose();
+    });
+  });
+}
+function importFile(file, options) {
+  options = options || {};
   var ext = (file.name.split('.').pop() || '').toLowerCase();
-  if (['glb', 'gltf', 'fbx'].indexOf(ext) < 0) { labToast('Use .glb, .gltf or .fbx'); return; }
-  var base = file.name.replace(/\.[^.]+$/, ''), name = base, n = 2;
-  while (MODELS.some(function (m) { return m.name === name; })) name = base + ' ' + (n++);
-  var entry = { name: name, kind: ext === 'fbx' ? 'fbx' : 'glb', url: URL.createObjectURL(file), file: file.name, imported: true, license: 'imported' };
-  MODELS.push(entry);
+  if (['glb', 'gltf', 'fbx'].indexOf(ext) < 0) { labToast('Use .glb, .gltf or .fbx'); return false; }
+  var base = options.name || file.name.replace(/\.[^.]+$/, ''), name = base;
+  var existingIndex = MODELS.findIndex(function (m) { return m.name === name; });
+  var replacing = !!options.replace && existingIndex >= 0;
+  if (!replacing) {
+    var n = 2;
+    while (MODELS.some(function (m) { return m.name === name; })) name = base + ' ' + (n++);
+  } else {
+    if (activeLabName || (ctx.modelEntry && ctx.modelEntry.name === name)) exitLab();
+    var old = modelCache[name] || (ctx.modelEntry && ctx.modelEntry.name === name ? ctx.model : null);
+    if (old) disposeModelObject(old);
+    if (ctx.modelEntry && ctx.modelEntry.name === name) { ctx.model = null; ctx.modelEntry = null; }
+    delete modelCache[name];
+  }
+  var entry = {
+    name: name, kind: ext === 'fbx' ? 'fbx' : 'glb',
+    url: URL.createObjectURL(file), file: file.name, imported: true,
+    localOnly: !!options.localOnly,
+    license: options.localOnly ? 'local (device only)' : 'imported'
+  };
+  if (replacing) MODELS[existingIndex] = entry;
+  else MODELS.push(entry);
   buildModelChips();
-  selectModel(MODELS.length - 1);
+  selectModelByName(name, function (ok, obj) {
+    if (typeof options.onLoaded === 'function') options.onLoaded(!!ok, obj || null, entry);
+  });
+  return entry;
 }
 Lab.importFile = importFile;
 

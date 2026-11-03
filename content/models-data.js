@@ -94,8 +94,8 @@ window.MODELS_DATA = [
     "local": true,
     "deviceOnly": true,
     "license": "CC BY-NC-ND 4.0 (MuscleWomanEnjoyer via SmutBase, page-confirmed 2026-11-02)",
-    "profile": null,
-    "notes": "On-disk collection, private. Phone GLB laezel_real.glb (4756452 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device (device-only, IndexedDB). Rig: BG3 Female 417 bones. Polys: 25367. Moving: REAL embedded clip, frames 1-501 in blend, demo excerpt 1-150, clay/procedural only (101/119 textures missing, real textures blocked). Served lab: Lab tab > Lae'zel Biomechanics (pulse, breath, fluids, 9 own-build organ proxies cutaway OFF by default, poke draft). Physics: DRAFT profile only (content/profiles/laezel.json, NOT auto-applied as final) — Jay confirms in preview."
+    "profile": "laezel",
+    "notes": "On-disk collection, private. Phone GLB laezel_real.glb (4756452 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device (device-only, IndexedDB). Rig: BG3 Female 417 bones. Polys: 25367. Moving: REAL embedded clip, frames 1-501 in blend, demo excerpt 1-150, clay/procedural only (101/119 textures missing, real textures blocked). Served lab: Lab tab > Lae'zel Biomechanics (pulse, breath, fluids, 9 own-build organ proxies cutaway OFF by default, poke draft). Physics: LIVE DEFAULT profile (content/profiles/laezel.json, applied 2026-11-03 per Jay's 'get it all done' order; revert: set profile back to null and restore DRAFT status)."
   },
   {
     "name": "Jessy 2.0",

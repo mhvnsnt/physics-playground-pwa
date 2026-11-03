@@ -51,6 +51,8 @@ const ASSETS = [
   'content/mocap/spring-fit-v2.json',
   'data/video-study/index.json',
   'content/profiles/laezel.json',
+  'content/profiles/goldenthumbs.json',
+  'content/profiles/kiriko.json',
   'content/profiles/scarlett.json',
   'content/profiles/piranha-plant.json',
   'content/movesets/index.json',

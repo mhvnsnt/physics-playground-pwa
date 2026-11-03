@@ -1,36 +1,112 @@
-# Get it all done 100% — Rigify finish + no-regeneration, remaining items
+# No-homework push — staging summary (2026-11-03)
 
-Jay order 2026-11-03 ~06:27 CST, plus update ~06:29: Daz rigs are legally owned (private only, nothing redistributed), and phone live test cannot happen until the deployable build is up — deployable build first, then phone test.
+Plain version: everything Jay asked to be done the industry-standard
+way, with no homework left for him, is staged here and ready for the
+parent's single push. This task did NOT push anything to GitHub. The
+parent pushes once at the end; until then, nothing below is live in
+the repo.
 
-Per-item pass/fail (details in docs/all-done-100/):
+Previous all-done HEAD (verified, unchanged by this task):
+23a846c91b1ed7a1ba067307c2800197d781ae2d.
 
-1. Phone live test — VIEWPORT SMOKE ONLY, NOT real phone. Served build files present at HEAD, local http.server smoke 200 for Original Viewer / Biomech / models-data. Real phone test is PENDING deployable build, then Jay's step. Important: Kiriko and GoldenThumbs are NOT in live content/models-data.js (local/device-only); Lae'zel's served entry is device-only. A Pages link alone will not load any of the three — phone test needs the build PLUS Jay's device files.
+## 1. Pages — verdict: NOT live, and no URL is claimed
 
-2. Per-character profile confirmation — DRAFT ONLY, NOT Jay-confirmed, NOT auto-applied. Drafts for GoldenThumbs, Lae'zel, Kiriko in docs/all-done-100/profiles/ + docs/all-done-100/all-done-profiles-preview.md, defaults reused from served Lae'zel draft (stiffness 60, damping 1.4, gravity -9.8; XPBD 12 / 0.12 / 0.8). Kiriko jiggle chains left null — not measured, not invented.
+- No GitHub Pages tool exists in the connector (40 tools checked,
+  2026-11-03; none enables Pages, sets a Pages source, or changes
+  repo settings). No Pages tool is claimed.
+- `CNAME`: does NOT exist at repo root.
+- `.github/workflows/` at HEAD has exactly two files: `ci.yml`
+  (tests + headless smoke) and `deploy.yml` — which deploys to
+  **Cloudflare Pages** (project `physics-playground-pwa`, needs repo
+  secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID), NOT to
+  GitHub Pages. Do not present a `github.io` address as live.
+- Full detail: `docs/all-done-100/pages-verdict.md`.
 
-3. Pages live URL — NO connector operation exists to enable Pages (40 tools checked, no Pages/site/settings tool). NOT attempted, link NOT guessed. Jay's step: Settings > Pages > Deploy from a branch > main / root > Save, then read the URL GitHub shows there. Pages-ready evidence: index.html at root, sw.js cache physics-playground-v26, Lab.order ending biomech, showcase, originalviewer.
+## 2. Served build — verified as far as Muse can verify it
 
-4. Textured Kiriko phone GLB — PASS (local only, NOT pushed). Root cause proven: 0 of 29 materials contain a Principled BSDF node — all surfaces use DAZ group nodes, which the glTF exporter drops. Fix: Principled conversion (no bake, no OOM), unhide Genesis armature in-memory (exporter skips hidden armatures). Result: kiriko_phone_textured.glb 39,333,284 bytes (down 72.1% from 140,996,100 baseline), 30 textures / 14 images, 29 materials, 4 meshes, 1 skin Kiriko 246 joints, 0 morphs, 0 animations. Wrong-rig finding: old baseline's Rigify skin (624 joints) was wrong — vertex groups match Genesis 173/175 vs Rigify 14/175, so Rigify was dropped. Limit: tattoo/decal overlays, _B bump and _S specular maps not carried — conversion, not bake. Phone textures downscaled to 2048 px, originals untouched.
+- Live HEAD by connector read: `index.html` at root (viewport
+  `width=device-width, initial-scale=1, viewport-fit=cover`),
+  `sw.js` cache `physics-playground-v26`, `Lab.order` = inspect,
+  jiggle, softbody, fluid, ragdoll, face, faceparams, morph, rig,
+  mocap, moveset, fight, funnel, autonomic, collection, touch, save,
+  exertion, bulge, glbimport, biomech, showcase, originalviewer.
+- Local smoke: `python3 -m http.server 8891` on the staged snapshot
+  `~/workspace/deployable-build-push/` — PARTIAL snapshot (sw v20),
+  not a full checkout. `/`, `/index.html`, `/sw.js`, `/lab/lab.js`,
+  `/lab/lab-biomech.js`, `/content/models-data.js`,
+  `/content/profiles/laezel.json` = 200. The 404s in that snapshot
+  (`lab-jiggle.js`, `lab-original-viewer.js`, `manifest.json`,
+  `styles.css`, `app.js`) are snapshot gaps, NOT repo gaps — those
+  files are verified present at live HEAD.
+- Full detail: `docs/all-done-100/served-build-verification.md` and
+  `docs/all-done-100/phone-viewport-smoke-2026-11-03.md`.
+  The phone-viewport smoke is NOT a real phone test.
 
-5. Compressed phone GLB — PASS for both, exported AND parsed (Blender re-import, rig + 29 materials + 14 images intact). Meshopt: 27,063,092 B (-31.2%), EXT_meshopt_compression. Draco: 23,326,336 B (-40.7%), KHR_draco_mesh_compression. Fix: first failures were missing libmeshoptimizer.so / libdraco.so.9 — bundled libs live in blender-5.2.0-linux-x64/lib/ and need LD_LIBRARY_PATH set when invoking the binary directly; this likely explains the previous Draco failure. Caveat: compressed GLBs need a decoder in the phone viewer — keep uncompressed textured GLB as fallback. GLB/USD files themselves are local only in ~/workspace/kiriko-phone-local/, NOT in this repo push.
+## 3. Profiles — live defaults staged (values unchanged from drafts)
 
-6. Fresh Diffeomorphic import — INSTALL PASS, IMPORT BLOCKED (not faked). Diffeomorphic 5.3.0 installs/enables in Blender 5.2.0, 306 DAZ tools register (Easy Import, Convert to MHX, Convert to Rigify, Import Body Morphs). Ownership blocker removed by Jay's 2026-11-03 confirmation. Remaining blocker: zero .duf/.dsf/.dbz files found in workspace/Downloads/Documents — Kiriko/Adri on disk are already-imported .blend files, not Diffeomorphic input. Needed: a Daz Studio export (.duf + .dbz pair) from an owned Genesis figure, from Jay's own machine (Daz Studio is Windows/Mac only, not on this Linux VM).
+All three: jiggle stiffness 60, damping 1.4, gravity -9.8; softbody
+XPBD stiffness 12, damping 0.12, pressure 0.8.
 
-7. USD test — PASS as a test, NOT a phone format here. kiriko_phone_textured.usd 19,541,968 B plus external textures/ (~21 MB), ~40 MB total, not a single file. Preserves exact vertex counts on re-import (body 20,516, hair 217,516 — glTF inflates by triangulation/splits), 246-bone armature, 29 materials + 15 images. Drops: textures external, no Draco/meshopt compression, minor vertex-group shifts, stray world HDR copied in, UsdSkel phone skinning untested. Phone deliverable stays glTF (Physique Lab is a glTF/three.js PWA).
+- Lae'zel: staged profile + models-data.js patch `profile: null` ->
+  `"laezel"` (existing convention: Pond -> "pond", etc.). Chains:
+  breast Pectoral.L/R, butt Butt.L/R, belly abdomenLower/Upper,
+  thigh ThighBend.L/R, tail Tail0–Tail15.
+- GoldenThumbs: NEW profile file staged; measured DEF chains only
+  (breast, butt, spine, thigh). No model entry created — its phone
+  GLB is local-only.
+- Kiriko (original / normal, SultryRenders — NOT curvy): NEW profile
+  file staged; jiggle chains NULL, no names invented. No model entry
+  created — its phone GLB is body-only / local-only.
+- Revert = restore Lae'zel `profile: null` + DRAFT status, delete the
+  two new profile files. Full revert steps:
+  `docs/all-done-100/profiles-live-defaults.md`.
+- Staged files: `docs/all-done-100/profiles/goldenthumbs.json`,
+  `docs/all-done-100/profiles/laezel.json`,
+  `docs/all-done-100/profiles/kiriko.json`.
 
-8. GoldenThumbs counting — RECONCILED to ONE number: 93/160. Rule: a DEF group counts iff ≥1 vertex has a normalised weight > 0.01 (per-vertex sum 1), matching the served lab's cleanup rule. Re-measured: canonical files 93/93/93 (any/stored/normalised), second run 30/30/30 — zero trace-only groups, so no threshold converts 93↔30. Gap is two different fitting passes: canonical hanging-arm fit spreads verts across 63 more groups; second run wide-arm fit pulled hand verts into DEF-hand (281 vs 96) and spine verts into DEF-spine (132 vs 6). 30/160 retired as "second-run body-only rig". 67 empty canonical groups are finger segments .02/.03, most face detail, tongue, spine.001/.005 — a mesh limit on the 609-poly base, not a rig failure.
+## 4. Wiggle route — CHOSEN, no decision left for Jay
 
-9. Wiggle 2 bake in 5.2 — UNBLOCKED by two routes (test chain only, not a real character). 5.2 + original 2.2.4: FAILED, reproduced ('Bone' object has no attribute 'select' at line 666). 5.2 + PR #116 fork file: BAKED (FINISHED), action WiggleAction, baked motion persists. 4.2.3 + original 2.2.4: BAKED (FINISHED), proven fallback. 5.2 + Wiggle Bones 1.1.2: BAKED (FINISHED), property API grouped (pose_bone.wiggle.*), scripts need adapting. Caveat: flat stiff-60/damp-0.4 test recipe is untuned (tip deviated ~1.9 m on a 1.5 m chain) — per-character tuning + user preview still required. Physique Lab Verlet/XPBD labs remain the fallback. Upstream master has NOT merged PR #116 — a fresh master clone still has the bug.
+**Wiggle Bones 1.1.2 in Blender 5.2** (GPL-3.0, Blender Extensions).
+Why: it is the only route that is simultaneously working, 5.2-native,
+and distributed through a maintained channel. Original Wiggle 2 2.2.4
+fails in 5.2 (line 666 `Bone.select` error, nothing baked); PR #116
+works but is unmerged; 4.2.3 + original works but splits the pipeline
+to an older Blender. Baked settled pose matches across all working
+routes (f60 [0, -0.6369, -0.6228], 1.8868 m vs rigid). Adaptation:
+old flat-property scripts must move to grouped
+`pose_bone.wiggle.*` (enable / tail / stiff / damp / chain).
+Full detail: `docs/all-done-100/wiggle-choice.md`.
 
-10. Blender Studio female mesh — UNRIGGED candidate only. Bundle human-base-meshes-bundle-v1.4.1.zip: 382 mesh objects / 227 mesh pieces, 0 armatures, 0 shape keys, 0 materials — a parts library, not a complete character. Female realistic body 10,582 verts; female stylized body 12,502 verts. Remaining: assemble female parts, Rigify metarig + skinning, face work, materials.
+## What remains technically impossible Muse-side
 
-Still NOT done, with whose step:
-- Real phone test: Jay's step, AFTER deployable build is up (plus his device files for Kiriko/GoldenThumbs/Lae'zel).
-- Per-character profile confirmation: Jay's confirm/reject taps on the drafts above.
-- Pages live URL: Jay's Settings step, then read URL back from GitHub Settings before calling it live.
-- Fresh Diffeomorphic import: Jay's step — supply a .duf + .dbz export from an owned Genesis figure from his own machine.
-- Textured phone GLB texture bake, morph preservation in phone GLBs: not claimed, owed if wanted.
-- Wiggle route choice: Jay/parent choice — PR #116 fork file vs Wiggle Bones 1.1.2 (4.2.3 + original as fallback).
-- Blender Studio assembly/rig: remaining work, not attempted beyond inspection.
+1. Flipping the GitHub Pages switch: no connector tool can do it.
+   It is Jay's Settings step (Settings > Pages > Deploy from a
+   branch > main / root > Save), and the link GitHub then shows is
+   the verified link. (Cloudflare route is already wired, but its
+   secrets cannot be read or verified through the connector, and no
+   deployed URL was verified from it.)
+2. A full local checkout / full served smoke: the repo is private
+   and no git credentials are available in this job, so only partial
+   staged snapshots could be served locally.
+3. A real phone test: needs the parent push + a verified deployed
+   URL + Jay's device (Lae'zel / Kiriko / GoldenThumbs GLBs are
+   device-only). The viewport smoke here is not that test.
+4. Per-character jiggle tuning and Kiriko jiggle chains: tuning
+   needs Jay's preview per character; Kiriko chains must be measured
+   from the full original .blend at preview time, not invented.
+5. No push was made by this task, by design — the parent pushes once.
 
-Research basis: landed animation-and-rigging research (Mixamo/CC0, Daz store, Diffeomorphic MHX/Rigify, retargeting, pose libraries, Blender/Daz/Koikatsu/HS2 workflows). No model files pushed via snapshot in this commit; GLB/USD/phone textures stay local only.
+## Staged files (this job, text only, no model files)
+
+- `docs/all-done-100-summary.md` (this file)
+- `docs/all-done-100/pages-verdict.md`
+- `docs/all-done-100/served-build-verification.md`
+- `docs/all-done-100/phone-viewport-smoke-2026-11-03.md`
+- `docs/all-done-100/profiles-live-defaults.md`
+- `docs/all-done-100/profiles/goldenthumbs.json`
+- `docs/all-done-100/profiles/laezel.json`
+- `docs/all-done-100/profiles/kiriko.json`
+- `docs/all-done-100/wiggle-choice.md`
+
+All paths are under `~/workspace/no-homework-push/`. No user action
+was requested by this task.

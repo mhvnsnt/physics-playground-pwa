@@ -10,10 +10,12 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
 });
-const page = await browser.newPage({
+const context = await browser.newContext({
   viewport: { width: 412, height: 915 },
-  deviceScaleFactor: 2, isMobile: true, hasTouch: true
+  deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+  serviceWorkers: 'block'
 });
+const page = await context.newPage();
 const pageErrors = [];
 page.on('pageerror', e => pageErrors.push(String(e)));
 let failedFirstQhalaRequest = false;

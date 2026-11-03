@@ -173,7 +173,7 @@
    * enter Live World v6, and verify that the world actually built figures. */
   function openLabWorld() {
     dismissToApp();
-    if (!goTab('tab-lab')) { failed('The Lab tab is missing from the app shell.'); return; }
+    if (!goTab('tab-lab')) { retryCard('The Lab tab is missing from the app shell.'); return; }
 
     function retryCard(message) {
       statusCard('Lab world is not ready',

@@ -619,8 +619,10 @@ function buildPicker() {
     retry.textContent = 'Retry loading Labs';
     retry.addEventListener('click', function () {
       if (window.PerfLoad) {
-        window.PerfLoad.retryGroup('lab-menus').then(buildPicker).catch(function () {});
-        window.PerfLoad.retryGroup('physics').then(buildPicker).catch(function () {});
+        retry.disabled = true; retry.textContent = 'Loading Labs…';
+        Promise.all([window.PerfLoad.loadGroup('lab-menus'), window.PerfLoad.loadGroup('physics')])
+          .then(buildPicker).catch(function () {})
+          .then(function () { retry.disabled = false; retry.textContent = 'Retry loading Labs'; });
       } else {
         buildPicker();
       }
@@ -780,6 +782,7 @@ window.PhysicsLabRuntime = {
     enterLab(name);
     return { ok: activeLabName === name, name: name, modelName: ctx.modelEntry && ctx.modelEntry.name };
   },
+  exitLab: exitLab,
   getState: function () {
     return {
       activeLab: activeLabName,

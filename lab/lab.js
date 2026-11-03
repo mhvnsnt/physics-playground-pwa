@@ -17,7 +17,7 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'morph', 'rig', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech'];
+Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'morph', 'rig', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'originalviewer'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
@@ -37,7 +37,8 @@ Lab.titles = {
   exertion: 'Exertion & Intimacy Meter',
   bulge: 'Softbody Grab',
   glbimport: 'Mobile GLB Check',
-  biomech: 'Lae\'zel Biomechanics'
+  biomech: 'Lae\'zel Biomechanics',
+  originalviewer: 'Original Viewer'
 };
 
 var canvas = document.getElementById('labCanvas');

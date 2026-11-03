@@ -115,6 +115,28 @@ try {
   ok('original Library, Archive and About sections remain in the app', legacySections);
   await shot('04-library-archive-about');
 
+  // Creator and physics panels expose real range inputs, but clearly label
+  // their values as preview state until rig/solver bindings are implemented.
+  await page.evaluate(() => window.PhysicsLabMenusV6.openWindow('maker'));
+  const makerRange = page.locator('.v6-window-body input[type="range"]').first();
+  const makerKey = (await page.locator('.v6-slider-label span').first().textContent()).trim();
+  const makerBefore = await page.evaluate(key => window.PhysicsLabMenusV6.MAKER[key], makerKey);
+  const makerNext = makerBefore >= 100 ? 99 : makerBefore + 1;
+  await makerRange.evaluate((el, value) => {
+    el.value = String(value);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }, makerNext);
+  const makerAfter = await page.evaluate(key => window.PhysicsLabMenusV6.MAKER[key], makerKey);
+  const makerNote = await page.locator('.v6-window-body .v6-card').first().textContent();
+  ok('Maker slider updates preview state and says it is not a rig edit',
+    makerAfter === makerNext && makerNote.includes('Preview values only'));
+
+  await page.evaluate(() => window.PhysicsLabMenusV6.openWindow('physics'));
+  const physicsNote = await page.locator('.v6-window-body .v6-card').first().textContent();
+  ok('Physics panel states that it is not yet wired to the world solver',
+    physicsNote.includes('not yet connected') && await page.locator('.v6-window-body input[type="range"]').count() > 0);
+  await shot('04b-preview-controls');
+
   // Return to the live-world D-pad and prove a real UI press moves the player model.
   await page.evaluate(() => window.PhysicsLabMenusV6.openWindow('worldpreview'));
   await page.waitForSelector('.v6-dpad button');

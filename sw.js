@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v26';
+const CACHE = 'physics-playground-v27';
 const ASSETS = [
   './',
   'index.html',
@@ -44,6 +44,7 @@ const ASSETS = [
   'lab/lab-mocap.js',
   'lab/lab-faceparams.js',
   'lab/lab-showcase.js',
+  'lab/lab-videodownloader.js',
   'content/mocap/flip.bvh',
   'content/mocap/events.json',
   'content/mocap/spring-fit-v1.json',

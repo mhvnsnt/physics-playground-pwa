@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v33';
+const CACHE = 'physics-playground-v34';
 const ASSETS = [
   './',
   'index.html',
@@ -53,6 +53,17 @@ const ASSETS = [
   'lab/lab-mainmenu-v2.js',
   'lab/lab-live-minis.js',
   'lab/lab-all-menus.js',
+  'lab/lab-livemenu.js',
+  'lab/lab-animation-library.js',
+  'lab/lab-animlib.js',
+  'lab/lab-life-systems.js',
+  'lab/lab-expansion.js',
+  'content/animation-library.json',
+  'docs/horizontal-vertical-expansion.md',
+  'docs/expansion-sources.json',
+  'docs/animation-library.md',
+  'docs/life-systems-study.md',
+  'docs/fullbody-demos-report.md',
   'content/character-rig-status.json',
   'docs/live-minis-all-menus.md',
   'docs/ui-art-v2.md',

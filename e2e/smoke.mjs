@@ -18,6 +18,15 @@ const wait = ms => page.waitForTimeout(ms);
 const shot = n => page.screenshot({ path: `${shots}/${n}.png`, timeout: 120000 }).catch(e => console.log("WARN | screenshot " + n + " | " + String(e).slice(0, 80)));
 
 await page.goto(base, { waitUntil: 'load' });
+// Exercise the legacy Lab picker only through the visible bright-menu
+// escape hatch; a hidden legacy #plGoApp must never satisfy this test.
+await page.waitForSelector('#pl2-boot-app:visible', { timeout: 10000 });
+await page.locator('#pl2-boot-app').click();
+await page.waitForFunction(() => {
+  const root = document.getElementById('pl2-root');
+  return !!root && getComputedStyle(root).display === 'none';
+}, null, { timeout: 5000 });
+await wait(250);
 await page.click('.tab-btn[data-tab="tab-lab"]');
 await wait(500);
 const labs = await T(() => window.__labTest.labs());

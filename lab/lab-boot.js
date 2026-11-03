@@ -1,4 +1,9 @@
 /* Physique Lab — boot screen, main menu, favorites-first (2026-11-03).
+ * LIVE FIX 2026-11-03: bright theme (was #0d1117 dark full-screen) and a
+ * 'Go to the app' button that dismisses these overlays, so they can never
+ * trap the user over the Models/Lab rows. When the fixed main menu
+ * (lab-mainmenu-v2.js) loads, it hides these overlays outright, so only
+ * one menu system is ever on screen.
  * Plain-language version of what this does:
  * - Shows a boot screen first: "Physique Lab", one big "Tap to start" button.
  * - Then shows a main menu: Play, Character Select, Studio/Maker, Settings.
@@ -69,23 +74,23 @@
 
   var style = document.createElement('style');
   style.textContent = [
-    '.pl-overlay{position:fixed;inset:0;z-index:9999;background:#0d1117;color:#e6edf3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}',
+    '.pl-overlay{position:fixed;inset:0;z-index:9999;background:#e8eef6;color:#16202e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}',
     '.pl-overlay.is-hidden{display:none}',
     '.pl-logo{width:96px;height:96px;border-radius:50%;border:3px solid #58a6ff;display:flex;align-items:center;justify-content:center;font-size:44px}',
     '.pl-title{font-size:34px;font-weight:700;margin:0}',
-    '.pl-sub{color:#9aa7b8;max-width:320px}',
-    '.pl-big{font-size:20px;padding:16px 28px;border-radius:12px;border:0;background:#58a6ff;color:#0d1117;font-weight:700;cursor:pointer}',
-    '.pl-menu-btn{width:min(320px,88vw);font-size:19px;padding:15px;border-radius:12px;border:1px solid #30363d;background:#161b22;color:#e6edf3;cursor:pointer}',
-    '.pl-menu-btn.primary{background:#58a6ff;color:#0d1117;border:0;font-weight:700}',
+    '.pl-sub{color:#4a5a6e;max-width:320px}',
+    '.pl-big{font-size:20px;padding:16px 28px;border-radius:12px;border:0;background:#2f7fe0;color:#ffffff;font-weight:700;cursor:pointer}',
+    '.pl-menu-btn{width:min(320px,88vw);font-size:19px;padding:15px;border-radius:12px;border:1.5px solid #2f7fe0;background:#ffffff;color:#16202e;cursor:pointer}',
+    '.pl-menu-btn.primary{background:#2f7fe0;color:#ffffff;border:0;font-weight:700}',
     '.pl-panel{width:min(360px,92vw);max-height:78vh;overflow:auto;text-align:left}',
-    '.fav-box{border:1px solid #30363d;border-radius:12px;padding:10px 12px;margin-bottom:12px;background:#161b22}',
+    '.fav-box{border:1px solid #c7d3e2;border-radius:12px;padding:10px 12px;margin-bottom:12px;background:#ffffff}',
     '.fav-box h3{margin:0 0 8px;font-size:15px}',
-    '.fav-box p{margin:0 0 8px;color:#9aa7b8;font-size:13px}',
-    '.fav-row{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:9px 6px;border:0;border-bottom:1px solid #21262d;background:transparent;color:#e6edf3;cursor:pointer}',
-    '.fav-rank{color:#f778ba;font-weight:700;min-width:22px}',
+    '.fav-box p{margin:0 0 8px;color:#4a5a6e;font-size:13px}',
+    '.fav-row{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:9px 6px;border:0;border-bottom:1px solid #dbe3ec;background:transparent;color:#16202e;cursor:pointer}',
+    '.fav-rank{color:#2f7fe0;font-weight:700;min-width:22px}',
     '.fav-name{font-weight:600}',
-    '.fav-note{margin-left:auto;color:#9aa7b8;font-size:12px;text-align:right}',
-    '.pl-menu-open{margin-left:auto;background:transparent;border:1px solid #30363d;color:#e6edf3;border-radius:8px;padding:6px 10px;cursor:pointer}',
+    '.fav-note{margin-left:auto;color:#4a5a6e;font-size:12px;text-align:right}',
+    '.pl-menu-open{margin-left:auto;background:#ffffff;border:1px solid #c7d3e2;color:#16202e;border-radius:8px;padding:6px 10px;cursor:pointer}',
     /* Portrait fix: without this, the Models 3D window collapses to ~0px
      * tall on a phone held upright, because the side panel below it is
      * tall. Give it a real height so the model is actually visible. */
@@ -101,7 +106,7 @@
     return d;
   }
   var boot = overlay('plBoot', '<div class="pl-logo">◎</div><h1 class="pl-title">Physique Lab</h1><p class="pl-sub">Your private 3D physics sandbox. Tap to start.</p><button class="pl-big" id="plStart" type="button">Tap to start</button><p class="pl-sub">Models stay on your device unless you load them.</p>');
-  var menu = overlay('plMenu', '<h1 class="pl-title">Main menu</h1><button class="pl-menu-btn primary" id="plPlay" type="button">Play</button><button class="pl-menu-btn" id="plChars" type="button">Character Select</button><button class="pl-menu-btn" id="plStudio" type="button">Studio / Maker</button><button class="pl-menu-btn" id="plSettings" type="button">Settings</button>');
+  var menu = overlay('plMenu', '<h1 class="pl-title">Main menu</h1><button class="pl-menu-btn primary" id="plPlay" type="button">Play</button><button class="pl-menu-btn" id="plChars" type="button">Character Select</button><button class="pl-menu-btn" id="plStudio" type="button">Studio / Maker</button><button class="pl-menu-btn" id="plSettings" type="button">Settings</button><button class="pl-menu-btn" id="plGoApp" type="button">Go to the app (Models / Lab)</button>');
   menu.classList.add('is-hidden');
   var chars = overlay('plChars', '<div class="pl-panel"><h1 class="pl-title">Character Select</h1><p class="pl-sub">Your favorites first. Tap one to preview it. 1 finger to spin · 2 fingers to pinch zoom.</p><div id="plCharList"></div><button class="pl-menu-btn" id="plCharsBack" type="button">‹ Back to menu</button></div>');
   chars.classList.add('is-hidden');
@@ -121,6 +126,7 @@
   document.getElementById('plStudio').addEventListener('click', function () { hideAll(); goTab('tab-lab'); });
   document.getElementById('plSettings').addEventListener('click', function () { menu.classList.add('is-hidden'); settings.classList.remove('is-hidden'); });
   document.getElementById('plSettingsBack').addEventListener('click', showMenu);
+  document.getElementById('plGoApp').addEventListener('click', hideAll);
 
   // "Menu" button in the top bar, so you can get back to the main menu.
   var header = document.querySelector('.app-header .brand');

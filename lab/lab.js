@@ -149,6 +149,13 @@ var renderer;
     throw e;
   }
   if (renderer && window.__perfPixelRatio) renderer.setPixelRatio(window.__perfPixelRatio());
+  if (canvas && renderer) {
+    canvas.addEventListener('webglcontextlost', function (ev) {
+      ev.preventDefault();
+      if (window.__perfError) window.__perfError('3D paused — graphics context lost', 'The phone reclaimed graphics memory. Tap Retry to reload the 3D view.');
+    });
+    canvas.addEventListener('webglcontextrestored', function () { if (window.__labFit) window.__labFit(); });
+  }
 renderer.outputEncoding = THREE.sRGBEncoding;
 var scene = new THREE.Scene();
 if (window.ModelPrep) {
@@ -159,7 +166,7 @@ if (window.ModelPrep) {
     if (t) { scene.environment = t; scene.userData.hdriEnv = true; }
   });
 }
-scene.background = new THREE.Color(0x0a0e14);
+scene.background = new THREE.Color(0xbfd4ff); /* live fix: bright lab canvas, never a black screen */
 var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 camera.position.set(0, 1.6, 4.2);
 var controls = new THREE.OrbitControls(camera, canvas);

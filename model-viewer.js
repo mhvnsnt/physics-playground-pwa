@@ -43,7 +43,17 @@ var renderer, scene, camera, controls, mixer = null, clock = null;
 var currentGroup = null, currentEntry = null, playing = true, actions = [], idle = null;
 
 function initThree() {
-  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !(window.matchMedia && window.matchMedia('(pointer:coarse)').matches) }); }
+  catch (e) {
+    if (window.__perfError) window.__perfError('3D could not start on this device', String(e && e.message || e));
+    else { var d = document.createElement('div'); d.textContent = '3D could not start: ' + (e && e.message || e); document.body.appendChild(d); }
+    return;
+  }
+  canvas.addEventListener('webglcontextlost', function (ev) {
+    ev.preventDefault();
+    if (window.__perfError) window.__perfError('3D paused — graphics context lost', 'The phone reclaimed graphics memory. Tap Retry to reload the 3D view.');
+  });
+  canvas.addEventListener('webglcontextrestored', function () { if (window.__viewerFit) window.__viewerFit(); });
   renderer.setPixelRatio(window.__perfPixelRatio ? window.__perfPixelRatio() : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -156,7 +166,16 @@ function renderModelList() {
 }
 
 function clearScene() {
-  if (currentGroup) { scene.remove(currentGroup); currentGroup = null; }
+  if (currentGroup) {
+    currentGroup.traverse(function (o) {
+      if (o.geometry) { try { o.geometry.dispose(); } catch (e) {} }
+      if (o.material) {
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach(function (m) { if (m.map) { try { m.map.dispose(); } catch (e) {} } try { m.dispose(); } catch (e) {} });
+      }
+    });
+    scene.remove(currentGroup); currentGroup = null;
+  }
   if (idle) idle.reset();
   mixer = null; actions = []; idle = null;
   clipSel.innerHTML = '';
@@ -276,9 +295,14 @@ function selectModel(i) {
     },
     function (err) {
       loadEl.classList.add('is-hidden');
-      mtoast('Could not load ' + entry.name);
       if (viewerHead) viewerHead.textContent = 'Load failed';
+      window.__viewerLastError = { name: entry.name, message: String((err && err.message) || err || 'unknown error') };
+      if (window.__perfError) window.__perfError('Could not load ' + entry.name,
+        'The file failed to load (' + window.__viewerLastError.message + '). Tap Retry to try again, or load the file from this device.');
+      else mtoast('Could not load ' + entry.name);
     });
+  /* Retry helper, used by the Play path and the error panel: */
+  window.__viewerRetry = function () { if (currentEntry) { var i = MODELS.indexOf(currentEntry); if (i >= 0) selectModel(i); } };
 }
 
 btnPlay.addEventListener('click', function () {

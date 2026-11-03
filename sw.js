@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v39';
+const CACHE = 'physics-playground-v40';
 const ASSETS = [
   './',
   'index.html',
@@ -70,6 +70,12 @@ const ASSETS = [
   'lab/lab-scaling-facevoice.js',
   'lab/lab-scaling-save.js',
   'lab/lab-scaling-platform.js',
+  'lab/lab-menus-organized.js',
+  'docs/menu-organization.md',
+  'docs/portraits-library.md',
+  'content/portraits/README.md',
+  'tools/portraits/render_portraits.py',
+  'tools/portraits/render_boundbox.py',
   'docs/scaling-wiring-2026-11-03.md',
   'lab/lab-immersive-menus.js',
   'docs/immersive-menus-2026-11-03.md',

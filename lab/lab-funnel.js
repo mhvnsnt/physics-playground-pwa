@@ -30,6 +30,38 @@ if (!window.PhysicsLab) return;
 var Lab = window.PhysicsLab;
 var UI = Lab.ui;
 
+/* Top-50 wiring: lil-gui (vendored, MIT) parameter panel for the
+ * physicsStore parameter set. Returns false when lil-gui is absent so
+ * buildControls falls back to the original Lab.ui sliders. One GUI at a
+ * time — rebuilt with the panel, destroyed on exit. */
+var funnelGui = null;
+function buildLilGuiPanel(el) {
+  if (!window.lil || !window.lil.GUI) return false;
+  if (funnelGui) { try { funnelGui.destroy(); } catch (e) {} funnelGui = null; }
+  var host = document.createElement('div');
+  host.className = 'lilgui-host';
+  el.appendChild(host);
+  var gui = funnelGui = new window.lil.GUI({ container: host, title: 'Funnel physics' });
+  var f = gui.addFolder('physicsStore');
+  f.add(P, 'stiffness', 0.02, 0.6, 0.01).name('Stiffness');
+  f.add(P, 'damping', 0.5, 0.99, 0.01).name('Damping');
+  f.add(P, 'plasticityLimit', 0, 1, 0.05).name('Plasticity limit');
+  f.add(P, 'volumePreservation', 0, 1, 0.05).name('Volume preservation');
+  f.add(P, 'surfaceGrip', 0, 1, 0.05).name('Surface grip');
+  f.add(P, 'hyperElasticity', 0, 1, 0.05).name('Hyper-elasticity');
+  f.add(P, 'tearingThreshold', 0.4, 2.5, 0.05).name('Tearing threshold');
+  var r = gui.addFolder('Rod (HardCylinder)');
+  r.add(P, 'cylinderRadius', 0.12, 0.9, 0.02).name('Rod radius').onChange(function (v) {
+    rods.forEach(function (rd) { rd.radius = v; var s = v / rd.baseRadius; rd.group.scale.x = s; rd.group.scale.z = s; });
+  });
+  r.add(P, 'cylinderSoftness', 0, 1, 0.05).name('Rod softness');
+  r.add(P, 'gravity', -20, 0, 0.2).name('Gravity');
+  var fl = gui.addFolder('Fluid matrix');
+  fl.add(P, 'fluidPressure', 0, 1, 0.05).name('Fluid pressure');
+  fl.add(P, 'fluidViscosity', 0, 1, 0.05).name('Fluid viscosity');
+  return true;
+}
+
 /* physicsStore.ts defaults (ported) */
 var P = {
   stiffness: 0.15, damping: 0.85, plasticityLimit: 0.5,
@@ -419,12 +451,14 @@ var lab = {
     if (group) group.visible = false;
     if (fluid) fluid.points.visible = false;
     clearSpawned();
+    if (funnelGui) { try { funnelGui.destroy(); } catch (e) {} funnelGui = null; }
     dragRod = null; modelCollider = null;
     if (ctx && ctx.model) ctx.model.visible = false;
     _ctx = null;
   },
 
   buildControls: function (el, ctx) {
+    if (!buildLilGuiPanel(el)) {
     UI.note(el, 'Funnel physics — physicsStore.ts parameters, live:');
     UI.slider(el, 'Stiffness', 0.02, 0.6, 0.01, P.stiffness, function (v) { P.stiffness = v; });
     UI.slider(el, 'Damping', 0.5, 0.99, 0.01, P.damping, function (v) { P.damping = v; });
@@ -440,6 +474,7 @@ var lab = {
     });
     UI.slider(el, 'Rod softness', 0, 1, 0.05, P.cylinderSoftness, function (v) { P.cylinderSoftness = v; });
     UI.slider(el, 'Gravity', -20, 0, 0.2, P.gravity, function (v) { P.gravity = v; });
+    } /* end lil-gui fallback (physics + rod sliders) */
     UI.note(el, 'Fluid matrix:');
     var fr = UI.row(el, 'chip-row');
     [['off', 'Off'], ['flow', 'Flow'], ['viscous', 'Viscous']].forEach(function (m) {
@@ -447,8 +482,10 @@ var lab = {
         if (on) { P.fluidMode = m[0]; Array.prototype.forEach.call(fr.children, function (c) { c.classList.toggle('is-active', c === b); }); }
       });
     });
+    if (!funnelGui) {
     UI.slider(el, 'Fluid pressure', 0, 1, 0.05, P.fluidPressure, function (v) { P.fluidPressure = v; });
     UI.slider(el, 'Fluid viscosity', 0, 1, 0.05, P.fluidViscosity, function (v) { P.fluidViscosity = v; });
+    } /* end lil-gui fallback (fluid sliders) */
     UI.note(el, 'Sandbox spawning:');
     var r1 = UI.row(el);
     UI.button(r1, '+ Rod', function () { spawnRod((Math.random() - 0.5) * 2.5, (Math.random() - 0.5) * 2.5); ctx.toast(rods.length + ' rods'); });

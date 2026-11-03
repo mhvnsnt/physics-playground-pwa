@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v21';
+const CACHE = 'physics-playground-v22';
 const ASSETS = [
   './',
   'index.html',
@@ -81,7 +81,18 @@ const ASSETS = [
   'content/drills/07-softbody-deformation-lab.md',
   'icons/icon-192.svg',
   'icons/icon-512.svg',
-  'icons/apple-touch-icon.svg'
+  'icons/apple-touch-icon.svg',
+  'lab/core/face-landmarker.js',
+  'vendor/zzfx/ZzFX.js',
+  'vendor/zzfx/LICENSE',
+  'vendor/lil-gui/lil-gui.umd.min.js',
+  'vendor/lil-gui/lil-gui.min.css',
+  'vendor/lil-gui/LICENSE',
+  'content/animations/ual-clips.json',
+  'content/props/bookcaseOpen.glb',
+  'content/props/chair.glb',
+  'content/props/lampRoundTable.glb',
+  'content/props/bedDouble.glb',
 ];
 
 self.addEventListener('install', (e) => {

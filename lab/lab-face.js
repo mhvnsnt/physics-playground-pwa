@@ -18,6 +18,8 @@ var current = {};       // smoothed applied weights
 var expression = 'Neutral', viseme = 'sil', vLevel = 0;
 var audio = null;       // {ctx, analyser, src, stop(), kind}
 var mags = null;
+var cam = null;         // {video, stream} while MediaPipe tracking runs
+var camWeights = null;  // latest ARKit weights from the face landmarker
 var ui = {};
 
 var FACE_RES = [
@@ -49,9 +51,18 @@ function boneTargets(w) {
   };
 }
 function targetWeights() {
-  var w = F.mix(expression, viseme, vLevel), k;
-  for (k in manual) if (manual[k]) w[k] = Math.min(1, (w[k] || 0) + manual[k]);
-  return w;
+  var k;
+  /* Top-50 wiring: while MediaPipe camera tracking is live, its ARKit
+   * blendshapes drive the face directly (manual channels still layer). */
+  if (camWeights) {
+    var w = {};
+    for (k in camWeights) w[k] = camWeights[k];
+    for (k in manual) if (manual[k]) w[k] = Math.min(1, (w[k] || 0) + manual[k]);
+    return w;
+  }
+  var w2 = F.mix(expression, viseme, vLevel);
+  for (k in manual) if (manual[k]) w2[k] = Math.min(1, (w2[k] || 0) + manual[k]);
+  return w2;
 }
 function apply(dt) {
   var w = targetWeights(), a = Math.min(1, dt * 18), k;
@@ -124,6 +135,24 @@ function fileInput(file) {
     markSrc('file');
   }).catch(function () { _ctx.toast('Could not decode audio'); stopAudio(); });
 }
+/* ---------- camera tracking (MediaPipe Face Landmarker, vendored) ---------- */
+function stopCam() {
+  if (window.FaceLandmarkerPipe) FaceLandmarkerPipe.stop();
+  if (cam) { cam.stream.getTracks().forEach(function (t) { t.stop(); }); cam = null; }
+  camWeights = null;
+  if (ui.camRow) Array.prototype.forEach.call(ui.camRow.querySelectorAll('button'), function (b) { b.classList.remove('is-active'); });
+}
+function startCam() {
+  if (!window.FaceLandmarkerPipe) { _ctx && _ctx.toast('MediaPipe module not loaded'); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { _ctx && _ctx.toast('Camera not available'); return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }).then(function (stream) {
+    var video = document.createElement('video');
+    video.playsInline = true; video.muted = true; video.srcObject = stream;
+    video.play();
+    cam = { video: video, stream: stream };
+    window.FaceLandmarkerPipe.start().catch(function () { _ctx && _ctx.toast('Face landmarker failed to load'); stopCam(); });
+  }).catch(function () { _ctx && _ctx.toast('Camera permission denied'); stopCam(); });
+}
 function markSrc(kind) {
   if (!ui.src) return;
   Array.prototype.forEach.call(ui.src.querySelectorAll('button'), function (b) { b.classList.toggle('is-active', b.dataset.src === kind); });
@@ -171,6 +200,13 @@ function buildControls(el) {
   ui.file = document.createElement('input'); ui.file.type = 'file'; ui.file.accept = 'audio/*'; ui.file.hidden = true;
   ui.file.addEventListener('change', function () { if (ui.file.files[0]) fileInput(ui.file.files[0]); ui.file.value = ''; });
   el.appendChild(ui.file);
+  /* face tracking source: camera -> MediaPipe ARKit blendshapes */
+  var h2b = document.createElement('div'); h2b.className = 'lab-sub'; h2b.textContent = 'Face tracking (MediaPipe)'; el.appendChild(h2b);
+  ui.camRow = U.row(el, 'chip-row');
+  var camChip = U.chip(ui.camRow, 'Camera tracking', !!cam, function (on) {
+    if (on) startCam(); else stopCam();
+  });
+  camChip.dataset.src = 'camera';
   var meter = document.createElement('div'); meter.className = 'vis-meter';
   meter.innerHTML = '<span class="vis-name">sil</span><span class="vis-bar"><i></i></span>';
   el.appendChild(meter); ui.vName = meter.querySelector('.vis-name'); ui.vBar = meter.querySelector('i');
@@ -239,7 +275,7 @@ var lab = {
     if (controlsEl) buildControls(controlsEl);
   },
   exit: function () {
-    stopAudio();
+    stopAudio(); stopCam();
     Object.keys(faceBones).forEach(function (id) { var fb = faceBones[id]; fb.bone.rotation.copy(fb.rest); });
     morphMeshes.forEach(function (mm) { Object.keys(mm.map).forEach(function (k) { mm.mesh.morphTargetInfluences[mm.map[k]] = 0; }); });
     morphMeshes = []; faceBones = {}; model = null; _ctx = null; controlsEl = null;
@@ -247,6 +283,10 @@ var lab = {
   buildControls: function (el) { controlsEl = el; buildControls(el); },
   update: function (dt) {
     if (!model) return;
+    if (cam && window.FaceLandmarkerPipe) {
+      var w = window.FaceLandmarkerPipe.poll(cam.video);
+      if (w) camWeights = w;
+    }
     readAudio();
     apply(dt);
     if (ui.vName) { ui.vName.textContent = viseme; ui.vBar.style.width = Math.round(vLevel * 100) + '%'; }
@@ -254,7 +294,7 @@ var lab = {
 };
 lab._state = function () {
   var c = coverage();
-  return { expression: expression, viseme: viseme, level: vLevel, audio: audio ? audio.kind : null, morphChannels: c.morph, bones: c.bones,
+  return { expression: expression, viseme: viseme, level: vLevel, audio: audio ? audio.kind : null, camera: !!cam, camChannels: camWeights ? Object.keys(camWeights).length : 0, morphChannels: c.morph, bones: c.bones,
     jaw: current.jawOpen || 0, brow: current.browInnerUp || 0 };
 };
 Lab.labs.face = lab;

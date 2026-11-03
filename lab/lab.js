@@ -245,8 +245,23 @@ Lab.models = MODELS;
       if (!name) return null;
       for (var i = 0; i < MODELS.length; i++) if (MODELS[i].name === name) return MODELS[i];
       return null;
+    },
+    /* Served file path for a character name, or null when the
+     * file is device-only / imported (see lab-world-save.js).
+     * The world-save and switch paths both use this one rule. */
+    fileFor: function (name) {
+      var entry = null;
+      for (var i = 0; i < MODELS.length; i++) if (MODELS[i].name === name) entry = MODELS[i];
+      if (!entry) return null;
+      if (window.PhysiqueLabWorldSave) return window.PhysiqueLabWorldSave.servedFileFor(entry);
+      if (entry.deviceOnly || entry.local === true || entry.imported) return null;
+      if (entry.url) return entry.url;
+      return entry.file ? (entry.base || '') + entry.file : null;
     }
   };
+  /* Exposed for the world and the menu, so they do not need to
+   * re-derive the served-file rule themselves. */
+  Lab.servedFileFor = function (name) { return window.PhysiqueLabChain.fileFor(name); };
 })();
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
 var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, rig: 1, inspect: 1, morph: 1, mocap: 1, menusv6: 1 };
@@ -717,6 +732,39 @@ function selectModel(i) {
   markModelChips();
 }
 
+/* ---------- in-world character switch (REAL-SYSTEMS 2026-11-03) ----------
+ * Loads a neighbour's served file into THIS Lab scene on demand
+ * and swaps the controlled body, without reframing the camera
+ * and without moving the player (the v6 update loop snaps the
+ * new body to the player position each frame). A name with no
+ * served file, or a file that fails to load, reports plainly
+ * and leaves the current body untouched — never a capsule
+ * pretending to be that character. cb(res) always runs. */
+function switchCharacter(name, cb) {
+  function done(res) { if (cb) cb(res); }
+  var entry = window.PhysiqueLabChain ? window.PhysiqueLabChain.entryFor(name) : null;
+  if (!entry) { done({ ok: false, reason: 'unknown-character', name: name }); return; }
+  var file = window.PhysiqueLabChain ? window.PhysiqueLabChain.fileFor(name) : null;
+  if (!file) {
+    done({ ok: false, reason: 'no-served-file', name: name,
+           message: 'No served file for ' + name + ' — load from device' });
+    return;
+  }
+  loadModel(entry, function (obj) {
+    if (!obj) { done({ ok: false, reason: 'load-failed', name: name, file: file }); return; }
+    if (ctx.model) scene.remove(ctx.model);
+    ctx.model = obj;
+    ctx.modelEntry = entry;
+    loadProfileFor(entry);
+    restoreModel();
+    scene.add(obj);
+    markModelChips();
+    if (window.PhysiqueLabChain) window.PhysiqueLabChain.setCharacter(name);
+    done({ ok: true, name: name, file: file });
+  });
+}
+Lab.switchCharacter = switchCharacter;
+
 /* ---------- pointer routing ----------
  * Capture-phase on the wrap div so we can stopPropagation() before
  * OrbitControls (listening on the canvas) ever sees a claimed gesture. */
@@ -801,6 +849,9 @@ window.__labTest = {
   refreshPicker: buildPicker,
   selectModel: function (i) { selectModel(i); },
   model: function () { return ctx.modelEntry && ctx.modelEntry.name; },
+  modelFile: function () { return ctx.modelEntry ? window.PhysiqueLabChain.fileFor(ctx.modelEntry.name) : null; },
+  switchCharacter: switchCharacter,
+  servedFileFor: function (name) { return window.PhysiqueLabChain.fileFor(name); },
   view: function () {
     return { fov: camera.fov, grid: grid.visible, wire: view.wire, xray: view.xray, clay: view.clay,
       com: view.com, comState: view._com || null, slots: view.slots.map(function (s) { return !!s; }) };

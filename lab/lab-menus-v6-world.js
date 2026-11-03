@@ -20,7 +20,12 @@
  *   stands on its own if the vendored icons are missing.
  * - The world now PLAYS: NPCs walk between lots, then STOP and
  *   spend time at a lot (a schedule), then walk on. You get a
- *   player figure you can move with on-screen arrows or keys,
+ *   player figure you can move with on-screen arrows, arrow keys,
+ *   or by holding a D-pad button (hold repeats the move), and the
+ *   HUD player position updates on every move so movement is
+ *   visible at once (2026-11-03 headed fix: the old readout was
+ *   built once when the window opened and never refreshed, so
+ *   moves looked like nothing happened).
  *   buildings block you (you are pushed out, not walked through),
  *   lots have interiors you can see (house room: bed, table,
  *   chairs; cafe: counter, tables), roads have lamp posts, and
@@ -159,7 +164,8 @@
     clockMinutes: 9 * 60, selectedCharacter: null, cameraMode: 'invisibleGod',
     frameCount: 0, lastFrameAt: 0, stopped: false,
     money: 120,
-    needs: { energy: 80, hunger: 70, fun: 60, social: 50, comfort: 75 },
+    needs: { energy: 80, hunger: 70, mood: 70, fun: 60, social: 50, comfort: 75 },
+    relationships: {},
     camera: { x: 0, y: 18, z: 28, target: 'town-square', flying: false, flyProgress: 0 },
     player: { x: 0, z: 3, moving: false, pokePulse: 0, pokeCount: 0 },
     quests: [
@@ -209,11 +215,50 @@
       return this;
     }
   };
+  /* Relationships are real state, not fixed 50/50 labels (2026-11-03
+   * headed fix: poking never changed Affection/Trust on screen
+   * because the cards always printed 50). Poke and Talk change
+   * these numbers, and the cards print the live numbers. */
+  FAVORITES.forEach(function (name) {
+    world.relationships[name] = { affection: 50, trust: 50, pokeCount: 0 };
+  });
+  function bumpRelationship(name, affectionDelta, trustDelta) {
+    var r = world.relationships[name];
+    if (!r) { r = { affection: 50, trust: 50, pokeCount: 0 }; world.relationships[name] = r; }
+    r.affection = clamp(r.affection + affectionDelta, 0, 100);
+    r.trust = clamp(r.trust + trustDelta, 0, 100);
+    return r;
+  }
   function markVisit(lotId) {
     world.quests.forEach(function (q) {
       if (q.steps.indexOf(lotId) !== -1) q.done[lotId] = true;
       if (q.steps.length && q.steps.every(function (s) { return q.done[s]; })) q.complete = true;
     });
+  }
+  /* Player position persistence (2026-11-03 re-entry fix): the
+   * position is stored in the session on every move and on exit,
+   * and restored on re-enter for the same world id, so re-entry
+   * never silently resets the player to spawn. A brand-new world
+   * id (none exists yet — the world id is constant) would start
+   * at spawn. This is session storage, never uploaded. */
+  var PLAYER_POS_KEY = 'physiqueLabWorldPlayer';
+  function savePlayerPosition() {
+    if (!hasStorage()) return;
+    try { localStorage.setItem(PLAYER_POS_KEY, JSON.stringify({ worldId: world.worldId, x: world.player.x, z: world.player.z })); } catch (e) {}
+  }
+  function restorePlayerPosition() {
+    if (!hasStorage()) return false;
+    var raw = null;
+    try { raw = localStorage.getItem(PLAYER_POS_KEY); } catch (e) { return false; }
+    if (!raw) return false;
+    var parsed = null;
+    try { parsed = JSON.parse(raw); } catch (e) { return false; }
+    if (!parsed || parsed.worldId !== world.worldId) return false;
+    if (typeof parsed.x !== 'number' || typeof parsed.z !== 'number' ||
+        !isFinite(parsed.x) || !isFinite(parsed.z)) return false;
+    world.player.x = clamp(parsed.x, -21, 21);
+    world.player.z = clamp(parsed.z, -21, 21);
+    return true;
   }
   function movePlayer(dx, dz) {
     var nx = clamp(world.player.x + dx, -21, 21);
@@ -224,6 +269,7 @@
       if (d < o.r && d > 0) { nx = o.x + ox / d * o.r; nz = o.z + oz / d * o.r; }
     }
     world.player.x = nx; world.player.z = nz; world.player.moving = (dx !== 0 || dz !== 0);
+    savePlayerPosition();
     var lot = nearestLot(nx, nz);
     if (lot) markVisit(lot.id);
     return { ok: true, x: nx, z: nz, lot: lot ? lot.id : null };
@@ -244,22 +290,31 @@
     for (var i = 0; i < world.npcs.length; i++) {
       if (world.npcs[i].name === name) {
         world.npcs[i].pokePulse = 1; world.npcs[i].pokeCount += 1;
+        var rel = bumpRelationship(name, 5, 2);
+        rel.pokeCount = world.npcs[i].pokeCount;
         var q = world.quests[1];
         if (q.met.indexOf(name) === -1) q.met.push(name);
         if (q.met.length >= 3) q.complete = true;
-        return { ok: true, name: name, pokeCount: world.npcs[i].pokeCount };
+        return { ok: true, name: name, pokeCount: world.npcs[i].pokeCount,
+                 affection: rel.affection, trust: rel.trust };
       }
     }
     return { ok: false, reason: 'unknown-figure', name: name };
   }
+  function talkTo(name) {
+    if (FAVORITES.indexOf(name) === -1) return { ok: false, reason: 'unknown-character', name: name };
+    var rel = bumpRelationship(name, 3, 1);
+    var acted = doAction('chat');
+    return { ok: true, name: name, affection: rel.affection, trust: rel.trust, social: acted.needs ? acted.needs.social : null };
+  }
   function doAction(action) {
     var n = world.needs;
-    if (action === 'eat') { n.hunger = clamp(n.hunger + 25, 0, 100); n.energy = clamp(n.energy - 5, 0, 100); }
-    else if (action === 'rest') { n.energy = clamp(n.energy + 30, 0, 100); n.fun = clamp(n.fun - 5, 0, 100); markVisit('cafe'); }
-    else if (action === 'chat') { n.social = clamp(n.social + 20, 0, 100); }
-    else if (action === 'play') { n.fun = clamp(n.fun + 25, 0, 100); n.energy = clamp(n.energy - 10, 0, 100); }
+    if (action === 'eat') { n.hunger = clamp(n.hunger + 25, 0, 100); n.energy = clamp(n.energy - 5, 0, 100); n.mood = clamp(n.mood + 5, 0, 100); }
+    else if (action === 'rest') { n.energy = clamp(n.energy + 30, 0, 100); n.fun = clamp(n.fun - 5, 0, 100); n.mood = clamp(n.mood + 10, 0, 100); markVisit('cafe'); }
+    else if (action === 'chat') { n.social = clamp(n.social + 20, 0, 100); n.mood = clamp(n.mood + 5, 0, 100); }
+    else if (action === 'play') { n.fun = clamp(n.fun + 25, 0, 100); n.energy = clamp(n.energy - 10, 0, 100); n.mood = clamp(n.mood + 15, 0, 100); }
     else return { ok: false, reason: 'unknown-action', action: action };
-    return { ok: true, action: action, needs: { energy: n.energy, hunger: n.hunger, fun: n.fun, social: n.social, comfort: n.comfort } };
+    return { ok: true, action: action, needs: { energy: n.energy, hunger: n.hunger, mood: n.mood, fun: n.fun, social: n.social, comfort: n.comfort } };
   }
   function pickCharacter(name, fromCamera) {
     if (FAVORITES.indexOf(name) === -1) return { ok: false, reason: 'unknown-character', name: name };
@@ -281,6 +336,128 @@
     var f = plan.camera.from, to = plan.camera.to;
     return { x: f.x + (to.x - f.x) * k, y: f.y + (to.y - f.y) * k, z: f.z + (to.z - f.z) * k,
       target: to.target, done: t >= 1 };
+  }
+  /* REAL-SYSTEMS 2026-11-03: in-world character switch. The old
+   * pickCharacter only moves the CAMERA to a neighbour; it never
+   * changed the controlled body. switchToCharacter loads that
+   * neighbour's served file into the Lab scene on demand (the
+   * same lab.js switchCharacter the world entry uses), swaps the
+   * controlled body, keeps the player position, and updates the
+   * saved character name. A neighbour with no served file is
+   * reported plainly and the body is NOT swapped to a capsule
+   * pretending to be them. */
+  function servedFileForEntry(entry) {
+    if (!entry) return null;
+    if (root.PhysiqueLabWorldSave) return root.PhysiqueLabWorldSave.servedFileFor(entry);
+    if (entry.deviceOnly || entry.local === true || entry.imported) return null;
+    if (entry.url) return entry.url;
+    return entry.file ? (entry.base || '') + entry.file : null;
+  }
+  function labModelEntry() {
+    if (labCtx && labCtx.modelEntry) return labCtx.modelEntry;
+    return null;
+  }
+  function snapshotForSave() {
+    var entry = labModelEntry();
+    var name = entry ? entry.name : (world.selectedCharacter || null);
+    var file = entry ? servedFileForEntry(entry) : null;
+    if (!file && name && root.PhysicsLab && typeof root.PhysicsLab.servedFileFor === 'function') {
+      file = root.PhysicsLab.servedFileFor(name);
+    }
+    return {
+      character: { name: name, file: file },
+      player: { x: world.player.x, z: world.player.z },
+      clockMinutes: world.clockMinutes,
+      needs: { energy: world.needs.energy, hunger: world.needs.hunger, mood: world.needs.mood,
+               fun: world.needs.fun, social: world.needs.social, comfort: world.needs.comfort }
+    };
+  }
+  function worldSaveApi() { return root.PhysiqueLabWorldSave || null; }
+  function saveGame(slotIndex) {
+    var WS = worldSaveApi();
+    if (!WS) return { ok: false, reason: 'save-module-missing' };
+    if (!hasStorage()) return { ok: false, reason: 'no-storage' };
+    var snap = snapshotForSave();
+    if (slotIndex === undefined || slotIndex === null) return WS.saveToFirstEmpty(localStorage, snap);
+    return WS.saveSlot(localStorage, slotIndex, snap);
+  }
+  function applySave(save) {
+    if (!save) return { ok: false, reason: 'no-save' };
+    var WS = worldSaveApi();
+    if (WS && WS.validateSave(save)) return { ok: false, reason: WS.validateSave(save) };
+    world.player.x = clamp(save.player.x, -21, 21);
+    world.player.z = clamp(save.player.z, -21, 21);
+    movePlayer(0, 0);
+    world.clockMinutes = ((Math.floor(save.clockMinutes) % (24 * 60)) + (24 * 60)) % (24 * 60);
+    var n = save.needs || {};
+    ['energy', 'hunger', 'mood', 'fun', 'social', 'comfort'].forEach(function (k) {
+      if (typeof n[k] === 'number') world.needs[k] = clamp(n[k], 0, 100);
+    });
+    if (save.character && save.character.name) world.selectedCharacter = save.character.name;
+    return { ok: true, player: { x: world.player.x, z: world.player.z },
+             clockMinutes: world.clockMinutes, needs: world.needs };
+  }
+  function loadSave(slotIndex, cb) {
+    var WS = worldSaveApi();
+    if (!WS) { if (cb) cb({ ok: false, reason: 'save-module-missing' }); return; }
+    if (!hasStorage()) { if (cb) cb({ ok: false, reason: 'no-storage' }); return; }
+    var resolveFile = null;
+    if (root.PhysicsLab && typeof root.PhysicsLab.servedFileFor === 'function') {
+      resolveFile = function (file) {
+        /* Resolve by file path: a served file is one some model
+         * entry in the Lab list actually serves. */
+        var PL = root.PhysicsLab;
+        if (PL.models) {
+          for (var i = 0; i < PL.models.length; i++) {
+            if (servedFileForEntry(PL.models[i]) === file) return PL.models[i];
+          }
+        }
+        return null;
+      };
+    }
+    var loaded = WS.loadSlot(localStorage, slotIndex, resolveFile);
+    if (!loaded.ok) { if (cb) cb(loaded); return; }
+    var save = loaded.save;
+    var current = labModelEntry();
+    if (current && current.name === save.character.name) {
+      var applied = applySave(save);
+      if (cb) cb(applied.ok ? { ok: true, save: save } : applied);
+      return;
+    }
+    var PL2 = root.PhysicsLab;
+    if (!PL2 || typeof PL2.switchCharacter !== 'function') {
+      if (cb) cb({ ok: false, reason: 'switch-unavailable', save: save });
+      return;
+    }
+    PL2.switchCharacter(save.character.name, function (res) {
+      if (!res.ok) { if (cb) cb(res); return; }
+      var applied2 = applySave(save);
+      if (cb) cb(applied2.ok ? { ok: true, save: save } : applied2);
+    });
+  }
+  function switchToCharacter(name, cb) {
+    if (FAVORITES.indexOf(name) === -1) {
+      var unk = { ok: false, reason: 'unknown-character', name: name };
+      if (cb) cb(unk); return unk;
+    }
+    var PL = root.PhysicsLab;
+    if (!PL || typeof PL.switchCharacter !== 'function') {
+      var unavail = { ok: false, reason: 'switch-unavailable', name: name };
+      if (cb) cb(unavail); return unavail;
+    }
+    /* The switch itself decides served vs not: a no-served-file
+     * result leaves the current body and selected character
+     * untouched, and the caller says so plainly. */
+    PL.switchCharacter(name, function (res) {
+      if (res.ok) {
+        world.selectedCharacter = name;
+        /* Keep the player position: switchCharacter never moves
+         * it, and the v6 update loop snaps the new body to it. */
+        savePlayerPosition();
+      }
+      if (cb) cb(res);
+    });
+    return { ok: true, pending: true, name: name };
   }
   function goToLot(lotId) {
     var lot = lotById(lotId);
@@ -336,7 +513,7 @@
     { id: 'wardrobe', title: 'Wardrobe', layer: 'GameMenu', icon: 'user', kind: 'list', pattern: 'SkyUI', measured: 'Single panel, icon column, extra columns (weight/value), search', items: ['Saved look 1', 'Saved look 2', 'Saved look 3'] },
     { id: 'emotes', title: 'Emotes', layer: 'GameMenu', icon: 'heart', kind: 'buttons', pattern: 'GTA 5', measured: 'Interaction menu live in world, 48px targets', items: ['Wave', 'Smile', 'Blink', 'Poke'] },
     { id: 'collection', title: 'Collection', layer: 'GameMenu', icon: 'grid', kind: 'list', pattern: 'BG3', measured: 'Camp wardrobe: named saved sets, grid, 12px gap', items: ['Adri', 'Kiriko', 'Qhala', 'Daldri', 'Jessy 2.0'] },
-    { id: 'saves', title: 'Saves', layer: 'Menu', icon: 'save', kind: 'list', pattern: 'Skyrim', measured: 'Favorites-style fast list, single panel, 15px body', items: ['Save 1: Town Square', 'Save 2: Cafe', 'Save 3: Beach'] },
+    { id: 'saves', title: 'Saves', layer: 'Menu', icon: 'save', kind: 'saves', pattern: 'Skyrim', measured: 'Favorites-style fast list, single panel, 15px body' },
     { id: 'settings', title: 'Settings', layer: 'Menu', icon: 'settings', kind: 'toggles', pattern: 'Fortnite', measured: 'HUD Layout Tool: toggles per element, 48px rows, 8px gaps' },
     { id: 'pause', title: 'Pause', layer: 'Modal', icon: 'pause', kind: 'buttons', pattern: 'GTA 5', measured: 'Pause = Esc, menu over live world, world keeps running behind glass' },
     { id: 'hud', title: 'HUD', layer: 'Game', icon: 'eye', kind: 'toggles', pattern: 'Cyberpunk 2077', measured: 'Health bar + stamina directly under, minimap bottom-left, weapon top-right, toggles per element' },
@@ -422,10 +599,27 @@
     } else if (w.kind === 'toggles') {
       var keys = (id === 'hud') ? ['hudClock', 'hudMinimap', 'hudHealth'] : ['hudClock', 'hudMinimap', 'hudHealth', 'brightLighting', 'reducedTransparency', 'cameraBounce', 'showPlayer'];
       controls = keys.map(function (k) { return { type: 'toggle', key: k, value: SETTINGS[k], label: k }; });
+    } else if (w.kind === 'saves') {
+      var WS2 = worldSaveApi();
+      if (!WS2 || !hasStorage()) {
+        controls = [0, 1, 2].map(function (i) { return { type: 'save-empty', slot: i }; });
+      } else {
+        var read2 = WS2.readSlots(localStorage);
+        if (!read2.ok) {
+          controls = [{ type: 'save-error', text: 'Saved data is damaged (' + read2.reason + '). Old saves are left alone — delete is not offered for a damaged store; clear site data to start fresh.' }];
+        } else {
+          controls = read2.slots.map(function (sv, i) {
+            if (!sv) return { type: 'save-empty', slot: i };
+            return { type: 'save-row', slot: i, character: sv.character.name, file: sv.character.file,
+                     player: sv.player, clockMinutes: sv.clockMinutes, needs: sv.needs, savedAt: sv.savedAt };
+          });
+        }
+      }
     } else if (w.kind === 'needs') {
       controls = [
         { type: 'needs-bar', key: 'energy', value: world.needs.energy },
         { type: 'needs-bar', key: 'hunger', value: world.needs.hunger },
+        { type: 'needs-bar', key: 'mood', value: world.needs.mood },
         { type: 'needs-bar', key: 'fun', value: world.needs.fun },
         { type: 'needs-bar', key: 'social', value: world.needs.social },
         { type: 'needs-bar', key: 'comfort', value: world.needs.comfort },
@@ -457,13 +651,14 @@
       controls = Object.keys(src).map(function (k) { return { type: 'slider', key: k, value: src[k], min: (k === 'gravity' ? -20 : 0), max: (k === 'gravity' ? 0 : 100) }; });
     } else if (w.kind === 'relationships') {
       controls = world.npcs.slice(0, 5).map(function (npc) {
-        return { type: 'relationship-card', name: npc.name, affection: 50, trust: 50, actions: ['Talk', 'Poke'] };
+        var rel = world.relationships[npc.name] || { affection: 50, trust: 50, pokeCount: 0 };
+        return { type: 'relationship-card', name: npc.name, affection: rel.affection, trust: rel.trust, pokeCount: rel.pokeCount, actions: ['Talk', 'Poke'] };
       });
       controls.unshift({ type: 'consent-bar', text: 'Consent on. Stop ends the scene at once.', actions: ['Stop'] });
     } else if (w.kind === 'about') {
       controls = [{ type: 'about', text: 'Physique Lab. Live World v6. Bright world, glass menus, one window at a time. Models load from your device only.' }];
     } else if (w.kind === 'buttons') {
-      var btns = (id === 'pause') ? ['Resume', 'Settings', 'Main Menu']
+      var btns = (id === 'pause') ? ['Resume', 'Save game', 'Settings', 'Main Menu']
         : (id === 'main') ? ['Play', 'Character Select', 'Town', 'Settings']
         : (id === 'boot') ? ['Play', 'Continue', 'Settings']
         : (id === 'emotes') ? ['Wave', 'Smile', 'Blink', 'Poke']
@@ -499,7 +694,9 @@
     ICONS: ICON_PATHS, icon: icon, OBSTACLES: OBSTACLES,
     windowMaxPx: windowMaxPx, pickCharacter: pickCharacter, flyStep: flyStep,
     setCameraMode: setCameraMode, getWindow: getWindow, goToLot: goToLot,
-    movePlayer: movePlayer, pokeFigure: pokeFigure, doAction: doAction,
+    movePlayer: movePlayer, pokeFigure: pokeFigure, doAction: doAction, talkTo: talkTo,
+    snapshotForSave: snapshotForSave, saveGame: saveGame, loadSave: loadSave, applySave: applySave,
+    switchToCharacter: switchToCharacter, savePlayerPosition: savePlayerPosition, restorePlayerPosition: restorePlayerPosition,
     windowContent: windowContent, toggleSetting: toggleSetting, setSlider: setSlider,
     setModelLoaded: setModelLoaded, modelState: modelState, setRenderState: setRenderState,
     easeInOutCubic: easeInOutCubic,
@@ -532,7 +729,8 @@
     hud.innerHTML = '<span class="v6-textbox" id="v6HudClock"></span>' +
       '<span class="v6-textbox" id="v6HudMoney"></span>' +
       '<span class="v6-textbox" id="v6HudCamera"></span>' +
-      '<span class="v6-textbox" id="v6HudPicked"></span>';
+      '<span class="v6-textbox" id="v6HudPicked"></span>' +
+      '<span class="v6-textbox" id="v6HudPlayer"></span>';
     hud.appendChild(btn('Stop', 'stop', function () { world.stopped = true; renderHud(); }));
     rootEl.appendChild(hud);
     /* Minimap, Cyberpunk pattern rebuilt as DOM: bottom-left lot
@@ -561,6 +759,11 @@
       var m = doc.getElementById('v6HudMoney'); if (m) m.textContent = 'Money ' + world.money;
       var cam = doc.getElementById('v6HudCamera'); if (cam) cam.textContent = 'Camera: ' + CAMERA_MODES[world.cameraMode].label;
       var pk = doc.getElementById('v6HudPicked'); if (pk) pk.textContent = 'Picked: ' + (world.selectedCharacter || 'none yet — world still playing');
+      /* HEADED FIX 2026-11-03: the player position lives in the
+       * HUD too, refreshed on every renderHud, so a D-pad move is
+       * visible even when the worldpreview window is not open. */
+      var pp = doc.getElementById('v6HudPlayer'); if (pp) pp.textContent = 'Player at ' + world.player.x.toFixed(1) + ', ' + world.player.z.toFixed(1);
+      var ro = doc.getElementById('v6PlayerReadout'); if (ro) ro.textContent = 'Player at ' + world.player.x.toFixed(1) + ', ' + world.player.z.toFixed(1);
       var dbg = doc.getElementById('v6DebugBody'); if (dbg) dbg.textContent = 'Frames: ' + world.frameCount + ' · world: ' + world.worldId + ' · camera: ' + world.cameraMode + ' · render: ' + world.renderState.state;
       var ld = doc.getElementById('v6Loading');
       if (ld) {
@@ -577,7 +780,19 @@
         var card = el('div', 'v6-card');
         if (ctl.type === 'character-card') {
           card.innerHTML = icon('user') + '<b>' + ctl.name + '</b><br>' + ctl.statusText;
-          card.appendChild(btn('Pick', 'play', function () { pickCharacter(ctl.name); renderHud(); }));
+          /* REAL SWITCH (not the old camera-only Pick): load the
+           * neighbour's served file and swap the controlled body.
+           * No served file -> plain message, no capsule swap. */
+          card.appendChild(btn('Pick', 'play', function () {
+            switchToCharacter(ctl.name, function (res) {
+              if (res.ok || res.pending) { renderHud(); }
+              else if (labCtx && labCtx.setHint) {
+                if (res.reason === 'no-served-file') labCtx.setHint('No served file for ' + ctl.name + ' — load from device');
+                else labCtx.setHint('Could not switch to ' + ctl.name + ' (' + res.reason + '). Tap Pick again to retry.');
+              }
+              if (res.ok) renderHud();
+            });
+          }));
         } else if (ctl.type === 'toggle') {
           card.innerHTML = '<b>' + ctl.label + '</b>: ' + (ctl.value ? 'On' : 'Off');
           card.appendChild(btn(ctl.value ? 'Turn off' : 'Turn on', 'settings', function () { toggleSetting(ctl.key); api.openWindow(world.activeWindow || 'settings'); }));
@@ -599,22 +814,53 @@
           var inp = doc.createElement('input'); inp.type = 'text'; inp.placeholder = ctl.placeholder; inp.className = 'v6-textbox';
           card.appendChild(inp);
         } else if (ctl.type === 'dpad') {
-          card.innerHTML = '<b>Move the player</b>';
+          card.innerHTML = '<b>Move the player</b><br>Tap, hold a button, or use arrow keys. Player position updates in the HUD above on every move.';
           var pad = el('div', 'v6-dpad');
-          pad.appendChild(btn('Up', 'arrow', function () { movePlayer(0, -1); renderHud(); }));
-          pad.appendChild(btn('Left', 'arrow', function () { movePlayer(-1, 0); renderHud(); }));
-          pad.appendChild(btn('Right', 'arrow', function () { movePlayer(1, 0); renderHud(); }));
-          pad.appendChild(btn('Down', 'arrow', function () { movePlayer(0, 1); renderHud(); }));
+          /* HEADED FIX: a held button must keep moving (the old
+           * button only fired one click, so a 2s or 25s hold looked
+           * like nothing). pointerdown moves once and repeats
+           * every 150 ms until release; click is the keyboard /
+           * fallback path and is ignored just after a pointer
+           * move so one press never counts twice. */
+          function holdBtn(label, dx, dz) {
+            var b = el('button', 'v6-btn'); b.type = 'button';
+            b.innerHTML = icon('arrow') + '<span>' + label + '</span>';
+            var timer = null, lastPointer = 0;
+            function step() { movePlayer(dx, dz); renderHud(); }
+            function clear() { if (timer) { clearInterval(timer); timer = null; } }
+            b.addEventListener('pointerdown', function () { lastPointer = Date.now(); step(); clear(); timer = setInterval(step, 150); });
+            ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, clear); });
+            b.addEventListener('click', function () { if (Date.now() - lastPointer > 300) step(); });
+            return b;
+          }
+          pad.appendChild(holdBtn('Up', 0, -1));
+          pad.appendChild(holdBtn('Left', -1, 0));
+          pad.appendChild(holdBtn('Right', 1, 0));
+          pad.appendChild(holdBtn('Down', 0, 1));
           card.appendChild(pad);
         } else if (ctl.type === 'consent-bar') {
           card.className = 'v6-consent'; card.innerHTML = '<b>' + ctl.text + '</b>';
           card.appendChild(btn('Stop', 'stop', function () { world.stopped = true; renderHud(); }));
         } else if (ctl.type === 'relationship-card') {
-          card.innerHTML = '<b>' + ctl.name + '</b><br>Affection ' + ctl.affection + ' · Trust ' + ctl.trust;
-          card.appendChild(btn('Talk', 'chat', function () { doAction('chat'); renderHud(); }));
-          card.appendChild(btn('Poke', 'hand', function () { pokeFigure(ctl.name); renderHud(); }));
+          card.innerHTML = '<b>' + ctl.name + '</b><br>Affection ' + ctl.affection + ' · Trust ' + ctl.trust + '<br>Pokes ' + (ctl.pokeCount || 0);
+          card.appendChild(btn('Talk', 'chat', function () {
+            var r = talkTo(ctl.name);
+            if (labCtx && labCtx.setHint) labCtx.setHint('Talked to ' + ctl.name + ' — Affection ' + r.affection + ' · Trust ' + r.trust + '.');
+            renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow);
+          }));
+          card.appendChild(btn('Poke', 'hand', function () {
+            var r = pokeFigure(ctl.name);
+            if (labCtx && labCtx.setHint) labCtx.setHint('Poked ' + ctl.name + ' — ' + r.pokeCount + ' poke' + (r.pokeCount === 1 ? '' : 's') + ' · Affection ' + r.affection + ' · Trust ' + r.trust + '.');
+            renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow);
+          }));
         } else if (ctl.type === 'button') {
-          if (ctl.action === 'eat' || ctl.action === 'rest' || ctl.action === 'chat' || ctl.action === 'play') {
+          if (ctl.label === 'Save game') {
+            card.appendChild(btn(ctl.label, 'save', function () {
+              var r = saveGame();
+              if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Saved to slot ' + (r.slot + 1) + '.') : (r.reason === 'slots-full' ? 'All 3 save slots are full — delete one in Saves first.' : 'Could not save: ' + r.reason + '.'));
+              renderHud();
+            }));
+          } else if (ctl.action === 'eat' || ctl.action === 'rest' || ctl.action === 'chat' || ctl.action === 'play') {
             card.appendChild(btn(ctl.label, 'heart', function () { doAction(ctl.action); api.openWindow('story'); }));
           } else if (ctl.action === 'poke-player') {
             card.appendChild(btn(ctl.label, 'hand', function () { pokeFigure('player'); renderHud(); }));
@@ -631,8 +877,36 @@
           } else {
             card.appendChild(btn(ctl.label, 'play', function () {}));
           }
+        } else if (ctl.type === 'save-empty') {
+          card.innerHTML = '<b>Save slot ' + (ctl.slot + 1) + '</b><br>No save yet';
+          card.appendChild(btn('Save here', 'save', function () {
+            var r = saveGame(ctl.slot);
+            if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Saved to slot ' + (ctl.slot + 1) + '.') : ('Could not save: ' + r.reason + '.'));
+            if (world.activeWindow) api.openWindow(world.activeWindow);
+          }));
+        } else if (ctl.type === 'save-row') {
+          var hh2 = Math.floor(ctl.clockMinutes / 60), mm2 = Math.floor(ctl.clockMinutes % 60);
+          card.innerHTML = '<b>Save slot ' + (ctl.slot + 1) + '</b><br>' + ctl.character +
+            (ctl.file ? '' : ' (no served file)') + '<br>Player at ' + ctl.player.x.toFixed(1) + ', ' + ctl.player.z.toFixed(1) +
+            '<br>World time ' + hh2 + ':' + (mm2 < 10 ? '0' + mm2 : mm2) +
+            '<br>Hunger ' + ctl.needs.hunger + ' · Energy ' + ctl.needs.energy + ' · Mood ' + ctl.needs.mood +
+            '<br>Saved ' + ctl.savedAt;
+          card.appendChild(btn('Load', 'play', function () {
+            loadSave(ctl.slot, function (r) {
+              if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Loaded save slot ' + (ctl.slot + 1) + '.') : ('Could not load save slot ' + (ctl.slot + 1) + ': ' + (r.reason || 'unknown') + '.'));
+              renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow);
+            });
+          }));
+          card.appendChild(btn('Delete', 'close', function () {
+            var WSd = worldSaveApi();
+            if (WSd && hasStorage()) WSd.deleteSlot(localStorage, ctl.slot);
+            if (world.activeWindow) api.openWindow(world.activeWindow);
+          }));
+        } else if (ctl.type === 'save-error') {
+          card.textContent = ctl.text;
         } else if (ctl.type === 'readout' || ctl.type === 'about') {
           card.textContent = ctl.text;
+          if (ctl.type === 'readout') card.id = 'v6PlayerReadout';
         }
         body.appendChild(card);
       });
@@ -650,6 +924,7 @@
       return { ok: true, worldStillPlaying: world.running, openWindowCount: 0 };
     };
     renderHud();
+    api._refreshHud = renderHud;
     api.openWindow('worldpreview');
     return { ok: true, mounted: true, singleActiveWindow: true };
   };
@@ -769,6 +1044,10 @@
       hint: 'Live world that plays: walkable town, NPC schedules, movable player, icon menus with real controls. One window at a time, no black blank screen.',
       enter: function (ctx) {
         labCtx = ctx;
+        /* RE-ENTRY FIX: restore the saved position for this same
+         * world before the town and the player model are built,
+         * so both stand where the player left them, not at spawn. */
+        restorePlayerPosition();
         try {
           if (ctx && ctx.scene) {
             var hemi = new ctx.THREE.HemisphereLight(0xbfd4ff, 0x8a9a6a, 1.0);
@@ -794,6 +1073,7 @@
         if (ctx && ctx.setHint) ctx.setHint('Live world is playing. Move the player with the arrows, poke a neighbour, pick a character and the camera bounces to them in this same world.');
       },
       exit: function (ctx) {
+        savePlayerPosition();
         if (ctx && ctx.scene && worldGroup) ctx.scene.remove(worldGroup);
         if (ctx && ctx.scene && ctx.scene.userData.v6Hemi) ctx.scene.remove(ctx.scene.userData.v6Hemi);
         if (ctx && ctx.scene && ctx.scene.userData.v6Sun) ctx.scene.remove(ctx.scene.userData.v6Sun);
@@ -866,26 +1146,47 @@
         }
       },
       onPointerDown: function (e, ndc, raycaster) {
-        /* CHAIN: figures are tappable in 3D, not only in menu cards.
-         * lab.js already raycasts from the Lab camera before calling
-         * here; a hit on a figure pokes it and claims the gesture so
-         * the camera does not also spin. No hit = camera keeps it. */
-        if (!raycaster || (!npcFigures.length && !playerFigure)) return false;
+        /* CHAIN + HEADED FIX: figures are tappable in 3D, not only
+         * in menu cards. lab.js already raycasts from the Lab
+         * camera before calling here; a hit pokes and claims the
+         * gesture so the camera does not also spin. No hit =
+         * camera keeps it. The loaded model IS the player body:
+         * the old code only raycast the capsule figures, and the
+         * gold capsule is hidden while a real model is present,
+         * so tapping the central (loaded) figure hit nothing.
+         * The model is therefore a target too, and poking it
+         * counts for the player and, when the controlled
+         * character is a neighbour, for that neighbour as well. */
+        if (!raycaster || (!npcFigures.length && !playerFigure && !(labCtx && labCtx.model))) return false;
         var targets = npcFigures.slice();
-        if (playerFigure) targets.push(playerFigure);
+        if (playerFigure && !(labCtx && labCtx.model)) targets.push(playerFigure);
+        if (labCtx && labCtx.model) targets.push(labCtx.model);
         var hits = [];
         try { hits = raycaster.intersectObjects(targets, true); } catch (err) { return false; }
         if (!hits.length) return false;
-        var obj = hits[0].object, name = null;
+        var obj = hits[0].object, name = null, hitModel = false;
         while (obj) {
           var pi = npcFigures.indexOf(obj);
           if (pi >= 0) { name = world.npcs[pi] ? world.npcs[pi].name : null; break; }
           if (obj === playerFigure) { name = 'player'; break; }
+          if (labCtx && labCtx.model && obj === labCtx.model) { hitModel = true; name = 'player'; break; }
           obj = obj.parent;
         }
         if (!name) return false;
         var res = pokeFigure(name);
-        if (labCtx && labCtx.setHint && res.ok) labCtx.setHint('Poked ' + name + ' — ' + res.pokeCount + ' poke' + (res.pokeCount === 1 ? '' : 's') + '.');
+        if (hitModel && world.selectedCharacter && world.selectedCharacter !== 'player') {
+          var npcRes = pokeFigure(world.selectedCharacter);
+          if (npcRes.ok) res = npcRes;
+          if (labCtx && labCtx.setHint) labCtx.setHint('Poked ' + world.selectedCharacter + ' — ' + res.pokeCount + ' poke' + (res.pokeCount === 1 ? '' : 's') + ' · Affection ' + res.affection + ' · Trust ' + res.trust + '.');
+          if (world.activeWindow && api.openWindow) { try { api.openWindow(world.activeWindow); } catch (e) {} }
+          return true;
+        }
+        if (labCtx && labCtx.setHint && res.ok) {
+          var hint = 'Poked ' + name + ' — ' + res.pokeCount + ' poke' + (res.pokeCount === 1 ? '' : 's') + '.';
+          if (res.affection !== undefined) hint = 'Poked ' + name + ' — ' + res.pokeCount + ' poke' + (res.pokeCount === 1 ? '' : 's') + ' · Affection ' + res.affection + ' · Trust ' + res.trust + '.';
+          labCtx.setHint(hint);
+        }
+        if (world.activeWindow && api.openWindow) { try { api.openWindow(world.activeWindow); } catch (e) {} }
         return true;
       },
       buildControls: function (container, ctx) {
@@ -897,11 +1198,36 @@
           cameraMode: world.cameraMode, selectedCharacter: world.selectedCharacter,
           activeWindow: world.activeWindow || null, renderState: world.renderState.state,
           player: { x: world.player.x, z: world.player.z },
+          relationships: world.relationships,
           npcs: world.npcs.map(function (n) { return { name: n.name, x: n.x, z: n.z, lot: n.lot, state: n.state }; }) };
       }
     };
     if (PL.titles) PL.titles.menusv6 = 'Live World v6';
   })();
+
+  /* Arrow-key movement (HEADED FIX): the header promised keys
+   * but no key handler existed anywhere, so arrow keys did
+   * nothing. Keys move the player whenever the world is entered
+   * (labCtx set), regardless of which window is open, and key
+   * repeat gives hold-to-move. Typing in a text field is left
+   * alone, and the HUD refreshes on every move. */
+  if (doc && typeof doc.addEventListener === 'function' && !root.__v6KeyHandler) {
+    root.__v6KeyHandler = true;
+    doc.addEventListener('keydown', function (e) {
+      if (!labCtx) return;
+      var tag = doc.activeElement && doc.activeElement.tagName;
+      if (/INPUT|TEXTAREA|SELECT/.test(tag || '')) return;
+      var dx = 0, dz = 0;
+      if (e.key === 'ArrowUp') dz = -1;
+      else if (e.key === 'ArrowDown') dz = 1;
+      else if (e.key === 'ArrowLeft') dx = -1;
+      else if (e.key === 'ArrowRight') dx = 1;
+      else return;
+      try { e.preventDefault(); } catch (err) {}
+      movePlayer(dx, dz);
+      if (api._refreshHud) { try { api._refreshHud(); } catch (err) {} }
+    });
+  }
 
   root.PhysicsLabMenusV6 = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

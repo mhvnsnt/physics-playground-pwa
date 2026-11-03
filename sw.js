@@ -1,4 +1,4 @@
-/* Physics Playground service worker — cache v49 (models entries 2026-11-03: 7 landed GLBs listed).
+/* Physics Playground service worker — cache v50 (real systems 2026-11-03: D-pad/poke/About/re-entry fixes, world save slots, in-world switch, Play bridge; v49 was already used by a sibling models-entries push for a different shell, so v50 avoids a cache-name collision).
  * Plain words: v43 tried to download EVERYTHING on first visit — about
  * 193 files, 7.5 MB, including docs, test files, tools, and old menus —
  * before the app could finish starting. That is a big reason the first
@@ -12,7 +12,7 @@
  * file is added on its own, and a failed file is skipped and logged.
  * Licence: our own code, written for Physique Lab.
  */
-const CACHE = 'physics-playground-v49';
+const CACHE = 'physics-playground-v50';
 const SHELL = [
   './',
   'index.html',
@@ -40,6 +40,7 @@ const SHELL = [
   'lab/lab.js',
   'lab/lab-boot.js',
   'lab/lab-mainmenu-v2.js',
+  'lab/lab-world-save.js',
   'lab/lab-menus-v6-world.js',
   'lab/menus-v6.test.mjs',
   'docs/menus-v6-2026-11-03.md',

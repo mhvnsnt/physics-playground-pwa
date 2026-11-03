@@ -147,17 +147,18 @@ html,body{background:#e8eef6;color:#16202e}
     <div class="library-body">
       <h1>Library</h1>
       <p>Everything in the physics sandbox, one hop away.</p>
-      <h2>GitHub repo</h2>
+      <h2>GitHub repos</h2>
+      <p class="fine">This app lives in mhvnsnt/physics-playground-pwa. Cards marked "separate Blender repo" point to mhvnsnt/blend-physics-playground, where that Blender content actually lives — they are not this app's repo.</p>
       <div class="lib-list">
-        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/addons"><span class="t">addons/</span><span class="d">Wiggle 2 (x2), Ragdoll Kitten, Molecular+, BlenRig, VRM spring bones</span></a>
-        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/tools/physics-engines"><span class="t">tools/physics-engines/</span><span class="d">MuJoCo, PyBullet, Pymunk ragdoll demos + install</span></a>
-        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/tools/character-gen"><span class="t">tools/character-gen/</span><span class="d">MB-Lab parametric character generator</span></a>
-        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/examples/quaternius"><span class="t">examples/quaternius/</span><span class="d">6 CC0 rigged practice bodies (also viewable in MODELS)</span></a>
-        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/examples/pantera-tail"><span class="t">examples/pantera-tail/</span><span class="d">Tail jiggle rig scripts + proof video</span></a>
-        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/practice"><span class="t">practice/</span><span class="d">7 drill docs: posing, jiggle, cloth, ragdoll, binding, rigging, soft-body</span></a>
-        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/scenes"><span class="t">scenes/</span><span class="d">demo_playground.blend + scarlett_playground.blend stages</span></a>
-        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/scripts"><span class="t">scripts/</span><span class="d">Jiggle-bone setup, demo scene builders</span></a>
-        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/docs"><span class="t">docs/</span><span class="d">Grey-area source leads (labeled by pull purpose)</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/addons"><span class="t">addons/ (separate Blender repo)</span><span class="d">Wiggle 2 (x2), Ragdoll Kitten, Molecular+, BlenRig, VRM spring bones</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/tools/physics-engines"><span class="t">tools/physics-engines/ (separate Blender repo)</span><span class="d">MuJoCo, PyBullet, Pymunk ragdoll demos + install</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/tools/character-gen"><span class="t">tools/character-gen/ (separate Blender repo)</span><span class="d">MB-Lab parametric character generator</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/physics-playground-pwa/tree/main/examples/quaternius"><span class="t">examples/quaternius/ (this app)</span><span class="d">6 CC0 rigged practice bodies (also viewable in MODELS)</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/examples/pantera-tail"><span class="t">examples/pantera-tail/ (separate Blender repo)</span><span class="d">Tail jiggle rig scripts + proof video</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/practice"><span class="t">practice/ (separate Blender repo)</span><span class="d">7 drill docs: posing, jiggle, cloth, ragdoll, binding, rigging, soft-body</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/scenes"><span class="t">scenes/ (separate Blender repo)</span><span class="d">demo_playground.blend + scarlett_playground.blend stages</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/scripts"><span class="t">scripts/ (separate Blender repo)</span><span class="d">Jiggle-bone setup, demo scene builders</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/physics-playground-pwa/tree/main/docs"><span class="t">docs/ (this app)</span><span class="d">Grey-area source leads (labeled by pull purpose)</span></a>
       </div>
       <h2>TeraBox</h2>
       <div class="lib-list">
@@ -217,7 +218,7 @@ html,body{background:#e8eef6;color:#16202e}
       </ul>
       <p class="fine">Vendored dist files + licenses live in <code>vendor/</code>.
       Works offline once loaded (service worker).</p>
-      <a class="btn btn-link" href="https://github.com/mhvnsnt/blend-physics-playground">GitHub repo →</a>
+      <a class="btn btn-link" href="https://github.com/mhvnsnt/physics-playground-pwa">GitHub repo →</a>
     </div>
   </section>
 </main>
@@ -283,6 +284,7 @@ html,body{background:#e8eef6;color:#16202e}
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/face-landmarker.js -->
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/humanoid.js -->
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/fight-ai.js -->
+<script defer src="lab/lab-world-save.js"></script>
 <script defer src="lab/lab.js"></script>
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-jiggle.js -->
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-softbody.js -->

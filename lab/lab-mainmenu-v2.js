@@ -67,6 +67,149 @@
     if (stored) { for (var si = 0; si < FAVORITES.length; si++) if (FAVORITES[si].name === stored) state.selected = FAVORITES[si]; }
   } catch (e) {}
   function remember(name) { try { window.localStorage.setItem('physiqueLabSelectedCharacter', name); } catch (e) {} }
+  function worldSave() { return window.PhysiqueLabWorldSave || null; }
+  function fmtClock(mins) { var h = Math.floor(mins / 60), m = Math.floor(mins % 60); return h + ':' + (m < 10 ? '0' + m : m); }
+  /* Snapshot for a menu save: the live world wins when it
+   * exists (v6 snapshot), otherwise the picked character with
+   * menu defaults (player spawn, 9:00, default needs). The file
+   * comes from the Lab chain rule, never guessed. */
+  function menuSnapshot() {
+    if (window.PhysiqueLabMenusV6 && window.PhysiqueLabMenusV6.snapshotForSave) {
+      try { return window.PhysiqueLabMenusV6.snapshotForSave(); } catch (e) {}
+    }
+    var file = null;
+    if (window.PhysiqueLabChain && window.PhysiqueLabChain.fileFor) { try { file = window.PhysiqueLabChain.fileFor(state.selected.name); } catch (e) {} }
+    return { character: { name: state.selected.name, file: file },
+             player: { x: 0, z: 3 }, clockMinutes: 9 * 60,
+             needs: { energy: 80, hunger: 70, mood: 70, fun: 60, social: 50, comfort: 75 } };
+  }
+  function saveFromMenu() {
+    var WS = worldSave();
+    if (!WS) return { ok: false, reason: 'save-module-missing' };
+    try { return WS.saveToFirstEmpty(window.localStorage, menuSnapshot()); }
+    catch (e) { return { ok: false, reason: 'no-storage' }; }
+  }
+  function renderSaves() {
+    var list = document.getElementById('pl2-saves-list'); if (!list) return;
+    var WS = worldSave();
+    if (!WS) { list.innerHTML = '<p class="pl2-row">Save system did not load. Reload the page and try again.</p>'; return; }
+    var read;
+    try { read = WS.readSlots(window.localStorage); } catch (e) { read = { ok: false, reason: 'no-storage' }; }
+    if (!read.ok) { list.innerHTML = '<p class="pl2-row">Saved data is damaged (' + esc(read.reason) + '). Old saves are left alone.</p>'; return; }
+    var any = false, html = '';
+    read.slots.forEach(function (sv, i) {
+      if (!sv) {
+        html += '<div class="pl2-row">Save slot ' + (i + 1) + ' — empty.</div>';
+        return;
+      }
+      any = true;
+      html += '<div class="pl2-row"><b>Save slot ' + (i + 1) + ' — ' + esc(sv.character.name) + '</b>' +
+        (sv.character.file ? '' : ' (no served file)') +
+        '<br>Player at ' + sv.player.x.toFixed(1) + ', ' + sv.player.z.toFixed(1) +
+        ' · World time ' + fmtClock(sv.clockMinutes) +
+        '<br>Hunger ' + sv.needs.hunger + ' · Energy ' + sv.needs.energy + ' · Mood ' + sv.needs.mood +
+        '<br>Saved ' + esc(sv.savedAt) +
+        ' <button class="pl2-menubtn" type="button" data-load-slot="' + i + '">Load</button>' +
+        ' <button class="pl2-menubtn" type="button" data-del-slot="' + i + '">Delete</button></div>';
+    });
+    if (!any) html = '<p class="pl2-row">No saves yet</p>' + html;
+    list.innerHTML = html;
+    list.querySelectorAll('[data-load-slot]').forEach(function (b) {
+      b.onclick = function () { loadSaveSlot(parseInt(b.getAttribute('data-load-slot'), 10)); };
+    });
+    list.querySelectorAll('[data-del-slot]').forEach(function (b) {
+      b.onclick = function () { try { WS.deleteSlot(window.localStorage, parseInt(b.getAttribute('data-del-slot'), 10)); } catch (e) {} renderSaves(); };
+    });
+  }
+  /* Load a menu save: set the chain character, enter the same
+   * Lab world, and only then apply player/clock/needs — and
+   * only if the Lab scene actually holds the saved character.
+   * A mismatch is a readable failure, never a capsule world
+   * pretending to be the saved character. */
+  function loadSaveSlot(slotIndex) {
+    var WS = worldSave();
+    if (!WS) { statusCard('Save system did not load', 'Reload the page and try again.', [{ label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]); return; }
+    var resolveFile = null;
+    if (window.PhysiqueLabChain && window.PhysiqueLabChain.fileFor) {
+      resolveFile = function (file) {
+        /* A file is served only if some Lab entry serves it. */
+        if (window.PhysiqueLab && window.PhysiqueLab.models) {
+          for (var i = 0; i < window.PhysicsLab.models.length; i++) {
+            var ent = window.PhysiqueLab.models[i];
+            var f = null;
+            if (window.PhysiqueLabWorldSave) f = window.PhysiqueLabWorldSave.servedFileFor(ent);
+            if (f === file) return ent;
+          }
+        }
+        return null;
+      };
+    }
+    var loaded;
+    try { loaded = WS.loadSlot(window.localStorage, slotIndex, resolveFile); } catch (e) { loaded = { ok: false, reason: 'no-storage' }; }
+    if (!loaded.ok) {
+      var body = '', acts = [];
+      if (loaded.reason === 'empty-slot') body = 'Save slot ' + (slotIndex + 1) + ' is empty.';
+      else if (loaded.reason === 'no-served-file') body = 'Save slot ' + (slotIndex + 1) + ' is for ' + (loaded.save ? loaded.save.character.name : 'a character') + ', but no served file is available for them — load from device.';
+      else if (loaded.reason === 'file-not-served') body = 'Save slot ' + (slotIndex + 1) + ' points to a file that is not served any more: ' + (loaded.file || '') + '. Pick another character, or load the file from this device.';
+      else if (loaded.reason === 'corrupt-save') body = 'Save slot ' + (slotIndex + 1) + ' is damaged and was left alone.';
+      else body = 'Could not load save slot ' + (slotIndex + 1) + ' (' + loaded.reason + ').';
+      acts.push({ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); loadSaveSlot(slotIndex); } });
+      acts.push({ label: 'Pick another character', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } });
+      acts.push({ label: 'Load from this device', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); dismissToApp(); goTab('tab-models'); setTimeout(function () { var ll = document.getElementById('localLoad'); if (ll) ll.scrollIntoView({ block: 'nearest' }); }, 150); } });
+      acts.push({ label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } });
+      statusCard('Could not load this save', body, acts);
+      return;
+    }
+    var save = loaded.save;
+    var fav = null;
+    for (var fi = 0; fi < FAVORITES.length; fi++) if (FAVORITES[fi].name === save.character.name) fav = FAVORITES[fi];
+    if (fav) { state.selected = fav; }
+    remember(save.character.name);
+    window.PhysiqueLabPendingWorldSave = save;
+    openLabWorldForSave(save, slotIndex);
+  }
+  function openLabWorldForSave(save, slotIndex) {
+    dismissToApp(); goTab('tab-lab');
+    function entered() { return window.__labTest && window.__labTest.active && window.__labTest.active() === 'menusv6'; }
+    function check(tries) {
+      if (entered()) {
+        var modelName = window.__labTest.model ? window.__labTest.model() : null;
+        if (save.character.name && modelName !== save.character.name) {
+          window.PhysiqueLabPendingWorldSave = null;
+          statusCard('Could not load ' + save.character.name + ' into the world',
+            save.character.name + ' did not load into the Lab world (the file may be missing or too large for this device). The world opened with a different body, so the save was not applied.',
+            [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); loadSaveSlot(slotIndex); } },
+             { label: 'Pick another character', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
+             { label: 'Load from this device', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); dismissToApp(); goTab('tab-models'); } },
+             { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
+          return;
+        }
+        if (window.PhysiqueLabMenusV6 && window.PhysiqueLabMenusV6.applySave) {
+          window.PhysiqueLabMenusV6.applySave(save);
+        }
+        window.PhysiqueLabPendingWorldSave = null;
+        return;
+      }
+      if (tries < 120) setTimeout(function () { check(tries + 1); }, 250);
+      else {
+        window.PhysiqueLabPendingWorldSave = null;
+        statusCard('Lab world is still loading',
+          'The world files did not finish loading. Tap Retry to try again. If it keeps failing, check your connection and reload the page.',
+          [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); openLabWorldForSave(save, slotIndex); } },
+           { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
+      }
+    }
+    function enter() {
+      if (window.__labTest && window.__labTest.enter) { window.__labTest.enter('menusv6'); check(0); return true; }
+      return false;
+    }
+    if (window.PerfLoad && window.PerfLoad.loadGroup) {
+      window.PerfLoad.loadGroup('lab-menus').then(function () {
+        if (window.__labPickerRefresh) { try { window.__labPickerRefresh(); } catch (e) {} }
+        if (!enter()) check(0);
+      }).catch(function () { check(0); });
+    } else if (!enter()) { check(0); }
+  }
   function initials(name) {
     return name.split(/[\s()]+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase();
   }
@@ -122,7 +265,9 @@
     var f = state.selected; remember(f.name);
     if (!f.servedName) {
       /* Device-only: go to the real Models screen and point at the
-       * device-load buttons. Never pretend a served file exists. */
+       * device-load buttons. Never pretend a served file exists,
+       * and never auto-enter the world with a capsule pretending
+       * to be her: the Lab world can only take a served file. */
       dismissToApp(); goTab('tab-models');
       setTimeout(function () {
         var ll = document.getElementById('localLoad');
@@ -131,6 +276,7 @@
           f.name + ' is not served by the app. Her file stays on your device and is never uploaded. Tap "Open files" and pick her file, then she will appear in the Models list.',
           [{ label: 'Open files', fn: function () { var b = document.getElementById('llFiles'); if (b) b.click(); } },
            { label: 'Back to menu', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); show('menu'); } }]);
+        watchDeviceLoad(f);
       }, 150);
       return;
     }
@@ -145,6 +291,27 @@
         [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); loadSelected(); } }]);
     })();
   }
+  /* If a device file actually loads in the viewer, say plainly
+   * what that does and does not mean: she is in the Models view,
+   * but the Lab world still needs a served file for her, so Play
+   * does not auto-enter a capsule world in her name. */
+  function watchDeviceLoad(f) {
+    var seen = 0;
+    (function tick() {
+      if (!document.getElementById('pl2-status')) return;
+      var head = document.getElementById('viewerName');
+      var text = head ? head.textContent : '';
+      if (text.indexOf('loaded') >= 0 || text.indexOf('meshes') >= 0) {
+        var old = document.getElementById('pl2-status'); if (old) old.remove();
+        statusCard(f.name + ' loaded in Models view',
+          f.name + ' is loaded in the Models view. The Lab world needs a served file for her, so it cannot take her into the town yet. Pick a served character for the world, or go back to the menu.',
+          [{ label: 'Pick another character', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
+           { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
+        return;
+      }
+      if (++seen < 240) setTimeout(tick, 250);
+    })();
+  }
   function watchLoad(f) {
     var seen = 0;
     (function tick() {
@@ -154,16 +321,17 @@
         statusCard('Could not load ' + f.name,
           'The app tried to load her and it failed. Check your connection, then tap Retry. If the file is device-only, use "Load from this device" instead.',
           [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); loadSelected(); } },
-           { label: 'Load from this device', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); var ll = document.getElementById('localLoad'); if (ll) ll.scrollIntoView({ block: 'nearest' }); } }]);
+           { label: 'Load from this device', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); var ll = document.getElementById('localLoad'); if (ll) ll.scrollIntoView({ block: 'nearest' }); } },
+           { label: 'Back to menu', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); show('menu'); } }]);
         return;
       }
       if (text.indexOf('loaded') >= 0 || text.indexOf('meshes') >= 0) {
-        /* NAV-RECOVERY 2026-11-03: a loaded viewer model is not the world.
-         * Before this fix Play ended here, on the Models screen, and the
-         * Lab world was never entered. Offer the world explicitly. */
-        statusCard(f.name + ' loaded — open the Lab world',
-          f.name + ' is loaded in the Models view. Tap "Open Lab world" to take her into the live town world, with figures, a D-pad, and working menus.',
-          [{ label: 'Open Lab world', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }]);
+        /* PLAY BRIDGE 2026-11-03: one-tap success. A loaded viewer
+         * model now goes straight into the world — the old
+         * second-tap card is gone. If the Lab world does not
+         * actually hold her, openLabWorldForPlay shows a readable
+         * failure card instead of a capsule world in her name. */
+        openLabWorldForPlay(f);
         return;
       }
       if (++seen < 120) setTimeout(tick, 250); /* up to 30s, then stay silent-free: the viewer panel itself shows progress */
@@ -191,6 +359,41 @@
         if (!enter()) failed();
       }).catch(function () { failed(); });
     } else if (!enter()) { failed(); }
+  }
+  /* Play bridge, verified: enter the world, then prove the Lab
+   * scene holds the played character. Success = world showing,
+   * no card. Failure = a readable card with the exact problem
+   * plus Retry, Back to menu, and Load from device — never a
+   * silent card and never a fake "loaded" state. */
+  function openLabWorldForPlay(f) {
+    dismissToApp(); goTab('tab-lab');
+    var expected = f.servedName || f.name;
+    function failPlay(reason) {
+      statusCard('Could not take ' + f.name + ' into the world', reason,
+        [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); loadSelected(); } },
+         { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } },
+         { label: 'Load from this device', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); dismissToApp(); goTab('tab-models'); } }]);
+    }
+    function check(tries) {
+      if (window.__labTest && window.__labTest.active && window.__labTest.active() === 'menusv6') {
+        var modelName = window.__labTest.model ? window.__labTest.model() : null;
+        if (modelName === expected) return;
+        failPlay(f.name + ' loaded in the Models view, but did not load into the Lab world. The world opened with a different body, so Play stopped here instead of pretending she was in it.');
+        return;
+      }
+      if (tries < 120) setTimeout(function () { check(tries + 1); }, 250);
+      else failPlay('The Lab world files did not finish loading. Check your connection and try again.');
+    }
+    function enter() {
+      if (window.__labTest && window.__labTest.enter) { window.__labTest.enter('menusv6'); check(0); return true; }
+      return false;
+    }
+    if (window.PerfLoad && window.PerfLoad.loadGroup) {
+      window.PerfLoad.loadGroup('lab-menus').then(function () {
+        if (window.__labPickerRefresh) { try { window.__labPickerRefresh(); } catch (e) {} }
+        if (!enter()) check(0);
+      }).catch(function () { check(0); });
+    } else if (!enter()) { check(0); }
   }
   function cardHTML(f) {
     return '<button type="button" class="pl2-card" data-name="' + esc(f.name) + '">' +
@@ -236,8 +439,8 @@
       '<div id="pl2-screen-select" class="pl2-screen is-hidden"><h1>Character Select</h1><div class="pl2-select-head"><div class="pl2-avatar pl2-avatar-lg" id="pl2-select-hero-initials"></div><div><div id="pl2-select-hero-name"></div><div id="pl2-select-hero-status"></div></div></div><button class="pl2-bigbtn" id="pl2-s-play" type="button">' + ICON.play + ' Play this character</button> <button class="pl2-menubtn" id="pl2-s-back" type="button">Back to menu</button><div id="pl2-select-list" class="pl2-grid"></div></div>' +
       '<div id="pl2-screen-hud" class="pl2-screen is-hidden"><div class="pl2-hudtop"><div class="pl2-avatar" id="pl2-hud-initials">KI</div><div class="pl2-hudbars"><b id="pl2-hud-name">Kiriko (original)</b><div class="pl2-bar"><i style="width:100%"></i></div><div class="pl2-bar pl2-bar2"><i style="width:82%"></i></div></div><button class="pl2-iconbtn" id="pl2-hud-pause" type="button" aria-label="Pause">' + ICON.pause + '</button></div><p class="pl2-hint">1 finger rotate · 2 fingers pinch zoom</p><p class="pl2-hint">Play loads the picked character in the Models screen. If nothing loads, the status card explains why.</p><button class="pl2-menubtn" id="pl2-hud-play" type="button">' + ICON.play + ' Load this character now</button><button class="pl2-menubtn" id="pl2-hud-menu" type="button">' + ICON.home + ' Main menu</button></div>' +
       '<div id="pl2-screen-settings" class="pl2-screen is-hidden"><h1>Settings</h1><label class="pl2-row">Quality <select id="pl2-set-quality"><option>Low</option><option selected>Medium</option><option>High</option><option>Epic</option></select></label><label class="pl2-row"><input type="checkbox" checked> Sound on</label><label class="pl2-row"><input type="checkbox" checked> Touch hints on</label><button class="pl2-menubtn" id="pl2-set-update" type="button">Check for app update</button><p class="pl2-hint" id="pl2-set-update-note"></p><button class="pl2-bigbtn" id="pl2-set-back" type="button">Save &amp; back</button></div>' +
-      '<div id="pl2-screen-saves" class="pl2-screen is-hidden"><h1>Save / Load</h1><p class="pl2-row">No saves yet in this demo. Play, then save here.</p><button class="pl2-bigbtn" id="pl2-save-back" type="button">Back</button></div>' +
-      '<div id="pl2-screen-pause" class="pl2-screen is-hidden"><h1>Paused</h1><button class="pl2-bigbtn" id="pl2-p-resume" type="button">' + ICON.play + ' Resume</button><button class="pl2-menubtn" id="pl2-p-menu" type="button">' + ICON.home + ' Main menu</button><button class="pl2-menubtn" id="pl2-p-boot" type="button">Boot screen</button></div>';
+      '<div id="pl2-screen-saves" class="pl2-screen is-hidden"><h1>Save / Load</h1><p class="pl2-hint">Saves live only on this device and are never uploaded. Load restores the character file into the Lab world, plus player position, world time, and needs.</p><div id="pl2-saves-list"></div><button class="pl2-bigbtn" id="pl2-save-now" type="button">' + ICON.save + ' Save current game</button><p class="pl2-hint" id="pl2-save-note"></p><button class="pl2-bigbtn" id="pl2-save-back" type="button">Back</button></div>' +
+      '<div id="pl2-screen-pause" class="pl2-screen is-hidden"><h1>Paused</h1><button class="pl2-bigbtn" id="pl2-p-resume" type="button">' + ICON.play + ' Resume</button><button class="pl2-menubtn" id="pl2-p-save" type="button">' + ICON.save + ' Save game</button><p class="pl2-hint" id="pl2-p-save-note"></p><button class="pl2-menubtn" id="pl2-p-menu" type="button">' + ICON.home + ' Main menu</button><button class="pl2-menubtn" id="pl2-p-boot" type="button">Boot screen</button></div>';
     document.body.appendChild(root);
     var fl = document.createElement('button'); fl.type = 'button'; fl.id = 'pl2-float-menu'; fl.className = 'pl2-float-menu is-hidden';
     fl.innerHTML = ICON.home + ' Menu'; fl.addEventListener('click', function () { show('menu'); });
@@ -252,7 +455,14 @@
     document.getElementById('pl2-m-studio').onclick = function () { openLabWorld(); };
     document.getElementById('pl2-m-world').onclick = function () { openLabWorld(); };
     document.getElementById('pl2-m-settings').onclick = function () { show('settings'); };
-    document.getElementById('pl2-m-saves').onclick = function () { show('saves'); };
+    document.getElementById('pl2-m-saves').onclick = function () { renderSaves(); show('saves'); };
+    document.getElementById('pl2-save-now').onclick = function () {
+      var r = saveFromMenu();
+      var note = document.getElementById('pl2-save-note');
+      if (r.ok) { note.textContent = 'Saved to slot ' + (r.slot + 1) + '.'; renderSaves(); }
+      else if (r.reason === 'slots-full') note.textContent = 'All 3 save slots are full — delete one first.';
+      else note.textContent = 'Could not save: ' + r.reason + '.';
+    };
     document.getElementById('pl2-m-app').onclick = function () { dismissToApp(); goTab('tab-models'); };
     document.getElementById('pl2-s-play').onclick = loadSelected;
     document.getElementById('pl2-s-back').onclick = function () { show('menu'); };
@@ -262,6 +472,13 @@
     document.getElementById('pl2-set-back').onclick = function () { show('menu'); };
     document.getElementById('pl2-save-back').onclick = function () { show('menu'); };
     document.getElementById('pl2-p-resume').onclick = function () { show('hud'); };
+    document.getElementById('pl2-p-save').onclick = function () {
+      var r = saveFromMenu();
+      var note = document.getElementById('pl2-p-save-note');
+      if (r.ok) note.textContent = 'Saved to slot ' + (r.slot + 1) + '.';
+      else if (r.reason === 'slots-full') note.textContent = 'All 3 save slots are full — delete one in Save / Load first.';
+      else note.textContent = 'Could not save: ' + r.reason + '.';
+    };
     document.getElementById('pl2-p-menu').onclick = function () { show('menu'); };
     document.getElementById('pl2-p-boot').onclick = function () { show('boot'); };
     document.getElementById('pl2-set-update').onclick = function () {

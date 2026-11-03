@@ -161,7 +161,7 @@
     money: 120,
     needs: { energy: 80, hunger: 70, fun: 60, social: 50, comfort: 75 },
     camera: { x: 0, y: 18, z: 28, target: 'town-square', flying: false, flyProgress: 0 },
-    player: { x: 0, z: 3, moving: false, pokePulse: 0, pokeCount: 0 },
+    player: { x: 0, z: 3, name: null, direction: { x: 0, z: 1 }, moving: false, pokePulse: 0, pokeCount: 0 },
     quests: [
       { id: 'visit-all', name: 'Walk the town', detail: 'Visit Town Square, Park and Beach', steps: ['town-square', 'park', 'beach'], done: {}, complete: false },
       { id: 'meet-3', name: 'Meet three neighbours', detail: 'Poke or talk to 3 different NPCs', steps: [], met: [], complete: false },
@@ -224,6 +224,7 @@
       if (d < o.r && d > 0) { nx = o.x + ox / d * o.r; nz = o.z + oz / d * o.r; }
     }
     world.player.x = nx; world.player.z = nz; world.player.moving = (dx !== 0 || dz !== 0);
+    if (dx !== 0 || dz !== 0) world.player.direction = { x: dx, z: dz };
     var lot = nearestLot(nx, nz);
     if (lot) markVisit(lot.id);
     return { ok: true, x: nx, z: nz, lot: lot ? lot.id : null };
@@ -260,6 +261,12 @@
     else if (action === 'play') { n.fun = clamp(n.fun + 25, 0, 100); n.energy = clamp(n.energy - 10, 0, 100); }
     else return { ok: false, reason: 'unknown-action', action: action };
     return { ok: true, action: action, needs: { energy: n.energy, hunger: n.hunger, fun: n.fun, social: n.social, comfort: n.comfort } };
+  }
+  function setPlayerCharacter(name) {
+    if (typeof name !== 'string' || !name.trim()) return { ok: false, reason: 'invalid-character' };
+    world.selectedCharacter = name.trim();
+    world.player.name = world.selectedCharacter;
+    return { ok: true, character: world.selectedCharacter, player: world.player.name };
   }
   function pickCharacter(name, fromCamera) {
     if (FAVORITES.indexOf(name) === -1) return { ok: false, reason: 'unknown-character', name: name };
@@ -464,7 +471,7 @@
       controls = [{ type: 'about', text: 'Physique Lab. Live World v6. Bright world, glass menus, one window at a time. Models load from your device only.' }];
     } else if (w.kind === 'buttons') {
       var btns = (id === 'pause') ? ['Resume', 'Settings', 'Main Menu']
-        : (id === 'main') ? ['Play', 'Character Select', 'Town', 'Settings']
+        : (id === 'main') ? ['Play', 'Character Select', 'Town', 'Library', 'Archive', 'About', 'Settings']
         : (id === 'boot') ? ['Play', 'Continue', 'Settings']
         : (id === 'emotes') ? ['Wave', 'Smile', 'Blink', 'Poke']
         : (id === 'videosaver') ? ['Save video', 'Open folder']
@@ -499,7 +506,7 @@
     ICONS: ICON_PATHS, icon: icon, OBSTACLES: OBSTACLES,
     windowMaxPx: windowMaxPx, pickCharacter: pickCharacter, flyStep: flyStep,
     setCameraMode: setCameraMode, getWindow: getWindow, goToLot: goToLot,
-    movePlayer: movePlayer, pokeFigure: pokeFigure, doAction: doAction,
+    movePlayer: movePlayer, setPlayerCharacter: setPlayerCharacter, pokeFigure: pokeFigure, doAction: doAction,
     windowContent: windowContent, toggleSetting: toggleSetting, setSlider: setSlider,
     setModelLoaded: setModelLoaded, modelState: modelState, setRenderState: setRenderState,
     easeInOutCubic: easeInOutCubic,
@@ -624,8 +631,13 @@
             card.appendChild(btn(ctl.label, 'play', function () { api.closeWindow(); }));
           } else if (ctl.label === 'Settings') {
             card.appendChild(btn(ctl.label, 'settings', function () { api.openWindow('settings'); }));
-          } else if (ctl.label === 'Main Menu' || ctl.label === 'Character Select' || ctl.label === 'Town') {
-            card.appendChild(btn(ctl.label, 'home', function () { api.openWindow(ctl.label === 'Main Menu' ? 'main' : ctl.label === 'Town' ? 'town' : 'character'); }));
+          } else if (ctl.label === 'Main Menu' || ctl.label === 'Character Select' || ctl.label === 'Town' ||
+                     ctl.label === 'Library' || ctl.label === 'Archive' || ctl.label === 'About') {
+            card.appendChild(btn(ctl.label, 'home', function () {
+              var target = ctl.label === 'Main Menu' ? 'main' : ctl.label === 'Town' ? 'town' :
+                ctl.label === 'Character Select' ? 'character' : ctl.label.toLowerCase();
+              api.openWindow(target);
+            }));
           } else if (ctl.label === 'Play' || ctl.label === 'Continue') {
             card.appendChild(btn(ctl.label, 'play', function () { api.openWindow('worldpreview'); }));
           } else {
@@ -658,7 +670,7 @@
    * real lot geometry, interiors, lamp posts, walking figures
    * with legs and arms, a movable player figure, NPC schedules
    * (walk, then dwell at a lot, then walk on). */
-  var labCtx = null, worldGroup = null, npcFigures = [], playerFigure = null, appliedMode = null;
+  var labCtx = null, worldGroup = null, npcFigures = [], playerFigure = null, playerModel = null, appliedMode = null;
   function mat(THREE, color) { return new THREE.MeshStandardMaterial({ color: color, roughness: 0.9, metalness: 0 }); }
   function box(THREE, w, h, d, color, x, y, z) {
     var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(THREE, color));
@@ -679,7 +691,7 @@
     fig.userData = { armL: armL, armR: armR, legL: legL, legR: legR, body: body, head: head };
     return fig;
   }
-  function buildTown(THREE) {
+  function buildTown(THREE, usePlayerModel) {
     var group = new THREE.Group();
     var ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), mat(THREE, 0x7fb069));
     ground.rotation.x = -Math.PI / 2; group.add(ground);
@@ -738,12 +750,17 @@
         group.add(box(THREE, 1, 1.5, 1, 0x222233, lot.x + 2, 1.2, lot.z));
       }
     });
-    npcFigures = world.npcs.map(function (npc, i) {
+    npcFigures = world.npcs.filter(function (npc) {
+      return !world.selectedCharacter || npc.name !== world.selectedCharacter;
+    }).map(function (npc, i) {
       var fig = figure(THREE, [0xc0392b, 0x2980b9, 0x8e44ad, 0xd35400, 0x16a085][i % 5], npc.x, npc.z);
-      group.add(fig); return fig;
+      group.add(fig); return { npc: npc, figure: fig };
     });
-    playerFigure = figure(THREE, 0xf2c14e, world.player.x, world.player.z);
-    group.add(playerFigure);
+    playerFigure = null;
+    if (!usePlayerModel) {
+      playerFigure = figure(THREE, 0xf2c14e, world.player.x, world.player.z);
+      group.add(playerFigure);
+    }
     return group;
   }
   function applyCameraMode(ctx) {
@@ -777,7 +794,14 @@
             sun.position.set(5, 10, 4); ctx.scene.add(sun); ctx.scene.userData.v6Sun = sun;
             if (ctx.THREE && ctx.THREE.Color) { try { ctx.scene.background = new ctx.THREE.Color(0xbfd4ff); } catch (e) {} }
           }
-          if (ctx && ctx.scene && ctx.THREE) { worldGroup = buildTown(ctx.THREE); ctx.scene.add(worldGroup); }
+          playerModel = (ctx && ctx.model) ? ctx.model : null;
+          if (playerModel) {
+            playerModel.visible = true;
+            playerModel.position.x = world.player.x;
+            playerModel.position.z = world.player.z;
+            playerModel.rotation.y = Math.atan2(world.player.direction.x, world.player.direction.z);
+          }
+          if (ctx && ctx.scene && ctx.THREE) { worldGroup = buildTown(ctx.THREE, !!playerModel); ctx.scene.add(worldGroup); }
           setRenderState('ready');
         } catch (e) {
           setRenderState('webgl-unavailable', String(e && e.message ? e.message : e));
@@ -790,7 +814,7 @@
         if (ctx && ctx.scene && worldGroup) ctx.scene.remove(worldGroup);
         if (ctx && ctx.scene && ctx.scene.userData.v6Hemi) ctx.scene.remove(ctx.scene.userData.v6Hemi);
         if (ctx && ctx.scene && ctx.scene.userData.v6Sun) ctx.scene.remove(ctx.scene.userData.v6Sun);
-        worldGroup = null; npcFigures = []; playerFigure = null; labCtx = null;
+        worldGroup = null; npcFigures = []; playerFigure = null; playerModel = null; labCtx = null;
         if (ctx && ctx.controls) ctx.controls.enabled = true;
       },
       update: function (dt) {
@@ -809,8 +833,9 @@
         } else {
           applyCameraMode(labCtx);
         }
-        npcFigures.forEach(function (fig, i) {
-          var npc = world.npcs[i]; if (!npc) return;
+        npcFigures.forEach(function (entry) {
+          var npc = entry.npc, fig = entry.figure;
+          if (!npc || !fig) return;
           fig.position.set(npc.x, 0, npc.z);
           var breath = 1 + Math.sin(npc.breathPhase * Math.PI * 2) * 0.02;
           var pulse = 1 + npc.pokePulse * 0.15;
@@ -826,9 +851,11 @@
           var pp = 1 + world.player.pokePulse * 0.2;
           playerFigure.scale.set(pp, pp, pp);
         }
-        if (labCtx && labCtx.model) {
-          var m = labCtx.model;
-          m.scale.y = (m.userData.baseScale ? m.userData.baseScale.y : 1) * (1 + Math.sin(world.npcs[0].breathPhase * Math.PI * 2) * 0.01);
+        if (playerModel) {
+          playerModel.position.x = world.player.x;
+          playerModel.position.z = world.player.z;
+          if (world.player.direction) playerModel.rotation.y = Math.atan2(world.player.direction.x, world.player.direction.z);
+          playerModel.visible = true;
         }
       },
       onPointerDown: function () { return false; },

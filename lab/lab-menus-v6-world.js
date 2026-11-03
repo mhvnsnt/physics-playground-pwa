@@ -358,7 +358,15 @@
     { id: 'videosaver', title: 'Video Saver', layer: 'Menu', icon: 'play', kind: 'buttons', pattern: 'Sims 4', measured: 'Bottom bar controls, single panel, 15px body' },
     { id: 'topfive', title: 'Top Five Systems', layer: 'Menu', icon: 'grid', kind: 'list', pattern: 'Tekken 8', measured: 'Numbered presets 1..5, grid, 12px gap', items: ['Preset 1', 'Preset 2', 'Preset 3', 'Preset 4', 'Preset 5'] },
     { id: 'demos', title: 'Demos & Drills', layer: 'Menu', icon: 'play', kind: 'buttons', pattern: 'Lyra', measured: 'Stack: one active widget, back pops to previous' },
-    { id: 'library', title: 'Library', layer: 'Menu', icon: 'grid', kind: 'list', pattern: 'Lyra', measured: 'Searchable resource index, one active menu window', items: ['Physics engines — Rapier, Matter, MuJoCo, PyBullet', 'Character generation — MB-Lab and rig tools', 'CC0 practice models — Quaternius', 'Animation and moveset research — teardown-derived data', 'Props and scenes — the Physique Lab content library'] },
+    { id: 'library', title: 'Library', layer: 'Menu', icon: 'grid', kind: 'list', pattern: 'Lyra', measured: 'Searchable resource index, one active menu window', items: [
+      'Moveset research — Tekken 3: 20 decoded motion banks, 3,247 rows and branch graphs; clip-to-move verification is still required',
+      'Wrestling research — WWF No Mercy: 176 positional move slots; Western Heart index has 5,762 clips while GRE status says 5,787 (reconcile before playback)',
+      'Customization research — Tekken 7: 16 equipment slots (IDs 1–15 and 17); Western Heart parts registry has 1,148 entries',
+      'Animation sources — CMU mocap, Mixamo and Quaternius; source, license and retarget confidence must travel with every clip',
+      'World and arena research — Eastern Mind 5 lands, No Mercy 17 arenas, Virtua Fighter 5 38 stages; not yet imported into this PWA',
+      'Physics stack — Rapier is available to Lab modules; the Live World v6 town controller still uses bounded navigation, not rigid-body character physics',
+      'Character generation — MB-Lab, rig tools and the local-only GLB import path'
+    ] },
     { id: 'archive', title: 'Archive', layer: 'Menu', icon: 'search', kind: 'list', pattern: 'Skyrim', measured: 'Scrollable legacy index, preserved without becoming the startup shell', items: ['2D physics demos', 'Practice drills', 'Earlier menu prototypes v3–v5', 'Legacy examples and experiments'] },
     { id: 'about', title: 'About', layer: 'Menu', icon: 'eye', kind: 'about', pattern: 'Lyra', measured: 'Readable project, provenance and licensing notes' },
     { id: 'camera', title: 'Camera Modes', layer: 'Menu', icon: 'camera', kind: 'camera', pattern: 'GTA 5', measured: 'V key camera switch rebuilt as mode buttons, 48px targets, live world behind' },
@@ -471,7 +479,7 @@
       });
       controls.unshift({ type: 'consent-bar', text: 'Consent on. Stop ends the scene at once.', actions: ['Stop'] });
     } else if (w.kind === 'about') {
-      controls = [{ type: 'about', text: 'Physique Lab is a mobile-first 3D character physics playground with a playable town, character tools and simulation labs. Its modular menu and experience flow are inspired by Lyra and other games, but the PWA world and UI are our own implementation. Game assets and proprietary game code are not copied.' }];
+      controls = [{ type: 'about', text: 'Physique Lab is a Three.js browser PWA, not an Unreal Lyra build. Its bright menu and state-gated experience handoff use Lyra-like modular feature patterns; the world and UI are our own implementation. Research inputs include the game-reverse-engineering repository and Western Heart teardown, moveset and creation-suite audits. Proprietary game code and extracted game assets are not copied into the public runtime. The served Qhala GLB is a preview; the final phone GLB remains device-only. Live World v6 currently provides town navigation and D-pad movement; Rapier rigid-body character physics, full moveset playback and the complete creation suite remain separate integration work.' }];
     } else if (w.kind === 'buttons') {
       var btns = (id === 'pause') ? ['Resume', 'Settings', 'Main Menu']
         : (id === 'main') ? ['Play', 'Character Select', 'Town', 'Library', 'Archive', 'About', 'Settings']

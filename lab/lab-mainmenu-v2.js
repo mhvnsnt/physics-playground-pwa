@@ -38,11 +38,11 @@
   var FAVORITES = [
     { name: 'Adri', servedName: null, status: 'Load from this device' },
     { name: 'Kiriko (original)', servedName: null, status: 'Load from this device · SultryRenders' },
-    { name: 'Qhala', servedName: 'Qhala', status: 'In the app' },
+    { name: 'Qhala', servedName: 'Qhala', status: 'Preview model in app · final phone GLB remains device-only' },
     { name: 'Daldri', servedName: null, status: 'Load from this device' },
     { name: 'Conduit', servedName: null, status: 'Load from this device' },
     { name: 'Melanie Hazelton', servedName: null, status: 'Load from this device' },
-    { name: 'Jessy 2.0', servedName: 'Jessy 2.0', status: 'In the app · file loads from device if missing' },
+    { name: 'Jessy 2.0', servedName: null, status: 'Load from this device' },
     { name: 'Kasumi', servedName: null, status: 'Load from this device' },
     { name: 'Chun-li Summer', servedName: null, status: 'Load from this device' }
   ];
@@ -210,8 +210,12 @@
     function loadSelectedIntoLab() {
       var lab = window.PhysicsLab;
       var selectedName = state.selected.servedName;
+      if (!selectedName) {
+        retryCard('This character is device-only. Load her file from this device first; the app will not substitute a placeholder player.');
+        return;
+      }
       if (!lab || typeof lab.selectModelByName !== 'function') { retryCard('The Lab model handoff is not available yet. Reload the app and tap Retry.'); return; }
-      if (!selectedName || lab.getCurrentModelName() === selectedName) { enterWorld(); return; }
+      if (lab.getCurrentModelName() === selectedName) { enterWorld(); return; }
       var finished = false;
       var timer = setTimeout(function () {
         if (!finished) { finished = true; retryCard('The selected character did not finish loading into the Lab scene within 30 seconds. Tap Retry to try again.'); }

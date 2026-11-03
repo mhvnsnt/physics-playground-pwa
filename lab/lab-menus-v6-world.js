@@ -270,7 +270,7 @@
   }
   function pickCharacter(name, fromCamera) {
     if (FAVORITES.indexOf(name) === -1) return { ok: false, reason: 'unknown-character', name: name };
-    var from = fromCamera || world.camera;
+    var from = fromCamera || (labCtx && labCtx.camera ? { x: labCtx.camera.position.x, y: labCtx.camera.position.y, z: labCtx.camera.position.z } : world.camera);
     var npc = null;
     for (var i = 0; i < world.npcs.length; i++) if (world.npcs[i].name === name) npc = world.npcs[i];
     var lot = npc ? lotById(npc.lot) : WORLD_LOTS[0];
@@ -895,7 +895,7 @@
       },
       exit: function (ctx) {
         restorePlayerModel();
-        world.input.x = 0; world.input.z = 0; pointerMoveInput.x = 0; pointerMoveInput.z = 0; keyMoveInput.x = 0; keyMoveInput.z = 0;
+        world.input.x = 0; world.input.z = 0; pointerMoveInput.x = 0; pointerMoveInput.z = 0; keyMoveInput.x = 0; keyMoveInput.z = 0; heldKeys = {};
         if (ctx && ctx.scene && worldGroup) ctx.scene.remove(worldGroup);
         if (ctx && ctx.scene && ctx.scene.userData.v6Hemi) ctx.scene.remove(ctx.scene.userData.v6Hemi);
         if (ctx && ctx.scene && ctx.scene.userData.v6Sun) ctx.scene.remove(ctx.scene.userData.v6Sun);
@@ -921,6 +921,7 @@
           labCtx.controls.target.lerp(target, Math.min(1, dt * 5));
           labCtx.camera.position.lerp(desired, Math.min(1, dt * 5));
           world.camera.x = labCtx.camera.position.x; world.camera.y = labCtx.camera.position.y; world.camera.z = labCtx.camera.position.z;
+          world.camera.target = world.selectedCharacter || 'player';
           labCtx.controls.enabled = true;
         } else {
           applyCameraMode(labCtx);
@@ -958,6 +959,8 @@
           activeWindow: world.activeWindow || null, renderState: world.renderState.state,
           playerModelName: playerModelBinding && labCtx && labCtx.modelEntry ? labCtx.modelEntry.name : null,
           playerModelAttached: !!playerModelBinding, npcCount: world.npcs.length,
+          figureCount: npcFigures.length + (playerFigure ? 1 : 0),
+          playerModelWorldPosition: playerFigure ? { x: playerFigure.position.x, y: playerFigure.position.y, z: playerFigure.position.z } : null,
           player: { x: world.player.x, z: world.player.z, moving: world.player.moving },
           npcs: world.npcs.map(function (n) { return { name: n.name, x: n.x, z: n.z, lot: n.lot, state: n.state }; }) };
       }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-03T03:59:17",
+ "generated": "2026-11-03T05:08:25",
  "videos": [
   {
    "id": "v1",
@@ -14,104 +14,127 @@
     "sha256": "929d39e8603be4e583336aa9012d6c058a23d1abbe504acb98755d988f2106a6",
     "bytes": 4042050
    },
-   "stages": {
-    "probe": "ok",
-    "scenes": "ok",
-    "transcribe": "error",
-    "ocr": "blocked",
-    "tags": "blocked",
-    "pose": "error",
-    "face": "error",
-    "flow": "ok",
-    "overlay": "ok"
-   },
+   "stages": {},
    "scenes": [
     {
      "index": 0,
      "start_s": 0.0,
      "end_s": 5.167,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "the blender 3d software interface",
+     "top_tag_score": 0.3712,
      "mean_flow": 1.564
     },
     {
      "index": 1,
      "start_s": 5.167,
      "end_s": 7.8,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "the blender 3d software interface",
+     "top_tag_score": 0.5586,
      "mean_flow": 1.713
     },
     {
      "index": 2,
      "start_s": 7.8,
      "end_s": 13.267,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "a 3d model of a creature or monster",
+     "top_tag_score": 0.5155,
      "mean_flow": 0.837
     },
     {
      "index": 3,
      "start_s": 13.267,
      "end_s": 14.767,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "the blender 3d software interface",
+     "top_tag_score": 0.8152,
      "mean_flow": 3.636
     },
     {
      "index": 4,
      "start_s": 14.767,
      "end_s": 15.3,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "the blender 3d software interface",
+     "top_tag_score": 0.8255,
      "mean_flow": 4.602
     },
     {
      "index": 5,
      "start_s": 15.3,
      "end_s": 24.633,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "the blender 3d software interface",
+     "top_tag_score": 0.9456,
      "mean_flow": 1.451
     },
     {
      "index": 6,
      "start_s": 24.633,
      "end_s": 33.6,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "the blender 3d software interface",
+     "top_tag_score": 0.4238,
      "mean_flow": 1.419
     },
     {
      "index": 7,
      "start_s": 33.6,
      "end_s": 42.367,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "the blender 3d software interface",
+     "top_tag_score": 0.6868,
      "mean_flow": 1.388
     },
     {
      "index": 8,
      "start_s": 42.367,
      "end_s": 50.1,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "face tracking or motion capture visualization",
+     "top_tag_score": 0.4683,
      "mean_flow": 1.823
     },
     {
      "index": 9,
      "start_s": 50.1,
      "end_s": 54.1,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "text or captions on a screen",
+     "top_tag_score": 0.8315,
      "mean_flow": 1.168
     }
    ],
-   "transcript_segments": 0,
-   "ocr_lines": 0,
+   "transcript_segments": 20,
+   "ocr_lines": 193,
    "pose_coverage": null,
-   "face_status": "error",
-   "aggregate_tags": []
+   "face_status": null,
+   "aggregate_tags": [
+    {
+     "label": "the blender 3d software interface",
+     "max_score": 0.9456
+    },
+    {
+     "label": "text or captions on a screen",
+     "max_score": 0.8315
+    },
+    {
+     "label": "a 3d model of a creature or monster",
+     "max_score": 0.5155
+    },
+    {
+     "label": "face tracking or motion capture visualization",
+     "max_score": 0.4683
+    },
+    {
+     "label": "a 3d computer graphics software interface",
+     "max_score": 0.2841
+    },
+    {
+     "label": "a clay render of a human body sculpture",
+     "max_score": 0.265
+    },
+    {
+     "label": "a software menu or parameter list",
+     "max_score": 0.0749
+    },
+    {
+     "label": "two characters fighting in a video game",
+     "max_score": 0.0142
+    }
+   ]
   },
   {
    "id": "v2",
@@ -126,72 +149,95 @@
     "sha256": "7bf2592a0afe9e12df92791073109d9e225982db25886377f224824ade7d38d4",
     "bytes": 701065
    },
-   "stages": {
-    "probe": "ok",
-    "scenes": "ok",
-    "transcribe": "error",
-    "ocr": "blocked",
-    "tags": "blocked",
-    "pose": "error",
-    "face": "error",
-    "flow": "ok",
-    "overlay": "ok"
-   },
+   "stages": {},
    "scenes": [
     {
      "index": 0,
      "start_s": 0.0,
      "end_s": 1.7,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "face tracking or motion capture visualization",
+     "top_tag_score": 0.4544,
      "mean_flow": 2.052
     },
     {
      "index": 1,
      "start_s": 1.7,
      "end_s": 3.233,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "face tracking or motion capture visualization",
+     "top_tag_score": 0.8846,
      "mean_flow": 2.988
     },
     {
      "index": 2,
      "start_s": 3.233,
      "end_s": 6.367,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "text or captions on a screen",
+     "top_tag_score": 0.27,
      "mean_flow": 6.719
     },
     {
      "index": 3,
      "start_s": 6.367,
      "end_s": 8.4,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "a clay render of a human body sculpture",
+     "top_tag_score": 0.8535,
      "mean_flow": 7.373
     },
     {
      "index": 4,
      "start_s": 8.4,
      "end_s": 10.067,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "a clay render of a human body sculpture",
+     "top_tag_score": 0.6073,
      "mean_flow": 3.974
     },
     {
      "index": 5,
      "start_s": 10.067,
      "end_s": 14.067,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "text or captions on a screen",
+     "top_tag_score": 0.6841,
      "mean_flow": 1.069
     }
    ],
-   "transcript_segments": 0,
-   "ocr_lines": 0,
+   "transcript_segments": 1,
+   "ocr_lines": 18,
    "pose_coverage": null,
-   "face_status": "error",
-   "aggregate_tags": []
+   "face_status": null,
+   "aggregate_tags": [
+    {
+     "label": "face tracking or motion capture visualization",
+     "max_score": 0.8846
+    },
+    {
+     "label": "a clay render of a human body sculpture",
+     "max_score": 0.8535
+    },
+    {
+     "label": "text or captions on a screen",
+     "max_score": 0.6841
+    },
+    {
+     "label": "a 3d model of a creature or monster",
+     "max_score": 0.247
+    },
+    {
+     "label": "a person talking to the camera",
+     "max_score": 0.2288
+    },
+    {
+     "label": "the blender 3d software interface",
+     "max_score": 0.1277
+    },
+    {
+     "label": "a software menu or parameter list",
+     "max_score": 0.1119
+    },
+    {
+     "label": "an anime style character face",
+     "max_score": 0.0823
+    }
+   ]
   },
   {
    "id": "v3",
@@ -206,88 +252,111 @@
     "sha256": "d9178a09dd49616575403f78c1a048b427ebb4cb61cab45289dc24b3c33daed8",
     "bytes": 7020239
    },
-   "stages": {
-    "probe": "ok",
-    "scenes": "ok",
-    "transcribe": "error",
-    "ocr": "blocked",
-    "tags": "blocked",
-    "pose": "error",
-    "face": "error",
-    "flow": "ok",
-    "overlay": "ok"
-   },
+   "stages": {},
    "scenes": [
     {
      "index": 0,
      "start_s": 0.0,
      "end_s": 1.833,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "a 3d model of a creature or monster",
+     "top_tag_score": 0.9067,
      "mean_flow": 2.339
     },
     {
      "index": 1,
      "start_s": 1.833,
      "end_s": 8.167,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "a 3d model of a creature or monster",
+     "top_tag_score": 0.5119,
      "mean_flow": 3.003
     },
     {
      "index": 2,
      "start_s": 8.167,
      "end_s": 25.3,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "a 3d model of a creature or monster",
+     "top_tag_score": 0.9024,
      "mean_flow": 1.911
     },
     {
      "index": 3,
      "start_s": 25.3,
      "end_s": 26.4,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "a rotating 3d model turntable",
+     "top_tag_score": 0.5031,
      "mean_flow": 7.072
     },
     {
      "index": 4,
      "start_s": 26.4,
      "end_s": 30.133,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "the blender 3d software interface",
+     "top_tag_score": 0.4444,
      "mean_flow": 4.98
     },
     {
      "index": 5,
      "start_s": 30.133,
      "end_s": 36.667,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "the blender 3d software interface",
+     "top_tag_score": 0.8539,
      "mean_flow": 5.286
     },
     {
      "index": 6,
      "start_s": 36.667,
      "end_s": 54.533,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "a 3d model of a creature or monster",
+     "top_tag_score": 0.7828,
      "mean_flow": 1.86
     },
     {
      "index": 7,
      "start_s": 54.533,
      "end_s": 58.533,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "text or captions on a screen",
+     "top_tag_score": 0.5412,
      "mean_flow": 1.522
     }
    ],
-   "transcript_segments": 0,
-   "ocr_lines": 0,
+   "transcript_segments": 20,
+   "ocr_lines": 70,
    "pose_coverage": null,
-   "face_status": "error",
-   "aggregate_tags": []
+   "face_status": null,
+   "aggregate_tags": [
+    {
+     "label": "a 3d model of a creature or monster",
+     "max_score": 0.9067
+    },
+    {
+     "label": "the blender 3d software interface",
+     "max_score": 0.8539
+    },
+    {
+     "label": "text or captions on a screen",
+     "max_score": 0.5412
+    },
+    {
+     "label": "a rotating 3d model turntable",
+     "max_score": 0.5031
+    },
+    {
+     "label": "a software menu or parameter list",
+     "max_score": 0.1956
+    },
+    {
+     "label": "a 3d computer graphics software interface",
+     "max_score": 0.1679
+    },
+    {
+     "label": "two characters fighting in a video game",
+     "max_score": 0.1457
+    },
+    {
+     "label": "an anime style character face",
+     "max_score": 0.1134
+    }
+   ]
   },
   {
    "id": "v4",
@@ -302,40 +371,59 @@
     "sha256": "8d46482ab01348a2217cad8b63bf096c4d62c536eedf69435b16007892819aea",
     "bytes": 1795092
    },
-   "stages": {
-    "probe": "ok",
-    "scenes": "ok",
-    "transcribe": "error",
-    "ocr": "blocked",
-    "tags": "blocked",
-    "pose": "error",
-    "face": "error",
-    "flow": "ok",
-    "overlay": "ok"
-   },
+   "stages": {},
    "scenes": [
     {
      "index": 0,
      "start_s": 0.0,
      "end_s": 10.567,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "text or captions on a screen",
+     "top_tag_score": 0.6567,
      "mean_flow": 6.738
     },
     {
      "index": 1,
      "start_s": 10.567,
      "end_s": 14.567,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "text or captions on a screen",
+     "top_tag_score": 0.7094,
      "mean_flow": 2.12
     }
    ],
    "transcript_segments": 0,
-   "ocr_lines": 0,
+   "ocr_lines": 12,
    "pose_coverage": null,
-   "face_status": "error",
-   "aggregate_tags": []
+   "face_status": null,
+   "aggregate_tags": [
+    {
+     "label": "text or captions on a screen",
+     "max_score": 0.7094
+    },
+    {
+     "label": "two characters fighting in a video game",
+     "max_score": 0.1985
+    },
+    {
+     "label": "the blender 3d software interface",
+     "max_score": 0.0832
+    },
+    {
+     "label": "a software menu or parameter list",
+     "max_score": 0.0718
+    },
+    {
+     "label": "face tracking or motion capture visualization",
+     "max_score": 0.0599
+    },
+    {
+     "label": "a 3d computer graphics software interface",
+     "max_score": 0.0509
+    },
+    {
+     "label": "a person talking to the camera",
+     "max_score": 0.0176
+    }
+   ]
   },
   {
    "id": "v5",
@@ -350,42 +438,63 @@
     "sha256": "4ef33bf349cdef97b66048f477fc33d871ab76047bcac1ae916df2491d3b9131",
     "bytes": 1758779
    },
-   "stages": {
-    "probe": "ok",
-    "scenes": "ok",
-    "transcribe": "error",
-    "ocr": "blocked",
-    "tags": "blocked",
-    "pose": "error",
-    "dwpose": "ok",
-    "face": "error",
-    "flow": "ok",
-    "bvh": "ok",
-    "overlay": "ok"
-   },
+   "stages": {},
    "scenes": [
     {
      "index": 0,
      "start_s": 0.0,
      "end_s": 13.1,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "a person performing a flip or cartwheel in the air",
+     "top_tag_score": 0.9924,
      "mean_flow": 8.96
     },
     {
      "index": 1,
      "start_s": 13.1,
      "end_s": 17.1,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "text or captions on a screen",
+     "top_tag_score": 0.8318,
      "mean_flow": 1.907
     }
    ],
-   "transcript_segments": 0,
-   "ocr_lines": 0,
+   "transcript_segments": 4,
+   "ocr_lines": 6,
    "pose_coverage": null,
-   "face_status": "error",
-   "aggregate_tags": []
+   "face_status": null,
+   "aggregate_tags": [
+    {
+     "label": "a person performing a flip or cartwheel in the air",
+     "max_score": 0.9924
+    },
+    {
+     "label": "text or captions on a screen",
+     "max_score": 0.8318
+    },
+    {
+     "label": "face tracking or motion capture visualization",
+     "max_score": 0.0497
+    },
+    {
+     "label": "a software menu or parameter list",
+     "max_score": 0.0486
+    },
+    {
+     "label": "a 3d computer graphics software interface",
+     "max_score": 0.0187
+    },
+    {
+     "label": "a person talking to the camera",
+     "max_score": 0.0164
+    },
+    {
+     "label": "a person standing outdoors",
+     "max_score": 0.0052
+    },
+    {
+     "label": "a 3d model of a creature or monster",
+     "max_score": 0.0009
+    }
+   ]
   },
   {
    "id": "v6",
@@ -400,56 +509,79 @@
     "sha256": "09cc7339512f2768d125d218fdb07f9cfbfa91fce5fed3fb9e67e9b822651270",
     "bytes": 719229
    },
-   "stages": {
-    "probe": "ok",
-    "scenes": "ok",
-    "transcribe": "error",
-    "ocr": "blocked",
-    "tags": "blocked",
-    "pose": "error",
-    "face": "error",
-    "flow": "ok",
-    "overlay": "ok"
-   },
+   "stages": {},
    "scenes": [
     {
      "index": 0,
      "start_s": 0.0,
      "end_s": 8.333,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "text or captions on a screen",
+     "top_tag_score": 0.2536,
      "mean_flow": 0.908
     },
     {
      "index": 1,
      "start_s": 8.333,
      "end_s": 10.733,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "face tracking or motion capture visualization",
+     "top_tag_score": 0.3644,
      "mean_flow": 5.478
     },
     {
      "index": 2,
      "start_s": 10.733,
      "end_s": 11.833,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "an anime style character face",
+     "top_tag_score": 0.7453,
      "mean_flow": 11.21
     },
     {
      "index": 3,
      "start_s": 11.833,
      "end_s": 15.833,
-     "top_tag": null,
-     "top_tag_score": null,
+     "top_tag": "text or captions on a screen",
+     "top_tag_score": 0.6616,
      "mean_flow": 1.514
     }
    ],
-   "transcript_segments": 0,
-   "ocr_lines": 0,
+   "transcript_segments": 2,
+   "ocr_lines": 60,
    "pose_coverage": null,
-   "face_status": "error",
-   "aggregate_tags": []
+   "face_status": null,
+   "aggregate_tags": [
+    {
+     "label": "an anime style character face",
+     "max_score": 0.7453
+    },
+    {
+     "label": "text or captions on a screen",
+     "max_score": 0.6616
+    },
+    {
+     "label": "face tracking or motion capture visualization",
+     "max_score": 0.3644
+    },
+    {
+     "label": "a 3d model of a creature or monster",
+     "max_score": 0.128
+    },
+    {
+     "label": "a person talking to the camera",
+     "max_score": 0.1267
+    },
+    {
+     "label": "the blender 3d software interface",
+     "max_score": 0.114
+    },
+    {
+     "label": "a 3d computer graphics software interface",
+     "max_score": 0.0626
+    },
+    {
+     "label": "a software menu or parameter list",
+     "max_score": 0.0598
+    }
+   ]
   }
  ]
 }

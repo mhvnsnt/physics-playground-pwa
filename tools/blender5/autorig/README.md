@@ -43,6 +43,35 @@ xvfb-run -a env -u PYTHONPATH $BLENDER -b \
 Stages can run separately (`characterize` is read-only and prints the
 JSON report: meshes, existing bones, morphs, height, verdict).
 
+## Fix history (2026-11-02, post-merge hardening)
+
+The first merged version's proof render caught three real bugs; all
+three are fixed and re-proven — the renders tell the story
+(`build1-autorig-rigged-dance-after-20261102.png` = v2, exploded;
+`-v3-` = core pose fixed, hand debris; `-v8-` = clean):
+
+1. **Retarget double-transform** — pose bones were assigned a
+   parent-relative matrix where `PoseBone.matrix` expects the
+   armature-space matrix; children compounded the error and the pose
+   exploded. Fixed: assign the desired armature-space matrix directly
+   (Blender back-solves `matrix_basis`), and capture the source REST
+   pose with no action applied (v2 captured frame 0 of the dance
+   itself as "rest").
+2. **Front detection yawed the rig 90°** — the mean-of-lowest-verts
+   toe signal (~8 cm) was swamped by foot placement noise, so one rig
+   was built sideways and bone-heat poisoned every weight. Fixed:
+   arm-span axis determines the side axis; toe-vs-heel max extents
+   pick the sign.
+3. **Weight pruning rejected** — a distance-based influence audit was
+   built twice (head-point, then segment thresholds) and measured:
+   with the rig correctly placed, bone-heat is geographically sound,
+   and stylized anatomy (mitten hands 12–19 cm from the template's
+   finger segments) makes absolute thresholds misfire on most
+   legitimate influences; the pruned render was visibly worse. The
+   audit that ships is **orphan repair only** (verts with no deform
+   influence get their nearest bone segment), which fixed the real
+   `neutral_bone` shard case.
+
 ## Honest limits
 
 - Placement is **proportion-template** based (the same starting point as
@@ -57,5 +86,7 @@ JSON report: meshes, existing bones, morphs, height, verdict).
   a polish step, not claimed here. Finger pairs map when the source has
   them (Rigify DEF- sets do).
 - Proof of use: checkpoint + renders in
-  `~/workspace/agent-ops/proofs/top50-wiring/` (before/after + the rig
-  playing a retargeted clip).
+  `~/workspace/agent-ops/proofs/top50-wiring/` — statue before
+  (`build1-autorig-statue-before-20261102.png`) and the auto-rigged
+  statue mid-Dance_Loop (`build1-autorig-rigged-dance-after-v8-20261102.png`:
+  clean pose, articulated fingers, no debris).

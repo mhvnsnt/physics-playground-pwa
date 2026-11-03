@@ -122,8 +122,24 @@ def detect_front(lo, hi, low_verts, override):
         return {"x": Vector((1, 0, 0)), "-x": Vector((-1, 0, 0)),
                 "y": Vector((0, 1, 0)), "-y": Vector((0, -1, 0))}[override]
     cx, cy = (lo.x + hi.x) / 2.0, (lo.y + hi.y) / 2.0
-    # feet extend forward: mean horizontal offset of the lowest verts
-    # from the body axis points at the toes.
+    # Primary signal (v2): a T/A-pose humanoid's ARM SPAN is the wide
+    # horizontal axis — that axis is the side axis, so the front axis is
+    # the other one. The old mean-of-lowest-verts signal was too weak
+    # (toe protrusion ~8 cm vs foot placement noise) and yawed one
+    # rig 90 degrees, which then poisoned skinning and the weight
+    # audit. Sign: toes extend the low band FARTHER from the center
+    # than heels do — compare max extents, not means.
+    ex, ey = hi.x - lo.x, hi.y - lo.y
+    if low_verts and max(ex, ey) > 1.1 * min(ex, ey):
+        if ex > ey:   # span along X -> front along Y
+            fwd = max((v.y - cy) for v in low_verts)
+            back = max((cy - v.y) for v in low_verts)
+            return Vector((0, 1, 0)) if fwd >= back else Vector((0, -1, 0))
+        else:         # span along Y -> front along X
+            fwd = max((v.x - cx) for v in low_verts)
+            back = max((cx - v.x) for v in low_verts)
+            return Vector((1, 0, 0)) if fwd >= back else Vector((-1, 0, 0))
+    # fallback: mean offset of the lowest verts (non-spread poses)
     if low_verts:
         mx = sum(v.x - cx for v in low_verts) / len(low_verts)
         my = sum(v.y - cy for v in low_verts) / len(low_verts)
@@ -228,6 +244,57 @@ def skin(meshes, arm, smooth_iters):
     return method_used
 
 
+def audit_weights(meshes, arm):
+    """Skinning corrective (the ARP-class 'cleanup' step), orphan
+    repair only: verts that bone-heat left with NO deform influence
+    would export bound to the exporter's neutral_bone and render as
+    floating shards once posed — reassign each to its nearest bone
+    segment at full weight.
+
+    Deliberately NOT done here: distance-based influence pruning.
+    Two attempts (head-distance, then segment-distance thresholds)
+    were built and measured: with the rig correctly placed, bone-heat
+    weights are geographically sound, while stylized anatomy (a
+    mannequin's mitten hands sit 12-19 cm from the template's finger
+    segments) makes absolute thresholds misfire on most legitimate
+    influences — the pruned render was visibly worse (long spikes).
+    The real fix for the original shard bug was upstream: front
+    detection (a 90-degree-yawed rig had poisoned the skinning)."""
+    bpy.context.view_layer.update()
+    deps = bpy.context.evaluated_depsgraph_get()
+    heads = {}
+    for b in arm.data.bones:
+        heads[b.name] = (arm.matrix_world @ b.head_local,
+                         arm.matrix_world @ b.tail_local)
+
+    def seg_dist(p, a, b):
+        ab = b - a
+        t = 0.0
+        if ab.length_squared > 0:
+            t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+        return (p - (a + ab * t)).length
+
+    stats = {"orphans_reassigned": 0}
+    for mesh in meshes:
+        ev = mesh.evaluated_get(deps)
+        em = ev.to_mesh()
+        mw = ev.matrix_world
+        name_of = {g.index: g.name for g in mesh.vertex_groups}
+        for v in em.vertices:
+            src = mesh.data.vertices[v.index]
+            has = any(name_of.get(ge.group) in heads and ge.weight > 0.001
+                      for ge in src.groups)
+            if has:
+                continue
+            wpos = mw @ v.co
+            best = min(heads, key=lambda n: seg_dist(
+                wpos, heads[n][0], heads[n][1]))
+            mesh.vertex_groups[best].add([v.index], 1.0, 'REPLACE')
+            stats["orphans_reassigned"] += 1
+        ev.to_mesh_clear()
+    return stats
+
+
 def world_mats(arm):
     return {b.name: arm.matrix_world @ b.matrix for b in arm.pose.bones}
 
@@ -245,14 +312,16 @@ def retarget(dst_arm, src_path, clip_name):
             break
     if action is None:
         raise RuntimeError("clip %r not found in source" % clip_name)
-    src_arm.animation_data_create().action = action
     f0, f1 = (int(action.frame_range[0]), int(action.frame_range[1]))
     scene = bpy.context.scene
-    # rest worlds
+    # rest worlds: capture with NO action applied (v2 captured frame 0
+    # of the clip itself — a mid-dance pose, not rest).
+    src_arm.animation_data_create().action = None
     scene.frame_set(f0)
     bpy.context.view_layer.update()
     src_rest = world_mats(src_arm)
     dst_rest = world_mats(dst_arm)
+    src_arm.animation_data.action = action
     pairs = [(s, t) for s, t in DEF_TO_TEMPLATE.items()
              if s in src_rest and t in dst_rest]
     if not pairs:
@@ -275,20 +344,20 @@ def retarget(dst_arm, src_path, clip_name):
                 pb.rotation_mode = "QUATERNION"
             delta = src_now[s_name] @ src_rest[s_name].inverted()
             desired = delta @ dst_rest[t_name]
-            if pb.parent:
-                # pose-bone matrices live in armature space; the parent's
-                # CURRENT (already-keyed this frame) matrix anchors us.
-                arm_desired = dst_arm.matrix_world.inverted() @ desired
-                local = pb.parent.matrix.inverted() @ arm_desired
-            else:
-                local = dst_arm.matrix_world.inverted() @ desired
-                if t_name == "Hips":
-                    trans = (src_now[s_name].translation
-                             - src_rest[s_name].translation) * scale
-                    base = (dst_arm.matrix_world.inverted()
-                            @ dst_rest[t_name]).translation
-                    local.translation = base + trans
-            pb.matrix = local
+            # PoseBone.matrix is the bone's ARMATURE-space matrix:
+            # assign the desired armature-space matrix directly and let
+            # Blender back-solve matrix_basis (parents are posed first).
+            # v2 assigned a parent-relative matrix here instead, which
+            # double-transformed every child bone — the pose exploded.
+            arm_desired = dst_arm.matrix_world.inverted() @ desired
+            if pb.parent is None and t_name == "Hips":
+                # root motion: height-scaled translation delta from rest
+                trans = (src_now[s_name].translation
+                         - src_rest[s_name].translation) * scale
+                base = (dst_arm.matrix_world.inverted()
+                        @ dst_rest[t_name]).translation
+                arm_desired.translation = base + trans
+            pb.matrix = arm_desired
             bpy.context.view_layer.update()
             pb.keyframe_insert("location", frame=f)
             pb.keyframe_insert("rotation_quaternion", frame=f)
@@ -356,6 +425,8 @@ def main():
     if args.stage in ("rig", "all"):
         arm = build_rig(meshes, lo, hi, front)
         report["skin"] = skin(meshes, arm, args.smooth_weights)
+        report["skin_audit"] = audit_weights(meshes, arm)
+        print("autorig skin audit:", json.dumps(report["skin_audit"]))
         report["rig"] = {"bones": len(arm.data.bones),
                          "names": sorted(b.name for b in arm.data.bones)}
         print("autorig rig: %d bones, skin %s"

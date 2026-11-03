@@ -682,6 +682,7 @@ function selectModelByName(name, cb) {
 Lab.selectModelByName = selectModelByName;
 Lab.enterLab = enterLab;
 Lab.getActiveLabName = function () { return activeLabName; };
+Lab.getCurrentModelName = function () { return ctx.modelEntry && ctx.modelEntry.name; };
 Lab.getLabState = function (name) {
   var l = Lab.labs[name || activeLabName];
   return l && l._state ? l._state() : null;

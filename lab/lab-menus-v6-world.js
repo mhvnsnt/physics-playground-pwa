@@ -906,12 +906,23 @@
         api.mount(container);
       },
       _state: function () {
+        var meshes = 0, bones = 0, morphTargets = 0;
+        if (playerModel && playerModel.traverse) playerModel.traverse(function (o) {
+          if (o.isMesh) {
+            meshes++;
+            if (o.morphTargetDictionary) morphTargets += Object.keys(o.morphTargetDictionary).length;
+          }
+          if (o.isBone) bones++;
+        });
         return { frameCount: world.frameCount, lastFrameAt: world.lastFrameAt,
           cameraMode: world.cameraMode, selectedCharacter: world.selectedCharacter,
           activeWindow: world.activeWindow || null, renderState: world.renderState.state,
+          townObjectCount: worldGroup && worldGroup.children ? worldGroup.children.length : 0,
+          npcFigureCount: npcFigures.length,
           figureCount: npcFigures.length + ((playerModel || playerFigure) ? 1 : 0),
           playerModelAttached: !!playerModel,
           playerModelName: playerModel && labCtx && labCtx.modelEntry ? labCtx.modelEntry.name : null,
+          playerModelMeshes: meshes, playerModelBones: bones, playerModelMorphTargets: morphTargets,
           playerFigurePresent: !!playerFigure,
           player: { x: world.player.x, z: world.player.z, name: world.player.name },
           npcs: world.npcs.map(function (n) { return { name: n.name, x: n.x, z: n.z, lot: n.lot, state: n.state }; }) };

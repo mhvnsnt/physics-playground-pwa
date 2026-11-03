@@ -32,6 +32,7 @@ function tx(mode, fn) {
 var LocalStore = {
   put: function (rec) { return tx('readwrite', function (s) { s.put(rec); }); },
   all: function () { return tx('readonly', function (s) { return s.getAll(); }); },
+  get: function (name) { return tx('readonly', function (s) { return s.get(name); }); },
   del: function (name) { return tx('readwrite', function (s) { s.delete(name); }); }
 };
 
@@ -60,6 +61,7 @@ function ingest(list) {
     files: files.map(function (f) { return { name: f.webkitRelativePath || f.name, blob: f }; }) };
   rec.main = rec.files.filter(function (f) { return f.blob === main; })[0].name;
   show(rec);
+  try { window.dispatchEvent(new CustomEvent('physique:local-model-ready', { detail: { name: rec.name } })); } catch (e) {}
   return LocalStore.put(rec).then(function () { toast(rec.name + ' saved on this device'); }).catch(function () { toast('Loaded (could not save locally)'); });
 }
 function toast(m) { var t = $('modelToast'); if (!t) return; t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 1800); }
@@ -100,12 +102,41 @@ var drop = $('llDrop'), wrap = $('viewerWrap');
 });
 
 /* ---------- current-model actions ---------- */
+function importRecordToLab(rec, alias, cb) {
+  if (!rec || !window.PhysicsLab || !PhysicsLab.importFile) { if (cb) cb(false); return false; }
+  var main = rec.files.filter(function (f) { return f.name === rec.main; })[0];
+  if (!main || !/\.glb$/i.test(main.name)) { if (cb) cb(false); return false; }
+  var name = alias || rec.name;
+  var fileName = name + '.glb';
+  var f = new File([main.blob], fileName, { type: main.blob.type || 'model/gltf-binary' });
+  var entry = PhysicsLab.importFile(f, { name: name, replace: true, localOnly: true, onLoaded: cb });
+  return !!entry;
+}
+function importCurrentToLab(alias, cb) {
+  return current ? importRecordToLab(current, alias, cb) : false;
+}
+function importStoredMatching(pattern, alias, cb) {
+  var q = String(pattern || '').toLowerCase();
+  return LocalStore.all().then(function (all) {
+    var rec = all.filter(function (x) { return String(x.name || '').toLowerCase().indexOf(q) >= 0; })[0];
+    if (!rec) { if (cb) cb(false); return false; }
+    current = rec;
+    return importRecordToLab(rec, alias, cb);
+  }).catch(function () { if (cb) cb(false); return false; });
+}
+window.PhysiqueLabLocalModels = {
+  currentName: function () { return current && current.name; },
+  isCurrentMatch: function (pattern) { return !!current && String(current.name).toLowerCase().indexOf(String(pattern || '').toLowerCase()) >= 0; },
+  importCurrentToLab: importCurrentToLab,
+  importStoredMatching: importStoredMatching,
+  store: LocalStore
+};
 $('llToLab').addEventListener('click', function () {
   if (!current || !window.PhysicsLab || !PhysicsLab.importFile) return;
   var main = current.files.filter(function (f) { return f.name === current.main; })[0];
   var f = main.blob instanceof File ? main.blob : new File([main.blob], current.main.split('/').pop());
   var lt = document.querySelector('.tab-btn[data-tab="tab-lab"]'); if (lt) lt.click();
-  PhysicsLab.importFile(f);
+  PhysicsLab.importFile(f, { localOnly: true });
 });
 $('llForget').addEventListener('click', function () {
   if (!current) return;

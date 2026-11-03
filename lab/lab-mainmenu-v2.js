@@ -189,8 +189,11 @@
       var worldState = tester && tester.state ? tester.state('menusv6') : null;
       var active = tester && tester.active ? tester.active() : null;
       var ready = active === 'menusv6' && worldState &&
-        worldState.renderState === 'ready' && worldState.figureCount > 0 &&
-        (!state.selected.servedName || worldState.playerModelName === state.selected.servedName);
+        worldState.renderState === 'ready' && worldState.frameCount > 0 &&
+        worldState.townObjectCount >= 20 && worldState.npcFigureCount >= 1 &&
+        worldState.figureCount >= 2 &&
+        (!state.selected.servedName || (worldState.playerModelName === state.selected.servedName &&
+          worldState.playerModelAttached && worldState.playerModelMeshes > 0 && worldState.playerModelBones > 0));
       if (ready) return;
       if (attempt < 20) { setTimeout(function () { verifyWorld(attempt + 1); }, 100); return; }
       retryCard('The Live World v6 entry point ran, but the town, figures, or selected character did not pass its ready check. Tap Retry; no incomplete world is being reported as playable.');

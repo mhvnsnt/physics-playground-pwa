@@ -12,7 +12,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Unit + syntax tests
-        run: node --test tests/
+        run: |
+          node --test tests/
+          node lab/menus-v6.test.mjs
       - name: No deletions vs base (PRs)
         if: github.event_name == 'pull_request'
         run: |
@@ -32,6 +34,7 @@ jobs:
         run: |
           python3 -m http.server 8123 >/dev/null 2>&1 &
           sleep 1
+          node e2e/game-flow.mjs http://127.0.0.1:8123/ e2e-shots
           node e2e/smoke.mjs http://127.0.0.1:8123/ e2e-shots
           node e2e/nav.mjs e2e-shots
           node e2e/local.mjs e2e-shots

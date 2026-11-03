@@ -158,31 +158,76 @@
           [{ label: 'Open Lab world', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }]);
         return;
       }
-      if (++seen < 120) setTimeout(tick, 250); /* up to 30s, then stay silent-free: the viewer panel itself shows progress */
+      if (++seen < 120) {
+        setTimeout(tick, 250);
+      } else {
+        statusCard('Still loading ' + f.name,
+          'The model did not finish within 30 seconds. Check your connection, then tap Retry. You can also load the final file from this device.',
+          [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); loadSelected(); } },
+           { label: 'Load from this device', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); goTab('tab-models'); var ll = document.getElementById('localLoad'); if (ll) ll.scrollIntoView({ block: 'nearest' }); } }]);
+      }
     })();
   }
-  /* NAV-RECOVERY 2026-11-03: the one entry into the playable world.
-   * Dismiss the menu, switch to the Lab tab, load the lazy menu groups,
-   * rebuild the Lab picker, then ENTER menusv6 (Live World v6). Entering
-   * is the proof step — a script load or a tab click alone is not. If the
-   * world cannot be entered, show a readable card with Retry, never silence. */
+  /* One world-entry transaction: load both lazy feature groups, refresh the
+   * Lab registry, load the selected model into the Lab's own Three.js scene,
+   * enter Live World v6, and verify that the world actually built figures. */
   function openLabWorld() {
-    dismissToApp(); goTab('tab-lab');
-    function enter() {
-      if (window.__labTest && window.__labTest.enter) { window.__labTest.enter('menusv6'); return true; }
-      return false;
-    }
-    function failed() {
-      statusCard('Lab world is still loading',
-        'The world files did not finish loading. Tap Retry to try again. If it keeps failing, check your connection and reload the page.',
+    dismissToApp();
+    if (!goTab('tab-lab')) { failed('The Lab tab is missing from the app shell.'); return; }
+
+    function retryCard(message) {
+      statusCard('Lab world is not ready',
+        message || 'The world did not finish loading. Tap Retry to try again.',
         [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }]);
     }
-    if (window.PerfLoad && window.PerfLoad.loadGroup) {
-      window.PerfLoad.loadGroup('lab-menus').then(function () {
-        if (window.__labPickerRefresh) { try { window.__labPickerRefresh(); } catch (e) {} }
-        if (!enter()) failed();
-      }).catch(function () { failed(); });
-    } else if (!enter()) { failed(); }
+    function verifyWorld(attempt) {
+      var tester = window.__labTest;
+      var worldState = tester && tester.state ? tester.state('menusv6') : null;
+      var active = tester && tester.active ? tester.active() : null;
+      var ready = active === 'menusv6' && worldState &&
+        worldState.renderState === 'ready' && worldState.figureCount > 0 &&
+        (!state.selected.servedName || worldState.playerModelName === state.selected.servedName);
+      if (ready) return;
+      if (attempt < 20) { setTimeout(function () { verifyWorld(attempt + 1); }, 100); return; }
+      retryCard('The Live World v6 entry point ran, but the town, figures, or selected character did not pass its ready check. Tap Retry; no incomplete world is being reported as playable.');
+    }
+    function enterWorld() {
+      var tester = window.__labTest;
+      if (!tester || typeof tester.enter !== 'function') { retryCard('The Lab controller did not finish loading. Tap Retry to reload the Lab features.'); return; }
+      var menus = window.PhysicsLabMenusV6;
+      if (menus && typeof menus.setPlayerCharacter === 'function') menus.setPlayerCharacter(state.selected.name);
+      var entered = tester.enter('menusv6');
+      if (!entered || tester.active() !== 'menusv6') { retryCard('Live World v6 did not register as an enterable Lab. Tap Retry to try again.'); return; }
+      verifyWorld(0);
+    }
+    function loadSelectedIntoLab() {
+      var tester = window.__labTest;
+      var selectedName = state.selected.servedName;
+      if (!selectedName || tester.model() === selectedName) { enterWorld(); return; }
+      if (typeof tester.selectModelByName !== 'function') { retryCard('The Lab model handoff is not available yet. Reload the app and tap Retry.'); return; }
+      var finished = false;
+      var timer = setTimeout(function () {
+        if (!finished) { finished = true; retryCard('The selected character did not finish loading into the Lab scene within 30 seconds. Tap Retry to try again.'); }
+      }, 30000);
+      var started = tester.selectModelByName(selectedName, function (ok) {
+        if (finished) return;
+        finished = true; clearTimeout(timer);
+        if (!ok || tester.model() !== selectedName) { retryCard('The selected character could not be loaded into the Lab scene. Tap Retry or load the character from this device.'); return; }
+        enterWorld();
+      });
+      if (!started && !finished) { finished = true; clearTimeout(timer); retryCard('The selected character is not in the Lab model registry. Tap Retry or load the character from this device.'); }
+    }
+    if (!window.PerfLoad || typeof window.PerfLoad.loadGroup !== 'function') {
+      retryCard('The performance loader is missing. The Lab features cannot be opened safely.');
+      return;
+    }
+    Promise.all([window.PerfLoad.loadGroup('lab-menus'), window.PerfLoad.loadGroup('physics')])
+      .then(function () {
+        if (window.PerfLoad.refreshLabPicker) window.PerfLoad.refreshLabPicker();
+        else if (window.__labPickerRefresh) window.__labPickerRefresh();
+        loadSelectedIntoLab();
+      })
+      .catch(function (e) { retryCard('A Lab feature failed to load: ' + (e && e.message ? e.message : 'network or script error') + '. Tap Retry.'); });
   }
   function cardHTML(f) {
     return '<button type="button" class="pl2-card" data-name="' + esc(f.name) + '">' +

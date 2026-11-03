@@ -418,7 +418,7 @@
     '.v6-bar{height:12px;background:rgba(255,255,255,0.18);border-radius:6px;overflow:hidden}.v6-bar-fill{height:100%;background:#58d68d}',
     '.v6-loading{background:#eef3f8;color:#101828;border-radius:12px;padding:16px;font-size:15px;line-height:1.5}',
     '.v6-consent{background:rgba(255,220,120,0.18);border:1px solid rgba(255,220,120,0.5);border-radius:12px;padding:12px;font-size:15px}',
-    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}'
+    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px 48px;grid-template-areas:". up ." "left . right" ". down .";gap:8px;justify-content:center}'
   ].join('\n');
 
   /* Window content, as plain data the DOM builder and the tests
@@ -544,6 +544,7 @@
   function holdBtn(label, iconName, x, z) {
     var b = el('button', 'v6-btn');
     b.type = 'button'; b.setAttribute('aria-label', label); b.style.touchAction = 'none';
+    b.style.gridArea = label.toLowerCase();
     b.innerHTML = icon(iconName) + '<span>' + label + '</span>';
     var pointerId = null;
     function start(e) {
@@ -889,7 +890,7 @@
         } catch (e) {
           setRenderState('webgl-unavailable', String(e && e.message ? e.message : e));
         }
-        if (ctx && ctx.model) ctx.model.visible = true;
+        if (ctx && ctx.model) ctx.model.visible = !!playerModelBinding;
         appliedMode = null; applyCameraMode(ctx);
         if (ctx && ctx.setHint) ctx.setHint('Live world is playing. Move the player with the arrows, poke a neighbour, pick a character and the camera bounces to them in this same world.');
       },
@@ -943,10 +944,9 @@
           var pp = 1 + world.player.pokePulse * 0.2;
           playerFigure.scale.set(pp, pp, pp);
         }
-        if (labCtx && labCtx.model) {
-          var m = labCtx.model;
-          m.scale.y = (m.userData.baseScale ? m.userData.baseScale.y : 1) * (1 + Math.sin(world.npcs[0].breathPhase * Math.PI * 2) * 0.01);
-        }
+        // Never fake a breathing scale on a real rig. Proxy NPCs have their
+        // own authored idle motion; a loaded character needs a rig-aware clip.
+        if (labCtx && labCtx.model && !playerModelBinding) labCtx.model.visible = false;
       },
       onPointerDown: function () { return false; },
       buildControls: function (container, ctx) {

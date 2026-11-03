@@ -4,6 +4,29 @@ on:
   push:
     branches: [main]
 jobs:
+  public-dist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and checksum-verify the exact public allowlist
+        run: bash scripts/build-public-dist.sh dist
+      - name: Assert repository internals are absent
+        run: |
+          for item in docs local tools e2e tests .github; do
+            test ! -e "dist/$item" || { echo "::error::$item leaked into dist"; exit 1; }
+          done
+          test -s dist/index.html
+          test -s dist/lab/lab-menus-v6-world.js
+          test -s dist/examples/qhala/Qhala.glb
+      - name: Upload verified public dist artifact (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-dist-preflight
+          path: |
+            dist/
+            dist.sha256
+          if-no-files-found: error
   test:
     runs-on: ubuntu-latest
     steps:

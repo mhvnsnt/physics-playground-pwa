@@ -357,7 +357,9 @@
     { id: 'videosaver', title: 'Video Saver', layer: 'Menu', icon: 'play', kind: 'buttons', pattern: 'Sims 4', measured: 'Bottom bar controls, single panel, 15px body' },
     { id: 'topfive', title: 'Top Five Systems', layer: 'Menu', icon: 'grid', kind: 'list', pattern: 'Tekken 8', measured: 'Numbered presets 1..5, grid, 12px gap', items: ['Preset 1', 'Preset 2', 'Preset 3', 'Preset 4', 'Preset 5'] },
     { id: 'demos', title: 'Demos & Drills', layer: 'Menu', icon: 'play', kind: 'buttons', pattern: 'Lyra', measured: 'Stack: one active widget, back pops to previous' },
-    { id: 'archive', title: 'Archive & About', layer: 'Menu', icon: 'search', kind: 'about', pattern: 'Skyrim', measured: 'MCM-style panel, up to 128 options per page rebuilt as scrollable list' },
+    { id: 'library', title: 'Library', layer: 'Menu', icon: 'grid', kind: 'list', pattern: 'Lyra', measured: 'Searchable resource index, one active menu window', items: ['Physics engines — Rapier, Matter, MuJoCo, PyBullet', 'Character generation — MB-Lab and rig tools', 'CC0 practice models — Quaternius', 'Animation and moveset research — teardown-derived data', 'Props and scenes — the Physique Lab content library'] },
+    { id: 'archive', title: 'Archive', layer: 'Menu', icon: 'search', kind: 'list', pattern: 'Skyrim', measured: 'Scrollable legacy index, preserved without becoming the startup shell', items: ['2D physics demos', 'Practice drills', 'Earlier menu prototypes v3–v5', 'Legacy examples and experiments'] },
+    { id: 'about', title: 'About', layer: 'Menu', icon: 'eye', kind: 'about', pattern: 'Lyra', measured: 'Readable project, provenance and licensing notes' },
     { id: 'camera', title: 'Camera Modes', layer: 'Menu', icon: 'camera', kind: 'camera', pattern: 'GTA 5', measured: 'V key camera switch rebuilt as mode buttons, 48px targets, live world behind' },
     { id: 'worldpreview', title: 'Live World Preview', layer: 'Game', icon: 'map', kind: 'dpad', pattern: 'GTA 5', measured: 'World preview before pick, camera bounce 900ms easeInOutCubic, same world' }
   ];
@@ -408,7 +410,7 @@
     '.v6-bar{height:12px;background:rgba(255,255,255,0.18);border-radius:6px;overflow:hidden}.v6-bar-fill{height:100%;background:#58d68d}',
     '.v6-loading{background:#eef3f8;color:#101828;border-radius:12px;padding:16px;font-size:15px;line-height:1.5}',
     '.v6-consent{background:rgba(255,220,120,0.18);border:1px solid rgba(255,220,120,0.5);border-radius:12px;padding:12px;font-size:15px}',
-    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}'
+    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}.v6-dpad .v6-btn{touch-action:none;user-select:none;-webkit-user-select:none}'
   ].join('\n');
 
   /* Window content, as plain data the DOM builder and the tests
@@ -468,7 +470,7 @@
       });
       controls.unshift({ type: 'consent-bar', text: 'Consent on. Stop ends the scene at once.', actions: ['Stop'] });
     } else if (w.kind === 'about') {
-      controls = [{ type: 'about', text: 'Physique Lab. Live World v6. Bright world, glass menus, one window at a time. Models load from your device only.' }];
+      controls = [{ type: 'about', text: 'Physique Lab is a mobile-first 3D character physics playground with a playable town, character tools and simulation labs. Its modular menu and experience flow are inspired by Lyra and other games, but the PWA world and UI are our own implementation. Game assets and proprietary game code are not copied.' }];
     } else if (w.kind === 'buttons') {
       var btns = (id === 'pause') ? ['Resume', 'Settings', 'Main Menu']
         : (id === 'main') ? ['Play', 'Character Select', 'Town', 'Library', 'Archive', 'About', 'Settings']
@@ -603,15 +605,55 @@
         } else if (ctl.type === 'list-row') {
           card.innerHTML = icon(ctl.icon) + ctl.name;
         } else if (ctl.type === 'search') {
-          var inp = doc.createElement('input'); inp.type = 'text'; inp.placeholder = ctl.placeholder; inp.className = 'v6-textbox';
+          var inp = doc.createElement('input'); inp.type = 'search'; inp.placeholder = ctl.placeholder; inp.className = 'v6-textbox';
+          inp.setAttribute('aria-label', ctl.placeholder || 'Search this list');
+          inp.addEventListener('input', function () {
+            var q = inp.value.trim().toLowerCase();
+            Array.prototype.forEach.call(body.children, function (row) {
+              if (row === card) return;
+              row.style.display = !q || row.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
+            });
+          });
           card.appendChild(inp);
         } else if (ctl.type === 'dpad') {
           card.innerHTML = '<b>Move the player</b>';
           var pad = el('div', 'v6-dpad');
-          pad.appendChild(btn('Up', 'arrow', function () { movePlayer(0, -1); renderHud(); }));
-          pad.appendChild(btn('Left', 'arrow', function () { movePlayer(-1, 0); renderHud(); }));
-          pad.appendChild(btn('Right', 'arrow', function () { movePlayer(1, 0); renderHud(); }));
-          pad.appendChild(btn('Down', 'arrow', function () { movePlayer(0, 1); renderHud(); }));
+          function bindMove(button, dx, dz) {
+            var pointerId = null, frame = 0, last = 0;
+            function stop(e) {
+              if (pointerId === null || (e && e.pointerId !== undefined && e.pointerId !== pointerId)) return;
+              pointerId = null;
+              if (frame && root.cancelAnimationFrame) root.cancelAnimationFrame(frame);
+              frame = 0; last = 0; world.player.moving = false; renderHud();
+            }
+            function step(now) {
+              if (pointerId === null) return;
+              if (!last) last = now;
+              var dt = Math.min((now - last) / 1000, 0.05); last = now;
+              if (dt > 0) movePlayer(dx * 3.5 * dt, dz * 3.5 * dt);
+              renderHud();
+              frame = root.requestAnimationFrame(step);
+            }
+            button.addEventListener('pointerdown', function (e) {
+              if (e.button !== undefined && e.button !== 0) return;
+              e.preventDefault();
+              pointerId = e.pointerId;
+              if (button.setPointerCapture) { try { button.setPointerCapture(pointerId); } catch (err) {} }
+              movePlayer(dx * 0.15, dz * 0.15); renderHud();
+              last = 0; frame = root.requestAnimationFrame(step);
+            });
+            button.addEventListener('pointerup', stop);
+            button.addEventListener('pointercancel', stop);
+            button.addEventListener('lostpointercapture', stop);
+            button.addEventListener('click', function (e) {
+              if (e.detail === 0) { movePlayer(dx * 0.75, dz * 0.75); renderHud(); }
+            });
+          }
+          var up = btn('Up', 'arrow'), left = btn('Left', 'arrow');
+          var right = btn('Right', 'arrow'), down = btn('Down', 'arrow');
+          bindMove(up, 0, -1); bindMove(left, -1, 0);
+          bindMove(right, 1, 0); bindMove(down, 0, 1);
+          pad.appendChild(up); pad.appendChild(left); pad.appendChild(right); pad.appendChild(down);
           card.appendChild(pad);
         } else if (ctl.type === 'consent-bar') {
           card.className = 'v6-consent'; card.innerHTML = '<b>' + ctl.text + '</b>';
@@ -867,7 +909,11 @@
         return { frameCount: world.frameCount, lastFrameAt: world.lastFrameAt,
           cameraMode: world.cameraMode, selectedCharacter: world.selectedCharacter,
           activeWindow: world.activeWindow || null, renderState: world.renderState.state,
-          player: { x: world.player.x, z: world.player.z },
+          figureCount: npcFigures.length + ((playerModel || playerFigure) ? 1 : 0),
+          playerModelAttached: !!playerModel,
+          playerModelName: playerModel && labCtx && labCtx.modelEntry ? labCtx.modelEntry.name : null,
+          playerFigurePresent: !!playerFigure,
+          player: { x: world.player.x, z: world.player.z, name: world.player.name },
           npcs: world.npcs.map(function (n) { return { name: n.name, x: n.x, z: n.z, lot: n.lot, state: n.state }; }) };
       }
     };

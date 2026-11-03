@@ -33,7 +33,7 @@ section, closed by default, never as the main view.
 2. Madelyn profile not cached: content/profiles/madelyn.json exists at
    HEAD (SHA 983e67a2…) and Madelyn has a served entry with profile
    "madelyn", but it was not in sw.js ASSETS. Added to ASSETS in this
-   push. Cache v27 -> v28 (v28 already in the sibling boot staging).
+   push. Cache v29 -> v30 (v29 already at HEAD from the anatomy/teardown landings; this push adds boot, shim, cleanup, favorites and the Madelyn profile to ASSETS).
 
 ## What was NOT done (honest)
 
@@ -62,6 +62,6 @@ section, closed by default, never as the main view.
 - content/models-data.js, content/models.json (sibling staging, unchanged in shape)
 - index.html (adds shim + cleanup script tags)
 - app.js, model-viewer.js, lab/lab.js (sibling staging, unchanged by this job except as staged)
-- sw.js (cache v28, adds shim + cleanup + Madelyn profile)
+- sw.js (cache v30, adds boot + shim + cleanup + favorites + Madelyn profile, keeps the v29 anatomy assets)
 - docs/favorites-main-screen.md (sibling job)
 - docs/clean-professional-ui.md (this doc)

@@ -100,6 +100,7 @@ check('vr returns not-working, never faked', vr.ok === false && vr.reason === 'v
 const plan = V6.pickCharacter('Adri');
 check('pick keeps world/model, no black/reload', plan.ok && plan.keepsWorld && plan.keepsModel && !plan.blackScreen && !plan.reload);
 check('fly 900ms easeInOutCubic', plan.camera.durationMs === 900 && plan.camera.easing === 'easeInOutCubic');
+check('resident focus does not replace the player', V6.world.selectedCharacter === 'Qhala' && V6.world.player.name === 'Qhala' && V6.world.focusedCharacter === 'Adri');
 check('fly ends at character', V6.flyStep(plan, 1).done === true);
 check('goToLot keeps world, no black', V6.goToLot('cafe').blackScreen === false);
 // 8. Render state: loading by default, ready after enter, webgl failure is a readable state, not a black blank.

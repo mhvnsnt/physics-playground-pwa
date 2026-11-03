@@ -923,6 +923,7 @@
           figureCount: npcFigures.length + ((playerModel || playerFigure) ? 1 : 0),
           playerModelAttached: !!playerModel,
           playerModelName: playerModel && labCtx && labCtx.modelEntry ? labCtx.modelEntry.name : null,
+          playerModelLocalOnly: !!(playerModel && labCtx && labCtx.modelEntry && labCtx.modelEntry.localOnly),
           playerModelMeshes: meshes, playerModelBones: bones, playerModelMorphTargets: morphTargets,
           playerFigurePresent: !!playerFigure,
           player: { x: world.player.x, z: world.player.z, name: world.player.name },

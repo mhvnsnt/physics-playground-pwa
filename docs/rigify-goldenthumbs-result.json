@@ -1,0 +1,166 @@
+{
+  "source": "/home/hatch/workspace/local-models/primaries/golden-thumbs-feminine-humanoid-base-mesh.blend",
+  "steps": [
+    {
+      "step": "open_original",
+      "ok": true,
+      "verts": 623,
+      "polys": 609,
+      "dims": [
+        0.9152,
+        0.3655,
+        1.3168
+      ]
+    },
+    {
+      "step": "rigify_enable",
+      "ok": true
+    },
+    {
+      "step": "metarig_add_and_fit_by_height",
+      "ok": true,
+      "edit_bones": 0,
+      "height_before": 1.9796,
+      "fit_scale": 0.6652,
+      "height_after": 1.3168
+    },
+    {
+      "step": "rigify_generate",
+      "ok": true,
+      "bones": 706,
+      "def_bones": 160,
+      "org_bones": 159,
+      "mch_bones": 167,
+      "bones_with_constraints": 384,
+      "ik_pose_bones": 44
+    },
+    {
+      "step": "parent_automatic_weights",
+      "ok": true,
+      "parent": "rig",
+      "vg_total": 160,
+      "vg_nonempty": 16,
+      "weighted_verts": 623,
+      "verts": 623
+    },
+    {
+      "step": "glb_phone_copy",
+      "ok": true,
+      "path": "/home/hatch/workspace/rigify-work/golden-thumbs-rigify-fresh.glb",
+      "bytes": 362256
+    }
+  ],
+  "mesh": {
+    "name": "Character",
+    "verts": 623,
+    "polys": 609,
+    "dims": [
+      0.9152,
+      0.3655,
+      1.3168
+    ]
+  },
+  "metarig": {
+    "name": "metarig",
+    "edit_bones": 0,
+    "height_before": 1.9796,
+    "fit_scale": 0.6652,
+    "height_after": 1.3168
+  },
+  "rig": {
+    "name": "rig",
+    "bones": 706,
+    "def_bones": 160,
+    "org_bones": 159,
+    "mch_bones": 167,
+    "bones_with_constraints": 384,
+    "ik_pose_bones": 44
+  },
+  "skinning": {
+    "parent": "rig",
+    "vg_total": 160,
+    "vg_nonempty": 16,
+    "weighted_verts": 623,
+    "verts": 623,
+    "top_groups": [
+      {
+        "group": "DEF-thigh.L",
+        "verts": 375
+      },
+      {
+        "group": "DEF-pelvis.L",
+        "verts": 351
+      },
+      {
+        "group": "DEF-thumb.03.L",
+        "verts": 280
+      },
+      {
+        "group": "DEF-f_middle.03.L",
+        "verts": 271
+      },
+      {
+        "group": "DEF-f_ring.03.L",
+        "verts": 253
+      },
+      {
+        "group": "DEF-foot.L",
+        "verts": 155
+      },
+      {
+        "group": "DEF-toe.L",
+        "verts": 128
+      },
+      {
+        "group": "DEF-thigh.L.001",
+        "verts": 84
+      },
+      {
+        "group": "DEF-shin.L",
+        "verts": 72
+      },
+      {
+        "group": "DEF-shin.L.001",
+        "verts": 59
+      }
+    ]
+  },
+  "face_bones_sample": [
+    "MCH-eyes_parent",
+    "eyes",
+    "eye.L",
+    "eye.R",
+    "ORG-lip.T.L",
+    "ORG-lip.B.L",
+    "ORG-lip.T.R",
+    "ORG-lip.B.R",
+    "ORG-cheek.B.L",
+    "ORG-cheek.B.R",
+    "ORG-cheek.T.L",
+    "ORG-cheek.T.R",
+    "master_eye.L",
+    "brow.B.L",
+    "ORG-brow.B.L",
+    "DEF-brow.B.L",
+    "brow.B.L.001",
+    "ORG-brow.B.L.001",
+    "DEF-brow.B.L.001",
+    "brow.B.L.002"
+  ],
+  "face_bone_count": 156,
+  "wiggle2": {
+    "bundled": false,
+    "installed": false,
+    "note": "Optional external jiggle add-on; jiggle chains in Physique Lab use its own Verlet/XPBD labs, not Wiggle 2, unless it is installed separately."
+  },
+  "gates": {
+    "rig_present": true,
+    "skinned": true,
+    "materials": 0
+  },
+  "saved_blend": "/home/hatch/workspace/rigify-work/golden-thumbs-rigify-fresh.blend",
+  "phone_glb": {
+    "path": "/home/hatch/workspace/rigify-work/golden-thumbs-rigify-fresh.glb",
+    "bytes": 362256
+  }
+}

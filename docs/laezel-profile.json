@@ -1,0 +1,86 @@
+{
+  "schema": "physique-lab.profile/1",
+  "character": "Lae'zel",
+  "status": "DRAFT ONLY \u2014 defaults, NOT confirmed by Jay, NOT auto-applied as final",
+  "jiggle": {
+    "stiffness": 60,
+    "damping": 1.4,
+    "gravity": -9.8,
+    "categories": [
+      "breast",
+      "butt",
+      "thigh",
+      "belly",
+      "hair",
+      "tail",
+      "skirt"
+    ]
+  },
+  "softbody": {
+    "xpbd_stiffness": 12,
+    "damping": 0.12,
+    "pressure": 0.8
+  },
+  "jiggle_chains_in_glb": {
+    "breast": [
+      "Pectoral.L",
+      "Pectoral.R"
+    ],
+    "butt": [
+      "Butt.L",
+      "Butt.R"
+    ],
+    "belly": [
+      "abdomenLower",
+      "abdomenUpper"
+    ],
+    "thigh": [
+      "ThighBend.L",
+      "ThighBend.R"
+    ],
+    "tail": [
+      "Tail0",
+      "Tail1",
+      "Tail2",
+      "Tail3",
+      "Tail4",
+      "Tail5",
+      "Tail6",
+      "Tail7",
+      "Tail8",
+      "Tail9",
+      "Tail10",
+      "Tail11",
+      "Tail12",
+      "Tail13",
+      "Tail14",
+      "Tail15"
+    ]
+  },
+  "jiggle_poke_hookup": "Code added to laezel-wired.html (poke button + click raycast stub referencing Pectoral/Butt bones); live-browser poke on the real model NOT yet verified \u2014 see wiring doc.",
+  "animation": {
+    "name": "BG3 Female Rig.001|Scene",
+    "type": "REAL embedded skeletal action",
+    "frames_full": "1-501",
+    "frames_in_demo": "1-150",
+    "duration_demo_sec": 5.0,
+    "fps": 30,
+    "channels": 1251,
+    "content_type_named": null
+  },
+  "phone_version": {
+    "file": "laezel_real.glb (local only)",
+    "bytes": 4756452,
+    "verts": 28997,
+    "tris_approx": 49058,
+    "verdict": "Under 50,000 tris \u2014 phone candidate by tris. Full blend 161,915 polys is NOT phone-ready as-is."
+  },
+  "render": "clay \u2014 GLB images 0, textures 0; blend 119 images, 101 missing paths; zip contains no texture folder, so texture repair cannot be done from this zip alone",
+  "bare_skin_base": "Body mesh 'Female Githyanki Body' present in GLB materials; bare-base visual confirmation in preview still owed (Jay preview confirmation, not yet given)",
+  "smutbase_page": "https://smutba.se/project/d441579f-a611-42d9-bfa8-40f50984387d/",
+  "smutbase_title": "Lae'zel - (Baldur's Gate 3)",
+  "creator": "MuscleWomanEnjoyer",
+  "licence_shown": "CC BY-NC-ND 4.0",
+  "same_version_verdict": "SAME as local Lae'zel.zip 340.65 MB \u2014 not re-downloaded, not overwritten",
+  "futa_zip_flagged_not_wired": "Laezel_FUTA.zip 437.31 MB on same page \u2014 NOT wired, needs Jay's explicit choice"
+}

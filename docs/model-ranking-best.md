@@ -71,3 +71,9 @@ Jiggle must be measured in a lab preview on a real model, with Jay confirming pe
 - Lae'zel textures: 101/119 missing — texture repair / re-download owed.
 - Jiggle poke() hookup, per-character profiles, phone test, real-model test: NOT done.
 - 5.8.4 Unreal download: separate browser task, UNVERIFIED — do not claim it complete here.
+
+
+## Lae'zel page confirmed 2026-11-02
+- SmutBase page: Lae'zel - (Baldur's Gate 3), MuscleWomanEnjoyer, CC BY-NC-ND 4.0 shown, posted Aug 16 2026, updated Aug 19 2026.
+- Laezel.zip 340.65 MB matches the local Lae'zel already held — SAME version, not re-downloaded, not overwritten.
+- Laezel_FUTA.zip 437.31 MB on the same page is a separate file, NOT wired, flagged for Jay's explicit choice (female or double-gendered only rule).

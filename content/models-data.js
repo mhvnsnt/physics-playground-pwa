@@ -8,7 +8,8 @@ window.MODELS_DATA = {
       "file": "Scarlett.glb",
       "source": "local",
       "license": "CC BY-NC-ND 4.0 (Samzan via SmutBase)",
-      "notes": "Rigged character, 1111-bone Rigify rig, 145K tris. Practice body for jiggle/binding drills."
+      "profile": "scarlett",
+      "notes": "Rigged character, 251-bone deform-only rig (fixed 2026-11-03 from scarlett_base.blend: the shipped 1111-bone control rig stripped to DEF + weight-bearing bones), 145K tris, 17 morphs, 16 embedded textures. Physics profile: content/profiles/scarlett.json. Practice body for jiggle/binding drills."
     },
     {
       "name": "Madelyn",

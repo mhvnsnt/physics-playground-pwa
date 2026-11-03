@@ -8,7 +8,13 @@ const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m
 const r = []; const ok = (n, c, d = '') => { r.push([n, !!c]); console.log((c ? 'PASS' : 'FAIL') + ' | ' + n + ' | ' + d); };
 const head = () => p.evaluate(() => document.getElementById('viewerName').textContent);
 await p.goto(base);
-await p.waitForFunction(() => /^Scarlett —/.test(document.getElementById('viewerName').textContent), null, { timeout: 120000 }).catch(() => {});
+await p.waitForSelector('#pl2-boot-app:visible', { timeout: 15000 });
+await p.locator('#pl2-boot-app').click();
+await p.waitForFunction(() => {
+  const root = document.getElementById('pl2-root');
+  return !!root && getComputedStyle(root).display === 'none';
+}, null, { timeout: 5000 });
+await p.waitForFunction(() => /Pick a model/.test(document.getElementById('viewerName').textContent), null, { timeout: 30000 });
 ok('local loader visible on Models', await p.isVisible('#localLoad'));
 await p.setInputFiles('#llInput', 'examples/quaternius/Monk.fbx');
 await p.waitForFunction(() => /^Monk —/.test(document.getElementById('viewerName').textContent), null, { timeout: 60000 }).catch(() => {});

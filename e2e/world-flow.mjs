@@ -7,7 +7,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8123/';
 const shots = process.argv[3] || 'e2e-shots';
 mkdirSync(shots, { recursive: true });
 
-const errors = [], results = [];
+const errors = [], results = [], nonGetRequests = [];
 const ok = (name, condition, detail = '') => results.push([condition ? 'PASS' : 'FAIL', name, detail]);
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,
@@ -27,6 +27,7 @@ await page.addInitScript(() => {
 });
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push(String(e)));
+page.on('request', req => { if (!['GET', 'HEAD'].includes(req.method())) nonGetRequests.push(req.method() + ' ' + req.url()); });
 const shot = name => page.screenshot({ path: `${shots}/world-${name}.png`, fullPage: true, timeout: 120000 });
 
 try {
@@ -72,6 +73,7 @@ try {
   }, null, { timeout: 30000 });
   ok('final character file stays device-only',
     await page.evaluate(() => window.PhysiqueLabLocalModels.isCurrentMatch('Qhala')));
+  ok('device-only import makes no network upload', nonGetRequests.length === 0, nonGetRequests.join(' | '));
   await shot('02b-qhala-device-only');
 
   await page.locator('#pl2-status button').filter({ hasText: 'Open Lab world' }).click();

@@ -322,6 +322,16 @@ window.MODELS_DATA = {
       "notes": "Monster/demon female, color-changeable. 586 bones (557 body + 17 tail + 12 wings), 331 shape keys, ~206K tris, 94 source images. Physics profile: content/profiles/succubus.json.",
       "profile": "succubus",
       "source": "local"
+    },
+    {
+      "base": "examples/piranha-plant/",
+      "file": "PiranhaPlant.glb",
+      "kind": "glb",
+      "license": "CC BY-SA 4.0 — model by dododragon56 (SmutBase project ced0a6f6-033c-4783-8dcb-565cd74c2fcd); owner hand-pick 2026-11-02. Credit: @dododragon56 per the in-file README.",
+      "name": "Piranha Plant",
+      "notes": "Humanoid Piranha Plant girl (Mario fan character) by dododragon56. Auto-Rig Pro rig pruned to a 117-bone deform skeleton and renamed to the PWA humanoid map (22/22 canonical core bones matched; fingers: thumb + middle only — the source rig has 2-finger cartoon hands). 11 of the 22 packed source textures embedded (the other 11 belong to the alternate outfits/accessories not shipped). 20 of the ~40 source shape keys kept (Body 16 + Head/Panties/Top; the rest lived on dropped accessory meshes). Head petals are real deform bones (spring on the profile's hair chain). Animations baked in: FlipMocap (retarget of the owner's flip-video mocap, ~/workspace/mocap-flip/flip.bvh; world-delta retarget verified <=0.1 deg per-bone against the source) + UAL_Idle / UAL_Walk (Quaternius Universal Animation Library, CC0, retargeted). Executor fixes during treatment (documented in treat.py + treat report): pruned-bone vertex weights consolidated onto kept bones, hierarchy rebuilt semantically, shoe weights moved from toe bones to feet. Source extras NOT in this GLB (kept in the intake .blend): alternate outfits (bunny suit, latex set, slingkini, sporty alt pieces), piercings and adult accessory meshes, the second teeth version, Warp Pipe prop, and the Blender-only control panel / widget shapes.",
+      "profile": "piranha-plant",
+      "source": "local"
     }
   ]
 };

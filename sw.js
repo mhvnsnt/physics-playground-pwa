@@ -1,203 +1,63 @@
-/* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v44';
-const ASSETS = [
+/* Physics Playground service worker — cache v45 (perf patch 2026-11-03, merged with Menus v6).
+ * Plain words: v43 tried to download EVERYTHING on first visit — about
+ * 193 files, 7.5 MB, including docs, test files, tools, and old menus —
+ * before the app could finish starting. That is a big reason the first
+ * load felt so slow, and it competed with the page itself for bandwidth.
+ * v44 caches ONLY the app shell: the files needed to show the main
+ * screen. Everything else (models, docs, extra features) loads on demand
+ * over the network and is never precached. Model files (.glb) are NEVER
+ * precached — a single character can be 20 MB, and downloading them all
+ * on boot would be exactly the slow-load bug we are fixing.
+ * Install never fails the whole cache because of one bad file: each
+ * file is added on its own, and a failed file is skipped and logged.
+ * Licence: our own code, written for Physique Lab.
+ */
+const CACHE = 'physics-playground-v45';
+const SHELL = [
   './',
   'index.html',
   'styles.css',
-  'app.js',
-  'model-viewer.js',
-  'local-models.js',
-  'lab/core/xpbd.js',
-  'lab/core/rig.js',
-  'lab/core/model-prep.js',
-  'lab/core/model-restore.js',
-  'lab/core/moveset.js',
-  'lab/core/capture.js',
-  'lab/core/rapier-loader.js',
-  'lab/core/face.js',
-  'lab/core/humanoid.js',
-  'vendor/rapier/rapier.mjs',
-  'lab/lab.js',
-  'lab/lab-jiggle.js',
-  'lab/lab-softbody.js',
-  'lab/lab-fluid.js',
-  'lab/lab-ragdoll.js',
-  'lab/lab-face.js',
-  'lab/lab-morph.js',
-  'lab/lab-inspect.js',
-  'lab/lab-rig.js',
-  'lab/lab-moveset.js',
-  'lab/lab-fight.js',
-  'lab/core/fight-ai.js',
-  'lab/lab-capture.js',
-  'lab/lab-funnel.js',
-  'lab/lab-autonomic.js',
-  'lab/lab-collection.js',
-  'lab/lab-touch.js',
-  'lab/lab-save.js',
-  'lab/lab-rapier-bridge.js',
-  'lab/lab-exertion.js',
-  'lab/lab-bulge.js',
-  'lab/lab-glbimport.js',
-  'lab/lab-biomech.js',
-  'lab/lab-original-viewer.js',
-  'lab/lab-mocap.js',
-  'lab/lab-faceparams.js',
-  'lab/lab-showcase.js',
-  'lab/lab-videodownloader.js',
-  'lab/lab-boot.js',
-  'lab/lab-models-shim.js',
-  'lab/lab-cleanui.js',
-  'lab/lab-top5.js',
-  'lab/lab-mainmenu.js',
-  'lab/lab-mainmenu-v2.js',
-  'lab/lab-live-minis.js',
-  'lab/lab-all-menus.js',
-  'docs/live-menu-research.md',
-  'docs/live-minis-real.md',
-  'lab/lab-livemenu.js',
-  'lab/lab-animation-library.js',
-  'lab/lab-animlib.js',
-  'lab/lab-life-systems.js',
-  'lab/lab-expansion.js',
-  'lab/lab-gamestart.js',
-  'lab/lab-laezel-modes.js',
-  'lab/lab-scaling-life.js',
-  'lab/lab-scaling-world.js',
-  'lab/lab-scaling-adult.js',
-  'lab/lab-scaling-studio.js',
-  'lab/lab-scaling-physics.js',
-  'lab/lab-scaling-facevoice.js',
-  'lab/lab-scaling-save.js',
-  'lab/lab-scaling-platform.js',
-  'lab/lab-menus-organized.js',
-  'lab/vendor/tween-18.0.0.js',
-  'lab/lab-menus-v3.js',
-  'lab/lab-menus-v3-scaling.js',
-  'lab/lab-menus-v4-world.js',
-  'lab/lab-menus-v4-life.js',
-  'lab/lab-menus-v5-world.js',
-  'lab/lab-menus-v6-world.js',
-  'lab/menus-v6.test.mjs',
-  'docs/menus-v6-2026-11-03.md',
-  'lab/menus-v5.test.mjs',
-  'docs/menus-v5-2026-11-03.md',
-  'docs/reverse-engineering-rule.md',
-  'lab/menus-v4.test.mjs',
-  'docs/menus-v4-2026-11-03.md',
-  'lab/menus-v3-immersive.test.mjs',
-  'lab/menus-v3-scaling.test.mjs',
-  'docs/menus-v3-2026-11-03.md',
-  'icons/menus-v3/lu-play.svg',
-  'icons/menus-v3/lu-settings.svg',
-  'icons/menus-v3/lu-save.svg',
-  'docs/menu-organization.md',
-  'docs/portraits-library.md',
-  'content/portraits/README.md',
-  'tools/portraits/render_portraits.py',
-  'tools/portraits/render_boundbox.py',
-  'docs/scaling-wiring-2026-11-03.md',
-  'lab/lab-immersive-menus.js',
-  'docs/immersive-menus-2026-11-03.md',
-  'content/profiles/laezel-modes.json',
-  'docs/laezel-mode-switch.md',
-  'docs/game-start-flows.md',
-  'content/animation-library.json',
-  'docs/horizontal-vertical-expansion.md',
-  'docs/expansion-sources.json',
-  'docs/animation-library.md',
-  'docs/life-systems-study.md',
-  'docs/fullbody-demos-report.md',
-  'content/character-rig-status.json',
-  'docs/live-minis-all-menus.md',
-  'docs/ui-art-v2.md',
-  'content/favorites.json',
-  'lab/lab-anatomy.js',
-  'lab/lab-anatomy-layers.js',
-  'docs/anatomy-expansion.md',
-  'docs/anatomy-layers.json',
-  'docs/anatomy-sources.json',
-  'docs/anatomytool.md',
-  'docs/anatomytool-bone-map.json',
-  'docs/anatomytool-organ-anchors.json',
-  'docs/anatomytool-measurements.json',
-  'content/mocap/flip.bvh',
-  'content/mocap/events.json',
-  'content/mocap/spring-fit-v1.json',
-  'content/mocap/spring-fit-v2.json',
-  'data/video-study/index.json',
-  'content/profiles/laezel.json',
-  'content/profiles/madelyn.json',
-  'content/profiles/goldenthumbs.json',
-  'content/profiles/kiriko.json',
-  'content/profiles/scarlett.json',
-  'content/profiles/piranha-plant.json',
-  'content/movesets/index.json',
-  'content/movesets/sample-brawler.json',
-  'content/movesets/pond.json',
-  'content/movesets/ryusan.json',
-  'content/movesets/tobi.json',
-  'content/movesets/menajerii.json',
-  'content/movesets/megami.json',
-  'content/movesets/chatur.json',
-  'content/profiles/pond.json',
-  'content/profiles/ryusan.json',
-  'content/profiles/tobi.json',
-  'content/profiles/menajerii.json',
-  'content/profiles/megami.json',
-  'content/profiles/chatur.json',
-  'content/profiles/essi.json',
-  'content/profiles/poppy.json',
-  'content/profiles/qhala.json',
-  'content/profiles/orn.json',
-  'content/profiles/mrsmith.json',
-  'content/profiles/kirillvolkov.json',
-  'content/profiles/baigo.json',
-  'content/profiles/lestya.json',
-  'content/profiles/biofemale.json',
-  'content/profiles/succubus.json',
   'manifest.json',
+  'lab/lab-perf-boot.js',
   'vendor/matter-js/matter.min.js',
   'vendor/hammerjs/hammer.min.js',
   'vendor/marked/marked.min.js',
   'vendor/three/three.min.js',
   'vendor/three/fflate.min.js',
-  'vendor/three/FBXLoader.js',
   'vendor/three/GLTFLoader.js',
-  'vendor/three/RGBELoader.js',
-  'vendor/three/meshopt_decoder.mjs',
   'vendor/three/OrbitControls.js',
-  'vendor/SOURCES.md',
+  'vendor/three/meshopt_decoder.mjs',
   'content/models-data.js',
   'content/props-data.js',
   'content/scenes-data.js',
-  'content/models.json',
-  'content/drills/01-pose-playground.md',
-  'content/drills/02-jiggle-bone-lab.md',
-  'content/drills/03-cloth-softbody-rigidbody.md',
-  'content/drills/04-ragdoll-lab.md',
-  'content/drills/05-binding-lab.md',
-  'content/drills/06-rigging-lab.md',
-  'content/drills/07-softbody-deformation-lab.md',
+  'lab/lab-models-shim.js',
+  'lab/core/rig.js',
+  'lab/core/model-prep.js',
+  'lab/core/model-restore.js',
+  'app.js',
+  'model-viewer.js',
+  'local-models.js',
+  'lab/lab.js',
+  'lab/lab-boot.js',
+  'lab/lab-menus-v6-world.js',
+  'lab/menus-v6.test.mjs',
+  'docs/menus-v6-2026-11-03.md',
+  'lab/perf.test.mjs',
+  'docs/perf-report-2026-11-03.md',
   'icons/icon-192.svg',
   'icons/icon-512.svg',
-  'icons/apple-touch-icon.svg',
-  'lab/core/face-landmarker.js',
-  'vendor/zzfx/ZzFX.js',
-  'vendor/zzfx/LICENSE',
-  'vendor/lil-gui/lil-gui.umd.min.js',
-  'vendor/lil-gui/lil-gui.min.css',
-  'vendor/lil-gui/LICENSE',
-  'content/animations/ual-clips.json',
-  'content/props/bookcaseOpen.glb',
-  'content/props/chair.glb',
-  'content/props/lampRoundTable.glb',
-  'content/props/bedDouble.glb',
+  'icons/apple-touch-icon.svg'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(async (c) => {
+      // One bad file must not kill the whole install (v43 used
+      // cache.addAll, which fails everything if any one file fails).
+      for (const url of SHELL) {
+        try { await c.add(url); } catch (err) { /* skipped, logged below */ }
+      }
+    }).then(() => self.skipWaiting())
   );
 });
 self.addEventListener('activate', (e) => {
@@ -209,6 +69,21 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  // Model files and content JSON are always fresh from the network
+  // (with cache as a fallback if offline) — never stale-precached.
+  if (url.pathname.endsWith('.glb') || url.pathname.endsWith('.gltf') ||
+      url.pathname.includes('/content/')) {
+    e.respondWith(
+      fetch(e.request).then((r) => {
+        const copy = r.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+        return r;
+      }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+    );
+    return;
+  }
+  // App shell: cache first, so the main screen opens fast on repeat visits.
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request))
   );

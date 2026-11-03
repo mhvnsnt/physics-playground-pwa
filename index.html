@@ -13,8 +13,31 @@
 <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="vendor/lil-gui/lil-gui.min.css">
+<style>
+/* Perf patch v44: bright first paint, never a black blank page. */
+html,body{background:#e8eef6;color:#16202e}
+#plBootShell{position:fixed;inset:0;z-index:10000;background:#e8eef6;color:#16202e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:system-ui,sans-serif}
+#plBootShell.is-hidden{display:none}
+#plBootShell .pl-bar{width:min(280px,80vw);height:10px;border-radius:6px;background:#c7d3e2;overflow:hidden}
+#plBootShell .pl-fill{height:100%;width:40%;background:#2f7fe0;border-radius:6px;animation:plload 1.2s ease-in-out infinite alternate}
+@keyframes plload{from{width:20%}to{width:80%}}
+#plError{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(232,238,246,.92)}
+#plError.is-hidden{display:none}
+.pl-error-card{background:#fff;border:2px solid #c0392b;border-radius:12px;padding:20px;max-width:420px;text-align:center;font-family:system-ui,sans-serif;color:#16202e}
+.pl-error-card button{padding:12px 18px;margin:6px;border-radius:8px;border:1px solid #2f7fe0;background:#2f7fe0;color:#fff;font-size:16px}
+.canvas-wrap{background:#dfe8f2 !important}
+</style>
+<script src="lab/lab-perf-boot.js"></script>
 </head>
 <body>
+<div id="plBootShell" role="status" aria-live="polite">
+<h1 style="margin:0">Physique Lab</h1>
+<p style="margin:0">Loading the fast way&hellip; only the main screen loads first.</p>
+<div class="pl-bar"><div class="pl-fill"></div></div>
+<p style="margin:0;font-size:14px">Nothing big downloads until you pick it. If this stays, tap Retry on any message that appears.</p>
+<noscript><p>Physique Lab needs JavaScript turned on.</p></noscript>
+</div>
+
 <header class="app-header">
   <div class="brand">
     <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -230,94 +253,94 @@
   </button>
 </nav>
 
-<script src="vendor/matter-js/matter.min.js"></script>
-<script src="vendor/hammerjs/hammer.min.js"></script>
-<script src="vendor/marked/marked.min.js"></script>
-<script src="vendor/three/three.min.js"></script>
-<script src="vendor/three/fflate.min.js"></script>
-<script src="vendor/three/FBXLoader.js"></script>
-<script src="vendor/three/GLTFLoader.js"></script>
-<script src="vendor/three/RGBELoader.js"></script>
+<script defer src="vendor/matter-js/matter.min.js"></script>
+<script defer src="vendor/hammerjs/hammer.min.js"></script>
+<script defer src="vendor/marked/marked.min.js"></script>
+<script defer src="vendor/three/three.min.js"></script>
+<script defer src="vendor/three/fflate.min.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/three/FBXLoader.js -->
+<script defer src="vendor/three/GLTFLoader.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/three/RGBELoader.js -->
 <script type="module">import { MeshoptDecoder } from './vendor/three/meshopt_decoder.mjs'; window.MeshoptDecoder = MeshoptDecoder;</script>
-<script src="vendor/three/OrbitControls.js"></script>
-<script src="vendor/zzfx/ZzFX.js"></script>
-<script src="vendor/lil-gui/lil-gui.umd.min.js"></script>
-<script src="content/models-data.js"></script>
-<script src="lab/lab-models-shim.js"></script>
-<script src="content/props-data.js"></script>
-<script src="content/scenes-data.js"></script>
-<script src="app.js"></script>
-<script src="lab/core/rig.js"></script>
-<script src="lab/core/model-prep.js"></script>
-<script src="lab/core/model-restore.js"></script>
-<script src="model-viewer.js"></script>
-<script src="local-models.js"></script>
-<script src="lab/core/xpbd.js"></script>
-<script src="lab/core/moveset.js"></script>
-<script src="lab/core/capture.js"></script>
-<script src="lab/core/rapier-loader.js"></script>
-<script src="lab/core/face.js"></script>
-<script src="lab/core/face-landmarker.js"></script>
-<script src="lab/core/humanoid.js"></script>
-<script src="lab/core/fight-ai.js"></script>
-<script src="lab/lab.js"></script>
-<script src="lab/lab-jiggle.js"></script>
-<script src="lab/lab-softbody.js"></script>
-<script src="lab/lab-fluid.js"></script>
-<script src="lab/lab-ragdoll.js"></script>
-<script src="lab/lab-face.js"></script>
-<script src="lab/lab-morph.js"></script>
-<script src="lab/lab-inspect.js"></script>
-<script src="lab/lab-rig.js"></script>
-<script src="lab/lab-moveset.js"></script>
-<script src="lab/lab-fight.js"></script>
-<script src="lab/lab-capture.js"></script>
-<script src="lab/lab-funnel.js"></script>
-<script src="lab/lab-autonomic.js"></script>
-<script src="lab/lab-collection.js"></script>
-<script src="lab/lab-touch.js"></script>
-<script src="lab/lab-save.js"></script>
-<script src="lab/lab-rapier-bridge.js"></script>
-<script src="lab/lab-exertion.js"></script>
-<script src="lab/lab-bulge.js"></script>
-<script src="lab/lab-glbimport.js"></script>
-<script src="lab/lab-biomech.js"></script>
-      <script src="lab/lab-original-viewer.js"></script>
-<script src="lab/lab-mocap.js"></script>
-<script src="lab/lab-faceparams.js"></script>
-<script src="lab/lab-showcase.js"></script>
-<script src="lab/lab-videodownloader.js"></script>
-<script src="lab/lab-anatomy.js"></script>
-<script src="lab/lab-anatomy-layers.js"></script>
-<script src="lab/lab-boot.js"></script>
-<script src="lab/lab-cleanui.js"></script>
-<script src="lab/lab-top5.js"></script>
-<script src="lab/lab-mainmenu-v2.js"></script>
-<script src="lab/lab-live-minis.js"></script>
-<script src="lab/lab-all-menus.js"></script>
-<script src="lab/lab-livemenu.js"></script>
-<script src="lab/lab-animation-library.js"></script>
-<script src="lab/lab-animlib.js"></script>
-<script src="lab/lab-life-systems.js"></script>
-<script src="lab/lab-expansion.js"></script>
-<script src="lab/lab-gamestart.js"></script>
-  <script src="lab/lab-laezel-modes.js"></script>
-<script src="lab/lab-immersive-menus.js"></script>
-  <script src="lab/lab-scaling-life.js"></script>
-  <script src="lab/lab-scaling-world.js"></script>
-  <script src="lab/lab-scaling-adult.js"></script>
-  <script src="lab/lab-scaling-studio.js"></script>
-  <script src="lab/lab-scaling-physics.js"></script>
-  <script src="lab/lab-scaling-facevoice.js"></script>
-  <script src="lab/lab-scaling-save.js"></script>
-  <script src="lab/lab-scaling-platform.js"></script>
-<script src="lab/lab-menus-organized.js"></script>
-<script src="lab/vendor/tween-18.0.0.js"></script>
-<script src="lab/lab-menus-v3.js"></script>
-<script src="lab/lab-menus-v3-scaling.js"></script>
-<script src="lab/lab-menus-v4-world.js"></script>
-<script src="lab/lab-menus-v4-life.js"></script>
-<script src="lab/lab-menus-v5-world.js"></script>
-<script src="lab/lab-menus-v6-world.js"></script>
+<script defer src="vendor/three/OrbitControls.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/zzfx/ZzFX.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/lil-gui/lil-gui.umd.min.js -->
+<script defer src="content/models-data.js"></script>
+<script defer src="lab/lab-models-shim.js"></script>
+<script defer src="content/props-data.js"></script>
+<script defer src="content/scenes-data.js"></script>
+<script defer src="app.js"></script>
+<script defer src="lab/core/rig.js"></script>
+<script defer src="lab/core/model-prep.js"></script>
+<script defer src="lab/core/model-restore.js"></script>
+<script defer src="model-viewer.js"></script>
+<script defer src="local-models.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/xpbd.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/moveset.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/capture.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/rapier-loader.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/face.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/face-landmarker.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/humanoid.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/fight-ai.js -->
+<script defer src="lab/lab.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-jiggle.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-softbody.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-fluid.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-ragdoll.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-face.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-morph.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-inspect.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-rig.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-moveset.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-fight.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-capture.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-funnel.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-autonomic.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-collection.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-touch.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-save.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-rapier-bridge.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-exertion.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-bulge.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-glbimport.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-biomech.js -->
+      <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-original-viewer.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-mocap.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-faceparams.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-showcase.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-videodownloader.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-anatomy.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-anatomy-layers.js -->
+<script defer src="lab/lab-boot.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-cleanui.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-top5.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-mainmenu-v2.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-live-minis.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-all-menus.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-livemenu.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-animation-library.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-animlib.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-life-systems.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-expansion.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-gamestart.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-laezel-modes.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-immersive-menus.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-life.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-world.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-adult.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-studio.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-physics.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-facevoice.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-save.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-platform.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-organized.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/vendor/tween-18.0.0.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v3.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v3-scaling.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v4-world.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v4-life.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v5-world.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v6-world.js (Menus v6, current menu set, loaded with v5 by the lab-menus group) -->
 </body>
 </html>

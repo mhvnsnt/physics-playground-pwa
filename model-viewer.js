@@ -44,20 +44,22 @@ var currentGroup = null, currentEntry = null, playing = true, actions = [], idle
 
 function initThree() {
   renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(window.__perfPixelRatio ? window.__perfPixelRatio() : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   scene = new THREE.Scene();
   if (window.ModelPrep) {
-    scene.environment = ModelPrep.env(renderer); // procedural room, instant fallback
-    // Top-50 wiring: real Poly Haven HDRI environment (CC0) takes over
-    // as soon as it loads; the procedural room stays if it can't.
-    ModelPrep.envHDRI(renderer, 'content/env/blue_photo_studio_1k.hdr').then(function (t) {
-      if (t) { scene.environment = t; scene.userData.hdriEnv = true; }
-    });
+    scene.environment = ModelPrep.env(renderer); // procedural room, instant fallback (no download)
+    // perf v44: the 1.7 MB HDRI loads AFTER the first frame, never on boot.
+    // The procedural room above is the instant fallback; it stays if HDRI can't load.
+    setTimeout(function () {
+      ModelPrep.envHDRI(renderer, 'content/env/blue_photo_studio_1k.hdr').then(function (t) {
+        if (t) { scene.environment = t; scene.userData.hdriEnv = true; }
+      });
+    }, 1500);
   }
-  scene.background = new THREE.Color(0x0a0e14);
+  scene.background = new THREE.Color(0xdfe8f2); // perf v44: bright canvas, never a black screen
   camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
   camera.position.set(0, 1.6, 4.5);
   controls = new THREE.OrbitControls(camera, canvas);
@@ -75,9 +77,11 @@ function initThree() {
   var grid = new THREE.GridHelper(12, 24, 0x2a3342, 0x1a2230);
   grid.position.y = 0.002;
   scene.add(grid);
+  // perf v44: brick floor textures (4.4 MB+ colour map alone) load AFTER the
+  // first frame. The grid above is the instant surface until they arrive.
   // Top-50 wiring: ambientCG Bricks113A PBR floor (CC0) under the grid —
   // a real material/light probe surface for the HDRI environment.
-  (function addBrickFloor() {
+  setTimeout(function addBrickFloor() {
     var tl = new THREE.TextureLoader();
     function tex(path, srgb) {
       var t = tl.load(path);
@@ -97,7 +101,7 @@ function initThree() {
     floor.rotation.x = -Math.PI / 2;
     floor.name = 'ambientcg-bricks-floor';
     scene.add(floor);
-  })();
+  }, 1500);
   clock = new THREE.Clock();
   fitViewer();
   animate();
@@ -112,6 +116,7 @@ function fitViewer() {
 }
 function animate() {
   requestAnimationFrame(animate);
+  if (!window.__viewerReady) window.__viewerReady = true; // perf v44: first frame done
   var dt = clock ? Math.min(clock.getDelta(), 0.05) : 0;
   if (mixer && playing) mixer.update(dt);
   if (idle && playing) idle.apply(clock.elapsedTime);
@@ -327,6 +332,12 @@ window.__viewerTest = {
 
 initThree();
 renderModelList();
-if (MODELS.length) selectModel(0);
+// perf v44: NOTHING loads until you pick it. Before this patch the viewer
+// auto-loaded the first model on boot (Scarlett, 19.9 MB / ~10 MB on the
+// wire), which is a large part of why the first load felt so slow and why
+// a slow/failed model download left a dark, empty canvas. The list is
+// shown, the bright grid scene renders immediately, and a model only
+// downloads when its row is tapped. Plain text only — never a placeholder figure.
+if (viewerHead) viewerHead.textContent = 'Pick a model — nothing loads until you pick it.';
 window.__viewerFit = fitViewer;
 })();

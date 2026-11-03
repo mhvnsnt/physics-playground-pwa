@@ -141,8 +141,14 @@ Lab.ui = {
 };
 
 /* ---------- three setup (mirrors model-viewer.js) ---------- */
-var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+var renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true }); }
+  catch (e) {
+    if (window.__perfError) window.__perfError('3D could not start on this device', String(e && e.message || e));
+    else { var d = document.createElement('div'); d.textContent = '3D could not start: ' + (e && e.message || e); document.body.appendChild(d); }
+    throw e;
+  }
+  if (renderer && window.__perfPixelRatio) renderer.setPixelRatio(window.__perfPixelRatio());
 renderer.outputEncoding = THREE.sRGBEncoding;
 var scene = new THREE.Scene();
 if (window.ModelPrep) {

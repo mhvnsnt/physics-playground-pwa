@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v18';
+const CACHE = 'physics-playground-v19';
 const ASSETS = [
   './',
   'index.html',
@@ -32,6 +32,7 @@ const ASSETS = [
   'lab/lab-capture.js',
   'lab/lab-funnel.js',
   'lab/lab-autonomic.js',
+  'lab/lab-collection.js',
   'content/movesets/index.json',
   'content/movesets/sample-brawler.json',
   'content/movesets/pond.json',
@@ -54,10 +55,13 @@ const ASSETS = [
   'vendor/three/fflate.min.js',
   'vendor/three/FBXLoader.js',
   'vendor/three/GLTFLoader.js',
+  'vendor/three/RGBELoader.js',
   'vendor/three/meshopt_decoder.mjs',
   'vendor/three/OrbitControls.js',
   'vendor/SOURCES.md',
   'content/models-data.js',
+  'content/props-data.js',
+  'content/scenes-data.js',
   'content/models.json',
   'content/drills/01-pose-playground.md',
   'content/drills/02-jiggle-bone-lab.md',

@@ -49,3 +49,4 @@ tooling vendored). License files verified in each upstream repo at pull time
 - Used for: decoding meshopt-compressed character GLBs (Pond; Megami packed
   with gltfpack). Without it those files fail with "setMeshoptDecoder must be
   called before loading compressed files".
+- RGBELoader.js: examples/js UMD loader from the same r147 release — Radiance .hdr (HDRI) loading for the Props & Scenes lab scenes.

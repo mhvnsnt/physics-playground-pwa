@@ -85,7 +85,11 @@
     '.fav-rank{color:#f778ba;font-weight:700;min-width:22px}',
     '.fav-name{font-weight:600}',
     '.fav-note{margin-left:auto;color:#9aa7b8;font-size:12px;text-align:right}',
-    '.pl-menu-open{margin-left:auto;background:transparent;border:1px solid #30363d;color:#e6edf3;border-radius:8px;padding:6px 10px;cursor:pointer}'
+    '.pl-menu-open{margin-left:auto;background:transparent;border:1px solid #30363d;color:#e6edf3;border-radius:8px;padding:6px 10px;cursor:pointer}',
+    /* Portrait fix: without this, the Models 3D window collapses to ~0px
+     * tall on a phone held upright, because the side panel below it is
+     * tall. Give it a real height so the model is actually visible. */
+    '#tab-models .canvas-wrap{flex:0 0 38vh;min-height:38vh}'
   ].join('\n');
   document.head.appendChild(style);
 

@@ -49,7 +49,7 @@ var _T = null, _ctx = null;
 var group = null, blob = null, blobBase = null, heart = null;
 var blobVel = 0;
 var teleEl = null;
-var audio = { ctx: null, master: null, on: false, lastImpact: 0, respOsc: null, respGain: null };
+var audio = { ctx: null, master: null, on: false, lastImpact: 0, respOsc: null, respGain: null, engine: 'zzfx' };
 var morphMeshes = [];
 var emotion = 'neutral';
 var bruiseCanvas = null, bruiseCtx = null, bruiseLevel = 0;
@@ -103,6 +103,16 @@ function bruiseStep(dt) {
   if (Lab.funnel) Lab.funnel.setBruise(bruiseLevel);
 }
 
+/* ZzFX keeps its AudioContext in a script-lexical binding (zzfxX), not
+ * on window — reach it by bare identifier, guarded, and resume it from
+ * user gestures so impact synths are not stuck in the autoplay-suspended
+ * state. */
+function zzfxResume() {
+  try {
+    if (typeof zzfxX !== 'undefined' && zzfxX.state === 'suspended') zzfxX.resume();
+  } catch (e) {}
+}
+
 /* proceduralAudio.ts: E = 0.5*m*v^2, throttled, flesh vs bone timbre */
 function ensureAudio() {
   if (audio.ctx) return true;
@@ -128,6 +138,22 @@ function playImpact(velocity, mass, isBone) {
   var energy = 0.5 * mass * velocity * velocity;
   if (energy < 0.1) return;
   audio.lastImpact = now;
+  /* Top-50 wiring: ZzFX (vendored, MIT) is the default impact synth —
+   * energy-mapped one-shot presets. The hand-rolled oscillator synth
+   * below remains as the fallback engine (panel toggle). */
+  if (audio.engine === 'zzfx' && window.zzfx) {
+    zzfxResume();
+    var vol = Math.min(0.9, 0.15 + energy * 0.2);
+    if (isBone) {
+      // bright woody click: triangle, fast drop, slight crunch
+      window.zzfx([vol, 0.08, 750 + Math.min(energy * 60, 1800), 0.005, 0.02, 0.09, 4, 1.2, -6, 0, 0, 0, 0, 0.1, 0, 0.4, 0, 0.6, 0.05]);
+    } else {
+      // soft flesh thump: sine with a deep pitch drop
+      window.zzfx([vol, 0.05, 130 + Math.min(energy * 25, 260), 0.008, 0.04, 0.16, 2, 1, -7, 0, 0, 0, 0, 0, 0, 0, 0, 0.7, 0.04]);
+    }
+    if (window.console) console.info('[zzfx] impact', isBone ? 'bone' : 'flesh', 'energy', energy.toFixed(2));
+    return;
+  }
   var t = audio.ctx.currentTime;
   var osc = audio.ctx.createOscillator(), gain = audio.ctx.createGain(), filter = audio.ctx.createBiquadFilter();
   osc.connect(filter); filter.connect(gain); gain.connect(audio.master);
@@ -234,8 +260,15 @@ var lab = {
       audio.on = on;
       if (on && !ensureAudio()) { audio.on = false; b.setAttribute('aria-pressed', 'false'); ctx.toast('No WebAudio here'); return; }
       if (audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+      if (on) zzfxResume(); // unlock the ZzFX context inside the gesture
       b.textContent = 'Procedural audio: ' + (on ? 'ON' : 'OFF');
     }, true);
+    var engBtn = UI.button(el, 'Impact engine: ZzFX', function (on, b) {
+      audio.engine = on ? 'zzfx' : 'procedural';
+      b.textContent = 'Impact engine: ' + (on ? 'ZzFX' : 'Procedural');
+      if (on) zzfxResume();
+    }, true);
+    engBtn.setAttribute('aria-pressed', 'true'); // ZzFX is the default engine
     UI.note(el, 'Emotion / FACS (emotionParser presets):');
     var er = UI.row(el, 'chip-row');
     Object.keys(EMOTIONS).forEach(function (n) {

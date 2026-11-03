@@ -118,7 +118,14 @@ var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputEncoding = THREE.sRGBEncoding;
 var scene = new THREE.Scene();
-if (window.ModelPrep) { renderer.toneMapping = THREE.ACESFilmicToneMapping; scene.environment = ModelPrep.env(renderer); }
+if (window.ModelPrep) {
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  scene.environment = ModelPrep.env(renderer);
+  // Top-50 wiring: Poly Haven HDRI environment (CC0) when it loads.
+  ModelPrep.envHDRI(renderer, 'content/env/blue_photo_studio_1k.hdr').then(function (t) {
+    if (t) { scene.environment = t; scene.userData.hdriEnv = true; }
+  });
+}
 scene.background = new THREE.Color(0x0a0e14);
 var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 camera.position.set(0, 1.6, 4.2);

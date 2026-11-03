@@ -49,7 +49,14 @@ function initThree() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   scene = new THREE.Scene();
-  if (window.ModelPrep) scene.environment = ModelPrep.env(renderer);
+  if (window.ModelPrep) {
+    scene.environment = ModelPrep.env(renderer); // procedural room, instant fallback
+    // Top-50 wiring: real Poly Haven HDRI environment (CC0) takes over
+    // as soon as it loads; the procedural room stays if it can't.
+    ModelPrep.envHDRI(renderer, 'content/env/blue_photo_studio_1k.hdr').then(function (t) {
+      if (t) { scene.environment = t; scene.userData.hdriEnv = true; }
+    });
+  }
   scene.background = new THREE.Color(0x0a0e14);
   camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
   camera.position.set(0, 1.6, 4.5);
@@ -66,7 +73,31 @@ function initThree() {
   rim.position.set(-4, 3, -3);
   scene.add(rim);
   var grid = new THREE.GridHelper(12, 24, 0x2a3342, 0x1a2230);
+  grid.position.y = 0.002;
   scene.add(grid);
+  // Top-50 wiring: ambientCG Bricks113A PBR floor (CC0) under the grid —
+  // a real material/light probe surface for the HDRI environment.
+  (function addBrickFloor() {
+    var tl = new THREE.TextureLoader();
+    function tex(path, srgb) {
+      var t = tl.load(path);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3);
+      if (srgb) t.encoding = THREE.sRGBEncoding;
+      t.anisotropy = 4;
+      return t;
+    }
+    var floor = new THREE.Mesh(
+      new THREE.CircleGeometry(6, 48),
+      new THREE.MeshStandardMaterial({
+        map: tex('content/env/bricks/color.jpg', true),
+        roughnessMap: tex('content/env/bricks/roughness.jpg'),
+        normalMap: tex('content/env/bricks/normal.jpg'),
+        roughness: 1, metalness: 0
+      }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.name = 'ambientcg-bricks-floor';
+    scene.add(floor);
+  })();
   clock = new THREE.Clock();
   fitViewer();
   animate();

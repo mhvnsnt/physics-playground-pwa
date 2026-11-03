@@ -89,112 +89,102 @@ window.MODELS_DATA = [
   {
     "name": "Lae'zel",
     "kind": "glb",
+    "base": "examples/laezel/",
     "file": "laezel_real.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "CC BY-NC-ND 4.0 (MuscleWomanEnjoyer via SmutBase, page-confirmed 2026-11-02)",
     "profile": "laezel",
-    "notes": "On-disk collection, private. Phone GLB laezel_real.glb (4756452 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device (device-only, IndexedDB). Rig: BG3 Female 417 bones. Polys: 25367. Moving: REAL embedded clip, frames 1-501 in blend, demo excerpt 1-150, clay/procedural only (101/119 textures missing, real textures blocked). Served lab: Lab tab > Lae'zel Biomechanics (pulse, breath, fluids, 9 own-build organ proxies cutaway OFF by default, poke draft). Physics: LIVE DEFAULT profile (content/profiles/laezel.json, applied 2026-11-03 per Jay's 'get it all done' order; revert: set profile back to null and restore DRAFT status)."
+    "notes": "On-disk collection, private. Phone GLB laezel_real.glb (4756452 bytes) generated locally in Blender 5.2, served in the repo. Rig: BG3 Female 417 bones. Polys: 25367. Moving: REAL embedded clip, frames 1-501 in blend, demo excerpt 1-150, clay/procedural only (101/119 textures missing, real textures blocked). Served lab: Lab tab > Lae'zel Biomechanics (pulse, breath, fluids, 9 own-build organ proxies cutaway OFF by default, poke draft). Physics: LIVE DEFAULT profile (content/profiles/laezel.json, applied 2026-11-03 per Jay's 'get it all done' order; revert: set profile back to null and restore DRAFT status)."
   },
   {
     "name": "Jessy 2.0",
     "kind": "glb",
+    "base": "examples/jessy/",
     "file": "jessy_phone.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "CC BY-NC-ND 4.0 as reported",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB jessy_phone.glb (15701368 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Rigify metarig 104 + rig 525 bones. Polys: 18658. Moving: NOT DONE — 7 actions, all 0 frames. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB jessy_phone.glb (15701368 bytes) generated locally in Blender 5.2, served in the repo. Rig: Rigify metarig 104 + rig 525 bones. Polys: 18658. Moving: NOT DONE — 7 actions, all 0 frames. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "Yeah!-Chan (gal)",
     "kind": "glb",
+    "base": "examples/yeahgal/",
     "file": "yeahgal_phone.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "CC0 as reported in Batch E",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB yeahgal_phone.glb (4818840 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Yeah-Chan 74 bones. Polys: 13951. Moving: 12-frame action only (AnonRigAction 0-12) — NOT a full clip. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB yeahgal_phone.glb (4818840 bytes) generated locally in Blender 5.2, served in the repo. Rig: Yeah-Chan 74 bones. Polys: 13951. Moving: 12-frame action only (AnonRigAction 0-12) — NOT a full clip. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "Spooki",
     "kind": "glb",
+    "base": "examples/spooki/",
     "file": "spooki_phone.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "As reported — Bulma retry job, private use only",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB spooki_phone.glb (2706916 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Armature 284 bones (measured in /tmp extract, Blender 5.2). Polys: 29081. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB spooki_phone.glb (2706916 bytes) generated locally in Blender 5.2, served in the repo. Rig: Armature 284 bones (measured in /tmp extract, Blender 5.2). Polys: 29081. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "Halloween toys (HTST)",
     "kind": "glb",
+    "base": "examples/props/",
     "file": "htst_variant2_phone.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "As reported in Batch E",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB htst_variant2_phone.glb (14503888 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Armature 9 + ball_gag 53 + condom armatures 2+7. Polys: 38146. Moving: NOT DONE — 0-frame action only. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB htst_variant2_phone.glb (14503888 bytes) generated locally in Blender 5.2, served in the repo. Rig: Armature 9 + ball_gag 53 + condom armatures 2+7. Polys: 38146. Moving: NOT DONE — 0-frame action only. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "Overwatch themed plugs (OWTBP)",
     "kind": "glb",
+    "base": "examples/props/",
     "file": "owtbp_phone.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "As reported in Batch E",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB owtbp_phone.glb (3364816 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: No armature. Polys: 23087. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB owtbp_phone.glb (3364816 bytes) generated locally in Blender 5.2, served in the repo. Rig: No armature. Polys: 23087. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "Speculum",
     "kind": "glb",
+    "base": "examples/props/",
     "file": "speculum_phone.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "CC BY-NC 4.0 as reported",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB speculum_phone.glb (208928 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: No armature. Polys: 4043. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB speculum_phone.glb (208928 bytes) generated locally in Blender 5.2, served in the repo. Rig: No armature. Polys: 4043. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "Fusta",
     "kind": "glb",
+    "base": "examples/props/",
     "file": "fusta_phone.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "CC0 1.0 as reported",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB fusta_phone.glb (215720 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Armature.006 3 bones. Polys: 3106. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB fusta_phone.glb (215720 bytes) generated locally in Blender 5.2, served in the repo. Rig: Armature.006 3 bones. Polys: 3106. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "CandyShop candycorn",
     "kind": "glb",
+    "base": "examples/props/",
     "file": "candycorn_phone.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "CC BY-NC-SA 4.0 as reported",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB candycorn_phone.glb (6560 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: No armature. Polys: 86. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB candycorn_phone.glb (6560 bytes) generated locally in Blender 5.2, served in the repo. Rig: No armature. Polys: 86. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "Cum Geometry v3",
     "kind": "glb",
+    "base": "examples/props/",
     "file": "cum_geometry_phone.glb",
-    "source": "device-only",
-    "local": true,
-    "deviceOnly": true,
+    "source": "local",
     "license": "CC BY 4.0 as reported",
     "profile": null,
-    "notes": "On-disk collection, private. Phone GLB cum_geometry_phone.glb (95532 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: No armature — Geometry Nodes asset. Polys: 48. Moving: NOT DONE. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+    "notes": "On-disk collection, private. Phone GLB cum_geometry_phone.glb (95532 bytes) generated locally in Blender 5.2, served in the repo. Rig: No armature — Geometry Nodes asset. Polys: 48. Moving: NOT DONE. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
   },
   {
     "name": "UAL Mannequin (Quaternius)",

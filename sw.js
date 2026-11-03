@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v40';
+const CACHE = 'physics-playground-v41';
 const ASSETS = [
   './',
   'index.html',
@@ -71,6 +71,15 @@ const ASSETS = [
   'lab/lab-scaling-save.js',
   'lab/lab-scaling-platform.js',
   'lab/lab-menus-organized.js',
+  'lab/vendor/tween-18.0.0.js',
+  'lab/lab-menus-v3.js',
+  'lab/lab-menus-v3-scaling.js',
+  'lab/menus-v3-immersive.test.mjs',
+  'lab/menus-v3-scaling.test.mjs',
+  'docs/menus-v3-2026-11-03.md',
+  'icons/menus-v3/lu-play.svg',
+  'icons/menus-v3/lu-settings.svg',
+  'icons/menus-v3/lu-save.svg',
   'docs/menu-organization.md',
   'docs/portraits-library.md',
   'content/portraits/README.md',

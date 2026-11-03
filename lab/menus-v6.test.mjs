@@ -49,6 +49,17 @@ check('Library, Archive and About are separate windows',
 check('Library and Archive have searchable entries',
   V6.windowContent('library').controls.some((c) => c.type === 'search') &&
   V6.windowContent('archive').controls.some((c) => c.type === 'search'));
+const makerControls = V6.windowContent('maker').controls;
+const makerSlider = makerControls.find((c) => c.type === 'slider');
+const makerNext = V6.MAKER[makerSlider.key] >= 100 ? 99 : V6.MAKER[makerSlider.key] + 1;
+check('Maker has real preview sliders with an honest preview-only note',
+  makerControls.some((c) => c.type === 'about' && c.text.includes('Preview values only')) &&
+  !!makerSlider && V6.setSlider('maker', makerSlider.key, makerNext).ok &&
+  V6.MAKER[makerSlider.key] === makerNext);
+const physicsControls = V6.windowContent('physics').controls;
+check('Physics sliders are editable preview state, not falsely claimed as runtime physics',
+  physicsControls.some((c) => c.type === 'about' && c.text.includes('not yet connected')) &&
+  physicsControls.some((c) => c.type === 'slider' && c.group === 'physics'));
 check('icons dictionary has 20+ icons', Object.keys(V6.ICONS).length >= 20, String(Object.keys(V6.ICONS).length));
 check('icon() returns an svg', V6.icon('play').includes('<svg') && V6.icon('settings').includes('<svg'));
 // 3. Every window has at least one real control (never only a handoff card).

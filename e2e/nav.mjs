@@ -4,6 +4,12 @@ const b = await chromium.launch({ executablePath: process.env.CHROME_PATH, args:
 const p = await b.newPage({ viewport:{width:412,height:915} });
 const errs=[]; p.on('pageerror',e=>errs.push(String(e))); p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await p.goto('http://127.0.0.1:8123/');
+// Same startup-screen entry as smoke.mjs: the new main menu (v46) covers
+// the tab bar until its own "Go to the app" control is used. Clicking a
+// tab through that overlay times out on the overlay, not on navigation.
+await p.waitForSelector('#pl2-boot-app, #plGoApp', { timeout: 10000 }).catch(() => {});
+const goApp = p.locator('#pl2-boot-app, #plGoApp').first();
+if (await goApp.count()) { await goApp.click(); await p.waitForTimeout(500); }
 const r = [];
 r.push(['default tab models', await p.isVisible('#tab-models')]);
 r.push(['demos/drills not in nav', !(await p.isVisible('.tab-btn[data-tab="tab-demos"]')) && !(await p.isVisible('.tab-btn[data-tab="tab-drills"]'))]);

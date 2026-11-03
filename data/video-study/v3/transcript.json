@@ -1,0 +1,109 @@
+{
+ "tool": "faster-whisper",
+ "version": "1.2.1",
+ "model": "base",
+ "language": "en",
+ "language_probability": 0.998,
+ "segments": [
+  {
+   "start": 0.59,
+   "end": 3.59,
+   "text": "Stop deforming Juritina's belly with your hand like this."
+  },
+  {
+   "start": 3.59,
+   "end": 5.59,
+   "text": "There's a much jigglier way."
+  },
+  {
+   "start": 5.59,
+   "end": 7.59,
+   "text": "First, click the body and press Tab to edit."
+  },
+  {
+   "start": 7.59,
+   "end": 10.59,
+   "text": "Select the belly's center vertex and spam control,"
+  },
+  {
+   "start": 10.59,
+   "end": 12.59,
+   "text": "numpad plus to grow the selection."
+  },
+  {
+   "start": 12.59,
+   "end": 14.59,
+   "text": "Switch to face select, complete the square,"
+  },
+  {
+   "start": 14.59,
+   "end": 17.59,
+   "text": "and assign it to a vertex group called belly."
+  },
+  {
+   "start": 17.59,
+   "end": 20.59,
+   "text": "Shift D, right click, then P and selection."
+  },
+  {
+   "start": 20.59,
+   "end": 22.59,
+   "text": "We're turning this patch into a separate object."
+  },
+  {
+   "start": 22.59,
+   "end": 25.59,
+   "text": "Tab out, select the duplicate and hit slash."
+  },
+  {
+   "start": 25.59,
+   "end": 27.59,
+   "text": "Select the boundary edges."
+  },
+  {
+   "start": 27.59,
+   "end": 30.59,
+   "text": "E to extrude, then control F and grid fill."
+  },
+  {
+   "start": 30.59,
+   "end": 34.59,
+   "text": "Grow the selection once and assign it to a new group called pin."
+  },
+  {
+   "start": 34.59,
+   "end": 36.59,
+   "text": "This is the part we'll hold in place."
+  },
+  {
+   "start": 36.59,
+   "end": 37.59,
+   "text": "Now add cloth physics."
+  },
+  {
+   "start": 37.59,
+   "end": 39.59,
+   "text": "Settings are in the description."
+  },
+  {
+   "start": 39.59,
+   "end": 42.59,
+   "text": "On the main body, add surface deform."
+  },
+  {
+   "start": 42.59,
+   "end": 45.59,
+   "text": "Target the duplicate, choose belly and bind."
+  },
+  {
+   "start": 45.59,
+   "end": 47.59,
+   "text": "This makes the body follow the cloth simulation."
+  },
+  {
+   "start": 47.59,
+   "end": 51.59,
+   "text": "Hide the duplicate, add collision to the hand and hit play."
+  }
+ ]
+}

@@ -37,10 +37,15 @@ the torch track installs).
   all three.
 - DWPose ONNX (`yolox_l.onnx`, `dw-ll_ucoco_384.onnx`, HF
   `yzd-v/DWPose`) — auto-downloaded into `<work>/dwpose_models/`.
-- ONNX CLIP (`text_model.onnx`, `vision_model.onnx` from Qdrant's
-  `clip-ViT-B-32-{text,vision}-onnx`; `vocab.json` + `merges.txt` from
-  `openai/clip-vit-base-patch32`) — into `<work>/clip_onnx/`
-  (fallback path only).
+- ONNX CLIP (`text_model.onnx`, `vision_model.onnx` — Xenova's
+  transformers.js exports of `clip-vit-base-patch32`, from
+  `Xenova/clip-vit-base-patch32` `onnx/`; the Qdrant exports return
+  401 through this VM's proxy; `vocab.json` + `merges.txt` from
+  `openai/clip-vit-base-patch32`) — into `<work>/clip_onnx/` or the
+  shared parent work dir (fallback path only). NOTE: never cap model
+  downloads with `curl --max-time` — a truncated ONNX keeps a valid
+  header and plausible size but fails protobuf parsing; probe-load
+  with onnxruntime to verify.
 
 ## Run it
 

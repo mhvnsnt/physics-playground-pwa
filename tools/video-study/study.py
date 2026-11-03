@@ -192,7 +192,15 @@ def stage_transcribe(a):
         return status(a.vdir, "transcribe", "faster-whisper", "blocked", error=f"import failed: {e}")
     model_name = os.environ.get("WHISPER_MODEL", "base")
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
-    segments, info = model.transcribe(wav, vad_filter=True)
+    # Feed a numpy array, not the path: faster-whisper 1.2.1 decodes paths
+    # via PyAV's av.open(..., metadata_errors=...) which PyAV >= 14 removed
+    # (venv has av 19) - every path-based transcribe died on that kwarg.
+    import wave as _wave
+    import numpy as _np
+    with _wave.open(wav, "rb") as _wf:
+        _pcm = _np.frombuffer(_wf.readframes(_wf.getnframes()),
+                              dtype=_np.int16).astype(_np.float32) / 32768.0
+    segments, info = model.transcribe(_pcm, vad_filter=True)
     segs = [{"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip()}
             for s in segments if s.text.strip()]
     text = "\n".join(s["text"] for s in segs)
@@ -258,13 +266,21 @@ def stage_ocr(a):
                   frames_with_text=len(results), lines=n)
 
 def _tags_onnx(a):
-    """Zero-shot tagging with ONNX exports of CLIP ViT-B/32 (Qdrant) -
+    """Zero-shot tagging with ONNX exports of CLIP ViT-B/32 (Xenova) -
     fallback when open_clip/torch are unavailable on this VM."""
     import re
     import onnxruntime as ort
-    model_dir = os.path.join(a.work, "clip_onnx")
+    # a.work is the PER-VIDEO work dir (<work>/<id>); the shared model
+    # store lives at its parent. Check both (this path bug kept the tags
+    # stage "blocked" through three runs while the models sat on disk).
     need = ["text_model.onnx", "vision_model.onnx", "vocab.json", "merges.txt"]
-    if not all(os.path.exists(os.path.join(model_dir, f)) for f in need):
+    model_dir = None
+    for cand in (os.path.join(a.work, "clip_onnx"),
+                 os.path.join(os.path.dirname(a.work), "clip_onnx")):
+        if all(os.path.exists(os.path.join(cand, f)) for f in need):
+            model_dir = cand
+            break
+    if model_dir is None:
         return status(a.vdir, "tags", "open_clip", "blocked",
                       error="open_clip unavailable and ONNX CLIP models missing")
     frames = scene_mid_frames(a.vdir, a.work, a.video, max_frames=24)
@@ -364,7 +380,7 @@ def _tags_onnx(a):
             agg[l] = max(agg.get(l, 0.0), s)
     ranked = sorted(agg.items(), key=lambda kv: -kv[1])
     write_json(os.path.join(a.vdir, "tags.json"),
-               {"tool": "CLIP ViT-B-32 via ONNX (Qdrant exports; substitute "
+               {"tool": "CLIP ViT-B-32 via ONNX (Xenova exports of clip-vit-base-patch32; substitute "
                         "for open_clip - torch unavailable on this VM)",
                 "vocab": CLIP_VOCAB,
                 "aggregate_top": [{"label": l, "max_score": round(s, 4)}

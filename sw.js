@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v30';
+const CACHE = 'physics-playground-v29';
 const ASSETS = [
   './',
   'index.html',
@@ -46,22 +46,9 @@ const ASSETS = [
   'lab/lab-showcase.js',
   'lab/lab-videodownloader.js',
   'lab/lab-anatomy.js',
-  'lab/lab-anatomy-layers.js',
-  'lab/lab-models-shim.js',
-  'lab/lab-boot.js',
-  'lab/lab-cleanui.js',
   'lab/lab-top5.js',
-  'content/favorites.json',
-  'content/profiles/madelyn.json',
-  'docs/favorites-main-screen.md',
-  'docs/clean-professional-ui.md',
-  'docs/fullstack-ui-systems.md',
   'docs/top5-systems-study.md',
   'docs/top5-systems-matrix.json',
-  'docs/consolidation-landing-2026-11-03.md',
-  'docs/anatomy-expansion.md',
-  'docs/anatomy-layers.json',
-  'docs/anatomy-sources.json',
   'docs/anatomytool.md',
   'docs/anatomytool-bone-map.json',
   'docs/anatomytool-organ-anchors.json',

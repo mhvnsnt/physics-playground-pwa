@@ -17,15 +17,18 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'morph', 'rig', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'originalviewer'];
+Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
   fluid: 'Fluids',
   ragdoll: 'Ragdoll',
   face: 'Face / Visemes',
+  faceparams: 'Face Parameters',
   morph: 'Morph Studio',
   rig: 'Rig & IK',
+  mocap: 'Mocap Lab',
+  showcase: 'Video Study',
   inspect: 'Model Inspector',
   moveset: 'Moveset Viewer',
   fight: 'Fight & AI',
@@ -186,7 +189,7 @@ var MODELS = ((window.MODELS_DATA && window.MODELS_DATA.models) || []).slice();
 });
 Lab.models = MODELS;
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
-var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, rig: 1, inspect: 1, morph: 1 };
+var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, rig: 1, inspect: 1, morph: 1, mocap: 1 };
 
 var ctx = {
   THREE: THREE,

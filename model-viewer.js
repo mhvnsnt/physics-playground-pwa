@@ -196,6 +196,12 @@ function selectModel(i) {
     c.classList.toggle('is-active', j === i);
   });
   if (entry.lazy) return; /* device model: local-models.js opens it from IndexedDB */
+  if (entry.deviceOnly) { /* on-disk collection: phone GLB is local only, not in the repo — never fetch a missing repo path */
+    if (viewerHead) viewerHead.textContent = entry.name + ' — load ' + entry.file + ' from this device';
+    mtoast(entry.name + ': load ' + entry.file + ' from this device (not in the repo)');
+    loadEl.classList.add('is-hidden');
+    return;
+  }
   if (entry.source === 'terabox') {
     clearScene();
     if (viewerHead) viewerHead.textContent = entry.name;

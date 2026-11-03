@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v42';
+const CACHE = 'physics-playground-v43';
 const ASSETS = [
   './',
   'index.html',
@@ -76,6 +76,10 @@ const ASSETS = [
   'lab/lab-menus-v3-scaling.js',
   'lab/lab-menus-v4-world.js',
   'lab/lab-menus-v4-life.js',
+  'lab/lab-menus-v5-world.js',
+  'lab/menus-v5.test.mjs',
+  'docs/menus-v5-2026-11-03.md',
+  'docs/reverse-engineering-rule.md',
   'lab/menus-v4.test.mjs',
   'docs/menus-v4-2026-11-03.md',
   'lab/menus-v3-immersive.test.mjs',

@@ -156,12 +156,13 @@
 
   var world = {
     running: true, alwaysOn: true, worldId: 'physique-lab-world-1',
-    clockMinutes: 9 * 60, selectedCharacter: null, cameraMode: 'invisibleGod',
+    clockMinutes: 9 * 60, selectedCharacter: null, cameraMode: 'follow',
     frameCount: 0, lastFrameAt: 0, stopped: false,
     money: 120,
     needs: { energy: 80, hunger: 70, fun: 60, social: 50, comfort: 75 },
     camera: { x: 0, y: 18, z: 28, target: 'town-square', flying: false, flyProgress: 0 },
     player: { x: 0, z: 3, moving: false, pokePulse: 0, pokeCount: 0 },
+    input: { x: 0, z: 0 }, activePlayerNpcName: null,
     quests: [
       { id: 'visit-all', name: 'Walk the town', detail: 'Visit Town Square, Park and Beach', steps: ['town-square', 'park', 'beach'], done: {}, complete: false },
       { id: 'meet-3', name: 'Meet three neighbours', detail: 'Poke or talk to 3 different NPCs', steps: [], met: [], complete: false },
@@ -178,10 +179,16 @@
         breathPhase: 0, armSwing: 0, headYaw: 0, pokePulse: 0, pokeCount: 0 };
     }),
     tick: function (dtSeconds) {
-      if (!this.running) return this;
+      if (!this.running || this.stopped) {
+        this.input.x = 0; this.input.z = 0; this.player.moving = false;
+        return this;
+      }
       this.frameCount += 1; this.lastFrameAt = Date.now();
       this.clockMinutes = (this.clockMinutes + dtSeconds / 60) % (24 * 60);
       if (this.player.pokePulse > 0) this.player.pokePulse = Math.max(0, this.player.pokePulse - dtSeconds * 2);
+      var inputLength = Math.sqrt(this.input.x * this.input.x + this.input.z * this.input.z);
+      if (inputLength > 0) movePlayer(this.input.x / inputLength * 3 * dtSeconds, this.input.z / inputLength * 3 * dtSeconds);
+      else this.player.moving = false;
       for (var i = 0; i < this.npcs.length; i++) {
         var npc = this.npcs[i];
         npc.breathPhase = (npc.breathPhase + dtSeconds / 4) % 1;
@@ -268,6 +275,15 @@
     for (var i = 0; i < world.npcs.length; i++) if (world.npcs[i].name === name) npc = world.npcs[i];
     var lot = npc ? lotById(npc.lot) : WORLD_LOTS[0];
     var to = { x: lot.x + 2, y: 2, z: lot.z + 5, target: name };
+    if (world.activePlayerNpcName) {
+      for (var j = 0; j < world.npcs.length; j++) {
+        if (world.npcs[j].name === world.activePlayerNpcName && npcFigures[j]) npcFigures[j].visible = true;
+      }
+    }
+    world.activePlayerNpcName = name;
+    for (var k = 0; k < world.npcs.length; k++) {
+      if (world.npcs[k].name === name && npcFigures[k]) npcFigures[k].visible = false;
+    }
     world.selectedCharacter = name;
     world.camera.flying = true; world.camera.flyProgress = 0;
     var plan = { ok: true, character: name, worldId: world.worldId, keepsWorld: true,
@@ -292,6 +308,7 @@
     return plan;
   }
   var CAMERA_MODES = {
+    follow: { id: 'follow', label: 'Follow Player', isCharacter: true, visibleAvatar: true, freeCamera: false, description: 'Third-person camera follows the selected character while you move around the town.' },
     invisibleGod: { id: 'invisibleGod', label: 'Invisible God', isCharacter: false, visibleAvatar: false, freeCamera: true, description: 'You are invisible. Free god camera, move anywhere, zoom, direct characters. You are not a character and you are not seen.' },
     firstPerson: { id: 'firstPerson', label: 'First Person', isCharacter: true, visibleAvatar: false, freeCamera: false, description: 'You are in the world as the player, seeing through the player eyes at 1.6m height.' },
     lifeSim: { id: 'lifeSim', label: 'Tomodachi / Sims Life', isCharacter: false, visibleAvatar: false, freeCamera: true, description: 'Characters live their lives. You guide them through needs, schedules, relationships, houses, and town windows.' },
@@ -519,6 +536,60 @@
     if (onClick) b.addEventListener('click', onClick);
     return b;
   }
+  var pointerMoveInput = { x: 0, z: 0 }, keyMoveInput = { x: 0, z: 0 }, heldKeys = {};
+  function syncMoveInput() {
+    world.input.x = pointerMoveInput.x + keyMoveInput.x;
+    world.input.z = pointerMoveInput.z + keyMoveInput.z;
+  }
+  function holdBtn(label, iconName, x, z) {
+    var b = el('button', 'v6-btn');
+    b.type = 'button'; b.setAttribute('aria-label', label); b.style.touchAction = 'none';
+    b.innerHTML = icon(iconName) + '<span>' + label + '</span>';
+    var pointerId = null;
+    function start(e) {
+      if (world.stopped) return;
+      if (e && e.preventDefault) e.preventDefault();
+      pointerId = (e && e.pointerId !== undefined) ? e.pointerId : 'mouse';
+      pointerMoveInput.x = x; pointerMoveInput.z = z; syncMoveInput();
+      if (e && e.pointerId !== undefined && b.setPointerCapture) { try { b.setPointerCapture(e.pointerId); } catch (err) {} }
+    }
+    function stop(e) {
+      if (pointerId === null) return;
+      if (e && e.pointerId !== undefined && pointerId !== e.pointerId) return;
+      pointerId = null; pointerMoveInput.x = 0; pointerMoveInput.z = 0; syncMoveInput();
+    }
+    b.addEventListener('pointerdown', start);
+    b.addEventListener('pointerup', stop);
+    b.addEventListener('pointercancel', stop);
+    b.addEventListener('lostpointercapture', stop);
+    b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    return b;
+  }
+  function onWorldKeyDown(e) {
+    if (!labCtx || world.stopped) return;
+    var tag = root.document && root.document.activeElement && root.document.activeElement.tagName;
+    if (/INPUT|TEXTAREA|SELECT/.test(tag || '')) return;
+    var k = e.key.toLowerCase();
+    if (!['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)) return;
+    if (e.preventDefault) e.preventDefault();
+    heldKeys[k] = true;
+    keyMoveInput.x = (heldKeys.arrowright || heldKeys.d ? 1 : 0) - (heldKeys.arrowleft || heldKeys.a ? 1 : 0);
+    keyMoveInput.z = (heldKeys.arrowdown || heldKeys.s ? 1 : 0) - (heldKeys.arrowup || heldKeys.w ? 1 : 0);
+    syncMoveInput();
+  }
+  function onWorldKeyUp(e) {
+    var k = e.key.toLowerCase();
+    if (!(k in heldKeys)) return;
+    heldKeys[k] = false;
+    keyMoveInput.x = (heldKeys.arrowright || heldKeys.d ? 1 : 0) - (heldKeys.arrowleft || heldKeys.a ? 1 : 0);
+    keyMoveInput.z = (heldKeys.arrowdown || heldKeys.s ? 1 : 0) - (heldKeys.arrowup || heldKeys.w ? 1 : 0);
+    syncMoveInput();
+  }
+  if (root.addEventListener) {
+    root.addEventListener('keydown', onWorldKeyDown);
+    root.addEventListener('keyup', onWorldKeyUp);
+    root.addEventListener('blur', function () { heldKeys = {}; keyMoveInput.x = 0; keyMoveInput.z = 0; pointerMoveInput.x = 0; pointerMoveInput.z = 0; syncMoveInput(); });
+  }
   api.mount = function (hostEl) {
     if (!doc || !hostEl) return { ok: false, reason: 'no-dom' };
     var rootEl = el('div', 'v6-root'); rootEl.id = 'menusV6Root';
@@ -601,10 +672,10 @@
         } else if (ctl.type === 'dpad') {
           card.innerHTML = '<b>Move the player</b>';
           var pad = el('div', 'v6-dpad');
-          pad.appendChild(btn('Up', 'arrow', function () { movePlayer(0, -1); renderHud(); }));
-          pad.appendChild(btn('Left', 'arrow', function () { movePlayer(-1, 0); renderHud(); }));
-          pad.appendChild(btn('Right', 'arrow', function () { movePlayer(1, 0); renderHud(); }));
-          pad.appendChild(btn('Down', 'arrow', function () { movePlayer(0, 1); renderHud(); }));
+          pad.appendChild(holdBtn('Up', 'arrow', 0, -1));
+          pad.appendChild(holdBtn('Left', 'arrow', -1, 0));
+          pad.appendChild(holdBtn('Right', 'arrow', 1, 0));
+          pad.appendChild(holdBtn('Down', 'arrow', 0, 1));
           card.appendChild(pad);
         } else if (ctl.type === 'consent-bar') {
           card.className = 'v6-consent'; card.innerHTML = '<b>' + ctl.text + '</b>';
@@ -742,16 +813,49 @@
       var fig = figure(THREE, [0xc0392b, 0x2980b9, 0x8e44ad, 0xd35400, 0x16a085][i % 5], npc.x, npc.z);
       group.add(fig); return fig;
     });
-    playerFigure = figure(THREE, 0xf2c14e, world.player.x, world.player.z);
+    playerFigure = new THREE.Group();
+    playerFigure.name = 'v6-player-anchor';
+    playerFigure.position.set(world.player.x, 0, world.player.z);
+    playerFigure.userData.isPlayerAnchor = true;
+    var playerProxy = figure(THREE, 0xf2c14e, 0, 0);
+    playerFigure.add(playerProxy);
+    playerFigure.userData.proxy = playerProxy;
     group.add(playerFigure);
     return group;
+  }
+  var playerModelBinding = null;
+  function attachPlayerModel(ctx) {
+    if (!ctx || !ctx.model || !playerFigure || !playerFigure.userData.proxy) return false;
+    var model = ctx.model;
+    var parent = model.parent || ctx.scene;
+    var binding = { model: model, parent: parent, position: model.position.clone(), rotation: model.rotation.clone(), scale: model.scale.clone(), visible: model.visible };
+    if (model.parent) model.parent.remove(model);
+    model.position.set(0, binding.position.y, 0);
+    playerFigure.remove(playerFigure.userData.proxy);
+    playerFigure.userData.proxy = null;
+    playerFigure.add(model);
+    playerModelBinding = binding;
+    return true;
+  }
+  function restorePlayerModel() {
+    if (!playerModelBinding) return;
+    var b = playerModelBinding;
+    if (b.model.parent) b.model.parent.remove(b.model);
+    if (b.parent) b.parent.add(b.model);
+    b.model.position.copy(b.position); b.model.rotation.copy(b.rotation); b.model.scale.copy(b.scale); b.model.visible = b.visible;
+    b.model.updateMatrixWorld(true);
+    playerModelBinding = null;
   }
   function applyCameraMode(ctx) {
     if (!ctx || !ctx.camera) return;
     var mode = world.cameraMode;
     if (mode === appliedMode) return;
     appliedMode = mode;
-    if (mode === 'invisibleGod' || mode === 'lifeSim') {
+    if (mode === 'follow') {
+      if (ctx.controls) ctx.controls.enabled = true;
+      ctx.camera.position.set(world.player.x + 8, 7, world.player.z + 10);
+      if (ctx.controls && ctx.controls.target) ctx.controls.target.set(world.player.x, 1, world.player.z);
+    } else if (mode === 'invisibleGod' || mode === 'lifeSim') {
       if (ctx.controls) ctx.controls.enabled = true;
       ctx.camera.position.set(0, mode === 'lifeSim' ? 30 : 18, mode === 'lifeSim' ? 2 : 28);
       if (ctx.controls && ctx.controls.target) ctx.controls.target.set(0, 0, 0);
@@ -777,7 +881,10 @@
             sun.position.set(5, 10, 4); ctx.scene.add(sun); ctx.scene.userData.v6Sun = sun;
             if (ctx.THREE && ctx.THREE.Color) { try { ctx.scene.background = new ctx.THREE.Color(0xbfd4ff); } catch (e) {} }
           }
-          if (ctx && ctx.scene && ctx.THREE) { worldGroup = buildTown(ctx.THREE); ctx.scene.add(worldGroup); }
+          if (ctx && ctx.scene && ctx.THREE) {
+            worldGroup = buildTown(ctx.THREE); ctx.scene.add(worldGroup);
+            if (ctx.model) attachPlayerModel(ctx);
+          }
           setRenderState('ready');
         } catch (e) {
           setRenderState('webgl-unavailable', String(e && e.message ? e.message : e));
@@ -787,6 +894,8 @@
         if (ctx && ctx.setHint) ctx.setHint('Live world is playing. Move the player with the arrows, poke a neighbour, pick a character and the camera bounces to them in this same world.');
       },
       exit: function (ctx) {
+        restorePlayerModel();
+        world.input.x = 0; world.input.z = 0; pointerMoveInput.x = 0; pointerMoveInput.z = 0; keyMoveInput.x = 0; keyMoveInput.z = 0;
         if (ctx && ctx.scene && worldGroup) ctx.scene.remove(worldGroup);
         if (ctx && ctx.scene && ctx.scene.userData.v6Hemi) ctx.scene.remove(ctx.scene.userData.v6Hemi);
         if (ctx && ctx.scene && ctx.scene.userData.v6Sun) ctx.scene.remove(ctx.scene.userData.v6Sun);
@@ -806,6 +915,13 @@
             world.camera.flying = false; world.flyPlan = null;
             if (labCtx.controls) labCtx.controls.enabled = (world.cameraMode !== 'firstPerson');
           }
+        } else if (world.cameraMode === 'follow' && labCtx && labCtx.camera && labCtx.controls && world.player) {
+          var target = new labCtx.THREE.Vector3(world.player.x, 1, world.player.z);
+          var desired = new labCtx.THREE.Vector3(world.player.x + 8, 7, world.player.z + 10);
+          labCtx.controls.target.lerp(target, Math.min(1, dt * 5));
+          labCtx.camera.position.lerp(desired, Math.min(1, dt * 5));
+          world.camera.x = labCtx.camera.position.x; world.camera.y = labCtx.camera.position.y; world.camera.z = labCtx.camera.position.z;
+          labCtx.controls.enabled = true;
         } else {
           applyCameraMode(labCtx);
         }
@@ -840,7 +956,9 @@
         return { frameCount: world.frameCount, lastFrameAt: world.lastFrameAt,
           cameraMode: world.cameraMode, selectedCharacter: world.selectedCharacter,
           activeWindow: world.activeWindow || null, renderState: world.renderState.state,
-          player: { x: world.player.x, z: world.player.z },
+          playerModelName: playerModelBinding && labCtx && labCtx.modelEntry ? labCtx.modelEntry.name : null,
+          playerModelAttached: !!playerModelBinding, npcCount: world.npcs.length,
+          player: { x: world.player.x, z: world.player.z, moving: world.player.moving },
           npcs: world.npcs.map(function (n) { return { name: n.name, x: n.x, z: n.z, lot: n.lot, state: n.state }; }) };
       }
     };

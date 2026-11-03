@@ -677,6 +677,15 @@ function selectModelByName(name, cb) {
   markModelChips();
   return true;
 }
+/* Public runtime API used by the bright menu and other app entry points.
+ * __labTest remains a test surface; gameplay does not depend on it. */
+Lab.selectModelByName = selectModelByName;
+Lab.enterLab = enterLab;
+Lab.getActiveLabName = function () { return activeLabName; };
+Lab.getLabState = function (name) {
+  var l = Lab.labs[name || activeLabName];
+  return l && l._state ? l._state() : null;
+};
 
 /* ---------- pointer routing ----------
  * Capture-phase on the wrap div so we can stopPropagation() before

@@ -247,6 +247,9 @@ function onModelLoaded(obj, entry) {
 function selectModel(i) {
   var entry = MODELS[i];
   if (!entry) return;
+  /* CHAIN 2026-11-03: a row tapped in the Models screen is a pick too,
+   * so the Lab world carries the same character forward. */
+  try { window.localStorage.setItem('physiqueLabSelectedCharacter', entry.name); } catch (e) {}
   Array.prototype.forEach.call(listEl.children, function (c, j) {
     c.classList.toggle('is-active', j === i);
   });

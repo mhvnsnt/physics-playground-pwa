@@ -782,7 +782,14 @@
         } catch (e) {
           setRenderState('webgl-unavailable', String(e && e.message ? e.message : e));
         }
-        if (ctx && ctx.model) ctx.model.visible = true;
+        if (ctx && ctx.model) {
+          ctx.model.visible = true;
+          /* CHAIN: the loaded character IS the player. The gold capsule
+           * was a stand-in; when a real model is present it stands where
+           * the player stands, and the D-pad moves it (see update). */
+          try { ctx.model.position.x = world.player.x; ctx.model.position.z = world.player.z; } catch (e) {}
+          if (ctx.modelEntry && ctx.modelEntry.name) world.selectedCharacter = ctx.modelEntry.name;
+        }
         appliedMode = null; applyCameraMode(ctx);
         if (ctx && ctx.setHint) ctx.setHint('Live world is playing. Move the player with the arrows, poke a neighbour, pick a character and the camera bounces to them in this same world.');
       },
@@ -825,13 +832,62 @@
           playerFigure.position.set(world.player.x, 0, world.player.z);
           var pp = 1 + world.player.pokePulse * 0.2;
           playerFigure.scale.set(pp, pp, pp);
+          /* CHAIN: a real loaded model replaces the capsule visually. */
+          playerFigure.visible = !(labCtx && labCtx.model);
+        }
+        if (labCtx && labCtx.model) {
+          labCtx.model.position.x = world.player.x;
+          labCtx.model.position.z = world.player.z;
+          var pb = 1 + world.player.pokePulse * 0.15;
+          labCtx.model.scale.x = (labCtx.model.userData.baseScale ? labCtx.model.userData.baseScale.x : 1) * pb;
+          labCtx.model.scale.z = (labCtx.model.userData.baseScale ? labCtx.model.userData.baseScale.z : 1) * pb;
+        }
+        if (world.cameraMode === 'firstPerson' && labCtx && labCtx.camera && !world.camera.flying) {
+          labCtx.camera.position.set(world.player.x, 1.6, world.player.z);
+          try { labCtx.camera.lookAt(world.player.x, 1.6, world.player.z - 1); } catch (e) {}
+        }
+        /* CHAIN: walking up to a neighbour says so, once per neighbour,
+         * so the world is not silent about who is near. Tap still pokes. */
+        if (labCtx && labCtx.setHint) {
+          var near = null, nd = 3;
+          for (var ni = 0; ni < world.npcs.length; ni++) {
+            var ddx = world.npcs[ni].x - world.player.x, ddz = world.npcs[ni].z - world.player.z;
+            var dd = Math.sqrt(ddx * ddx + ddz * ddz);
+            if (dd < nd) { nd = dd; near = world.npcs[ni].name; }
+          }
+          if (near && near !== world._lastNear) {
+            world._lastNear = near;
+            labCtx.setHint('Near ' + near + ' — tap them in the world to poke, or use Talk / Poke in Relationships.');
+          } else if (!near) { world._lastNear = null; }
         }
         if (labCtx && labCtx.model) {
           var m = labCtx.model;
           m.scale.y = (m.userData.baseScale ? m.userData.baseScale.y : 1) * (1 + Math.sin(world.npcs[0].breathPhase * Math.PI * 2) * 0.01);
         }
       },
-      onPointerDown: function () { return false; },
+      onPointerDown: function (e, ndc, raycaster) {
+        /* CHAIN: figures are tappable in 3D, not only in menu cards.
+         * lab.js already raycasts from the Lab camera before calling
+         * here; a hit on a figure pokes it and claims the gesture so
+         * the camera does not also spin. No hit = camera keeps it. */
+        if (!raycaster || (!npcFigures.length && !playerFigure)) return false;
+        var targets = npcFigures.slice();
+        if (playerFigure) targets.push(playerFigure);
+        var hits = [];
+        try { hits = raycaster.intersectObjects(targets, true); } catch (err) { return false; }
+        if (!hits.length) return false;
+        var obj = hits[0].object, name = null;
+        while (obj) {
+          var pi = npcFigures.indexOf(obj);
+          if (pi >= 0) { name = world.npcs[pi] ? world.npcs[pi].name : null; break; }
+          if (obj === playerFigure) { name = 'player'; break; }
+          obj = obj.parent;
+        }
+        if (!name) return false;
+        var res = pokeFigure(name);
+        if (labCtx && labCtx.setHint && res.ok) labCtx.setHint('Poked ' + name + ' — ' + res.pokeCount + ' poke' + (res.pokeCount === 1 ? '' : 's') + '.');
+        return true;
+      },
       buildControls: function (container, ctx) {
         if (!doc || !container) return;
         api.mount(container);

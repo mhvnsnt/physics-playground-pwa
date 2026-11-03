@@ -59,6 +59,14 @@
     grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
   };
   var state = { selected: FAVORITES[1], screen: 'boot' };
+  /* CHAIN 2026-11-03: the menu no longer resets to Kiriko on reload.
+   * A stored pick (written by this menu, the Models screen, or the Lab
+   * chips, all under the same key) wins over the default. */
+  try {
+    var stored = window.localStorage.getItem('physiqueLabSelectedCharacter');
+    if (stored) { for (var si = 0; si < FAVORITES.length; si++) if (FAVORITES[si].name === stored) state.selected = FAVORITES[si]; }
+  } catch (e) {}
+  function remember(name) { try { window.localStorage.setItem('physiqueLabSelectedCharacter', name); } catch (e) {} }
   function initials(name) {
     return name.split(/[\s()]+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase();
   }
@@ -111,7 +119,7 @@
     return d;
   }
   function loadSelected() {
-    var f = state.selected;
+    var f = state.selected; remember(f.name);
     if (!f.servedName) {
       /* Device-only: go to the real Models screen and point at the
        * device-load buttons. Never pretend a served file exists. */
@@ -196,7 +204,7 @@
       b.onclick = function () {
         var f = FAVORITES.find(function (x) { return x.name === b.dataset.name; });
         if (f) {
-          state.selected = f;
+          state.selected = f; remember(f.name);
           document.getElementById('pl2-select-hero-initials').textContent = initials(f.name);
           document.getElementById('pl2-select-hero-name').textContent = f.name;
           document.getElementById('pl2-select-hero-status').textContent = f.status;
@@ -225,7 +233,7 @@
       '<button type="button" data-nav="lab">' + ICON.flask + ' Lab</button>' +
       '<button type="button" data-nav="collection">' + ICON.grid + ' Collection</button>' +
       '<button type="button" data-nav="settings">' + ICON.gear + ' Settings</button></nav></div>' +
-      '<div id="pl2-screen-select" class="pl2-screen is-hidden"><h1>Character Select</h1><div class="pl2-select-head"><div class="pl2-avatar pl2-avatar-lg" id="pl2-select-hero-initials">KI</div><div><div id="pl2-select-hero-name">Kiriko (original)</div><div id="pl2-select-hero-status">Load from this device · SultryRenders</div></div></div><button class="pl2-bigbtn" id="pl2-s-play" type="button">' + ICON.play + ' Play this character</button> <button class="pl2-menubtn" id="pl2-s-back" type="button">Back to menu</button><div id="pl2-select-list" class="pl2-grid"></div></div>' +
+      '<div id="pl2-screen-select" class="pl2-screen is-hidden"><h1>Character Select</h1><div class="pl2-select-head"><div class="pl2-avatar pl2-avatar-lg" id="pl2-select-hero-initials"></div><div><div id="pl2-select-hero-name"></div><div id="pl2-select-hero-status"></div></div></div><button class="pl2-bigbtn" id="pl2-s-play" type="button">' + ICON.play + ' Play this character</button> <button class="pl2-menubtn" id="pl2-s-back" type="button">Back to menu</button><div id="pl2-select-list" class="pl2-grid"></div></div>' +
       '<div id="pl2-screen-hud" class="pl2-screen is-hidden"><div class="pl2-hudtop"><div class="pl2-avatar" id="pl2-hud-initials">KI</div><div class="pl2-hudbars"><b id="pl2-hud-name">Kiriko (original)</b><div class="pl2-bar"><i style="width:100%"></i></div><div class="pl2-bar pl2-bar2"><i style="width:82%"></i></div></div><button class="pl2-iconbtn" id="pl2-hud-pause" type="button" aria-label="Pause">' + ICON.pause + '</button></div><p class="pl2-hint">1 finger rotate · 2 fingers pinch zoom</p><p class="pl2-hint">Play loads the picked character in the Models screen. If nothing loads, the status card explains why.</p><button class="pl2-menubtn" id="pl2-hud-play" type="button">' + ICON.play + ' Load this character now</button><button class="pl2-menubtn" id="pl2-hud-menu" type="button">' + ICON.home + ' Main menu</button></div>' +
       '<div id="pl2-screen-settings" class="pl2-screen is-hidden"><h1>Settings</h1><label class="pl2-row">Quality <select id="pl2-set-quality"><option>Low</option><option selected>Medium</option><option>High</option><option>Epic</option></select></label><label class="pl2-row"><input type="checkbox" checked> Sound on</label><label class="pl2-row"><input type="checkbox" checked> Touch hints on</label><button class="pl2-menubtn" id="pl2-set-update" type="button">Check for app update</button><p class="pl2-hint" id="pl2-set-update-note"></p><button class="pl2-bigbtn" id="pl2-set-back" type="button">Save &amp; back</button></div>' +
       '<div id="pl2-screen-saves" class="pl2-screen is-hidden"><h1>Save / Load</h1><p class="pl2-row">No saves yet in this demo. Play, then save here.</p><button class="pl2-bigbtn" id="pl2-save-back" type="button">Back</button></div>' +
@@ -276,6 +284,9 @@
       });
     });
     renderSelect();
+    document.getElementById('pl2-select-hero-initials').textContent = initials(state.selected.name);
+    document.getElementById('pl2-select-hero-name').textContent = state.selected.name;
+    document.getElementById('pl2-select-hero-status').textContent = state.selected.status;
     var hash = (location.hash || '').replace('#', '');
     show(['boot', 'menu', 'select', 'hud', 'settings', 'saves', 'pause'].indexOf(hash) >= 0 ? hash : 'boot');
     window.PhysiqueLabMainMenuV2 = { show: show, dismissToApp: dismissToApp, loadSelected: loadSelected, favorites: FAVORITES };

@@ -605,10 +605,10 @@ Sources read for this checklist (not guessed): repo `docs/physique-lab-stub-audi
 - Source: repo docs/wireup-status.md, docs/friend-ideas-safe-wiring.md, docs/all-models-wiring-status.md, docs/scarlett-madelyn-wiring-status.md, workspace hold-none-work tracks (see header)
 - Last updated: 2026-11-02 (checklist created; repo HEAD 044144207a7b3dfe6d10639b22c20efa283e6342 verified via GitHub connector)
 
-### PC-084 — All-URLs todo list: NOT found — url-audit folder is empty, audit still in progress — **REMAINING**
-- Where: workspace: ~/workspace/hold-none-work/url-audit/ (empty folder, checked 2026-11-02); no ordered all-URLs list was found in the workspace tracks read for this checklist
-- Blocker: The task order for this checklist names 'the all-URLs todo list already ordered', but no such list was delivered in the workspace tracks read, and the url-audit folder that should hold it is empty. No URLs are invented here.
-- Next step: Parent supplies the ordered all-URLs list (or points at the file/job that holds it); then each URL becomes its own checklist row (fetched / checked / landed / blocked) in a future update of this file. Until then this item stays open with this exact blocker, not closed and not guessed.
+### PC-084 — All-URLs todo list: LANDED — 200 entries, 28 downloaded, 172 not yet — **DONE (list itself; URLs still open in todo list)**
+- Where: repo docs/all-urls-todo.md + docs/all-urls-todo.json (commits ebe0d322 / 83f31160); workspace ~/workspace/hold-none-work/url-audit/
+- Blocker: Resolved for the list itself. 200 entries: 28 downloaded in some form, 172 not yet (13 failed + 159 not started), 49 URLs recovered verbatim, 151 URL NOT RECOVERED. The 172 not-yet URLs remain open in the todo list itself.
+- Next step: Work the todo list in place, one file at a time, smallest first, CDN rule; update todo status per URL as each lands.
 - Source: repo docs/wireup-status.md, docs/friend-ideas-safe-wiring.md, docs/all-models-wiring-status.md, docs/scarlett-madelyn-wiring-status.md, workspace hold-none-work tracks (see header)
 - Last updated: 2026-11-02 (checklist created; repo HEAD 044144207a7b3dfe6d10639b22c20efa283e6342 verified via GitHub connector)
 

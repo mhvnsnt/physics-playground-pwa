@@ -156,7 +156,7 @@
 
   var world = {
     running: true, alwaysOn: true, worldId: 'physique-lab-world-1',
-    clockMinutes: 9 * 60, selectedCharacter: null, cameraMode: 'invisibleGod',
+    clockMinutes: 9 * 60, selectedCharacter: null, focusedCharacter: null, cameraMode: 'invisibleGod',
     frameCount: 0, lastFrameAt: 0, stopped: false,
     money: 120,
     needs: { energy: 80, hunger: 70, fun: 60, social: 50, comfort: 75 },
@@ -916,7 +916,7 @@
           if (o.isBone) bones++;
         });
         return { frameCount: world.frameCount, lastFrameAt: world.lastFrameAt,
-          cameraMode: world.cameraMode, selectedCharacter: world.selectedCharacter,
+          cameraMode: world.cameraMode, selectedCharacter: world.selectedCharacter, focusedCharacter: world.focusedCharacter,
           activeWindow: world.activeWindow || null, renderState: world.renderState.state,
           townObjectCount: worldGroup && worldGroup.children ? worldGroup.children.length : 0,
           npcFigureCount: npcFigures.length,

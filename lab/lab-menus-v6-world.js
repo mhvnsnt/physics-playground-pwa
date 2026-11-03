@@ -275,7 +275,8 @@
     for (var i = 0; i < world.npcs.length; i++) if (world.npcs[i].name === name) npc = world.npcs[i];
     var lot = npc ? lotById(npc.lot) : WORLD_LOTS[0];
     var to = { x: lot.x + 2, y: 2, z: lot.z + 5, target: name };
-    world.selectedCharacter = name;
+    /* Focusing a resident must not silently replace the controlled player. */
+    world.focusedCharacter = name;
     world.camera.flying = true; world.camera.flyProgress = 0;
     var plan = { ok: true, character: name, worldId: world.worldId, keepsWorld: true,
       keepsModel: true, blackScreen: false, reload: false,

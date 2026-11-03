@@ -17,7 +17,7 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy'];
+Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
@@ -43,7 +43,8 @@ Lab.titles = {
   biomech: 'Lae\'zel Biomechanics',
   originalviewer: 'Original Viewer',
   videodownloader: 'Physique Lab Video Downloader',
-  anatomy: 'Anatomy Reference'
+  anatomy: 'Anatomy Reference',
+  anatomylayers: 'Anatomy Layers'
 };
 
 var canvas = document.getElementById('labCanvas');

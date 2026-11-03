@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v28';
+const CACHE = 'physics-playground-v29';
 const ASSETS = [
   './',
   'index.html',
@@ -46,6 +46,10 @@ const ASSETS = [
   'lab/lab-showcase.js',
   'lab/lab-videodownloader.js',
   'lab/lab-anatomy.js',
+  'lab/lab-anatomy-layers.js',
+  'docs/anatomy-expansion.md',
+  'docs/anatomy-layers.json',
+  'docs/anatomy-sources.json',
   'docs/anatomytool.md',
   'docs/anatomytool-bone-map.json',
   'docs/anatomytool-organ-anchors.json',

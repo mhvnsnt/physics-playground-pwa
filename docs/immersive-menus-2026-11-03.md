@@ -7,8 +7,9 @@ words-only page for them. One button, "Immersive menus", opens the whole set;
 `#immersive` in the address opens it straight away for checking.
 
 New code: `lab/lab-immersive-menus.js` (original code, written for this app).
-Loaded from `index.html`. Cache bumped v36 → v37 in `sw.js` because served
-files changed. Existing labs were NOT replaced or duplicated: boot, live
+Loaded from `index.html`. Cache bumped to v38 in `sw.js` because served
+files changed (a sibling lab had already taken v37 in the same window, so
+this push went v37 → v38 and kept that sibling's assets). Existing labs were NOT replaced or duplicated: boot, live
 minis, live menu, animation library, life systems, expansion, game start,
 anatomy and top-five labs stay as they were, and this lab hands off to them
 ("Open in the app", "Load from this device", tab buttons) instead of copying
@@ -164,5 +165,5 @@ acceptable and must be labelled as screenshots, not a live tap recording.
 
 - `lab/lab-immersive-menus.js` (new)
 - `index.html` (one script line added after `lab/lab-gamestart.js`)
-- `sw.js` (cache v36 → v37; new lab + this doc added to the asset list)
+- `sw.js` (cache → v38; new lab + this doc added to the asset list, sibling Lae'zel assets kept)
 - `docs/immersive-menus-2026-11-03.md` (this file)

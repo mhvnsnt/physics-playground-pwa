@@ -1,4 +1,4 @@
-/* Physics Playground service worker — cache v46 (live fix 2026-11-03: bright working main menu).
+/* Physics Playground service worker — cache v47 (2026-11-03: bright menu, Lab registry and Live World handoff).
  * Plain words: v43 tried to download EVERYTHING on first visit — about
  * 193 files, 7.5 MB, including docs, test files, tools, and old menus —
  * before the app could finish starting. That is a big reason the first
@@ -40,11 +40,8 @@ const SHELL = [
   'lab/lab.js',
   'lab/lab-boot.js',
   'lab/lab-mainmenu-v2.js',
+  'lab/lab-menus-v5-world.js',
   'lab/lab-menus-v6-world.js',
-  'lab/menus-v6.test.mjs',
-  'docs/menus-v6-2026-11-03.md',
-  'lab/perf.test.mjs',
-  'docs/perf-report-2026-11-03.md',
   'icons/icon-192.svg',
   'icons/icon-512.svg',
   'icons/apple-touch-icon.svg'

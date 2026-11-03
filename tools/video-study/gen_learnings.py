@@ -82,8 +82,9 @@ def main():
                      f"{face.get('live2d_mapping')}")
         dw = load(d, "keypoints_dwpose.json") or {}
         if dw:
-            L.append(f"- DWPose cross-check: {dw.get('frames_detected')}"
-                     f"/{dw.get('frames_total')} frames with "
+            fr = dw.get("frames") or []
+            det = sum(1 for f in fr if f.get("keypoints"))
+            L.append(f"- DWPose cross-check: {det}/{len(fr)} frames with "
                      f"COCO-WholeBody 133 keypoints")
         fk = load(d, "fk_check.json") or {}
         if fk:

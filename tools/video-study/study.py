@@ -1029,7 +1029,11 @@ def stage_bvh(a):
                       error=f"only {len(fidx)} detected frames")
     def arrays(f):
         img = np.array([frames[f]["img"][i] for i in range(33)])
-        wld = np.array([frames[f]["wld"][i] for i in range(33)])
+        raw = np.array([frames[f]["wld"][i] for i in range(33)])
+        # MediaPipe world landmarks: x image-right, y image-DOWN, z depth.
+        # Convert to right-handed Y-up for BVH: (x, -y, z) - validated by
+        # fk_check.py (FK error is the arbiter; see data/v5/fk_check.json).
+        wld = np.stack([raw[:, 0], -raw[:, 1], raw[:, 2]], axis=1)
         return wld, img
     # rest pose = median joint positions over first 15 detected frames
     rest_J = {}

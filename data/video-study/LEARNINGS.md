@@ -41,6 +41,13 @@ Feeds: **Mocap lab; Jiggle lab (spring-fit); Ragdoll lab**  |  17.1s, 576x1024, 
 - Optical flow (OpenCV Farneback): peak mean motion magnitude 14.12 px/frame at half res (2 Hz sampling)
 - Pose (MediaPipe): detected 397/513 frames (0.7739)
 - Face (MediaPipe FaceLandmarker): detected 1/513 frames; 52 blendshapes per frame; Live2D mapping: {'ParamAngleX/Y/Z': 'head pitch/yaw/roll clamped to +/-30', 'ParamEyeLOpen/ROpen': '1 - eyeBlinkLeft/Right blendshape', 'ParamMouthOpenY': 'jawOpen blendshape', 'ParamMouthForm': 'mean(mouthSmile) - mean(mouthFrown), -1..1', 'ParamBrowY': 'browInnerUp remapped'}
+- DWPose cross-check: 243/243 frames with COCO-WholeBody 133 keypoints
+- BVH forward-kinematics validation: mean joint error 0.1093 m, p95 0.2527 m over 397 frames
+- Spring-fit (soft-tissue oscillation, fitted by the mocap lane from the same pose data; copied verbatim from ~/workspace/mocap-flip/spring-fit.json):
+  - chest: 3.33 Hz, damping ratio 0.054, overshoot 0.85, phase lag 0.0 ms
+  - hip: 3.33 Hz, damping ratio 0.037, overshoot 1.534, phase lag 0.0 ms
+  - thigh: 5.56 Hz, damping ratio 0.055, overshoot 0.999, phase lag 33.3 ms
+  - Lab params: {'damping': 0.24, 'gravity': 1.0, 'procedural': False, 'stiffness': 70}; sizes: {'belly': 1.0, 'breast': 1.36, 'butt': 1.98, 'hair': 1.0, 'skirt': 1.0, 'tail': 1.0, 'thigh': 1.5}
 
 ## V6 - Live2D Cubism editor close-up: eye blend-shape (shape key) mesh editing, lash/iris deformer work
 Feeds: **Face lab (blend-shape authoring reference)**  |  15.834s, 576x1024, 30.0 fps

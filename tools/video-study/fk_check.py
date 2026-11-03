@@ -19,8 +19,14 @@ import study  # noqa: E402  (reuse joint definitions + position extraction)
 
 
 def parse_bvh(path):
+    """Brace-accurate parse: End Site blocks carry their own OFFSET and
+    braces; popping the joint stack on every '}' desyncs the hierarchy
+    after the first leaf (produced phantom ~1.1 m leg errors against a
+    correct BVH during development - the checker, not the BVH, was wrong)."""
     joints = []  # (name, parent_idx, offset_cm, channels)
     stack = []
+    blocks = []          # "joint" | "end" per open brace
+    pending_block = None
     motion_start = None
     lines = open(path).read().splitlines()
     for i, ln in enumerate(lines):
@@ -30,12 +36,21 @@ def parse_bvh(path):
             parent = stack[-1] if stack else -1
             joints.append([name, parent, None, None])
             stack.append(len(joints) - 1)
+            pending_block = "joint"
+        elif s.startswith("End Site"):
+            pending_block = "end"
+        elif s == "{":
+            blocks.append(pending_block or "joint")
+            pending_block = None
         elif s.startswith("OFFSET"):
-            joints[stack[-1]][2] = np.array([float(x) for x in s.split()[1:4]])
+            if blocks and blocks[-1] == "joint":
+                joints[stack[-1]][2] = np.array([float(x) for x in s.split()[1:4]])
         elif s.startswith("CHANNELS"):
             joints[stack[-1]][3] = s.split()[2:]
-        elif s == "}" and stack:
-            stack.pop()
+        elif s == "}":
+            kind = blocks.pop() if blocks else None
+            if kind == "joint" and stack:
+                stack.pop()
         elif s.startswith("Frames:"):
             motion_start = i
             break
@@ -130,7 +145,8 @@ def main():
         if f >= len(frames):
             break
         pos = fk(joints, frames[f])
-        wld = np.array([lm[f]["wld"][i] for i in range(33)])
+        raw = np.array([lm[f]["wld"][i] for i in range(33)])
+        wld = np.stack([raw[:, 0], -raw[:, 1], raw[:, 2]], axis=1)  # match study.py arrays()
         img = np.array([lm[f]["img"][i] for i in range(33)])
         J, root = study._joint_positions(wld, img, W, H)
         for n in names:

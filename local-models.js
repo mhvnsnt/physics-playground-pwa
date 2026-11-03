@@ -102,6 +102,7 @@ var drop = $('llDrop'), wrap = $('viewerWrap');
 });
 
 /* ---------- current-model actions ---------- */
+function normalizeModelName(value) { return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 function importRecordToLab(rec, alias, cb) {
   if (!rec || !window.PhysicsLab || !PhysicsLab.importFile) { if (cb) cb(false, 'lab-unavailable'); return false; }
   var main = rec.files.filter(function (f) { return f.name === rec.main; })[0];
@@ -120,7 +121,8 @@ function importCurrentToLab(alias, cb) {
 function importStoredMatching(pattern, alias, cb) {
   var q = String(pattern || '').toLowerCase();
   return LocalStore.all().then(function (all) {
-    var rec = all.filter(function (x) { return String(x.name || '').toLowerCase().indexOf(q) >= 0; })[0];
+    var normalized = normalizeModelName(q);
+    var rec = all.filter(function (x) { return normalizeModelName(x.name).indexOf(normalized) >= 0; })[0];
     if (!rec) { if (cb) cb(false, 'not-found'); return false; }
     current = rec;
     return importRecordToLab(rec, alias, cb);
@@ -128,7 +130,7 @@ function importStoredMatching(pattern, alias, cb) {
 }
 window.PhysiqueLabLocalModels = {
   currentName: function () { return current && current.name; },
-  isCurrentMatch: function (pattern) { return !!current && String(current.name).toLowerCase().indexOf(String(pattern || '').toLowerCase()) >= 0; },
+  isCurrentMatch: function (pattern) { return !!current && normalizeModelName(current.name).indexOf(normalizeModelName(pattern)) >= 0; },
   importCurrentToLab: importCurrentToLab,
   importStoredMatching: importStoredMatching,
   store: LocalStore

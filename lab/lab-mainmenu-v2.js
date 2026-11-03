@@ -157,6 +157,7 @@
     var b = document.getElementById('pl2-hud-openworld');
     if (b) { b.disabled = true; b.textContent = 'Opening Live World v6…'; }
     window.PhysiqueLabGameFlow.openWorld(f).then(function () {
+      if (b) { b.disabled = false; b.textContent = 'Open Lab world'; }
       dismissToApp();
     }).catch(function (err) {
       if (b) { b.disabled = false; b.textContent = 'Open Lab world'; }

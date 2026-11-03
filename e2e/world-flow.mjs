@@ -1,7 +1,7 @@
 // Full phone-sized acceptance path for the bright-menu -> Qhala -> Live World v6 journey.
 // Run: node e2e/world-flow.mjs [baseUrl] [screenshotDir]
 import { chromium } from 'playwright';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 const base = process.argv[2] || 'http://127.0.0.1:8123/';
 const shots = process.argv[3] || 'e2e-shots';
@@ -20,6 +20,11 @@ const page = await browser.newPage({
   hasTouch: true
 });
 page.setDefaultTimeout(30000);
+// Exercise the normal HTML file-input fallback deterministically in headless CI.
+await page.addInitScript(() => {
+  Object.defineProperty(window, 'showOpenFilePicker', { value: undefined, configurable: true });
+  Object.defineProperty(window, 'showDirectoryPicker', { value: undefined, configurable: true });
+});
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push(String(e)));
 const shot = name => page.screenshot({ path: `${shots}/world-${name}.png`, fullPage: true, timeout: 120000 });
@@ -47,9 +52,27 @@ try {
     const status = document.getElementById('pl2-status');
     return !!status && status.textContent.includes('Qhala loaded') && status.textContent.includes('Open Lab world');
   }, null, { timeout: 45000 });
-  ok('Play loads the selected Qhala model', (await page.locator('#pl2-status').textContent()).includes('Qhala loaded'));
+  ok('Play loads the selected Qhala preview', (await page.locator('#pl2-status').textContent()).includes('Qhala loaded'));
   ok('bright menu remains the active screen while the model loads', await page.locator('#pl2-root').isVisible());
   await shot('02-qhala-loaded');
+
+  // Simulate the user's private phone GLB being selected from the device.
+  // The fixture bytes are read by Playwright and supplied through the file
+  // input; the app stores and parses them locally and never uploads them.
+  await page.locator('#pl2-status button').filter({ hasText: 'Load final file from this device' }).click();
+  await page.locator('#llInput').setInputFiles({
+    name: 'qhala_phone_complete.glb',
+    mimeType: 'model/gltf-binary',
+    buffer: readFileSync('examples/qhala/Qhala.glb')
+  });
+  await page.waitForFunction(() => {
+    const local = window.PhysiqueLabLocalModels;
+    const status = document.getElementById('pl2-status');
+    return local && local.isCurrentMatch('Qhala') && status && status.textContent.includes('device-only file ready');
+  }, null, { timeout: 30000 });
+  ok('final character file stays device-only',
+    await page.evaluate(() => window.PhysiqueLabLocalModels.isCurrentMatch('Qhala')));
+  await shot('02b-qhala-device-only');
 
   await page.locator('#pl2-status button').filter({ hasText: 'Open Lab world' }).click();
   await page.waitForSelector('#menusV6Root', { timeout: 30000 });
@@ -66,8 +89,8 @@ try {
   ok('Live World v6 is running', world.renderState === 'ready' && world.frameCount > 0);
   ok('Qhala is the selected 3D player in the Lab scene',
     world.playerModelName === 'Qhala' && world.playerModelAttached &&
-    world.playerModelMeshes > 0 && world.playerModelBones > 0,
-    JSON.stringify({ name: world.playerModelName, meshes: world.playerModelMeshes, bones: world.playerModelBones }));
+    world.playerModelMeshes > 0 && world.playerModelBones > 0 && world.playerModelLocalOnly,
+    JSON.stringify({ name: world.playerModelName, meshes: world.playerModelMeshes, bones: world.playerModelBones, localOnly: world.playerModelLocalOnly }));
   ok('town and figures are populated',
     world.townObjectCount >= 20 && world.npcFigureCount >= 1 && world.figureCount >= 2,
     JSON.stringify({ townObjects: world.townObjectCount, npcFigures: world.npcFigureCount, figures: world.figureCount }));

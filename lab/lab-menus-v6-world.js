@@ -419,7 +419,9 @@
     '.v6-bar{height:12px;background:rgba(255,255,255,0.18);border-radius:6px;overflow:hidden}.v6-bar-fill{height:100%;background:#58d68d}',
     '.v6-loading{background:#eef3f8;color:#101828;border-radius:12px;padding:16px;font-size:15px;line-height:1.5}',
     '.v6-consent{background:rgba(255,220,120,0.18);border:1px solid rgba(255,220,120,0.5);border-radius:12px;padding:12px;font-size:15px}',
-    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}.v6-dpad .v6-btn{touch-action:none;user-select:none;-webkit-user-select:none}'
+    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}.v6-dpad .v6-btn{touch-action:none;user-select:none;-webkit-user-select:none}',
+    '.v6-slider{display:block;width:100%;min-height:44px;accent-color:#9fd3ff;touch-action:pan-y}',
+    '.v6-slider-label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}'
   ].join('\n');
 
   /* Window content, as plain data the DOM builder and the tests
@@ -471,8 +473,17 @@
         { type: 'readout', text: 'Player at ' + world.player.x.toFixed(1) + ', ' + world.player.z.toFixed(1) }
       ];
     } else if (w.kind === 'maker-sliders' || w.kind === 'physics-sliders') {
-      var src = (w.kind === 'physics-sliders') ? PHYSICS : MAKER;
-      controls = Object.keys(src).map(function (k) { return { type: 'slider', key: k, value: src[k], min: (k === 'gravity' ? -20 : 0), max: (k === 'gravity' ? 0 : 100) }; });
+      var group = (w.kind === 'physics-sliders') ? 'physics' : 'maker';
+      var src = (group === 'physics') ? PHYSICS : MAKER;
+      var note = group === 'physics'
+        ? 'Preview profile only. These values are not yet connected to the Live World v6 movement or a rigid-body solver.'
+        : (id === 'facevoice'
+          ? 'Preview values only. Face morphs and voice playback are not yet bound to the selected character rig.'
+          : 'Preview values only. The selected rig is not yet being changed by these creator sliders.');
+      controls = [{ type: 'about', text: note }].concat(Object.keys(src).map(function (k) {
+        return { type: 'slider', group: group, key: k, value: src[k],
+          min: (k === 'gravity' ? -20 : 0), max: (k === 'gravity' ? 0 : 100) };
+      }));
     } else if (w.kind === 'relationships') {
       controls = world.npcs.slice(0, 5).map(function (npc) {
         return { type: 'relationship-card', name: npc.name, affection: 50, trust: 50, actions: ['Talk', 'Poke'] };
@@ -610,7 +621,19 @@
           card.innerHTML = '<b>' + ctl.label + '</b><br>' + ctl.description + (ctl.working ? '' : '<br>Not working yet');
           card.appendChild(btn(ctl.current ? 'Current' : 'Use this camera', 'camera', function () { setCameraMode(ctl.id); renderHud(); }));
         } else if (ctl.type === 'slider') {
-          card.innerHTML = '<b>' + ctl.key + '</b>: ' + ctl.value;
+          var label = doc.createElement('label'); label.className = 'v6-slider-label';
+          var keyText = doc.createElement('span'); keyText.textContent = ctl.key;
+          var valueText = doc.createElement('output'); valueText.textContent = String(ctl.value);
+          label.appendChild(keyText); label.appendChild(valueText);
+          var range = doc.createElement('input'); range.type = 'range';
+          range.min = String(ctl.min); range.max = String(ctl.max);
+          range.step = ctl.key === 'gravity' ? '0.1' : '1'; range.value = String(ctl.value);
+          range.className = 'v6-slider'; range.setAttribute('aria-label', ctl.key + ' preview value');
+          range.addEventListener('input', function () {
+            var result = setSlider(ctl.group, ctl.key, range.value);
+            if (result.ok) valueText.textContent = String(result.value);
+          });
+          card.appendChild(label); card.appendChild(range);
         } else if (ctl.type === 'list-row') {
           card.innerHTML = icon(ctl.icon) + ctl.name;
         } else if (ctl.type === 'search') {

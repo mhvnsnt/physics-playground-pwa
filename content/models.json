@@ -332,6 +332,76 @@
       "notes": "Humanoid Piranha Plant girl (Mario fan character) by dododragon56. Auto-Rig Pro rig pruned to a 117-bone deform skeleton and renamed to the PWA humanoid map (22/22 canonical core bones matched; fingers: thumb + middle only — the source rig has 2-finger cartoon hands). 11 of the 22 packed source textures embedded (the other 11 belong to the alternate outfits/accessories not shipped). 20 of the ~40 source shape keys kept (Body 16 + Head/Panties/Top; the rest lived on dropped accessory meshes). Head petals are real deform bones (spring on the profile's hair chain). Animations baked in: FlipMocap (retarget of the owner's flip-video mocap, ~/workspace/mocap-flip/flip.bvh; world-delta retarget verified <=0.1 deg per-bone against the source) + UAL_Idle / UAL_Walk (Quaternius Universal Animation Library, CC0, retargeted). Executor fixes during treatment (documented in treat.py + treat report): pruned-bone vertex weights consolidated onto kept bones, hierarchy rebuilt semantically, shoe weights moved from toe bones to feet. Source extras NOT in this GLB (kept in the intake .blend): alternate outfits (bunny suit, latex set, slingkini, sporty alt pieces), piercings and adult accessory meshes, the second teeth version, Warp Pipe prop, and the Blender-only control panel / widget shapes.",
       "profile": "piranha-plant",
       "source": "local"
+    },
+    {
+      "name": "GoldenThumbs",
+      "kind": "glb",
+      "base": "examples/goldenthumbs/",
+      "file": "goldenthumbs_phone_clip.glb",
+      "source": "local",
+      "license": "Licence not recorded in repo records — see source record; do not assume a licence",
+      "profile": null,
+      "notes": "Phone clip landed 2026-11-03 (876,948 B, verified live). 2 meshes (CharacterMesh 1,306 verts), 706-joint rig, AUTHORED_step_sway_loop frames 1-85, 0 images/textures in this clip — base mesh only, textures not in this file."
+    },
+    {
+      "name": "Studio Female",
+      "kind": "glb",
+      "base": "examples/studio-female/",
+      "file": "studio_female_clip.glb",
+      "source": "local",
+      "license": "Licence not recorded in repo records — see source record; do not assume a licence",
+      "profile": null,
+      "notes": "Phone clip landed 2026-11-03 (3,531,488 B, verified live). 3 meshes (GEO-body_female_realistic 42,340 verts + eyes), 706-joint rig, AUTHORED_step_sway_loop frames 1-85, 0 images/textures in this clip."
+    },
+    {
+      "name": "Build-A-Bod Female",
+      "kind": "glb",
+      "base": "examples/buildabod/",
+      "file": "buildabod_phone_clip.glb",
+      "source": "local",
+      "license": "Licence not recorded in repo records — see source record; do not assume a licence",
+      "profile": null,
+      "notes": "Phone clip landed 2026-11-03 (1,682,040 B, verified live). 1 mesh (G3F 23,890 verts), 174-joint armature, AUTHORED_step_sway_loop frames 1-85, 0 materials/images in this clip."
+    },
+    {
+      "name": "Wolf womens",
+      "kind": "glb",
+      "base": "examples/wolf-womens/",
+      "file": "wolf_womens_phone.glb",
+      "source": "local",
+      "license": "Licence not recorded in repo records — see source record; do not assume a licence",
+      "profile": null,
+      "notes": "Phone file landed 2026-11-03 (3,342,616 B, verified live). 24 meshes, 8 images, AUTHORED_idle_60 header, 0 skins / 33 nodes / 1 channel in this file — NOT counted as a skinned clip; a skinned clip for the women's version is still owed."
+    },
+    {
+      "name": "Wolf werewolf",
+      "kind": "glb",
+      "base": "examples/wolf-werewolf/",
+      "file": "wolf_werewolf_phone.glb",
+      "source": "local",
+      "license": "Licence not recorded in repo records — see source record; do not assume a licence",
+      "profile": null,
+      "notes": "Phone file landed 2026-11-03 (6,650,388 B, verified live). 1 mesh, 8 images, 1 skin, AUTHORED_idle_60."
+    },
+    {
+      "name": "Yeah boy",
+      "kind": "glb",
+      "base": "examples/yeahboy/",
+      "file": "yeahboy_phone.glb",
+      "source": "local",
+      "license": "Licence not recorded in repo records — see source record; do not assume a licence",
+      "profile": null,
+      "notes": "Phone file landed 2026-11-03 (5,439,332 B, verified live). Existing male — keep only, do not add more males. 31 meshes, 0 images, 1 anim in this file."
+    },
+    {
+      "name": "Town square lot",
+      "kind": "glb",
+      "base": "examples/environments/",
+      "file": "town-square-lot.glb",
+      "source": "local",
+      "license": "Licence not recorded in repo records — see source record; do not assume a licence",
+      "profile": null,
+      "notes": "Environment landed 2026-11-03 (83,720 B, verified live). 23 meshes, 0 images, 0 anims. Town square lot from menus v4 work — an environment, not a character."
     }
   ]
 }

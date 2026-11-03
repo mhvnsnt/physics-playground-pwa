@@ -1,4 +1,4 @@
-/* Physics Playground service worker — cache v48 (chain 2026-11-03: end-to-end game integration).
+/* Physics Playground service worker — cache v49 (models entries 2026-11-03: 7 landed GLBs listed).
  * Plain words: v43 tried to download EVERYTHING on first visit — about
  * 193 files, 7.5 MB, including docs, test files, tools, and old menus —
  * before the app could finish starting. That is a big reason the first
@@ -12,7 +12,7 @@
  * file is added on its own, and a failed file is skipped and logged.
  * Licence: our own code, written for Physique Lab.
  */
-const CACHE = 'physics-playground-v48';
+const CACHE = 'physics-playground-v49';
 const SHELL = [
   './',
   'index.html',

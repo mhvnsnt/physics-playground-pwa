@@ -12,7 +12,7 @@
  * file is added on its own, and a failed file is skipped and logged.
  * Licence: our own code, written for Physique Lab.
  */
-const CACHE = 'physics-playground-v46';
+const CACHE = 'physics-playground-v47';
 const SHELL = [
   './',
   'index.html',

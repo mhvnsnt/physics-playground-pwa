@@ -149,9 +149,40 @@
            { label: 'Load from this device', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); var ll = document.getElementById('localLoad'); if (ll) ll.scrollIntoView({ block: 'nearest' }); } }]);
         return;
       }
-      if (text.indexOf('loaded') >= 0 || text.indexOf('meshes') >= 0) return; /* success: viewer panel shows it */
+      if (text.indexOf('loaded') >= 0 || text.indexOf('meshes') >= 0) {
+        /* NAV-RECOVERY 2026-11-03: a loaded viewer model is not the world.
+         * Before this fix Play ended here, on the Models screen, and the
+         * Lab world was never entered. Offer the world explicitly. */
+        statusCard(f.name + ' loaded — open the Lab world',
+          f.name + ' is loaded in the Models view. Tap "Open Lab world" to take her into the live town world, with figures, a D-pad, and working menus.',
+          [{ label: 'Open Lab world', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }]);
+        return;
+      }
       if (++seen < 120) setTimeout(tick, 250); /* up to 30s, then stay silent-free: the viewer panel itself shows progress */
     })();
+  }
+  /* NAV-RECOVERY 2026-11-03: the one entry into the playable world.
+   * Dismiss the menu, switch to the Lab tab, load the lazy menu groups,
+   * rebuild the Lab picker, then ENTER menusv6 (Live World v6). Entering
+   * is the proof step — a script load or a tab click alone is not. If the
+   * world cannot be entered, show a readable card with Retry, never silence. */
+  function openLabWorld() {
+    dismissToApp(); goTab('tab-lab');
+    function enter() {
+      if (window.__labTest && window.__labTest.enter) { window.__labTest.enter('menusv6'); return true; }
+      return false;
+    }
+    function failed() {
+      statusCard('Lab world is still loading',
+        'The world files did not finish loading. Tap Retry to try again. If it keeps failing, check your connection and reload the page.',
+        [{ label: 'Retry', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); openLabWorld(); } }]);
+    }
+    if (window.PerfLoad && window.PerfLoad.loadGroup) {
+      window.PerfLoad.loadGroup('lab-menus').then(function () {
+        if (window.__labPickerRefresh) { try { window.__labPickerRefresh(); } catch (e) {} }
+        if (!enter()) failed();
+      }).catch(function () { failed(); });
+    } else if (!enter()) { failed(); }
   }
   function cardHTML(f) {
     return '<button type="button" class="pl2-card" data-name="' + esc(f.name) + '">' +
@@ -186,7 +217,8 @@
       '<button class="pl2-menubtn" id="pl2-m-studio" type="button">' + ICON.palette + ' Studio / Maker</button>' +
       '<button class="pl2-menubtn" id="pl2-m-settings" type="button">' + ICON.gear + ' Settings</button>' +
       '<button class="pl2-menubtn" id="pl2-m-saves" type="button">' + ICON.save + ' Save / Load</button>' +
-      '<button class="pl2-menubtn" id="pl2-m-app" type="button">' + ICON.grid + ' Go to the app (Models / Lab)</button></div>' +
+      '<button class="pl2-menubtn" id="pl2-m-app" type="button">' + ICON.grid + ' Go to the app (Models / Lab)</button>' +
+      '<button class="pl2-menubtn" id="pl2-m-world" type="button">' + ICON.flask + ' Open Lab world</button></div>' +
       '<nav class="pl2-bottomnav">' +
       '<button type="button" data-nav="menu">' + ICON.home + ' Menu</button>' +
       '<button type="button" data-nav="select">' + ICON.person + ' Characters</button>' +
@@ -209,7 +241,8 @@
     document.getElementById('pl2-boot-app').onclick = dismissToApp;
     document.getElementById('pl2-m-play').onclick = loadSelected;
     document.getElementById('pl2-m-select').onclick = function () { renderSelect(); show('select'); };
-    document.getElementById('pl2-m-studio').onclick = function () { dismissToApp(); goTab('tab-lab'); if (window.PerfLoad) { window.PerfLoad.loadGroup('lab-menus'); window.PerfLoad.loadGroup('physics'); } };
+    document.getElementById('pl2-m-studio').onclick = function () { openLabWorld(); };
+    document.getElementById('pl2-m-world').onclick = function () { openLabWorld(); };
     document.getElementById('pl2-m-settings').onclick = function () { show('settings'); };
     document.getElementById('pl2-m-saves').onclick = function () { show('saves'); };
     document.getElementById('pl2-m-app').onclick = function () { dismissToApp(); goTab('tab-models'); };
@@ -238,7 +271,7 @@
         if (nav === 'menu') show('menu');
         else if (nav === 'select') { renderSelect(); show('select'); }
         else if (nav === 'settings') show('settings');
-        else if (nav === 'lab') { dismissToApp(); goTab('tab-lab'); if (window.PerfLoad) { window.PerfLoad.loadGroup('lab-menus'); window.PerfLoad.loadGroup('physics'); } }
+        else if (nav === 'lab') { openLabWorld(); }
         else if (nav === 'collection') { dismissToApp(); goTab('tab-library'); }
       });
     });

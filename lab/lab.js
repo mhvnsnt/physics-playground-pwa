@@ -609,11 +609,31 @@ if (document.getElementById('labBack')) {
 function buildPicker() {
   if (!pickerEl) return;
   pickerEl.innerHTML = '';
-  Lab.order.forEach(function (name) {
-    if (!Lab.labs[name]) return; // script failed to load: skip quietly
+  var available = Lab.order.filter(function (name) { return !!Lab.labs[name]; });
+  if (!available.length) {
+    var empty = document.createElement('div');
+    empty.className = 'lab-empty-state';
+    empty.textContent = 'Lab features are still loading, or a feature did not load.';
+    var retry = document.createElement('button');
+    retry.type = 'button'; retry.className = 'btn lab-pick lab-retry';
+    retry.textContent = 'Retry loading Labs';
+    retry.addEventListener('click', function () {
+      if (window.PerfLoad) {
+        window.PerfLoad.retryGroup('lab-menus').then(buildPicker).catch(function () {});
+        window.PerfLoad.retryGroup('physics').then(buildPicker).catch(function () {});
+      } else {
+        buildPicker();
+      }
+    });
+    empty.appendChild(retry);
+    pickerEl.appendChild(empty);
+    return;
+  }
+  available.forEach(function (name) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'btn lab-pick';
+    b.dataset.lab = name;
     b.textContent = Lab.titles[name] || name;
     b.addEventListener('click', function () { enterLab(name); });
     pickerEl.appendChild(b);
@@ -725,6 +745,50 @@ if (document.readyState === 'loading') {
 }
 fitLab();
 animate();
+
+/* Public runtime contract used by the bright menu and end-to-end tests.
+ * Model selection resolves only after the requested GLB is actually loaded
+ * into the Lab scene; lab entry resolves only after registration is present. */
+function selectModelByName(name) {
+  return new Promise(function (resolve, reject) {
+    var entry = MODELS.find(function (m) { return m.name === name; });
+    if (!entry) { reject(new Error('Character "' + name + '" is not in the served model catalog.')); return; }
+    if (ctx.modelEntry === entry) {
+      markModelChips();
+      resolve({ ok: true, name: name, entry: entry, cached: true });
+      return;
+    }
+    showLoading(true);
+    ensureModel(entry, function () {
+      showLoading(false);
+      if (ctx.modelEntry === entry && ctx.model) {
+        markModelChips();
+        resolve({ ok: true, name: name, entry: entry, cached: false });
+      } else {
+        reject(new Error('The model file for ' + name + ' could not be loaded. Check the connection and retry.'));
+      }
+    });
+  });
+}
+window.__refreshLabPicker = buildPicker;
+window.PhysicsLabRuntime = {
+  refreshPicker: buildPicker,
+  selectModelByName: selectModelByName,
+  enterLab: function (name) {
+    buildPicker();
+    if (!Lab.labs[name]) return { ok: false, reason: 'lab-not-registered', name: name };
+    enterLab(name);
+    return { ok: activeLabName === name, name: name, modelName: ctx.modelEntry && ctx.modelEntry.name };
+  },
+  getState: function () {
+    return {
+      activeLab: activeLabName,
+      modelName: ctx.modelEntry && ctx.modelEntry.name,
+      registeredLabs: Object.keys(Lab.labs),
+      pickerCount: pickerEl ? pickerEl.querySelectorAll('.lab-pick[data-lab]').length : 0
+    };
+  }
+};
 
 /* headless test hook */
 window.__labTest = {

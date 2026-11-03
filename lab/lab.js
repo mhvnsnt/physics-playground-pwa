@@ -17,7 +17,7 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader'];
+Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
@@ -42,7 +42,8 @@ Lab.titles = {
   glbimport: 'Mobile GLB Check',
   biomech: 'Lae\'zel Biomechanics',
   originalviewer: 'Original Viewer',
-  videodownloader: 'Physique Lab Video Downloader'
+  videodownloader: 'Physique Lab Video Downloader',
+  anatomy: 'Anatomy Reference'
 };
 
 var canvas = document.getElementById('labCanvas');
@@ -717,3 +718,4 @@ window.__labTest = {
   }
 };
 })();
+

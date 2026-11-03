@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v38';
+const CACHE = 'physics-playground-v39';
 const ASSETS = [
   './',
   'index.html',
@@ -62,6 +62,15 @@ const ASSETS = [
   'lab/lab-expansion.js',
   'lab/lab-gamestart.js',
   'lab/lab-laezel-modes.js',
+  'lab/lab-scaling-life.js',
+  'lab/lab-scaling-world.js',
+  'lab/lab-scaling-adult.js',
+  'lab/lab-scaling-studio.js',
+  'lab/lab-scaling-physics.js',
+  'lab/lab-scaling-facevoice.js',
+  'lab/lab-scaling-save.js',
+  'lab/lab-scaling-platform.js',
+  'docs/scaling-wiring-2026-11-03.md',
   'lab/lab-immersive-menus.js',
   'docs/immersive-menus-2026-11-03.md',
   'content/profiles/laezel-modes.json',

@@ -13,10 +13,27 @@ jobs:
         with: { lfs: true }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - name: Stage static site (no repo internals)
+      - name: Stage static site (explicit allowlist, no repo internals)
         run: |
           mkdir -p dist
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'node_modules' --exclude 'e2e' --exclude 'tests' --exclude 'dist' --exclude 'private/' --exclude '*teardown*' --exclude '*ripped*' --exclude 'assets-private/' ./ dist/
+          # Explicit allowlist ONLY: the static PWA itself. Nothing else is
+          # copied, so local/, docs/, e2e/, tests/, tools/, .github/ and any
+          # Private/ or teardown source can never reach dist, whatever its
+          # case. This replaces the old copy-everything-then-exclude step,
+          # whose lowercase 'private/' exclusion missed uppercase Private/
+          # (e.g. local/lyra-mobile/Source/PhysiqueLabMobile/Private/),
+          # while the safety check below is case-insensitive and tripped.
+          # Source files are NOT deleted or moved; they simply stay out of dist.
+          # docs/ is intentionally NOT deployed: it holds teardown/research
+          # docs that the safety check must never publish, and the service
+          # worker already skips a failed shell file instead of failing.
+          for item in index.html app.js model-viewer.js local-models.js styles.css sw.js manifest.json _headers lab content examples icons vendor data; do
+            cp -r "$item" dist/
+          done
+          # Defense in depth: the same case-insensitive check as before.
+          # It must still pass (empty). If an allowlisted directory ever
+          # gains a private/teardown path, the deploy fails here instead
+          # of publishing it. The protection is kept, not bypassed.
           if find dist -ipath '*teardown*' -o -ipath '*private*' | grep -q .; then echo '::error::private/teardown assets in deploy'; exit 1; fi
       - name: Deploy to Cloudflare Pages
         env:

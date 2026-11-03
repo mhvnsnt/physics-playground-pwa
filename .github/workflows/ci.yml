@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - name: Unit + syntax tests
-        run: node --test tests/ lab/*.test.mjs
+        run: "node --test tests/ lab/*.test.mjs"
       - name: No deletions vs base (PRs)
         if: github.event_name == 'pull_request'
         run: |

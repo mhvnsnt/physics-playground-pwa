@@ -401,11 +401,11 @@ function importFile(file, options) {
   var base = options.name || file.name.replace(/\.[^.]+$/, ''), name = base;
   var existingIndex = MODELS.findIndex(function (m) { return m.name === name; });
   var replacing = !!options.replace && existingIndex >= 0;
+  if (activeLabName || (replacing && ctx.modelEntry && ctx.modelEntry.name === name)) exitLab();
   if (!replacing) {
     var n = 2;
     while (MODELS.some(function (m) { return m.name === name; })) name = base + ' ' + (n++);
   } else {
-    if (activeLabName || (ctx.modelEntry && ctx.modelEntry.name === name)) exitLab();
     var old = modelCache[name] || (ctx.modelEntry && ctx.modelEntry.name === name ? ctx.model : null);
     if (old) disposeModelObject(old);
     if (ctx.modelEntry && ctx.modelEntry.name === name) { ctx.model = null; ctx.modelEntry = null; }

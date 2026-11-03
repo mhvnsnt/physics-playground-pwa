@@ -378,8 +378,8 @@
     renderSelect();
     window.addEventListener('physique:local-model-ready', function (event) {
       var name = event && event.detail && event.detail.name ? event.detail.name : '';
-      if (!name || (String(name).toLowerCase().indexOf(String(state.selected.name).toLowerCase()) < 0 &&
-          !(state.selected.name === 'Qhala' && /qhala/i.test(name)))) return;
+      var key = function (value) { return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+      if (!name || key(name).indexOf(key(state.selected.name)) < 0) return;
       statusCard(state.selected.name + ' device-only file ready',
         'This model is stored in this device browser only. Open Lab world will prefer this local file; it is not uploaded.',
         [{ label: 'Open Lab world', fn: openLabWorld },

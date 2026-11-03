@@ -31,6 +31,7 @@
       var rt = runtime();
       rt.refreshPicker();
       var state = rt.getState();
+      if (state.activeLab) rt.exitLab();
       if (state.registeredLabs.indexOf('menusv6') < 0 ||
           !document.querySelector('#labPicker [data-lab="menusv6"]')) {
         throw new Error('Live World v6 did not register in the Lab picker after feature loading.');

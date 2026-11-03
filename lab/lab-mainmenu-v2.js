@@ -115,7 +115,9 @@
     if (!f.servedName) {
       /* Device-only: go to the real Models screen and point at the
        * device-load buttons. Never pretend a served file exists. */
-      dismissToApp(); goTab('tab-models');
+      /* Keep the bright menu as the active UI. The hidden Models view is
+       * already mounted underneath, so the real file picker can be invoked
+       * from this top-level status card without exposing the old shell. */
       setTimeout(function () {
         var ll = document.getElementById('localLoad');
         if (ll) ll.scrollIntoView({ block: 'nearest' });
@@ -126,8 +128,8 @@
       }, 150);
       return;
     }
-    /* Served: click the real row, then watch for a failed load. */
-    dismissToApp(); goTab('tab-models');
+    /* Served: click the real Models row behind the menu. The bright
+     * menu remains the active UI until the world itself is ready. */
     var tries = 0;
     (function tick() {
       if (clickModelChip(f.servedName)) { watchLoad(f); return; }
@@ -172,8 +174,10 @@
    * Lab registry, load the selected model into the Lab's own Three.js scene,
    * enter Live World v6, and verify that the world actually built figures. */
   function openLabWorld() {
-    dismissToApp();
+    /* Switch the underlying app to Lab first, while the bright menu still
+     * covers the old shell; only dismiss after the destination is selected. */
     if (!goTab('tab-lab')) { retryCard('The Lab tab is missing from the app shell.'); return; }
+    dismissToApp();
 
     function retryCard(message) {
       statusCard('Lab world is not ready',

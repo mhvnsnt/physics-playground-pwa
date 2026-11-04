@@ -1,4 +1,4 @@
-/* Physique Lab — Glass entry (RESTORE-GLASS, staged 2026-11-03, NOT pushed).
+/* Physique Lab — Glass entry (RESTORE-GLASS, live at v53 2026-11-04; LAND-FOLD 2026-11-04: header wording corrected — the file IS pushed, the old 'NOT pushed' note was stale).
  * Problem it fixes: today a phone can land on the bare old shell
  * (Models/Lab/Library/Archive/About tab bar, "Pick a model, then a lab",
  * "Labs are still loading, Retry") and, from an older cached build, on

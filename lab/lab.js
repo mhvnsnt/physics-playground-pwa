@@ -225,8 +225,46 @@ var MODELS = ((window.MODELS_DATA && window.MODELS_DATA.models) || []).slice();
   MODELS.push({ name: n, kind: 'fbx', base: 'examples/quaternius/', file: n + '.fbx', license: 'CC0 (Quaternius)', cc0: true });
 });
 Lab.models = MODELS;
+/* CHAIN 2026-11-03 — one game session, in plain words (Lyra pattern:
+ * boot -> main menu -> character select -> world, with the picked
+ * character carried in session state, not re-picked per screen).
+ * The character name is the only thing stored: no model file, no
+ * personal data. It survives a page reload so Play does not reset
+ * to a default character, and the Lab world reads the same name
+ * the menu and the Models screen wrote. Main menu and viewer write
+ * the same key when this object is not yet loaded. */
+(function () {
+  var KEY = 'physiqueLabSelectedCharacter';
+  function read() { try { return window.localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(name) { try { if (name) window.localStorage.setItem(KEY, name); } catch (e) {} }
+  window.PhysiqueLabChain = {
+    key: KEY,
+    getCharacter: function () { return read(); },
+    setCharacter: function (name) { write(name); },
+    entryFor: function (name) {
+      if (!name) return null;
+      for (var i = 0; i < MODELS.length; i++) if (MODELS[i].name === name) return MODELS[i];
+      return null;
+    },
+    /* Served file path for a character name, or null when the
+     * file is device-only / imported (see lab-world-save.js).
+     * The world-save and switch paths both use this one rule. */
+    fileFor: function (name) {
+      var entry = null;
+      for (var i = 0; i < MODELS.length; i++) if (MODELS[i].name === name) entry = MODELS[i];
+      if (!entry) return null;
+      if (window.PhysiqueLabWorldSave) return window.PhysiqueLabWorldSave.servedFileFor(entry);
+      if (entry.deviceOnly || entry.local === true || entry.imported) return null;
+      if (entry.url) return entry.url;
+      return entry.file ? (entry.base || '') + entry.file : null;
+    }
+  };
+  /* Exposed for the world and the menu, so they do not need to
+   * re-derive the served-file rule themselves. */
+  Lab.servedFileFor = function (name) { return window.PhysiqueLabChain.fileFor(name); };
+})();
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
-var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, rig: 1, inspect: 1, morph: 1, mocap: 1 };
+var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, rig: 1, inspect: 1, morph: 1, mocap: 1, menusv6: 1 };
 
 var ctx = {
   THREE: THREE,
@@ -598,6 +636,16 @@ function enterLab(name) {
     try { lab.enter(ctx); } catch (e) { labToast('Lab failed to start'); }
     fitLab();
   }
+  if (name === 'menusv6') {
+    /* CHAIN: the world is not an empty stage. If the menu/Models screen
+     * picked a character, that character's file is loaded into THIS
+     * lab scene before the world opens, so the D-pad moves that
+     * character, not only a gold capsule. Without a pick, the world
+     * still opens with its capsule figures. */
+    var chainName = window.PhysiqueLabChain ? window.PhysiqueLabChain.getCharacter() : null;
+    var chainEntry = chainName ? window.PhysiqueLabChain.entryFor(chainName) : null;
+    if (chainEntry && (!ctx.modelEntry || ctx.modelEntry !== chainEntry)) { ensureModel(chainEntry, go); return; }
+  }
   if (MODEL_LABS[name] && !ctx.model && MODELS.length) ensureModel(MODELS[0], go);
   else go();
 }
@@ -609,15 +657,40 @@ if (document.getElementById('labBack')) {
 function buildPicker() {
   if (!pickerEl) return;
   pickerEl.innerHTML = '';
+  var added = 0;
   Lab.order.forEach(function (name) {
-    if (!Lab.labs[name]) return; // script failed to load: skip quietly
+    if (!Lab.labs[name]) return; // script not loaded yet: skip, refreshPicker re-runs after lazy load
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'btn lab-pick';
     b.textContent = Lab.titles[name] || name;
     b.addEventListener('click', function () { enterLab(name); });
     pickerEl.appendChild(b);
+    added++;
   });
+  if (!added) {
+    /* CHAIN 2026-11-03: never a silent empty list. Before this fix
+     * buildPicker ran once at boot, before any lazy lab script registered,
+     * and nothing ever re-ran it — so the Lab picker stayed empty forever
+     * even after v5/v6 loaded. The note below is the readable fallback;
+     * refreshPicker (called after every lazy Lab load) is the real fix. */
+    var note = document.createElement('div');
+    note.className = 'lab-picker-empty';
+    note.textContent = 'Labs are still loading. If this stays, tap Retry.';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn lab-pick-retry';
+    retry.textContent = 'Retry loading labs';
+    retry.addEventListener('click', function () {
+      if (window.PerfLoad && window.PerfLoad.loadGroup) {
+        window.PerfLoad.loadGroup('lab-menus');
+        window.PerfLoad.loadGroup('physics');
+        setTimeout(buildPicker, 500);
+      } else { buildPicker(); }
+    });
+    pickerEl.appendChild(note);
+    pickerEl.appendChild(retry);
+  }
 }
 function markModelChips() {
   if (!modelListEl) return;
@@ -652,11 +725,45 @@ function buildModelChips() {
 function selectModel(i) {
   var entry = MODELS[i];
   if (!entry || ctx.modelEntry === entry) return;
+  if (window.PhysiqueLabChain) window.PhysiqueLabChain.setCharacter(entry.name);
   var labName = activeLabName;
   exitLab();
   ensureModel(entry, function () { if (labName) enterLab(labName); });
   markModelChips();
 }
+
+/* ---------- in-world character switch (REAL-SYSTEMS 2026-11-03) ----------
+ * Loads a neighbour's served file into THIS Lab scene on demand
+ * and swaps the controlled body, without reframing the camera
+ * and without moving the player (the v6 update loop snaps the
+ * new body to the player position each frame). A name with no
+ * served file, or a file that fails to load, reports plainly
+ * and leaves the current body untouched — never a capsule
+ * pretending to be that character. cb(res) always runs. */
+function switchCharacter(name, cb) {
+  function done(res) { if (cb) cb(res); }
+  var entry = window.PhysiqueLabChain ? window.PhysiqueLabChain.entryFor(name) : null;
+  if (!entry) { done({ ok: false, reason: 'unknown-character', name: name }); return; }
+  var file = window.PhysiqueLabChain ? window.PhysiqueLabChain.fileFor(name) : null;
+  if (!file) {
+    done({ ok: false, reason: 'no-served-file', name: name,
+           message: 'No served file for ' + name + ' — load from device' });
+    return;
+  }
+  loadModel(entry, function (obj) {
+    if (!obj) { done({ ok: false, reason: 'load-failed', name: name, file: file }); return; }
+    if (ctx.model) scene.remove(ctx.model);
+    ctx.model = obj;
+    ctx.modelEntry = entry;
+    loadProfileFor(entry);
+    restoreModel();
+    scene.add(obj);
+    markModelChips();
+    if (window.PhysiqueLabChain) window.PhysiqueLabChain.setCharacter(name);
+    done({ ok: true, name: name, file: file });
+  });
+}
+Lab.switchCharacter = switchCharacter;
 
 /* ---------- pointer routing ----------
  * Capture-phase on the wrap div so we can stopPropagation() before
@@ -710,6 +817,11 @@ function animate() {
   renderer.render(scene, camera);
 }
 
+/* CHAIN 2026-11-03: the picker must be rebuildable after lazy
+ * registration. PerfLoad calls this after lab-menus/physics finish loading,
+ * and the main menu calls it before entering the world. */
+Lab.refreshPicker = buildPicker;
+window.__labPickerRefresh = buildPicker;
 function initLabUI() {
   buildPicker();
   buildModelChips();
@@ -734,8 +846,12 @@ window.__labTest = {
   modelCount: function () { return MODELS.length; },
   active: function () { return activeLabName; },
   state: function (n) { var l = Lab.labs[n || activeLabName]; return l && l._state ? l._state() : null; },
+  refreshPicker: buildPicker,
   selectModel: function (i) { selectModel(i); },
   model: function () { return ctx.modelEntry && ctx.modelEntry.name; },
+  modelFile: function () { return ctx.modelEntry ? window.PhysiqueLabChain.fileFor(ctx.modelEntry.name) : null; },
+  switchCharacter: switchCharacter,
+  servedFileFor: function (name) { return window.PhysiqueLabChain.fileFor(name); },
   view: function () {
     return { fov: camera.fov, grid: grid.visible, wire: view.wire, xray: view.xray, clay: view.clay,
       com: view.com, comState: view._com || null, slots: view.slots.map(function (s) { return !!s; }) };

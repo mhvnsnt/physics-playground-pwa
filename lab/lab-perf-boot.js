@@ -117,8 +117,15 @@
     p.catch(function (e) { showError('A feature failed to load', e.message); });
     return p;
   }
+  function refreshLabPicker() {
+    try {
+      if (window.PhysicsLab && typeof window.PhysicsLab.refreshPicker === 'function') window.PhysicsLab.refreshPicker();
+      else if (typeof window.__labPickerRefresh === 'function') window.__labPickerRefresh();
+    } catch (e) {}
+  }
+  window.PerfLoadRefreshLabPicker = refreshLabPicker;
   window.PerfLoad = {
-    loadGroup: loadGroup, loadScript: loadScript, groups: GROUPS,
+    loadGroup: loadGroup, loadScript: loadScript, groups: GROUPS, refreshLabPicker: refreshLabPicker,
     loaded: function () { return Object.keys(loadedGroups); }
   };
 
@@ -129,7 +136,13 @@
     var btn = e.target && e.target.closest ? e.target.closest('[data-tab]') : null;
     if (!btn) return;
     if (btn.dataset.tab === 'tab-lab') {
-      loadGroup('lab-menus'); loadGroup('physics');
+      /* NAV-RECOVERY 2026-11-03: loading the groups is not enough — the
+       * Lab picker was built once at boot, before any lab registered, and
+       * was never rebuilt. Rebuild it once the groups finish loading, so
+       * Lab buttons actually appear. A script load alone is not proof. */
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics')]).then(function () {
+        refreshLabPicker();
+      });
     }
     if (btn.dataset.tab === 'tab-demos') { loadGroup('demos'); }
   }, true);

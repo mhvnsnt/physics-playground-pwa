@@ -369,7 +369,7 @@
     if (!root) return;
     // Scene slot stays first and transparent: the live scene shows
     // through it in the app. In the harness it is a labelled stand-in.
-    root.innerHTML = '<div class="v3-scene" id="v3-scene" data-scene="1"><div class="v3-scene-label">Live scene — your model shows here in the app</div><div class="v3-breath" aria-hidden="true"></div><div class="v3-poke" id="v3-poke" aria-hidden="true"></div></div>'
+    root.innerHTML = '<div class="v3-scene" id="v3-scene" data-scene="1"><div class="v3-scene-label">NOT WIRED — no live model here. Use Live World v6.</div><div class="v3-breath" aria-hidden="true"></div><div class="v3-poke" id="v3-poke" aria-hidden="true"></div></div>'
       + hudHTML()
       + '<div class="v3-body v3-anim-enter" id="v3-body">' + screenHTML() + '</div>'
       + (S.panel ? '<div class="v3-scrim">' + panelHTML(S.panel) + '</div>' : '');
@@ -382,6 +382,8 @@
     armIdle();
   }
   function open(screen) {
+    /* RESTORE-GLASS: v3 is NOT WIRED as a player menu. Only the explicit #menus-v3 hash may open it, so no in-app button can drop a player onto the stub scene. */
+    if (typeof location !== 'undefined' && location.hash !== '#menus-v3') { if (window.PhysiqueLabGlassEntry && window.PhysiqueLabGlassEntry.enterGlassWorld) { window.PhysiqueLabGlassEntry.enterGlassWorld(); } return; }
     if (!root) build();
     S.screen = screen || 'boot'; S.panel = null; S.hudVisible = true;
     render();
@@ -497,10 +499,8 @@
       + '.v3-root.v3-bigbtn button{font-size:18px}';
     document.head.appendChild(st);
     root = document.createElement('div'); root.id = 'v3-root'; document.body.appendChild(root);
-    var launch = document.createElement('button');
-    launch.className = 'v3-launch'; launch.textContent = '▶ Menus v3';
-    launch.addEventListener('click', function () { open('boot'); });
-    document.body.appendChild(launch);
+    /* RESTORE-GLASS 2026-11-03 (staged): pink 'Menus v3' launch button removed from every player path. v3 is superseded by Live World v6 glass windows. API stays for #menus-v3 hash only; open() below gates on it. */
+    var launch = null;
     root.addEventListener('click', onClick);
     root.addEventListener('input', onInput);
     root.addEventListener('change', onInput);

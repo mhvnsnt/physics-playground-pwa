@@ -1,0 +1,16 @@
+{
+  "widget": "W_HUD_Fight",
+  "screen": "S09 Fight",
+  "lyra_status": "OURS, on Lyra UIExtension pattern",
+  "type": "HUD",
+  "buttons": [
+    "Pause",
+    "Wheel",
+    "Joystick",
+    "Action buttons (56dp, context per mode)"
+  ],
+  "layout_mobile": "Health/stamina both fighters, move name on hit, timer, score, tap-button move hints (no keyboard combos).",
+  "returns_to": "S10 on Pause; S12 on match end",
+  "notes": "Western Heart moves, 60 Hz. Results link to physics test log (proposal only).",
+  "status": "SPEC ONLY - not a .uasset, create in Unreal Editor (CommonUI Activatable Widget) from this spec"
+}

@@ -1,0 +1,64 @@
+{
+  "character": "Scarlett",
+  "id": "scarlett",
+  "jiggle": {
+    "chainsDetectedOnCurrentRig": [
+      "breast L/R (DEF-breastL/R chains, 4 bones each)",
+      "thigh L/R (DEF-thighL/R chains, 2 bones each)",
+      "hair (Hair1/Hair2 chains skinning the hair mesh, 47 bones)",
+      "tail (DEF-tail chains, 7 + 2 bones)"
+    ],
+    "damping": 0.24,
+    "gravity": 1.0,
+    "sizes": {
+      "belly": 1.0,
+      "breast": 1.36,
+      "butt": 1.98,
+      "hair": 1.0,
+      "skirt": 1.0,
+      "tail": 1.0,
+      "thigh": 1.5
+    },
+    "stiffness": 70
+  },
+  "morphs": {
+    "count": 17,
+    "names": [
+      "NipplesHide",
+      "SwimsuitSqusih",
+      "SportSquish",
+      "DressSquish",
+      "ThightsSqiush",
+      "PussyPuffy",
+      "PussyOpen1",
+      "PussyOpen2",
+      "PussyOpen3",
+      "AnusOpen1",
+      "AnusOpen2",
+      "AnusOpen3",
+      "JeansFix",
+      "FlarePantsFix",
+      "Eye Heart",
+      "Eye Size",
+      "Armature (tongue junk key, shipped as-is)"
+    ],
+    "faceMap": {}
+  },
+  "humanoid": {
+    "jointCountBefore": 1111,
+    "jointCountAfter": 251,
+    "rigCoreRoles": "19/21 name-matched after fix; the shipped file's 21/21 included 'hips'/'neck' roles pointing at zero-weight control bones. Canonical anchors retained: DEF-spine chain (8), DEF-pelvis.L/R, head."
+  },
+  "notes": "Deform-only fix landed 2026-11-03. Shipped GLB carried the full 1111-bone Rigify-style control rig as its skin (Lab chain detector found 119 mostly-junk chains); the fixed file skins only DEF + weight-bearing bones (251 joints, detector finds 34 chains, all real). c_* face bones that carry the eyes/nose/ears/lips (e.g. c_eye.r at weight 1.0) are genuine deformers in this DAZ conversion and are kept; ORG/MCH/Link bones carried zero weight and are gone. Bounds in source blend: 1.9 units tall (the old GLB displayed ~3.35 units \u2014 overscaled by its export's root transform; the fixed file matches the blend). Morphs: all 17 source keys preserved; faceMap is empty because none of her keys are ARKit-52 face keys (they are clothing/squish/anatomical + Eye Heart/Eye Size).",
+  "ragdoll": {
+    "friction": 0.6,
+    "massScale": 1.0,
+    "restitution": 0.22
+  },
+  "softbody": {
+    "damping": 0.12,
+    "pressure": 0.9,
+    "stiffness": 10
+  },
+  "source": "Re-export from scarlett_base.blend (owner's protected backup, western-heart release scarlett-source-blends-v1) with Blender 5.2.3, deform bones only, morphs on. Measured on the shipped file: 19,910,992 bytes, sha256 8b678c2c468bde6e58e98cdf72dcf5791f1464f5842b0e4cde922acdc908a129, 145,371 tris, Khronos validator 0 errors. Jiggle defaults anchored to the mocap flip study (spring-fit.json: stiffness 70, damping 0.24, measured per-region sizes), same scale as content/profiles/pond.json."
+}

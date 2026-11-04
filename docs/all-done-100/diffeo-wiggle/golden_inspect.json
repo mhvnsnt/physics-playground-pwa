@@ -1,0 +1,82 @@
+{
+  "file": "/home/hatch/workspace/local-models/primaries/golden-thumbs-feminine-humanoid-base-mesh.blend",
+  "blender": [
+    5,
+    2,
+    0
+  ],
+  "objects_by_type": {
+    "MESH": {
+      "count": 2,
+      "names": [
+        "Character",
+        "Ground"
+      ]
+    },
+    "LIGHT": {
+      "count": 1,
+      "names": [
+        "Sun"
+      ]
+    },
+    "CAMERA": {
+      "count": 2,
+      "names": [
+        "Thumbnail",
+        "Turntable"
+      ]
+    },
+    "EMPTY": {
+      "count": 1,
+      "names": [
+        "Turntable Root"
+      ]
+    }
+  },
+  "armatures": [],
+  "meshes_top": [
+    {
+      "name": "CharacterMesh",
+      "verts": 623,
+      "polys": 609,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Plane",
+      "verts": 4,
+      "polys": 1,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    }
+  ],
+  "mesh_count": 2,
+  "largest_mesh_object": "Character",
+  "largest_mesh_vertex_groups": 0,
+  "largest_mesh_modifiers": [
+    [
+      "MIRROR",
+      "Mirror"
+    ],
+    [
+      "SUBSURF",
+      "Subdivision"
+    ]
+  ],
+  "actions": [
+    {
+      "name": "EmptyAction",
+      "frame_range": [
+        1.0,
+        31.0
+      ]
+    }
+  ],
+  "materials": 1,
+  "images": 1,
+  "drivers_count": 0
+}

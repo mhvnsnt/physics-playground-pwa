@@ -1,0 +1,32 @@
+{
+  "id": "pond",
+  "character": "Pond",
+  "tekkenBase": "Raven",
+  "source": "Defaults derived from the fighter's build (Western Heart ships no numeric physics params for these fighters); scaled per lab-jiggle/lab-softbody parameter meanings.",
+  "jiggle": {
+    "stiffness": 62,
+    "damping": 1.5,
+    "gravity": 1.0,
+    "sizes": {
+      "breast": 1.0,
+      "butt": 1.0,
+      "thigh": 1.2,
+      "belly": 0.9,
+      "hair": 1.0,
+      "tail": 1.0,
+      "skirt": 1.0
+    },
+    "chainsDetectedOnCurrentRig": []
+  },
+  "softbody": {
+    "stiffness": 12,
+    "damping": 0.12,
+    "pressure": 0.8
+  },
+  "ragdoll": {
+    "massScale": 1.0,
+    "friction": 0.6,
+    "restitution": 0.2
+  },
+  "notes": "Compact athletic build, strong legs (thigh size up). No secondary bones on current rig \u2014 chain sizes apply when the WH fix rig lands."
+}

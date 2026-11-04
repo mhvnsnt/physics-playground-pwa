@@ -1,0 +1,16 @@
+{
+  "widget": "W_ModalDialog",
+  "screen": "S15",
+  "lyra_status": "LYRA-PATTERN (CommonUI modal layers)",
+  "type": "Modal",
+  "buttons": [
+    "Retry",
+    "OK / Dismiss",
+    "Confirm / Cancel",
+    "Save / Don't Save / Cancel (per dialog)"
+  ],
+  "layout_mobile": "Centred card, max 90% width, title + one plain sentence + stacked buttons >=56dp. Every dialog has a visible tappable dismissal.",
+  "returns_to": "Per dialog",
+  "notes": "Includes Physique Lab dialogs: Model missing, Profile not confirmed, Save failed, Physics test failed, Lyra Content missing (with fix link).",
+  "status": "SPEC ONLY - not a .uasset, create in Unreal Editor (CommonUI Activatable Widget) from this spec"
+}

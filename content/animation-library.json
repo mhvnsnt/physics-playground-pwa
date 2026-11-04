@@ -1,0 +1,678 @@
+{
+ "characters": [
+  {
+   "character": "Lae'zel",
+   "clip_ids": [
+    "laezel_bg3_scene_excerpt"
+   ],
+   "clips": 1,
+   "status": "has clip"
+  },
+  {
+   "character": "Kiriko (original, SultryRenders)",
+   "clip_ids": [
+    "kiriko_retarget_v01_spine_stretch",
+    "kiriko_authored_idle_60"
+   ],
+   "clips": 2,
+   "status": "has clips"
+  },
+  {
+   "character": "Adri",
+   "clip_ids": [
+    "adri_authored_idle_60"
+   ],
+   "clips": 1,
+   "status": "has clip"
+  },
+  {
+   "character": "Astra",
+   "clip_ids": [
+    "astra_authored_idle_60"
+   ],
+   "clips": 1,
+   "status": "has clip"
+  },
+  {
+   "character": "BuildABod Female",
+   "clip_ids": [
+    "buildabod_authored_idle_60"
+   ],
+   "clips": 1,
+   "status": "has clip"
+  },
+  {
+   "character": "GoldenThumbs Feminine Humanoid Base",
+   "clip_ids": [
+    "goldenthumbs_authored_idle_60"
+   ],
+   "clips": 1,
+   "status": "has clip"
+  },
+  {
+   "character": "Ann",
+   "clip_ids": [
+    "ann_authored_idle_60"
+   ],
+   "clips": 1,
+   "status": "has clip"
+  },
+  {
+   "character": "Rahkasa",
+   "clip_ids": [
+    "rahkasa_authored_idle_60"
+   ],
+   "clips": 1,
+   "status": "has clip"
+  },
+  {
+   "character": "Wolf (werewolf)",
+   "clip_ids": [
+    "wolf_werewolf_authored_idle_60"
+   ],
+   "clips": 1,
+   "status": "has clip"
+  },
+  {
+   "character": "Jessy 2.0",
+   "clip_ids": [],
+   "clips": 0,
+   "status": "no clip yet",
+   "why": "Source .blend verified in this job via Blender 5.2 headless: 0 actions. Phone GLB all-models-work/phone-glbs/jessy_phone.glb contains only 4 single-key sphere actions (Esfera_acci\u00f3n.003/.008/.009/.010, 1 channel each, 1 key at t=0) \u2014 prop actions, not a body clip. An earlier rig-status note claimed an AUTHORED idle for Jessy; no such clip was found in the Jessy phone GLB on disk in this inventory, so it is NOT counted. Jessy needs a real clip bake before she can be listed with one."
+  },
+  {
+   "character": "Qhala",
+   "clip_ids": [],
+   "clips": 0,
+   "status": "no clip yet",
+   "why": "No Qhala model file was found on disk in this workspace search, so no clip can exist locally yet."
+  },
+  {
+   "character": "Daldri",
+   "clip_ids": [],
+   "clips": 0,
+   "status": "no clip yet",
+   "why": "No Daldri model file was found on disk in this workspace search."
+  },
+  {
+   "character": "Conduit",
+   "clip_ids": [],
+   "clips": 0,
+   "status": "no clip yet",
+   "why": "No Conduit model file was found on disk in this workspace search."
+  },
+  {
+   "character": "Melanie Hazelton",
+   "clip_ids": [],
+   "clips": 0,
+   "status": "no clip yet",
+   "why": "No Melanie Hazelton model file was found on disk in this workspace search."
+  },
+  {
+   "character": "Kasumi",
+   "clip_ids": [],
+   "clips": 0,
+   "status": "no clip yet",
+   "why": "No Kasumi model file was found on disk in this workspace search."
+  },
+  {
+   "character": "Chun-li Summer",
+   "clip_ids": [],
+   "clips": 0,
+   "status": "no clip yet",
+   "why": "No Chun-li Summer model file was found on disk in this workspace search."
+  },
+  {
+   "character": "Studio Female (Blender Studio, realistic)",
+   "clip_ids": [],
+   "clips": 0,
+   "status": "no clip yet",
+   "why": "Rigified GLB no-homework-work/studio-female/studio-female-realistic-rigified.glb has 0 animations. The phone file hold-none-work/phone-glbs/studio_female_realistic_phone.glb carries an AUTHORED_idle_60 header but has 0 skins, 3 nodes and only 2 channels \u2014 a bob with no skinned rig to move, so it is NOT counted as a character clip."
+  },
+  {
+   "character": "Wolf (women's)",
+   "clip_ids": [],
+   "clips": 0,
+   "status": "no clip yet",
+   "why": "Phone file hold-none-work/phone-glbs/wolf_womens_phone.glb carries an AUTHORED_idle_60 header but has 0 skins, 33 nodes and only 1 channel \u2014 a bob with no skinned rig to move, so it is NOT counted as a character clip. The werewolf variant above is the only counted Wolf clip."
+  }
+ ],
+ "clip_totals": {
+  "by_source": {
+   "AUTHORED": 8,
+   "RETARGETED": 1,
+   "real": 1
+  },
+  "characters_with_clips": 9,
+  "counted_clips": 10
+ },
+ "clips": [
+  {
+   "bones": 418,
+   "bones_note": "Skin joints in the GLB (421 nodes). The blend rig is 417 bones; the GLB skin has 418 joints.",
+   "channels": 1251,
+   "character": "Lae'zel",
+   "clip_id": "laezel_bg3_scene_excerpt",
+   "clip_name": "BG3 Female Rig.001|Scene",
+   "duration_s": 5.0,
+   "file": "real-model-demo-v2/laezel_real.glb",
+   "file_bytes": 4756452,
+   "fps": 30,
+   "frames": 150,
+   "frames_note": "Excerpt frames 1-150 as stored in the phone GLB. The source profile records a full clip of frames 1-501; frames 151-501 are NOT in this GLB and are NOT counted here.",
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 0.0025,
+    "first_vs_last_note": "First and last keyframes agree to within 0.0025 on every moving channel (most exactly 0). End velocity on every moving channel is ~0.000 and start velocity is small (max 0.056), so looping back to the start shows at most a tiny seam on scale channels (~0.001-0.002).",
+    "velocity_end_max": 0.0,
+    "velocity_start_max": 0.056
+   },
+   "loopable": true,
+   "measured_time_range_s": [
+    0.03333333333333333,
+    5.0
+   ],
+   "move": "Embedded scene clip (content not named in the source profile \u2014 no move name invented)",
+   "moving_channels": 58,
+   "source": "real"
+  },
+  {
+   "bones": 246,
+   "bones_note": "Genesis skin joints in the retarget GLB (251 nodes).",
+   "channels": 738,
+   "character": "Kiriko (original, SultryRenders)",
+   "clip_id": "kiriko_retarget_v01_spine_stretch",
+   "clip_name": "RETARGETED_v01_kiriko",
+   "duration_s": 28.8,
+   "file": "video-mocap/retarget/v01-kiriko-retarget.glb",
+   "file_bytes": 42572028,
+   "fps": 15,
+   "fps_note": "Keyframe step 0.0667 s (pose CSV sampled at ~15 fps from a 30 fps video).",
+   "frames": 432,
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 1.9875,
+    "first_vs_last_note": "NOT loop-clean. Hip x moves 0.088 -> -0.005, left shin rotation -0.252 -> -0.072, right shin -0.103 -> 0.015, and left-shin end velocity (0.985) does not match its start velocity (0.175), so looping would visibly jump. Play it once through, not looped. (abdomenLower/chestUpper first-vs-last values look flipped only because a quaternion and its negative are the same rotation.)",
+    "velocity_end_max": 0.985,
+    "velocity_start_max": 0.453
+   },
+   "loopable": false,
+   "measured_time_range_s": [
+    0.06666667014360428,
+    28.799999237060547
+   ],
+   "move": "Spine stretch \u2014 forward bend + backward arch (video 1, spine-stretch-tasha)",
+   "moving_bones": [
+    "hip (translation)",
+    "abdomenLower",
+    "chestUpper",
+    "neckLower",
+    "head",
+    "lThighBend",
+    "lShin",
+    "rThighBend",
+    "rShin"
+   ],
+   "moving_channels": 11,
+   "retarget_limits": "2D-plane proxy only: spine/chest/neck/head, hips and legs are driven; arm bones are NOT driven in this bake (pose CSVs used here have no elbow/wrist drive), so arms stay near rest pose. This is the ONLY baked retarget GLB on disk \u2014 all other tracked videos are pose CSVs only, not clips.",
+   "source": "RETARGETED",
+   "duration_note": "Time of last keyframe (28.8 s); keyframe span is 0.0667-28.8 s."
+  },
+  {
+   "bones": 624,
+   "channels": 1874,
+   "character": "Kiriko (original, SultryRenders)",
+   "clip_id": "kiriko_authored_idle_60",
+   "clip_name": "AUTHORED_idle_60",
+   "duration_s": 2.5,
+   "file": "hold-none-work/phone-glbs/kiriko_phone.glb",
+   "file_bytes": 45569364,
+   "fps": 24,
+   "frames": 60,
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 0.0,
+    "first_vs_last_note": "First keyframe equals last keyframe exactly on every channel. Root start velocity 0.010 vs end velocity 0.009; rotation 0.003 vs 0.003. Clean loop.",
+    "velocity_end_max": 0.009,
+    "velocity_start_max": 0.01
+   },
+   "loopable": true,
+   "measured_time_range_s": [
+    0.041666666666666664,
+    2.5
+   ],
+   "move": "Idle breathing bob (root only)",
+   "moving_bones": [
+    "Kiriko_RIGIFY (translation, range 0.06)",
+    "Kiriko_RIGIFY (rotation, range 0.02)",
+    "tongue04 (rotation, range 0.0002 \u2014 negligible)"
+   ],
+   "moving_channels": 3,
+   "source": "AUTHORED",
+   "source_blend_note": "Kiriko source .blend carries 0 embedded actions per the task brief; this idle lives only in the phone GLB derivative, not in the source .blend. The phone GLB kiriko-phone-local/kiriko_phone_baked.glb itself has 0 animations \u2014 do not use it as the clip file."
+  },
+  {
+   "bones": 727,
+   "channels": 2183,
+   "character": "Adri",
+   "clip_id": "adri_authored_idle_60",
+   "clip_name": "AUTHORED_idle_60",
+   "duration_s": 2.5,
+   "file": "hold-none-work/phone-glbs/adri_phone.glb",
+   "file_bytes": 85331312,
+   "fps": 24,
+   "frames": 60,
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 0.0,
+    "first_vs_last_note": "First keyframe equals last keyframe exactly on every channel. Root start velocity 0.010 vs end velocity 0.009; rotation 0.003 vs 0.003. Clean loop.",
+    "velocity_end_max": 0.009,
+    "velocity_start_max": 0.01
+   },
+   "loopable": true,
+   "measured_time_range_s": [
+    0.041666666666666664,
+    2.5
+   ],
+   "move": "Idle breathing bob (root only)",
+   "moving_bones": [
+    "Adri Rig (translation, range 0.06)",
+    "Adri Rig (rotation, range 0.02)"
+   ],
+   "moving_channels": 2,
+   "source": "AUTHORED",
+   "source_blend_note": "Adri source .blend (Adrii_v5.2.blend) carries 0 embedded actions per the task brief; this idle lives only in the phone GLB derivative."
+  },
+  {
+   "bones": 1099,
+   "channels": 3299,
+   "character": "Astra",
+   "clip_id": "astra_authored_idle_60",
+   "clip_name": "AUTHORED_idle_60",
+   "duration_s": 2.5,
+   "file": "hold-none-work/phone-glbs/astra_phone.glb",
+   "file_bytes": 2566172,
+   "fps": 24,
+   "frames": 60,
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 0.0,
+    "first_vs_last_note": "First keyframe equals last keyframe exactly on every channel. Root start velocity 0.010 vs end velocity 0.009; rotation 0.003 vs 0.003. Clean loop.",
+    "velocity_end_max": 0.009,
+    "velocity_start_max": 0.01
+   },
+   "loopable": true,
+   "measured_time_range_s": [
+    0.041666666666666664,
+    2.5
+   ],
+   "move": "Idle breathing bob (root only)",
+   "moving_bones": [
+    "Armature_Astra (translation, range 0.06)",
+    "Armature_Astra (rotation, range 0.02)"
+   ],
+   "moving_channels": 2,
+   "source": "AUTHORED"
+  },
+  {
+   "bones": 174,
+   "channels": 524,
+   "character": "BuildABod Female",
+   "clip_id": "buildabod_authored_idle_60",
+   "clip_name": "AUTHORED_idle_60",
+   "duration_s": 2.5,
+   "file": "hold-none-work/phone-glbs/buildabod_phone.glb",
+   "file_bytes": 1659664,
+   "fps": 24,
+   "frames": 60,
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 0.0,
+    "first_vs_last_note": "First keyframe equals last keyframe exactly on every channel. Root start velocity 0.010 vs end velocity 0.009; rotation 0.003 vs 0.003. Clean loop.",
+    "velocity_end_max": 0.009,
+    "velocity_start_max": 0.01
+   },
+   "loopable": true,
+   "measured_time_range_s": [
+    0.041666666666666664,
+    2.5
+   ],
+   "move": "Idle breathing bob (root only)",
+   "moving_bones": [
+    "armature (translation, range 0.06)",
+    "armature (rotation, range 0.02)"
+   ],
+   "moving_channels": 2,
+   "source": "AUTHORED",
+   "source_blend_note": "Verified in this job: BuildABod_Female_1_3.blend opened in Blender 5.2 headless contains 0 actions. This idle lives only in the phone GLB derivative."
+  },
+  {
+   "bones": 706,
+   "channels": 2120,
+   "character": "GoldenThumbs Feminine Humanoid Base",
+   "clip_id": "goldenthumbs_authored_idle_60",
+   "clip_name": "AUTHORED_idle_60",
+   "duration_s": 4.0,
+   "file": "hold-none-work/phone-glbs/goldenthumbs_phone.glb",
+   "file_bytes": 711760,
+   "fps": 15,
+   "fps_note": "Keyframe step 0.0667 s (unlike the 24 fps idles above); 60 keys over 4.0 s.",
+   "frames": 60,
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 0.0,
+    "first_vs_last_note": "First keyframe equals last keyframe exactly on every channel. Root start velocity 0.007 vs end velocity 0.006; rotation 0.002 vs 0.002. Clean loop.",
+    "velocity_end_max": 0.006,
+    "velocity_start_max": 0.007
+   },
+   "loopable": true,
+   "measured_time_range_s": [
+    0.06666667014360428,
+    4.0
+   ],
+   "move": "Idle breathing bob (root only)",
+   "moving_bones": [
+    "rig (translation, range 0.06)",
+    "rig (rotation, range 0.02)"
+   ],
+   "moving_channels": 2,
+   "source": "AUTHORED",
+   "source_note": "The rigified GLB rigify-finish-work/golden-thumbs-rigify-finished.glb carries only a 1-channel 'EmptyAction' (not a character clip \u2014 see found_but_not_counted). This idle lives in the phone GLB derivative."
+  },
+  {
+   "bones": 485,
+   "channels": 1457,
+   "character": "Ann",
+   "clip_id": "ann_authored_idle_60",
+   "clip_name": "AUTHORED_idle_60",
+   "duration_s": 2.5,
+   "file": "hold-none-work/phone-glbs/ann_phone.glb",
+   "file_bytes": 35585184,
+   "fps": 24,
+   "frames": 60,
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 0.0,
+    "first_vs_last_note": "First keyframe equals last keyframe exactly on every channel. Root start velocity 0.010 vs end velocity 0.009; rotation 0.003 vs 0.003. Clean loop.",
+    "velocity_end_max": 0.009,
+    "velocity_start_max": 0.01
+   },
+   "loopable": true,
+   "measured_time_range_s": [
+    0.041666666666666664,
+    2.5
+   ],
+   "move": "Idle breathing bob (root only)",
+   "moving_bones": [
+    "Ann_rig (translation, range 0.06)",
+    "Ann_rig (rotation, range 0.02)"
+   ],
+   "moving_channels": 2,
+   "same_file_other_animation": "The same file also contains 'rig_fist' (1455 channels, first-sampler span 0.0417-0.4167 s). Its content was NOT verified in this job, so it is NOT counted as a clip \u2014 see found_but_not_counted.",
+   "source": "AUTHORED"
+  },
+  {
+   "bones": 975,
+   "channels": 2927,
+   "character": "Rahkasa",
+   "clip_id": "rahkasa_authored_idle_60",
+   "clip_name": "AUTHORED_idle_60",
+   "duration_s": 2.5,
+   "file": "hold-none-work/phone-glbs/rahkasa_phone.glb",
+   "file_bytes": 3293976,
+   "fps": 24,
+   "frames": 60,
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 0.0,
+    "first_vs_last_note": "First keyframe equals last keyframe exactly on every channel. Root start velocity 0.010 vs end velocity 0.009; rotation 0.003 vs 0.003. Clean loop.",
+    "velocity_end_max": 0.009,
+    "velocity_start_max": 0.01
+   },
+   "loopable": true,
+   "measured_time_range_s": [
+    0.041666666666666664,
+    2.5
+   ],
+   "move": "Idle breathing bob (root only)",
+   "moving_bones": [
+    "RahkasaRIG (translation, range 0.06)",
+    "RahkasaRIG (rotation, range 0.02)"
+   ],
+   "moving_channels": 2,
+   "source": "AUTHORED"
+  },
+  {
+   "bones": 707,
+   "channels": 2120,
+   "character": "Wolf (werewolf)",
+   "clip_id": "wolf_werewolf_authored_idle_60",
+   "clip_name": "AUTHORED_idle_60",
+   "duration_s": 2.5,
+   "file": "hold-none-work/phone-glbs/wolf_werewolf_phone.glb",
+   "file_bytes": 6650388,
+   "fps": 24,
+   "frames": 60,
+   "loop_check": {
+    "first_vs_last_max_abs_diff": 0.0,
+    "first_vs_last_note": "First keyframe equals last keyframe exactly on every channel. Root start velocity 0.010 vs end velocity 0.009; rotation 0.003 vs 0.003. Clean loop.",
+    "velocity_end_max": 0.009,
+    "velocity_start_max": 0.01
+   },
+   "loopable": true,
+   "measured_time_range_s": [
+    0.041666666666666664,
+    2.5
+   ],
+   "move": "Idle breathing bob (root only)",
+   "moving_bones": [
+    "rig (translation, range 0.06)",
+    "rig (rotation, range 0.02)"
+   ],
+   "moving_channels": 2,
+   "note": "AUTHORED_idle_60 is NOT jiggle \u2014 no jiggle bake exists for Wolf. The original Sketchfab werewolf GLB has 0 animations; this idle lives only in the phone derivative.",
+   "source": "AUTHORED"
+  }
+ ],
+ "found_but_not_counted": [
+  {
+   "animations": [
+    "Armature_Astra (3297 ch, 1 key \u2014 static pose)",
+    "Armature_Astra.001 (3297 ch, 1 key \u2014 static pose)",
+    "PoseLib (3297 ch, 5 keys \u2014 pose-library transitions, first-vs-last max diff 10.85)",
+    "TOBI_u_1_2_WHtimed (3297 ch, 2 keys, 0.0167-1.0 s \u2014 2-key transition)"
+   ],
+   "file": "real-model-demo-v2/astra_animated.glb",
+   "reason": "Poses / pose transitions, not playable motion clips. Astra's counted clip is the phone-GLB idle above. An earlier note calling these '4 AUTHORED clips' is not repeated here, because none of the four is a multi-frame performance."
+  },
+  {
+   "animations": [
+    "EmptyAction (1 channel, 30 keys, 0.0667-2.0 s, range 1.99)"
+   ],
+   "file": "rigify-finish-work/golden-thumbs-rigify-finished.glb",
+   "reason": "Single-channel placeholder, not a character body clip."
+  },
+  {
+   "animations": [
+    "Esfera_acci\u00f3n.003/.008/.009/.010 (1 channel, 1 key each)"
+   ],
+   "file": "all-models-work/phone-glbs/jessy_phone.glb",
+   "reason": "Single-key sphere/prop actions, not a Jessy body clip. Jessy therefore stays at 0 clips."
+  },
+  {
+   "animations": [
+    "rig_fist (1455 channels, first-sampler span 0.0417-0.4167 s)"
+   ],
+   "file": "hold-none-work/phone-glbs/ann_phone.glb",
+   "reason": "Present in the file but content not verified in this job (no moving-channel decode, no move description confirmed). Not counted until verified; the Ann idle in the same file IS counted."
+  },
+  {
+   "animations": [
+    "AUTHORED_idle_60 (2 channels, 0 skins, 3 nodes)"
+   ],
+   "file": "hold-none-work/phone-glbs/studio_female_realistic_phone.glb",
+   "reason": "Bob with no skinned rig \u2014 cannot move a character mesh. Not counted."
+  },
+  {
+   "animations": [
+    "AUTHORED_idle_60 (1 channel, 0 skins, 33 nodes)"
+   ],
+   "file": "hold-none-work/phone-glbs/wolf_womens_phone.glb",
+   "reason": "Bob with no skinned rig \u2014 cannot move a character mesh. Not counted."
+  },
+  {
+   "animations": [
+    "AUTHORED_idle_60 (1 channel)"
+   ],
+   "file": "hold-none-work/phone-glbs/wolf_werewolf_static_phone.glb",
+   "reason": "Static-variant bob file, not a skinned character clip. Not counted."
+  },
+  {
+   "animations": [
+    "Action.001 (84 channels)"
+   ],
+   "file": "hold-none-work/phone-glbs/madelyn_phone.glb",
+   "reason": "Accessor parse failed on this decoded copy in this job (buffer overrun), so its content cannot be verified from this file. The source Madelyn GLB's 'Control RigAction' (1566 channels) is a single-key pose, not a clip. Not counted."
+  },
+  {
+   "animations": [
+    "Action.001 (20 channels, 90 keys, 0.0417-3.0083 s)"
+   ],
+   "file": "hold-none-work/phone-glbs/scarlett_phone.glb",
+   "reason": "Header looks clip-like but only 20 channels and content not verified in this job. Not counted until its moving bones are decoded and confirmed as a body clip."
+  },
+  {
+   "animations": [
+    "CMU135_04_boxing / AnonRigAction"
+   ],
+   "file": "hold-none-work/src/Ryusan.glb, hold-none-work/src/Tobi.glb, all-models-work/phone-glbs/yeahgal_phone.glb, all-models-work/phone-glbs/yeahboy_phone.glb",
+   "reason": "Named motion data exists in these Western Heart / anon files, but their time tracks did not parse cleanly in this job (Ryusan times read as ~1e-38) and they are outside the Physique Lab main roster, so they are flagged for a re-export check rather than counted."
+  },
+  {
+   "animations": [
+    "HTST / milking-machine / speculum / cum-geometry phone GLBs carry AUTHORED_idle_60 or rig actions on prop rigs"
+   ],
+   "file": "Props (not characters)",
+   "reason": "Props are not characters and are excluded from the per-character clip counts."
+  }
+ ],
+ "generated": "2026-11-03",
+ "how_this_was_measured": "Every GLB below was opened and its animation block parsed directly (animation names, channel counts, keyframe counts, time ranges, skin joint counts, and first-frame vs last-frame values on every channel). Source .blend action counts for Jessy 2.0 and BuildABod were checked by opening the .blend in Blender 5.2 headless in this job (both 0 actions). Adri / Kiriko source .blend action counts are taken from the task brief (0 embedded actions) and are NOT re-verified here, because their phone GLBs \u2014 not the .blends \u2014 carry the idle clips. A clip is counted only if it is a skinned, multi-keyframe animation that actually moves a character rig. Single-key poses, pose libraries, bob-only files with no skin, and unverified partial actions are listed under 'found_but_not_counted', never as clips.",
+ "pose_sources_not_clips": {
+  "note": "Pose CSVs are tracking data, NOT playable clips. They become clips only after a retarget bake to a character GLB (as was done for v01/Kiriko). Do not list them in the browser as playable clips; list them under 'waiting to be baked' if shown at all.",
+  "videos_15_58_and_later_batches": "PENDING \u2014 handled by a separate video-mocap job (batches 09:12 / 09:14 / 09:18). Batch result files on disk at inventory time show 9 tracked in 15-34 and 10 tracked in 35-58, with pose CSVs present for most tracked entries, but NO retarget GLB bake exists for any of them yet. They are deliberately NOT counted as clips here and this job did not duplicate that job's tracking work. When that job's bakes land, add them as RETARGETED clips with the same measured fields (frames, fps, bones, loop check) \u2014 do not backfill them from CSV row counts alone.",
+  "videos_1_14": [
+   {
+    "baked_clip": "kiriko_retarget_v01_spine_stretch",
+    "csv_rows_incl_header": 433,
+    "detected_pct": 100.0,
+    "label": "Spine stretch / forward bend + backward arch",
+    "pose_csv": "video-mocap/spine-stretch-tasha-h264_pose.csv",
+    "video": 1
+   },
+   {
+    "baked_clip": null,
+    "csv_rows_incl_header": 190,
+    "detected_pct": 100.0,
+    "label": "Hip/glute jiggle, front view",
+    "pose_csv": "video-mocap/hip-glute-front-makyia-h264_pose.csv",
+    "video": 2
+   },
+   {
+    "baked_clip": null,
+    "csv_rows_incl_header": 131,
+    "detected_pct": 98.5,
+    "label": "More mocap / jiggle",
+    "pose_csv": "video-mocap/mocap-jiggle-calypso-h264_pose.csv",
+    "video": 3
+   },
+   {
+    "baked_clip": null,
+    "csv_rows_incl_header": 301,
+    "detected_pct": 97.7,
+    "label": "Group dance jiggle and glute, step routines",
+    "pose_csv": "video-mocap/group-dance-step-h264_pose.csv",
+    "video": 4
+   },
+   {
+    "baked_clip": null,
+    "csv_rows_incl_header": 1139,
+    "detected_pct": 100.0,
+    "label": "Hip opening exercise",
+    "pose_csv": "video-mocap/hip-openers-aida-h264_pose.csv",
+    "video": 5
+   },
+   {
+    "baked_clip": null,
+    "label": "Unknown (download failed)",
+    "pose_csv": null,
+    "video": 6
+   },
+   {
+    "baked_clip": null,
+    "label": "Unknown (download failed)",
+    "pose_csv": null,
+    "video": 7
+   },
+   {
+    "baked_clip": null,
+    "label": "Hip mobility / flexibility (caption tags; download failed)",
+    "pose_csv": null,
+    "video": 8
+   },
+   {
+    "baked_clip": null,
+    "csv_rows_incl_header": 272,
+    "detected_pct": 100.0,
+    "label": "Calypso Hampton clip",
+    "pose_csv": "video-mocap/v09-calypso-hampton-h264_pose.csv",
+    "video": 9
+   },
+   {
+    "baked_clip": null,
+    "csv_rows_incl_header": 143,
+    "detected_pct": 97.9,
+    "label": "Body-care movements (2 movements)",
+    "pose_csv": "video-mocap/v10-tahilah-h264_pose.csv",
+    "video": 10
+   },
+   {
+    "baked_clip": null,
+    "label": "Unknown (download failed)",
+    "pose_csv": null,
+    "video": 11
+   },
+   {
+    "baked_clip": null,
+    "label": "Unknown (download failed)",
+    "pose_csv": null,
+    "video": 12
+   },
+   {
+    "baked_clip": null,
+    "label": "Unknown (download failed)",
+    "pose_csv": null,
+    "video": 13
+   },
+   {
+    "baked_clip": null,
+    "csv_rows_incl_header": 92,
+    "detected_pct": 100.0,
+    "label": "Tatiana Isa clip",
+    "pose_csv": "video-mocap/v14-tatiana-h264_pose.csv",
+    "video": 14
+   }
+  ],
+  "videos_1_14_summary": "8 tracked (1, 2, 3, 4, 5, 9, 10, 14), 6 failed with yt-dlp 'Cannot parse data' (6, 7, 8, 11, 12, 13). Only video 1 has been baked to a clip."
+ },
+ "project": "Physique Lab (private repo mhvnsnt/physics-playground-pwa)",
+ "schema": "physique-lab.animation-library/1",
+ "source_labels": {
+  "AUTHORED": "Made in-house as a small idle motion (root breathing bob). It is real motion data, but it is subtle: only the root bone moves (translation range 0.06, rotation range 0.02). It is NOT a dance, walk, or full-body performance, and it is NOT jiggle.",
+  "RETARGETED": "Baked from tracked video pose data onto the character's rig (2D-plane proxy retarget, video-mocap/retarget.py). Motion comes from a real video, but the bake is a proxy: only the bones listed move; arms stay near rest pose unless a full-landmark re-track is done.",
+  "none": "No counted clip exists for this character on disk.",
+  "real": "Embedded in the character's own file as shipped \u2014 a real motion clip, not made by Muse."
+ },
+ "status": "STAGING ONLY \u2014 not pushed to the repo. File paths are local workspace paths; model GLBs stay private and are NOT in a public repo.",
+ "still_missing": [
+  "Retarget bakes for tracked videos 2, 3, 4, 5, 9, 10, 14 (pose CSVs exist; no GLB clip yet) and for every tracked video in 15-58 (separate job still running \u2014 do not duplicate it).",
+  "Any real (non-idle, non-retarget) clip for Kiriko, Adri, Jessy, BuildABod, Astra, GoldenThumbs, Ann, Rahkasa or Wolf \u2014 today only Lae'zel has one, and only as a 150-frame excerpt (full 501-frame clip not in the phone GLB).",
+  "Any clip at all for Jessy, Qhala, Daldri, Conduit, Melanie Hazelton, Kasumi, Chun-li Summer, Studio Female and Wolf (women's) \u2014 model files for the middle six are not even on disk yet.",
+  "A verified clip for Scarlett (Action.001, 20 channels) and Ann 'rig_fist' \u2014 both need a moving-channel decode before they can be counted.",
+  "Full-body retarget quality: the v01 bake drives spine/hips/legs only; arms need a full-landmark re-track (elbow/wrist drive) before retargets can be called full-body.",
+  "Phone live playback test of every counted clip in the deployed Lab build (deployable build first, per Jay's sequence) \u2014 this library verifies the files, not on-phone playback.",
+  "Lae'zel frames 151-501: not in the phone GLB; recovering them needs the full source clip, not this excerpt."
+ ],
+ "version": 1
+}

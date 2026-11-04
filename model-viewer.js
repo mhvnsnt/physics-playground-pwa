@@ -43,14 +43,33 @@ var renderer, scene, camera, controls, mixer = null, clock = null;
 var currentGroup = null, currentEntry = null, playing = true, actions = [], idle = null;
 
 function initThree() {
-  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !(window.matchMedia && window.matchMedia('(pointer:coarse)').matches) }); }
+  catch (e) {
+    if (window.__perfError) window.__perfError('3D could not start on this device', String(e && e.message || e));
+    else { var d = document.createElement('div'); d.textContent = '3D could not start: ' + (e && e.message || e); document.body.appendChild(d); }
+    return;
+  }
+  canvas.addEventListener('webglcontextlost', function (ev) {
+    ev.preventDefault();
+    if (window.__perfError) window.__perfError('3D paused — graphics context lost', 'The phone reclaimed graphics memory. Tap Retry to reload the 3D view.');
+  });
+  canvas.addEventListener('webglcontextrestored', function () { if (window.__viewerFit) window.__viewerFit(); });
+  renderer.setPixelRatio(window.__perfPixelRatio ? window.__perfPixelRatio() : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   scene = new THREE.Scene();
-  if (window.ModelPrep) scene.environment = ModelPrep.env(renderer);
-  scene.background = new THREE.Color(0x0a0e14);
+  if (window.ModelPrep) {
+    scene.environment = ModelPrep.env(renderer); // procedural room, instant fallback (no download)
+    // perf v44: the 1.7 MB HDRI loads AFTER the first frame, never on boot.
+    // The procedural room above is the instant fallback; it stays if HDRI can't load.
+    setTimeout(function () {
+      ModelPrep.envHDRI(renderer, 'content/env/blue_photo_studio_1k.hdr').then(function (t) {
+        if (t) { scene.environment = t; scene.userData.hdriEnv = true; }
+      });
+    }, 1500);
+  }
+  scene.background = new THREE.Color(0xdfe8f2); // perf v44: bright canvas, never a black screen
   camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
   camera.position.set(0, 1.6, 4.5);
   controls = new THREE.OrbitControls(camera, canvas);
@@ -66,7 +85,33 @@ function initThree() {
   rim.position.set(-4, 3, -3);
   scene.add(rim);
   var grid = new THREE.GridHelper(12, 24, 0x2a3342, 0x1a2230);
+  grid.position.y = 0.002;
   scene.add(grid);
+  // perf v44: brick floor textures (4.4 MB+ colour map alone) load AFTER the
+  // first frame. The grid above is the instant surface until they arrive.
+  // Top-50 wiring: ambientCG Bricks113A PBR floor (CC0) under the grid —
+  // a real material/light probe surface for the HDRI environment.
+  setTimeout(function addBrickFloor() {
+    var tl = new THREE.TextureLoader();
+    function tex(path, srgb) {
+      var t = tl.load(path);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3);
+      if (srgb) t.encoding = THREE.sRGBEncoding;
+      t.anisotropy = 4;
+      return t;
+    }
+    var floor = new THREE.Mesh(
+      new THREE.CircleGeometry(6, 48),
+      new THREE.MeshStandardMaterial({
+        map: tex('content/env/bricks/color.jpg', true),
+        roughnessMap: tex('content/env/bricks/roughness.jpg'),
+        normalMap: tex('content/env/bricks/normal.jpg'),
+        roughness: 1, metalness: 0
+      }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.name = 'ambientcg-bricks-floor';
+    scene.add(floor);
+  }, 1500);
   clock = new THREE.Clock();
   fitViewer();
   animate();
@@ -81,6 +126,7 @@ function fitViewer() {
 }
 function animate() {
   requestAnimationFrame(animate);
+  if (!window.__viewerReady) window.__viewerReady = true; // perf v44: first frame done
   var dt = clock ? Math.min(clock.getDelta(), 0.05) : 0;
   if (mixer && playing) mixer.update(dt);
   if (idle && playing) idle.apply(clock.elapsedTime);
@@ -120,7 +166,16 @@ function renderModelList() {
 }
 
 function clearScene() {
-  if (currentGroup) { scene.remove(currentGroup); currentGroup = null; }
+  if (currentGroup) {
+    currentGroup.traverse(function (o) {
+      if (o.geometry) { try { o.geometry.dispose(); } catch (e) {} }
+      if (o.material) {
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach(function (m) { if (m.map) { try { m.map.dispose(); } catch (e) {} } try { m.dispose(); } catch (e) {} });
+      }
+    });
+    scene.remove(currentGroup); currentGroup = null;
+  }
   if (idle) idle.reset();
   mixer = null; actions = []; idle = null;
   clipSel.innerHTML = '';
@@ -192,10 +247,19 @@ function onModelLoaded(obj, entry) {
 function selectModel(i) {
   var entry = MODELS[i];
   if (!entry) return;
+  /* CHAIN 2026-11-03: a row tapped in the Models screen is a pick too,
+   * so the Lab world carries the same character forward. */
+  try { window.localStorage.setItem('physiqueLabSelectedCharacter', entry.name); } catch (e) {}
   Array.prototype.forEach.call(listEl.children, function (c, j) {
     c.classList.toggle('is-active', j === i);
   });
   if (entry.lazy) return; /* device model: local-models.js opens it from IndexedDB */
+  if (entry.deviceOnly) { /* on-disk collection: phone GLB is local only, not in the repo — never fetch a missing repo path */
+    if (viewerHead) viewerHead.textContent = entry.name + ' — load ' + entry.file + ' from this device';
+    mtoast(entry.name + ': load ' + entry.file + ' from this device (not in the repo)');
+    loadEl.classList.add('is-hidden');
+    return;
+  }
   if (entry.source === 'terabox') {
     clearScene();
     if (viewerHead) viewerHead.textContent = entry.name;
@@ -219,6 +283,7 @@ function selectModel(i) {
     return entry.files[nm] || u;
   });
   if (isGLB && window.THREE.GLTFLoader) { loader = new THREE.GLTFLoader(mgr); }
+  if (isGLB && loader && window.MeshoptDecoder) { try { loader.setMeshoptDecoder(window.MeshoptDecoder); } catch (e) {} }
   else { loader = new THREE.FBXLoader(mgr); }
   loader.load(modelURL,
     function (obj) {
@@ -233,9 +298,14 @@ function selectModel(i) {
     },
     function (err) {
       loadEl.classList.add('is-hidden');
-      mtoast('Could not load ' + entry.name);
       if (viewerHead) viewerHead.textContent = 'Load failed';
+      window.__viewerLastError = { name: entry.name, message: String((err && err.message) || err || 'unknown error') };
+      if (window.__perfError) window.__perfError('Could not load ' + entry.name,
+        'The file failed to load (' + window.__viewerLastError.message + '). Tap Retry to try again, or load the file from this device.');
+      else mtoast('Could not load ' + entry.name);
     });
+  /* Retry helper, used by the Play path and the error panel: */
+  window.__viewerRetry = function () { if (currentEntry) { var i = MODELS.indexOf(currentEntry); if (i >= 0) selectModel(i); } };
 }
 
 btnPlay.addEventListener('click', function () {
@@ -289,6 +359,12 @@ window.__viewerTest = {
 
 initThree();
 renderModelList();
-if (MODELS.length) selectModel(0);
+// perf v44: NOTHING loads until you pick it. Before this patch the viewer
+// auto-loaded the first model on boot (Scarlett, 19.9 MB / ~10 MB on the
+// wire), which is a large part of why the first load felt so slow and why
+// a slow/failed model download left a dark, empty canvas. The list is
+// shown, the bright grid scene renders immediately, and a model only
+// downloads when its row is tapped. Plain text only — never a placeholder figure.
+if (viewerHead) viewerHead.textContent = 'Pick a model — nothing loads until you pick it.';
 window.__viewerFit = fitViewer;
 })();

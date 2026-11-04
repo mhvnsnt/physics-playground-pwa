@@ -1,0 +1,34 @@
+{
+  "id": "tobi",
+  "character": "Tobi",
+  "tekkenBase": "Hwoarang",
+  "source": "Defaults derived from the fighter's build (Western Heart ships no numeric physics params for these fighters); scaled per lab-jiggle/lab-softbody parameter meanings.",
+  "jiggle": {
+    "stiffness": 70,
+    "damping": 1.6,
+    "gravity": 1.0,
+    "sizes": {
+      "breast": 1.0,
+      "butt": 1.2,
+      "thigh": 1.4,
+      "belly": 0.9,
+      "hair": 1.0,
+      "tail": 1.0,
+      "skirt": 1.0
+    },
+    "chainsDetectedOnCurrentRig": [
+      "breast"
+    ]
+  },
+  "softbody": {
+    "stiffness": 14,
+    "damping": 0.14,
+    "pressure": 0.9
+  },
+  "ragdoll": {
+    "massScale": 1.05,
+    "friction": 0.6,
+    "restitution": 0.2
+  },
+  "notes": "Muscular athletic build \u2014 firm springs, powerful legs. Current rig has LeftBreast/RightBreast bones: chest chain live today."
+}

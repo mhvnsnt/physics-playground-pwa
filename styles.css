@@ -98,8 +98,10 @@ body {
   flex: 1 1 auto;
   min-height: 0;
   position: relative;
-  background: #0a0e14;
+  background: #dfe8f2;
 }
+#labWrap { flex: 0 0 38vh; min-height: 38vh; }
+#viewerWrap { flex: 0 0 38vh; min-height: 38vh; }
 #world {
   position: absolute;
   inset: 0;

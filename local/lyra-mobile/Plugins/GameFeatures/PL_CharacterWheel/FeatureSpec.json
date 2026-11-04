@@ -1,0 +1,19 @@
+{
+  "feature": "PL_CharacterWheel",
+  "mode": "All modes (wheel + roster)",
+  "experience": "All",
+  "map": "All",
+  "screens": [
+    "S02",
+    "S06",
+    "S10"
+  ],
+  "components": [
+    "Wheel: hold 250ms, drag/tilt, release to switch, camera fly ~0.8s (0.3s fade if far)",
+    "List fallback: rows >=64dp, name/activity/location/lowest need",
+    "Switch flow: save outgoing -> fly camera -> transfer control -> outgoing AI takes over",
+    "Roster order: Kiriko, Adri, Qhala first, then roster",
+    "Missing model: greyed out, no switch, no crash"
+  ],
+  "status": "SPEC ONLY. GTA wheel is a PATTERN, re-implemented. No GTA code/characters/assets copied. PWA touch module local/pullin/lab-touch.js is Node-tested, not merged into real lab yet."
+}

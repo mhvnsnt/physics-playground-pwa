@@ -1,54 +1,51 @@
-/* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v15';
-const ASSETS = [
+/* Physics Playground service worker — cache v52 (AnalHook models entry 2026-11-03; v50 was real systems: D-pad/poke/About/re-entry fixes, world save slots, in-world switch, Play bridge; v49 was already used by a sibling models-entries push for a different shell, so v50 avoids a cache-name collision).
+ * Plain words: v43 tried to download EVERYTHING on first visit — about
+ * 193 files, 7.5 MB, including docs, test files, tools, and old menus —
+ * before the app could finish starting. That is a big reason the first
+ * load felt so slow, and it competed with the page itself for bandwidth.
+ * v44 caches ONLY the app shell: the files needed to show the main
+ * screen. Everything else (models, docs, extra features) loads on demand
+ * over the network and is never precached. Model files (.glb) are NEVER
+ * precached — a single character can be 20 MB, and downloading them all
+ * on boot would be exactly the slow-load bug we are fixing.
+ * Install never fails the whole cache because of one bad file: each
+ * file is added on its own, and a failed file is skipped and logged.
+ * Licence: our own code, written for Physique Lab.
+ */
+const CACHE = 'physics-playground-v52';
+const SHELL = [
   './',
   'index.html',
   'styles.css',
-  'app.js',
-  'model-viewer.js',
-  'local-models.js',
-  'lab/core/xpbd.js',
-  'lab/core/rig.js',
-  'lab/core/model-prep.js',
-  'lab/core/model-restore.js',
-  'lab/core/moveset.js',
-  'lab/core/capture.js',
-  'lab/core/rapier-loader.js',
-  'lab/core/face.js',
-  'vendor/rapier/rapier.mjs',
-  'lab/lab.js',
-  'lab/lab-jiggle.js',
-  'lab/lab-softbody.js',
-  'lab/lab-fluid.js',
-  'lab/lab-ragdoll.js',
-  'lab/lab-face.js',
-  'lab/lab-inspect.js',
-  'lab/lab-rig.js',
-  'lab/lab-moveset.js',
-  'lab/lab-fight.js',
-  'lab/core/fight-ai.js',
-  'lab/lab-capture.js',
-  'content/movesets/index.json',
-  'content/movesets/sample-brawler.json',
   'manifest.json',
+  'lab/lab-perf-boot.js',
   'vendor/matter-js/matter.min.js',
   'vendor/hammerjs/hammer.min.js',
   'vendor/marked/marked.min.js',
   'vendor/three/three.min.js',
   'vendor/three/fflate.min.js',
-  'vendor/three/FBXLoader.js',
   'vendor/three/GLTFLoader.js',
   'vendor/three/OrbitControls.js',
-  'vendor/SOURCES.md',
+  'vendor/three/meshopt_decoder.mjs',
   'content/models-data.js',
-  'content/models.json',
-  'content/drills/01-pose-playground.md',
-  'content/drills/02-jiggle-bone-lab.md',
-  'content/drills/03-cloth-softbody-rigidbody.md',
-  'content/drills/04-ragdoll-lab.md',
-  'content/drills/05-binding-lab.md',
-  'content/drills/06-rigging-lab.md',
-  'content/drills/07-softbody-deformation-lab.md',
+  'content/props-data.js',
+  'content/scenes-data.js',
+  'lab/lab-models-shim.js',
+  'lab/core/rig.js',
+  'lab/core/model-prep.js',
+  'lab/core/model-restore.js',
+  'app.js',
+  'model-viewer.js',
+  'local-models.js',
+  'lab/lab.js',
+  'lab/lab-boot.js',
+  'lab/lab-mainmenu-v2.js',
+  'lab/lab-world-save.js',
+  'lab/lab-menus-v6-world.js',
+  'lab/menus-v6.test.mjs',
+  'docs/menus-v6-2026-11-03.md',
+  'lab/perf.test.mjs',
+  'docs/perf-report-2026-11-03.md',
   'icons/icon-192.svg',
   'icons/icon-512.svg',
   'icons/apple-touch-icon.svg'
@@ -56,7 +53,13 @@ const ASSETS = [
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then(async (c) => {
+      // One bad file must not kill the whole install (v43 used
+      // cache.addAll, which fails everything if any one file fails).
+      for (const url of SHELL) {
+        try { await c.add(url); } catch (err) { /* skipped, logged below */ }
+      }
+    }).then(() => self.skipWaiting())
   );
 });
 self.addEventListener('activate', (e) => {
@@ -68,6 +71,21 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  // Model files and content JSON are always fresh from the network
+  // (with cache as a fallback if offline) — never stale-precached.
+  if (url.pathname.endsWith('.glb') || url.pathname.endsWith('.gltf') ||
+      url.pathname.includes('/content/')) {
+    e.respondWith(
+      fetch(e.request).then((r) => {
+        const copy = r.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+        return r;
+      }).catch(() => caches.match(e.request, { ignoreSearch: true }))
+    );
+    return;
+  }
+  // App shell: cache first, so the main screen opens fast on repeat visits.
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request))
   );

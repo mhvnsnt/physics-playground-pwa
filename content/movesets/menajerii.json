@@ -1,0 +1,1872 @@
+{
+ "name": "MENAJERII \u2014 Roger Jr. (Tekken Tag Tournament 2) (Western Heart data)",
+ "_meta": {
+  "fighter": "menajerii",
+  "tekkenBase": "Roger Jr. (Tekken Tag Tournament 2)",
+  "source": "western-heart game/assets/movesets/menajerii.json (converted: damage/startup/active/recovery seconds + props; 145 of 193 moves had startup data)",
+  "movesWithRealActive": 0,
+  "movesWithRealRecovery": 0,
+  "note": "Frame data is real Western Heart data. Animation clips for these moves live in WH's T3/T7 motbin banks, not in the PWA; the two embedded GLB clips (ryusan/tobi: CMU135_04_boxing) are in the character GLBs."
+ },
+ "moves": {
+  "1_3": {
+   "name": "Head Stomp",
+   "dmg": 35,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "1+3"
+  },
+  "2_4": {
+   "name": "Tasmanian Doormat",
+   "dmg": 35,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "2+4"
+  },
+  "1_3_l": {
+   "name": "Animal Face Crusher",
+   "dmg": 40,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "1+3"
+  },
+  "2_4_r": {
+   "name": "Animal Rolling Arm Lock",
+   "dmg": 40,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "2+4"
+  },
+  "bt_1_3": {
+   "name": "Reverse Neck Throw",
+   "dmg": 50,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "1+3"
+  },
+  "d_b_f_2_4": {
+   "name": "Tombstone Pile Driver",
+   "dmg": 58,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b,f+2+4"
+  },
+  "d_b_d_b_1_2": {
+   "name": "DDT",
+   "dmg": 45,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b,d/b+1+2"
+  },
+  "d_d_f_f_1": {
+   "name": "Pile Driver",
+   "dmg": 40,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "d,d/f,f+1"
+  },
+  "f_b_d_b_d_d_f_f_1": {
+   "name": "Giant Swing",
+   "dmg": 65,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,b,d/b,d,d/f,f+1"
+  },
+  "1": {
+   "name": "Jab",
+   "dmg": 7,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "1"
+  },
+  "1_2": {
+   "name": "Double Paw Slam",
+   "dmg": 17,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "1+2"
+  },
+  "1_2_1": {
+   "name": "Left Right Body Blow",
+   "dmg": 18,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1,2,1"
+  },
+  "1_2_2": {
+   "name": "Left Right Arrow",
+   "dmg": 23,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1,2,2"
+  },
+  "1_2_3": {
+   "name": "Double Spin Castanet Kick",
+   "dmg": 23,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1+2,3"
+  },
+  "1_2_b_1_2": {
+   "name": "Left Right Rocket Stance",
+   "dmg": 0,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "none",
+    "stance"
+   ],
+   "input": "1,2,b+1+2"
+  },
+  "2": {
+   "name": "Right Punch",
+   "dmg": 12,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "2"
+  },
+  "2_1": {
+   "name": "Jab Uppercut",
+   "dmg": 12,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "2,1"
+  },
+  "3_4": {
+   "name": "Castanet Kick",
+   "dmg": 23,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "3+4"
+  },
+  "1_2_4": {
+   "name": "Double Spin Animal Sweep",
+   "dmg": 17,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "1+2,4"
+  },
+  "f_3": {
+   "name": "Outback Stomp",
+   "dmg": 20,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "f+3"
+  },
+  "f_4_3_2": {
+   "name": "Ayer's Rock",
+   "dmg": 23,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+4,3,2"
+  },
+  "f_1_2_2": {
+   "name": "Animal Gigaton Punch",
+   "dmg": 22,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+1+2,2"
+  },
+  "f_3_4": {
+   "name": "Animal Drop Kick",
+   "dmg": 30,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+3+4"
+  },
+  "d_f_1_2": {
+   "name": "Animal Headbutt",
+   "dmg": 15,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+1+2"
+  },
+  "d_f_2": {
+   "name": "Bandicoot Bomb",
+   "dmg": 15,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/f+2"
+  },
+  "d_f_3": {
+   "name": "Tail Flail",
+   "dmg": 15,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/f+3"
+  },
+  "d_f_3_3": {
+   "name": "Double Tail Flail",
+   "dmg": 20,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+3,3"
+  },
+  "d_f_4": {
+   "name": "Right Cross Kick",
+   "dmg": 13,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/f+4"
+  },
+  "d_f_3_4": {
+   "name": "Animal Rampage",
+   "dmg": 30,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+3+4"
+  },
+  "d_1_n_2": {
+   "name": "Jab Uppercut (crouch)",
+   "dmg": 13,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d+1,N,2"
+  },
+  "d_2": {
+   "name": "Diving Low Punch",
+   "dmg": 17,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "d+2"
+  },
+  "d_1_2_1_2_2": {
+   "name": "Animal Roundhouse",
+   "dmg": 36,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d+1+2,1+2,2"
+  },
+  "d_3_4": {
+   "name": "Tail Mopping",
+   "dmg": 13,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "d+3+4"
+  },
+  "d_b_3": {
+   "name": "Tail Tripper",
+   "dmg": 12,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+3"
+  },
+  "d_b_4": {
+   "name": "Animal Kick Rush start",
+   "dmg": 12,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/b+4"
+  },
+  "d_b_4_3_4_3_4": {
+   "name": "Animal Kick Rush",
+   "dmg": 8,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+4,3,4,3,4"
+  },
+  "d_b_1_2": {
+   "name": "Rising Maul Pair",
+   "dmg": 34,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike"
+   ],
+   "input": "d/b+1,2"
+  },
+  "d_b_3_4": {
+   "name": "Generation Uppercut",
+   "dmg": 40,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b+3+4"
+  },
+  "b_2_3": {
+   "name": "Space Comet start",
+   "dmg": 13,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "b+2,3"
+  },
+  "b_2_3_3_4": {
+   "name": "Space Comet",
+   "dmg": 20,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+2,3,3+4"
+  },
+  "b_2_4": {
+   "name": "Space Walk",
+   "dmg": 20,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+2,4"
+  },
+  "b_3": {
+   "name": "Reverse Bicycle Kick",
+   "dmg": 17,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "b+3"
+  },
+  "b_4": {
+   "name": "Spinning Snap Kick",
+   "dmg": 20,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "b+4"
+  },
+  "b_1_2": {
+   "name": "Rocket Stance",
+   "dmg": 0,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "none",
+    "stance"
+   ],
+   "input": "b+1+2"
+  },
+  "b_3_4": {
+   "name": "Stalker Stomp",
+   "dmg": 25,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+3~4"
+  },
+  "b_1_4": {
+   "name": "Wind Up Punch",
+   "dmg": 60,
+   "startup": 0.75,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "unblockable",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+1+4"
+  },
+  "ros_f": {
+   "name": "Road Runner",
+   "dmg": 30,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "ROS F"
+  },
+  "ros_d_f": {
+   "name": "Running Start",
+   "dmg": 0,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "none",
+    "stance"
+   ],
+   "input": "ROS D/F"
+  },
+  "ros_1": {
+   "name": "Wind-up Hook",
+   "dmg": 26,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "ROS 1"
+  },
+  "ros_2": {
+   "name": "Wind-up Straight",
+   "dmg": 30,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "ROS 2"
+  },
+  "ros_3": {
+   "name": "Wind-up Low Kick",
+   "dmg": 16,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "ROS 3"
+  },
+  "ros_4": {
+   "name": "Wind-up Middle Kick",
+   "dmg": 15,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "ROS 4"
+  },
+  "ros_1_2": {
+   "name": "Road Roller",
+   "dmg": 14,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "ROS 1+2"
+  },
+  "ros_3_4": {
+   "name": "Wind-up Hip Press",
+   "dmg": 22,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "ROS 3+4"
+  },
+  "bob_1": {
+   "name": "Windmill Punch",
+   "dmg": 26,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "BOB 1"
+  },
+  "bob_2": {
+   "name": "Galaxy Uppercut",
+   "dmg": 26,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "BOB 2"
+  },
+  "u_b_3": {
+   "name": "Animal Yo-Yo",
+   "dmg": 20,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "u/b+3"
+  },
+  "u_2": {
+   "name": "Elbow Drop",
+   "dmg": 35,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u+2"
+  },
+  "u_3_3": {
+   "name": "Helicopter Kick",
+   "dmg": 20,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u+3,3"
+  },
+  "u_4": {
+   "name": "Rising Toe Kick",
+   "dmg": 13,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "u+4"
+  },
+  "u_f_1_2": {
+   "name": "Capital Punishment",
+   "dmg": 25,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/f+1+2"
+  },
+  "u_3_4": {
+   "name": "Kangaroo Stomp",
+   "dmg": 25,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u+3+4"
+  },
+  "f_f_2": {
+   "name": "Sliding Hook",
+   "dmg": 25,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f,f+2"
+  },
+  "f_f_4": {
+   "name": "Konvict Kick",
+   "dmg": 25,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "f,f+4"
+  },
+  "f_f_1_2": {
+   "name": "Head First Lunge",
+   "dmg": 15,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "f,f+1+2"
+  },
+  "f_f_3_4": {
+   "name": "Exploder",
+   "dmg": 25,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f,f+3+4"
+  },
+  "f_n_d_d_f_1": {
+   "name": "Animal Uppercut",
+   "dmg": 40,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,N,d,d/f+1"
+  },
+  "f_n_d_d_f_1_2": {
+   "name": "Animal Smash",
+   "dmg": 23,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,N,d,d/f+1+2"
+  },
+  "f_f_f_3": {
+   "name": "Baiame's Spear",
+   "dmg": 30,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,f,f+3"
+  },
+  "f_f_f_3_4": {
+   "name": "Running Exploder",
+   "dmg": 40,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,f,f+3+4"
+  },
+  "wr_4_2": {
+   "name": "Spinning Uppercut",
+   "dmg": 22,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "WR 4,2"
+  },
+  "wr_4_4_4": {
+   "name": "Stagger Kicks",
+   "dmg": 7,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "WR 4,4,4"
+  },
+  "ws_2_2": {
+   "name": "Boomerang Punch",
+   "dmg": 23,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "WS+2,2"
+  },
+  "ws_3_3": {
+   "name": "Spring Stomp Kick",
+   "dmg": 12,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "WS+3,3"
+  },
+  "ws_3_3_hold": {
+   "name": "Charge Stomp Kick",
+   "dmg": 25,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS+3,3~hold"
+  },
+  "ws_4": {
+   "name": "Toe Smash",
+   "dmg": 20,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "WS+4"
+  },
+  "fc_d_f_2": {
+   "name": "Crouch Heavy Maul",
+   "dmg": 12,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "FC d/f+2"
+  },
+  "ss_4": {
+   "name": "Animal Sweep",
+   "dmg": 17,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "SS+4"
+  },
+  "bt_3_4": {
+   "name": "Shrimp Kick",
+   "dmg": 25,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "BT 3+4"
+  },
+  "bt_d_3": {
+   "name": "Dingo Kick",
+   "dmg": 16,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "BT d+3"
+  },
+  "10hit_a": {
+   "name": "Tenstring A (10-hit)",
+   "dmg": 113,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+1,2,1,4,3,3,3,4,3,2"
+  },
+  "10hit_b": {
+   "name": "Tenstring B (10-hit)",
+   "dmg": 105,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+1,2,1,4,3,3,3+4,2,1+2"
+  },
+  "b_1_3": {
+   "name": "Heron's Patience",
+   "dmg": 0,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "none",
+    "stance"
+   ],
+   "input": "b+1+3"
+  },
+  "hrn_1": {
+   "name": "Heron Strike",
+   "dmg": 26,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "HRN 1"
+  },
+  "f_2_3": {
+   "name": "Boar's Commit",
+   "dmg": 34,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+2+3"
+  },
+  "d_b_2_3": {
+   "name": "Serpent's Economy",
+   "dmg": 22,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+2+3"
+  },
+  "1_2_1_2": {
+   "name": "Double Paw Echo",
+   "dmg": 33,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+2,1+2"
+  },
+  "1_2_1_2_1_2": {
+   "name": "Triple Paw Slam",
+   "dmg": 51,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+2,1+2,1+2"
+  },
+  "f_1": {
+   "name": "Spirit Claw Jab",
+   "dmg": 7,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "f+1"
+  },
+  "f_1_1": {
+   "name": "Claw Flurry",
+   "dmg": 15,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike"
+   ],
+   "input": "f+1,1"
+  },
+  "f_2": {
+   "name": "Raking Swipe",
+   "dmg": 11,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "f+2"
+  },
+  "f_2_1": {
+   "name": "Rake and Gnaw",
+   "dmg": 31,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+2,1"
+  },
+  "f_1_2": {
+   "name": "Savage Mauling",
+   "dmg": 25,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+1+2"
+  },
+  "2_1_2": {
+   "name": "Pack Hunt Cross",
+   "dmg": 43,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "2,1,2"
+  },
+  "2_1_3": {
+   "name": "Pack Hunt Sweep",
+   "dmg": 34,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike"
+   ],
+   "input": "2,1,3"
+  },
+  "3": {
+   "name": "Heavy Paw",
+   "dmg": 25,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "3"
+  },
+  "4": {
+   "name": "Backhand Claw",
+   "dmg": 20,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "4"
+  },
+  "b_2": {
+   "name": "Retreating Swipe",
+   "dmg": 12,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "b+2"
+  },
+  "b_2_1": {
+   "name": "Swipe and Snap",
+   "dmg": 26,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike"
+   ],
+   "input": "b+2,1"
+  },
+  "b_2_1_1_2": {
+   "name": "Savage Combination",
+   "dmg": 46,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+2,1,1+2"
+  },
+  "b_f_2": {
+   "name": "Leaping Mauling",
+   "dmg": 23,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b,f+2"
+  },
+  "b_f_2_3": {
+   "name": "Burrowing Claws",
+   "dmg": 30,
+   "startup": 0.617,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b,f+2+3"
+  },
+  "b_d_b_d_d_f_2": {
+   "name": "Spiraling Pounce",
+   "dmg": 18,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "b,d/b,d,d/f+2"
+  },
+  "b_d_b_d_d_f_2_1": {
+   "name": "Pounce Fang",
+   "dmg": 43,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b,d/b,d,d/f+2,1"
+  },
+  "b_d_b_d_d_f_2_2": {
+   "name": "Pounce Rip",
+   "dmg": 40,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b,d/b,d,d/f+2,2"
+  },
+  "d_f_1": {
+   "name": "Quick Scratch",
+   "dmg": 6,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/f+1"
+  },
+  "d_f_3_2": {
+   "name": "Scratch and Slam",
+   "dmg": 37,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+3,2"
+  },
+  "d_f_1_2_1": {
+   "name": "Claw Dance",
+   "dmg": 24,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/f+1,2,1"
+  },
+  "d_f_1_2_1_2": {
+   "name": "Claw Dance Finale",
+   "dmg": 34,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/f+1,2,1,2"
+  },
+  "d_1_2": {
+   "name": "Ground Pound",
+   "dmg": 28,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+1+2"
+  },
+  "d_b_1": {
+   "name": "Rising Maul",
+   "dmg": 14,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "d/b+1"
+  },
+  "d_b_2": {
+   "name": "Paw Trip",
+   "dmg": 14,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "d/b+2"
+  },
+  "u_f_1": {
+   "name": "Leaping Claw",
+   "dmg": 20,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "u/f+1"
+  },
+  "u_f_3": {
+   "name": "Rising Fang",
+   "dmg": 13,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/f+3"
+  },
+  "u_f_3_4": {
+   "name": "Fang and Slam",
+   "dmg": 22,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/f+3,4"
+  },
+  "u_1_2": {
+   "name": "Sky Drop Mauling",
+   "dmg": 25,
+   "startup": 0.517,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u+1+2"
+  },
+  "ss_1_2": {
+   "name": "Sidestep Maul",
+   "dmg": 23,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "SS 1+2"
+  },
+  "wr_3": {
+   "name": "Charging Maul",
+   "dmg": 30,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WR 3"
+  },
+  "wr_1_2": {
+   "name": "Rushing Tackle",
+   "dmg": 30,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WR 1+2"
+  },
+  "wr_4": {
+   "name": "Charging Low Bite",
+   "dmg": 17,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike",
+    "knockdown"
+   ],
+   "input": "WR 4"
+  },
+  "ws_1": {
+   "name": "Rising Claw",
+   "dmg": 14,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "WS 1"
+  },
+  "ws_1_1": {
+   "name": "Rising Claw Pair",
+   "dmg": 34,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike"
+   ],
+   "input": "WS 1,1"
+  },
+  "ws_1_2": {
+   "name": "Rising Double Maul",
+   "dmg": 16,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS 1+2"
+  },
+  "ws_2": {
+   "name": "Rising Maul Uppercut",
+   "dmg": 20,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS 2"
+  },
+  "ws_3": {
+   "name": "Rising Stomp",
+   "dmg": 21,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "WS 3"
+  },
+  "fc_1": {
+   "name": "Crouch Scratch",
+   "dmg": 12,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "FC 1"
+  },
+  "fc_1_1": {
+   "name": "Crouch Claw Pair",
+   "dmg": 20,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "FC 1,1"
+  },
+  "fc_2": {
+   "name": "Crouch Gut Maul",
+   "dmg": 8,
+   "startup": 0.183,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "FC 2"
+  },
+  "fc_3": {
+   "name": "Crouch Ankle Rake",
+   "dmg": 12,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "FC 3"
+  },
+  "fc_4": {
+   "name": "Crouch Trip",
+   "dmg": 10,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "FC 4"
+  },
+  "fc_d_f_1": {
+   "name": "Crouch Rise Claw",
+   "dmg": 8,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "FC d/f+1"
+  },
+  "fc_d_f_2_n_1": {
+   "name": "Crouch Maul Snap",
+   "dmg": 24,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike"
+   ],
+   "input": "FC d/f+2,n,1"
+  },
+  "hcb_f_1_2": {
+   "name": "Spirit Bear Hug",
+   "dmg": 50,
+   "startup": 0.183,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "hcb,f+1+2"
+  },
+  "f_1_3": {
+   "name": "Mauling Grab",
+   "dmg": 35,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+1+3"
+  },
+  "hbs_1": {
+   "name": "Hunting Scratch",
+   "dmg": 8,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "HBS 1"
+  },
+  "hbs_1_2": {
+   "name": "Hunting Maul",
+   "dmg": 24,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "HBS 1+2"
+  },
+  "hbs_2": {
+   "name": "Hunting Bite",
+   "dmg": 16,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "HBS 2"
+  },
+  "hbs_d_f_1": {
+   "name": "Hunting Rise",
+   "dmg": 15,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "HBS d/f+1"
+  },
+  "hbs_d_f_2": {
+   "name": "Hunting Launcher",
+   "dmg": 20,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "HBS d/f+2"
+  },
+  "hbs_b_1_2": {
+   "name": "Hunting Low Maul",
+   "dmg": 16,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike",
+    "knockdown"
+   ],
+   "input": "HBS b+1+2"
+  },
+  "hbs_3_4": {
+   "name": "Hunting Spin",
+   "dmg": 21,
+   "startup": 0.417,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "HBS 3+4"
+  },
+  "hbs_f_1_2": {
+   "name": "Hunting Grab",
+   "dmg": 30,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "HBS f+1+2"
+  },
+  "b_1": {
+   "name": "Backhand Maul",
+   "dmg": 15,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "b+1"
+  },
+  "b_f_d_d_b_b_u_u_f": {
+   "name": "Spirit Maelstrom",
+   "dmg": 40,
+   "startup": 0.917,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b,f,d,d/b,b,u,u/f"
+  },
+  "b_n_f_2_3": {
+   "name": "Grizzly Charge",
+   "dmg": 60,
+   "startup": 1.017,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b,n,f+2+3"
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+  "source": "laezel_real.glb body-mesh-only",
+  "steps": [
+    {
+      "step": "import_body_glb",
+      "ok": true,
+      "name": "BG3 Female",
+      "verts": 26879,
+      "polys": 47138,
+      "dims": [
+        1.2424,
+        0.2943,
+        1.8215
+      ]
+    },
+    {
+      "step": "metarig_height_fit",
+      "ok": true,
+      "scale": 0.9201,
+      "meta_height": 1.8215
+    },
+    {
+      "step": "rigify_generate",
+      "ok": true,
+      "bones": 706,
+      "def": 160
+    },
+    {
+      "step": "parent_automatic_weights",
+      "ok": true,
+      "vg_total": 578,
+      "vg_nonempty": 204,
+      "weighted": 26879,
+      "verts": 26879
+    }
+  ],
+  "mesh": {
+    "name": "BG3 Female",
+    "verts": 26879,
+    "polys": 47138,
+    "dims": [
+      1.2424,
+      0.2943,
+      1.8215
+    ]
+  },
+  "rig": {
+    "bones": 706,
+    "def": 160
+  },
+  "skinning": {
+    "vg_total": 578,
+    "vg_nonempty": 204,
+    "weighted": 26879,
+    "verts": 26879,
+    "top": [
+      {
+        "group": "head",
+        "verts": 3856
+      },
+      {
+        "group": "pelvis",
+        "verts": 2704
+      },
+      {
+        "group": "Vagina",
+        "verts": 2052
+      },
+      {
+        "group": "lower_teeth",
+        "verts": 1509
+      },
+      {
+        "group": "chestLower",
+        "verts": 1382
+      },
+      {
+        "group": "chestUpper",
+        "verts": 1301
+      },
+      {
+        "group": "upper_teeth",
+        "verts": 1119
+      },
+      {
+        "group": "ThighTwist.L",
+        "verts": 909
+      },
+      {
+        "group": "ThighTwist.R",
+        "verts": 901
+      },
+      {
+        "group": "ThighBend.L",
+        "verts": 869
+      }
+    ]
+  },
+  "saved": "/home/hatch/workspace/rigify-finish-work/laezel-body-rigify.blend"
+}

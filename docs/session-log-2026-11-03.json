@@ -1,0 +1,258 @@
+{
+  "schema": "physique-lab.session-log/1",
+  "date": "2026-11-03",
+  "repo": "mhvnsnt/physics-playground-pwa",
+  "branch": "main",
+  "private": true,
+  "heads_verified_via_list_commits": [
+    {
+      "short": "9e5725fca327",
+      "full": "9e5725fca3270d2120c403c0eb0e7e7292db804b",
+      "job": "AnatomyTOOL",
+      "cache": "v28"
+    },
+    {
+      "short": "f3362e0b35af",
+      "full": "f3362e0b35af432863a24b4342ea7993798af258",
+      "job": "Teardown collection (5 games)",
+      "cache": "v28"
+    },
+    {
+      "short": "032f0539aebe",
+      "full": "032f0539aebeb975cfdbe3f3f5209e84f5659e84",
+      "job": "Anatomy expansion",
+      "cache": "v29"
+    },
+    {
+      "short": "57865a57c3bf",
+      "full": "57865a57c3bf22f1311ff34424112f354e405300",
+      "job": "Consolidation (ONE boot, clean UI, favorites, shim, Madelyn)",
+      "cache": "v30"
+    },
+    {
+      "short": "8407b5f27231",
+      "full": "8407b5f272318b4bc78acc78afabd106ec793a98",
+      "job": "Top five systems (overwrote consolidation refs; see correction C1)",
+      "cache": "v29"
+    },
+    {
+      "short": "f23ee68f6694",
+      "full": "f23ee68f66943a140cce7c6a1986fd5edde173dd",
+      "job": "Restore consolidation references after top-five push",
+      "cache": "v30"
+    },
+    {
+      "short": "cd568c4ce19e",
+      "full": "cd568c4ce19e01a7ebd4aec402213016e622ea5f",
+      "job": "Clean professional UI",
+      "cache": "v30"
+    },
+    {
+      "short": "16a0cb7c84d5",
+      "full": "16a0cb7c84d51c3e149f036665e93b5908725d92",
+      "job": "UI art v2 (art-led menu active, v1 fallback)",
+      "cache": "v31"
+    },
+    {
+      "short": "9f6cfc437197",
+      "full": "9f6cfc437197c13ec64551b80525b9b7b1959700",
+      "job": "Favorites boot + portrait 38vh fix",
+      "cache": "v32"
+    },
+    {
+      "short": "9fbe6dda7a42",
+      "full": "9fbe6dda7a422d842c1404604eafa5d91ca50a7b",
+      "job": "Live minis + all menus",
+      "cache": "v33"
+    },
+    {
+      "short": "214157fdf3c6",
+      "full": "214157fdf3c6e9f06ae58e260142acec0aeb1ec4",
+      "job": "Horizontal + vertical expansion",
+      "cache": "v34"
+    },
+    {
+      "short": "35a1510e78c6",
+      "full": "35a1510e78c6c2fd735e051f6f1b2f970ebee8da",
+      "job": "qwenGPU (docs + reference-interpreter demo; full SHA not in first-50 list output beyond short form \u2014 verify via list_commits before citing full SHA)",
+      "cache": "v34"
+    },
+    {
+      "short": "97713d021123",
+      "full": "97713d021123d67e7b9b234a1fd668d03618dd9e",
+      "job": "Game Start (sibling job, landed during this log push)",
+      "cache": "v35"
+    },
+    {
+      "short": "e659ef469d56",
+      "full": "e659ef469d56ab19057e679336c5b1b00521850c",
+      "job": "Missing favorites download queue (sibling job, no-lazy-label rule)",
+      "cache": "v35"
+    }
+  ],
+  "note_on_qwengpu_full_sha": "Full SHA verified from the 50-commit list: 35a1510e78c6c2fd735e051f6f1b2f970ebee8da, message: qwenGPU wired 2026-11-03: SIMT GPU in Qwen3.5-2B weights, docs + reference-interpreter demo (3/3 PASS, merged model NOT run on 7.7GB VM).",
+  "this_push": {
+    "base_head_short": "e659ef469d56",
+    "base_head_full": "e659ef469d56ab19057e679336c5b1b00521850c",
+    "cache_before": "v35",
+    "cache_after": "v35 (unchanged; docs-only push, no served lab changed)",
+    "new_files": [
+      "docs/session-log-2026-11-03.md",
+      "docs/session-log-2026-11-03.json"
+    ],
+    "patched_files": [],
+    "note": "First attempt on base 35a1510e78c6 failed 'Reference cannot be updated' because siblings landed Game Start (97713d021123) and Missing favorites queue (e659ef469d56) during the wait. Re-verified HEAD, dropped the already-landed Game Start files (lab/index/sw identical to new HEAD, verified by diff) and the sw.js ASSETS addition, and pushed only the two new log files. Game Start lab/index/sw at new HEAD are byte-identical to this job's staged patch except for the dropped ASSETS lines."
+  },
+  "wiring_check_at_base_head": {
+    "labs_in_order": 32,
+    "every_order_lab_loaded_in_index": true,
+    "every_order_lab_cached_in_sw": true,
+    "one_boot_screen": "lab-boot.js + lab-mainmenu-v2.js loaded last; lab-mainmenu.js cached but NOT loaded (intentional v1 fallback)",
+    "models_shim_intact": true,
+    "madelyn_profile_cached": true,
+    "orphans_fixed_in_this_push": [
+      "Game Start lab+doc were staged only, not at HEAD",
+      "qwenGPU docs were at HEAD but not in sw.js ASSETS"
+    ]
+  },
+  "corrections": [
+    "C1 top-five push overwrote consolidation refs, restored at f23ee68f6694",
+    "C2 HEAD order corrected from staging docs: cd568c4ce19e after f23ee68f6694, before 16a0cb7c84d5; 35a1510e78c6 after 214157fdf3c6, found by re-verifying HEAD before this push",
+    "C3 Qhala served entry vs no file on VM disk are both true, not a contradiction",
+    "C4 Lae'zel 417 vs 418 bones: 1 extra is the .001 rig object",
+    "C5 Astra 4 blocks are poses, not playable clips",
+    "C6 Studio Female AUTHORED_idle_60 has 0 skins, not a character clip",
+    "C7 Wolf women's derivative has 0 skins, not a skinned clip",
+    "C8 Kiriko phone GLBs 0 morphs by export choice, not format limit",
+    "C9 No-lazy-label rule (AGENTS.md 2026-11-03): 'No model yet' is temporary status only, download must actually be running"
+  ],
+  "videos": {
+    "umbrella": "Video Physics Motion Study",
+    "videos_1_14": {
+      "tracked": 8,
+      "failed": 6,
+      "failed_ids": [
+        6,
+        7,
+        8,
+        11,
+        12,
+        13
+      ],
+      "failed_reason": "Cannot parse data (share, canonical, m.facebook.com/watch all tried)"
+    },
+    "videos_15_58": {
+      "tracked": 19,
+      "failed": 25
+    },
+    "totals_1_58": {
+      "tracked": 27,
+      "failed": 31,
+      "entries": 58
+    },
+    "new_batches_running_no_results_yet": {
+      "09:12": {
+        "sent": 30,
+        "unique": 28,
+        "new": 27,
+        "already_done": "1DfGBXvD34 = Video 54"
+      },
+      "09:14": {
+        "sent": 10,
+        "unique": 10
+      },
+      "09:18": {
+        "sent": 6,
+        "unique": 5
+      }
+    }
+  },
+  "screenshots_videos_in_chat": [
+    "workspace/anatomytool-work/anatomy-demo.png",
+    "workspace/anatomy-expansion-work/anatomy-layers-diagram.png",
+    "workspace/fullstack-ui-push/shots/ (boot,menu,select,hud,settings,pause,mainmenu-walkthrough.mp4 \u2014 superseded menu layer, stitched video not live tap)",
+    "workspace/cleanui-push/shots/clean-boot.png",
+    "workspace/cleanui-push/shots/clean-menu.png",
+    "workspace/favorites-boot-shots/ (boot-screen,main-menu,character-select,models-favorites,pond-model-portrait,pond-model-landscape,lab-picker,walkthrough.mp4 \u2014 step-held, not 60fps)",
+    "workspace/ui-art-work/shots-v2/ (boot,menu,select,hud,settings,pause,mainmenu-v2-walkthrough.mp4 \u2014 stitched, not live tap)",
+    "workspace/ui-art-work/cards/ (kiriko_card.png/mp4, adri_card.png Workbench not Cycles, jessy_card.png Cycles)",
+    "workspace/live-minis-push/shots/live-minis.png (CSS placeholders, NOT live 3D render; purple ghosts rejected)",
+    "workspace/fullbody-demos/kiriko/ (kiriko_pass1_fullblend.png, kiriko_pass1_tpose.png, kiriko_pass2_motion.mp4 AUTHORED_LIFE)",
+    "workspace/fullbody-demos/laezel/ (laezel_pass1_tpose.png dark clay NOT textured showcase, laezel_pass2_realclip.mp4 real clip)",
+    "workspace/top5-study-push/top5-demo.png (controls only, not live model render)",
+    "workspace/gamestart-push/shots/gamestart.png",
+    "workspace/gamestart-push/shots/gamestart-walkthrough.mp4"
+  ],
+  "still_not_done_priority": [
+    "Favorites with no file on disk: Qhala, Daldri, Conduit, Melanie Hazelton, Kasumi, Chun-li Summer \u2014 download (one at a time, SmutBase never parallel) then full chain, per no-lazy-label rule",
+    "Adri Pass1+Pass2 motion; Jessy 2.0 real body clip; Kiriko served entry + jiggle chains (NULL) + real clip; Lae'zel textured showcase + frames 151-501 phone GLB",
+    "Per-character jiggle tuning; Wiggle bake on a real character (test chain only so far)",
+    "Videos as animations: bake retargets for all 27 tracked videos; retargeted TEXTURED clips owed; new batches running; 31 failed videos need user-uploaded file or live-browser download",
+    "Animation library past root-bob idles; 7 characters with 0 clips",
+    "Live-browser tap video + real-phone test; deployed Cloudflare URL not verified (no URL guessed)",
+    "Unreal/Lyra skeleton only; project name unconfirmed; Editor cannot run on this VM",
+    "Downloads: all-URLs todo 200 entries, 28 downloaded, 172 not yet; permanent checklist 88 total / 3 done / 85 remaining",
+    "Props/environments, face spectrum on a real model, fight retarget of a named move, gesture merge, AnatomyTOOL June 2025 zips, female pelvic meshes, 154-repo map, Steam (Skyrim SE only verified)"
+  ],
+  "limits": "Private only; no paid purchases; no CAPTCHA solver/bypass; no public repo for model files; no commercial game files/code/art, no decryption/extraction of protected files, no leaked/ROM material; no reverse-engineering Prisma 3D.",
+  "missing_favorites_download_queue": {
+    "doc": "docs/missing-favorites-download-queue.md",
+    "head": "e659ef469d56",
+    "rule": "No-lazy-label rule (AGENTS.md 2026-11-03): 'No model yet' is temporary status only while download is actually running/queued, with exact URL, status and next step named.",
+    "order": [
+      {
+        "n": 1,
+        "name": "Qhala",
+        "url": "https://smutba.se/project/4c7cfba9-6c9e-47ac-a450-8bd7cda0a52e/",
+        "licence_recorded": "CC BY-NC-SA 4.0 (earlier check said CC BY-NC 4.0 \u2014 re-check at page)",
+        "size_recorded": "111.65 MB .blend vs 1.32 GB rar + 0.8 MB previews \u2014 DISCREPANCY, verify at page"
+      },
+      {
+        "n": 2,
+        "name": "Kasumi",
+        "url": "https://smutba.se/project/f608229b-c1c6-4ee5-bfdd-1181774fd04e/",
+        "licence_recorded": "CC BY-NC 4.0",
+        "size_recorded": "334.39 MB"
+      },
+      {
+        "n": 3,
+        "name": "Melanie Hazelton",
+        "url": "https://smutba.se/project/53d11e6b-83c5-4113-a923-3caed1ff571b/",
+        "licence_recorded": "CC BY-NC-ND 4.0",
+        "size_recorded": "339.19 MB"
+      },
+      {
+        "n": 4,
+        "name": "Chun-li Summer",
+        "url": "https://smutba.se/project/dbcad576-a02a-4573-ae7e-6ae8558d6c80/",
+        "licence_recorded": "CC BY 4.0",
+        "size_recorded": "Chunli_Summer.rar 459.87 MB",
+        "note": "Summer version only; do NOT substitute Chun Li Thick"
+      },
+      {
+        "n": 5,
+        "name": "Conduit",
+        "url": "https://smutba.se/project/a575b642-a674-4afe-936b-e2cba9fdc7d7/",
+        "licence_recorded": "to be re-checked at page",
+        "size_recorded": "515.92 MB per MEMORY; all-URLs todo says NOT RECOVERED \u2014 verify at page"
+      },
+      {
+        "n": 6,
+        "name": "Daldri",
+        "url": "https://smutba.se/project/4c4e873f-ffe1-4322-bd23-b671b06ac848/",
+        "licence_recorded": "not stated \u2014 re-check at page",
+        "size_recorded": "NOT RECOVERED; earlier audits disagree 36.32 MB vs 103.7 MB \u2014 verify at download"
+      }
+    ],
+    "status": "TEMPORARY \u2014 download queued, step 1 awaiting live-browser download, one file at a time; no URL reported dead in that job (smutba.se text-reader policy block was NOT retried and is NOT a dead page)",
+    "wiring_chain": [
+      "Verify size on disk",
+      "Load original as-is in Blender 5.2.0",
+      "Textured Pass 1 showcase",
+      "Motion Pass 2 video",
+      "Phone copy GLB local/device-only",
+      "Live mini in menu/character select (real live 3D, never purple-ghost placeholder, never static card as select art)",
+      "Land docs in repo"
+    ]
+  }
+}

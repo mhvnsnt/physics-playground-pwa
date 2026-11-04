@@ -29,7 +29,7 @@
       "license": "SmutBase intake via Western Heart (roster/tsuyu-asui) — see western-heart intake records",
       "profile": "pond",
       "tekkenBase": "Raven",
-      "notes": "Western Heart fighter Pond (source model: Tsuyu Asui). 52-bone Mixamo-style rig, 5 embedded textures, ~99K tris. Physics profile: content/profiles/pond.json. Moves: content/movesets/pond.json (real WH data, Raven/T7). Pre-fix import: WH fix lane re-rig in progress (cone-face/crushed-arm audit flags) — refresh pending."
+      "notes": "Western Heart fighter Pond (source model: Tsuyu Asui). 224-bone original rig, boots-corrected 2026-11-04 from the original intake blend (boots on, wedge gone, PondStep action), 10 embedded images, 8 meshes. Note: game-side rig mapping must use the 224-bone original rig, not the old 52-bone mapping. Physics profile: content/profiles/pond.json (re-check against new rig) — refresh pending."
     },
     {
       "name": "Ryusan",

@@ -1,0 +1,91 @@
+# mdown — our own general video downloader + 60 Hz eyes
+
+mdown is our reverse-engineered-as-pattern successor to the Physique Lab
+Video Downloader v2. Same FDown-style user flow, general sites, and now
+with the video-viewing chain wired in. Pattern only: no FDown code, HTML,
+assets, branding, or service is copied or used.
+
+## Name and flow
+
+- **Name: mdown.** One link or a bulk list → resolve → list qualities →
+  download the chosen MP4 (or audio-only MP3) → verify size/hash/duration
+  → log share/canonical URL + quality + hash for reruns.
+- **Sites:** YouTube, TikTok, Facebook, Instagram, Twitter/X, Reddit, and
+  anywhere else yt-dlp carries an extractor for. Site support comes from
+  yt-dlp itself — run `python3 download.py sites` for the live list on
+  this machine (1,754 extractors at last check, 2026-11-04, including
+  `youtube`, `tiktok`, `facebook` + `facebook:reel`, `instagram`,
+  `twitter`, `reddit`). A few yt-dlp sub-extractors are marked BROKEN
+  upstream (some TikTok sound/tag and Instagram user extractors) — those
+  limits belong to yt-dlp, not to mdown, and are reported, not hidden.
+- **Private videos:** NOT supported, by design. FDown's private-video
+  page-source route is explicitly excluded: public videos only, no login,
+  no paywall, no DRM, no private-content gate bypass, no backend scraping.
+
+## Files
+
+- `download.py` — downloader: `sites`, `info`, `list`, `download`,
+  `bulk`, `probe`, `verify`. Every download appends a JSON line to
+  `<out>/download-log.jsonl` (site, share URL, canonical URL, quality,
+  file, bytes, SHA-256, duration, resolution).
+- `watch.py` — the eyes + 60 Hz viewing chain: probe source fps →
+  extract frames at min(source fps, 60) → MediaPipe track (pose 33,
+  face mesh 478 + 52 blendshapes, eyes/lips, hands 2×21, silhouette/body
+  parameters) → motion-notes JSON + CSVs.
+- `track.py` — the generic tracker used by `watch.py`
+  (`track.py <input.mp4> <outdir> <stem>`).
+
+## The 60 Hz honesty rule (enforced in watch.py)
+
+- If source fps >= 60, extraction is true 60 fps and `fps60_claim: true`.
+- If source fps < 60 (e.g. 30), extraction runs at source fps and
+  `fps60_claim: false` — extracting at 60 would only DUPLICATE frames,
+  and the notes say so. Never claim 60 fps viewing where the source is 30.
+- Gaps are `detected=0` rows, never filled or interpolated.
+- Units are normalised/pixel only, never cm; no 3D depth; no ARKit/Rokoko
+  claims; group videos are lead-subject-only for pose.
+- AV1 originals get an automatic H.264 working copy (OpenCV reads 0
+  frames from AV1 on this VM); the copy is recorded in the output.
+- Working combination on this VM: `LD_LIBRARY_PATH=<video-mocap>/lib`
+  with the venv python carrying mediapipe (watch.py sets this itself
+  when running the tracker).
+
+## Usage
+
+```
+python3 download.py sites
+python3 download.py info <url>
+python3 download.py download <url> [--quality 1080p|720p|540p|360p|best] [--audio] [--out DIR] [--name STEM]
+python3 download.py bulk <list.txt> [--quality ...] [--out DIR]
+python3 download.py probe <file>
+python3 download.py verify <file> <sha256>
+python3 watch.py <file.mp4> --out DIR [--stem STEM]
+python3 watch.py --reuse <file.mp4> --csvs <csv-dir> --out DIR
+```
+
+## Test evidence (2026-11-04, see also TEST-LOG.md in this directory)
+
+- `download.py info` on video 138's reel: resolves, lists the quality
+  actually offered ([1080p] only for that reel), no re-download.
+- `probe` + `verify` on video 138's file: hash matches the Part A record.
+- `bulk` error path on a bogus reel ID: FAILED logged, no crash, no file
+  claimed. Bulk success shares the tested `do_download` path; first real
+  bulk run should be observed and its log checked.
+- `watch.py --reuse` on video 138's already-tracked files: 783 frames
+  extracted at source 30 fps, `fps60_claim: false`, counts match the
+  tracking run exactly (pose 783/783, face 0/783, hands 783/783,
+  body_params 783/783). No re-download, no re-track for this test.
+- `download.py sites`: 1,754 extractors; all six named families present.
+- Not yet tested end-to-end on a fresh 60 fps source (no 60 fps source
+  file on hand at test time): the fps>=60 branch records `fps60_claim:
+  true` and extracts at 60, but that branch awaits a real 60 fps clip
+  before it is claimed proven. The 300-frame synthetic 60 fps extraction
+  proof from the deep-research job (5 s at 60 fps) is the supporting
+  evidence for the extraction step itself.
+
+## What mdown is not
+
+- Not FDown, not affiliated with FDown or Meta. No FDown code/service.
+- Not a private-video tool. Not a login/paywall/DRM bypass.
+- Not a claim that tracking CSVs are playable clips — clips are a
+  separate retarget step, judged on a model before they count.

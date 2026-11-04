@@ -70,3 +70,19 @@ other 4 were downloaded with the same yt-dlp route.
   per Jay's sequence).
 - The served lab's download step is CLI-only by browser design — that
   is a limit of the web, not a missing file.
+
+## mdown — the general successor (2026-11-04)
+
+mdown lives in `tools/mdown/` (download.py, watch.py, track.py, README.md,
+TEST-LOG.md). It is our own reverse-engineered-as-pattern successor to this
+downloader: the same FDown-style user flow (one link or bulk list → resolve →
+list qualities → download MP4/audio → verify → log), generalised to YouTube,
+TikTok, Facebook, Instagram, Twitter/X, Reddit and anywhere else yt-dlp
+carries an extractor, with the 60 Hz video-viewing chain wired in
+(download → frame extraction at min(source fps, 60) → MediaPipe pose/face/
+hands/silhouette tracking → motion-notes JSON + CSVs). Pattern only: no
+FDown code, HTML, assets, branding or service copied; public videos only,
+no private-video route, no login/paywall/DRM bypass. Honest limits from
+its TEST-LOG.md still stand: multi-site download-level proof and a true
+60 fps end-to-end run await fresh public tests; a 30 fps source is never
+claimed as 60 fps.

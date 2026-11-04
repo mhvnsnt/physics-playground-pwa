@@ -1,0 +1,256 @@
+{
+  "schema": "physique-lab.held-back-menu-entries/1",
+  "how_to_test": "Served build: picking an entry shows the device-only notice ('load <file> from this device') and does NOT auto-load the file \u2014 that is the existing model-viewer.js deviceOnly branch. To actually see a model move today, open held-back/wolf-moving-lab.html in a browser and pick the phone GLB file from this device (drag/drop or file picker). Nothing is uploaded. Parent push step: copy these entries into the served models list, choose the landing route per entry (release asset / LFS / direct upload), push, then RE-READ repo HEAD and confirm each file is actually in the repo before reporting it as landed. Nothing in this file is landed by this job.",
+  "entries": [
+    {
+      "name": "Astra",
+      "kind": "glb",
+      "file": "astra_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only",
+      "profile": null,
+      "phone_glb_bytes": 2566172,
+      "phone_glb_tris": 32314,
+      "phone_glb_joints": 1099,
+      "phone_glb_images": 0,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "GitHub release asset",
+      "notes": "On-disk collection, private. Phone GLB astra_phone.glb (2566172 bytes, 32314 tris, 1099 joints, 0 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): GitHub release asset. Animations: AUTHORED_idle_60. Body mesh only (Astra), Armature_Astra. Shape keys OFF (242 morphs owed separately). Clay: 0 images \u2014 source has 45 images, 44 missing paths (texture pack not downloaded). Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "Adri v5.2",
+      "kind": "glb",
+      "file": "adri_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only DAZ/Genesis-content flag: Diffeomorphic-based \u2014 confirm Genesis ownership before any redistribution.",
+      "profile": null,
+      "phone_glb_bytes": 85331312,
+      "phone_glb_tris": 40674,
+      "phone_glb_joints": 727,
+      "phone_glb_images": 20,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "Git LFS",
+      "notes": "On-disk collection, private. Phone GLB adri_phone.glb (85331312 bytes, 40674 tris, 727 joints, 20 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): Git LFS. Animations: AUTHORED_idle_60. Body mesh only (Adri Mesh), Adri Rig. Shape keys OFF (557 morphs owed separately). Partial skins: 20 images / 36 textures embedded; source has 106 images, 104 missing paths. 85 MB \u2014 a texture-resize pass is owed to shrink it for phones. Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "Kiriko Blacked",
+      "kind": "glb",
+      "file": "kiriko_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only DAZ/Genesis-content flag: DAZ/Diffeomorphic node groups \u2014 confirm Genesis ownership before any redistribution.",
+      "profile": null,
+      "phone_glb_bytes": 45569364,
+      "phone_glb_tris": 40656,
+      "phone_glb_joints": 624,
+      "phone_glb_images": 7,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "Git LFS",
+      "notes": "On-disk collection, private. Phone GLB kiriko_phone.glb (45569364 bytes, 40656 tris, 624 joints, 7 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): Git LFS. Animations: AUTHORED_idle_60. Body mesh only (Kiriko Mesh), Kiriko_RIGIFY. Shape keys OFF (415 morphs owed separately). Skins RESTORED as Principled remap: 20 textures / 7 diffuse images embedded (diffuse maps taken from top-level _D images or from inside LIE groups); the DAZ shader itself (translucency, dual lobe, moisture shell) is NOT in the GLB. Source textures all present alongside the blend. Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "Build-A-Bod Female 1.3",
+      "kind": "glb",
+      "file": "buildabod_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "CC BY 4.0 as reported (Neroticus)",
+      "profile": null,
+      "phone_glb_bytes": 1659664,
+      "phone_glb_tris": 43112,
+      "phone_glb_joints": 174,
+      "phone_glb_images": 0,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "GitHub release asset",
+      "notes": "On-disk collection, private. Phone GLB buildabod_phone.glb (1659664 bytes, 43112 tris, 174 joints, 0 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): GitHub release asset. Animations: AUTHORED_idle_60. Single mesh G3F, armature (174 bones). Shape keys OFF (277 morphs were most of the old 32 MB file; morphs owed separately). No textures exist for this model \u2014 base body only. Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "Rahkasa",
+      "kind": "glb",
+      "file": "rahkasa_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only",
+      "profile": null,
+      "phone_glb_bytes": 3293976,
+      "phone_glb_tris": 49320,
+      "phone_glb_joints": 975,
+      "phone_glb_images": 7,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "GitHub release asset",
+      "notes": "On-disk collection, private. Phone GLB rahkasa_phone.glb (3293976 bytes, 49320 tris, 975 joints, 7 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): GitHub release asset. Animations: AUTHORED_idle_60. Body + hair (RahkasaBody, RahkasaHair), RahkasaRIG (975 bones; deform rig not in GLB). Decimated 0.63 to 49,320 tris. Shape keys OFF (99 body morphs owed separately). Skins: 7 images (source: 8 images, 7 packed). Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "The Wolf + Rig \u2014 Women's version",
+      "kind": "glb",
+      "file": "wolf_womens_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only",
+      "profile": null,
+      "phone_glb_bytes": 3342616,
+      "phone_glb_tris": 49494,
+      "phone_glb_joints": 0,
+      "phone_glb_images": 8,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "Git LFS",
+      "notes": "On-disk collection, private. Phone GLB wolf_womens_phone.glb (3342616 bytes, 49494 tris, 0 joints, 8 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): Git LFS. Animations: AUTHORED_idle_60. STATIC Sketchfab export: 0 joints in the file (the rig Jay saw in Prisma 3D is NOT in this GLB). Decimated to 49,494 tris, object-level AUTHORED idle only. Skins: 8 embedded Sketchfab images. A fitted Rigify pass (as done for the werewolf GLB) is owed before bone animation. Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "The Wolf \u2014 Werewolf version (Drive GLB, rigged)",
+      "kind": "glb",
+      "file": "wolf_werewolf_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only",
+      "profile": null,
+      "phone_glb_bytes": 6650388,
+      "phone_glb_tris": 49488,
+      "phone_glb_joints": 707,
+      "phone_glb_images": 8,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "Git LFS",
+      "notes": "On-disk collection, private. Phone GLB wolf_werewolf_phone.glb (6650388 bytes, 49488 tris, 707 joints, 8 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): Git LFS. Animations: AUTHORED_idle_60. FITTED Rigify rig (706 bones) generated in this job from the mesh's own measured T-pose anatomy; envelope weights 160/160 groups, 44,526/44,548 verts (heat weighting failed on this decimated multi-island mesh \u2014 stated, not hidden). Weight-paint refinement still owed. Skins: 8 embedded Sketchfab images. Jiggle: Verlet tail/ear/hair chains in the lab scene (defaults only, confirm first); not baked into the GLB. Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "Milking machine v1.03",
+      "kind": "glb",
+      "file": "milking_v103_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only",
+      "profile": null,
+      "phone_glb_bytes": 7107572,
+      "phone_glb_tris": 34499,
+      "phone_glb_joints": 38,
+      "phone_glb_images": 7,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "GitHub release asset",
+      "notes": "On-disk collection, private. Phone GLB milking_v103_phone.glb (7107572 bytes, 34499 tris, 38 joints, 7 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): GitHub release asset. Animations: AUTHORED_idle_60. All meshes + Armature (37 bones, 38 joints in GLB). Decimated 0.085 after converting curves to meshes (curves bypass decimate). Cups shape keys REMOVED for the phone GLB (they block decimation) \u2014 cup morphs owed separately. Skins: 7 images. Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "Milking machine v1.02",
+      "kind": "glb",
+      "file": "milking_v102_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only",
+      "profile": null,
+      "phone_glb_bytes": 7095900,
+      "phone_glb_tris": 34497,
+      "phone_glb_joints": 38,
+      "phone_glb_images": 7,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "GitHub release asset",
+      "notes": "On-disk collection, private. Phone GLB milking_v102_phone.glb (7095900 bytes, 34497 tris, 38 joints, 7 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): GitHub release asset. Animations: AUTHORED_idle_60. Repaired blend first (Blender auto-deletes invalid KEKey.003 on open; repaired blend saved in this job). Same decimate/curve treatment as v1.03. 29 meshes vs v1.03's 30 \u2014 one mesh difference, not investigated further. Skins: 7 images. Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "Lady Annalie (Ann v1.11)",
+      "kind": "glb",
+      "file": "ann_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only",
+      "profile": null,
+      "phone_glb_bytes": 35585184,
+      "phone_glb_tris": 48476,
+      "phone_glb_joints": 485,
+      "phone_glb_images": 80,
+      "animations": [
+        "AUTHORED_idle_60",
+        "rig_fist"
+      ],
+      "landing_route": "GitHub release asset",
+      "notes": "On-disk collection, private. Phone GLB ann_phone.glb (35585184 bytes, 48476 tris, 485 joints, 80 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): GitHub release asset. Animations: AUTHORED_idle_60, rig_fist. All meshes + Ann_rig (485 bones; skselector picker excluded). Decimated 0.57 to 48,476 tris. Repaired blend first (11 invalid KEKey shape keys auto-deleted on open). Animations: AUTHORED_idle_60 (body) + EMBEDDED rig_fist (hand-only fist motion bundled with the rig). Shape keys OFF in GLB (171 body morphs owed separately). Skins: 80 images. Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "GoldenThumbs Feminine Humanoid Base",
+      "kind": "glb",
+      "file": "goldenthumbs_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only",
+      "profile": null,
+      "phone_glb_bytes": 711760,
+      "phone_glb_tris": 2436,
+      "phone_glb_joints": 706,
+      "phone_glb_images": 0,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "direct private upload",
+      "notes": "On-disk collection, private. Phone GLB goldenthumbs_phone.glb (711760 bytes, 2436 tris, 706 joints, 0 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): direct private upload. Animations: AUTHORED_idle_60. FITTED Rigify rig (706 bones) generated in this job; heat weights 22 core groups covering 623/623 base verts (up from 16/160 unfitted). Mirror modifier KEPT (the base is a half mesh); Subsurf STRIPPED (smooth look owed, not faked). No skin (base only). Finger/face bones have no weights because the 623-vert base has no finger/face detail \u2014 a property of the base, not a rig failure. Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "Blender Studio Human Base \u2014 Female Realistic",
+      "kind": "glb",
+      "file": "studio_female_realistic_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only Blender Studio bundle licence to be re-checked before any redistribution.",
+      "profile": null,
+      "phone_glb_bytes": 1639864,
+      "phone_glb_tris": 23336,
+      "phone_glb_joints": 0,
+      "phone_glb_images": 0,
+      "animations": [
+        "AUTHORED_idle_60"
+      ],
+      "landing_route": "direct private upload",
+      "notes": "On-disk collection, private. Phone GLB studio_female_realistic_phone.glb (1639864 bytes, 23336 tris, 0 joints, 0 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): direct private upload. Animations: AUTHORED_idle_60. PICKED base only: GEO-body_female_realistic + eyes (11,678 tris incl. eyes in source measure; 23,336 tris triangulated in GLB). UNRIGGED \u2014 object-level AUTHORED idle only. The fitted Rigify pass used for GoldenThumbs is owed before this is a character. No skin (base only). Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    },
+    {
+      "name": "Halloween toys 2 (HTST2)",
+      "kind": "glb",
+      "file": "htst2_phone.glb",
+      "source": "device-only",
+      "local": true,
+      "deviceOnly": true,
+      "license": "As reported in earlier inventory \u2014 re-check at download page before any redistribution; private use only",
+      "profile": null,
+      "phone_glb_bytes": 13708108,
+      "phone_glb_tris": 46883,
+      "phone_glb_joints": 62,
+      "phone_glb_images": 10,
+      "animations": [
+        "AUTHORED_idle_60",
+        "AUTHORED_idle_60.001",
+        "AUTHORED_idle_60.005"
+      ],
+      "landing_route": "GitHub release asset",
+      "notes": "On-disk collection, private. Phone GLB htst2_phone.glb (13708108 bytes, 46883 tris, 62 joints, 10 images) generated locally in Blender 5.2, NOT in the repo \u2014 load it from this device. Landing route (parent chooses, then verifies back from repo HEAD): GitHub release asset. Animations: AUTHORED_idle_60, AUTHORED_idle_60.001, AUTHORED_idle_60.005. All meshes + DildoK2Rig/Gag/Condom rigs (62 joints). Decimated 0.80 to 46,883 tris. Three AUTHORED_idle_60 actions (one per rig, identical loop). Source actions are single-frame poses only \u2014 never presented as clips. Skins: 10 images (source: 13 images, 12 packed). Physics: defaults only, per-character profile NOT auto-applied \u2014 Jay confirms in preview."
+    }
+  ]
+}

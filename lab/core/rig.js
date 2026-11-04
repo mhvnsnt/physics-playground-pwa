@@ -69,5 +69,53 @@ function twoBoneIK(a, b, c, t, pole) {
   var x = (l1*l1 - l2*l2 + d*d) / (2*d), h = Math.sqrt(Math.max(l1*l1 - x*x, 0));
   return { mid: ad(a, ad(sc(dir, x), sc(ph, h))), end: ad(a, sc(dir, d)) };
 }
-return { classify: classify, analyze: analyze, normalize: normalize, twoBoneIK: twoBoneIK };
+/* FABRIK (Forward And Backward Reaching IK, Aristidou et al.) on plain
+ * [x,y,z] point arrays. pts = current joint positions (root first), lens =
+ * segment lengths, target = desired end position, pole = optional bend
+ * hint point for the middle joints. Root stays fixed. Returns new points.
+ * For a 2-bone chain this converges to the analytic solution; the pole pass
+ * keeps elbows/knees bending the way they already bend. */
+function fabrik(pts, lens, target, pole, iters) {
+  var n = pts.length, total = 0, i, j;
+  for (i = 0; i < lens.length; i++) total += lens[i];
+  var p = pts.map(function (q) { return q.slice(); });
+  var root = p[0].slice();
+  var dRoot = L(s(target, root));
+  if (dRoot >= total) { /* unreachable: straight line toward target */
+    var dir = sc(s(target, root), 1 / (dRoot || 1));
+    for (i = 1; i < n; i++) p[i] = ad(p[i - 1], sc(dir, lens[i - 1]));
+  } else {
+    iters = iters || 10;
+    for (var k = 0; k < iters; k++) {
+      p[n - 1] = target.slice();                       /* backward */
+      for (i = n - 2; i >= 0; i--) {
+        var db = L(s(p[i], p[i + 1])) || 1e-9;
+        p[i] = ad(p[i + 1], sc(s(p[i], p[i + 1]), lens[i] / db));
+      }
+      p[0] = root.slice();                             /* forward */
+      for (i = 0; i < n - 1; i++) {
+        var df = L(s(p[i + 1], p[i])) || 1e-9;
+        p[i + 1] = ad(p[i], sc(s(p[i + 1], p[i]), lens[i] / df));
+      }
+      if (L(s(p[n - 1], target)) < 1e-6) break;
+    }
+  }
+  if (pole && n === 3) { /* swing the mid joint toward the pole, lengths kept */
+    var axis = s(p[2], p[0]), al = L(axis) || 1e-9; axis = sc(axis, 1 / al);
+    var mid = s(p[1], p[0]);
+    var along = dot(mid, axis);
+    var perp = s(mid, sc(axis, along));
+    var want = s(s(pole, p[0]), sc(axis, dot(s(pole, p[0]), axis)));
+    var wl = L(want), pl = L(perp);
+    if (wl > 1e-9 && pl > 1e-9) {
+      want = sc(want, 1 / wl);
+      /* blend current bend direction toward the pole direction */
+      var bend = ad(sc(perp, 0.35 / pl), sc(want, 0.65));
+      var bl = L(bend) || 1e-9;
+      p[1] = ad(p[0], ad(sc(axis, along), sc(bend, pl / bl)));
+    }
+  }
+  return p;
+}
+return { classify: classify, analyze: analyze, normalize: normalize, twoBoneIK: twoBoneIK, fabrik: fabrik };
 }));

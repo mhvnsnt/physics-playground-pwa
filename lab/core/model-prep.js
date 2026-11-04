@@ -32,6 +32,27 @@ function env(renderer) {
   pm.dispose();
   return envTex;
 }
+/* Real HDRI environment (Top-50 wiring): PMREM from a Poly Haven .hdr via
+ * the vendored r147 RGBELoader. Resolves to the HDRI texture, or null when
+ * the loader/file is unavailable — callers keep env()'s procedural room as
+ * the fallback. Cached after the first successful load. */
+var hdriTex = null, hdriPending = null;
+function envHDRI(renderer, url) {
+  if (hdriTex) return Promise.resolve(hdriTex);
+  if (hdriPending) return hdriPending;
+  if (!THREE.RGBELoader || !THREE.PMREMGenerator) return Promise.resolve(null);
+  hdriPending = new Promise(function (resolve) {
+    new THREE.RGBELoader().load(url, function (tex) {
+      try {
+        var pm = new THREE.PMREMGenerator(renderer);
+        hdriTex = pm.fromEquirectangular(tex).texture;
+        tex.dispose(); pm.dispose();
+        resolve(hdriTex);
+      } catch (e) { resolve(null); }
+    }, undefined, function () { resolve(null); });
+  });
+  return hdriPending;
+}
 function fixMaterials(obj) {
   obj.traverse(function (o) {
     if (!o.isMesh) return;
@@ -104,5 +125,5 @@ IdlePose.prototype.apply = function (t, amount) {
 IdlePose.prototype.reset = function () {
   this.arms.forEach(function (a) { a.tops.forEach(function (b) { b.position.copy(b.userData.idleRestPos); b.quaternion.copy(b.userData.idleRestQuat); }); });
 };
-root.ModelPrep = { env: env, fixMaterials: fixMaterials, realClips: realClips, IdlePose: IdlePose };
+root.ModelPrep = { env: env, envHDRI: envHDRI, fixMaterials: fixMaterials, realClips: realClips, IdlePose: IdlePose };
 })(typeof self !== 'undefined' ? self : this);

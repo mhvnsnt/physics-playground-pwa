@@ -1,0 +1,409 @@
+{
+  "file": "/home/hatch/workspace/real-model-demo-v2/_adri/Adrii_v5.2.blend",
+  "blender": [
+    5,
+    2,
+    0
+  ],
+  "objects_by_type": {
+    "MESH": {
+      "count": 161,
+      "names": [
+        "Adri Mesh",
+        "Bottom",
+        "Bottom.001",
+        "Bra",
+        "Dress",
+        "Eyelashes",
+        "GZM_Foot",
+        "GZM_Gaze",
+        "GZM_Knuckle",
+        "GZM_MJaw",
+        "GZM_MTongue",
+        "GZM_Pectoral",
+        "Hair 1",
+        "Hair 2",
+        "Necklace",
+        "Pantie",
+        "Pastie",
+        "Plane",
+        "Top",
+        "WGT-rig_chest",
+        "WGT-rig_f_index.01.L",
+        "WGT-rig_f_index.01.L.001",
+        "WGT-rig_f_index.01.R",
+        "WGT-rig_f_index.01.R.001",
+        "WGT-rig_f_index.01_ik.L"
+      ]
+    },
+    "ARMATURE": {
+      "count": 3,
+      "names": [
+        "Adri Rig",
+        "Hair 1 Rig",
+        "Hair 2 Rig"
+      ]
+    },
+    "LIGHT": {
+      "count": 9,
+      "names": [
+        "Area.001",
+        "Area.002",
+        "Area.003",
+        "Point",
+        "Point.001",
+        "Spot",
+        "Spot.001",
+        "Sun",
+        "Sun.001"
+      ]
+    },
+    "CAMERA": {
+      "count": 2,
+      "names": [
+        "Close Cam",
+        "Wide Cam"
+      ]
+    },
+    "EMPTY": {
+      "count": 6,
+      "names": [
+        "GZM_Ball",
+        "GZM_Circle",
+        "GZM_Cone",
+        "GZM_Cube",
+        "Lights and Camera",
+        "Plane "
+      ]
+    }
+  },
+  "armatures": [
+    {
+      "name": "Hair 1 Rig",
+      "bones": 89,
+      "sample_bones": [
+        "head",
+        "Hair_5_0",
+        "Hair_5_1",
+        "Hair_5_2",
+        "Hair_5_3",
+        "Hair_5_4",
+        "Hair_5_5",
+        "Hair_5_6",
+        "Hair_5_7",
+        "Hair_4_0",
+        "Hair_4_1",
+        "Hair_4_2",
+        "Hair_4_3",
+        "Hair_4_4",
+        "Hair_4_5",
+        "Hair_4_6",
+        "Hair_4_7",
+        "Hair_0_0",
+        "Hair_0_1",
+        "Hair_0_2"
+      ]
+    },
+    {
+      "name": "Hair 2 Rig",
+      "bones": 57,
+      "sample_bones": [
+        "head",
+        "Hair_3_0",
+        "Hair_3_1",
+        "Hair_3_2",
+        "Hair_3_3",
+        "Hair_3_4",
+        "Hair_3_5",
+        "Hair_3_6",
+        "Hair_2_0",
+        "Hair_2_1",
+        "Hair_2_2",
+        "Hair_2_3",
+        "Hair_2_4",
+        "Hair_2_5",
+        "Hair_2_6",
+        "Hair_1_0",
+        "Hair_1_1",
+        "Hair_1_2",
+        "Hair_1_3",
+        "Hair_1_4"
+      ]
+    },
+    {
+      "name": "rig",
+      "bones": 727,
+      "sample_bones": [
+        "root",
+        "DEF-spine",
+        "DEF-spine.001",
+        "DEF-spine.002",
+        "DEF-spine.003",
+        "DEF-spine.004",
+        "DEF-spine.005",
+        "DEF-spine.006",
+        "DEF-spine.007",
+        "upperTeeth",
+        "lowerJaw(drv)",
+        "upperFaceRig",
+        "rBrowInner(drv)",
+        "rBrowMid(drv)",
+        "rBrowOuter(drv)",
+        "lBrowInner(drv)",
+        "lBrowMid(drv)",
+        "lBrowOuter(drv)",
+        "CenterBrow(drv)",
+        "MidNoseBridge(drv)"
+      ]
+    }
+  ],
+  "meshes_top": [
+    {
+      "name": "dForce Romantic Curly Hair.001",
+      "verts": 86237,
+      "polys": 84084,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Hair 1",
+      "verts": 63720,
+      "polys": 61596,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Adri Mesh",
+      "verts": 20525,
+      "polys": 20346,
+      "shapekey_count": 557,
+      "shapekey_sample": [
+        "Basis",
+        "pPBMlBreastsFlatten",
+        "pPBMlBreastsHangForward",
+        "pPBMrBreastsFlatten",
+        "pPBMrBreastsHangForward",
+        "AN_BreastsG8V1_01",
+        "AN_BreastsG8V1_02",
+        "AN_BreastsG8V1_03",
+        "AN_BreastsG8V1_04",
+        "AN_BreastsG8V1_05",
+        "AN_BreastsG8V1_06",
+        "AN_BreastsG8V1_07",
+        "AN_BreastsG8V1_08",
+        "AN_BreastsG8V1_09",
+        "AN_BreastsG8V1_10",
+        "AN_NoseG8V2_01",
+        "AN_NoseG8V2_02",
+        "AN_NoseG8V2_03",
+        "AN_NoseG8V2_04",
+        "AN_NoseG8V2_05"
+      ],
+      "uv_layers": 2,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Top",
+      "verts": 10247,
+      "polys": 10176,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Dress",
+      "verts": 7213,
+      "polys": 7081,
+      "shapekey_count": 151,
+      "shapekey_sample": [
+        "Basis",
+        "pPBMlBreastsFlatten",
+        "pPBMlBreastsHangForward",
+        "pPBMrBreastsFlatten",
+        "pPBMrBreastsHangForward",
+        "AN_BreastsG8V1_01",
+        "AN_BreastsG8V1_02",
+        "AN_BreastsG8V1_03",
+        "AN_BreastsG8V1_04",
+        "AN_BreastsG8V1_05",
+        "AN_BreastsG8V1_06",
+        "AN_BreastsG8V1_07",
+        "AN_BreastsG8V1_08",
+        "AN_BreastsG8V1_09",
+        "AN_BreastsG8V1_10",
+        "ANBigGlutesG8FV3_05",
+        "ANBigGlutesG8FV3_06",
+        "ANBigGlutesG8FV3_07",
+        "ANBigGlutesG8FV3_08",
+        "ANBigGlutesG8FV3_09"
+      ],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Pantie",
+      "verts": 6329,
+      "polys": 6108,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Bottom",
+      "verts": 6161,
+      "polys": 6088,
+      "shapekey_count": 71,
+      "shapekey_sample": [
+        "Basis",
+        "ANBigGlutesG8FV3_05",
+        "ANBigGlutesG8FV3_06",
+        "ANBigGlutesG8FV3_07",
+        "ANBigGlutesG8FV3_08",
+        "ANBigGlutesG8FV3_09",
+        "ANBigGlutesG8FV3_10",
+        "PM1_1",
+        "PM1_2",
+        "B_D",
+        "B_IN",
+        "B_OUT",
+        "B_U",
+        "R_E110",
+        "R_E111",
+        "R_E14",
+        "R_E15",
+        "R_E16",
+        "R_E17",
+        "R_E18"
+      ],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Necklace",
+      "verts": 2728,
+      "polys": 2726,
+      "shapekey_count": 61,
+      "shapekey_sample": [
+        "Basis",
+        "pPBMlBreastsFlatten",
+        "pPBMlBreastsHangForward",
+        "pPBMrBreastsFlatten",
+        "pPBMrBreastsHangForward",
+        "AN_BreastsG8V1_01",
+        "AN_BreastsG8V1_02",
+        "AN_BreastsG8V1_03",
+        "AN_BreastsG8V1_04",
+        "AN_BreastsG8V1_05",
+        "AN_BreastsG8V1_06",
+        "AN_BreastsG8V1_07",
+        "AN_BreastsG8V1_08",
+        "AN_BreastsG8V1_09",
+        "AN_BreastsG8V1_10",
+        "RB5-0xa48f73c",
+        "RB6-0xa48f73c",
+        "RB7-0xa48f73c",
+        "RB8-0xa48f73c",
+        "RB9-0xa48f73c"
+      ],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Bra",
+      "verts": 2422,
+      "polys": 2256,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Bottom.001",
+      "verts": 2272,
+      "polys": 2196,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "PAstie",
+      "verts": 1264,
+      "polys": 1240,
+      "shapekey_count": 557,
+      "shapekey_sample": [
+        "Basis",
+        "pPBMlBreastsFlatten",
+        "pPBMlBreastsHangForward",
+        "pPBMrBreastsFlatten",
+        "pPBMrBreastsHangForward",
+        "AN_BreastsG8V1_01",
+        "AN_BreastsG8V1_02",
+        "AN_BreastsG8V1_03",
+        "AN_BreastsG8V1_04",
+        "AN_BreastsG8V1_05",
+        "AN_BreastsG8V1_06",
+        "AN_BreastsG8V1_07",
+        "AN_BreastsG8V1_08",
+        "AN_BreastsG8V1_09",
+        "AN_BreastsG8V1_10",
+        "AN_NoseG8V2_01",
+        "AN_NoseG8V2_02",
+        "AN_NoseG8V2_03",
+        "AN_NoseG8V2_04",
+        "AN_NoseG8V2_05"
+      ],
+      "uv_layers": 2,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Eyelashes",
+      "verts": 464,
+      "polys": 352,
+      "shapekey_count": 67,
+      "shapekey_sample": [
+        "Basis",
+        "AN_NoseG8V2_01",
+        "AN_NoseG8V2_03",
+        "AN_NoseG8V2_04",
+        "AN_NoseG8V2_05",
+        "PHMBrowCompression_HD_div2",
+        "PHMNoseCompression_HD_div2",
+        "eJCMAfraid_HD_div2",
+        "eJCMAngry_HD_div2",
+        "eJCMFlirting_HD_div2",
+        "eJCMFrown_HD_div2",
+        "eJCMShock_HD_div2",
+        "eJCMSmileFullFace_HD_div2",
+        "eJCMSmileOpenFullFace_HD_div2",
+        "eJCMSurprise_HD_div2",
+        "facs_BrowDownLeft",
+        "facs_BrowDownRight",
+        "facs_bs_BrowInnerUpLeft_div2",
+        "facs_bs_BrowInnerUpRight_div2",
+        "facs_BrowOuterUpLeft"
+      ],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    }
+  ],
+  "mesh_count": 99,
+  "largest_mesh_object": "Hair 2",
+  "largest_mesh_vertex_groups": 57,
+  "largest_mesh_modifiers": [
+    [
+      "ARMATURE",
+      "Armature Hair"
+    ]
+  ],
+  "actions": [],
+  "materials": 44,
+  "images": 106,
+  "drivers_count": 588
+}

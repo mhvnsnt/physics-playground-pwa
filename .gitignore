@@ -1,0 +1,24 @@
+# Physique Lab .gitignore — safety file, land before any further model/video work
+local-models/
+private/
+assets-private/
+private-refs/
+*.blend
+*.fbx
+*.glb
+*.rar
+*.7z
+*.zip
+downloaded-videos/
+*.mp4
+*.mov
+*.webm
+*.png
+*.jpg
+cookies/
+*.cookie
+*.key
+*.pem
+credentials*
+*secret*
+.env

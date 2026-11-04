@@ -1,0 +1,14 @@
+{
+  "widget": "W_HUD_Lyra",
+  "screen": "S09 Lyra samples",
+  "lyra_status": "LYRA-PATTERN",
+  "type": "HUD",
+  "buttons": [
+    "Pause",
+    "Standard Lyra HUD elements (health/ammo/crosshair/kill feed/score/timer/team)"
+  ],
+  "layout_mobile": "Lyra HUD as defined by its Experience, DPI-scaled for phone.",
+  "returns_to": "S10 on Pause; S12 on match end",
+  "notes": "Lyra sample modes only. Requires Lyra Content.",
+  "status": "SPEC ONLY - not a .uasset, create in Unreal Editor (CommonUI Activatable Widget) from this spec"
+}

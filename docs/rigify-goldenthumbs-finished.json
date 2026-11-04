@@ -1,0 +1,256 @@
+{
+  "source": "/home/hatch/workspace/local-models/primaries/golden-thumbs-feminine-humanoid-base-mesh.blend",
+  "steps": [
+    {
+      "step": "apply_mirror",
+      "ok": true,
+      "mods_before": [
+        "MIRROR",
+        "SUBSURF"
+      ],
+      "mods_after": [
+        "SUBSURF"
+      ],
+      "verts": 1220,
+      "polys": 1218,
+      "dims": [
+        0.9152,
+        0.3655,
+        1.3168
+      ],
+      "bbox_x": [
+        -0.4576,
+        0.4576
+      ],
+      "bbox_z": [
+        -0.0237,
+        1.2931
+      ]
+    },
+    {
+      "step": "per_bone_landmark_fit",
+      "ok": true,
+      "height_before": 1.9796,
+      "fit_scale": 0.6652,
+      "height_after": 1.3168,
+      "landmarks": "head_top 1.293, feet -0.024, mesh mirrored width 0.916, per-bone spine/legs/arms repositioned in EDIT mode (see script)"
+    },
+    {
+      "step": "rigify_generate",
+      "ok": true,
+      "name": "rig",
+      "bones": 706,
+      "def": 160,
+      "org": 159,
+      "mch": 167,
+      "constraints": 384,
+      "ik": 44
+    },
+    {
+      "step": "parent_and_weight_cleanup",
+      "ok": true,
+      "vg_total": 160,
+      "vg_nonempty_before_cleanup": 30,
+      "vg_nonempty_after": 30,
+      "weighted_verts": 1220,
+      "verts": 1220,
+      "both_sides": {
+        "L": 12,
+        "R": 12
+      }
+    },
+    {
+      "step": "pose_test",
+      "ok": true,
+      "posed_controls": [
+        "upper_arm_fk.L",
+        "upper_arm_fk.R",
+        "thigh_fk.L",
+        "thigh_fk.R",
+        "spine_fk",
+        "head"
+      ],
+      "verts_moved_gt_0.01": 5198,
+      "verts_total": 19490,
+      "max_disp": 0.1451,
+      "joint_disp": {
+        "DEF-upper_arm.L": {
+          "verts": 37,
+          "mean_disp": 0.0108
+        },
+        "DEF-upper_arm.R": {
+          "verts": 37,
+          "mean_disp": 0.0108
+        },
+        "DEF-thigh.L": {
+          "verts": 63,
+          "mean_disp": 0.0382
+        },
+        "DEF-thigh.R": {
+          "verts": 63,
+          "mean_disp": 0.0382
+        },
+        "DEF-spine": {
+          "verts": 89,
+          "mean_disp": 0.0391
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "step": "glb_phone_copy",
+      "ok": true,
+      "path": "/home/hatch/workspace/rigify-finish-work/golden-thumbs-rigify-finished.glb",
+      "bytes": 397612
+    }
+  ],
+  "metarig_fit": {
+    "height_before": 1.9796,
+    "fit_scale": 0.6652,
+    "height_after": 1.3168,
+    "landmarks": "head_top 1.293, feet -0.024, mesh mirrored width 0.916, per-bone spine/legs/arms repositioned in EDIT mode (see script)"
+  },
+  "rig": {
+    "name": "rig",
+    "bones": 706,
+    "def": 160,
+    "org": 159,
+    "mch": 167,
+    "constraints": 384,
+    "ik": 44
+  },
+  "skinning": {
+    "vg_total": 160,
+    "vg_nonempty_before_cleanup": 30,
+    "vg_nonempty_after": 30,
+    "weighted_verts": 1220,
+    "verts": 1220,
+    "top_groups": [
+      {
+        "group": "DEF-forearm.L.001",
+        "verts": 282
+      },
+      {
+        "group": "DEF-forearm.R.001",
+        "verts": 282
+      },
+      {
+        "group": "DEF-hand.L",
+        "verts": 281
+      },
+      {
+        "group": "DEF-hand.R",
+        "verts": 281
+      },
+      {
+        "group": "DEF-shin.L.001",
+        "verts": 166
+      },
+      {
+        "group": "DEF-shin.R.001",
+        "verts": 166
+      },
+      {
+        "group": "DEF-foot.L",
+        "verts": 151
+      },
+      {
+        "group": "DEF-foot.R",
+        "verts": 151
+      },
+      {
+        "group": "DEF-spine",
+        "verts": 132
+      },
+      {
+        "group": "DEF-spine.001",
+        "verts": 120
+      },
+      {
+        "group": "DEF-pelvis.L",
+        "verts": 113
+      },
+      {
+        "group": "DEF-pelvis.R",
+        "verts": 113
+      },
+      {
+        "group": "DEF-thigh.L",
+        "verts": 96
+      },
+      {
+        "group": "DEF-thigh.R",
+        "verts": 96
+      },
+      {
+        "group": "DEF-upper_arm.L",
+        "verts": 71
+      },
+      {
+        "group": "DEF-upper_arm.R",
+        "verts": 71
+      },
+      {
+        "group": "DEF-spine.002",
+        "verts": 64
+      },
+      {
+        "group": "DEF-upper_arm.L.001",
+        "verts": 64
+      },
+      {
+        "group": "DEF-upper_arm.R.001",
+        "verts": 64
+      },
+      {
+        "group": "DEF-thigh.L.001",
+        "verts": 60
+      }
+    ],
+    "both_sides": {
+      "L": 12,
+      "R": 12
+    }
+  },
+  "pose_test": {
+    "posed_controls": [
+      "upper_arm_fk.L",
+      "upper_arm_fk.R",
+      "thigh_fk.L",
+      "thigh_fk.R",
+      "spine_fk",
+      "head"
+    ],
+    "verts_moved_gt_0.01": 5198,
+    "verts_total": 19490,
+    "max_disp": 0.1451,
+    "joint_disp": {
+      "DEF-upper_arm.L": {
+        "verts": 37,
+        "mean_disp": 0.0108
+      },
+      "DEF-upper_arm.R": {
+        "verts": 37,
+        "mean_disp": 0.0108
+      },
+      "DEF-thigh.L": {
+        "verts": 63,
+        "mean_disp": 0.0382
+      },
+      "DEF-thigh.R": {
+        "verts": 63,
+        "mean_disp": 0.0382
+      },
+      "DEF-spine": {
+        "verts": 89,
+        "mean_disp": 0.0391
+      }
+    },
+    "verdict": "PASS"
+  },
+  "saved_blend": "/home/hatch/workspace/rigify-finish-work/golden-thumbs-rigify-finished.blend",
+  "phone_glb": {
+    "path": "/home/hatch/workspace/rigify-finish-work/golden-thumbs-rigify-finished.glb",
+    "bytes": 397612
+  }
+}

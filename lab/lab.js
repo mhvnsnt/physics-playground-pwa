@@ -17,17 +17,55 @@ if (!window.THREE) return;
 
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
-Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'rig', 'moveset', 'fight'];
+Lab.order = ['inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers', 'top5', 'liveminis', 'allmenus', 'livemenu', 'animlib', 'expansion', 'gamestart', 'laezelmodes', 'scalinglife', 'scalingworld', 'scalingadult', 'scalingstudio', 'scalingphysics', 'scalingface', 'scalingsave', 'scalingplatform', 'menusorganized', 'menusv3scaling', 'menusv4', 'menusv5', 'menusv6'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
   fluid: 'Fluids',
   ragdoll: 'Ragdoll',
   face: 'Face / Visemes',
+  faceparams: 'Face Parameters',
+  morph: 'Morph Studio',
   rig: 'Rig & IK',
+  mocap: 'Mocap Lab',
+  showcase: 'Video Study',
   inspect: 'Model Inspector',
   moveset: 'Moveset Viewer',
-  fight: 'Fight & AI'
+  fight: 'Fight & AI',
+  funnel: 'Funnel Sandbox',
+  autonomic: 'Autonomic & Bio',
+  collection: 'Props & Scenes',
+  touch: 'Touch & Poke',
+  save: 'Save & Load',
+  exertion: 'Exertion & Intimacy Meter',
+  bulge: 'Softbody Grab',
+  glbimport: 'Mobile GLB Check',
+  biomech: 'Lae\'zel Biomechanics',
+  originalviewer: 'Original Viewer',
+  videodownloader: 'Physique Lab Video Downloader',
+  anatomy: 'Anatomy Reference',
+  anatomylayers: 'Anatomy Layers',
+  top5: 'Top Five Systems',
+  liveminis: 'Live Minis',
+  allmenus: 'All Menus',
+  livemenu: 'Live Menu',
+  animlib: 'Animation Library',
+  expansion: 'Expansion Layers',
+  gamestart: 'Game Start',
+  laezelmodes: 'Lae\u2019zel Modes',
+  scalinglife: 'Daily Life',
+  scalingworld: 'Town & Quests',
+  scalingadult: 'Relationships & Scenes',
+  scalingstudio: 'Pose & Photo Studio',
+  scalingphysics: 'Soft Body & Motion',
+  scalingface: 'Face & Voice',
+  scalingsave: 'Saves & Collection',
+  scalingplatform: 'Add-ons & Worlds',
+  menusorganized: 'Organized Menus',
+  menusv3scaling: 'Scaling Menus',
+  menusv4: 'Live World Windows',
+  menusv5: 'Live World Glass',
+  menusv6: 'Live World v6',
 };
 
 var canvas = document.getElementById('labCanvas');
@@ -103,12 +141,32 @@ Lab.ui = {
 };
 
 /* ---------- three setup (mirrors model-viewer.js) ---------- */
-var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+var renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true }); }
+  catch (e) {
+    if (window.__perfError) window.__perfError('3D could not start on this device', String(e && e.message || e));
+    else { var d = document.createElement('div'); d.textContent = '3D could not start: ' + (e && e.message || e); document.body.appendChild(d); }
+    throw e;
+  }
+  if (renderer && window.__perfPixelRatio) renderer.setPixelRatio(window.__perfPixelRatio());
+  if (canvas && renderer) {
+    canvas.addEventListener('webglcontextlost', function (ev) {
+      ev.preventDefault();
+      if (window.__perfError) window.__perfError('3D paused — graphics context lost', 'The phone reclaimed graphics memory. Tap Retry to reload the 3D view.');
+    });
+    canvas.addEventListener('webglcontextrestored', function () { if (window.__labFit) window.__labFit(); });
+  }
 renderer.outputEncoding = THREE.sRGBEncoding;
 var scene = new THREE.Scene();
-if (window.ModelPrep) { renderer.toneMapping = THREE.ACESFilmicToneMapping; scene.environment = ModelPrep.env(renderer); }
-scene.background = new THREE.Color(0x0a0e14);
+if (window.ModelPrep) {
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  scene.environment = ModelPrep.env(renderer);
+  // Top-50 wiring: Poly Haven HDRI environment (CC0) when it loads.
+  ModelPrep.envHDRI(renderer, 'content/env/blue_photo_studio_1k.hdr').then(function (t) {
+    if (t) { scene.environment = t; scene.userData.hdriEnv = true; }
+  });
+}
+scene.background = new THREE.Color(0xbfd4ff); /* live fix: bright lab canvas, never a black screen */
 var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
 camera.position.set(0, 1.6, 4.2);
 var controls = new THREE.OrbitControls(camera, canvas);
@@ -167,8 +225,46 @@ var MODELS = ((window.MODELS_DATA && window.MODELS_DATA.models) || []).slice();
   MODELS.push({ name: n, kind: 'fbx', base: 'examples/quaternius/', file: n + '.fbx', license: 'CC0 (Quaternius)', cc0: true });
 });
 Lab.models = MODELS;
+/* CHAIN 2026-11-03 — one game session, in plain words (Lyra pattern:
+ * boot -> main menu -> character select -> world, with the picked
+ * character carried in session state, not re-picked per screen).
+ * The character name is the only thing stored: no model file, no
+ * personal data. It survives a page reload so Play does not reset
+ * to a default character, and the Lab world reads the same name
+ * the menu and the Models screen wrote. Main menu and viewer write
+ * the same key when this object is not yet loaded. */
+(function () {
+  var KEY = 'physiqueLabSelectedCharacter';
+  function read() { try { return window.localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(name) { try { if (name) window.localStorage.setItem(KEY, name); } catch (e) {} }
+  window.PhysiqueLabChain = {
+    key: KEY,
+    getCharacter: function () { return read(); },
+    setCharacter: function (name) { write(name); },
+    entryFor: function (name) {
+      if (!name) return null;
+      for (var i = 0; i < MODELS.length; i++) if (MODELS[i].name === name) return MODELS[i];
+      return null;
+    },
+    /* Served file path for a character name, or null when the
+     * file is device-only / imported (see lab-world-save.js).
+     * The world-save and switch paths both use this one rule. */
+    fileFor: function (name) {
+      var entry = null;
+      for (var i = 0; i < MODELS.length; i++) if (MODELS[i].name === name) entry = MODELS[i];
+      if (!entry) return null;
+      if (window.PhysiqueLabWorldSave) return window.PhysiqueLabWorldSave.servedFileFor(entry);
+      if (entry.deviceOnly || entry.local === true || entry.imported) return null;
+      if (entry.url) return entry.url;
+      return entry.file ? (entry.base || '') + entry.file : null;
+    }
+  };
+  /* Exposed for the world and the menu, so they do not need to
+   * re-derive the served-file rule themselves. */
+  Lab.servedFileFor = function (name) { return window.PhysiqueLabChain.fileFor(name); };
+})();
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
-var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, rig: 1, inspect: 1 };
+var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, rig: 1, inspect: 1, morph: 1, mocap: 1, menusv6: 1 };
 
 var ctx = {
   THREE: THREE,
@@ -247,10 +343,27 @@ function frameObject(obj) {
   controls.target.copy(center);
   controls.update();
 }
+/* Per-character physics profiles (content/profiles/<id>.json, authored per
+ * fighter build): fetched when a model becomes current; jiggle/softbody labs
+ * apply the values to their params. Models without a profile keep defaults. */
+function loadProfileFor(entry) {
+  Lab.currentProfile = null;
+  if (!entry || !entry.profile) return;
+  fetch('content/profiles/' + entry.profile + '.json')
+    .then(function (r) { return r.json(); })
+    .then(function (p) {
+      if (ctx.modelEntry !== entry) return;
+      Lab.currentProfile = p;
+      if (Lab.labs.jiggle && Lab.labs.jiggle.applyProfile) Lab.labs.jiggle.applyProfile(p);
+      if (Lab.labs.softbody && Lab.labs.softbody.applyProfile) Lab.labs.softbody.applyProfile(p);
+    })
+    .catch(function () {});
+}
 function setModel(entry, obj) {
   if (ctx.model) scene.remove(ctx.model);
   ctx.model = obj;
   ctx.modelEntry = entry;
+  loadProfileFor(entry);
   restoreModel();
   scene.add(obj);
   frameObject(obj);
@@ -267,6 +380,7 @@ function loadModel(entry, cb) {
   showLoading(true);
   var isFbx = /fbx/i.test(entry.kind || '') || /\.fbx$/i.test(entry.file || '');
   var loader = isFbx ? new THREE.FBXLoader() : new THREE.GLTFLoader();
+  if (!isFbx && window.MeshoptDecoder) { try { loader.setMeshoptDecoder(window.MeshoptDecoder); } catch (e) {} }
   loader.load(
     entry.url || ((entry.base || '') + entry.file),
     function (res) {
@@ -318,6 +432,169 @@ function importFile(file) {
 }
 Lab.importFile = importFile;
 
+/* ---------- View pack (shared by every lab) ----------
+ * Camera bookmarks (3 slots, session-only), focal/FOV slider, grid /
+ * wireframe / X-ray / clay material overrides, and a Cascadeur-AutoPhysics
+ * style center-of-mass ground marker (green = COM over the feet support
+ * box, red = off balance). EVERY override is reversible and all of them
+ * are reset by exitLab() — leaving a lab or switching models always
+ * restores materials, FOV and grid to defaults. */
+var viewEl = document.getElementById('labView');
+var view = { slots: [null, null, null], saveMode: false, wire: false, xray: false, clay: false, com: false, gridOn: true };
+var matStore = new Map();   // material -> {wireframe, transparent, opacity, depthTest}
+var meshStore = new Map();  // mesh -> original material (clay)
+var clayMat = new THREE.MeshStandardMaterial({ color: 0x9aa3ad, roughness: 0.95, metalness: 0 });
+function storeMat(m) {
+  if (!matStore.has(m)) matStore.set(m, { wireframe: m.wireframe, transparent: m.transparent, opacity: m.opacity, depthTest: m.depthTest });
+}
+function eachModelMat(fn) {
+  if (!ctx.model) return;
+  ctx.model.traverse(function (o) {
+    if (!o.isMesh) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(fn);
+  });
+}
+function applyWire(on) { eachModelMat(function (m) { storeMat(m); m.wireframe = on; m.needsUpdate = true; }); }
+function applyXray(on) {
+  eachModelMat(function (m) {
+    storeMat(m);
+    if (on) { m.transparent = true; m.opacity = 0.35; m.depthTest = false; }
+    else { var s = matStore.get(m); m.transparent = s.transparent; m.opacity = s.opacity; m.depthTest = s.depthTest; }
+    m.needsUpdate = true;
+  });
+}
+function applyClay(on) {
+  if (!ctx.model) return;
+  if (on) {
+    ctx.model.traverse(function (o) { if (o.isMesh && !meshStore.has(o)) { meshStore.set(o, o.material); o.material = clayMat; } });
+  } else {
+    meshStore.forEach(function (m, mesh) { mesh.material = m; });
+    meshStore.clear();
+  }
+}
+function restoreViewMaterials() {
+  meshStore.forEach(function (m, mesh) { mesh.material = m; });
+  meshStore.clear();
+  matStore.forEach(function (s, m) {
+    m.wireframe = s.wireframe; m.transparent = s.transparent; m.opacity = s.opacity; m.depthTest = s.depthTest;
+    m.needsUpdate = true;
+  });
+  matStore.clear();
+}
+/* COM marker */
+var comGroup = new THREE.Group();
+var comDiscMat = new THREE.MeshBasicMaterial({ color: 0x3fb950, transparent: true, opacity: 0.85, depthTest: false });
+var comLineMat = new THREE.LineBasicMaterial({ color: 0x3fb950, transparent: true, opacity: 0.85, depthTest: false });
+var comDisc = new THREE.Mesh(new THREE.CircleGeometry(0.09, 24), comDiscMat);
+comDisc.rotation.x = -Math.PI / 2; comDisc.renderOrder = 12;
+var comLineGeo = new THREE.BufferGeometry();
+comLineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+var comLine = new THREE.Line(comLineGeo, comLineMat);
+comLine.renderOrder = 12; comLine.frustumCulled = false;
+comGroup.add(comDisc); comGroup.add(comLine);
+comGroup.visible = false;
+scene.add(comGroup);
+var comBonesCache = { model: null, bones: [], feet: [] };
+function updateCOM() {
+  if (!view.com || !ctx.model) { comGroup.visible = false; return; }
+  if (comBonesCache.model !== ctx.model) {
+    var bones = [], feet = [];
+    ctx.model.traverse(function (o) {
+      if (!o.isBone) return;
+      bones.push(o);
+      var role = window.RigCore ? RigCore.classify(o.name) : '';
+      if (/Foot$|Toes$/.test(role) || role === 'leftFoot' || role === 'rightFoot') feet.push(o);
+    });
+    comBonesCache = { model: ctx.model, bones: bones, feet: feet };
+  }
+  if (!comBonesCache.bones.length) { comGroup.visible = false; return; }
+  var p = new THREE.Vector3(), com = new THREE.Vector3();
+  comBonesCache.bones.forEach(function (b) { b.getWorldPosition(p); com.add(p); });
+  com.multiplyScalar(1 / comBonesCache.bones.length);
+  var minx = Infinity, maxx = -Infinity, minz = Infinity, maxz = -Infinity;
+  if (comBonesCache.feet.length) {
+    comBonesCache.feet.forEach(function (b) {
+      b.getWorldPosition(p);
+      minx = Math.min(minx, p.x); maxx = Math.max(maxx, p.x);
+      minz = Math.min(minz, p.z); maxz = Math.max(maxz, p.z);
+    });
+  } else {
+    var bb = boxOf(ctx.model); minx = bb.min.x; maxx = bb.max.x; minz = bb.min.z; maxz = bb.max.z;
+  }
+  var inside = com.x >= minx - 0.05 && com.x <= maxx + 0.05 && com.z >= minz - 0.05 && com.z <= maxz + 0.05;
+  var col = inside ? 0x3fb950 : 0xf85149;
+  comDiscMat.color.setHex(col); comLineMat.color.setHex(col);
+  comDisc.position.set(com.x, 0.02, com.z);
+  var lp = comLineGeo.attributes.position.array;
+  lp[0] = com.x; lp[1] = com.y; lp[2] = com.z; lp[3] = com.x; lp[4] = 0.02; lp[5] = com.z;
+  comLineGeo.attributes.position.needsUpdate = true;
+  comGroup.visible = true;
+  view._com = { x: com.x, y: com.y, z: com.z, balanced: inside };
+}
+function saveSlot(i) {
+  view.slots[i] = { pos: camera.position.clone(), tgt: controls.target.clone(), fov: camera.fov };
+  labToast('Camera ' + (i + 1) + ' saved');
+}
+function recallSlot(i) {
+  var s = view.slots[i];
+  if (!s) { labToast('Camera ' + (i + 1) + ' empty — arm Save, then tap a slot'); return; }
+  camera.position.copy(s.pos); controls.target.copy(s.tgt);
+  camera.fov = s.fov; camera.updateProjectionMatrix();
+  controls.update();
+}
+function buildViewUI() {
+  if (!viewEl) return;
+  viewEl.innerHTML = '';
+  var ui = Lab.ui;
+  ui.note(viewEl, 'View — bookmarks: tap slot to recall, keys 1/2/3 (Shift = save)');
+  Lab.ui.slider(viewEl, 'Focal / FOV', 30, 90, 1, camera.fov, function (v) {
+    camera.fov = v; camera.updateProjectionMatrix();
+  });
+  var r1 = ui.row(viewEl);
+  function tog(label, key, fn) {
+    var b = ui.button(r1, label + ': off', function (on, btn) {
+      view[key] = on; fn(on);
+      btn.textContent = label + (on ? ': on' : ': off');
+    }, true);
+    b.setAttribute('aria-pressed', String(!!view[key]));
+    if (view[key]) b.textContent = label + ': on';
+    return b;
+  }
+  tog('Grid', 'gridOn', function (on) { grid.visible = on; });
+  tog('Wireframe', 'wire', function (on) { applyWire(on); });
+  tog('X-ray', 'xray', function (on) { applyXray(on); });
+  tog('Clay', 'clay', function (on) { applyClay(on); });
+  tog('COM marker', 'com', function () {});
+  var r2 = ui.row(viewEl);
+  var sm = ui.button(r2, 'Save cam: off', function (on, b) {
+    view.saveMode = on; b.textContent = on ? 'Save cam: ON — tap a slot' : 'Save cam: off';
+  }, true);
+  sm.setAttribute('aria-pressed', 'false');
+  [0, 1, 2].forEach(function (i) {
+    ui.button(r2, 'Cam ' + (i + 1), function () {
+      if (view.saveMode) { saveSlot(i); view.saveMode = false; sm.setAttribute('aria-pressed', 'false'); sm.textContent = 'Save cam: off'; }
+      else recallSlot(i);
+    });
+  });
+}
+function resetView() {
+  restoreViewMaterials();
+  view.wire = view.xray = view.clay = view.com = false;
+  view.gridOn = true; grid.visible = true;
+  view.saveMode = false;
+  camera.fov = 45; camera.updateProjectionMatrix();
+  comGroup.visible = false;
+  buildViewUI();
+}
+window.addEventListener('keydown', function (e) {
+  if (!panel.classList.contains('is-active') || !activeLabName) return;
+  var tag = document.activeElement && document.activeElement.tagName;
+  if (/INPUT|TEXTAREA|SELECT/.test(tag || '')) return;
+  var i = ['1', '2', '3'].indexOf(e.key);
+  if (i < 0) return;
+  if (e.shiftKey) saveSlot(i); else recallSlot(i);
+});
+
 /* ---------- lab switching ---------- */
 var pickerEl = document.getElementById('labPicker');
 var activeEl = document.getElementById('labActive');
@@ -329,6 +606,7 @@ var activeLab = null, activeLabName = null;
 function exitLab() {
   if (activeLab && activeLab.exit) { try { activeLab.exit(ctx); } catch (e) {} }
   activeLab = null; activeLabName = null;
+  resetView();
   restoreModel();
   if (ctx.model) ctx.model.visible = true;
   controls.enabled = true;
@@ -358,6 +636,16 @@ function enterLab(name) {
     try { lab.enter(ctx); } catch (e) { labToast('Lab failed to start'); }
     fitLab();
   }
+  if (name === 'menusv6') {
+    /* CHAIN: the world is not an empty stage. If the menu/Models screen
+     * picked a character, that character's file is loaded into THIS
+     * lab scene before the world opens, so the D-pad moves that
+     * character, not only a gold capsule. Without a pick, the world
+     * still opens with its capsule figures. */
+    var chainName = window.PhysiqueLabChain ? window.PhysiqueLabChain.getCharacter() : null;
+    var chainEntry = chainName ? window.PhysiqueLabChain.entryFor(chainName) : null;
+    if (chainEntry && (!ctx.modelEntry || ctx.modelEntry !== chainEntry)) { ensureModel(chainEntry, go); return; }
+  }
   if (MODEL_LABS[name] && !ctx.model && MODELS.length) ensureModel(MODELS[0], go);
   else go();
 }
@@ -369,15 +657,40 @@ if (document.getElementById('labBack')) {
 function buildPicker() {
   if (!pickerEl) return;
   pickerEl.innerHTML = '';
+  var added = 0;
   Lab.order.forEach(function (name) {
-    if (!Lab.labs[name]) return; // script failed to load: skip quietly
+    if (!Lab.labs[name]) return; // script not loaded yet: skip, refreshPicker re-runs after lazy load
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'btn lab-pick';
     b.textContent = Lab.titles[name] || name;
     b.addEventListener('click', function () { enterLab(name); });
     pickerEl.appendChild(b);
+    added++;
   });
+  if (!added) {
+    /* CHAIN 2026-11-03: never a silent empty list. Before this fix
+     * buildPicker ran once at boot, before any lazy lab script registered,
+     * and nothing ever re-ran it — so the Lab picker stayed empty forever
+     * even after v5/v6 loaded. The note below is the readable fallback;
+     * refreshPicker (called after every lazy Lab load) is the real fix. */
+    var note = document.createElement('div');
+    note.className = 'lab-picker-empty';
+    note.textContent = 'Labs are still loading. If this stays, tap Retry.';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn lab-pick-retry';
+    retry.textContent = 'Retry loading labs';
+    retry.addEventListener('click', function () {
+      if (window.PerfLoad && window.PerfLoad.loadGroup) {
+        window.PerfLoad.loadGroup('lab-menus');
+        window.PerfLoad.loadGroup('physics');
+        setTimeout(buildPicker, 500);
+      } else { buildPicker(); }
+    });
+    pickerEl.appendChild(note);
+    pickerEl.appendChild(retry);
+  }
 }
 function markModelChips() {
   if (!modelListEl) return;
@@ -412,11 +725,45 @@ function buildModelChips() {
 function selectModel(i) {
   var entry = MODELS[i];
   if (!entry || ctx.modelEntry === entry) return;
+  if (window.PhysiqueLabChain) window.PhysiqueLabChain.setCharacter(entry.name);
   var labName = activeLabName;
   exitLab();
   ensureModel(entry, function () { if (labName) enterLab(labName); });
   markModelChips();
 }
+
+/* ---------- in-world character switch (REAL-SYSTEMS 2026-11-03) ----------
+ * Loads a neighbour's served file into THIS Lab scene on demand
+ * and swaps the controlled body, without reframing the camera
+ * and without moving the player (the v6 update loop snaps the
+ * new body to the player position each frame). A name with no
+ * served file, or a file that fails to load, reports plainly
+ * and leaves the current body untouched — never a capsule
+ * pretending to be that character. cb(res) always runs. */
+function switchCharacter(name, cb) {
+  function done(res) { if (cb) cb(res); }
+  var entry = window.PhysiqueLabChain ? window.PhysiqueLabChain.entryFor(name) : null;
+  if (!entry) { done({ ok: false, reason: 'unknown-character', name: name }); return; }
+  var file = window.PhysiqueLabChain ? window.PhysiqueLabChain.fileFor(name) : null;
+  if (!file) {
+    done({ ok: false, reason: 'no-served-file', name: name,
+           message: 'No served file for ' + name + ' — load from device' });
+    return;
+  }
+  loadModel(entry, function (obj) {
+    if (!obj) { done({ ok: false, reason: 'load-failed', name: name, file: file }); return; }
+    if (ctx.model) scene.remove(ctx.model);
+    ctx.model = obj;
+    ctx.modelEntry = entry;
+    loadProfileFor(entry);
+    restoreModel();
+    scene.add(obj);
+    markModelChips();
+    if (window.PhysiqueLabChain) window.PhysiqueLabChain.setCharacter(name);
+    done({ ok: true, name: name, file: file });
+  });
+}
+Lab.switchCharacter = switchCharacter;
 
 /* ---------- pointer routing ----------
  * Capture-phase on the wrap div so we can stopPropagation() before
@@ -465,13 +812,20 @@ function animate() {
   if (!isActive()) return;
   var dt = Math.min(clock.getDelta(), 0.05);
   if (activeLab && activeLab.update) { try { activeLab.update(dt); } catch (e) {} }
+  updateCOM();
   controls.update();
   renderer.render(scene, camera);
 }
 
+/* CHAIN 2026-11-03: the picker must be rebuildable after lazy
+ * registration. PerfLoad calls this after lab-menus/physics finish loading,
+ * and the main menu calls it before entering the world. */
+Lab.refreshPicker = buildPicker;
+window.__labPickerRefresh = buildPicker;
 function initLabUI() {
   buildPicker();
   buildModelChips();
+  buildViewUI();
   ctx.setHint('Pick a model, then a lab to begin.');
 }
 /* lab-*.js register after this script; wait for parse completion so the
@@ -492,7 +846,27 @@ window.__labTest = {
   modelCount: function () { return MODELS.length; },
   active: function () { return activeLabName; },
   state: function (n) { var l = Lab.labs[n || activeLabName]; return l && l._state ? l._state() : null; },
+  refreshPicker: buildPicker,
   selectModel: function (i) { selectModel(i); },
-  model: function () { return ctx.modelEntry && ctx.modelEntry.name; }
+  model: function () { return ctx.modelEntry && ctx.modelEntry.name; },
+  modelFile: function () { return ctx.modelEntry ? window.PhysiqueLabChain.fileFor(ctx.modelEntry.name) : null; },
+  switchCharacter: switchCharacter,
+  servedFileFor: function (name) { return window.PhysiqueLabChain.fileFor(name); },
+  view: function () {
+    return { fov: camera.fov, grid: grid.visible, wire: view.wire, xray: view.xray, clay: view.clay,
+      com: view.com, comState: view._com || null, slots: view.slots.map(function (s) { return !!s; }) };
+  },
+  viewSet: function (patch) {
+    if (!patch) return;
+    if (patch.fov) { camera.fov = patch.fov; camera.updateProjectionMatrix(); }
+    if (patch.grid !== undefined) { view.gridOn = patch.grid; grid.visible = patch.grid; }
+    if (patch.wire !== undefined) { view.wire = patch.wire; applyWire(patch.wire); }
+    if (patch.xray !== undefined) { view.xray = patch.xray; applyXray(patch.xray); }
+    if (patch.clay !== undefined) { view.clay = patch.clay; applyClay(patch.clay); }
+    if (patch.com !== undefined) { view.com = patch.com; updateCOM(); }
+    if (patch.saveSlot !== undefined) saveSlot(patch.saveSlot);
+    if (patch.recallSlot !== undefined) recallSlot(patch.recallSlot);
+  }
 };
 })();
+

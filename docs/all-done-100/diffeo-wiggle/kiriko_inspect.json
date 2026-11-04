@@ -1,0 +1,301 @@
+{
+  "file": "/home/hatch/workspace/real-model-demo-v2/_kiriko/Kiriko blacked/Kiriko Blacked.blend",
+  "blender": [
+    5,
+    2,
+    0
+  ],
+  "objects_by_type": {
+    "MESH": {
+      "count": 154,
+      "names": [
+        "Genesis 8 Female Eyelashes Mesh",
+        "GZM_Foot",
+        "GZM_Gaze",
+        "GZM_Knuckle",
+        "GZM_MJaw",
+        "GZM_MTongue",
+        "GZM_Pectoral",
+        "Kiriko Eyebrowns Mesh",
+        "Kiriko Hair Mesh",
+        "Kiriko Mesh",
+        "Mask",
+        "PS Panty Mesh",
+        "WGT-rig_chest",
+        "WGT-rig_f_index.01.L",
+        "WGT-rig_f_index.01.L.001",
+        "WGT-rig_f_index.01.R",
+        "WGT-rig_f_index.01.R.001",
+        "WGT-rig_f_index.01_ik.L",
+        "WGT-rig_f_index.01_ik.R",
+        "WGT-rig_f_index.01_master.L",
+        "WGT-rig_f_index.01_master.R",
+        "WGT-rig_f_index.02.L",
+        "WGT-rig_f_index.02.R",
+        "WGT-rig_f_index.03.L",
+        "WGT-rig_f_index.03.R"
+      ]
+    },
+    "EMPTY": {
+      "count": 4,
+      "names": [
+        "GZM_Ball",
+        "GZM_Circle",
+        "GZM_Cone",
+        "GZM_Cube"
+      ]
+    },
+    "ARMATURE": {
+      "count": 2,
+      "names": [
+        "Kiriko",
+        "Kiriko_RIGIFY"
+      ]
+    }
+  },
+  "armatures": [
+    {
+      "name": "Kiriko",
+      "bones": 246,
+      "sample_bones": [
+        "hip",
+        "pelvis",
+        "lThighBend",
+        "lThighTwist",
+        "lShin",
+        "lFoot",
+        "lMetatarsals",
+        "lToe",
+        "lSmallToe4",
+        "lSmallToe4_2",
+        "lSmallToe3",
+        "lSmallToe3_2",
+        "lSmallToe2",
+        "lSmallToe2_2",
+        "lSmallToe1",
+        "lSmallToe1_2",
+        "lBigToe",
+        "lBigToe_2",
+        "rThighBend",
+        "rThighTwist"
+      ]
+    },
+    {
+      "name": "Kiriko_RIGIFY",
+      "bones": 624,
+      "sample_bones": [
+        "root",
+        "DEF-spine",
+        "DEF-spine.001",
+        "DEF-spine.002",
+        "DEF-spine.003",
+        "DEF-spine.004",
+        "DEF-spine.005",
+        "DEF-spine.006",
+        "DEF-spine.007",
+        "upperTeeth",
+        "lowerJaw(drv)",
+        "upperFaceRig",
+        "rBrowInner(drv)",
+        "rBrowMid(drv)",
+        "rBrowOuter(drv)",
+        "lBrowInner(drv)",
+        "lBrowMid(drv)",
+        "lBrowOuter(drv)",
+        "CenterBrow(drv)",
+        "MidNoseBridge(drv)"
+      ]
+    }
+  ],
+  "meshes_top": [
+    {
+      "name": "Kiriko FInal Hair_217516",
+      "verts": 217516,
+      "polys": 153025,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Genesis8Female",
+      "verts": 20516,
+      "polys": 20330,
+      "shapekey_count": 415,
+      "shapekey_sample": [
+        "Basis",
+        "PHMBrowCompression_HD_div2",
+        "ePHMCheekCreaseL",
+        "ePHMCheekCreaseR",
+        "PHMCheeksDimpleCreaseL_HD_div2",
+        "PHMCheeksDimpleCreaseR_HD_div2",
+        "PHMNoseCompression_HD_div2",
+        "eJCMAfraid_HD_div2",
+        "eJCMAngry_HD_div2",
+        "eJCMFlirting_HD_div2",
+        "eJCMFrown_HD_div2",
+        "eJCMShock_HD_div2",
+        "eJCMSmileFullFace_HD_div2",
+        "eJCMSmileOpenFullFace_HD_div2",
+        "eJCMSurprise_HD_div2",
+        "pJCMFlexBiceps_L",
+        "pJCMFlexBiceps_R",
+        "pJCMFlexCalf_L",
+        "pJCMFlexCalf_R",
+        "pJCMFlexCollarUpperBack_L"
+      ],
+      "uv_layers": 3,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Kiriko Eyebrowns_18680",
+      "verts": 18680,
+      "polys": 8406,
+      "shapekey_count": 12,
+      "shapekey_sample": [
+        "Basis",
+        "PHMBrowCompression_HD_div2",
+        "PHMNoseCompression_HD_div2",
+        "eJCMAfraid_HD_div2",
+        "eJCMAngry_HD_div2",
+        "eJCMFlirting_HD_div2",
+        "eJCMFrown_HD_div2",
+        "eJCMShock_HD_div2",
+        "eJCMSmileFullFace_HD_div2",
+        "eJCMSmileOpenFullFace_HD_div2",
+        "eJCMSurprise_HD_div2",
+        "Onlyasss 1-0xa6982ef"
+      ],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Mask-3",
+      "verts": 1017,
+      "polys": 1646,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "PS Panty_596",
+      "verts": 596,
+      "polys": 605,
+      "shapekey_count": 268,
+      "shapekey_sample": [
+        "Basis",
+        "pJCMFlexGluteClench_L",
+        "pJCMFlexGluteClench_R",
+        "pJCMAbdomen2Fwd_40",
+        "pJCMAbdomen2Side_24_L",
+        "pJCMAbdomen2Side_24_R",
+        "pJCMAbdomenFwd_35",
+        "pJCMChestSide_24_L",
+        "pJCMChestSide_24_R",
+        "pJCMPelvisFwd_25",
+        "pJCMThighBack_35_L",
+        "pJCMThighBack_35_R",
+        "pJCMThighFwd_115_L",
+        "pJCMThighFwd_115_R",
+        "pJCMThighFwd_57_L",
+        "pJCMThighFwd_57_R",
+        "pJCMThighSide_85_L",
+        "pJCMThighSide_85_R",
+        "APR_AnusSpread01_Left",
+        "APR_AnusSpread01_Right"
+      ],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "Genesis8FemaleEyelashes",
+      "verts": 464,
+      "polys": 352,
+      "shapekey_count": 12,
+      "shapekey_sample": [
+        "Basis",
+        "PHMBrowCompression_HD_div2",
+        "PHMNoseCompression_HD_div2",
+        "eJCMAfraid_HD_div2",
+        "eJCMAngry_HD_div2",
+        "eJCMFlirting_HD_div2",
+        "eJCMFrown_HD_div2",
+        "eJCMShock_HD_div2",
+        "eJCMSmileFullFace_HD_div2",
+        "eJCMSmileOpenFullFace_HD_div2",
+        "eJCMSurprise_HD_div2",
+        "Onlyasss 1-0xa6982ef"
+      ],
+      "uv_layers": 1,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "WGT-rig_foot_heel_ik",
+      "verts": 52,
+      "polys": 0,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 0,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "WGT-rig_foot_spin_ik",
+      "verts": 52,
+      "polys": 0,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 0,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "WGT-rig_f_index.01_ik",
+      "verts": 48,
+      "polys": 0,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 0,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "WGT-rig_f_middle.01_ik",
+      "verts": 48,
+      "polys": 0,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 0,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "WGT-rig_f_pinky.01_ik",
+      "verts": 48,
+      "polys": 0,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 0,
+      "vertex_groups_on_users": null
+    },
+    {
+      "name": "WGT-rig_f_ring.01_ik",
+      "verts": 48,
+      "polys": 0,
+      "shapekey_count": 0,
+      "shapekey_sample": [],
+      "uv_layers": 0,
+      "vertex_groups_on_users": null
+    }
+  ],
+  "mesh_count": 92,
+  "largest_mesh_object": "Kiriko Hair Mesh",
+  "largest_mesh_vertex_groups": 16,
+  "largest_mesh_modifiers": [
+    [
+      "ARMATURE",
+      "Armature SkinBinding"
+    ]
+  ],
+  "actions": [],
+  "materials": 32,
+  "images": 74,
+  "drivers_count": 1371
+}

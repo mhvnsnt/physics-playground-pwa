@@ -39,3 +39,14 @@ tooling vendored). License files verified in each upstream repo at pull time
 - Files: vendor/three/three.min.js (UMD build), examples/js UMD loaders FBXLoader.js + GLTFLoader.js, examples/js/controls/OrbitControls.js, LICENSE (MIT).
 - Why r147: last era shipping global-THREE UMD scripts (no ES-module build step, works from file:// and plain static hosting). FBXLoader needs the fflate global.
 - Note: fflate@0.8.2 UMD (vendor/three/fflate.min.js, MIT, https://github.com/101arrowz/fflate) — required by FBXLoader for compressed binary FBX.
+
+## meshoptimizer — MeshoptDecoder (EXT_meshopt_compression)
+- Source: https://github.com/zeux/meshoptimizer (npm package meshoptimizer v1.3.0)
+- License: MIT — see upstream LICENSE.md
+- File: `three/meshopt_decoder.mjs` — ES-module decoder (Wasm embedded as base64).
+  A module script in index.html assigns it to `window.MeshoptDecoder`;
+  lab/lab.js and model-viewer.js pass it to `GLTFLoader.setMeshoptDecoder`.
+- Used for: decoding meshopt-compressed character GLBs (Pond; Megami packed
+  with gltfpack). Without it those files fail with "setMeshoptDecoder must be
+  called before loading compressed files".
+- RGBELoader.js: examples/js UMD loader from the same r147 release — Radiance .hdr (HDRI) loading for the Props & Scenes lab scenes.

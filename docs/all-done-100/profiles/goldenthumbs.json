@@ -1,0 +1,74 @@
+{
+  "animation": {
+    "real_clips": 0,
+    "source_basis": "Landed animation-and-rigging research, 2026-11-03: Mixamo is generic humanoid motion, retargeting always required; SmutBase is not a verified multi-clip animation library.",
+    "workflow": "Generic motion (Mixamo, free) retargeted to this Rigify rig; each interaction stored as a named loopable clip with pace / intensity / expression parameters. Retargeted clips must be labelled retargeted, never presented as embedded original clips. DEF-only export for the phone build."
+  },
+  "character": "GoldenThumbs",
+  "jiggle": {
+    "damping": 1.4,
+    "gravity": -9.8,
+    "note": "Served-lab defaults, reused from the live Lae'zel draft profile — not a new guess. Tune only after Jay's preview.",
+    "stiffness": 60
+  },
+  "jiggle_chains_in_rig": {
+    "breast": [
+      "DEF-breast.L",
+      "DEF-breast.R"
+    ],
+    "butt": [
+      "DEF-pelvis.L",
+      "DEF-pelvis.R"
+    ],
+    "note": "Only chains whose DEF groups are actually non-empty in the canonical 93/160 rig. No finger/face chains: those groups are empty on this base mesh.",
+    "spine": [
+      "DEF-spine",
+      "DEF-spine.002",
+      "DEF-spine.003",
+      "DEF-spine.004",
+      "DEF-spine.006"
+    ],
+    "thigh": [
+      "DEF-thigh.L",
+      "DEF-thigh.R"
+    ]
+  },
+  "render": "Clay only — base mesh, 0 materials, no textures.",
+  "schema": "physique-lab.profile/1",
+  "served_entry": "NOT in live content/models-data.js — local/device-only model. A Pages link alone will not load it.",
+  "softbody": {
+    "damping": 0.12,
+    "note": "Served-lab XPBD defaults, reused from the live Lae'zel draft profile.",
+    "pressure": 0.8,
+    "xpbd_stiffness": 12
+  },
+  "source_rig": {
+    "bones": 706,
+    "counting_rule": "DEF group counts iff >= 1 vertex has normalised weight > 0.01",
+    "def_groups": 160,
+    "def_groups_counted": 93,
+    "file": "rigify-finish/golden-thumbs-rigify-finished2.blend (canonical finished lane, tools/blender5/rigify_finish.py)",
+    "phone_glb": "golden-thumbs-rigify-finished.glb, 409612 bytes, LOCAL ONLY, not in the repo",
+    "pose_test": "8/8 (canonical lane)",
+    "verts_weighted": "1220/1220"
+  },
+  "status": "LIVE DEFAULT (staging payload for parent's single push — NOT yet in repo HEAD; see profiles-live-defaults.md)",
+  "live_default": {
+    "jiggle": {
+      "stiffness": 60,
+      "damping": 1.4,
+      "gravity": -9.8
+    },
+    "softbody": {
+      "xpbd_stiffness": 12,
+      "damping": 0.12,
+      "pressure": 0.8
+    },
+    "source": "Draft profiles verified 2026-11-03, values unchanged from draft; only status changed from DRAFT ONLY to LIVE DEFAULT.",
+    "staging_date": "2026-11-03",
+    "previous_head_state": "Lae'zel: content/profiles/laezel.json DRAFT, models-data.js profile:null (SHA b9a52518c3b352ac9a410a9458412bc0ced8ddc2). GoldenThumbs/Kiriko: NO served profile file at HEAD, NO served model entry in models-data.js."
+  },
+  "served_profile_file": "content/profiles/goldenthumbs.json (new file on parent push)",
+  "served_entry_patch": null,
+  "model_entry_note": "No models-data.js entry is created by this payload: GoldenThumbs has no served model entry at HEAD and its phone GLB (409,612 bytes) is local-only. Adding a model entry is separate work and is NOT claimed here."
+}

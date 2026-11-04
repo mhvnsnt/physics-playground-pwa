@@ -1,0 +1,17 @@
+{
+  "widget": "W_HUD_LifeSim",
+  "screen": "S09 Life-sim",
+  "lyra_status": "OURS, on Lyra UIExtension pattern",
+  "type": "HUD",
+  "buttons": [
+    "Pause",
+    "Wheel",
+    "Joystick",
+    "Use Smart Object (context label)",
+    "Dialogue (Yarn Spinner)"
+  ],
+  "layout_mobile": "Needs, schedule block, Smart Object prompt when near, dialogue button.",
+  "returns_to": "S10 on Pause; S12 on day summary",
+  "notes": "Yarn Spinner only, not Ink.",
+  "status": "SPEC ONLY - not a .uasset, create in Unreal Editor (CommonUI Activatable Widget) from this spec"
+}

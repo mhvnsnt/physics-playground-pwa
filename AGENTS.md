@@ -10,6 +10,11 @@ Add an entry whenever you work something out worth keeping, for example:
 
 It starts empty and is meant to grow slowly. Don't pad it; a short, accurate file beats a long, stale one.
 
+## Asset docs (2026-11-04)
+
+- **How a model gets from source to served:** [`ASSET-PIPELINE.md`](ASSET-PIPELINE.md). Covers the source `.blend` as ground truth, Blender versions, glTF export, the skeleton rule, served vs device-only, sw.js cache bumps, and what ships in the public dist.
+- **Every model the app references, and its state:** [`docs/MODEL-STATUS.md`](docs/MODEL-STATUS.md). Update it in the same commit as any change to `content/models.json`, the menu favorites, or a file under `examples/`.
+
 ## Mocap animation library + archive rule (2026-11-04, Jay)
 
 - **Every video Jay sends gets mocap, organized into animations that attach to models.** Track body, face, eyes, lips, hands, and body parameters; convert tracking into an organized animation library (per video, per model mapping, quality flags, improvement flags), view and test the animations ON the models, and improve the mocap where a test shows it is weak. Nothing counts as an animation until it is seen moving on a model.

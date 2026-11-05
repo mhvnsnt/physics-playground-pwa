@@ -15,7 +15,7 @@
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var STEPS = [
     { id: 'boot', title: '0 · Boot', body: 'Physique Lab — Tap to start. One boot screen only.' },
-    { id: 'menu', title: '1 · Main Menu (live)', body: 'Your last character idles live here: breath, blink, gaze, sway. Play · Character Select · Studio/Maker · Settings · Save/Load.' },
+    { id: 'menu', title: '1 · Main Menu (live)', body: 'Live World v6 is playing behind the left glass rail (Invisible God). Real character clips cycle every 3–15s — not these meters. Play · Character Select · Studio/Maker · Settings · Save/Load.' },
     { id: 'select', title: '2 · Character Select', body: 'Favorites first: Adri, original Kiriko, Qhala, Daldri, Conduit, Melanie Hazelton, Jessy 2.0, Kasumi, Chun-li Summer. Live minis where a GLB is loaded; portrait fallback only where it is not; “?” + not playable where no file is on disk.' },
     { id: 'loading', title: '3 · Play → Loading', body: 'Lyra rule, plain: character + profile + physics defaults load first. Play never starts on a half-loaded model. A missing file stays “not playable” — play does not crash.' },
     { id: 'tutorial', title: '4 · Tutorial Sandbox', body: 'Small closed space, one character, five tiny steps below. Skip is always offered; skipping never blocks free play.' },
@@ -37,7 +37,7 @@
       var goal = t === TUTORIAL.length || done.goal;
       el.innerHTML =
         '<p><strong>Our start, in order.</strong> Lyra starts with a menu, then a mode, then a wait, then Manny/Quinn spawns with a weapon — no character select, no maker. We keep Lyra’s loading rule and add what Lyra lacks: pick a girl first, watch her live on the menu, then walk into a tutorial sandbox with her.</p>' +
-        '<p><em>Live idle meter (ticks while this panel is open — the menu is never a still picture):</em> <span id="gs-breath">Breath 14/min</span> · <span id="gs-blink">Blink: open</span> · <span id="gs-gaze">Gaze: at you</span></p>' +
+        '<p><em>Life comes from the live town + real GLB clips in Live World v6</em> (featured character swaps every 3–15 seconds). These meters are status only, not fake breathing-as-life.</p>' +
         '<p><em>Live model note:</em> the live 3D model itself lives in the main viewer above. If no model is loaded, load a GLB from this device in the Models tab — this panel will not draw a fake figure for a girl with no file.</p>' +
         STEPS.map(function (s, i) {
           return '<section class="menu-panel"><h3>' + s.title + '</h3><p>' + s.body + '</p>' +
@@ -59,9 +59,11 @@
       timer = setInterval(function () {
         if (!document.body.contains(el)) { clearInterval(timer); return; }
         var s = (Date.now() - start) / 1000;
-        if (breathEl) breathEl.textContent = 'Breath ' + (14 + Math.round(4 * (0.5 + 0.5 * Math.sin(s * 2 * Math.PI * 16 / 60)))) + '/min';
-        if (blinkEl) blinkEl.textContent = 'Blink: ' + ((s % 4) < 0.15 ? 'closed' : 'open');
-        if (gazeEl) gazeEl.textContent = 'Gaze: ' + (Math.floor(s / 3) % 2 ? 'away' : 'at you');
+        /* Real life is the v6 featured GLB cycle — do not present
+         * these as the character living. Keep labels static if present. */
+        if (breathEl) breathEl.textContent = 'Life: Live World v6 featured clip';
+        if (blinkEl) blinkEl.textContent = 'Open Live World for real motion';
+        if (gazeEl) gazeEl.textContent = 'Default camera: Invisible God';
       }, 200);
       el.querySelectorAll('[data-tut]').forEach(function (cb) {
         cb.onchange = function () { done.tutorial[cb.getAttribute('data-tut')] = cb.checked; save(SAVE_KEY, done); render(); };

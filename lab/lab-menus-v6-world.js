@@ -39,7 +39,7 @@
  * - Kept from v5: one active glass window at a time (Lyra Common
  *   UI stack rule, rebuilt in our own code), glass recipe
  *   blur 16px saturate 160%, 48px touch targets, 8px gaps,
- *   86%x78% windows, GTA camera bounce 900ms easeInOutCubic in
+ *   left glass rail (~260–320px / ~22–28% width), GTA camera bounce 900ms easeInOutCubic in
  *   the SAME world (no reload, no black flash), Invisible God
  *   distinct from first-person, VR future lane only and never
  *   faked, bright lighting, debug in ONE collapsed section
@@ -124,9 +124,44 @@
     return WORLD_LOTS[0];
   }
   var FAVORITES = [
-    'Adri', 'Kiriko', 'Qhala', 'Daldri', 'Conduit',
-    'Melanie Hazelton', 'Jessy 2.0', 'Kasumi', 'Chun-li Summer', "Lae'zel"
+    'Qhala', 'Adri', 'Kiriko', 'Pond', 'Daldri', 'Conduit',
+    'Kasumi', 'Chun-li Summer', 'Jessy 2.0', 'Scarlett', 'Madelyn',
+    'Melanie Hazelton', 'Astra', "Lae'zel", 'Megami', 'Menajerii',
+    'Chatur', 'Essi', 'Poppy', 'Orn', 'BioFemale', 'Succubus',
+    'Rahkasa', 'MrSmith', 'KirillVolkov', 'Wolf werewolf', 'Build-A-Bod Female'
   ];
+  /* Featured living lobby: cycle real on-disk GLBs with a real moving
+   * clip. Preferred order from Jay 2026-11-05. Load/unload one at a
+   * time (Adri alone is ~81 MB). Distant NPCs stay capsule figures. */
+  var LIFE_ROSTER = [
+    { name: 'Qhala', file: 'examples/qhala/Qhala_complete.glb', clip: 'QHala_AUTHORED_LIFE_v01' },
+    { name: 'Adri', file: 'examples/adri/Adri.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Kiriko', file: 'examples/kiriko/Kiriko_full.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Pond', file: 'examples/pond/Pond.glb', clip: 'PondStep' },
+    { name: 'Daldri', file: 'examples/daldri/Daldri.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Conduit', file: 'examples/conduit/Conduit.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Kasumi', file: 'examples/kasumi/Kasumi.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Chun-li Summer', file: 'examples/chunli-summer/ChunliSummer.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Jessy 2.0', file: 'examples/jessy/jessy_phone.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Scarlett', file: 'examples/scarlett/Scarlett.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Megami', file: 'examples/megami/Megami.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Menajerii', file: 'examples/menajerii/Menajerii.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Chatur', file: 'examples/chatur/Chatur.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Essi', file: 'examples/essi/Essi.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Poppy', file: 'examples/poppy/Poppy.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Orn', file: 'examples/orn/Orn.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'BioFemale', file: 'examples/biofemale/BioFemale.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Succubus', file: 'examples/succubus/Succubus.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Rahkasa', file: 'examples/rahkasa/Rahkasa.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'MrSmith', file: 'examples/mrsmith/MrSmith.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'KirillVolkov', file: 'examples/kirillvolkov/KirillVolkov.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Wolf werewolf', file: 'examples/wolf-werewolf/wolf_werewolf_phone.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Melanie Hazelton', file: 'examples/melanie/Melanie.glb', clip: 'LBF RIGAction' },
+    { name: 'Astra', file: 'examples/astra/Astra.glb', clip: 'TOBI_u_1_2_WHtimed' },
+    { name: "Lae'zel", file: 'examples/laezel/laezel_real.glb', clip: 'BG3 Female Rig.001|Scene' },
+    { name: 'Build-A-Bod Female', file: 'examples/buildabod/buildabod_phone_clip.glb', clip: 'AUTHORED_step_sway_loop' }
+  ];
+  var LIFE_MIN_MS = 3000, LIFE_MAX_MS = 15000;
   /* Buildings block the player: centre + radius, in world units.
    * Pushing out (not walking through) is the honest version of
    * collision for a town this size; a full NavMesh is a later
@@ -216,6 +251,7 @@
     running: true, alwaysOn: true, worldId: 'physique-lab-world-1',
     clockMinutes: 9 * 60, selectedCharacter: null, cameraMode: 'invisibleGod',
     frameCount: 0, lastFrameAt: 0, stopped: false,
+    lifeCycle: { index: -1, currentName: null, currentFile: null, currentClip: null, nextAtMs: 0, loading: false, swaps: 0 },
     money: 120,
     needs: { energy: 80, hunger: 70, mood: 70, fun: 60, social: 50, comfort: 75 },
     relationships: {},
@@ -227,7 +263,9 @@
       { id: 'cafe-rest', name: 'Rest at the Cafe', detail: 'Go to the Cafe and rest', steps: ['cafe'], done: {}, complete: false }
     ],
     renderState: { state: 'loading', step: 1, steps: 3, error: null },
-    npcs: FAVORITES.map(function (name, i) {
+    /* Distant neighbours stay capsule stand-ins (prototype look).
+     * Featured living character is a real GLB from LIFE_ROSTER. */
+    npcs: FAVORITES.slice(0, 8).map(function (name, i) {
       var lotId = ['town-square', 'house-1', 'cafe', 'park'][i % 4];
       var lot = lotById(lotId);
       var nextLot = WORLD_LOTS[(i + 1) % WORLD_LOTS.length];
@@ -641,10 +679,11 @@
     shadow: '0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25)',
     hudHeightPx: 56, dockHeightPx: 64, paddingPx: 16, gapPx: 12,
     minTouchPx: 48, minGapPx: 8, titlePx: 20, bodyPx: 15, lineHeight: 1.5,
-    windowTransitionMs: 300, cameraFlyMs: 900, maxWidthPct: 86, maxHeightPct: 78
+    windowTransitionMs: 300, cameraFlyMs: 900, maxWidthPct: 26, maxHeightPct: 92,
+    railWidthPx: 292, railMinPx: 260, railMaxPx: 320
   };
   var WINDOW_RULE = {
-    neverFullscreen: true, singleActiveWindow: true,
+    neverFullscreen: true, singleActiveWindow: true, leftRail: true,
     maxWidthPct: GLASS.maxWidthPct, maxHeightPct: GLASS.maxHeightPct,
     minTouchPx: GLASS.minTouchPx, minGapPx: GLASS.minGapPx,
     paddingPx: GLASS.paddingPx, gapPx: GLASS.gapPx,
@@ -657,28 +696,30 @@
     return { width: Math.floor(viewW * WINDOW_RULE.maxWidthPct / 100), height: Math.floor(viewH * WINDOW_RULE.maxHeightPct / 100) };
   }
   var GLASS_CSS = [
-    '.v6-root{position:relative;width:100%;box-sizing:border-box}',
-    '.v6-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:56px;padding:8px 12px;box-sizing:border-box}',
-    '.v6-dock{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;min-height:64px;box-sizing:border-box}',
+    '.v6-root{position:relative;width:100%;height:100%;box-sizing:border-box;pointer-events:none}',
+    '.v6-root > *{pointer-events:auto}',
+    '.v6-hud{position:absolute;top:8px;left:calc(min(28vw,320px) + 20px);right:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:48px;padding:8px 12px;box-sizing:border-box;z-index:3}',
+    '.v6-dock{position:absolute;left:12px;bottom:8px;width:min(28vw,320px);max-width:320px;min-width:260px;display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding:8px;min-height:48px;box-sizing:border-box;z-index:4}',
     '.v6-glass{background:rgba(10,16,28,0.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.28);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25);color:#ffffff}',
     '@supports not (backdrop-filter:blur(1px)){.v6-glass{background:rgba(10,16,28,0.88)}}',
     '@media (prefers-reduced-transparency:reduce){.v6-glass{background:#141a26;backdrop-filter:none;-webkit-backdrop-filter:none}}',
-    '.v6-window{width:86%;max-width:86%;max-height:78%;margin:12px auto;overflow-y:auto;overflow-x:hidden;padding:16px;box-sizing:border-box}',
-    '.v6-window-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}',
-    '.v6-window-title{font-size:20px;font-weight:700;line-height:1.3;overflow-wrap:break-word}',
-    '.v6-window-body{display:grid;grid-template-columns:1fr;gap:12px}',
-    '@media (min-width:520px){.v6-window-body{grid-template-columns:1fr 1fr}}',
-    '.v6-card{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:12px;padding:12px;overflow-wrap:break-word;font-size:15px;line-height:1.5}',
-    '.v6-btn{min-width:48px;min-height:48px;padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.3;display:inline-flex;align-items:center;gap:8px}',
+    '.v6-window{position:absolute;top:8px;left:12px;bottom:72px;width:min(28vw,320px);max-width:320px;min-width:260px;max-height:none;margin:0;overflow-y:auto;overflow-x:hidden;padding:12px;box-sizing:border-box;z-index:5}',
+    '.v6-window-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}',
+    '.v6-window-title{font-size:18px;font-weight:700;line-height:1.3;overflow-wrap:break-word}',
+    '.v6-window-body{display:grid;grid-template-columns:1fr;gap:8px}',
+    '.v6-card{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:12px;padding:10px;overflow-wrap:break-word;font-size:14px;line-height:1.45}',
+    '.v6-btn{min-width:48px;min-height:48px;width:100%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.3;display:inline-flex;align-items:center;gap:8px;justify-content:flex-start;box-sizing:border-box}',
     '.v6-icon{width:24px;height:24px;flex:none}',
-    '.v6-textbox{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:10px 12px;color:#ffffff;font-size:15px;line-height:1.5;overflow-wrap:break-word;white-space:normal}',
-    '.v6-debug{margin-top:12px}.v6-debug summary{min-height:48px;display:flex;align-items:center}',
-    '.v6-minimap{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;box-sizing:border-box}',
-    '.v6-switchbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;box-sizing:border-box}',
+    '.v6-textbox{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:8px 10px;color:#ffffff;font-size:13px;line-height:1.4;overflow-wrap:break-word;white-space:normal}',
+    '.v6-debug{margin-top:8px}.v6-debug summary{min-height:48px;display:flex;align-items:center}',
+    '.v6-minimap{position:absolute;right:12px;bottom:12px;left:auto;max-width:42%;display:flex;flex-wrap:wrap;gap:8px;padding:8px;box-sizing:border-box;z-index:3}',
+    '.v6-switchbar{position:absolute;left:calc(min(28vw,320px) + 20px);right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;box-sizing:border-box;z-index:3}',
     '.v6-bar{height:12px;background:rgba(255,255,255,0.18);border-radius:6px;overflow:hidden}.v6-bar-fill{height:100%;background:#58d68d}',
-    '.v6-loading{background:#eef3f8;color:#101828;border-radius:12px;padding:16px;font-size:15px;line-height:1.5}',
-    '.v6-consent{background:rgba(255,220,120,0.18);border:1px solid rgba(255,220,120,0.5);border-radius:12px;padding:12px;font-size:15px}',
-    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}'
+    '.v6-loading{position:absolute;left:calc(min(28vw,320px) + 20px);top:72px;max-width:360px;background:#eef3f8;color:#101828;border-radius:12px;padding:12px;font-size:14px;line-height:1.45;z-index:2}',
+    '.v6-loading.is-ready{opacity:0;pointer-events:none;transition:opacity 300ms ease}',
+    '.v6-consent{background:rgba(255,220,120,0.18);border:1px solid rgba(255,220,120,0.5);border-radius:12px;padding:12px;font-size:14px}',
+    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}',
+    '.v6-life-label{font-size:13px;opacity:0.9}'
   ].join('\n');
 
   /* Window content, as plain data the DOM builder and the tests
@@ -758,13 +799,25 @@
     } else if (w.kind === 'about') {
       controls = [{ type: 'about', text: 'Physique Lab. Live World v6. Bright world, glass menus, one window at a time. Models load from your device only.' }];
     } else if (w.kind === 'buttons') {
-      var btns = (id === 'pause') ? ['Resume', 'Save game', 'Settings', 'Main Menu']
-        : (id === 'main') ? ['Play', 'Character Select', 'Town', 'Settings']
-        : (id === 'boot') ? ['Play', 'Continue', 'Settings']
-        : (id === 'emotes') ? ['Wave', 'Smile', 'Blink', 'Poke']
-        : (id === 'videosaver') ? ['Save video', 'Open folder']
-        : (id === 'demos') ? ['Run demo', 'Stop demo'] : ['Open'];
-      controls = btns.map(function (b) { return { type: 'button', label: b }; });
+      var btns;
+      if (id === 'boot' || id === 'main') {
+        var featured = (world.lifeCycle && world.lifeCycle.currentName) || (LIFE_ROSTER[0] && LIFE_ROSTER[0].name) || 'none';
+        controls = [
+          { type: 'life-status', text: 'Living in town: ' + featured + ' (real clip, swaps every 3 to 15 seconds). Camera: Invisible God.' },
+          { type: 'button', label: 'Continue as Invisible God', action: 'stay-god' },
+          { type: 'button', label: 'Choose a character', action: 'choose-character' },
+          { type: 'button', label: 'Start as this character', action: 'start-as-featured' },
+          { type: 'button', label: 'Create your own', action: 'create-own' },
+          { type: 'button', label: 'Studio', action: 'open-studio' },
+          { type: 'button', label: 'Settings / Save', action: 'open-settings' }
+        ];
+      } else {
+        btns = (id === 'pause') ? ['Resume', 'Save game', 'Settings', 'Main Menu']
+          : (id === 'emotes') ? ['Wave', 'Smile', 'Blink', 'Poke']
+          : (id === 'videosaver') ? ['Save video', 'Open folder']
+          : (id === 'demos') ? ['Run demo', 'Stop demo'] : ['Open'];
+        controls = btns.map(function (b) { return { type: 'button', label: b }; });
+      }
     } else {
       var items = w.items || [];
       controls = [{ type: 'search', placeholder: 'Search this list' }].concat(items.map(function (it) {
@@ -787,7 +840,8 @@
   }
 
   var api = {
-    FAVORITES: FAVORITES, WORLD_LOTS: WORLD_LOTS, lotById: lotById,
+    FAVORITES: FAVORITES, LIFE_ROSTER: LIFE_ROSTER, LIFE_MIN_MS: LIFE_MIN_MS, LIFE_MAX_MS: LIFE_MAX_MS,
+    WORLD_LOTS: WORLD_LOTS, lotById: lotById,
     WINDOWS: WINDOWS, CAMERA_MODES: CAMERA_MODES, GLASS: GLASS,
     WINDOW_RULE: WINDOW_RULE, GLASS_CSS: GLASS_CSS, world: world,
     SETTINGS: SETTINGS, PHYSICS: PHYSICS, MAKER: MAKER,
@@ -901,9 +955,23 @@
       var dbg = doc.getElementById('v6DebugBody'); if (dbg) dbg.textContent = 'Frames: ' + world.frameCount + ' · world: ' + world.worldId + ' · camera: ' + world.cameraMode + ' · render: ' + world.renderState.state;
       var ld = doc.getElementById('v6Loading');
       if (ld) {
-        if (world.renderState.state === 'ready') ld.textContent = 'World ready. Town, roads, lots and neighbours are playing.';
-        else if (world.renderState.state === 'webgl-unavailable') ld.textContent = '3D could not start on this device: ' + (world.renderState.error || 'unknown renderer error') + '. The flat town map below still works — pick a lot to open it.';
-        else ld.textContent = 'Loading world... step ' + world.renderState.step + ' of ' + world.renderState.steps + '. Town, roads, lots and neighbours are being built.';
+        if (world.renderState.state === 'ready') {
+          var life = world.lifeCycle.currentName ? (' Living: ' + world.lifeCycle.currentName + '.') : '';
+          ld.textContent = 'World ready.' + life;
+          if (ld.classList && ld.classList.add) ld.classList.add('is-ready');
+        } else if (world.renderState.state === 'webgl-unavailable') {
+          if (ld.classList && ld.classList.remove) ld.classList.remove('is-ready');
+          ld.textContent = '3D could not start on this device: ' + (world.renderState.error || 'unknown renderer error') + '. The flat town map below still works — pick a lot to open it.';
+        } else {
+          if (ld.classList && ld.classList.remove) ld.classList.remove('is-ready');
+          ld.textContent = 'Loading world... step ' + world.renderState.step + ' of ' + world.renderState.steps + '. Town, roads, lots and neighbours are being built.';
+        }
+      }
+      var lifeEl = doc.getElementById('v6LifeLabel');
+      if (lifeEl) {
+        lifeEl.textContent = world.lifeCycle.currentName
+          ? ('Living now: ' + world.lifeCycle.currentName + (world.lifeCycle.currentClip ? (' · ' + world.lifeCycle.currentClip) : ''))
+          : 'Living now: loading first character…';
       }
     }
     function renderBody(content) {
@@ -921,6 +989,20 @@
            * bare "Pick") so a headed check can find the switch
            * control by its own words, in this window and in the
            * in-world switch bar below. */
+          card.appendChild(btn('Focus ' + ctl.name, 'eye', function () {
+            world.selectedCharacter = ctl.name;
+            world.tappedNeighbour = ctl.name;
+            try { pickCharacter(ctl.name); } catch (e) {}
+            if (labCtx && labCtx.setHint) labCtx.setHint('Focused ' + ctl.name + ' — tap Start as them to play as that body.');
+            renderHud();
+          }));
+          card.appendChild(btn('Start as them', 'play', function () {
+            setCameraMode('firstPerson');
+            switchToCharacter(ctl.name, function (res) {
+              if (labCtx && labCtx.setHint) labCtx.setHint(res.ok || res.pending ? ('Now playing as ' + ctl.name + '.') : ('Could not start as ' + ctl.name + ' (' + res.reason + ').'));
+              renderHud();
+            });
+          }));
           card.appendChild(btn('Switch to ' + ctl.name, 'play', function () {
             switchToCharacter(ctl.name, function (res) {
               if (res.ok || res.pending) { renderHud(); }
@@ -1002,6 +1084,8 @@
               renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow);
             });
           }));
+        } else if (ctl.type === 'life-status') {
+          card.innerHTML = '<span class="v6-life-label" id="v6LifeLabel">' + ctl.text + '</span>';
         } else if (ctl.type === 'button') {
           if (ctl.label === 'Save game') {
             card.appendChild(btn(ctl.label, 'save', function () {
@@ -1009,6 +1093,38 @@
               if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Saved to slot ' + (r.slot + 1) + '.') : (r.reason === 'slots-full' ? 'All 3 save slots are full — delete one in Saves first.' : 'Could not save: ' + r.reason + '.'));
               renderHud();
             }));
+          } else if (ctl.action === 'stay-god') {
+            card.appendChild(btn(ctl.label, 'eye', function () {
+              setCameraMode('invisibleGod');
+              if (labCtx && labCtx.setHint) labCtx.setHint('Invisible God — free camera over the live town. Characters keep living.');
+              renderHud();
+            }));
+          } else if (ctl.action === 'choose-character') {
+            card.appendChild(btn(ctl.label, 'users', function () { api.openWindow('character'); }));
+          } else if (ctl.action === 'start-as-featured') {
+            card.appendChild(btn(ctl.label, 'play', function () {
+              var name = world.lifeCycle.currentName || world.selectedCharacter || (LIFE_ROSTER[0] && LIFE_ROSTER[0].name);
+              if (!name) { if (labCtx && labCtx.setHint) labCtx.setHint('No featured character yet.'); return; }
+              setCameraMode('firstPerson');
+              switchToCharacter(name, function (res) {
+                if (labCtx && labCtx.setHint) labCtx.setHint(res.ok || res.pending ? ('Now playing as ' + name + ' in this same world.') : ('Could not start as ' + name + ' (' + res.reason + ').'));
+                renderHud();
+              });
+            }));
+          } else if (ctl.action === 'create-own') {
+            card.appendChild(btn(ctl.label, 'plus', function () {
+              api.openWindow('maker');
+              if (labCtx && labCtx.setHint) labCtx.setHint('Create your own — Maker sliders (GNM face + MPFB body patterns). Build-A-Bod Female is also in the character list.');
+            }));
+          } else if (ctl.action === 'open-studio') {
+            card.appendChild(btn(ctl.label, 'photo', function () {
+              try {
+                if (root.PhysicsLab && typeof root.PhysicsLab.enter === 'function') root.PhysicsLab.enter('adultstudio');
+                else api.openWindow('studio');
+              } catch (e) { api.openWindow('studio'); }
+            }));
+          } else if (ctl.action === 'open-settings') {
+            card.appendChild(btn(ctl.label, 'settings', function () { api.openWindow('settings'); }));
           } else if (ctl.action === 'eat' || ctl.action === 'rest' || ctl.action === 'chat' || ctl.action === 'play') {
             card.appendChild(btn(ctl.label, 'heart', function () { doAction(ctl.action); api.openWindow('story'); }));
           } else if (ctl.action === 'poke-player') {
@@ -1022,7 +1138,7 @@
           } else if (ctl.label === 'Main Menu' || ctl.label === 'Character Select' || ctl.label === 'Town') {
             card.appendChild(btn(ctl.label, 'home', function () { api.openWindow(ctl.label === 'Main Menu' ? 'main' : ctl.label === 'Town' ? 'town' : 'character'); }));
           } else if (ctl.label === 'Play' || ctl.label === 'Continue') {
-            card.appendChild(btn(ctl.label, 'play', function () { api.openWindow('worldpreview'); }));
+            card.appendChild(btn(ctl.label, 'play', function () { api.openWindow('boot'); }));
           } else {
             card.appendChild(btn(ctl.label, 'play', function () {}));
           }
@@ -1082,6 +1198,137 @@
    * real lot geometry, interiors, lamp posts, walking figures
    * with legs and arms, a movable player figure, NPC schedules
    * (walk, then dwell at a lot, then walk on). */
+  /* Featured living character on the lobby: one real GLB + one real
+   * moving clip at a time, swapped every 3–15 seconds. Distant NPCs
+   * stay capsule stand-ins until their own GLB is loaded. */
+  var featuredRoot = null, featuredMixer = null, featuredLoadToken = 0;
+  function lifeRandomDelayMs() {
+    return LIFE_MIN_MS + Math.floor(Math.random() * (LIFE_MAX_MS - LIFE_MIN_MS + 1));
+  }
+  function disposeFeatured() {
+    if (featuredMixer) { try { featuredMixer.stopAllAction(); } catch (e) {} featuredMixer = null; }
+    if (featuredRoot) {
+      try {
+        if (worldGroup) worldGroup.remove(featuredRoot);
+        else if (labCtx && labCtx.scene) labCtx.scene.remove(featuredRoot);
+      } catch (e) {}
+      try {
+        featuredRoot.traverse(function (o) {
+          if (o.geometry && o.geometry.dispose) o.geometry.dispose();
+          if (o.material) {
+            var mats = Array.isArray(o.material) ? o.material : [o.material];
+            mats.forEach(function (m) { if (m && m.dispose) m.dispose(); });
+          }
+        });
+      } catch (e) {}
+      featuredRoot = null;
+    }
+  }
+  function pickFeaturedClip(clips, preferred) {
+    if (!clips || !clips.length) return null;
+    if (preferred) {
+      for (var i = 0; i < clips.length; i++) if (clips[i].name === preferred) return clips[i];
+      for (var j = 0; j < clips.length; j++) if (clips[j].name && clips[j].name.indexOf(preferred) >= 0) return clips[j];
+    }
+    for (var k = 0; k < clips.length; k++) {
+      var n = clips[k].name || '';
+      if (/Idle_Loop__retarget_ual|AUTHORED_LIFE|AUTHORED_step|PondStep|Walk_Loop__retarget_ual/i.test(n)) return clips[k];
+    }
+    return clips[0];
+  }
+  function placeFeatured(root, THREE) {
+    if (!root || !THREE) return;
+    try {
+      var box = new THREE.Box3().setFromObject(root);
+      var size = new THREE.Vector3(); box.getSize(size);
+      var center = new THREE.Vector3(); box.getCenter(center);
+      var tall = Math.max(size.y, 0.001);
+      var scale = 1.7 / tall;
+      root.scale.setScalar(scale);
+      box.setFromObject(root); box.getCenter(center); box.getSize(size);
+      root.position.set(2.2 - center.x, -box.min.y, 1.5 - center.z);
+    } catch (e) {
+      root.position.set(2.2, 0, 1.5);
+    }
+  }
+  function loadFeaturedEntry(entry, token) {
+    if (!labCtx || !labCtx.THREE || !entry) return;
+    var THREE = labCtx.THREE;
+    var Loader = THREE.GLTFLoader;
+    if (!Loader) {
+      world.lifeCycle.loading = false;
+      world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + lifeRandomDelayMs();
+      return;
+    }
+    world.lifeCycle.loading = true;
+    var loader = new Loader();
+    loader.load(entry.file, function (gltf) {
+      if (token !== featuredLoadToken) return;
+      disposeFeatured();
+      var root = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+      if (!root) { world.lifeCycle.loading = false; return; }
+      placeFeatured(root, THREE);
+      root.userData.v6Featured = true;
+      root.userData.v6FeaturedName = entry.name;
+      if (worldGroup) worldGroup.add(root);
+      else if (labCtx.scene) labCtx.scene.add(root);
+      featuredRoot = root;
+      var clip = pickFeaturedClip(gltf.animations || [], entry.clip);
+      if (clip && THREE.AnimationMixer) {
+        featuredMixer = new THREE.AnimationMixer(root);
+        var action = featuredMixer.clipAction(clip);
+        action.reset(); action.setLoop(THREE.LoopRepeat, Infinity); action.play();
+        world.lifeCycle.currentClip = clip.name;
+      } else {
+        world.lifeCycle.currentClip = null;
+      }
+      world.lifeCycle.currentName = entry.name;
+      world.lifeCycle.currentFile = entry.file;
+      world.lifeCycle.swaps += 1;
+      world.lifeCycle.loading = false;
+      world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + lifeRandomDelayMs();
+      if (labCtx.setHint) labCtx.setHint('Living in town: ' + entry.name + (world.lifeCycle.currentClip ? (' · ' + world.lifeCycle.currentClip) : '') + '.');
+      if (api._refreshHud) { try { api._refreshHud(); } catch (e) {} }
+      if (world.activeWindow === 'boot' || world.activeWindow === 'main') {
+        try { api.openWindow(world.activeWindow); } catch (e) {}
+      }
+    }, undefined, function () {
+      if (token !== featuredLoadToken) return;
+      world.lifeCycle.loading = false;
+      world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 2000;
+    });
+  }
+  function advanceLifeCycle(force) {
+    if (!LIFE_ROSTER.length) return;
+    if (world.lifeCycle.loading && !force) return;
+    var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    if (!force && world.lifeCycle.nextAtMs && now < world.lifeCycle.nextAtMs) return;
+    world.lifeCycle.index = (world.lifeCycle.index + 1) % LIFE_ROSTER.length;
+    var entry = LIFE_ROSTER[world.lifeCycle.index];
+    featuredLoadToken += 1;
+    loadFeaturedEntry(entry, featuredLoadToken);
+  }
+  function startLifeCycle() {
+    world.lifeCycle.index = -1;
+    world.lifeCycle.nextAtMs = 0;
+    world.lifeCycle.loading = false;
+    advanceLifeCycle(true);
+  }
+  function stopLifeCycle() {
+    featuredLoadToken += 1;
+    disposeFeatured();
+    world.lifeCycle.currentName = null;
+    world.lifeCycle.currentFile = null;
+    world.lifeCycle.currentClip = null;
+    world.lifeCycle.loading = false;
+  }
+  api.advanceLifeCycle = advanceLifeCycle;
+  api.startLifeCycle = startLifeCycle;
+  api.stopLifeCycle = stopLifeCycle;
+  api.getFeaturedLife = function () {
+    return { name: world.lifeCycle.currentName, file: world.lifeCycle.currentFile, clip: world.lifeCycle.currentClip, swaps: world.lifeCycle.swaps, index: world.lifeCycle.index };
+  };
+
   var labCtx = null, worldGroup = null, npcFigures = [], playerFigure = null, appliedMode = null;
   function mat(THREE, color) { return new THREE.MeshStandardMaterial({ color: color, roughness: 0.9, metalness: 0 }); }
   function box(THREE, w, h, d, color, x, y, z) {
@@ -1190,7 +1437,7 @@
     if (!PL.labs) PL.labs = {};
     PL.labs.menusv6 = {
       title: 'Live World v6',
-      hint: 'Live world that plays: walkable town, NPC schedules, movable player, icon menus with real controls. One window at a time, no black blank screen.',
+      hint: 'Live world under a left glass rail. Invisible God by default. Featured characters live with real clips every 3 to 15 seconds. Choose a body, start as them, or create your own.',
       enter: function (ctx) {
         labCtx = ctx;
         /* RE-ENTRY FIX: restore the saved position for this same
@@ -1219,10 +1466,14 @@
           if (ctx.modelEntry && ctx.modelEntry.name) world.selectedCharacter = ctx.modelEntry.name;
         }
         appliedMode = null; applyCameraMode(ctx);
-        if (ctx && ctx.setHint) ctx.setHint('Live world is playing. Move the player with the arrows, poke a neighbour, pick a character and the camera bounces to them in this same world.');
+        /* Living lobby: start the featured real-GLB life cycle under
+         * Invisible God so the first screen shows characters + world. */
+        try { startLifeCycle(); } catch (e) {}
+        if (ctx && ctx.setHint) ctx.setHint('Invisible God over the live town. Characters swap in every 3 to 15 seconds with real motion. Use the left glass menu to stay god, start as a body, or create your own.');
       },
       exit: function (ctx) {
         savePlayerPosition();
+        try { stopLifeCycle(); } catch (e) {}
         if (ctx && ctx.scene && worldGroup) ctx.scene.remove(worldGroup);
         if (ctx && ctx.scene && ctx.scene.userData.v6Hemi) ctx.scene.remove(ctx.scene.userData.v6Hemi);
         if (ctx && ctx.scene && ctx.scene.userData.v6Sun) ctx.scene.remove(ctx.scene.userData.v6Sun);
@@ -1231,6 +1482,8 @@
       },
       update: function (dt) {
         world.tick(dt);
+        if (featuredMixer) { try { featuredMixer.update(dt); } catch (e) {} }
+        try { advanceLifeCycle(false); } catch (e) {}
         if (world.camera.flying && world.flyPlan && labCtx && labCtx.camera) {
           world.flyElapsedMs += dt * 1000;
           var dur = world.flyPlan.camera.durationMs || 900;
@@ -1261,8 +1514,10 @@
           playerFigure.position.set(world.player.x, 0, world.player.z);
           var pp = 1 + world.player.pokePulse * 0.2;
           playerFigure.scale.set(pp, pp, pp);
-          /* CHAIN: a real loaded model replaces the capsule visually. */
-          playerFigure.visible = !(labCtx && labCtx.model);
+          /* Invisible God = no body. Otherwise a real loaded model
+           * replaces the gold capsule visually. */
+          var god = (world.cameraMode === 'invisibleGod' || world.cameraMode === 'lifeSim');
+          playerFigure.visible = !god && !(labCtx && labCtx.model);
         }
         if (labCtx && labCtx.model) {
           labCtx.model.position.x = world.player.x;

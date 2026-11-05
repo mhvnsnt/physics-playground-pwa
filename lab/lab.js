@@ -18,8 +18,9 @@ if (!window.THREE) return;
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
 /* RESTORE-GLASS 2026-11-03 (staged, not pushed): Live World v6 first in the picker, so a phone opening Lab lands on the glass world, not on a long list ending in it. menusv3scaling is removed from the picker: its script lives only in the never-loaded menus-legacy group, and menusv4's file 404s on the live site, so both were dead picker rows. v3 itself is handled in lab-menus-v3.js (launch button removed, stub scene labelled NOT WIRED). */
-Lab.order = ['menusv6', 'menusv5', 'inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers', 'top5', 'liveminis', 'allmenus', 'livemenu', 'animlib', 'expansion', 'gamestart', 'laezelmodes', 'scalinglife', 'scalingworld', 'scalingadult', 'scalingstudio', 'scalingphysics', 'scalingface', 'scalingsave', 'scalingplatform', 'menusorganized'];
+Lab.order = ['menusv6', 'menusv5', 'adultstudio', 'inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers', 'top5', 'liveminis', 'allmenus', 'livemenu', 'animlib', 'expansion', 'gamestart', 'laezelmodes', 'scalinglife', 'scalingworld', 'scalingadult', 'scalingstudio', 'scalingphysics', 'scalingface', 'scalingsave', 'scalingplatform', 'menusorganized'];
 Lab.titles = {
+  adultstudio: 'Adult Studio',
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
   fluid: 'Fluids',
@@ -250,14 +251,20 @@ Lab.models = MODELS;
     /* Served file path for a character name, or null when the
      * file is device-only / imported (see lab-world-save.js).
      * The world-save and switch paths both use this one rule. */
+    /* Prefer select_file when present (e.g. Qhala → Qhala_complete.glb with real motion). */
+    entryPath: function (entry) {
+      if (!entry) return null;
+      if (entry.url) return entry.url;
+      if (entry.select_file) return entry.select_file;
+      return entry.file ? (entry.base || '') + entry.file : null;
+    },
     fileFor: function (name) {
       var entry = null;
       for (var i = 0; i < MODELS.length; i++) if (MODELS[i].name === name) entry = MODELS[i];
       if (!entry) return null;
       if (window.PhysiqueLabWorldSave) return window.PhysiqueLabWorldSave.servedFileFor(entry);
       if (entry.deviceOnly || entry.local === true || entry.imported) return null;
-      if (entry.url) return entry.url;
-      return entry.file ? (entry.base || '') + entry.file : null;
+      return window.PhysiqueLabChain.entryPath(entry);
     }
   };
   /* Exposed for the world and the menu, so they do not need to
@@ -265,7 +272,7 @@ Lab.models = MODELS;
   Lab.servedFileFor = function (name) { return window.PhysiqueLabChain.fileFor(name); };
 })();
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
-var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, rig: 1, inspect: 1, morph: 1, mocap: 1, menusv6: 1 };
+var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, rig: 1, inspect: 1, morph: 1, mocap: 1, menusv6: 1, adultstudio: 1 };
 
 var ctx = {
   THREE: THREE,
@@ -383,7 +390,7 @@ function loadModel(entry, cb) {
   var loader = isFbx ? new THREE.FBXLoader() : new THREE.GLTFLoader();
   if (!isFbx && window.MeshoptDecoder) { try { loader.setMeshoptDecoder(window.MeshoptDecoder); } catch (e) {} }
   loader.load(
-    entry.url || ((entry.base || '') + entry.file),
+    (window.PhysiqueLabChain && window.PhysiqueLabChain.entryPath ? window.PhysiqueLabChain.entryPath(entry) : (entry.url || ((entry.base || '') + entry.file))),
     function (res) {
       var obj = isFbx ? res : res.scene;
       obj.animations = (isFbx ? res.animations : res.animations) || [];
@@ -413,6 +420,12 @@ function loadModel(entry, cb) {
   );
 }
 Lab.loadModel = loadModel;
+Lab.ensureModel = ensureModel;
+Lab.selectModel = selectModel;
+Lab.findModelByName = function (name) {
+  for (var i = 0; i < MODELS.length; i++) if (MODELS[i].name === name) return MODELS[i];
+  return null;
+};
 /* restore any cached model's bones/transform to its rest snapshot */
 Lab.restoreObject = function (m) {
   if (!m || !m.userData.basePos) return;
@@ -849,6 +862,14 @@ window.__labTest = {
   state: function (n) { var l = Lab.labs[n || activeLabName]; return l && l._state ? l._state() : null; },
   refreshPicker: buildPicker,
   selectModel: function (i) { selectModel(i); },
+  ensureAndEnter: function (entry, labName) {
+    if (!entry) { enterLab(labName); return; }
+    ensureModel(entry, function () { enterLab(labName); });
+  },
+  selectModelByName: function (name) {
+    for (var i = 0; i < MODELS.length; i++) if (MODELS[i].name === name) { selectModel(i); return true; }
+    return false;
+  },
   model: function () { return ctx.modelEntry && ctx.modelEntry.name; },
   modelFile: function () { return ctx.modelEntry ? window.PhysiqueLabChain.fileFor(ctx.modelEntry.name) : null; },
   switchCharacter: switchCharacter,

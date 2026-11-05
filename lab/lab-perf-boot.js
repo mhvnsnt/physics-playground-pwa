@@ -73,12 +73,15 @@
     'lab-menus': ['lab/lab-menus-v5-world.js', 'lab/lab-menus-v6-world.js'],
     'menus-legacy': ['lab/lab-menus-v3.js', 'lab/lab-menus-v3-scaling.js',
       'lab/lab-menus-v4-world.js', 'lab/lab-menus-v4-life.js'],
-    'physics': ['lab/core/xpbd.js', 'lab/core/moveset.js', 'lab/lab-jiggle.js',
+    'physics': ['lab/core/xpbd.js', 'lab/core/moveset.js', 'lab/core/humanoid.js',
+      'lab/core/jiggle-engine.js', 'lab/core/studio-card.js',
+      'lab/lab-jiggle.js',
       'lab/lab-softbody.js', 'lab/lab-fluid.js', 'lab/lab-ragdoll.js',
       'lab/lab-rapier-bridge.js', 'lab/core/rapier-loader.js', 'lab/lab-morph.js',
       'lab/lab-inspect.js', 'lab/lab-rig.js', 'lab/lab-moveset.js',
       'lab/lab-fight.js', 'lab/core/fight-ai.js', 'lab/lab-exertion.js',
       'lab/lab-bulge.js', 'lab/lab-biomech.js'],
+    'studio': ['lab/lab-adult-studio.js'],
     'face': ['lab/core/face.js', 'lab/core/face-landmarker.js',
       'lab/lab-face.js', 'lab/lab-faceparams.js', 'lab/lab-mocap.js'],
     'anatomy': ['lab/lab-anatomy.js', 'lab/lab-anatomy-layers.js'],
@@ -140,7 +143,7 @@
        * Lab picker was built once at boot, before any lab registered, and
        * was never rebuilt. Rebuild it once the groups finish loading, so
        * Lab buttons actually appear. A script load alone is not proof. */
-      Promise.all([loadGroup('lab-menus'), loadGroup('physics')]).then(function () {
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('studio')]).then(function () {
         refreshLabPicker();
       });
     }

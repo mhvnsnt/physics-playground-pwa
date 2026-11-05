@@ -4,7 +4,7 @@
  * "Labs are still loading, Retry") and, from an older cached build, on
  * Menus v3's stub scene — while the upgraded glass front end (Live World
  * v6: blur 16px, saturate 160%, fill rgba(10,16,28,0.55), radius 20px,
- * 48px targets, 8px gaps, max 86% x 78%, 300ms transitions) sits behind
+ * 48px targets, 8px gaps, left glass rail ~260–320px, 300ms transitions) sits behind
  * a Lab picker that lists it last, and the world behind the menus is
  * not the front end the player sees.
  *

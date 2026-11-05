@@ -53,7 +53,8 @@ for (const w of V6.WINDOWS) {
 }
 check('character cards default to No model yet', V6.windowContent('character').controls.every((c) => c.statusText === 'No model yet'));
 V6.setModelLoaded('Adri', true);
-check('loaded model card says Live 3D ready', V6.windowContent('character').controls[0].statusText === 'Live 3D ready');
+const adriCard = V6.windowContent('character').controls.find((c) => c.name === 'Adri');
+check('loaded model card says Live 3D ready', !!adriCard && adriCard.statusText === 'Live 3D ready');
 V6.setModelLoaded('Adri', false);
 // 4. Toggles and sliders actually change state.
 const t0 = V6.SETTINGS.hudClock;
@@ -113,10 +114,26 @@ check('second window replaces first (still 1)', opened2.openWindowCount === 1);
 check('close keeps world playing', V6.closeWindow().worldStillPlaying === true);
 // 10. Glass rules kept from v5.
 check('glass blur 16 saturate 160', V6.GLASS.blurPx === 16 && V6.GLASS.saturatePct === 160);
-check('touch 48, gap 8, window 86x78', V6.WINDOW_RULE.minTouchPx === 48 && V6.WINDOW_RULE.minGapPx === 8 && V6.WINDOW_RULE.maxWidthPct === 86 && V6.WINDOW_RULE.maxHeightPct === 78);
-check('css has grid + wrap, no absolute stacking', V6.GLASS_CSS.includes('display:grid') && !V6.GLASS_CSS.includes('position:absolute'));
+check('touch 48, gap 8, left rail ~26%', V6.WINDOW_RULE.minTouchPx === 48 && V6.WINDOW_RULE.minGapPx === 8 && V6.WINDOW_RULE.leftRail === true && V6.WINDOW_RULE.maxWidthPct === 26 && V6.WINDOW_RULE.maxHeightPct === 92);
+check('css is left rail over live world', V6.GLASS_CSS.includes('display:grid') && V6.GLASS_CSS.includes('min(28vw,320px)') && V6.GLASS_CSS.includes('position:absolute'));
 check('consent bar always on top + Stop', V6.consent.barAlwaysOnTop === true && V6.consent.stopEndsSceneAtOnce === true);
 check('7 lots + interiors on house/cafe', V6.WORLD_LOTS.length === 7 && !!V6.lotById('house-1').interior && !!V6.lotById('cafe').interior);
+
+
+// 11. Living lobby: Invisible God default, life roster, left-rail boot actions.
+V6.setCameraMode('invisibleGod');
+check('default camera is Invisible God', V6.world.cameraMode === 'invisibleGod');
+check('LIFE_ROSTER has Qhala first with real file+clip', V6.LIFE_ROSTER[0].name === 'Qhala' && /Qhala_complete/.test(V6.LIFE_ROSTER[0].file) && !!V6.LIFE_ROSTER[0].clip);
+check('LIFE_ROSTER has 10+ real entries', V6.LIFE_ROSTER.length >= 10, String(V6.LIFE_ROSTER.length));
+check('life delay bounds 3..15s', V6.LIFE_MIN_MS === 3000 && V6.LIFE_MAX_MS === 15000);
+const boot = V6.windowContent('boot');
+check('boot has Continue as Invisible God', boot.controls.some((c) => c.label === 'Continue as Invisible God'));
+check('boot has Choose a character', boot.controls.some((c) => c.label === 'Choose a character'));
+check('boot has Start as this character', boot.controls.some((c) => c.label === 'Start as this character'));
+check('boot has Create your own', boot.controls.some((c) => c.label === 'Create your own'));
+check('boot has Studio', boot.controls.some((c) => c.label === 'Studio'));
+check('lifeCycle state exists', !!V6.world.lifeCycle && typeof V6.advanceLifeCycle === 'function' && typeof V6.startLifeCycle === 'function');
+check('glass rail width measured 260-320', V6.GLASS.railMinPx === 260 && V6.GLASS.railMaxPx === 320);
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

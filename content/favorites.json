@@ -1,62 +1,78 @@
 {
-  "confirmed": "2026-11-03",
-  "honest_limit": "Only Qhala of the favorites has its file in the repo today (examples/qhala/Qhala.glb, 3,531,852 B). Jessy 2.0 is listed in content/models.json but her file is device-only. The rest are device-only GLBs, not in the repo, and are NOT faked as served.",
+  "confirmed": "2026-11-05",
+  "honest_limit": "Adri, Kiriko, Qhala_complete, Daldri, Conduit are served with Idle_Loop__retarget_ual (Qhala uses select_file \u2192 Qhala_complete). Hair/morph/4096-texture source-fix still needs original blends on disk (none found this pass). Madelyn/Scarlett deform-only restores match catalog claims.",
   "order": [
     {
-      "action": "Load from this device",
+      "action": "Open in the app",
       "name": "Adri",
       "rank": 1,
-      "served": false
+      "served": true,
+      "served_name": "Adri",
+      "clip": "Idle_Loop__retarget_ual"
     },
     {
-      "action": "Load from this device",
+      "action": "Open in the app",
       "name": "Kiriko",
-      "note": "Original, SultryRenders, NOT curvy",
+      "note": "Original, SultryRenders",
       "rank": 2,
-      "served": false
+      "served": true,
+      "served_name": "Kiriko",
+      "clip": "Idle_Loop__retarget_ual"
     },
     {
       "action": "Open in the app",
       "name": "Qhala",
       "rank": 3,
       "served": true,
-      "served_name": "Qhala"
+      "served_name": "Qhala",
+      "select_file": "examples/qhala/Qhala_complete.glb"
     },
     {
-      "action": "Load from this device",
+      "action": "Open in the app",
       "name": "Daldri",
       "rank": 4,
-      "served": false
+      "served": true,
+      "served_name": "Daldri",
+      "clip": "Idle_Loop__retarget_ual"
     },
     {
-      "action": "Load from this device",
+      "action": "Open in the app",
       "name": "Conduit",
       "rank": 5,
-      "served": false
+      "served": true,
+      "served_name": "Conduit",
+      "clip": "Idle_Loop__retarget_ual"
     },
     {
-      "action": "Load from this device",
+      "action": "Open in the app",
       "name": "Melanie Hazelton",
       "rank": 6,
-      "served": false
+      "served": true,
+      "served_name": "Melanie Hazelton"
     },
     {
-      "action": "Listed \u2014 file loads from device",
+      "action": "Open in the app",
       "name": "Jessy 2.0",
       "rank": 7,
-      "served": false
+      "served": true,
+      "served_name": "Jessy 2.0",
+      "clip": "Idle_Loop__retarget_ual"
     },
     {
-      "action": "Load from this device",
+      "action": "Open in the app",
       "name": "Kasumi",
       "rank": 8,
-      "served": false
+      "served": true,
+      "served_name": "Kasumi",
+      "clip": "Idle_Loop__retarget_ual"
     },
     {
-      "action": "Load from this device",
+      "action": "Open in the app",
       "name": "Chun-li Summer",
       "rank": 9,
-      "served": false
+      "served": true,
+      "served_name": "Chun-li Summer",
+      "clip": "Idle_Loop__retarget_ual"
     }
   ],
   "schema": "physique-lab.favorites/1"

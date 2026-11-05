@@ -263,9 +263,10 @@ def add_light(type_, name, loc, energy, color=(1, 1, 1)):
     obj.location = loc
     return obj
 
-add_light("AREA", "Key", (2.2, -2.5, 2.8), 250, (1.0, 0.95, 0.9))
-add_light("AREA", "Fill", (-2.8, -1.2, 1.8), 90, (0.7, 0.8, 1.0))
-add_light("AREA", "Rim", (0.2, 2.8, 2.2), 140, (1.0, 0.75, 0.9))
+add_light("AREA", "Key", (2.2, -2.5, 3.2), 400, (1.0, 0.97, 0.92))
+add_light("AREA", "Fill", (-2.8, -1.2, 2.0), 160, (0.75, 0.82, 1.0))
+add_light("AREA", "Rim", (0.2, 3.0, 2.4), 200, (1.0, 0.8, 0.9))
+add_light("SUN", "Sun", (0, 0, 5), 2.5, (1.0, 0.98, 0.95))
 world = bpy.data.worlds.new("AliveWorld")
 world.use_nodes = True
 bg = world.node_tree.nodes.get("Background")
@@ -334,29 +335,62 @@ def eval_bbox():
     print("BBOX_MESHES", used)
     return mins, maxs, found
 
+def add_ground(z0):
+    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, z0))
+    ground = bpy.context.active_object
+    ground.name = "AliveGround"
+    mat = bpy.data.materials.new("AliveGroundMat")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    if bsdf:
+        bsdf.inputs["Base Color"].default_value = (0.18, 0.18, 0.22, 1)
+        bsdf.inputs["Roughness"].default_value = 0.85
+    ground.data.materials.append(mat)
+    return ground
+
+def place_feet_on_ground():
+    """Translate all armature roots so bbox min Z == 0 at frame_start (upright pose)."""
+    sc.frame_set(sc.frame_start)
+    bpy.context.view_layer.update()
+    mins, maxs, found = eval_bbox()
+    if not found:
+        return 0.0
+    dz = -mins.z
+    for o in bpy.data.objects:
+        if o.type == "ARMATURE" and o.parent is None:
+            o.location.z += dz
+    bpy.context.view_layer.update()
+    print("PLACE_GROUND dz", round(dz, 4))
+    return 0.0
+
 def fit_camera():
+    """Fit ONCE on upright rest/start frame. World-Z up locked — never track a spinning bbox."""
     bpy.context.view_layer.update()
     mins, maxs, found = eval_bbox()
     if not found:
         print("NO_BBOX"); return
     size = maxs - mins
+    # Character standing on Z=0 ground: aim at mid-height
+    centre = Vector(((mins.x + maxs.x) * 0.5, (mins.y + maxs.y) * 0.5, max(0.0, mins.z) + size.z * 0.45))
     if CAMERA == "fullbody":
-        centre = (mins + maxs) * 0.5
-        dim = max(size.x * 0.55, size.z * 0.55, 0.4)
-        dist = dim * 3.4
-        cam.location = (centre.x + dist * 0.05, centre.y - dist, centre.z + dist * 0.05)
+        dim = max(size.x * 0.5, size.z * 0.55, 0.5)
+        dist = dim * 3.6
+        cam.location = (centre.x, centre.y - dist, centre.z + size.z * 0.08)
         cam_data.lens = 50
     else:
-        face_z = mins.z + size.z * 0.82
-        centre = Vector(((mins.x + maxs.x) * 0.5, (mins.y + maxs.y) * 0.5, face_z))
-        dim = max(size.x * 0.55, size.z * 0.28, 0.25)
-        dist = dim * 3.2
-        cam.location = (centre.x + dist * 0.08, centre.y - dist, centre.z + dist * 0.02)
+        centre.z = max(0.0, mins.z) + size.z * 0.78
+        dim = max(size.x * 0.5, size.z * 0.25, 0.25)
+        dist = dim * 3.0
+        cam.location = (centre.x, centre.y - dist, centre.z)
         cam_data.lens = 70
+    # Lock roll: track -Z look, +Z world up (Blender)
     direction = centre - cam.location
     cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    # Force zero roll relative to world up
+    cam.rotation_euler.y = 0.0
     print("CAM", CAMERA, tuple(round(v, 3) for v in cam.location), "size", tuple(round(v, 3) for v in size),
-          "width", round(size.x, 3))
+          "height_z", round(size.z, 3))
 
 try:
     sc.render.engine = "BLENDER_EEVEE_NEXT"
@@ -372,36 +406,25 @@ if sc.render.engine.startswith("BLENDER_EEVEE"):
         sc.eevee.taa_render_samples = int(os.environ.get("ALIVE_TAA", "8"))
     except Exception:
         pass
-sc.render.resolution_x = 384
-sc.render.resolution_y = 512 if CAMERA == "fullbody" else 384
+# t61: phone portrait 720×1280 (or ALIVE_RES_PCT scale)
+sc.render.resolution_x = int(os.environ.get("ALIVE_RES_X", "720"))
+sc.render.resolution_y = int(os.environ.get("ALIVE_RES_Y", "1280" if CAMERA == "fullbody" else "720"))
 sc.render.resolution_percentage = int(os.environ.get("ALIVE_RES_PCT", "100"))
 sc.render.image_settings.file_format = "PNG"
 sc.render.film_transparent = False
 
-sc.frame_set(mid_frame)
+# t61: place feet, ground, fit camera ONCE on frame_start (upright) — never re-fit mid tumbling
+sc.frame_set(sc.frame_start)
+place_feet_on_ground()
+add_ground(0.0)
 fit_camera()
+# Midclip still from mid_frame but SAME locked camera (no re-fit)
+sc.frame_set(mid_frame)
 portrait = os.path.join(OUTDIR, f"{SLUG}_midclip.png")
-# Portrait always bust crop even if video is fullbody
-saved_cam = (cam.location.copy(), cam.rotation_euler.copy(), cam_data.lens, sc.render.resolution_y)
-if CAMERA == "fullbody":
-    # temporary bust for portrait
-    mins, maxs, found = eval_bbox()
-    if found:
-        size = maxs - mins
-        face_z = mins.z + size.z * 0.82
-        centre = Vector(((mins.x + maxs.x) * 0.5, (mins.y + maxs.y) * 0.5, face_z))
-        dim = max(size.x * 0.55, size.z * 0.28, 0.25)
-        dist = dim * 3.2
-        cam.location = (centre.x + dist * 0.08, centre.y - dist, centre.z + dist * 0.02)
-        cam.rotation_euler = (centre - cam.location).to_track_quat("-Z", "Y").to_euler()
-        cam_data.lens = 70
-        sc.render.resolution_y = 384
 sc.render.filepath = portrait
 bpy.ops.render.render(write_still=True)
 print("PORTRAIT", portrait, os.path.getsize(portrait) if os.path.exists(portrait) else 0)
-
-# Restore fullbody cam for animation
-cam.location, cam.rotation_euler, cam_data.lens, sc.render.resolution_y = saved_cam
+# Keep locked fullbody cam for the whole animation
 
 sc.render.filepath = os.path.join(FRAMES, "f_")
 bpy.ops.render.render(animation=True)

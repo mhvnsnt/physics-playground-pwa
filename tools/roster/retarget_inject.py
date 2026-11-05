@@ -156,6 +156,8 @@ def sample(js, b, anim, nodes, fps):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('clip'); ap.add_argument('tgt'); ap.add_argument('out')
     ap.add_argument('--fps', type=float, default=30); ap.add_argument('--name'); ap.add_argument('--drop-frozen', action='store_true')
+    ap.add_argument('--no-secondary', action='store_true', help='skip twist/finger/toe expand')
+    ap.add_argument('--upright-hips', action='store_true', help='correct pelvis so world +Y stays up')
     a = ap.parse_args()
     sj, sb = load(a.src); tj, tb_ = load(a.tgt); raw = open(a.tgt, 'rb').read()
     S = Rig(sj); Tg = Rig(tj)
@@ -189,6 +191,18 @@ def main():
             Pw = Tg.world(par, tover)[1] if par is not None else np.array([0, 0, 0, 1.0])
             L = qmul(qinv(Pw), Q); L /= np.linalg.norm(L)
             if f and np.dot(L, out[ti][f-1]) < 0: L = -L
+            # t61 upright: correct hips BEFORE children so FK stays coherent
+            if a.upright_hips and k == 'hips':
+                Pw = Tg.world(Tg.parent.get(ti), tover)[1] if Tg.parent.get(ti) is not None else np.array([0.,0.,0.,1.])
+                Ww = qmul(Pw, L)
+                x,y,z,w = Ww
+                up = np.array([2*(x*y - w*z), 1 - 2*(x*x + z*z), 2*(y*z + w*x)])
+                n = np.linalg.norm(up)
+                if n > 1e-8:
+                    up /= n
+                    Ww = qmul(qbetween(up, np.array([0.,1.,0.])), Ww)
+                    L = qmul(qinv(Pw), Ww); L /= np.linalg.norm(L)
+                    if f and np.dot(L, out[ti][f-1]) < 0: L = -L
             tover[ti] = L; out[ti][f] = L
 
     an_extras_sec = {'secondary': 0}
@@ -326,6 +340,11 @@ def main():
 
     # Amplify near-frozen primaries (head/hands/spine) so mapped channels actually move
     AMP_KEYS = {'head': 2.8, 'neck': 1.6, 'hand.L': 2.2, 'hand.R': 2.2, 'chest': 1.4, 'spine2': 1.3}
+    if a.upright_hips or a.no_secondary:
+        AMP_KEYS = {}  # amplify + tumbling STUDY fight upright locomotion
+    if a.no_secondary:
+        sec_specs = []
+        print('SECONDARY skipped (--no-secondary)')
     for k, mul in AMP_KEYS.items():
         if k not in tm or tm[k] not in out: continue
         ni = tm[k]; arr = out[ni]; rest = primary_rest[ni]
@@ -390,7 +409,11 @@ def main():
     print('SECONDARY', len(sec_specs), 'total_channels', len(tnodes), an_extras_sec)
 
 
-        # ---- append to target GLB ----
+
+    if a.upright_hips:
+        print('UPRIGHT_HIPS applied in FK loop')
+
+    # ---- append to target GLB ----
     js = tj; binb = bytearray(tb_)
     def add(arr, typ, mn=None, mx=None):
         while len(binb) % 4: binb.append(0)
@@ -410,7 +433,11 @@ def main():
         import tempfile
         rep = measure(a.tgt); frozen = {c['name'] for c in rep['clips'] if c['motion'] != 'MOVES'}
         js['animations'] = [x for x in js['animations'] if x.get('name') not in frozen]
-    js.setdefault('animations', []).insert(0, an)
+    # Replace same-named clip if present (avoid duplicate Walk upright+old tumble)
+    js.setdefault('animations', [])
+    aname = an['name']
+    js['animations'] = [x for x in js['animations'] if x.get('name') != aname]
+    js['animations'].insert(0, an)
     while len(binb) % 4: binb.append(0)
     js['buffers'][0]['byteLength'] = len(binb)
     jb = json.dumps(js, separators=(',', ':')).encode()

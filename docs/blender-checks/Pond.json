@@ -1,0 +1,63 @@
+{
+ "file": "examples/pond/Pond.glb",
+ "blender": "5.2.0 LTS",
+ "armatures": [
+  {
+   "name": "tsuyu rig",
+   "bones": 224,
+   "sample_bones": [
+    "Root",
+    "facial_panel",
+    "bottomlip",
+    "browinner.L",
+    "browinner.R",
+    "browmid.L",
+    "browmid.R",
+    "browouter.L",
+    "browouter.R",
+    "cornermouth.L",
+    "cornermouth.R",
+    "lidbottom.L",
+    "lidbottom.R",
+    "lidtop.L",
+    "lidtop.R",
+    "toplip",
+    "HandIK.L",
+    "HandTip.L",
+    "HandIK.R",
+    "HandTip.R",
+    "mouth_template",
+    "a_switch",
+    "ch_switch",
+    "e_switch",
+    "o_switch",
+    "u_switch",
+    "properties",
+    "spine",
+    "Balls",
+    "Balls.L",
+    "Balls.R",
+    "Bulge1",
+    "Butt.L",
+    "Butt2.L",
+    "Butt.R",
+    "Butt2.R",
+    "pelvis.L",
+    "pelvis.R",
+    "Penis0",
+    "Penis1"
+   ]
+  }
+ ],
+ "meshes": 9,
+ "images": 10,
+ "actions": [
+  {
+   "name": "PondStep",
+   "frame_range": [
+    1.0,
+    31.0
+   ]
+  }
+ ]
+}

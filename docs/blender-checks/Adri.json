@@ -1,0 +1,63 @@
+{
+ "file": "examples/adri/Adri.glb",
+ "blender": "5.2.0 LTS",
+ "armatures": [
+  {
+   "name": "Adri Rig",
+   "bones": 727,
+   "sample_bones": [
+    "gaze1",
+    "gaze",
+    "gaze.L",
+    "gaze.R",
+    "hip(drv)",
+    "MCH-f_index.01_ik.parent.L",
+    "f_index.01_ik.L",
+    "MCH-f_index.01_ik.parent.R",
+    "f_index.01_ik.R",
+    "MCH-f_middle.01_ik.parent.L",
+    "f_middle.01_ik.L",
+    "MCH-f_middle.01_ik.parent.R",
+    "f_middle.01_ik.R",
+    "MCH-f_pinky.01_ik.parent.L",
+    "f_pinky.01_ik.L",
+    "MCH-f_pinky.01_ik.parent.R",
+    "f_pinky.01_ik.R",
+    "MCH-f_ring.01_ik.parent.L",
+    "f_ring.01_ik.L",
+    "MCH-f_ring.01_ik.parent.R",
+    "f_ring.01_ik.R",
+    "MCH-foot_ik.parent.L",
+    "foot_ik.L",
+    "foot_spin_ik.L",
+    "foot_heel_ik.L",
+    "MCH-heel.02_rock2.L",
+    "MCH-heel.02_rock1.L",
+    "MCH-heel.02_roll2.L",
+    "MCH-heel.02_roll1.L",
+    "MCH-foot_roll.L",
+    "MCH-thigh_ik_target.L",
+    "MCH-toe_ik_parent.L",
+    "toe_ik.L",
+    "MCH-foot_ik.parent.R",
+    "foot_ik.R",
+    "foot_spin_ik.R",
+    "foot_heel_ik.R",
+    "MCH-heel.02_rock2.R",
+    "MCH-heel.02_rock1.R",
+    "MCH-heel.02_roll2.R"
+   ]
+  }
+ ],
+ "meshes": 2,
+ "images": 20,
+ "actions": [
+  {
+   "name": "AUTHORED_idle_60",
+   "frame_range": [
+    1.0,
+    60.0
+   ]
+  }
+ ]
+}

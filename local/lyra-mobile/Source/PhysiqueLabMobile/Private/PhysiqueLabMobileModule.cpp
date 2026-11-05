@@ -1,4 +1,4 @@
-// PhysiqueLabMobile module — SKELETON IMPLEMENTATION, not compiled, not run in Editor.
-// IMPLEMENTATION_MODULE(PhysiqueLabMobile, FPhysiqueLabMobileModule) — to be created in Editor.
-// StartupModule: see Public/PhysiqueLabMobileModule.h notes. No gameplay logic lives here;
-// gameplay lives in GameMode / Experience / Game Features (see FeatureSpec.json files).
+// Primary game module. Gameplay lives in GameMode / Experience / Game Features (see FeatureSpec.json files).
+// Written 2026-11-05 to UE 5.8 module conventions; NOT yet compiled (no Unreal toolchain on the Linux box).
+#include "Modules/ModuleManager.h"
+IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, PhysiqueLabMobile, "PhysiqueLabMobile");

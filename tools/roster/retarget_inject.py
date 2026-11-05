@@ -66,36 +66,69 @@ def pats(key, sd=None):
     L = {'L': ['l', 'Left', '.L', '_l', '_L'], 'R': ['r', 'Right', '.R', '_r', '_R']}
     s = sd or ''
     c = {
-     'hips': [r'DEF-hips', r'DEF-spine', r'(mixamorig:)?Hips', r'hip', r'pelvis', r'root\.x', r'bip_pelvis'],
-     'spine1': [r'DEF-spine\.001', r'(mixamorig:)?Spine', r'abdomenLower', r'spine_?01', r'spine_01\.x', r'bip_spine_0'],
-     'spine2': [r'DEF-spine\.002', r'(mixamorig:)?Spine1', r'abdomenUpper', r'spine_?02', r'spine_02\.x', r'bip_spine_1'],
-     'chest': [r'DEF-spine\.003', r'(mixamorig:)?Spine2', r'chestLower', r'spine_?03', r'spine_03\.x', r'bip_spine_2', r'bip_spine_3'],
-     'neck': [r'DEF-neck', r'DEF-spine\.004', r'(mixamorig:)?Neck', r'neckLower', r'neck_?01', r'neck\.x', r'bip_neck', r'bip_neck_2'],
-     'head': [r'DEF-head', r'DEF-spine\.006', r'(mixamorig:)?Head', r'head', r'head\.x', r'bip_head'],
+     'hips': [r'DEF-hips', r'DEF-spine', r'(mixamorig:)?Hips', r'hip', r'pelvis', r'root\.x', r'bip_pelvis', r'spine$'],
+     'spine1': [r'DEF-spine\.001', r'(mixamorig:)?Spine$', r'abdomenLower', r'spine_?01', r'spine_01\.x', r'bip_spine_0', r'spine\.001$'],
+     'spine2': [r'DEF-spine\.002', r'(mixamorig:)?Spine1', r'abdomenUpper', r'spine_?02', r'spine_02\.x', r'bip_spine_1', r'spine\.002$'],
+     'chest': [r'DEF-spine\.003', r'(mixamorig:)?Spine2', r'chestLower', r'spine_?03', r'spine_03\.x', r'bip_spine_2', r'bip_spine_3', r'spine\.003$'],
+     'neck': [r'DEF-neck', r'DEF-spine\.004', r'(mixamorig:)?Neck', r'neckLower', r'neck_?01', r'neck\.x', r'bip_neck', r'bip_neck_2', r'spine\.004$'],
+     'head': [r'DEF-head', r'DEF-spine\.006', r'(mixamorig:)?Head$', r'bip_head', r'^head$', r'head\.x', r'spine\.005$', r'spine\.006$'],
     }
     if key in c: return c[key]
     side = {'L': ('L', 'Left', 'l'), 'R': ('R', 'Right', 'r')}[sd]
     X, W, x = side
     return {
-     'shoulder': [rf'DEF-shoulder\.{X}', rf'(mixamorig:)?{W}Shoulder', rf'{x}Collar', rf'clavicle_{x}', rf'shoulder\.{x}', rf'bip_collar_{x}'],
-     'upperarm': [rf'DEF-upper_arm\.{X}', rf'(mixamorig:)?{W}Arm', rf'{x}ShldrBend', rf'upperarm_{x}', rf'arm_stretch\.{x}', rf'bip_UpperArm_{x}'],
-     'forearm': [rf'DEF-forearm\.{X}', rf'(mixamorig:)?{W}ForeArm', rf'{x}ForearmBend', rf'lowerarm_{x}', rf'forearm_stretch\.{x}', rf'bip_lowerArm_{x}'],
-     'hand': [rf'DEF-hand\.{X}', rf'(mixamorig:)?{W}Hand', rf'{x}Hand', rf'hand_{x}', rf'hand\.{x}', rf'bip_hand_{x}'],
-     'thigh': [rf'DEF-thigh\.{X}', rf'(mixamorig:)?{W}UpLeg', rf'{x}ThighBend', rf'thigh_{x}', rf'thigh_stretch\.{x}', rf'bip_hip_{x}'],
-     'shin': [rf'DEF-shin\.{X}', rf'(mixamorig:)?{W}Leg', rf'{x}Shin', rf'calf_{x}', rf'leg_stretch\.{x}', rf'bip_knee_{x}'],
-     'foot': [rf'DEF-foot\.{X}', rf'(mixamorig:)?{W}Foot', rf'{x}Foot', rf'foot_{x}', rf'foot\.{x}', rf'bip_foot_{x}'],
+     'shoulder': [rf'DEF-shoulder\.{X}', rf'(mixamorig:)?{W}Shoulder', rf'{x}Collar', rf'clavicle_{x}', rf'shoulder\.{x}', rf'shoulder\.{X}', rf'bip_collar_{x}'],
+     'upperarm': [rf'DEF-upper_arm\.{X}', rf'(mixamorig:)?{W}Arm', rf'{x}ShldrBend', rf'upperarm_{x}', rf'arm_stretch\.{x}', rf'bip_UpperArm_{x}', rf'upper_arm\.{X}'],
+     'forearm': [rf'DEF-forearm\.{X}', rf'(mixamorig:)?{W}ForeArm', rf'{x}ForearmBend', rf'lowerarm_{x}', rf'forearm_stretch\.{x}', rf'bip_lowerArm_{x}', rf'forearm\.{X}'],
+     'hand': [rf'DEF-hand\.{X}', rf'(mixamorig:)?{W}Hand', rf'{x}Hand', rf'hand_{x}', rf'hand\.{x}', rf'hand\.{X}', rf'bip_hand_{x}'],
+     'thigh': [rf'DEF-thigh\.{X}', rf'(mixamorig:)?{W}UpLeg', rf'{x}ThighBend', rf'thigh_{x}', rf'thigh_stretch\.{x}', rf'bip_hip_{x}', rf'thigh\.{X}$'],
+     'shin': [rf'DEF-shin\.{X}', rf'(mixamorig:)?{W}Leg', rf'{x}Shin', rf'calf_{x}', rf'leg_stretch\.{x}', rf'bip_knee_{x}', rf'shin\.{X}$'],
+     'foot': [rf'DEF-foot\.{X}', rf'(mixamorig:)?{W}Foot', rf'{x}Foot', rf'foot_{x}', rf'foot\.{x}', rf'foot\.{X}$', rf'bip_foot_{x}'],
     }[key]
 ORDER = ['hips', 'spine1', 'spine2', 'chest', 'neck', 'head'] + [f'{k}.{s}' for s in 'LR' for k in ['shoulder', 'upperarm', 'forearm', 'hand', 'thigh', 'shin', 'foot']]
 CHILD = {'hips': 'spine1', 'spine1': 'spine2', 'spine2': 'chest', 'chest': 'neck', 'neck': 'head', 'shoulder': 'upperarm', 'upperarm': 'forearm', 'forearm': 'hand', 'thigh': 'shin', 'shin': 'foot'}
 
+def _root_of(rig, i):
+    while i in rig.parent:
+        i = rig.parent[i]
+    return i
+
 def build_map(rig, joints):
-    names = {rig.nodes[i].get('name', ''): i for i in joints}
+    """Map body roles -> node indices. Prefer Source/bip_ bones on one coherent
+    armature (same root as hips). Duplicate names (metarig vs Rigify) used to
+    let the higher joint index win and pin head/collar on the wrong rig —
+    that left mesh upper body stuck while hips moved (Jay t32)."""
+    # name -> list of joint indices (duplicates kept)
+    by_name = {}
+    for i in joints:
+        n = rig.nodes[i].get('name', '') or ''
+        by_name.setdefault(n, []).append(i)
     m = {}
+    preferred_root = None
     for k in ORDER:
         base, _, sd = k.partition('.')
+        chosen = None
         for p in pats(base, sd or None):
-            hit = [n for n in names if re.fullmatch(p, n)]
-            if hit: m[k] = names[hit[0]]; break
+            hits = []
+            for n, idxs in by_name.items():
+                if re.fullmatch(p, n):
+                    hits.extend(idxs)
+            if not hits:
+                continue
+            # Prefer bip_ / Source names when pattern matched multiple kinds
+            bip = [i for i in hits if (rig.nodes[i].get('name') or '').startswith('bip_')]
+            pool = bip or hits
+            if preferred_root is not None:
+                same = [i for i in pool if _root_of(rig, i) == preferred_root]
+                if same:
+                    pool = same
+            # Prefer lower index within pool (metarig usually earlier than Rigify copy)
+            chosen = sorted(pool)[0]
+            break
+        if chosen is not None:
+            m[k] = chosen
+            if k == 'hips':
+                preferred_root = _root_of(rig, chosen)
     return m
 
 def sample(js, b, anim, nodes, fps):

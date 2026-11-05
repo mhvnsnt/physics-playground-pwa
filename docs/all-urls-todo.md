@@ -37,6 +37,22 @@ and the HEAD it was verified at. When a URL is recovered, replace
   after a failed/terminal job.
 - `not_started` — never attempted, or reported NOT LANDED by its job.
 
+
+## Branch note — feat/source-first-roster-and-dcc (2026-11-05 America/Chicago)
+
+The **GLB rule / `glb_repo_landed: 0` counts above are outdated for THIS branch**.
+Many character and toy GLBs are already playable under `examples/` on
+`feat/source-first-roster-and-dcc` (Qhala, Adri, Kiriko, Pond, roster, toys, props).
+Distinguish batch-URL queue rows from files already on disk here.
+
+Live inventory of on-disk vs URL-only + wiring landed this pass:
+`docs/staged-url-inventory-2026-11-05.md`.
+
+Download rules unchanged: one SmutBase at a time; never invent
+`URL NOT RECOVERED`; honor Batch M / Kyoko / Amethyst / Vo / Sketchfab /
+Areola blockers pending Jay. No next fetch started this pass (age-gate +
+DCC render slot busy).
+
 ## GLB rule (why 0 GLBs are repo-landed)
 
 Binary GLBs cannot go through the repo's UTF-8 snapshot push at all, even

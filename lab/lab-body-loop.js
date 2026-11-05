@@ -40,7 +40,15 @@
     LubeTube: { file: 'examples/toys/LubeTube_phone.glb', drive: 0.06, jiggleKick: 0.05 },
     MagicWand: { file: 'examples/toys/MagicWand_phone.glb', drive: 0.34, jiggleKick: 0.5 },
     Sharpie: { file: 'examples/toys/Sharpie_phone.glb', drive: 0.08, jiggleKick: 0.12 },
-    AnalHook: { file: 'examples/props/AnalHook_phone.glb', drive: 0.24, jiggleKick: 0.36 }
+    AnalHook: { file: 'examples/props/AnalHook_phone.glb', drive: 0.24, jiggleKick: 0.36 },
+    /* On-disk props already collected (examples/props/) — land into USE path. */
+    CandyCorn: { file: 'examples/props/candycorn_phone.glb', drive: 0.1, jiggleKick: 0.14 },
+    CumGeometry: { file: 'examples/props/cum_geometry_phone.glb', drive: 0.05, jiggleKick: 0.08 },
+    Fusta: { file: 'examples/props/fusta_phone.glb', drive: 0.18, jiggleKick: 0.28 },
+    HTST: { file: 'examples/props/htst_variant2_phone.glb', drive: 0.2, jiggleKick: 0.3 },
+    MilkingMachine: { file: 'examples/props/milking_machine_v1.03.glb', drive: 0.3, jiggleKick: 0.4 },
+    OWTBP: { file: 'examples/props/owtbp_phone.glb', drive: 0.22, jiggleKick: 0.34 },
+    Speculum: { file: 'examples/props/speculum_phone.glb', drive: 0.16, jiggleKick: 0.22 }
   };
 
   function clamp(n, lo, hi) { return n < lo ? lo : (n > hi ? hi : n); }

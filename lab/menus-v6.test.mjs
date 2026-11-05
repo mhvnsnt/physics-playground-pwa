@@ -7,6 +7,7 @@ function load(path) {
   const body = readFileSync(new URL('./lab-body-loop.js', import.meta.url), 'utf8');
   const tissue = readFileSync(new URL('./lab-tissue-lattice.js', import.meta.url), 'utf8');
   const drive = readFileSync(new URL('./lab-drive-loop.js', import.meta.url), 'utf8');
+  const vcam = readFileSync(new URL('./core/viewer-camera.js', import.meta.url), 'utf8');
   const code = readFileSync(new URL(path, import.meta.url), 'utf8');
   const sandbox = { console };
   sandbox.window = sandbox; sandbox.globalThis = sandbox;
@@ -39,6 +40,7 @@ function load(path) {
   vm.runInContext(body, sandbox);
   vm.runInContext(tissue, sandbox);
   vm.runInContext(drive, sandbox);
+  vm.runInContext(vcam, sandbox);
   vm.runInContext(code + '\nthis.__api = PhysicsLabMenusV6; this.__labs = PhysicsLab.labs;', sandbox);
   return { sandbox, code };
 }
@@ -50,7 +52,7 @@ function check(name, ok, extra = '') { if (ok) pass++; else { fail++; console.lo
 // 1. No emoji anywhere in the file (emoji placeholders are banned).
 check('no emoji in v6 file', !/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(code));
 // 2. Icons present for every window, plus text labels (icon + text, not icon alone).
-check('27 windows', V6.WINDOWS.length === 27, String(V6.WINDOWS.length));
+check('28 windows (items added)', V6.WINDOWS.length === 28, String(V6.WINDOWS.length));
 check('every window has icon + kind + pattern + measured', V6.WINDOWS.every((w) => w.icon && w.kind && w.pattern && w.measured && w.layer));
 check('icons dictionary has 20+ icons', Object.keys(V6.ICONS).length >= 20, String(Object.keys(V6.ICONS).length));
 check('icon() returns an svg', V6.icon('play').includes('<svg') && V6.icon('settings').includes('<svg'));
@@ -468,6 +470,31 @@ check('drive loop API loaded', !!S.PhysicsLabDriveLoop && typeof S.PhysicsLabDri
   check('Stop clears headspace', !!(dStop && dStop.headspace === 0), String(dStop && dStop.headspace));
   check('Stop clears absorption', !!(dStop && dStop.absorption === 0), String(dStop && dStop.absorption));
 }
+
+
+/* ---- t36/t37/t38 VIEW camera + on-disk toys/furniture (2026-11-05) ---- */
+check('items window present', !!V6.WINDOWS.find((w) => w.id === 'items' && w.kind === 'items'));
+{
+  const items = V6.windowContent('items');
+  check('items window has USE controls', items.ok && items.controls.length >= 8, String(items.controls && items.controls.length));
+  check('items list MagicWand', items.controls.some((c) => /MagicWand/i.test(c.label || c.name || c.id || '')));
+}
+check('viewInspect camera mode accepted', V6.setCameraMode('viewInspect').ok === true);
+check('ViewerCamera module loaded', !!S.ViewerCamera && typeof S.ViewerCamera.create === 'function');
+{
+  const dressing = V6.getLotDressing();
+  check('LOT_DRESSING exposes furniture+toys', Array.isArray(dressing) && dressing.length >= 8, String(dressing && dressing.length));
+  check('dressing includes bedDouble', dressing.some((d) => /bedDouble/.test(d.file || '')));
+  check('dressing includes MagicWand toy', dressing.some((d) => /MagicWand/.test(d.file || '') || d.toyId === 'MagicWand'));
+}
+{
+  const TC = S.PhysicsLabBodyLoop.TOY_CATALOG;
+  check('expanded toys: CandyCorn', !!TC.CandyCorn);
+  check('expanded toys: Speculum', !!TC.Speculum);
+  check('expanded toys: MilkingMachine', !!TC.MilkingMachine);
+  check('toy catalog size >= 20', Object.keys(TC).length >= 20, String(Object.keys(TC).length));
+}
+check('camera modes include viewInspect', !!(V6.CAMERA_MODES && V6.CAMERA_MODES.viewInspect));
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

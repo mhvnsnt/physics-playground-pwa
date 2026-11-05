@@ -2706,5 +2706,19 @@
       "repo_path": "content/models.json (device-only entry; phone GLB device-only, NOT a repo file)",
       "next_step": "DONE for menu metadata. Tool/asset (Geometry Nodes), NOT a character; wiring still owed: wire into the relevant lab module."
     }
-  ]
+  ],
+  "branch_note_2026_11_05": {
+    "branch": "feat/source-first-roster-and-dcc",
+    "glb_repo_landed_count_outdated": true,
+    "reason": "This branch already has playable character/toy GLBs under examples/; counts.glb_repo_landed and GLB rule text reflect an older HEAD.",
+    "inventory_doc": "docs/staged-url-inventory-2026-11-05.md",
+    "wiring_this_pass": [
+      "lab/lab-body-loop.js TOY_CATALOG expanded to on-disk toys+props",
+      "lab/lab-menus-v6-world.js LOT_DRESSING + items window + viewInspect ViewerCamera",
+      "lab/core/viewer-camera.js",
+      "sw.js cache v62"
+    ],
+    "next_download": "NOT started \u2014 Ultimate Cum Library cats.txt is recovered-URL head but SmutBase age-gate pending Jay; DCC alive-render occupies single slot",
+    "updated": "2026-11-05T11:10:00-06:00"
+  }
 }

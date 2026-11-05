@@ -1802,6 +1802,7 @@
     invisibleGod: { id: 'invisibleGod', label: 'Invisible God', isCharacter: false, visibleAvatar: false, freeCamera: true, description: 'You are invisible. Free god camera, move anywhere, zoom, direct characters. You are not a character and you are not seen.' },
     firstPerson: { id: 'firstPerson', label: 'First Person', isCharacter: true, visibleAvatar: false, freeCamera: false, description: 'You are in the world as the player, seeing through the player eyes at 1.6m height.' },
     lifeSim: { id: 'lifeSim', label: 'Tomodachi / Sims Life', isCharacter: false, visibleAvatar: false, freeCamera: true, description: 'Characters live their lives. You guide them through needs, schedules, relationships, houses, and town windows.' },
+    viewInspect: { id: 'viewInspect', label: 'VIEW / Studio', isCharacter: true, visibleAvatar: true, freeCamera: false, viewerCamera: true, description: 'Prisma 3D / WWE-style inspect: orbit, Y crane, X truck, dolly, Full/Bust/Face/Lower presets. Character stays the subject. Glass 48px buttons.' },
     vrFuture: { id: 'vrFuture', label: 'VR (future lane)', isCharacter: true, visibleAvatar: false, freeCamera: false, working: false, description: 'VR camera shape, future lane only. VR is NOT working on a phone here and is never faked.' }
   };
   function setCameraMode(modeId) {
@@ -1838,6 +1839,7 @@
     { id: 'character', title: 'Character Select', layer: 'GameMenu', icon: 'user', kind: 'character-cards', pattern: 'Fortnite', measured: 'Grid cards, 2 cols phone, 12px gap, live model behind panel' },
     { id: 'maker', title: 'Maker', layer: 'GameMenu', icon: 'settings', kind: 'maker-sliders', pattern: 'Sims 4', measured: 'Create-a-Sim: sliders left, preview right, 2-col at 520px+, 16px padding' },
     { id: 'studio', title: 'Pose & Photo Studio', layer: 'GameMenu', icon: 'photo', kind: 'list', pattern: 'Cyberpunk 2077', measured: 'Photo-mode pose cards, grid, 12px gap, 48px targets', items: ['Stand pose', 'Sit pose', 'Lean pose', 'Dance pose', 'Lie pose', 'Photo: town square', 'Photo: beach'] },
+    { id: 'items', title: 'Items & Toys', layer: 'GameMenu', icon: 'grid', kind: 'items', pattern: 'Honey Select Studio', measured: 'USE catalog of on-disk phone toys/props, consent-gated, 48px targets' },
     { id: 'animation', title: 'Animation Library', layer: 'GameMenu', icon: 'play', kind: 'list', pattern: 'SkyUI', measured: 'Single large panel, icon column, sortable list, search, 15px body', items: ['Walk (CMU retarget)', 'Idle', 'Wave', 'Stretch', 'Zombie walk (Halloween only)', 'Inhuman walk (Kiriko, reference only)'] },
     { id: 'poses', title: 'Pose Library', layer: 'GameMenu', icon: 'grid', kind: 'list', pattern: 'SkyUI', measured: 'Single large panel, icon column, 12px gap', items: ['Stand', 'Sit', 'Lean', 'Dance', 'Lie'] },
     { id: 'wardrobe', title: 'Wardrobe', layer: 'GameMenu', icon: 'user', kind: 'list', pattern: 'SkyUI', measured: 'Single panel, icon column, extra columns (weight/value), search', items: ['Saved look 1', 'Saved look 2', 'Saved look 3'] },
@@ -1912,6 +1914,9 @@
     '.v6-loading.is-ready{opacity:0;pointer-events:none;transition:opacity 300ms ease}',
     '.v6-consent{background:rgba(255,220,120,0.18);border:1px solid rgba(255,220,120,0.5);border-radius:12px;padding:12px;font-size:14px}',
     '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}',
+    '.v6-viewcam{display:grid;grid-template-columns:repeat(3,minmax(48px,1fr));gap:8px}',
+    '.v6-viewcam .v6-btn{min-width:48px;min-height:48px;width:100%;justify-content:center;padding:8px;font-size:12px}',
+    '.v6-viewcam-parts{display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));gap:8px;margin-top:8px}',
     '.v6-life-label{font-size:13px;opacity:0.9}',
     /* People list LIVES IN the left rail (same box as .v6-window) — never a second fat column. */
     '.v6-root,.v6-window,.v6-people,.v6-digest,.v6-card{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}',
@@ -1994,6 +1999,22 @@
         return { type: 'camera-card', id: m, label: CAMERA_MODES[m].label, description: CAMERA_MODES[m].description,
           working: CAMERA_MODES[m].working !== false, current: world.cameraMode === m };
       });
+      if (world.cameraMode === 'viewInspect') {
+        controls.push({ type: 'viewcam' });
+      }
+    } else if (w.kind === 'items') {
+      var toys = [];
+      try {
+        var BL = root.PhysicsLabBodyLoop;
+        toys = BL && BL.listToys ? BL.listToys() : Object.keys((BL && BL.TOY_CATALOG) || {}).map(function (id) {
+          return { id: id, file: BL.TOY_CATALOG[id].file };
+        });
+      } catch (eToys) { toys = []; }
+      controls = [{ type: 'consent-bar', text: 'Consent on before USE. Stop ends the scene at once.', actions: ['Stop'] }];
+      toys.forEach(function (toy) {
+        controls.push({ type: 'item-card', id: toy.id, file: toy.file, drive: toy.drive });
+      });
+      if (!toys.length) controls.push({ type: 'about', text: 'No toys catalogued yet.' });
     } else if (w.kind === 'dpad') {
       controls = [
         { type: 'dpad', actions: ['up', 'down', 'left', 'right'] },
@@ -2026,6 +2047,8 @@
           { type: 'button', label: 'Shrink to eye level', action: 'shrink-eye' },
           { type: 'button', label: 'Create your own', action: 'create-own' },
           { type: 'button', label: 'Studio', action: 'open-studio' },
+          { type: 'button', label: 'Items & Toys', action: 'open-items' },
+          { type: 'button', label: 'VIEW camera', action: 'open-view' },
           { type: 'button', label: 'Settings / Save', action: 'open-settings' }
         ];
       } else {
@@ -2105,6 +2128,8 @@
       var BL = root.PhysicsLabBodyLoop;
       return BL ? BL.listToys() : [];
     },
+    getLotDressing: function () { return LOT_DRESSING.slice(); },
+    getTownHdri: function () { return TOWN_HDRI; },
     tissueFor: function (name) {
       var life = ensureLife(name);
       var TL = root.PhysicsLabTissueLattice;
@@ -2455,7 +2480,46 @@
           card.innerHTML = '<b>' + ctl.name + '</b><br>' + ctl.detail + '<br>' + (ctl.complete ? 'Done' : 'In progress');
         } else if (ctl.type === 'camera-card') {
           card.innerHTML = '<b>' + ctl.label + '</b><br>' + ctl.description + (ctl.working ? '' : '<br>Not working yet');
-          card.appendChild(btn(ctl.current ? 'Current' : 'Use this camera', 'camera', function () { setCameraMode(ctl.id); renderHud(); }));
+          card.appendChild(btn(ctl.current ? 'Current' : 'Use this camera', 'camera', function () { setCameraMode(ctl.id); renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow); }));
+        } else if (ctl.type === 'viewcam') {
+          card.innerHTML = '<b>VIEW camera</b><br>Orbit · Raise/Lower (crane) · Left/Right (truck) · Dolly · part presets';
+          var grid = el('div', 'v6-viewcam');
+          var vc = ensureViewerCam();
+          var glass = (vc && vc.glassButtons) ? vc.glassButtons() : [];
+          glass.forEach(function (g) {
+            grid.appendChild(btn(g.label, 'camera', function () {
+              var v = ensureViewerCam();
+              if (v) v.nudge(g.action);
+              if (labCtx && labCtx.setHint) labCtx.setHint('VIEW: ' + g.label);
+            }));
+          });
+          card.appendChild(grid);
+          var parts = el('div', 'v6-viewcam-parts');
+          var pb = (vc && vc.partButtons) ? vc.partButtons() : [
+            { id: 'full', label: 'Full' }, { id: 'bust', label: 'Bust' },
+            { id: 'face', label: 'Face' }, { id: 'lower', label: 'Lower' }
+          ];
+          pb.forEach(function (g) {
+            parts.appendChild(btn(g.label, 'eye', function () {
+              var v = ensureViewerCam();
+              if (v) v.applyPreset(g.id || g.preset);
+              if (labCtx && labCtx.setHint) labCtx.setHint('Framing: ' + g.label);
+            }));
+          });
+          card.appendChild(parts);
+        } else if (ctl.type === 'item-card') {
+          card.innerHTML = '<b>' + ctl.id + '</b><br><span class="v6-life-label">' + (ctl.file || '') + '</span>';
+          card.appendChild(btn('USE ' + ctl.id, 'hand', function () {
+            var who = world.selectedCharacter || (world.lifeCycle && world.lifeCycle.currentName) || (LIFE_ROSTER[0] && LIFE_ROSTER[0].name);
+            if (!who) { if (labCtx && labCtx.setHint) labCtx.setHint('Pick a character first.'); return; }
+            var r = interactWithItem(who, ctl.id, { roll: 0.02 });
+            if (labCtx && labCtx.setHint) {
+              labCtx.setHint(r.ok
+                ? ('Used ' + ctl.id + ' with ' + who + ' — ' + (r.reaction || 'ok') + '.')
+                : ('Cannot USE ' + ctl.id + ': ' + (r.reason || 'blocked') + '.'));
+            }
+            renderHud();
+          }));
         } else if (ctl.type === 'slider') {
           card.innerHTML = '<b>' + ctl.key + '</b>: ' + ctl.value;
         } else if (ctl.type === 'list-row') {
@@ -2583,6 +2647,18 @@
                 if (root.PhysicsLab && typeof root.PhysicsLab.enter === 'function') root.PhysicsLab.enter('adultstudio');
                 else api.openWindow('studio');
               } catch (e) { api.openWindow('studio'); }
+            }));
+          } else if (ctl.action === 'open-items') {
+            card.appendChild(btn(ctl.label, 'grid', function () {
+              api.openWindow('items');
+              if (labCtx && labCtx.setHint) labCtx.setHint('Items & Toys — USE an on-disk phone toy with consent.');
+            }));
+          } else if (ctl.action === 'open-view') {
+            card.appendChild(btn(ctl.label, 'camera', function () {
+              setCameraMode('viewInspect');
+              api.openWindow('camera');
+              if (labCtx && labCtx.setHint) labCtx.setHint('VIEW / Studio camera — orbit, crane, truck, dolly, Full/Bust/Face/Lower.');
+              renderHud();
             }));
           } else if (ctl.action === 'open-settings') {
             card.appendChild(btn(ctl.label, 'settings', function () { api.openWindow('settings'); }));
@@ -2811,7 +2887,117 @@
     fig.userData = { armL: armL, armR: armR, legL: legL, legR: legR, body: body, head: head };
     return fig;
   }
+  /* On-disk furniture / env pieces / toys to land into lots (t38).
+   * Files already in content/props, content/scenes/pieces, examples/toys|props.
+   * Patterns only — no commercial rips. */
+  var LOT_DRESSING = [
+    { lot: 'house-1', file: 'content/props/bedDouble.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 0, oz: -0.4 },
+    { lot: 'house-1', file: 'content/props/lampRoundTable.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 1.2, oz: 0.8 },
+    { lot: 'house-1', file: 'content/props/chair.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -1.1, oz: 0.6 },
+    { lot: 'house-2', file: 'content/props/Sofa_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 0, oz: 0.5 },
+    { lot: 'house-2', file: 'content/props/bookcaseOpen.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -1.2, oz: -0.6 },
+    { lot: 'house-3', file: 'content/props/GothicBed_01.glb', kind: 'furniture', y: 0, scale: 0.9, ox: 0, oz: -0.3 },
+    { lot: 'house-4', file: 'content/props/ArmChair_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 0.6, oz: 0.4 },
+    { lot: 'house-4', file: 'content/props/bookcaseOpen.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -1.0, oz: -0.5 },
+    { lot: 'cafe', file: 'content/props/dining_table.glb', kind: 'furniture', y: 0, scale: 0.85, ox: 0, oz: 2.2 },
+    { lot: 'cafe', file: 'content/props/dining_chair_02.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -0.9, oz: 2.2 },
+    { lot: 'cafe', file: 'content/props/dining_chair_02.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 0.9, oz: 2.2 },
+    { lot: 'cafe', file: 'content/scenes/pieces/outdoor_table_chair_set_01.glb', kind: 'piece', y: 0, scale: 0.7, ox: 3.5, oz: 1.5 },
+    { lot: 'park', file: 'content/scenes/pieces/outdoor_table_chair_set_01.glb', kind: 'piece', y: 0, scale: 0.8, ox: 2, oz: 2 },
+    { lot: 'park', file: 'content/props/Rockingchair_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -1.5, oz: 1 },
+    { lot: 'stage', file: 'content/scenes/pieces/large_castle_door.glb', kind: 'piece', y: 0, scale: 0.5, ox: 0, oz: -2.5 },
+    { lot: 'ring', file: 'content/scenes/pieces/modular_chainlink_fence.glb', kind: 'piece', y: 0, scale: 0.6, ox: 0, oz: -3.2 },
+    { lot: 'town-square', file: 'content/props/brass_vase_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 2.5, oz: 2.5 },
+    { lot: 'town-square', file: 'content/props/ceramic_vase_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -2.5, oz: 2.5 },
+    /* Studio / stage toy props already on disk — visible USE targets. */
+    { lot: 'stage', file: 'examples/toys/MagicWand_phone.glb', kind: 'toy', toyId: 'MagicWand', y: 0.6, scale: 0.04, ox: 1.4, oz: 0.6 },
+    { lot: 'stage', file: 'examples/toys/FloorDildo_phone.glb', kind: 'toy', toyId: 'FloorDildo', y: 0.2, scale: 0.04, ox: -1.4, oz: 0.6 },
+    { lot: 'house-1', file: 'examples/props/AnalHook_phone.glb', kind: 'toy', toyId: 'AnalHook', y: 0.4, scale: 0.04, ox: 1.0, oz: -1.0 },
+    { lot: 'house-1', file: 'examples/toys/BenWa_phone.glb', kind: 'toy', toyId: 'BenWa', y: 0.3, scale: 0.04, ox: -0.8, oz: -1.0 }
+  ];
+  var TOWN_HDRI = 'content/environments/autumn_park_1k.hdr';
+  var dressedRoots = [];
+  var viewerCam = null;
+  var viewerDispose = null;
+
+  function lotCoords(lotId) {
+    var lot = lotById(lotId);
+    return lot ? { x: lot.x, z: lot.z } : { x: 0, z: 0 };
+  }
+
+  function dressLots(THREE, parent) {
+    if (!THREE || !parent || !THREE.GLTFLoader) return { ok: false, reason: 'no-loader' };
+    var loader = new THREE.GLTFLoader();
+    var planned = LOT_DRESSING.length, loaded = 0, failed = 0;
+    LOT_DRESSING.forEach(function (entry) {
+      var lc = lotCoords(entry.lot);
+      loader.load(entry.file, function (gltf) {
+        var root = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+        if (!root) { failed += 1; return; }
+        try {
+          if (window.ModelPrep && window.ModelPrep.fixMaterials) window.ModelPrep.fixMaterials(root);
+        } catch (eFix) {}
+        try {
+          var box = new THREE.Box3().setFromObject(root);
+          var size = new THREE.Vector3(); box.getSize(size);
+          var tall = Math.max(size.y, 0.001);
+          var sc = entry.scale != null ? entry.scale : 1;
+          if (entry.kind === 'toy') {
+            /* Phone toys are often authored large; keep them hand-scale. */
+            sc = (size.y > 2 ? (0.35 / tall) : sc);
+          } else if (tall > 4) {
+            sc = Math.min(sc, 2.2 / tall);
+          }
+          root.scale.setScalar(sc);
+          box.setFromObject(root);
+          root.position.set(lc.x + (entry.ox || 0), (entry.y || 0) - box.min.y, lc.z + (entry.oz || 0));
+        } catch (ePlace) {
+          root.position.set(lc.x + (entry.ox || 0), entry.y || 0, lc.z + (entry.oz || 0));
+        }
+        root.userData.v6Dressing = entry;
+        parent.add(root);
+        dressedRoots.push(root);
+        loaded += 1;
+      }, undefined, function () { failed += 1; });
+    });
+    return { ok: true, planned: planned, loaded: loaded, failed: failed };
+  }
+
+  function ensureViewerCam() {
+    if (viewerCam) return viewerCam;
+    var VC = root.ViewerCamera;
+    if (!VC || typeof VC.create !== 'function') return null;
+    viewerCam = VC.create({ pivotY: 1.0, distance: 3.6 });
+    return viewerCam;
+  }
+
+  function disposeViewerCam() {
+    if (viewerDispose) { try { viewerDispose(); } catch (e) {} viewerDispose = null; }
+    viewerCam = null;
+  }
+
+  function viewerSubjectPos() {
+    if (labCtx && labCtx.model && labCtx.model.position) {
+      return { x: labCtx.model.position.x, y: 0, z: labCtx.model.position.z };
+    }
+    return { x: world.player.x, y: 0, z: world.player.z };
+  }
+
+  function applyTownHdri(ctx) {
+    if (!ctx || !ctx.renderer || !root.ModelPrep || !root.ModelPrep.envHDRI) return;
+    try {
+      root.ModelPrep.envHDRI(ctx.renderer, TOWN_HDRI).then(function (tex) {
+        if (!tex || !labCtx || labCtx !== ctx) return;
+        try {
+          ctx.scene.environment = tex;
+          ctx.scene.userData.v6EnvTex = tex;
+        } catch (e) {}
+      });
+    } catch (e2) {}
+  }
+
   function buildTown(THREE) {
+
     var group = new THREE.Group();
     var gsz = TOWN.groundSize || 560;
     var ground = new THREE.Mesh(new THREE.PlaneGeometry(gsz, gsz), mat(THREE, 0x7fb069));
@@ -2878,6 +3064,9 @@
     var mode = world.cameraMode;
     if (mode === appliedMode) return;
     appliedMode = mode;
+    if (mode !== 'viewInspect') {
+      disposeViewerCam();
+    }
     if (mode === 'invisibleGod' || mode === 'lifeSim') {
       if (ctx.controls) ctx.controls.enabled = true;
       ctx.camera.position.set(0, mode === 'lifeSim' ? TOWN.cameraLifeY : TOWN.cameraGodY, mode === 'lifeSim' ? 40 : TOWN.cameraGodZ);
@@ -2885,6 +3074,17 @@
     } else if (mode === 'firstPerson') {
       if (ctx.controls) ctx.controls.enabled = false;
       ctx.camera.position.set(world.player.x, 1.6, world.player.z);
+    } else if (mode === 'viewInspect') {
+      if (ctx.controls) ctx.controls.enabled = false;
+      var vc = ensureViewerCam();
+      if (vc) {
+        vc.setSubject(viewerSubjectPos());
+        vc.applyPreset('full');
+        vc.applyToThree(ctx.camera, ctx.controls);
+        if (!viewerDispose && ctx.renderer && ctx.renderer.domElement) {
+          viewerDispose = vc.bindInput(ctx.renderer.domElement, { preventDefault: true });
+        }
+      }
     }
   }
   (function register() {
@@ -2908,7 +3108,12 @@
             sun.position.set(5, 10, 4); ctx.scene.add(sun); ctx.scene.userData.v6Sun = sun;
             if (ctx.THREE && ctx.THREE.Color) { try { ctx.scene.background = new ctx.THREE.Color(0xbfd4ff); } catch (e) {} }
           }
-          if (ctx && ctx.scene && ctx.THREE) { worldGroup = buildTown(ctx.THREE); ctx.scene.add(worldGroup); }
+          if (ctx && ctx.scene && ctx.THREE) {
+            worldGroup = buildTown(ctx.THREE);
+            ctx.scene.add(worldGroup);
+            try { dressLots(ctx.THREE, worldGroup); } catch (eDress) {}
+            try { applyTownHdri(ctx); } catch (eHdri) {}
+          }
           setRenderState('ready');
         } catch (e) {
           setRenderState('webgl-unavailable', String(e && e.message ? e.message : e));
@@ -2942,6 +3147,8 @@
       exit: function (ctx) {
         savePlayerPosition();
         try { stopLifeCycle(); } catch (e) {}
+        try { disposeViewerCam(); } catch (eV) {}
+        dressedRoots = [];
         if (ctx && ctx.scene && worldGroup) ctx.scene.remove(worldGroup);
         if (ctx && ctx.scene && ctx.scene.userData.v6Hemi) ctx.scene.remove(ctx.scene.userData.v6Hemi);
         if (ctx && ctx.scene && ctx.scene.userData.v6Sun) ctx.scene.remove(ctx.scene.userData.v6Sun);
@@ -2961,7 +3168,7 @@
           if (labCtx.controls) labCtx.controls.enabled = false;
           if (t >= 1) {
             world.camera.flying = false; world.flyPlan = null;
-            if (labCtx.controls) labCtx.controls.enabled = (world.cameraMode !== 'firstPerson');
+            if (labCtx.controls) labCtx.controls.enabled = (world.cameraMode !== 'firstPerson' && world.cameraMode !== 'viewInspect');
           }
         } else {
           applyCameraMode(labCtx);
@@ -2999,6 +3206,14 @@
         if (world.cameraMode === 'firstPerson' && labCtx && labCtx.camera && !world.camera.flying) {
           labCtx.camera.position.set(world.player.x, 1.6, world.player.z);
           try { labCtx.camera.lookAt(world.player.x, 1.6, world.player.z - 1); } catch (e) {}
+        }
+        if (world.cameraMode === 'viewInspect' && labCtx && labCtx.camera && !world.camera.flying) {
+          var vcU = ensureViewerCam();
+          if (vcU) {
+            vcU.setSubject(viewerSubjectPos());
+            vcU.step(dt);
+            vcU.applyToThree(labCtx.camera, labCtx.controls);
+          }
         }
         /* CHAIN: walking up to a neighbour says so, once per neighbour,
          * so the world is not silent about who is near. Tap still pokes. */

@@ -125,6 +125,22 @@
       },
     };
   }
+  /* On-disk prop paths the live v6 dresser also uses (kept in sync for tests). */
+  const FURNITURE_PLANS = [
+    { lot: 'house-1', file: 'content/props/bedDouble.glb' },
+    { lot: 'house-1', file: 'content/props/lampRoundTable.glb' },
+    { lot: 'cafe', file: 'content/props/dining_table.glb' },
+    { lot: 'park', file: 'content/scenes/pieces/outdoor_table_chair_set_01.glb' },
+    { lot: 'stage', file: 'content/scenes/pieces/large_castle_door.glb' },
+    { lot: 'ring', file: 'content/scenes/pieces/modular_chainlink_fence.glb' }
+  ];
+  const TOY_SPAWNS = [
+    { lot: 'stage', toyId: 'MagicWand', file: 'examples/toys/MagicWand_phone.glb' },
+    { lot: 'stage', toyId: 'FloorDildo', file: 'examples/toys/FloorDildo_phone.glb' },
+    { lot: 'house-1', toyId: 'AnalHook', file: 'examples/props/AnalHook_phone.glb' },
+    { lot: 'house-1', toyId: 'BenWa', file: 'examples/toys/BenWa_phone.glb' }
+  ];
   return { LOTS, SMART_SLOTS: () => SMART_SLOTS.map((s) => ({ ...s, holder: null })),
-    claimSlot, releaseSlot, createInteractables, validatePlacement, createProp };
+    claimSlot, releaseSlot, createInteractables, validatePlacement, createProp,
+    FURNITURE_PLANS, TOY_SPAWNS };
 });

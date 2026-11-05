@@ -682,3 +682,39 @@ Batch total: 541873 B, 46 files, 4 content commits.
   cookies; no retarget to Adri / Kiriko original for this batch; no claim
   that anything in this batch is live or playable on a phone; Scruppy97
   gif work is separate and is NOT in this landing.
+
+## Side-chat land — Facebook batch 362–375 recovered (2026-11-04, landed from 56f3c4e)
+
+- Files: `docs/video-mocap/batch-362-375-recovered.md`,
+  `docs/video-mocap/batch-362-375-recovered.json` (6 entries, FAILED → TRACKED),
+  plus a recovery-update section appended to `docs/video-mocap/batch-361-375.md`.
+- Recovered, docs/index only: 362 (748 frames, pose 397, face 8, hands 355),
+  363 (491 frames, pose 320, face 53, hands 250, two segments — posing/turning
+  then a non-person mannequin cutaway, kept and labelled), 365 (556 frames,
+  pose 535, face 0, hands 25; user video 127354398202548, NOT a reel),
+  367 (578 frames, pose 578, face 576, hands 578), 371 (372 frames, pose 363,
+  face 136, hands 240), 375 (1,879 frames, pose 1,877, face 0, hands 711).
+  Per-video share + canonical URL, source mp4 filename + size + SHA-256,
+  codec / dimensions / fps / duration / frames, pose / face / hands counts,
+  motion label, segments, and recovery route. Source REPORT.md, RECOVERED.md,
+  motion-notes JSONs, and CSVs stay on disk under
+  `~/workspace/video-mocap/videoNNN/`; they are NOT in this repo.
+- Recovery route (all 6): FDown.vn public link box, live-browser route,
+  highest DIRECT MP4. 1080P was Render-only, not counted. No login, no
+  private-video tool, no paywall bypass, no yt-dlp retry. Actual pixels are
+  ffprobe values, never the FDown quality label. Video 365 nuance, stated
+  plainly: FDown's share link said "private video, use the Private Video
+  Downloader tool" — that tool was NOT used; the canonical user-video link
+  in the same public box succeeded. No private-video bypass is claimed.
+- History preserved: batch 361–375's original FAILED status for these 6 is
+  NOT rewritten as if it never happened; this landing records FAILED →
+  RECOVERED, with each original "Cannot parse data" error preserved
+  verbatim in the local RECOVERED.md files.
+- Master index: NOT overwritten here. Reconciliation must APPEND the 6
+  entries in `batch-362-375-recovered.json`, flipping status FAILED →
+  TRACKED, and recompute totals from the list; do not paste totals over a
+  newer total.
+- NOT in this landing: no raw videos, images, .blend files, GLBs, keys, or
+  cookies; no retarget to Adri / Kiriko original for this batch; no claim
+  that anything in this batch is live or playable on a phone; video 370's
+  frame-exact shot split is a separate follow-up and is NOT in this landing.

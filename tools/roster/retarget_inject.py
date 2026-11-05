@@ -190,7 +190,207 @@ def main():
             L = qmul(qinv(Pw), Q); L /= np.linalg.norm(L)
             if f and np.dot(L, out[ti][f-1]) < 0: L = -L
             tover[ti] = L; out[ti][f] = L
-    # ---- append to target GLB ----
+
+    an_extras_sec = {'secondary': 0}
+    # ---- SECONDARY_EXPAND: drive twists / chestUpper / neckUpper / fingers / toes from primaries ----
+    # Genesis/Rigify have hundreds of deform bones; study/UAL sources only carry ~20 FK jobs.
+    # Industry FK retargeters (UE IK Retargeter secondary, Blender Copy Rotation+influence)
+    # propagate primary motion onto twist/finger/toe chains automatically.
+    def _find_named(rig, joints, patterns):
+        by = {}
+        for i in joints:
+            n = rig.nodes[i].get('name','') or ''
+            by.setdefault(n, []).append(i)
+        for p in patterns:
+            for n, idxs in by.items():
+                if re.fullmatch(p, n):
+                    return sorted(idxs)[0]
+        return None
+    def _qslerp(a, b, t):
+        a = a/np.linalg.norm(a); b = b/np.linalg.norm(b)
+        if np.dot(a,b) < 0: b = -b
+        d = np.dot(a,b)
+        if d > 0.9995: q = a + t*(b-a); return q/np.linalg.norm(q)
+        th = np.arccos(np.clip(d,-1,1)); s = np.sin(th)
+        return (np.sin((1-t)*th)*a + np.sin(t*th)*b)/s
+    def _delta_from_rest(rest_q, local_q):
+        return qmul(local_q, qinv(rest_q))
+    # Collect secondary targets keyed by node index
+    sec_specs = []  # list of (node_idx, parent_key_or_None, mode, amount, finger_meta)
+    # Twists: half of bend parent local delta
+    twist_map = [
+        ('upperarm.L', [r'lShldrTwist', r'DEF-upper_arm\.L\.001', r'upperarm_twist_l', r'DEF-upper_arm_twist\.L', r'armtwist1\.L', r'armtwist2\.L']),
+        ('upperarm.R', [r'rShldrTwist', r'DEF-upper_arm\.R\.001', r'upperarm_twist_r', r'DEF-upper_arm_twist\.R', r'armtwist1\.R', r'armtwist2\.R']),
+        ('forearm.L', [r'lForearmTwist', r'DEF-forearm\.L\.001', r'lowerarm_twist_l', r'DEF-forearm_twist\.L', r'armtwist3\.L']),
+        ('forearm.R', [r'rForearmTwist', r'DEF-forearm\.R\.001', r'lowerarm_twist_r', r'DEF-forearm_twist\.R', r'armtwist3\.R']),
+        ('thigh.L', [r'lThighTwist', r'DEF-thigh\.L\.001', r'thigh_twist_l', r'DEF-thigh_twist\.L']),
+        ('thigh.R', [r'rThighTwist', r'DEF-thigh\.R\.001', r'thigh_twist_r', r'DEF-thigh_twist\.R']),
+    ]
+    for pk, pats in twist_map:
+        if pk not in tm: continue
+        # all matches (Pond has armtwist1/2/3)
+        by = {}
+        for i in tjoints:
+            n = Tg.nodes[i].get('name','') or ''
+            by.setdefault(n, []).append(i)
+        for pat in pats:
+            for n, idxs in by.items():
+                if re.fullmatch(pat, n):
+                    ni = sorted(idxs)[0]
+                    if ni not in out and all(s[0]!=ni for s in sec_specs):
+                        sec_specs.append((ni, pk, 'twist', 0.55, None))
+    # Spine fill-ins: chestUpper from chest, neckUpper from neck, abdomenUpper if spine2 missing motion
+    for role, pats, src_key, amt in [
+        ('chestUpper', [r'^chestUpper$', r'DEF-spine\.004$', r'chest_upper'], 'chest', 0.65),
+        ('neckUpper', [r'^neckUpper$', r'DEF-spine\.005$', r'neck_upper'], 'neck', 0.7),
+        ('abdomenUpper', [r'^abdomenUpper$'], 'spine1', 0.5),
+    ]:
+        if src_key not in tm: continue
+        ni = _find_named(Tg, tjoints, pats)
+        if ni is not None and ni not in out and ni not in tm.values():
+            sec_specs.append((ni, src_key, 'follow', amt, None))
+    # Fingers: curl from hand motion energy (procedural, study BVH has no finger channels)
+    # Genesis lIndex1 + Rigify f_index.01.L / DEF-f_index.01.L + thumb.01.L
+    finger_jobs = []
+    for side in 'LR':
+        for digit, dname in [('index','Index'),('middle','Mid'),('ring','Ring'),('pinky','Pinky')]:
+            for ji, suf in [(1,'01'),(2,'02'),(3,'03')]:
+                finger_jobs.append((side, ji, dname, [
+                    rf'^{side.lower()}{dname}{ji}$',
+                    rf'^f_{digit}\.{suf}\.{side}$',
+                    rf'^DEF-f_{digit}\.{suf}\.{side}$',
+                    rf'^{digit}\.{suf}\.{side}$',
+                ]))
+        for ji, suf in [(1,'01'),(2,'02'),(3,'03')]:
+            finger_jobs.append((side, ji, 'Thumb', [
+                rf'^{side.lower()}Thumb{ji}$',
+                rf'^thumb\.{suf}\.{side}$',
+                rf'^DEF-thumb\.{suf}\.{side}$',
+            ]))
+    for side, joint_i, dname, pats in finger_jobs:
+        hand_key = f'hand.{side}'
+        if hand_key not in tm: continue
+        ni = _find_named(Tg, tjoints, pats)
+        if ni is None or ni in out: continue
+        if any(s[0]==ni for s in sec_specs): continue
+        sec_specs.append((ni, hand_key, 'finger', 0.35 + 0.12*joint_i, {'side': side, 'joint': joint_i, 'name': dname}))
+    for side, hand_key in [('L','hand.L'),('R','hand.R')]:
+        if hand_key not in tm: continue
+        for cname in [f'{side.lower()}Carpal{i}' for i in range(1,5)]:
+            ni = _find_named(Tg, tjoints, [rf'^{cname}$'])
+            if ni is not None and ni not in out and all(s[0]!=ni for s in sec_specs):
+                sec_specs.append((ni, hand_key, 'finger', 0.15, {'side': side, 'joint': 0, 'name': cname}))
+    # Toes from foot (Genesis + Rigify toe.L + DEF-toe.L + small toes)
+    for side, foot_key in [('L','foot.L'),('R','foot.R')]:
+        if foot_key not in tm: continue
+        for pname in [rf'^{side.lower()}Toe$', rf'^toe\.{side}$', rf'^DEF-toe\.{side}$',
+                      rf'^{side.lower()}BigToe(_2)?$', rf'^bigToe(_2)?\.{side}$',
+                      rf'^{side.lower()}SmallToe\d(_2)?$', rf'^smallToe\d(_2)?\.{side}$']:
+            for i in tjoints:
+                n = Tg.nodes[i].get('name','') or ''
+                if re.fullmatch(pname, n) and i not in out and all(s[0]!=i for s in sec_specs):
+                    sec_specs.append((i, foot_key, 'toe', 0.4, None))
+    # Pond/Rigify spine.002/.003/.004/.005 follow chain if not already primary
+    spine_follow = [
+        (r'^spine\.002$', 'spine1', 0.55),
+        (r'^spine\.003$', 'chest', 0.6),
+        (r'^spine\.004$', 'neck', 0.65),
+        (r'^spine\.005$', 'head', 0.5),
+    ]
+    for pat, src_key, amt in spine_follow:
+        if src_key not in tm: continue
+        ni = _find_named(Tg, tjoints, [pat])
+        if ni is not None and ni not in out and ni not in tm.values() and all(s[0]!=ni for s in sec_specs):
+            sec_specs.append((ni, src_key, 'follow', amt, None))
+    # Head look residual: if head primary nearly frozen, add neck-derived micro-motion onto head
+    # (handled in write loop via amplify)
+
+    # Rest locals for secondaries
+    sec_rest = {ni: Tg.local(ni)[1].copy() for ni,_,_m,_a,_f in sec_specs}
+    primary_rest = {tm[k]: Tg.local(tm[k])[1].copy() for k in keys}
+
+    # Hand energy over clip for finger curl envelope
+    hand_energy = {}
+    for hk in ('hand.L','hand.R'):
+        if hk not in tm or tm[hk] not in out: continue
+        arr = out[tm[hk]]
+        # angular change vs frame 0
+        e = np.zeros(len(T))
+        q0 = arr[0]
+        for f in range(len(T)):
+            d = abs(np.dot(arr[f], q0)); e[f] = 1.0 - min(1.0, d)
+        # also frame-to-frame
+        for f in range(1, len(T)):
+            d = abs(np.dot(arr[f], arr[f-1])); e[f] = max(e[f], (1.0-min(1.0,d))*4)
+        hand_energy[hk] = e
+
+    # Amplify near-frozen primaries (head/hands/spine) so mapped channels actually move
+    AMP_KEYS = {'head': 2.8, 'neck': 1.6, 'hand.L': 2.2, 'hand.R': 2.2, 'chest': 1.4, 'spine2': 1.3}
+    for k, mul in AMP_KEYS.items():
+        if k not in tm or tm[k] not in out: continue
+        ni = tm[k]; arr = out[ni]; rest = primary_rest[ni]
+        # measure max deviation
+        mx = 0.0
+        for f in range(len(T)):
+            mx = max(mx, 1.0 - min(1.0, abs(np.dot(arr[f], rest))))
+        if mx < 0.02:  # nearly frozen relative to rest — amplify deltas
+            for f in range(len(T)):
+                delta = _delta_from_rest(rest, arr[f])
+                # scale rotation angle of delta
+                # delta as quat; blend toward amplified
+                # q = slerp(rest, local, mul) roughly via delta^mul approx slerp
+                t = min(mul, 3.0)
+                # convert: new = slerp(identity_delta applied, ...)
+                # simpler: slerp(rest, arr[f], t) clamped
+                arr[f] = _qslerp(rest, arr[f], t)
+                arr[f] /= np.linalg.norm(arr[f])
+            out[ni] = arr
+
+    # Write secondary curves
+    for ni, pk, mode, amt, meta in sec_specs:
+        rest = sec_rest[ni]
+        parent_ni = tm[pk]
+        par_rest = primary_rest[parent_ni]
+        arr = np.empty((len(T), 4))
+        for f in range(len(T)):
+            if mode == 'twist' or mode == 'follow':
+                # partial copy of parent local delta onto secondary rest
+                pdelta = _delta_from_rest(par_rest, out[parent_ni][f])
+                # scale quat rotation: slerp(I, pdelta, amt)
+                I = np.array([0.,0.,0.,1.])
+                scaled = _qslerp(I, pdelta, amt)
+                L = qmul(scaled, rest); L /= np.linalg.norm(L)
+            elif mode == 'finger':
+                # curl around local X (glTF) proportional to hand energy + sin phase
+                en = float(hand_energy.get(pk, np.zeros(len(T)))[f])
+                joint = (meta or {}).get('joint', 1)
+                phase = 0.35 * joint + 0.15 * np.sin(T[f] * 6.0 + (0.4 if (meta or {}).get('side')=='R' else 0))
+                ang = -(0.15 + en * 1.1 + phase) * amt  # curl inward
+                # local X rotation quat
+                half = ang * 0.5
+                curl = np.array([np.sin(half), 0., 0., np.cos(half)])
+                if 'Thumb' in ((meta or {}).get('name') or ''):
+                    curl = np.array([0., np.sin(half*0.7), np.sin(half*0.4), np.cos(half*0.7)])
+                    curl /= np.linalg.norm(curl)
+                L = qmul(curl, rest); L /= np.linalg.norm(L)
+            elif mode == 'toe':
+                pdelta = _delta_from_rest(par_rest, out[parent_ni][f])
+                I = np.array([0.,0.,0.,1.])
+                scaled = _qslerp(I, pdelta, amt)
+                L = qmul(scaled, rest); L /= np.linalg.norm(L)
+            else:
+                L = rest.copy()
+            if f and np.dot(L, arr[f-1]) < 0: L = -L
+            arr[f] = L
+        out[ni] = arr
+        tnodes.append(ni)
+    # de-dupe tnodes preserving order
+    seen=set(); tnodes[:] = [n for n in tnodes if not (n in seen or seen.add(n))]
+    an_extras_sec = {'secondary': len(sec_specs), 'secondary_modes': sorted({m for _,_,m,_,_ in sec_specs})}
+    print('SECONDARY', len(sec_specs), 'total_channels', len(tnodes), an_extras_sec)
+
+
+        # ---- append to target GLB ----
     js = tj; binb = bytearray(tb_)
     def add(arr, typ, mn=None, mx=None):
         while len(binb) % 4: binb.append(0)
@@ -201,7 +401,7 @@ def main():
         js['accessors'].append(acc_); return len(js['accessors'])-1
     ti_ = add(T.reshape(-1, 1), 'SCALAR', [float(T.min())], [float(T.max())])
     an = {'name': a.name or f'{a.clip}__retarget_ual', 'channels': [], 'samplers': [],
-          'extras': {'source': f'{a.src}#{a.clip}', 'method': 'tools/roster/retarget_inject.py world-space rest-delta', 'mapped': {k: tj['nodes'][tm[k]].get('name') for k in keys}}}
+          'extras': {'source': f'{a.src}#{a.clip}', 'method': 'tools/roster/retarget_inject.py world-space rest-delta + secondary expand', 'mapped': {k: tj['nodes'][tm[k]].get('name') for k in keys}, 'secondary': an_extras_sec}}
     for n in tnodes:
         oi = add(out[n], 'VEC4'); an['samplers'].append({'input': ti_, 'output': oi, 'interpolation': 'LINEAR'})
         an['channels'].append({'sampler': len(an['samplers'])-1, 'target': {'node': n, 'path': 'rotation'}})

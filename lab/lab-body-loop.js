@@ -39,6 +39,7 @@
     HorseDilder: { file: 'examples/toys/HorseDilder_phone.glb', drive: 0.32, jiggleKick: 0.45 },
     LubeTube: { file: 'examples/toys/LubeTube_phone.glb', drive: 0.06, jiggleKick: 0.05 },
     MagicWand: { file: 'examples/toys/MagicWand_phone.glb', drive: 0.34, jiggleKick: 0.5 },
+    Hitachi: { file: 'examples/toys/MagicWand_phone.glb', drive: 0.36, jiggleKick: 0.55 },
     Sharpie: { file: 'examples/toys/Sharpie_phone.glb', drive: 0.08, jiggleKick: 0.12 },
     AnalHook: { file: 'examples/props/AnalHook_phone.glb', drive: 0.24, jiggleKick: 0.36 },
     /* On-disk props already collected (examples/props/) — land into USE path. */
@@ -235,6 +236,25 @@
     return chips;
   }
 
+
+  /** Continuous toy use: while life.activeItem set, keep driving S/heat/jiggle/tissue. */
+  function tickActiveItem(life, dt) {
+    if (!life || !life.activeItem) return snapshot(life);
+    var until = life.itemUseUntilMs || 0;
+    var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    if (until && now > until) {
+      life.activeItem = null;
+      life.itemUseUntilMs = 0;
+      return snapshot(life);
+    }
+    var adult = life.adult || {};
+    if (adult.stopped || !adult.consentOn) {
+      life.activeItem = null;
+      return zeroAdultBody(life);
+    }
+    return applyInteractToBody(life, 'item', { itemId: life.activeItem, reactionId: life.itemReaction || 'into-it', dt: dt == null ? 0.05 : dt });
+  }
+
   function listToys() {
     return Object.keys(TOY_CATALOG).map(function (id) {
       return { id: id, file: TOY_CATALOG[id].file, drive: TOY_CATALOG[id].drive };
@@ -253,7 +273,8 @@
     applyInteractToBody: applyInteractToBody,
     zeroAdultBody: zeroAdultBody,
     bodyChips: bodyChips,
-    listToys: listToys
+    listToys: listToys,
+    tickActiveItem: tickActiveItem
   };
 
   root.PhysicsLabBodyLoop = api;

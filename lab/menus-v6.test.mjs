@@ -503,5 +503,23 @@ check('ViewerCamera module loaded', !!S.ViewerCamera && typeof S.ViewerCamera.cr
 }
 check('camera modes include viewInspect', !!(V6.CAMERA_MODES && V6.CAMERA_MODES.viewInspect));
 
+/* ---- t44/t46 continuous toy + Hitachi + no scale punch ---- */
+{
+  check('Hitachi aliases MagicWand file', !!(S.PhysicsLabBodyLoop.TOY_CATALOG.Hitachi && S.PhysicsLabBodyLoop.TOY_CATALOG.Hitachi.file === S.PhysicsLabBodyLoop.TOY_CATALOG.MagicWand.file));
+  check('tickActiveItem API', typeof S.PhysicsLabBodyLoop.tickActiveItem === 'function');
+  V6.adultSetConsent('Pond', true);
+  const before = V6.bodyFor('Pond');
+  const use = V6.interactWithItem('Pond', 'Hitachi', { roll: 0.02, durationMs: 500 });
+  check('Hitachi USE ok under consent', !!(use && use.ok && use.activeItem === 'Hitachi'), JSON.stringify(use && { ok: use.ok, active: use.activeItem, reaction: use.reaction }));
+  const life = V6.ensureLife('Pond');
+  check('activeItem armed on life', life.activeItem === 'Hitachi');
+  S.PhysicsLabBodyLoop.tickActiveItem(life, 0.2);
+  const mid = V6.bodyFor('Pond');
+  check('continuous tick keeps S elevated', !!(mid && mid.S > 0.25), JSON.stringify({ before: before && before.S, mid: mid && mid.S }));
+  check('continuous tick keeps jiggle energy', !!(mid && mid.jiggleEnergy > 0), String(mid && mid.jiggleEnergy));
+  V6.adultStop('Pond');
+  check('Stop clears activeItem', V6.ensureLife('Pond').activeItem == null);
+}
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

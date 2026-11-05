@@ -185,9 +185,8 @@
     var pp = pelvicOn ? pelvicPulse() : 0;
     var br = breath();
     var chest = bone('chestUpper'), belly = bone('abdomenLower'), pelv = bone('pelvis');
-    if (chest && chest.scale) chest.scale.setScalar(1 + br * 2 + hp * 0.015);
-    if (belly && belly.scale) belly.scale.setScalar(1 + br * 1.5 + S * 0.01);
-    if (pelv && pelv.scale) pelv.scale.setScalar(1 + pp);
+    /* t44/t46: no mesh.scale bust/belly punch — real oscillation is lab/core/jiggle-engine.js Verlet */
+    void br; void hp; void pp; void S; void chest; void belly; void pelv;
     var scales = {
       heart: 1 + hp * 0.08,
       lung_L: 1 + br * 6, lung_R: 1 + br * 6,

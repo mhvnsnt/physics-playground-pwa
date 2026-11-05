@@ -10,8 +10,8 @@
 'use strict';
 
 var CATS = [
-  { id: 'breast', label: 'Chest', re: /breast|bust|boob/i, depth: 6 },
-  { id: 'butt',   label: 'Butt',  re: /butt|glute|cheek/i, depth: 4 },
+  { id: 'breast', label: 'Chest', re: /breast|bust|boob|pectoral|lBreast|rBreast/i, depth: 6 },
+  { id: 'butt',   label: 'Butt',  re: /butt|glute|cheek|Balls/i, depth: 4 },
   { id: 'thigh',  label: 'Thighs',re: /thigh/i, depth: 1 },
   { id: 'belly',  label: 'Belly', re: /belly|stomach|tummy|abdom/i, depth: 3 },
   { id: 'hair',   label: 'Hair',  re: /hair|ponytail|pigtail|bun/i, depth: 6 },

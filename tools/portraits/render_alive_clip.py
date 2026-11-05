@@ -369,12 +369,12 @@ except Exception:
         sc.cycles.samples = 12
 if sc.render.engine.startswith("BLENDER_EEVEE"):
     try:
-        sc.eevee.taa_render_samples = 8
+        sc.eevee.taa_render_samples = int(os.environ.get("ALIVE_TAA", "8"))
     except Exception:
         pass
 sc.render.resolution_x = 384
 sc.render.resolution_y = 512 if CAMERA == "fullbody" else 384
-sc.render.resolution_percentage = 100
+sc.render.resolution_percentage = int(os.environ.get("ALIVE_RES_PCT", "100"))
 sc.render.image_settings.file_format = "PNG"
 sc.render.film_transparent = False
 
@@ -421,6 +421,7 @@ if pngs:
         "ffmpeg", "-y", "-framerate", str(FPS),
         "-start_number", str(start_n),
         "-i", pattern,
+        "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2",
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20",
         mp4,
     ]

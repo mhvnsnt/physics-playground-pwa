@@ -77,8 +77,13 @@
       'lab/lab-softbody.js', 'lab/lab-fluid.js', 'lab/lab-ragdoll.js',
       'lab/lab-rapier-bridge.js', 'lab/core/rapier-loader.js', 'lab/lab-morph.js',
       'lab/lab-inspect.js', 'lab/lab-rig.js', 'lab/lab-moveset.js',
-      'lab/lab-fight.js', 'lab/core/fight-ai.js', 'lab/lab-exertion.js',
-      'lab/lab-bulge.js', 'lab/lab-biomech.js'],
+      /* DEPLOY-FIX v57: fight-ai.js (window.FightCore) must load before
+       * lab-fight.js, which returns early without it. */
+      'lab/core/fight-ai.js', 'lab/lab-fight.js', 'lab/lab-exertion.js',
+      'lab/lab-bulge.js', 'lab/lab-biomech.js',
+      /* DEPLOY-FIX v57: the Lab capture bar (Snap/Rec) was listed as lazy in
+       * v45 but no group ever loaded lab/core/capture.js, so it vanished. */
+      'lab/core/capture.js', 'lab/lab-capture.js'],
     'face': ['lab/core/face.js', 'lab/core/face-landmarker.js',
       'lab/lab-face.js', 'lab/lab-faceparams.js', 'lab/lab-mocap.js'],
     'anatomy': ['lab/lab-anatomy.js', 'lab/lab-anatomy-layers.js'],
@@ -140,7 +145,9 @@
        * Lab picker was built once at boot, before any lab registered, and
        * was never rebuilt. Rebuild it once the groups finish loading, so
        * Lab buttons actually appear. A script load alone is not proof. */
-      Promise.all([loadGroup('lab-menus'), loadGroup('physics')]).then(function () {
+      /* DEPLOY-FIX v57: the face group (Face / Visemes lab) had no loader
+       * either, so that lab never appeared in the picker. */
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('face')]).then(function () {
         refreshLabPicker();
       });
     }

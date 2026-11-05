@@ -18,6 +18,16 @@ const wait = ms => page.waitForTimeout(ms);
 const shot = n => page.screenshot({ path: `${shots}/${n}.png`, timeout: 120000 }).catch(e => console.log("WARN | screenshot " + n + " | " + String(e).slice(0, 80)));
 
 await page.goto(base, { waitUntil: 'load' });
+// This test intentionally exercises the legacy Models/Lab shell after the
+// new bright menu's explicit escape hatch. Require the v2 control to be
+// visible; never let a hidden legacy #plGoApp satisfy the selector.
+await page.waitForSelector('#pl2-boot-app:visible', { timeout: 10000 });
+await page.locator('#pl2-boot-app').click();
+await page.waitForFunction(() => {
+  const root = document.getElementById('pl2-root');
+  return !!root && getComputedStyle(root).display === 'none';
+}, null, { timeout: 5000 });
+await wait(250);
 await page.click('.tab-btn[data-tab="tab-lab"]');
 await wait(500);
 const labs = await T(() => window.__labTest.labs());
@@ -205,7 +215,7 @@ fs = await T(() => window.__labTest.state('fight'));
 ok('AI harness runs 200 sims', fs.batch && fs.batch.n === 200 && fs.batch.A + fs.batch.B + fs.batch.draw === 200, JSON.stringify(fs.batch));
 await shot('18-ai-harness');
 await page.selectOption('#labControls .fight-sel:has-text("Fighter B") select', 'Scarlett');
-await page.waitForFunction(() => { const s = window.__labTest.state('fight'); return s && !s.clipsB && s.frame > 30; }, null, { timeout: 120000 }).catch(() => {});
+await page.waitForFunction(() => { const s = window.__labTest.state('fight'); return s && s.clipsA && !s.clipsB && s.frame > 30; }, null, { timeout: 120000 }).catch(() => {});
 fs = await T(() => window.__labTest.state('fight'));
 ok('fight: clipless rig uses procedural moves', fs && fs.clipsA && !fs.clipsB && fs.frame > 30, JSON.stringify(fs));
 await shot('19-fight-procedural');

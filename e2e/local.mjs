@@ -7,18 +7,34 @@ const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 const r = []; const ok = (n, c, d = '') => { r.push([n, !!c]); console.log((c ? 'PASS' : 'FAIL') + ' | ' + n + ' | ' + d); };
 const head = () => p.evaluate(() => document.getElementById('viewerName').textContent);
+// The bright boot menu overlays the app on every load; take its explicit
+// "Go to the app" escape hatch so clicks reach the legacy shell.
+const enterApp = async () => {
+  // After a reload the menu may not show again; only dismiss it when it is up.
+  const shown = await p.waitForSelector('#pl2-boot-app:visible', { timeout: 20000 }).then(() => true, () => false);
+  if (shown) {
+    await p.locator('#pl2-boot-app').click();
+    await p.waitForFunction(() => { const r = document.getElementById('pl2-root'); return !r || getComputedStyle(r).display === 'none'; }, null, { timeout: 5000 });
+  }
+  await p.waitForTimeout(250);
+  // The escape hatch now lands in the glass Lab world; this test is about the Models tab.
+  await p.click('.tab-btn[data-tab="tab-models"]');
+  await p.waitForTimeout(250);
+};
 await p.goto(base);
+await enterApp();
 await p.waitForFunction(() => /^Scarlett —/.test(document.getElementById('viewerName').textContent), null, { timeout: 120000 }).catch(() => {});
 ok('local loader visible on Models', await p.isVisible('#localLoad'));
 await p.setInputFiles('#llInput', 'examples/quaternius/Monk.fbx');
 await p.waitForFunction(() => /^Monk —/.test(document.getElementById('viewerName').textContent), null, { timeout: 60000 }).catch(() => {});
 ok('device file loads in viewer with clips', /Monk — \d+ meshes, [1-9]\d* clips/.test(await head()), await head());
 await p.waitForTimeout(1500);
-await p.screenshot({ path: out + '/local-loaded.png' });
+await p.screenshot({ path: out + '/local-loaded.png', timeout: 120000 });
 const saved = await p.evaluate(() => window.__localModels.store.all().then(a => a.map(x => x.name)));
 ok('saved to IndexedDB only', saved.includes('Monk'), JSON.stringify(saved));
 const net = []; p.on('request', q => { if (q.method() !== 'GET') net.push(q.method() + ' ' + q.url()); });
 await p.reload();
+await enterApp();
 await p.waitForSelector('#modelList .is-device', { timeout: 30000 }).catch(() => {});
 ok('device chip restored after reload', await p.isVisible('#modelList .model-chip:has(.is-device):has-text("Monk")'));
 await p.click('#modelList .model-chip:has-text("Monk")');
@@ -32,7 +48,7 @@ ok('Test in Lab opens it in the Inspector', await p.evaluate(() => { const s = w
 ok('auto-restore report shown', await p.isVisible('.restore-report'));
 await p.click('#labControls [data-act="deform"]');
 ok('deformation check runs', /No stretch|stretched/.test(await p.textContent('.restore-live')), await p.textContent('.restore-live'));
-await p.screenshot({ path: out + '/local-restore-report.png' });
+await p.screenshot({ path: out + '/local-restore-report.png', timeout: 120000 });
 await p.click('#labBack').catch(() => {});
 await p.click('.tab-btn[data-tab="tab-models"]');
 await p.click('#modelList .model-chip:has-text("Monk")');

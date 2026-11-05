@@ -40,3 +40,8 @@ Logged at Jay's order 2026-11-03 ~12:03: same for all other models and anything 
 
 ## Blocked
 - Deploy / live phone test: blocked on Vercel GitHub app authorization screen (user to approve personally). No live URL claimed until verified loading.
+
+## Progress 2026-11-05 (file evidence; no box above is ticked because none is fully met)
+- Real idle (UAL `Idle_Loop`, world rest-delta retarget onto each file's OWN rig, `tools/roster/retarget_inject.py`) added as the first clip, measured HAS_REAL_MOTION with 17 moving skin joints each (`docs/roster-truth-2026-11-05.json`, fields `previous_verdict`, `all_skin_joints`): Adri, Kiriko, Kiriko_full, Daldri, Conduit, Kasumi, ChunliSummer, Jessy (jessy_phone), Rahkasa, Essi, Poppy, Orn, BioFemale, Succubus, MrSmith, KirillVolkov, Wolf werewolf, Scarlett, Megami, Menajerii, Chatur. Idle only: walks, sets, jiggle and renders still open.
+- Blocked: Spooki (custom rig, 0/20 body bones map); Wolf women's (no skin); Baigo and Madelyn (Auto-Rig Pro: maps 20/20 but Blender proof shows arms still in T-pose, so not shipped); Qhala (no invented clip; select uses Qhala_complete.glb, which crashes the Blender 5.2 importer); Lestya/Tobi (broken clip times).
+- Toybox: 14 toy GLBs in examples/toys are cataloged in content/models.json (the SmutBase download box stays open; no downloads started).

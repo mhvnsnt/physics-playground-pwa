@@ -39,7 +39,7 @@
  * - Kept from v5: one active glass window at a time (Lyra Common
  *   UI stack rule, rebuilt in our own code), glass recipe
  *   blur 16px saturate 160%, 48px touch targets, 8px gaps,
- *   86%x78% windows, GTA camera bounce 900ms easeInOutCubic in
+ *   left glass rail (~260–320px / ~22–28% width), GTA camera bounce 900ms easeInOutCubic in
  *   the SAME world (no reload, no black flash), Invisible God
  *   distinct from first-person, VR future lane only and never
  *   faked, bright lighting, debug in ONE collapsed section
@@ -110,32 +110,1204 @@
     return '<svg class="v6-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
   }
 
+  /* Full-town spacing (Minecraft/Sims/GTA pattern): districts tens-to-
+   * hundreds of units apart so people travel, meet at a lot, and can
+   * get distance. Pads only — hasFile stays false until a real mesh. */
   var WORLD_LOTS = [
-    { id: 'town-square', name: 'Town Square', x: 0, z: 0, kind: 'plaza' },
-    { id: 'house-1', name: 'House 1', x: -8, z: -5, kind: 'house', interior: 'Bed, table, 2 chairs, lamp' },
-    { id: 'cafe', name: 'Cafe', x: 8, z: -5, kind: 'cafe', interior: 'Counter, 3 tables, chairs' },
-    { id: 'park', name: 'Park', x: -8, z: 6, kind: 'park' },
-    { id: 'beach', name: 'Sandy Beach', x: 9, z: 7, kind: 'beach' },
-    { id: 'ring', name: 'Boxing Ring', x: 0, z: -10, kind: 'ring' },
-    { id: 'stage', name: 'Concert Stage', x: 0, z: 10, kind: 'stage' }
+    { id: 'town-square', name: 'Town Square', x: 0, z: 0, kind: 'plaza', district: 'downtown', hasFile: false },
+    { id: 'cafe', name: 'Cafe', x: 48, z: -36, kind: 'cafe', district: 'downtown', hasFile: false, interior: 'Counter, 3 tables, chairs' },
+    { id: 'stage', name: 'Concert Stage', x: 0, z: 72, kind: 'stage', district: 'downtown', hasFile: false },
+    { id: 'house-1', name: 'House 1', x: -160, z: -40, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, table, 2 chairs, lamp' },
+    { id: 'house-2', name: 'House 2', x: -200, z: -8, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, couch, desk' },
+    { id: 'house-3', name: 'House 3', x: -176, z: 48, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, kitchenette' },
+    { id: 'house-4', name: 'House 4', x: -224, z: -64, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, bookshelf' },
+    { id: 'house-5', name: 'House 5', x: -140, z: 24, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, plant' },
+    { id: 'house-6', name: 'House 6', x: -192, z: 80, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, mirror' },
+    { id: 'park', name: 'Park', x: 140, z: 96, kind: 'park', district: 'recreation', hasFile: false },
+    { id: 'beach', name: 'Sandy Beach', x: 220, z: 40, kind: 'beach', district: 'recreation', hasFile: false },
+    { id: 'ring', name: 'Boxing Ring', x: 96, z: -140, kind: 'ring', district: 'recreation', hasFile: false }
   ];
+  var TOWN = {
+    interactRadius: 8,
+    sandboxRadius: 6,
+    walkSpeed: 5.5,
+    groundSize: 560,
+    cameraGodY: 220,
+    cameraGodZ: 280,
+    cameraLifeY: 260,
+    bounds: { minX: -280, maxX: 260, minZ: -180, maxZ: 140 }
+  };
+  var PERSONALITY_TRAITS = {
+    social: { seekFriend: 0.85, preferEmpty: 0.1, relateDelta: 3, label: 'social' },
+    friendly: { seekFriend: 0.6, preferEmpty: 0.2, relateDelta: 2, label: 'friendly' },
+    reserved: { seekFriend: 0.25, preferEmpty: 0.55, relateDelta: 1, label: 'reserved' },
+    antisocial: { seekFriend: 0.05, preferEmpty: 0.9, relateDelta: -1, label: 'antisocial' },
+    independent: { seekFriend: 0.35, preferEmpty: 0.45, relateDelta: 1, label: 'independent' }
+  };
+  var PERSON_TRAITS = {
+    'Qhala': 'friendly', 'Adri': 'social', 'Kiriko': 'reserved', 'Pond': 'friendly',
+    'Daldri': 'social', 'Conduit': 'independent', 'Kasumi': 'friendly', 'Chun-li Summer': 'social',
+    'Jessy 2.0': 'friendly', 'Scarlett': 'reserved', 'Megami': 'social', 'Menajerii': 'friendly',
+    'Chatur': 'independent', 'Essi': 'reserved', 'Poppy': 'social', 'Orn': 'antisocial',
+    'BioFemale': 'friendly', 'Succubus': 'social', 'Rahkasa': 'independent', 'MrSmith': 'reserved',
+    'KirillVolkov': 'antisocial', 'Wolf werewolf': 'independent', 'Melanie Hazelton': 'friendly',
+    'Astra': 'social', "Lae'zel": 'reserved', 'Build-A-Bod Female': 'friendly', 'Madelyn': 'social'
+  };
+  var PERSON_HOMES = {
+    'Qhala': 'house-1', 'Adri': 'house-2', 'Kiriko': 'house-3', 'Pond': 'house-4',
+    'Daldri': 'house-5', 'Conduit': 'house-6', 'Kasumi': 'house-1', 'Chun-li Summer': 'house-2',
+    'Jessy 2.0': 'house-3', 'Scarlett': 'house-4', 'Megami': 'house-5', 'Menajerii': 'house-6',
+    'Chatur': 'house-1', 'Essi': 'house-2', 'Poppy': 'house-3', 'Orn': 'house-4',
+    'BioFemale': 'house-5', 'Succubus': 'house-6', 'Rahkasa': 'house-1', 'MrSmith': 'house-2',
+    'KirillVolkov': 'house-3', 'Wolf werewolf': 'house-4', 'Melanie Hazelton': 'house-5',
+    'Astra': 'house-6', "Lae'zel": 'house-1', 'Build-A-Bod Female': 'house-2', 'Madelyn': 'house-3'
+  };
+  var MENU_PORTRAITS = {
+    'Qhala': 'content/menu-portraits/qhala.png',
+    'Adri': 'content/menu-portraits/adri.png',
+    'Kiriko': 'content/menu-portraits/kiriko.png',
+    'Pond': 'content/menu-portraits/pond.png',
+    'Daldri': 'content/menu-portraits/daldri.png',
+    'Conduit': 'content/menu-portraits/conduit.png',
+    'Kasumi': 'content/menu-portraits/kasumi.png',
+    'Chun-li Summer': 'content/menu-portraits/chun-li-summer.png',
+    'Jessy 2.0': 'content/menu-portraits/jessy-2-0.png',
+    'Scarlett': 'content/menu-portraits/scarlett.png',
+    'Megami': 'content/menu-portraits/megami.png',
+    'Menajerii': 'content/menu-portraits/menajerii.png',
+    'Chatur': 'content/menu-portraits/chatur.png',
+    'Essi': 'content/menu-portraits/essi.png',
+    'Poppy': 'content/menu-portraits/poppy.png',
+    'Orn': 'content/menu-portraits/orn.png',
+    'BioFemale': 'content/menu-portraits/biofemale.png',
+    'Succubus': 'content/menu-portraits/succubus.png',
+    'Rahkasa': 'content/menu-portraits/rahkasa.png',
+    'MrSmith': 'content/menu-portraits/mrsmith.png',
+    'KirillVolkov': 'content/menu-portraits/kirillvolkov.png',
+    'Wolf werewolf': 'content/menu-portraits/wolf-werewolf.png',
+    'Melanie Hazelton': 'content/menu-portraits/melanie-hazelton.png',
+    'Astra': 'content/menu-portraits/astra.png',
+    "Lae'zel": 'content/menu-portraits/laezel.png',
+    'Build-A-Bod Female': 'content/menu-portraits/build-a-bod-female.png',
+    'Madelyn': 'content/menu-portraits/madelyn.png'
+  };
+  function portraitFor(name) {
+    return MENU_PORTRAITS[name] || null;
+  }
+  function personalityFor(name) {
+    var key = PERSON_TRAITS[name] || 'friendly';
+    return PERSONALITY_TRAITS[key] || PERSONALITY_TRAITS.friendly;
+  }
+  function homeLotFor(name) {
+    return PERSON_HOMES[name] || 'house-1';
+  }
+  function placeDisplayName(placeId) {
+    var lot = lotById(placeId);
+    return lot ? lot.name : String(placeId || '');
+  }
+  function activityNamesPlace(activity, placeName) {
+    if (!activity || !placeName) return false;
+    var a = String(activity).toLowerCase();
+    var p = String(placeName).toLowerCase().replace(/^the\s+/, '');
+    if (a.indexOf(p) !== -1) return true;
+    var stem = p.replace(/\s+\d+$/, '');
+    if (stem && a.indexOf(stem) !== -1) return true;
+    if (/\bat home\b|\bhome\b/.test(a) && /house|home/.test(p)) return true;
+    return false;
+  }
+  function statusLine(activity, placeId) {
+    var placeName = placeDisplayName(placeId);
+    var act = String(activity || 'hanging out').trim();
+    if (activityNamesPlace(act, placeName)) return act;
+    return act + ' · ' + placeName;
+  }
+  function digestSentence(name, activity, placeId) {
+    var placeName = placeDisplayName(placeId);
+    var act = String(activity || 'hanging out').trim();
+    if (activityNamesPlace(act, placeName)) return name + ' was ' + act + '.';
+    return name + ' was ' + act + ' at ' + placeName + '.';
+  }
+  function stageFor(score) {
+    /* Bethesda-style disposition ranks + adult obsession as a high
+     * consented-bond state. Numbers only — map onto relate() 0–100. */
+    if (score <= 5) return 'rival';
+    if (score >= 92) return 'obsessed';
+    if (score >= 80) return 'partner';
+    if (score >= 55) return 'close';
+    if (score >= 25) return 'friend';
+    return 'stranger';
+  }
+  function bondKey(a, b) {
+    return a < b ? (a + '|' + b) : (b + '|' + a);
+  }
+  function relatePair(a, b, delta) {
+    if (!a || !b || a === b) return null;
+    if (!world.bonds) world.bonds = {};
+    var key = bondKey(a, b);
+    var rel = world.bonds[key] || { score: 0, stage: 'stranger', a: a, b: b };
+    rel.score = clamp(rel.score + delta, 0, 100);
+    rel.stage = stageFor(rel.score);
+    world.bonds[key] = rel;
+    return rel;
+  }
+  function bondsFor(name) {
+    var out = [];
+    if (!world.bonds) return out;
+    Object.keys(world.bonds).forEach(function (k) {
+      var rel = world.bonds[k];
+      if (rel.a === name || rel.b === name) {
+        out.push({ other: rel.a === name ? rel.b : rel.a, score: rel.score, stage: rel.stage });
+      }
+    });
+    out.sort(function (x, y) { return y.score - x.score; });
+    return out;
+  }
+  function bestFriendName(name) {
+    var list = bondsFor(name);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].stage === 'friend' || list[i].stage === 'close' || list[i].stage === 'partner') return list[i].other;
+    }
+    return null;
+  }
+  function peopleAtLot(lotId, withinRadius) {
+    var lot = lotById(lotId);
+    var r = withinRadius == null ? TOWN.interactRadius : withinRadius;
+    var out = [];
+    for (var i = 0; i < world.npcs.length; i++) {
+      var n = world.npcs[i];
+      var dx = n.x - lot.x, dz = n.z - lot.z;
+      if (Math.sqrt(dx * dx + dz * dz) <= r) out.push(n);
+    }
+    return out;
+  }
+  function canInteract(aName, bName) {
+    var a = findNpcByName(aName), b = findNpcByName(bName);
+    if (!a || !b) return false;
+    var dx = a.x - b.x, dz = a.z - b.z;
+    return Math.sqrt(dx * dx + dz * dz) <= TOWN.interactRadius;
+  }
+  function distLots(aId, bId) {
+    var a = lotById(aId), b = lotById(bId);
+    var dx = a.x - b.x, dz = a.z - b.z;
+    return Math.sqrt(dx * dx + dz * dz);
+  }
+  function chooseSocialDestination(name, fallbackPlace) {
+    var trait = personalityFor(name);
+    var friend = bestFriendName(name);
+    if (friend && Math.random() < trait.seekFriend) {
+      var fl = ensureLife(friend);
+      if (fl && fl.place) return fl.place;
+      var fn = findNpcByName(friend);
+      if (fn && fn.lot) return fn.lot;
+    }
+    if (Math.random() < trait.preferEmpty) {
+      var home = homeLotFor(name);
+      var emptiest = home, best = 1e9;
+      for (var i = 0; i < WORLD_LOTS.length; i++) {
+        var lot = WORLD_LOTS[i];
+        var count = peopleAtLot(lot.id, TOWN.interactRadius).length;
+        if (count < best) { best = count; emptiest = lot.id; }
+      }
+      return emptiest;
+    }
+    return fallbackPlace;
+  }
   function lotById(id) {
     for (var i = 0; i < WORLD_LOTS.length; i++) if (WORLD_LOTS[i].id === id) return WORLD_LOTS[i];
     return WORLD_LOTS[0];
   }
   var FAVORITES = [
-    'Adri', 'Kiriko', 'Qhala', 'Daldri', 'Conduit',
-    'Melanie Hazelton', 'Jessy 2.0', 'Kasumi', 'Chun-li Summer', "Lae'zel"
+    'Qhala', 'Adri', 'Kiriko', 'Pond', 'Daldri', 'Conduit',
+    'Kasumi', 'Chun-li Summer', 'Jessy 2.0', 'Scarlett', 'Madelyn',
+    'Melanie Hazelton', 'Astra', "Lae'zel", 'Megami', 'Menajerii',
+    'Chatur', 'Essi', 'Poppy', 'Orn', 'BioFemale', 'Succubus',
+    'Rahkasa', 'MrSmith', 'KirillVolkov', 'Wolf werewolf', 'Build-A-Bod Female'
   ];
+  /* Featured living lobby: cycle real on-disk GLBs with a real moving
+   * clip. Preferred order from Jay 2026-11-05. Load/unload one at a
+   * time (Adri alone is ~81 MB). Distant NPCs stay capsule figures. */
+  var LIFE_ROSTER = [
+    { name: 'Qhala', file: 'examples/qhala/Qhala_ual_phone.glb', clip: 'Dance_Loop__retarget_ual' },
+    { name: 'Adri', file: 'examples/adri/Adri_walk_phone.glb', clip: 'Walk_Loop__retarget_ual' },
+    { name: 'Kiriko', file: 'examples/kiriko/Kiriko_walk_phone.glb', clip: 'Walk_Loop__retarget_ual' },
+    { name: 'Pond', file: 'examples/pond/Pond_walk_phone.glb', clip: 'Walk_Loop__retarget_ual' },
+    { name: 'Daldri', file: 'examples/daldri/Daldri.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Conduit', file: 'examples/conduit/Conduit.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Kasumi', file: 'examples/kasumi/Kasumi.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Chun-li Summer', file: 'examples/chunli-summer/ChunliSummer.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Jessy 2.0', file: 'examples/jessy/jessy_phone.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Scarlett', file: 'examples/scarlett/Scarlett.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Megami', file: 'examples/megami/Megami.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Menajerii', file: 'examples/menajerii/Menajerii.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Chatur', file: 'examples/chatur/Chatur.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Essi', file: 'examples/essi/Essi.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Poppy', file: 'examples/poppy/Poppy.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Orn', file: 'examples/orn/Orn.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'BioFemale', file: 'examples/biofemale/BioFemale.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Succubus', file: 'examples/succubus/Succubus.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Rahkasa', file: 'examples/rahkasa/Rahkasa.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'MrSmith', file: 'examples/mrsmith/MrSmith.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'KirillVolkov', file: 'examples/kirillvolkov/KirillVolkov.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Wolf werewolf', file: 'examples/wolf-werewolf/wolf_werewolf_phone.glb', clip: 'Idle_Loop__retarget_ual' },
+    { name: 'Melanie Hazelton', file: 'examples/melanie/Melanie.glb', clip: 'LBF RIGAction' },
+    { name: 'Astra', file: 'examples/astra/Astra.glb', clip: 'TOBI_u_1_2_WHtimed' },
+    { name: "Lae'zel", file: 'examples/laezel/laezel_real.glb', clip: 'BG3 Female Rig.001|Scene' },
+    { name: 'Build-A-Bod Female', file: 'examples/buildabod/buildabod_phone_clip.glb', clip: 'AUTHORED_step_sway_loop' }
+  ];
+
+  var LIFE_MIN_MS = 3000, LIFE_MAX_MS = 15000;
+  /* Living systems 2026-11-05 (patterns only — Stardew schedules,
+   * Tomodachi pick-up + digest, Black & White / Townsmen god hand,
+   * Generative Agents thin memory). No commercial assets copied.
+   * Character choose is a relaxed glass WINDOW (one tap open/close),
+   * NOT a GTA hold-button radial wheel. */
+  var DEFAULT_LIVING_SCHEDULES = {"version":1,"pattern":"Stardew Valley schedule tables \u2014 pattern only, no commercial data","clockScale":48,"memoryCap":24,"people":{"Qhala":{"slots":[{"startMin":0,"place":"house-1","activity":"at home","clip":"Dance_Loop__retarget_ual"},{"startMin":360,"place":"house-1","activity":"at home","clip":"Dance_Loop__retarget_ual"},{"startMin":480,"place":"cafe","activity":"sitting with friends","clip":"Dance_Loop__retarget_ual"},{"startMin":600,"place":"park","activity":"stretching","clip":"Dance_Loop__retarget_ual"},{"startMin":720,"place":"town-square","activity":"hanging out","clip":"Dance_Loop__retarget_ual"},{"startMin":840,"place":"beach","activity":"sitting in the sand","clip":"Dance_Loop__retarget_ual"},{"startMin":1080,"place":"cafe","activity":"at the cafe","clip":"Dance_Loop__retarget_ual"},{"startMin":1260,"place":"house-1","activity":"at home","clip":"Dance_Loop__retarget_ual"}]},"Adri":{"slots":[{"startMin":60,"place":"house-1","activity":"getting ready","clip":"Walk_Loop__retarget_ual"},{"startMin":390,"place":"house-1","activity":"resting","clip":"Walk_Loop__retarget_ual"},{"startMin":510,"place":"park","activity":"walking in the park","clip":"Walk_Loop__retarget_ual"},{"startMin":630,"place":"cafe","activity":"sitting with friends","clip":"Walk_Loop__retarget_ual"},{"startMin":750,"place":"town-square","activity":"people-watching","clip":"Walk_Loop__retarget_ual"},{"startMin":900,"place":"stage","activity":"listening to music","clip":"Walk_Loop__retarget_ual"},{"startMin":1110,"place":"beach","activity":"wading","clip":"Walk_Loop__retarget_ual"},{"startMin":1290,"place":"house-1","activity":"resting","clip":"Walk_Loop__retarget_ual"}]},"Kiriko":{"slots":[{"startMin":90,"place":"house-1","activity":"at home","clip":"Walk_Loop__retarget_ual"},{"startMin":420,"place":"cafe","activity":"at the cafe","clip":"Walk_Loop__retarget_ual"},{"startMin":540,"place":"town-square","activity":"chatting","clip":"Walk_Loop__retarget_ual"},{"startMin":660,"place":"park","activity":"stretching","clip":"Walk_Loop__retarget_ual"},{"startMin":780,"place":"ring","activity":"at the ring","clip":"Walk_Loop__retarget_ual"},{"startMin":960,"place":"cafe","activity":"at the cafe","clip":"Walk_Loop__retarget_ual"},{"startMin":1140,"place":"stage","activity":"near the stage","clip":"Walk_Loop__retarget_ual"},{"startMin":1320,"place":"house-1","activity":"at home","clip":"Walk_Loop__retarget_ual"}]},"Pond":{"slots":[{"startMin":30,"place":"house-1","activity":"at home","clip":"Walk_Loop__retarget_ual"},{"startMin":450,"place":"park","activity":"stretching","clip":"Walk_Loop__retarget_ual"},{"startMin":570,"place":"beach","activity":"at the beach","clip":"Walk_Loop__retarget_ual"},{"startMin":690,"place":"town-square","activity":"chatting","clip":"Walk_Loop__retarget_ual"},{"startMin":810,"place":"cafe","activity":"having a drink","clip":"Walk_Loop__retarget_ual"},{"startMin":1020,"place":"park","activity":"watching birds","clip":"Walk_Loop__retarget_ual"},{"startMin":1200,"place":"house-1","activity":"getting ready","clip":"Walk_Loop__retarget_ual"}]},"Daldri":{"slots":[{"startMin":120,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":330,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":495,"place":"town-square","activity":"hanging out","clip":"Idle_Loop__retarget_ual"},{"startMin":615,"place":"cafe","activity":"sitting with friends","clip":"Idle_Loop__retarget_ual"},{"startMin":765,"place":"stage","activity":"listening to music","clip":"Idle_Loop__retarget_ual"},{"startMin":945,"place":"beach","activity":"wading","clip":"Idle_Loop__retarget_ual"},{"startMin":1125,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":1305,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"}]},"Conduit":{"slots":[{"startMin":150,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"},{"startMin":375,"place":"beach","activity":"sitting in the sand","clip":"Idle_Loop__retarget_ual"},{"startMin":525,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":645,"place":"town-square","activity":"hanging out","clip":"Idle_Loop__retarget_ual"},{"startMin":795,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":975,"place":"ring","activity":"at the ring","clip":"Idle_Loop__retarget_ual"},{"startMin":1155,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":1335,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"}]},"Kasumi":{"slots":[{"startMin":0,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":360,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":480,"place":"cafe","activity":"sitting with friends","clip":"Idle_Loop__retarget_ual"},{"startMin":600,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":720,"place":"town-square","activity":"hanging out","clip":"Idle_Loop__retarget_ual"},{"startMin":840,"place":"beach","activity":"sitting in the sand","clip":"Idle_Loop__retarget_ual"},{"startMin":1080,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":1260,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"}]},"Chun-li Summer":{"slots":[{"startMin":60,"place":"house-1","activity":"getting ready","clip":"Idle_Loop__retarget_ual"},{"startMin":390,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"},{"startMin":510,"place":"park","activity":"walking in the park","clip":"Idle_Loop__retarget_ual"},{"startMin":630,"place":"cafe","activity":"sitting with friends","clip":"Idle_Loop__retarget_ual"},{"startMin":750,"place":"town-square","activity":"people-watching","clip":"Idle_Loop__retarget_ual"},{"startMin":900,"place":"stage","activity":"listening to music","clip":"Idle_Loop__retarget_ual"},{"startMin":1110,"place":"beach","activity":"wading","clip":"Idle_Loop__retarget_ual"},{"startMin":1290,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"}]},"Jessy 2.0":{"slots":[{"startMin":90,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":420,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":540,"place":"town-square","activity":"chatting","clip":"Idle_Loop__retarget_ual"},{"startMin":660,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":780,"place":"ring","activity":"at the ring","clip":"Idle_Loop__retarget_ual"},{"startMin":960,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":1140,"place":"stage","activity":"near the stage","clip":"Idle_Loop__retarget_ual"},{"startMin":1320,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"}]},"Scarlett":{"slots":[{"startMin":30,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":450,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":570,"place":"beach","activity":"at the beach","clip":"Idle_Loop__retarget_ual"},{"startMin":690,"place":"town-square","activity":"chatting","clip":"Idle_Loop__retarget_ual"},{"startMin":810,"place":"cafe","activity":"having a drink","clip":"Idle_Loop__retarget_ual"},{"startMin":1020,"place":"park","activity":"watching birds","clip":"Idle_Loop__retarget_ual"},{"startMin":1200,"place":"house-1","activity":"getting ready","clip":"Idle_Loop__retarget_ual"}]},"Megami":{"slots":[{"startMin":120,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":330,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":495,"place":"town-square","activity":"hanging out","clip":"Idle_Loop__retarget_ual"},{"startMin":615,"place":"cafe","activity":"sitting with friends","clip":"Idle_Loop__retarget_ual"},{"startMin":765,"place":"stage","activity":"listening to music","clip":"Idle_Loop__retarget_ual"},{"startMin":945,"place":"beach","activity":"wading","clip":"Idle_Loop__retarget_ual"},{"startMin":1125,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":1305,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"}]},"Menajerii":{"slots":[{"startMin":150,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"},{"startMin":375,"place":"beach","activity":"sitting in the sand","clip":"Idle_Loop__retarget_ual"},{"startMin":525,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":645,"place":"town-square","activity":"hanging out","clip":"Idle_Loop__retarget_ual"},{"startMin":795,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":975,"place":"ring","activity":"at the ring","clip":"Idle_Loop__retarget_ual"},{"startMin":1155,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":1335,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"}]},"Chatur":{"slots":[{"startMin":0,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":360,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":480,"place":"cafe","activity":"sitting with friends","clip":"Idle_Loop__retarget_ual"},{"startMin":600,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":720,"place":"town-square","activity":"hanging out","clip":"Idle_Loop__retarget_ual"},{"startMin":840,"place":"beach","activity":"sitting in the sand","clip":"Idle_Loop__retarget_ual"},{"startMin":1080,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":1260,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"}]},"Essi":{"slots":[{"startMin":60,"place":"house-1","activity":"getting ready","clip":"Idle_Loop__retarget_ual"},{"startMin":390,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"},{"startMin":510,"place":"park","activity":"walking in the park","clip":"Idle_Loop__retarget_ual"},{"startMin":630,"place":"cafe","activity":"sitting with friends","clip":"Idle_Loop__retarget_ual"},{"startMin":750,"place":"town-square","activity":"people-watching","clip":"Idle_Loop__retarget_ual"},{"startMin":900,"place":"stage","activity":"listening to music","clip":"Idle_Loop__retarget_ual"},{"startMin":1110,"place":"beach","activity":"wading","clip":"Idle_Loop__retarget_ual"},{"startMin":1290,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"}]},"Poppy":{"slots":[{"startMin":90,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":420,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":540,"place":"town-square","activity":"chatting","clip":"Idle_Loop__retarget_ual"},{"startMin":660,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":780,"place":"ring","activity":"at the ring","clip":"Idle_Loop__retarget_ual"},{"startMin":960,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":1140,"place":"stage","activity":"near the stage","clip":"Idle_Loop__retarget_ual"},{"startMin":1320,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"}]},"Orn":{"slots":[{"startMin":30,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":450,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":570,"place":"beach","activity":"at the beach","clip":"Idle_Loop__retarget_ual"},{"startMin":690,"place":"town-square","activity":"chatting","clip":"Idle_Loop__retarget_ual"},{"startMin":810,"place":"cafe","activity":"having a drink","clip":"Idle_Loop__retarget_ual"},{"startMin":1020,"place":"park","activity":"watching birds","clip":"Idle_Loop__retarget_ual"},{"startMin":1200,"place":"house-1","activity":"getting ready","clip":"Idle_Loop__retarget_ual"}]},"BioFemale":{"slots":[{"startMin":120,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":330,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":495,"place":"town-square","activity":"hanging out","clip":"Idle_Loop__retarget_ual"},{"startMin":615,"place":"cafe","activity":"sitting with friends","clip":"Idle_Loop__retarget_ual"},{"startMin":765,"place":"stage","activity":"listening to music","clip":"Idle_Loop__retarget_ual"},{"startMin":945,"place":"beach","activity":"wading","clip":"Idle_Loop__retarget_ual"},{"startMin":1125,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":1305,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"}]},"Succubus":{"slots":[{"startMin":150,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"},{"startMin":375,"place":"beach","activity":"sitting in the sand","clip":"Idle_Loop__retarget_ual"},{"startMin":525,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":645,"place":"town-square","activity":"hanging out","clip":"Idle_Loop__retarget_ual"},{"startMin":795,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":975,"place":"ring","activity":"at the ring","clip":"Idle_Loop__retarget_ual"},{"startMin":1155,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":1335,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"}]},"Rahkasa":{"slots":[{"startMin":0,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":360,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":480,"place":"cafe","activity":"sitting with friends","clip":"Idle_Loop__retarget_ual"},{"startMin":600,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":720,"place":"town-square","activity":"hanging out","clip":"Idle_Loop__retarget_ual"},{"startMin":840,"place":"beach","activity":"sitting in the sand","clip":"Idle_Loop__retarget_ual"},{"startMin":1080,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":1260,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"}]},"MrSmith":{"slots":[{"startMin":60,"place":"house-1","activity":"getting ready","clip":"Idle_Loop__retarget_ual"},{"startMin":390,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"},{"startMin":510,"place":"park","activity":"walking in the park","clip":"Idle_Loop__retarget_ual"},{"startMin":630,"place":"cafe","activity":"sitting with friends","clip":"Idle_Loop__retarget_ual"},{"startMin":750,"place":"town-square","activity":"people-watching","clip":"Idle_Loop__retarget_ual"},{"startMin":900,"place":"stage","activity":"listening to music","clip":"Idle_Loop__retarget_ual"},{"startMin":1110,"place":"beach","activity":"wading","clip":"Idle_Loop__retarget_ual"},{"startMin":1290,"place":"house-1","activity":"resting","clip":"Idle_Loop__retarget_ual"}]},"KirillVolkov":{"slots":[{"startMin":90,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":420,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":540,"place":"town-square","activity":"chatting","clip":"Idle_Loop__retarget_ual"},{"startMin":660,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":780,"place":"ring","activity":"at the ring","clip":"Idle_Loop__retarget_ual"},{"startMin":960,"place":"cafe","activity":"at the cafe","clip":"Idle_Loop__retarget_ual"},{"startMin":1140,"place":"stage","activity":"near the stage","clip":"Idle_Loop__retarget_ual"},{"startMin":1320,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"}]},"Wolf werewolf":{"slots":[{"startMin":30,"place":"house-1","activity":"at home","clip":"Idle_Loop__retarget_ual"},{"startMin":450,"place":"park","activity":"stretching","clip":"Idle_Loop__retarget_ual"},{"startMin":570,"place":"beach","activity":"at the beach","clip":"Idle_Loop__retarget_ual"},{"startMin":690,"place":"town-square","activity":"chatting","clip":"Idle_Loop__retarget_ual"},{"startMin":810,"place":"cafe","activity":"having a drink","clip":"Idle_Loop__retarget_ual"},{"startMin":1020,"place":"park","activity":"watching birds","clip":"Idle_Loop__retarget_ual"},{"startMin":1200,"place":"house-1","activity":"getting ready","clip":"Idle_Loop__retarget_ual"}]},"Melanie Hazelton":{"slots":[{"startMin":120,"place":"house-1","activity":"at home","clip":"LBF RIGAction"},{"startMin":330,"place":"house-1","activity":"at home","clip":"LBF RIGAction"},{"startMin":495,"place":"town-square","activity":"hanging out","clip":"LBF RIGAction"},{"startMin":615,"place":"cafe","activity":"sitting with friends","clip":"LBF RIGAction"},{"startMin":765,"place":"stage","activity":"listening to music","clip":"LBF RIGAction"},{"startMin":945,"place":"beach","activity":"wading","clip":"LBF RIGAction"},{"startMin":1125,"place":"park","activity":"stretching","clip":"LBF RIGAction"},{"startMin":1305,"place":"house-1","activity":"resting","clip":"LBF RIGAction"}]},"Astra":{"slots":[{"startMin":150,"place":"house-1","activity":"resting","clip":"TOBI_u_1_2_WHtimed"},{"startMin":375,"place":"beach","activity":"sitting in the sand","clip":"TOBI_u_1_2_WHtimed"},{"startMin":525,"place":"park","activity":"stretching","clip":"TOBI_u_1_2_WHtimed"},{"startMin":645,"place":"town-square","activity":"hanging out","clip":"TOBI_u_1_2_WHtimed"},{"startMin":795,"place":"cafe","activity":"at the cafe","clip":"TOBI_u_1_2_WHtimed"},{"startMin":975,"place":"ring","activity":"at the ring","clip":"TOBI_u_1_2_WHtimed"},{"startMin":1155,"place":"cafe","activity":"at the cafe","clip":"TOBI_u_1_2_WHtimed"},{"startMin":1335,"place":"house-1","activity":"at home","clip":"TOBI_u_1_2_WHtimed"}]},"Lae'zel":{"slots":[{"startMin":0,"place":"house-1","activity":"at home","clip":"BG3 Female Rig.001|Scene"},{"startMin":360,"place":"house-1","activity":"at home","clip":"BG3 Female Rig.001|Scene"},{"startMin":480,"place":"cafe","activity":"sitting with friends","clip":"BG3 Female Rig.001|Scene"},{"startMin":600,"place":"park","activity":"stretching","clip":"BG3 Female Rig.001|Scene"},{"startMin":720,"place":"town-square","activity":"hanging out","clip":"BG3 Female Rig.001|Scene"},{"startMin":840,"place":"beach","activity":"sitting in the sand","clip":"BG3 Female Rig.001|Scene"},{"startMin":1080,"place":"cafe","activity":"at the cafe","clip":"BG3 Female Rig.001|Scene"},{"startMin":1260,"place":"house-1","activity":"at home","clip":"BG3 Female Rig.001|Scene"}]},"Build-A-Bod Female":{"slots":[{"startMin":60,"place":"house-1","activity":"getting ready","clip":"AUTHORED_step_sway_loop"},{"startMin":390,"place":"house-1","activity":"resting","clip":"AUTHORED_step_sway_loop"},{"startMin":510,"place":"park","activity":"walking in the park","clip":"AUTHORED_step_sway_loop"},{"startMin":630,"place":"cafe","activity":"sitting with friends","clip":"AUTHORED_step_sway_loop"},{"startMin":750,"place":"town-square","activity":"people-watching","clip":"AUTHORED_step_sway_loop"},{"startMin":900,"place":"stage","activity":"listening to music","clip":"AUTHORED_step_sway_loop"},{"startMin":1110,"place":"beach","activity":"wading","clip":"AUTHORED_step_sway_loop"},{"startMin":1290,"place":"house-1","activity":"resting","clip":"AUTHORED_step_sway_loop"}]}}};
+  var livingSchedules = DEFAULT_LIVING_SCHEDULES;
+  var CLOCK_SCALE = (livingSchedules && livingSchedules.clockScale) || 48;
+  var MEMORY_CAP = (livingSchedules && livingSchedules.memoryCap) || 24;
+  var EYE_HEIGHT = 1.6;
+  var GOD_HAND = {
+    heldName: null, holdY: 0, grabAt: null, lastPointer: null,
+    mode: 'idle', /* idle | grab | throw | freeze */
+    freezeName: null, throwVel: { x: 0, z: 0 },
+    dragStart: null, pointerDownAt: 0, pointerDownName: null
+  };
+  var peopleWindowOpen = false;
+  function scheduleFor(name) {
+    var people = livingSchedules && livingSchedules.people;
+    if (!people) return null;
+    return people[name] || null;
+  }
+  function slotAtMinutes(slots, minutes) {
+    if (!slots || !slots.length) return null;
+    var m = ((Math.floor(minutes) % (24 * 60)) + (24 * 60)) % (24 * 60);
+    var best = slots[0], bestStart = -1;
+    for (var i = 0; i < slots.length; i++) {
+      var s = slots[i].startMin | 0;
+      if (s <= m && s >= bestStart) { best = slots[i]; bestStart = s; }
+    }
+    /* If nothing started yet today, wrap to last overnight slot. */
+    if (bestStart < 0) {
+      best = slots[0];
+      for (var j = 0; j < slots.length; j++) {
+        if ((slots[j].startMin | 0) >= (best.startMin | 0)) best = slots[j];
+      }
+    }
+    return best;
+  }
+  function ensureLife(name) {
+    if (!world.lives) world.lives = {};
+    if (!world.lives[name]) {
+      var home = homeLotFor(name);
+      world.lives[name] = {
+        name: name, place: home, activity: 'idle', clip: null,
+        homeLot: home, personality: (PERSON_TRAITS[name] || 'friendly'),
+        slotStart: -1, memory: [], y: 0, stumbleLeft: 0, held: false, frozen: false,
+        seekingHome: false, lastReaction: null, reactionAnim: null, reactionUntil: 0,
+        packageInterrupted: false, resumeLot: null,
+        needs: defaultNeeds(), moodChip: null, dead: false, unplayable: false, body: null
+      };
+    } else {
+      if (!world.lives[name].homeLot) world.lives[name].homeLot = homeLotFor(name);
+      if (!world.lives[name].personality) world.lives[name].personality = PERSON_TRAITS[name] || 'friendly';
+      if (!world.lives[name].needs) world.lives[name].needs = defaultNeeds();
+      world.lives[name].dead = false;
+      world.lives[name].unplayable = false;
+    }
+    try { ensureMind(name); } catch (eMind) {}
+    try {
+      var BL0 = root.PhysicsLabBodyLoop;
+      if (BL0) BL0.ensureBody(world.lives[name]);
+    } catch (eBody) {}
+    try {
+      var DL0 = root.PhysicsLabDriveLoop;
+      if (DL0) DL0.ensureDrives(world.lives[name]);
+    } catch (eDrv) {}
+    try {
+      var TL0e = root.PhysicsLabTissueLattice;
+      if (TL0e) TL0e.ensureTissue(world.lives[name]);
+    } catch (eTis) {}
+    return world.lives[name];
+  }
+  function remember(name, place, activity) {
+    var life = ensureLife(name);
+    life.memory.push({ t: Math.floor(world.clockMinutes), place: place, activity: activity });
+    while (life.memory.length > MEMORY_CAP) life.memory.shift();
+    try {
+      ensureMind(name).observe(name + ' was ' + activity + (place ? (' at ' + place) : '') + '.', 3);
+    } catch (eR) {}
+  }
+  function applyScheduleSlot(name, slot, opts) {
+    if (!slot) return null;
+    var life = ensureLife(name);
+    var placeId = slot.place;
+    if (placeId === 'house-1' || placeId === 'home') placeId = life.homeLot || homeLotFor(name);
+    if (!(opts && opts.skipSocial)) {
+      var traitS = personalityFor(name);
+      /* Ambient Rockstar/Sims choice: sometimes seek a friend or empty lot. */
+      if (Math.random() < Math.max(traitS.seekFriend, traitS.preferEmpty) * 0.55) {
+        var socialPick = chooseSocialDestination(name, placeId);
+        if (socialPick) placeId = socialPick;
+      }
+    }
+    var changed = (life.slotStart !== (slot.startMin | 0)) || life.place !== placeId || life.activity !== slot.activity;
+    if (changed) {
+      if (life.slotStart >= 0 || life.activity !== 'idle') remember(name, placeId, slot.activity);
+      life.place = placeId;
+      life.activity = slot.activity;
+      life.clip = slot.clip || null;
+      life.slotStart = slot.startMin | 0;
+      life.seekingHome = false;
+      if (!(opts && opts.skipMove)) {
+        var lot = lotById(placeId);
+        var sand = TOWN.sandboxRadius * 0.4;
+        var tx = lot.x + (Math.random() * 2 - 1) * sand;
+        var tz = lot.z + (Math.random() * 2 - 1) * sand;
+        for (var i = 0; i < world.npcs.length; i++) {
+          if (world.npcs[i].name === name && !world.npcs[i].held) {
+            world.npcs[i].targetLot = lot.id;
+            world.npcs[i].targetX = tx;
+            world.npcs[i].targetZ = tz;
+            world.npcs[i].activity = slot.activity;
+            world.npcs[i].place = placeId;
+            if (world.npcs[i].state === 'dwell' || world.npcs[i].state === 'sandbox') {
+              world.npcs[i].state = 'walk';
+            }
+          }
+        }
+      }
+    }
+    return life;
+  }
+  function advanceAllSchedules() {
+    var people = livingSchedules && livingSchedules.people;
+    if (!people) return;
+    var names = Object.keys(people);
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i];
+      var sched = people[name];
+      if (!sched || !sched.slots) continue;
+      var life = ensureLife(name);
+      if (life.held || life.frozen) continue;
+      var slot = slotAtMinutes(sched.slots, world.clockMinutes);
+      applyScheduleSlot(name, slot, null);
+    }
+  }
+  function nextScheduleAction(name) {
+    var sched = scheduleFor(name);
+    if (!sched || !sched.slots || !sched.slots.length) return null;
+    var life = ensureLife(name);
+    var idx = 0;
+    for (var i = 0; i < sched.slots.length; i++) {
+      if ((sched.slots[i].startMin | 0) === life.slotStart) { idx = i; break; }
+    }
+    var next = sched.slots[(idx + 1) % sched.slots.length];
+    return { name: name, place: next.place, activity: next.activity, clip: next.clip || null, startMin: next.startMin | 0 };
+  }
+  function listLivingPeople() {
+    var out = [];
+    var seen = {};
+    function add(name, source) {
+      if (!name || seen[name]) return;
+      seen[name] = true;
+      var life = ensureLife(name);
+      var sched = scheduleFor(name);
+      if (sched && sched.slots && life.slotStart < 0) {
+        applyScheduleSlot(name, slotAtMinutes(sched.slots, world.clockMinutes), { skipMove: true });
+      }
+      var npc = null;
+      for (var i = 0; i < world.npcs.length; i++) if (world.npcs[i].name === name) npc = world.npcs[i];
+      var friend = bestFriendName(name);
+      var bonds = bondsFor(name);
+      out.push({
+        name: name,
+        place: life.place,
+        activity: life.activity,
+        status: statusLine(life.activity, life.place),
+        clip: life.clip,
+        source: source,
+        portrait: portraitFor(name),
+        homeLot: life.homeLot || homeLotFor(name),
+        personality: life.personality || (PERSON_TRAITS[name] || 'friendly'),
+        friendWith: friend,
+        topBond: bonds[0] || null,
+        moodChip: life.moodChip || life.spiralState || (typeof moodFromNeeds === 'function' ? moodFromNeeds(life.needs) : null),
+        spiral: life.spiral || 0,
+        spiralState: life.spiralState || null,
+        needs: life.needs ? {
+          energy: life.needs.energy, hunger: life.needs.hunger, hygiene: life.needs.hygiene,
+          fun: life.needs.fun, social: life.needs.social, comfort: life.needs.comfort
+        } : null,
+        dead: false, unplayable: false,
+        x: npc ? npc.x : (lotById(life.place).x),
+        z: npc ? npc.z : (lotById(life.place).z),
+        y: life.y || 0,
+        held: !!life.held,
+        frozen: !!life.frozen,
+        inWorld: !!npc || source === 'life-roster'
+      });
+    }
+    for (var r = 0; r < LIFE_ROSTER.length; r++) add(LIFE_ROSTER[r].name, 'life-roster');
+    for (var n = 0; n < world.npcs.length; n++) add(world.npcs[n].name, 'npc');
+    if (world.lifeCycle && world.lifeCycle.currentName) add(world.lifeCycle.currentName, 'featured');
+    return out;
+  }
+  function loadSchedules(data) {
+    if (!data || !data.people) return { ok: false, reason: 'bad-schedules' };
+    livingSchedules = data;
+    CLOCK_SCALE = data.clockScale || CLOCK_SCALE;
+    MEMORY_CAP = data.memoryCap || MEMORY_CAP;
+    advanceAllSchedules();
+    return { ok: true, people: Object.keys(data.people).length, clockScale: CLOCK_SCALE };
+  }
+  function getAwayDigest(limit) {
+    var lim = limit || 8;
+    var lines = [];
+    var entries = [];
+    var people = listLivingPeople();
+    for (var i = 0; i < people.length; i++) {
+      var life = ensureLife(people[i].name);
+      if (!life.memory.length) continue;
+      var last = life.memory[life.memory.length - 1];
+      var line = digestSentence(people[i].name, last.activity, last.place);
+      /* Guard: never emit place-duplicating slop like "at the cafe at Cafe". */
+      if (/\bat\s+.+\bat\s+/i.test(line)) {
+        line = digestSentence(people[i].name, last.activity, null);
+      }
+      lines.push(line);
+      entries.push({ name: people[i].name, line: line, portrait: portraitFor(people[i].name), place: last.place, activity: last.activity });
+      if (lines.length >= lim) break;
+    }
+    if (!lines.length) {
+      lines.push('Nothing much happened yet — people are just starting their day.');
+      entries.push({ name: null, line: lines[0], portrait: null });
+    }
+    world.lastDigest = { atMinutes: Math.floor(world.clockMinutes), lines: lines.slice(), entries: entries.slice() };
+    return { ok: true, lines: lines, entries: entries, atMinutes: world.lastDigest.atMinutes };
+  }
+  function findNpcByName(name) {
+    for (var i = 0; i < world.npcs.length; i++) if (world.npcs[i].name === name) return world.npcs[i];
+    return null;
+  }
+  function pickUpPerson(name) {
+    if (world.cameraMode !== 'invisibleGod' && world.cameraMode !== 'lifeSim') {
+      return { ok: false, reason: 'god-mode-only', name: name };
+    }
+    var npc = findNpcByName(name);
+    var life = ensureLife(name);
+    if (!npc && FAVORITES.indexOf(name) === -1 && !scheduleFor(name)) {
+      return { ok: false, reason: 'unknown-person', name: name };
+    }
+    if (GOD_HAND.heldName && GOD_HAND.heldName !== name) dropPerson();
+    life.held = true; life.y = 2.4; life.stumbleLeft = 0;
+    if (npc) { npc.held = true; npc.state = 'held'; }
+    GOD_HAND.heldName = name; GOD_HAND.mode = 'grab'; GOD_HAND.holdY = 2.4;
+    world.selectedCharacter = name; world.tappedNeighbour = name;
+    return { ok: true, name: name, y: life.y, mode: 'grab' };
+  }
+  function dropPerson() {
+    var name = GOD_HAND.heldName;
+    if (!name) return { ok: false, reason: 'nothing-held' };
+    var life = ensureLife(name);
+    life.held = false; life.y = 0; life.stumbleLeft = 1.2;
+    var npc = findNpcByName(name);
+    if (npc) { npc.held = false; npc.state = 'dwell'; npc.dwellLeft = 1.2; }
+    GOD_HAND.heldName = null; GOD_HAND.mode = 'idle'; GOD_HAND.holdY = 0;
+    /* If thrown/dropped far from home, path home or toward a friend. */
+    var home = lotById(life.homeLot || homeLotFor(name));
+    var dxh = (npc ? npc.x : home.x) - home.x, dzh = (npc ? npc.z : home.z) - home.z;
+    var away = Math.sqrt(dxh * dxh + dzh * dzh);
+    if (away > TOWN.interactRadius * 2) {
+      var friend = bestFriendName(name);
+      var dest = home;
+      if (friend && Math.random() < 0.45) {
+        var fl = ensureLife(friend);
+        dest = lotById(fl.place || fl.homeLot || homeLotFor(friend));
+      }
+      life.seekingHome = true;
+      life.place = dest.id;
+      if (npc) {
+        npc.targetLot = dest.id; npc.targetX = dest.x; npc.targetZ = dest.z; npc.state = 'walk';
+      }
+    } else {
+      var sched = scheduleFor(name);
+      if (sched && sched.slots) applyScheduleSlot(name, slotAtMinutes(sched.slots, world.clockMinutes), { skipSocial: true });
+    }
+    return { ok: true, name: name, resumed: true };
+  }
+  function throwHeldPerson(dx, dz) {
+    var name = GOD_HAND.heldName;
+    if (!name) return { ok: false, reason: 'nothing-held' };
+    var life = ensureLife(name);
+    var npc = findNpcByName(name);
+    var vx = (dx || 0) * 4, vz = (dz || 0) * 4;
+    if (npc) {
+      npc.x = clamp(npc.x + vx, -21, 21);
+      npc.z = clamp(npc.z + vz, -21, 21);
+      npc.held = false; npc.state = 'dwell'; npc.dwellLeft = 1.5;
+    }
+    life.held = false; life.y = 0; life.stumbleLeft = 1.5;
+    GOD_HAND.heldName = null; GOD_HAND.mode = 'throw'; GOD_HAND.throwVel = { x: vx, z: vz };
+    setTimeout(function () { if (GOD_HAND.mode === 'throw') GOD_HAND.mode = 'idle'; }, 400);
+    return { ok: true, name: name, thrown: true, x: npc ? npc.x : null, z: npc ? npc.z : null };
+  }
+  function ticklePerson(name) {
+    var r = pokeFigure(name);
+    var react = interactWith(name, 'tickle');
+    if (r.ok) {
+      var life = ensureLife(name);
+      life.y = Math.max(life.y, 0.15);
+      life.stumbleLeft = Math.max(life.stumbleLeft, 0.4);
+    }
+    return r.ok ? { ok: true, name: name, action: 'tickle', reaction: react.reaction, pokeCount: r.pokeCount, affection: r.affection, trust: r.trust } : r;
+  }
+  function freezePose(name) {
+    var life = ensureLife(name);
+    life.frozen = true;
+    GOD_HAND.freezeName = name; GOD_HAND.mode = 'freeze';
+    var npc = findNpcByName(name);
+    if (npc) { npc.state = 'dwell'; npc.dwellLeft = 9999; npc.frozen = true; }
+    return { ok: true, name: name, frozen: true };
+  }
+  function unfreezePose(name) {
+    var life = ensureLife(name || GOD_HAND.freezeName);
+    if (!life) return { ok: false, reason: 'nobody-frozen' };
+    life.frozen = false;
+    var n = name || life.name;
+    var npc = findNpcByName(n);
+    if (npc) { npc.frozen = false; npc.dwellLeft = 2; }
+    if (GOD_HAND.freezeName === n) { GOD_HAND.freezeName = null; GOD_HAND.mode = 'idle'; }
+    return { ok: true, name: n, frozen: false };
+  }
+  function focusPersonCamera(name) {
+    var people = listLivingPeople();
+    var row = null;
+    for (var i = 0; i < people.length; i++) if (people[i].name === name) row = people[i];
+    if (!row && FAVORITES.indexOf(name) === -1) return { ok: false, reason: 'unknown-person', name: name };
+    world.selectedCharacter = name;
+    world.tappedNeighbour = name;
+    var from = { x: world.camera.x, y: world.camera.y, z: world.camera.z };
+    if (labCtx && labCtx.camera) {
+      from = { x: labCtx.camera.position.x, y: labCtx.camera.position.y, z: labCtx.camera.position.z };
+    }
+    var to = { x: (row ? row.x : 0) + 2, y: 3.2, z: (row ? row.z : 0) + 5, target: name };
+    var plan = { ok: true, character: name, worldId: world.worldId, keepsWorld: true,
+      keepsModel: true, blackScreen: false, reload: false, browseOnly: true,
+      camera: { from: from, to: to, durationMs: SETTINGS.cameraBounce ? 900 : 0, easing: 'easeInOutCubic' } };
+    world.camera.flying = true; world.camera.flyProgress = 0;
+    world.flyPlan = plan; world.flyElapsedMs = 0;
+    world.camera.x = from.x; world.camera.y = from.y; world.camera.z = from.z;
+    return plan;
+  }
+  function shrinkToEyeLevel(name) {
+    var target = name || world.selectedCharacter || (world.lifeCycle && world.lifeCycle.currentName);
+    if (!target) return { ok: false, reason: 'no-target' };
+    var npc = findNpcByName(target);
+    var life = ensureLife(target);
+    var x = npc ? npc.x : lotById(life.place).x;
+    var z = npc ? npc.z : lotById(life.place).z;
+    var from = { x: world.camera.x, y: world.camera.y, z: world.camera.z };
+    if (labCtx && labCtx.camera) from = { x: labCtx.camera.position.x, y: labCtx.camera.position.y, z: labCtx.camera.position.z };
+    var to = { x: x, y: EYE_HEIGHT, z: z, target: target };
+    world.selectedCharacter = target;
+    /* Bridge Invisible God → first-person at that body, same world, no reload. */
+    world.cameraMode = 'firstPerson';
+    appliedMode = null;
+    var plan = { ok: true, character: target, worldId: world.worldId, keepsWorld: true,
+      keepsModel: true, blackScreen: false, reload: false, eyeLevel: true,
+      camera: { from: from, to: to, durationMs: 900, easing: 'easeInOutCubic' } };
+    world.camera.flying = true; world.flyPlan = plan; world.flyElapsedMs = 0;
+    world.player.x = x; world.player.z = z;
+    return plan;
+  }
+  function openPeopleWindow() {
+    peopleWindowOpen = true;
+    world.peopleWindowOpen = true;
+    return { ok: true, open: true, people: listLivingPeople() };
+  }
+  function closePeopleWindow() {
+    peopleWindowOpen = false;
+    world.peopleWindowOpen = false;
+    return { ok: true, open: false };
+  }
+  function togglePeopleWindow() {
+    return peopleWindowOpen ? closePeopleWindow() : openPeopleWindow();
+  }
+
+  /* Parallel-lives needs — Tomodachi / Animal Crossing / Bethesda
+   * packages / GTA+RDR2 ambient. Numbers exist; THEY act on them.
+   * Player can optionally add/take. Low needs change mood + reaction
+   * weights. Never die / pass-out-fail / caretaking HUD. No Sims
+   * babysitting loop. */
+  var NEED_KEYS = ['energy', 'hunger', 'hygiene', 'fun', 'social', 'comfort'];
+  var NEED_LOTS = {
+    hunger: ['cafe', 'house-1', 'house-2', 'house-3', 'house-4', 'house-5', 'house-6'],
+    energy: ['house-1', 'house-2', 'house-3', 'house-4', 'house-5', 'house-6'],
+    hygiene: ['house-1', 'house-2', 'house-3', 'house-4', 'house-5', 'house-6', 'beach'],
+    fun: ['park', 'beach', 'stage', 'ring', 'town-square'],
+    social: ['cafe', 'town-square', 'park', 'stage'],
+    comfort: ['house-1', 'house-2', 'house-3', 'house-4', 'house-5', 'house-6', 'park']
+  };
+  var NEED_ACTIONS = {
+    hunger: { activity: 'eating', delta: { hunger: 28, energy: 4 } },
+    energy: { activity: 'resting', delta: { energy: 35, comfort: 10 } },
+    hygiene: { activity: 'showering', delta: { hygiene: 32, comfort: 8 } },
+    fun: { activity: 'playing', delta: { fun: 24, social: 6 } },
+    social: { activity: 'chatting', delta: { social: 22, fun: 6 } },
+    comfort: { activity: 'resting', delta: { comfort: 20, energy: 8 } }
+  };
+  function defaultNeeds() {
+    return { energy: 72, hunger: 68, hygiene: 70, fun: 65, social: 60, comfort: 74 };
+  }
+  function moodFromNeeds(needs) {
+    if (!needs) return null;
+    var lowest = null, val = 101;
+    for (var i = 0; i < NEED_KEYS.length; i++) {
+      var k = NEED_KEYS[i];
+      if (needs[k] < val) { val = needs[k]; lowest = k; }
+    }
+    if (val >= 45) return null;
+    if (lowest === 'hunger') return val < 20 ? 'hungry' : 'peckish';
+    if (lowest === 'energy') return val < 20 ? 'tired' : 'in a mood';
+    if (lowest === 'hygiene') return val < 20 ? 'wants a wash' : 'in a mood';
+    if (lowest === 'fun') return val < 20 ? 'bored' : 'in a mood';
+    if (lowest === 'social') return val < 20 ? 'distant' : 'in a mood';
+    if (lowest === 'comfort') return val < 20 ? 'cranky' : 'in a mood';
+    return 'in a mood';
+  }
+  function applyNeedDelta(life, delta) {
+    if (!life.needs) life.needs = defaultNeeds();
+    Object.keys(delta || {}).forEach(function (k) {
+      if (NEED_KEYS.indexOf(k) === -1) return;
+      life.needs[k] = clamp(life.needs[k] + delta[k], 0, 100);
+    });
+    life.moodChip = moodFromNeeds(life.needs);
+    life.dead = false;
+    life.unplayable = false;
+    return life.needs;
+  }
+  function decayNeeds(life, minutes) {
+    if (!life.needs) life.needs = defaultNeeds();
+    var hours = Math.max(0, minutes) / 60;
+    if (hours <= 0) return life.needs;
+    life.needs.energy = clamp(life.needs.energy - 4 * hours, 0, 100);
+    life.needs.hunger = clamp(life.needs.hunger - 6 * hours, 0, 100);
+    life.needs.hygiene = clamp(life.needs.hygiene - 3 * hours, 0, 100);
+    life.needs.fun = clamp(life.needs.fun - 3 * hours, 0, 100);
+    life.needs.social = clamp(life.needs.social - 2 * hours, 0, 100);
+    life.needs.comfort = clamp(life.needs.comfort - 2 * hours, 0, 100);
+    life.moodChip = moodFromNeeds(life.needs);
+    life.dead = false;
+    life.unplayable = false;
+    return life.needs;
+  }
+  function pickAutonomousNeed(life) {
+    var needs = life.needs || defaultNeeds();
+    var trait = personalityFor(life.name);
+    var candidates = [];
+    for (var i = 0; i < NEED_KEYS.length; i++) {
+      var k = NEED_KEYS[i];
+      if (needs[k] <= 35) candidates.push({ key: k, urgency: 40 - needs[k] });
+    }
+    if (!candidates.length) return null;
+    candidates.sort(function (a, b) { return b.urgency - a.urgency; });
+    var top = candidates[0];
+    var skipChance = 0.12;
+    if ((top.key === 'social' || top.key === 'fun') && (trait.label === 'antisocial' || trait.label === 'independent')) skipChance = 0.55;
+    if (trait.label === 'reserved' && top.key === 'social') skipChance = 0.35;
+    if (Math.random() < skipChance) return { key: top.key, skipped: true };
+    return { key: top.key, skipped: false };
+  }
+  function fulfillNeedAutonomy(name, needKey) {
+    var life = ensureLife(name);
+    if (life.held || life.frozen) return { ok: false, reason: 'busy' };
+    var plan = NEED_ACTIONS[needKey];
+    if (!plan) return { ok: false, reason: 'unknown-need' };
+    var lots = NEED_LOTS[needKey] || [];
+    var home = life.homeLot || homeLotFor(name);
+    var destId = home;
+    for (var i = 0; i < lots.length; i++) {
+      if (lots[i] === home || lotById(lots[i])) { destId = lots[i]; break; }
+    }
+    if (needKey === 'hunger' && lots.indexOf('cafe') !== -1) destId = 'cafe';
+    if (needKey === 'hygiene' && Math.random() < 0.35 && lots.indexOf('beach') !== -1) destId = 'beach';
+    if (needKey === 'energy' || needKey === 'comfort') destId = home;
+    var dest = lotById(destId);
+    life.place = dest.id;
+    life.activity = plan.activity;
+    life.moodChip = 'headed to the ' + String(dest.name || dest.id).toLowerCase().replace(/^the\s+/, '');
+    applyNeedDelta(life, plan.delta);
+    remember(name, dest.id, plan.activity);
+    var npc = findNpcByName(name);
+    if (npc && !npc.held) {
+      npc.targetLot = dest.id; npc.targetX = dest.x; npc.targetZ = dest.z;
+      npc.state = 'walk'; npc.activity = plan.activity; npc.place = dest.id;
+    }
+    return { ok: true, name: name, need: needKey, place: dest.id, activity: plan.activity, needs: life.needs, moodChip: life.moodChip };
+  }
+  function tickNeedsAutonomy(dtMinutes) {
+    var names = Object.keys(world.lives || {});
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i];
+      var life = ensureLife(name);
+      if (life.held || life.frozen) continue;
+      decayNeeds(life, dtMinutes);
+      var pick = pickAutonomousNeed(life);
+      if (pick && pick.skipped) {
+        try {
+          var md = ensureMind(name);
+          md.deepenSpiral(8, 'skipped ' + pick.key);
+          life.spiral = md.spiral; life.spiralState = md.spiralState;
+          life.moodChip = md.spiralState || life.moodChip;
+        } catch (eSkip) {}
+        continue;
+      }
+      if (!pick) continue;
+      if (life.needs[pick.key] > 28 && Math.random() > 0.08) continue;
+      fulfillNeedAutonomy(name, pick.key);
+      try { ensureMind(name).easeSpiral(5, 'self-care ' + pick.key); } catch (eCare) {}
+    }
+  }
+  function playerNeedAction(name, action, opts) {
+    opts = opts || {};
+    var life = ensureLife(name);
+    var adult = ensureAdult(name);
+    var tone = opts.tone || 'ordinary';
+    if (tone === 'nsfw' && (!adult.consentOn || adult.stopped)) {
+      return { ok: false, reason: 'consent-required', tone: tone, reaction: 'stop', dead: false, unplayable: false };
+    }
+    if (adult.stopped && (tone === 'romantic' || tone === 'nsfw')) {
+      return { ok: false, reason: 'stopped', tone: tone, reaction: 'stop', dead: false, unplayable: false };
+    }
+    var delta = {};
+    var activity = action;
+    var place = life.place;
+    if (action === 'bringFood' || action === 'takeOutToEat') {
+      delta = { hunger: 30, fun: 6, social: 8, comfort: 4 };
+      activity = action === 'takeOutToEat' ? 'eating out' : 'eating';
+      place = action === 'takeOutToEat' ? 'cafe' : (life.place || homeLotFor(name));
+    } else if (action === 'suggestShower') {
+      delta = { hygiene: 34, comfort: 10 };
+      activity = 'showering';
+      place = life.homeLot || homeLotFor(name);
+    } else if (action === 'takeSwimming') {
+      delta = { fun: 22, hygiene: 12, energy: -6, social: 8 };
+      activity = 'swimming';
+      place = 'beach';
+    } else {
+      return { ok: false, reason: 'unknown-action', dead: false, unplayable: false };
+    }
+    if (tone === 'romantic') { delta.social = (delta.social || 0) + 10; delta.fun = (delta.fun || 0) + 6; }
+    if (tone === 'nsfw' && adult.consentOn) {
+      delta.social = (delta.social || 0) + 8;
+      adult.intensity = clamp(adult.intensity + 10, 0, 100);
+    }
+    applyNeedDelta(life, delta);
+    life.place = place;
+    life.activity = activity;
+    life.moodChip = moodFromNeeds(life.needs) || activity;
+    try {
+      var mindRescue = ensureMind(name);
+      mindRescue.easeSpiral(14, action);
+      life.spiral = mindRescue.spiral;
+      life.spiralState = mindRescue.spiralState;
+    } catch (eRescue) {}
+    remember(name, place, activity);
+    var npc = findNpcByName(name);
+    if (npc && !npc.held) {
+      var dest = lotById(place);
+      npc.targetLot = dest.id; npc.targetX = dest.x; npc.targetZ = dest.z;
+      npc.state = 'walk'; npc.activity = activity; npc.place = place;
+    }
+    var reactKind = tone === 'nsfw' ? 'kink' : 'talk';
+    var react = interactWith(name, reactKind, { withName: opts.withName });
+    return {
+      ok: true, name: name, action: action, tone: tone,
+      needs: life.needs, moodChip: life.moodChip, place: place, activity: activity,
+      reaction: react.reaction, intensity: adult.intensity, consentOn: adult.consentOn,
+      dead: false, unplayable: false
+    };
+  }
+  function forceNeeds(name, values) {
+    var life = ensureLife(name);
+    life.needs = defaultNeeds();
+    Object.keys(values || {}).forEach(function (k) {
+      if (NEED_KEYS.indexOf(k) !== -1) life.needs[k] = clamp(values[k], 0, 100);
+    });
+    life.moodChip = moodFromNeeds(life.needs);
+    life.dead = false;
+    life.unplayable = false;
+    return life.needs;
+  }
+
+
+  /* Neural minds — Generative Agents memory/retrieve/reflect/plan +
+   * PIANO parallel modules (Sid/Altera). Uses lab-living-mind.js when
+   * loaded; deterministic local scorer (no paid LLM). */
+  var MindAPI = (typeof PhysicsLabLivingMind !== 'undefined') ? PhysicsLabLivingMind : null;
+  var minds = {};
+  function ensureMind(name) {
+    if (minds[name]) return minds[name];
+    if (!MindAPI || !MindAPI.createMind) {
+      minds[name] = {
+        name: name, stream: [], spiral: 0, spiralState: null, mood: 'steady', dayPlan: null, lastThinkMin: -1,
+        observe: function (t, i) { this.stream.push({ text: t, importance: i || 3, kind: 'observation', tokens: String(t).toLowerCase().split(/\s+/), clockMin: world.clockMinutes || 0 }); return this.stream[this.stream.length - 1]; },
+        retrieve: function () { return this.stream.slice(-5).map(function (m) { return { mem: m, score: 1 }; }); },
+        reflect: function () { return null; },
+        plan: function () { return { day: null, hour: null, next: null }; },
+        think: function () { return { proposals: [], chosen: { action: 'idle' }, spiral: this.spiral, spiralState: this.spiralState }; },
+        deepenSpiral: function (a) { this.spiral = Math.min(100, (this.spiral || 0) + (a || 8)); if (this.spiral >= 25) this.spiralState = 'withdrawn'; if (this.spiral >= 40) this.spiralState = 'messy'; if (this.spiral >= 55) this.spiralState = 'obsessive'; if (this.spiral >= 70) this.spiralState = 'hostile'; if (this.spiral >= 85) this.spiralState = 'broken-down'; return this; },
+        easeSpiral: function (a) { this.spiral = Math.max(0, (this.spiral || 0) - (a || 12)); if (this.spiral < 25) this.spiralState = null; return this; },
+        perceive: function (t, i) { return this.observe(t, i); },
+        act: function () { return null; },
+        complete: function () { return null; },
+        personality: PERSON_TRAITS[name] || 'friendly'
+      };
+      return minds[name];
+    }
+    var mind = MindAPI.createMind(name, {
+      personality: PERSON_TRAITS[name] || 'friendly',
+      clockMinutes: function () { return world.clockMinutes || 0; }
+    });
+    minds[name] = mind;
+    mind.observe(name + ' wakes into the living town.', 4);
+    return mind;
+  }
+  function broadcastTownEvent(text, importance) {
+    var names = Object.keys(world.lives || {});
+    for (var i = 0; i < names.length; i++) {
+      ensureMind(names[i]).perceive(names[i] + ' notices: ' + text, importance == null ? 5 : importance);
+    }
+    return { ok: true, heardBy: names.length };
+  }
+  function tickMinds(dtMinutes) {
+    var names = Object.keys(world.lives || {});
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i];
+      var life = ensureLife(name);
+      var mind = ensureMind(name);
+      mind.personality = life.personality || PERSON_TRAITS[name] || 'friendly';
+      if (!mind.dayPlan || (Math.floor(world.clockMinutes / 60) !== Math.floor((mind.lastThinkMin || 0) / 60))) {
+        mind.plan(world.clockMinutes);
+        mind.lastThinkMin = world.clockMinutes;
+      }
+      var needs = life.needs || defaultNeeds();
+      var lowest = 'hunger', lowVal = needs.hunger;
+      NEED_KEYS.forEach(function (k) { if (needs[k] < lowVal) { lowest = k; lowVal = needs[k]; } });
+      var nearby = null;
+      var here = peopleAtLot(life.place, TOWN.interactRadius);
+      for (var h = 0; h < here.length; h++) if (here[h] !== name) { nearby = here[h]; break; }
+      var thought = mind.think({
+        lowestNeed: lowest,
+        lowestNeedValue: lowVal,
+        nearbyName: nearby,
+        roll: Math.random()
+      });
+      if (thought.chosen && thought.chosen.action === 'self-care' && thought.chosen.need) {
+        fulfillNeedAutonomy(name, thought.chosen.need);
+      } else if (thought.chosen && thought.chosen.action === 'skip-care') {
+        life.moodChip = mind.spiralState || 'in a mood';
+      } else if (thought.chosen && thought.chosen.action === 'withdraw') {
+        life.moodChip = 'withdrawn';
+      }
+      if (mind.spiralState) life.moodChip = mind.spiralState;
+      life.spiral = mind.spiral;
+      life.spiralState = mind.spiralState;
+      life.dead = false;
+      life.unplayable = false;
+    }
+  }
+
+
+  /* Living reactions — Bethesda package interrupt + resume, Rockstar
+   * ambient encounters, adult/NSFW preference+reaction tables as OUR
+   * data (HS2/Koikatsu/HuniePop/House Party patterns only). Never
+   * copies commercial assets. Consent + Stop from v4-life stay on top. */
+  var REACTION_IDS = ['satisfied', 'joyful', 'curious', 'shy', 'into-it', 'over-attracted', 'obsessed', 'not-into-it', 'stop'];
+  var PERSON_PREFS = {
+    /* hidden preference tags + one unexpectedLike (surprise path). */
+    'Qhala': { seeks: ['talk', 'tickle'], refuses: [], unexpectedLike: 'kink' },
+    'Adri': { seeks: ['talk', 'poke'], refuses: [], unexpectedLike: null },
+    'Kiriko': { seeks: ['talk'], refuses: ['grab'], unexpectedLike: 'kink' },
+    'Pond': { seeks: ['talk', 'tickle'], refuses: [], unexpectedLike: null },
+    'Daldri': { seeks: ['talk', 'poke'], refuses: [], unexpectedLike: null },
+    'Conduit': { seeks: ['talk'], refuses: ['kink'], unexpectedLike: null },
+    'Orn': { seeks: [], refuses: ['talk', 'tickle'], unexpectedLike: 'talk' },
+    'KirillVolkov': { seeks: [], refuses: ['tickle', 'poke'], unexpectedLike: null },
+    'Scarlett': { seeks: ['talk'], refuses: [], unexpectedLike: 'kink' },
+    'Essi': { seeks: ['talk'], refuses: ['grab'], unexpectedLike: null },
+    'MrSmith': { seeks: ['talk'], refuses: ['kink'], unexpectedLike: null },
+    "Lae'zel": { seeks: ['talk'], refuses: ['tickle'], unexpectedLike: 'kink' }
+  };
+  function prefsFor(name) {
+    return PERSON_PREFS[name] || { seeks: ['talk'], refuses: [], unexpectedLike: null };
+  }
+  function ensureAdult(name) {
+    var life = ensureLife(name);
+    if (!life.adult) life.adult = { consentOn: false, intensity: 0, stopped: false, kinkBeat: false };
+    return life.adult;
+  }
+  function adultSetConsent(name, on) {
+    var a = ensureAdult(name);
+    a.consentOn = !!on;
+    if (!on) { a.intensity = 0; a.kinkBeat = false; }
+    a.stopped = false;
+    return a;
+  }
+  function adultStop(name) {
+    var a = ensureAdult(name);
+    a.stopped = true; a.intensity = 0; a.consentOn = false; a.kinkBeat = false;
+    try { var lifeStop = ensureLife(name); lifeStop.activeItem = null; lifeStop.itemUseUntilMs = 0; } catch (eAI) {}
+    var life = ensureLife(name);
+    life.lastReaction = 'stop';
+    life.reactionAnim = 'stop';
+    try {
+      var BL = root.PhysicsLabBodyLoop;
+      if (BL) life.bodySnap = BL.zeroAdultBody(life);
+    } catch (eStopBody) {}
+    try {
+      var DL = root.PhysicsLabDriveLoop;
+      if (DL) life.driveSnap = DL.clearHeadspace(life);
+    } catch (eStopDrv) {}
+    return a;
+  }
+  function pickReaction(name, kind, opts) {
+    opts = opts || {};
+    var life = ensureLife(name);
+    var trait = personalityFor(name);
+    var prefs = prefsFor(name);
+    var adult = ensureAdult(name);
+    var bonds = bondsFor(name);
+    var top = bonds[0] ? bonds[0].score : 0;
+    if (kind === 'kink' || kind === 'posed') {
+      if (!adult.consentOn || adult.stopped) return { id: 'stop', weight: 1, blocked: true };
+    }
+    if (prefs.refuses.indexOf(kind) !== -1 && prefs.unexpectedLike !== kind) {
+      return { id: 'not-into-it', weight: 1 };
+    }
+    var weights = {
+      satisfied: 10, joyful: 8, curious: 12, shy: 10,
+      'into-it': 10, 'over-attracted': 2, obsessed: 1,
+      'not-into-it': 6, stop: 0
+    };
+    if (prefs.seeks.indexOf(kind) !== -1) {
+      weights.satisfied += 12; weights.joyful += 8; weights['into-it'] += 10; weights['not-into-it'] = Math.max(0, weights['not-into-it'] - 4);
+    }
+    if (prefs.unexpectedLike === kind && adult.consentOn) {
+      /* Reserved/unlikely surprise path — can still land satisfied/joyful/obsessed. */
+      weights.satisfied += 18; weights.joyful += 14; weights['into-it'] += 12;
+      weights['over-attracted'] += 8; weights.obsessed += 6; weights.shy += 4;
+      weights['not-into-it'] = Math.max(0, weights['not-into-it'] - 6);
+    }
+    if (trait.label === 'reserved' || trait.label === 'antisocial') {
+      weights.shy += 10; weights.curious += 4; weights.joyful = Math.max(2, weights.joyful - 4);
+    }
+    var needsN = life.needs || defaultNeeds();
+    if (needsN.hunger < 25 || needsN.energy < 25) {
+      weights['not-into-it'] += 6; weights.shy += 4; weights.joyful = Math.max(1, weights.joyful - 4);
+    }
+    if (needsN.social < 25) { weights.curious += 6; weights['into-it'] += 4; }
+    if (needsN.fun < 25) { weights.joyful += 4; weights.curious += 4; }
+    var sp = life.spiral || 0;
+    if (sp >= 55) { weights['not-into-it'] += 8; weights.joyful = Math.max(0, weights.joyful - 6); }
+    if (sp >= 70) { weights.obsessed += 6; weights['over-attracted'] += 4; }
+    if (life.spiralState === 'hostile') { weights['not-into-it'] += 10; weights.shy += 4; }
+    if (life.spiralState === 'withdrawn') { weights.shy += 12; weights.curious = Math.max(1, weights.curious - 4); }
+    if (trait.label === 'social' || trait.label === 'friendly') {
+      weights.joyful += 6; weights.satisfied += 4; weights.curious += 4;
+    }
+    if (top >= 55) { weights['into-it'] += 6; weights.satisfied += 4; }
+    if (top >= 80 && adult.consentOn) { weights['over-attracted'] += 6; weights.obsessed += 4; }
+    if (kind === 'grab') { weights.shy += 6; weights.curious += 4; }
+    if (kind === 'tickle' || kind === 'poke') { weights.joyful += 8; weights.satisfied += 4; }
+    if (adult.stopped) { weights.stop = 100; }
+    try {
+      var DLw = root.PhysicsLabDriveLoop;
+      if (DLw) {
+        var mods = DLw.reactionWeightMods(life);
+        var mk = Object.keys(mods);
+        for (var mi = 0; mi < mk.length; mi++) {
+          if (weights[mk[mi]] != null) weights[mk[mi]] = Math.max(0, weights[mk[mi]] + mods[mk[mi]]);
+        }
+      }
+    } catch (eW) {}
+    var total = 0, ids = Object.keys(weights);
+    for (var i = 0; i < ids.length; i++) total += Math.max(0, weights[ids[i]]);
+    if (opts.forceId && weights[opts.forceId] != null) return { id: opts.forceId, weight: weights[opts.forceId] };
+    var roll = (opts.roll != null ? opts.roll : Math.random()) * total;
+    var acc = 0;
+    for (var j = 0; j < ids.length; j++) {
+      acc += Math.max(0, weights[ids[j]]);
+      if (roll <= acc) return { id: ids[j], weight: weights[ids[j]], total: total };
+    }
+    return { id: 'curious', weight: 1, total: total };
+  }
+  function applyReactionAnim(name, reactionId) {
+    var life = ensureLife(name);
+    life.lastReaction = reactionId;
+    life.reactionAnim = reactionId;
+    life.reactionUntil = (world.clockMinutes || 0) + 2;
+    var npc = findNpcByName(name);
+    if (npc) {
+      npc.pokePulse = Math.max(npc.pokePulse || 0, reactionId === 'not-into-it' || reactionId === 'stop' ? 0.4 : 1.0);
+      npc.headYaw = reactionId === 'shy' ? -0.5 : (reactionId === 'joyful' || reactionId === 'satisfied' ? 0.45 : npc.headYaw);
+      if (reactionId === 'stop' || reactionId === 'not-into-it') {
+        npc.state = 'dwell'; npc.dwellLeft = Math.max(npc.dwellLeft || 0, 2);
+      }
+    }
+    /* Clip gap bookkeeping: prefer a real reaction clip on the GLB when present. */
+    if (!world.owedClips) world.owedClips = {};
+    if (!world.owedClips[name]) world.owedClips[name] = [];
+    var want = 'react_' + reactionId;
+    if (world.owedClips[name].indexOf(want) === -1) world.owedClips[name].push(want);
+    return { reaction: reactionId, anim: reactionId, owedClip: want };
+  }
+  function interactWith(name, kind, opts) {
+    opts = opts || {};
+    kind = kind || 'talk';
+    var life = ensureLife(name);
+    var adult = ensureAdult(name);
+    /* Interrupt current AI package (Bethesda), then they resume. */
+    var npc = findNpcByName(name);
+    if (npc && npc.state === 'walk') {
+      life.packageInterrupted = true;
+      life.resumeLot = life.place || life.homeLot || homeLotFor(name);
+    }
+    if (kind === 'kink' || kind === 'posed') {
+      if (!adult.consentOn || adult.stopped) {
+        var blocked = applyReactionAnim(name, 'stop');
+        return { ok: false, reason: 'consent-required', reaction: 'stop', name: name, intensity: adult.intensity };
+      }
+      adult.kinkBeat = true;
+      adult.intensity = clamp(adult.intensity + (opts.intensityDelta == null ? 12 : opts.intensityDelta), 0, 100);
+    }
+    var picked = pickReaction(name, kind, opts);
+    if (picked.blocked) {
+      applyReactionAnim(name, 'stop');
+      return { ok: false, reason: 'consent-required', reaction: 'stop', name: name, intensity: adult.intensity };
+    }
+    var anim = applyReactionAnim(name, picked.id);
+    /* Relationship meters (HuniePop / Mass Effect rhyme with relate()). */
+    var delta = 0;
+    if (picked.id === 'satisfied' || picked.id === 'joyful' || picked.id === 'into-it') delta = 4;
+    else if (picked.id === 'curious' || picked.id === 'shy') delta = 2;
+    else if (picked.id === 'over-attracted') delta = 6;
+    else if (picked.id === 'obsessed') delta = 8;
+    else if (picked.id === 'not-into-it') delta = -3;
+    else if (picked.id === 'stop') delta = -8;
+    if (opts.withName) relatePair(name, opts.withName, delta);
+    else bumpRelationship(name, delta, delta > 0 ? 1 : -1);
+    if (picked.id === 'obsessed' || picked.id === 'over-attracted') {
+      /* Still must respect Stop — intensity only while consentOn. */
+      if (adult.consentOn) adult.intensity = clamp(adult.intensity + 5, 0, 100);
+    }
+    /* Resume package after a short reaction beat. */
+    if (life.packageInterrupted) {
+      life.seekingHome = false;
+      var dest = lotById(life.resumeLot || life.place || homeLotFor(name));
+      life.place = dest.id;
+      if (npc) {
+        npc.targetLot = dest.id; npc.targetX = dest.x; npc.targetZ = dest.z;
+        npc.state = 'walk';
+      }
+      life.packageInterrupted = false;
+    }
+    var bodySnap = null;
+    try {
+      var BL = root.PhysicsLabBodyLoop;
+      if (BL) {
+        bodySnap = BL.applyInteractToBody(life, kind, {
+          reactionId: picked.id,
+          itemId: opts.itemId || null,
+          dt: opts.dt == null ? 1 : opts.dt
+        });
+        life.bodySnap = bodySnap;
+        /* Neuro bonding/stress feeds spiral + relate lightly. */
+        if (bodySnap && bodySnap.neuro) {
+          if (bodySnap.neuro.stress > 70) {
+            try { ensureMind(name).deepenSpiral(4); } catch (eSp) {}
+          } else if (bodySnap.neuro.bonding > 60 && bodySnap.neuro.comfort > 40) {
+            try { ensureMind(name).easeSpiral(3); } catch (eEs) {}
+          }
+          life.spiral = (minds[name] && minds[name].spiral) || life.spiral || 0;
+          life.spiralState = (minds[name] && minds[name].spiralState) || life.spiralState || null;
+        }
+      }
+    } catch (eBodyLoop) {}
+    var driveSnap = null;
+    try {
+      var DL = root.PhysicsLabDriveLoop;
+      if (DL) {
+        driveSnap = DL.noteEncounter(life, {
+          reactionId: picked.id,
+          dt: opts.dt == null ? 1 : opts.dt,
+          seductionDelta: (kind === 'kink' || kind === 'posed' || kind === 'item') ? 6 : 2
+        });
+        life.driveSnap = driveSnap;
+        try {
+          ensureMind(name).observe(
+            name + ' felt ' + picked.id + ' (stage ' + (driveSnap.stage || 'idle') + ').',
+            driveSnap.headspace > 40 ? 6 : 3
+          );
+        } catch (eMem) {}
+      }
+    } catch (eDrv) {}
+    var chipsOut = [];
+    try {
+      if (root.PhysicsLabBodyLoop) chipsOut = root.PhysicsLabBodyLoop.bodyChips(life);
+    } catch (eCh) {}
+    return {
+      ok: true, name: name, kind: kind, reaction: picked.id,
+      anim: anim.anim, intensity: adult.intensity, consentOn: adult.consentOn,
+      owedClip: anim.owedClip, personality: life.personality,
+      body: bodySnap, drives: driveSnap,
+      chips: chipsOut
+    };
+  }
+
+  /** Item use: only if the toy file is catalogued. Drives arousal/jiggle via body loop. */
+  function interactWithItem(name, itemId, opts) {
+    opts = opts || {};
+    var BL = root.PhysicsLabBodyLoop;
+    if (!BL || !BL.TOY_CATALOG[itemId]) {
+      return { ok: false, reason: 'unknown-or-missing-item', itemId: itemId };
+    }
+    var adult = ensureAdult(name);
+    if (!adult.consentOn || adult.stopped) {
+      adultStop(name);
+      return { ok: false, reason: 'consent-required', itemId: itemId, reaction: 'stop', intensity: 0 };
+    }
+    opts.itemId = itemId;
+    opts.intensityDelta = opts.intensityDelta == null ? 10 : opts.intensityDelta;
+    var r = interactWith(name, 'item', opts);
+    if (r && r.ok) {
+      var life = ensureLife(name);
+      life.activeItem = itemId;
+      life.itemReaction = r.reaction || 'into-it';
+      life.itemUseUntilMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + (opts.durationMs == null ? 8000 : opts.durationMs);
+      /* Kick featured / model Verlet chains */
+      try {
+        if (featuredRoot && featuredRoot.userData.v6Jiggle) featuredRoot.userData.v6Jiggle.impulse();
+        if (labCtx && labCtx.model && labCtx.model.userData.v6Jiggle) labCtx.model.userData.v6Jiggle.impulse();
+      } catch (eKick) {}
+      r.activeItem = itemId;
+      r.itemUseMs = opts.durationMs == null ? 8000 : opts.durationMs;
+    }
+    return r;
+  }
+
+
   /* Buildings block the player: centre + radius, in world units.
    * Pushing out (not walking through) is the honest version of
    * collision for a town this size; a full NavMesh is a later
    * step, not faked here. */
   var OBSTACLES = [
-    { x: -8, z: -5, r: 2.2, name: 'House 1' },
-    { x: 8, z: -5, r: 2.2, name: 'Cafe' },
-    { x: 0, z: 10, r: 2.6, name: 'Concert Stage' },
-    { x: 0, z: -10, r: 2.2, name: 'Boxing Ring' }
+    { x: -160, z: -40, r: 3.2, name: 'House 1' },
+    { x: -200, z: -8, r: 3.2, name: 'House 2' },
+    { x: -176, z: 48, r: 3.2, name: 'House 3' },
+    { x: 48, z: -36, r: 3.2, name: 'Cafe' },
+    { x: 0, z: 72, r: 3.6, name: 'Concert Stage' },
+    { x: 96, z: -140, r: 3.2, name: 'Boxing Ring' }
   ];
   /* GAP-FILL 2026-11-04 (own code, no commercial code copied):
    * Named-building AABB push-out. The circles above are kept as a
@@ -154,12 +1326,13 @@
    * the axis of least penetration. Tangential movement is kept,
    * so walking along a wall slides instead of sticking. */
   var PLAYER_RADIUS = 0.35;
-  var BUILDINGS = [
-    { id: 'house-1', name: 'House 1', minX: -9.5, maxX: -6.5, minZ: -6.5, maxZ: -3.5 },
-    { id: 'cafe', name: 'Cafe', minX: 6.5, maxX: 9.5, minZ: -6.5, maxZ: -3.5 },
-    { id: 'stage', name: 'Concert Stage', minX: -2.5, maxX: 2.5, minZ: 8.5, maxZ: 11.5 },
-    { id: 'ring', name: 'Boxing Ring', minX: -2, maxX: 2, minZ: -12, maxZ: -8 }
-  ];
+  var BUILDINGS = WORLD_LOTS.filter(function (lot) {
+    return lot.kind === 'house' || lot.kind === 'cafe' || lot.kind === 'stage' || lot.kind === 'ring';
+  }).map(function (lot) {
+    var hx = lot.kind === 'stage' ? 2.5 : (lot.kind === 'ring' ? 2 : 1.5);
+    var hz = lot.kind === 'stage' ? 1.5 : (lot.kind === 'ring' ? 2 : 1.5);
+    return { id: lot.id, name: lot.name, minX: lot.x - hx, maxX: lot.x + hx, minZ: lot.z - hz, maxZ: lot.z + hz };
+  });
   function resolveBuildingCollision(x, z) {
     var px = x, pz = z, building = null, mtv = { x: 0, z: 0 }, pushed = false;
     for (var pass = 0; pass < 3; pass++) {
@@ -216,52 +1389,117 @@
     running: true, alwaysOn: true, worldId: 'physique-lab-world-1',
     clockMinutes: 9 * 60, selectedCharacter: null, cameraMode: 'invisibleGod',
     frameCount: 0, lastFrameAt: 0, stopped: false,
+    lives: {}, peopleWindowOpen: false, digestOpen: false, lastDigest: null, godHand: GOD_HAND, bonds: {},
+    lifeCycle: { index: -1, currentName: null, currentFile: null, currentClip: null, nextAtMs: 0, loading: false, swaps: 0 },
     money: 120,
     needs: { energy: 80, hunger: 70, mood: 70, fun: 60, social: 50, comfort: 75 },
     relationships: {},
-    camera: { x: 0, y: 18, z: 28, target: 'town-square', flying: false, flyProgress: 0 },
-    player: { x: 0, z: 3, moving: false, pokePulse: 0, pokeCount: 0 },
+    camera: { x: 0, y: TOWN.cameraGodY, z: TOWN.cameraGodZ, target: 'town-square', flying: false, flyProgress: 0 },
+    player: { x: 0, z: 8, moving: false, pokePulse: 0, pokeCount: 0 },
     quests: [
       { id: 'visit-all', name: 'Walk the town', detail: 'Visit Town Square, Park and Beach', steps: ['town-square', 'park', 'beach'], done: {}, complete: false },
       { id: 'meet-3', name: 'Meet three neighbours', detail: 'Poke or talk to 3 different NPCs', steps: [], met: [], complete: false },
       { id: 'cafe-rest', name: 'Rest at the Cafe', detail: 'Go to the Cafe and rest', steps: ['cafe'], done: {}, complete: false }
     ],
     renderState: { state: 'loading', step: 1, steps: 3, error: null },
-    npcs: FAVORITES.map(function (name, i) {
-      var lotId = ['town-square', 'house-1', 'cafe', 'park'][i % 4];
+    /* Distant neighbours stay capsule stand-ins (prototype look).
+     * Featured living character is a real GLB from LIFE_ROSTER. */
+    npcs: FAVORITES.slice(0, 16).map(function (name, i) {
+      var lotId = homeLotFor(name);
       var lot = lotById(lotId);
-      var nextLot = WORLD_LOTS[(i + 1) % WORLD_LOTS.length];
-      return { name: name, lot: lotId, x: lot.x, z: lot.z,
-        targetLot: nextLot.id, targetX: nextLot.x, targetZ: nextLot.z,
-        state: 'walk', dwellLeft: 0, walking: true,
+      return { name: name, lot: lotId, x: lot.x + (i % 3) - 1, z: lot.z + ((i * 0.7) % 3) - 1,
+        targetLot: lotId, targetX: lot.x, targetZ: lot.z,
+        state: 'sandbox', dwellLeft: 4 + (i % 5), walking: false,
         breathPhase: 0, armSwing: 0, headYaw: 0, pokePulse: 0, pokeCount: 0 };
     }),
     tick: function (dtSeconds) {
       if (!this.running) return this;
       this.frameCount += 1; this.lastFrameAt = Date.now();
-      this.clockMinutes = (this.clockMinutes + dtSeconds / 60) % (24 * 60);
+      /* Accelerated in-game clock so a player on the menu can SEE
+       * schedule activity change (Stardew tables). CLOCK_SCALE game
+       * minutes per real second; default 48 → a day in ~30s. */
+      this.clockMinutes = (this.clockMinutes + dtSeconds * CLOCK_SCALE) % (24 * 60);
       if (this.player.pokePulse > 0) this.player.pokePulse = Math.max(0, this.player.pokePulse - dtSeconds * 2);
+      try { advanceAllSchedules(); } catch (eSched) {}
+      try { tickNeedsAutonomy((dtSeconds || 0) * (CLOCK_SCALE || 48) / 60); } catch (eNeed) {}
+      try { tickMinds((dtSeconds || 0) * (CLOCK_SCALE || 48) / 60); } catch (eMindTick) {}
       for (var i = 0; i < this.npcs.length; i++) {
         var npc = this.npcs[i];
+        var life = ensureLife(npc.name);
         npc.breathPhase = (npc.breathPhase + dtSeconds / 4) % 1;
         npc.armSwing = (npc.armSwing + dtSeconds * 2.2) % (Math.PI * 2);
         npc.headYaw = Math.sin(this.frameCount / 60 + i) * 0.3;
         if (npc.pokePulse > 0) npc.pokePulse = Math.max(0, npc.pokePulse - dtSeconds * 2);
-        if (npc.state === 'dwell') {
+        if (life.stumbleLeft > 0) life.stumbleLeft = Math.max(0, life.stumbleLeft - dtSeconds);
+        if (life.held) {
+          npc.state = 'held';
+          life.y = GOD_HAND.holdY || 2.4;
+          continue;
+        }
+        if (life.frozen || npc.frozen) {
+          npc.state = 'dwell';
+          continue;
+        }
+        if (life.stumbleLeft > 0) {
+          npc.state = 'dwell';
+          continue;
+        }
+        /* Off-screen life still ticks (GTA/Minecraft sim-distance). */
+        var lifeNow = ensureLife(npc.name);
+        if (lifeNow.seekingHome) {
+          var homeLot = lotById(lifeNow.homeLot || homeLotFor(npc.name));
+          npc.targetLot = homeLot.id; npc.targetX = homeLot.x; npc.targetZ = homeLot.z;
+          npc.state = 'walk';
+        } else if (lifeNow.place && lifeNow.place !== npc.targetLot && npc.state !== 'sandbox') {
+          var lotSched = lotById(lifeNow.place);
+          npc.targetLot = lotSched.id;
+          npc.targetX = lotSched.x + (Math.random() * 2 - 1) * TOWN.sandboxRadius * 0.3;
+          npc.targetZ = lotSched.z + (Math.random() * 2 - 1) * TOWN.sandboxRadius * 0.3;
+          npc.state = 'walk';
+        }
+        if (npc.state === 'dwell' || npc.state === 'sandbox') {
           npc.dwellLeft -= dtSeconds;
-          if (npc.dwellLeft <= 0) { npc.state = 'walk'; }
+          /* Sandbox wander inside lot radius (Skyrim AI package). */
+          if (npc.state === 'sandbox' && (this.frameCount + i) % 40 === 0) {
+            var lotW = lotById(npc.lot || npc.targetLot);
+            npc.targetX = lotW.x + (Math.random() * 2 - 1) * TOWN.sandboxRadius;
+            npc.targetZ = lotW.z + (Math.random() * 2 - 1) * TOWN.sandboxRadius;
+            npc.state = 'walk';
+            npc.dwellLeft = 3 + (i % 4);
+          }
+          if (npc.dwellLeft <= 0) {
+            /* Meet neighbours at this lot; personality drives relate(). */
+            var here = peopleAtLot(npc.lot || npc.targetLot, TOWN.interactRadius);
+            var trait = personalityFor(npc.name);
+            for (var hi = 0; hi < here.length; hi++) {
+              if (here[hi].name === npc.name) continue;
+              relatePair(npc.name, here[hi].name, trait.relateDelta);
+            }
+            if (lifeNow.place && lifeNow.place !== (npc.lot || npc.targetLot)) {
+              var lotGo = lotById(lifeNow.place);
+              npc.targetLot = lotGo.id; npc.targetX = lotGo.x; npc.targetZ = lotGo.z;
+              npc.state = 'walk';
+            } else {
+              npc.state = 'sandbox';
+              npc.dwellLeft = 5 + (i % 4) * 2;
+            }
+          }
+        } else if (npc.state === 'held') {
+          npc.state = 'walk';
         } else {
           var dx = npc.targetX - npc.x, dz = npc.targetZ - npc.z;
           var dist = Math.sqrt(dx * dx + dz * dz);
-          var step = 0.9 * dtSeconds;
-          if (dist <= step) {
+          var step = TOWN.walkSpeed * dtSeconds;
+          if (dist <= Math.max(step, 0.35)) {
             npc.x = npc.targetX; npc.z = npc.targetZ; npc.lot = npc.targetLot;
-            npc.state = 'dwell'; npc.dwellLeft = 6 + (i % 3) * 3;
-            var cur = WORLD_LOTS.indexOf(lotById(npc.lot));
-            var nxt = WORLD_LOTS[(cur + 1) % WORLD_LOTS.length];
-            npc.targetLot = nxt.id; npc.targetX = nxt.x; npc.targetZ = nxt.z;
+            if (lifeNow.seekingHome && (npc.lot === (lifeNow.homeLot || homeLotFor(npc.name)))) {
+              lifeNow.seekingHome = false;
+            }
+            npc.state = 'sandbox'; npc.dwellLeft = 6 + (i % 3) * 3;
           } else if (dist > 0) {
             npc.x += dx / dist * step; npc.z += dz / dist * step;
+            npc.x = clamp(npc.x, TOWN.bounds.minX, TOWN.bounds.maxX);
+            npc.z = clamp(npc.z, TOWN.bounds.minZ, TOWN.bounds.maxZ);
           }
         }
       }
@@ -275,6 +1513,12 @@
   FAVORITES.forEach(function (name) {
     world.relationships[name] = { affection: 50, trust: 50, pokeCount: 0 };
   });
+  /* Seed schedule lives for every LIFE_ROSTER + capsule NPC person. */
+  try {
+    LIFE_ROSTER.forEach(function (e) { ensureLife(e.name); });
+    world.npcs.forEach(function (n) { ensureLife(n.name); });
+    advanceAllSchedules();
+  } catch (eSeed) {}
   function bumpRelationship(name, affectionDelta, trustDelta) {
     var r = world.relationships[name];
     if (!r) { r = { affection: 50, trust: 50, pokeCount: 0 }; world.relationships[name] = r; }
@@ -376,11 +1620,12 @@
         world.npcs[i].pokePulse = 1; world.npcs[i].pokeCount += 1;
         var rel = bumpRelationship(name, 5, 2);
         rel.pokeCount = world.npcs[i].pokeCount;
+        var react = interactWith(name, 'poke');
         var q = world.quests[1];
         if (q.met.indexOf(name) === -1) q.met.push(name);
         if (q.met.length >= 3) q.complete = true;
         return { ok: true, name: name, pokeCount: world.npcs[i].pokeCount,
-                 affection: rel.affection, trust: rel.trust };
+                 affection: rel.affection, trust: rel.trust, reaction: react.reaction };
       }
     }
     return { ok: false, reason: 'unknown-figure', name: name };
@@ -389,7 +1634,8 @@
     if (FAVORITES.indexOf(name) === -1) return { ok: false, reason: 'unknown-character', name: name };
     var rel = bumpRelationship(name, 3, 1);
     var acted = doAction('chat');
-    return { ok: true, name: name, affection: rel.affection, trust: rel.trust, social: acted.needs ? acted.needs.social : null };
+    var react = interactWith(name, 'talk');
+    return { ok: true, name: name, affection: rel.affection, trust: rel.trust, social: acted.needs ? acted.needs.social : null, reaction: react.reaction };
   }
   function doAction(action) {
     var n = world.needs;
@@ -571,6 +1817,7 @@
     invisibleGod: { id: 'invisibleGod', label: 'Invisible God', isCharacter: false, visibleAvatar: false, freeCamera: true, description: 'You are invisible. Free god camera, move anywhere, zoom, direct characters. You are not a character and you are not seen.' },
     firstPerson: { id: 'firstPerson', label: 'First Person', isCharacter: true, visibleAvatar: false, freeCamera: false, description: 'You are in the world as the player, seeing through the player eyes at 1.6m height.' },
     lifeSim: { id: 'lifeSim', label: 'Tomodachi / Sims Life', isCharacter: false, visibleAvatar: false, freeCamera: true, description: 'Characters live their lives. You guide them through needs, schedules, relationships, houses, and town windows.' },
+    viewInspect: { id: 'viewInspect', label: 'VIEW / Studio', isCharacter: true, visibleAvatar: true, freeCamera: false, viewerCamera: true, description: 'Prisma 3D / WWE-style inspect: orbit, Y crane, X truck, dolly, Full/Bust/Face/Lower presets. Character stays the subject. Glass 48px buttons.' },
     vrFuture: { id: 'vrFuture', label: 'VR (future lane)', isCharacter: true, visibleAvatar: false, freeCamera: false, working: false, description: 'VR camera shape, future lane only. VR is NOT working on a phone here and is never faked.' }
   };
   function setCameraMode(modeId) {
@@ -607,6 +1854,7 @@
     { id: 'character', title: 'Character Select', layer: 'GameMenu', icon: 'user', kind: 'character-cards', pattern: 'Fortnite', measured: 'Grid cards, 2 cols phone, 12px gap, live model behind panel' },
     { id: 'maker', title: 'Maker', layer: 'GameMenu', icon: 'settings', kind: 'maker-sliders', pattern: 'Sims 4', measured: 'Create-a-Sim: sliders left, preview right, 2-col at 520px+, 16px padding' },
     { id: 'studio', title: 'Pose & Photo Studio', layer: 'GameMenu', icon: 'photo', kind: 'list', pattern: 'Cyberpunk 2077', measured: 'Photo-mode pose cards, grid, 12px gap, 48px targets', items: ['Stand pose', 'Sit pose', 'Lean pose', 'Dance pose', 'Lie pose', 'Photo: town square', 'Photo: beach'] },
+    { id: 'items', title: 'Items & Toys', layer: 'GameMenu', icon: 'grid', kind: 'items', pattern: 'Honey Select Studio', measured: 'USE catalog of on-disk phone toys/props, consent-gated, 48px targets' },
     { id: 'animation', title: 'Animation Library', layer: 'GameMenu', icon: 'play', kind: 'list', pattern: 'SkyUI', measured: 'Single large panel, icon column, sortable list, search, 15px body', items: ['Walk (CMU retarget)', 'Idle', 'Wave', 'Stretch', 'Zombie walk (Halloween only)', 'Inhuman walk (Kiriko, reference only)'] },
     { id: 'poses', title: 'Pose Library', layer: 'GameMenu', icon: 'grid', kind: 'list', pattern: 'SkyUI', measured: 'Single large panel, icon column, 12px gap', items: ['Stand', 'Sit', 'Lean', 'Dance', 'Lie'] },
     { id: 'wardrobe', title: 'Wardrobe', layer: 'GameMenu', icon: 'user', kind: 'list', pattern: 'SkyUI', measured: 'Single panel, icon column, extra columns (weight/value), search', items: ['Saved look 1', 'Saved look 2', 'Saved look 3'] },
@@ -641,10 +1889,11 @@
     shadow: '0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25)',
     hudHeightPx: 56, dockHeightPx: 64, paddingPx: 16, gapPx: 12,
     minTouchPx: 48, minGapPx: 8, titlePx: 20, bodyPx: 15, lineHeight: 1.5,
-    windowTransitionMs: 300, cameraFlyMs: 900, maxWidthPct: 86, maxHeightPct: 78
+    windowTransitionMs: 300, cameraFlyMs: 900, maxWidthPct: 26, maxHeightPct: 92,
+    railWidthPx: 292, railMinPx: 260, railMaxPx: 320
   };
   var WINDOW_RULE = {
-    neverFullscreen: true, singleActiveWindow: true,
+    neverFullscreen: true, singleActiveWindow: true, leftRail: true,
     maxWidthPct: GLASS.maxWidthPct, maxHeightPct: GLASS.maxHeightPct,
     minTouchPx: GLASS.minTouchPx, minGapPx: GLASS.minGapPx,
     paddingPx: GLASS.paddingPx, gapPx: GLASS.gapPx,
@@ -657,28 +1906,54 @@
     return { width: Math.floor(viewW * WINDOW_RULE.maxWidthPct / 100), height: Math.floor(viewH * WINDOW_RULE.maxHeightPct / 100) };
   }
   var GLASS_CSS = [
-    '.v6-root{position:relative;width:100%;box-sizing:border-box}',
-    '.v6-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:56px;padding:8px 12px;box-sizing:border-box}',
-    '.v6-dock{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;min-height:64px;box-sizing:border-box}',
+    '.v6-root{position:relative;width:100%;height:100%;box-sizing:border-box;pointer-events:none}',
+    '.v6-root > *{pointer-events:auto}',
+    '.v6-hud{position:absolute;top:8px;left:calc(min(28vw,320px) + 20px);right:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:48px;padding:8px 12px;box-sizing:border-box;z-index:3}',
+    '.v6-dock{position:absolute;left:12px;bottom:8px;width:min(28vw,320px);max-width:320px;min-width:260px;display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding:8px;min-height:48px;box-sizing:border-box;z-index:4}',
     '.v6-glass{background:rgba(10,16,28,0.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.28);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25);color:#ffffff}',
     '@supports not (backdrop-filter:blur(1px)){.v6-glass{background:rgba(10,16,28,0.88)}}',
     '@media (prefers-reduced-transparency:reduce){.v6-glass{background:#141a26;backdrop-filter:none;-webkit-backdrop-filter:none}}',
-    '.v6-window{width:86%;max-width:86%;max-height:78%;margin:12px auto;overflow-y:auto;overflow-x:hidden;padding:16px;box-sizing:border-box}',
-    '.v6-window-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}',
-    '.v6-window-title{font-size:20px;font-weight:700;line-height:1.3;overflow-wrap:break-word}',
-    '.v6-window-body{display:grid;grid-template-columns:1fr;gap:12px}',
-    '@media (min-width:520px){.v6-window-body{grid-template-columns:1fr 1fr}}',
-    '.v6-card{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:12px;padding:12px;overflow-wrap:break-word;font-size:15px;line-height:1.5}',
-    '.v6-btn{min-width:48px;min-height:48px;padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.3;display:inline-flex;align-items:center;gap:8px}',
+    '.v6-window{position:absolute;top:8px;left:12px;bottom:72px;width:min(28vw,320px);max-width:320px;min-width:260px;max-height:none;margin:0;overflow-y:auto;overflow-x:hidden;padding:12px;box-sizing:border-box;z-index:5}',
+    '.v6-window-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}',
+    '.v6-window-title{font-size:18px;font-weight:700;line-height:1.3;overflow-wrap:break-word}',
+    '.v6-window-body{display:grid;grid-template-columns:1fr;gap:8px}',
+    '.v6-card{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:12px;padding:10px;overflow-wrap:break-word;font-size:14px;line-height:1.45}',
+    '.v6-btn{min-width:48px;min-height:48px;width:100%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.3;display:inline-flex;align-items:center;gap:8px;justify-content:flex-start;box-sizing:border-box}',
     '.v6-icon{width:24px;height:24px;flex:none}',
-    '.v6-textbox{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:10px 12px;color:#ffffff;font-size:15px;line-height:1.5;overflow-wrap:break-word;white-space:normal}',
-    '.v6-debug{margin-top:12px}.v6-debug summary{min-height:48px;display:flex;align-items:center}',
-    '.v6-minimap{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;box-sizing:border-box}',
-    '.v6-switchbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;box-sizing:border-box}',
+    '.v6-textbox{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:8px 10px;color:#ffffff;font-size:13px;line-height:1.4;overflow-wrap:break-word;white-space:normal}',
+    '.v6-debug{margin-top:8px}.v6-debug summary{min-height:48px;display:flex;align-items:center}',
+    '.v6-minimap{position:absolute;right:12px;bottom:12px;left:auto;max-width:42%;display:flex;flex-wrap:wrap;gap:8px;padding:8px;box-sizing:border-box;z-index:3}',
+    '.v6-switchbar{position:absolute;left:calc(min(28vw,320px) + 20px);right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;box-sizing:border-box;z-index:3}',
     '.v6-bar{height:12px;background:rgba(255,255,255,0.18);border-radius:6px;overflow:hidden}.v6-bar-fill{height:100%;background:#58d68d}',
-    '.v6-loading{background:#eef3f8;color:#101828;border-radius:12px;padding:16px;font-size:15px;line-height:1.5}',
-    '.v6-consent{background:rgba(255,220,120,0.18);border:1px solid rgba(255,220,120,0.5);border-radius:12px;padding:12px;font-size:15px}',
-    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}'
+    '.v6-loading{position:absolute;left:calc(min(28vw,320px) + 20px);top:72px;max-width:360px;background:#eef3f8;color:#101828;border-radius:12px;padding:12px;font-size:14px;line-height:1.45;z-index:2}',
+    '.v6-loading.is-ready{opacity:0;pointer-events:none;transition:opacity 300ms ease}',
+    '.v6-consent{background:rgba(255,220,120,0.18);border:1px solid rgba(255,220,120,0.5);border-radius:12px;padding:12px;font-size:14px}',
+    '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}',
+    '.v6-viewcam{display:grid;grid-template-columns:repeat(3,minmax(48px,1fr));gap:8px}',
+    '.v6-viewcam .v6-btn{min-width:48px;min-height:48px;width:100%;justify-content:center;padding:8px;font-size:12px}',
+    '.v6-viewcam-parts{display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));gap:8px;margin-top:8px}',
+    '.v6-life-label{font-size:13px;opacity:0.9}',
+    /* People list LIVES IN the left rail (same box as .v6-window) — never a second fat column. */
+    '.v6-root,.v6-window,.v6-people,.v6-digest,.v6-card{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}',
+    '.v6-people{position:absolute;top:8px;left:12px;bottom:72px;width:min(28vw,320px);max-width:320px;min-width:260px;overflow-y:auto;overflow-x:hidden;padding:12px;box-sizing:border-box;z-index:6;display:none}',
+    '.v6-people.is-open{display:block}',
+    '.v6-people-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}',
+    '.v6-people-list{display:grid;grid-template-columns:1fr;gap:8px}',
+    '.v6-person-card{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;padding:8px;min-height:56px;cursor:pointer}',
+    '.v6-person-portrait{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.28);background:#1a1520;display:block}',
+    '.v6-person-name{font-size:14px;font-weight:700;line-height:1.2}',
+    '.v6-person-status{font-size:12px;opacity:0.9;line-height:1.3}',
+    '.v6-person-chip{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.14);font-size:11px;line-height:1.4}',
+    '.v6-person-actions{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}',
+    '.v6-person-actions .v6-btn{min-height:40px;width:auto;flex:1 1 40%;font-size:12px;padding:6px 8px}',
+    '.v6-people-meta{font-size:13px;opacity:0.92;line-height:1.4}',
+    /* Digest = small newspaper card, not a second fat column. */
+    '.v6-digest{position:absolute;right:12px;bottom:88px;width:min(28vw,280px);max-width:280px;max-height:28vh;overflow-y:auto;padding:10px;box-sizing:border-box;z-index:5;display:none}',
+    '.v6-digest.is-open{display:block}',
+    '.v6-digest-row{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;margin-bottom:8px}',
+    '.v6-digest-row img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.22)}',
+    '.v6-digest-row span{font-size:12px;line-height:1.35}',
+    '.v6-godhand{position:absolute;left:calc(min(28vw,320px) + 20px);bottom:72px;display:flex;flex-wrap:wrap;gap:8px;padding:8px;box-sizing:border-box;z-index:4;max-width:min(52vw,420px)}'
   ].join('\n');
 
   /* Window content, as plain data the DOM builder and the tests
@@ -739,6 +2014,22 @@
         return { type: 'camera-card', id: m, label: CAMERA_MODES[m].label, description: CAMERA_MODES[m].description,
           working: CAMERA_MODES[m].working !== false, current: world.cameraMode === m };
       });
+      if (world.cameraMode === 'viewInspect') {
+        controls.push({ type: 'viewcam' });
+      }
+    } else if (w.kind === 'items') {
+      var toys = [];
+      try {
+        var BL = root.PhysicsLabBodyLoop;
+        toys = BL && BL.listToys ? BL.listToys() : Object.keys((BL && BL.TOY_CATALOG) || {}).map(function (id) {
+          return { id: id, file: BL.TOY_CATALOG[id].file };
+        });
+      } catch (eToys) { toys = []; }
+      controls = [{ type: 'consent-bar', text: 'Consent on before USE. Stop ends the scene at once.', actions: ['Stop'] }];
+      toys.forEach(function (toy) {
+        controls.push({ type: 'item-card', id: toy.id, file: toy.file, drive: toy.drive });
+      });
+      if (!toys.length) controls.push({ type: 'about', text: 'No toys catalogued yet.' });
     } else if (w.kind === 'dpad') {
       controls = [
         { type: 'dpad', actions: ['up', 'down', 'left', 'right'] },
@@ -758,13 +2049,30 @@
     } else if (w.kind === 'about') {
       controls = [{ type: 'about', text: 'Physique Lab. Live World v6. Bright world, glass menus, one window at a time. Models load from your device only.' }];
     } else if (w.kind === 'buttons') {
-      var btns = (id === 'pause') ? ['Resume', 'Save game', 'Settings', 'Main Menu']
-        : (id === 'main') ? ['Play', 'Character Select', 'Town', 'Settings']
-        : (id === 'boot') ? ['Play', 'Continue', 'Settings']
-        : (id === 'emotes') ? ['Wave', 'Smile', 'Blink', 'Poke']
-        : (id === 'videosaver') ? ['Save video', 'Open folder']
-        : (id === 'demos') ? ['Run demo', 'Stop demo'] : ['Open'];
-      controls = btns.map(function (b) { return { type: 'button', label: b }; });
+      var btns;
+      if (id === 'boot' || id === 'main') {
+        var featured = (world.lifeCycle && world.lifeCycle.currentName) || (LIFE_ROSTER[0] && LIFE_ROSTER[0].name) || 'none';
+        controls = [
+          { type: 'life-status', text: 'Living in town: ' + featured + ' (real clip, swaps every 3 to 15 seconds). Camera: Invisible God. Schedules run on an accelerated clock.' },
+          { type: 'button', label: 'Continue as Invisible God', action: 'stay-god' },
+          { type: 'button', label: 'People in this world', action: 'open-people' },
+          { type: 'button', label: 'Choose a character', action: 'choose-character' },
+          { type: 'button', label: 'Start as this character', action: 'start-as-featured' },
+          { type: 'button', label: 'While you were away', action: 'open-digest' },
+          { type: 'button', label: 'Shrink to eye level', action: 'shrink-eye' },
+          { type: 'button', label: 'Create your own', action: 'create-own' },
+          { type: 'button', label: 'Studio', action: 'open-studio' },
+          { type: 'button', label: 'Items & Toys', action: 'open-items' },
+          { type: 'button', label: 'VIEW camera', action: 'open-view' },
+          { type: 'button', label: 'Settings / Save', action: 'open-settings' }
+        ];
+      } else {
+        btns = (id === 'pause') ? ['Resume', 'Save game', 'Settings', 'Main Menu']
+          : (id === 'emotes') ? ['Wave', 'Smile', 'Blink', 'Poke']
+          : (id === 'videosaver') ? ['Save video', 'Open folder']
+          : (id === 'demos') ? ['Run demo', 'Stop demo'] : ['Open'];
+        controls = btns.map(function (b) { return { type: 'button', label: b }; });
+      }
     } else {
       var items = w.items || [];
       controls = [{ type: 'search', placeholder: 'Search this list' }].concat(items.map(function (it) {
@@ -787,7 +2095,8 @@
   }
 
   var api = {
-    FAVORITES: FAVORITES, WORLD_LOTS: WORLD_LOTS, lotById: lotById,
+    FAVORITES: FAVORITES, LIFE_ROSTER: LIFE_ROSTER, LIFE_MIN_MS: LIFE_MIN_MS, LIFE_MAX_MS: LIFE_MAX_MS,
+    WORLD_LOTS: WORLD_LOTS, lotById: lotById,
     WINDOWS: WINDOWS, CAMERA_MODES: CAMERA_MODES, GLASS: GLASS,
     WINDOW_RULE: WINDOW_RULE, GLASS_CSS: GLASS_CSS, world: world,
     SETTINGS: SETTINGS, PHYSICS: PHYSICS, MAKER: MAKER,
@@ -804,6 +2113,62 @@
     windowContent: windowContent, toggleSetting: toggleSetting, setSlider: setSlider,
     setModelLoaded: setModelLoaded, modelState: modelState, setRenderState: setRenderState,
     easeInOutCubic: easeInOutCubic,
+    /* Living systems 2026-11-05 */
+    DEFAULT_LIVING_SCHEDULES: DEFAULT_LIVING_SCHEDULES, loadSchedules: loadSchedules,
+    scheduleFor: scheduleFor, slotAtMinutes: slotAtMinutes, listLivingPeople: listLivingPeople,
+    nextScheduleAction: nextScheduleAction, getAwayDigest: getAwayDigest,
+    pickUpPerson: pickUpPerson, dropPerson: dropPerson, throwHeldPerson: throwHeldPerson,
+    ticklePerson: ticklePerson, freezePose: freezePose, unfreezePose: unfreezePose,
+    focusPersonCamera: focusPersonCamera, shrinkToEyeLevel: shrinkToEyeLevel,
+    openPeopleWindow: openPeopleWindow, closePeopleWindow: closePeopleWindow, togglePeopleWindow: togglePeopleWindow,
+    TOWN: TOWN, MENU_PORTRAITS: MENU_PORTRAITS, portraitFor: portraitFor,
+    statusLine: statusLine, digestSentence: digestSentence, activityNamesPlace: activityNamesPlace,
+    PERSONALITY_TRAITS: PERSONALITY_TRAITS, PERSON_TRAITS: PERSON_TRAITS, personalityFor: personalityFor,
+    homeLotFor: homeLotFor, PERSON_HOMES: PERSON_HOMES,
+    stageFor: stageFor, relatePair: relatePair, bondsFor: bondsFor, bestFriendName: bestFriendName,
+    peopleAtLot: peopleAtLot, canInteract: canInteract, distLots: distLots,
+    interactWith: interactWith, interactWithItem: interactWithItem, pickReaction: pickReaction, prefsFor: prefsFor,
+    adultSetConsent: adultSetConsent, adultStop: adultStop, ensureAdult: ensureAdult,
+    bodyFor: function (name) {
+      var life = ensureLife(name);
+      var BL = root.PhysicsLabBodyLoop;
+      return BL ? BL.snapshot(life) : null;
+    },
+    bodyChipsFor: function (name) {
+      var life = ensureLife(name);
+      var BL = root.PhysicsLabBodyLoop;
+      return BL ? BL.bodyChips(life) : [];
+    },
+    listToys: function () {
+      var BL = root.PhysicsLabBodyLoop;
+      return BL ? BL.listToys() : [];
+    },
+    getLotDressing: function () { return LOT_DRESSING.slice(); },
+    getTownHdri: function () { return TOWN_HDRI; },
+    tissueFor: function (name) {
+      var life = ensureLife(name);
+      var TL = root.PhysicsLabTissueLattice;
+      return TL ? TL.snapshotTissue(life) : null;
+    },
+    drivesFor: function (name) {
+      var life = ensureLife(name);
+      var DL = root.PhysicsLabDriveLoop;
+      return DL ? DL.snapshot(life) : null;
+    },
+    driveChipsFor: function (name) {
+      var life = ensureLife(name);
+      var DL = root.PhysicsLabDriveLoop;
+      return DL ? DL.driveChips(life) : [];
+    },
+    REACTION_IDS: REACTION_IDS, PERSON_PREFS: PERSON_PREFS,
+    NEED_KEYS: NEED_KEYS, NEED_LOTS: NEED_LOTS, NEED_ACTIONS: NEED_ACTIONS,
+    defaultNeeds: defaultNeeds, moodFromNeeds: moodFromNeeds, applyNeedDelta: applyNeedDelta,
+    decayNeeds: decayNeeds, pickAutonomousNeed: pickAutonomousNeed,
+    fulfillNeedAutonomy: fulfillNeedAutonomy, tickNeedsAutonomy: tickNeedsAutonomy,
+    playerNeedAction: playerNeedAction, forceNeeds: forceNeeds, ensureLife: ensureLife,
+    ensureMind: ensureMind, broadcastTownEvent: broadcastTownEvent, tickMinds: tickMinds,
+    minds: minds, MindAPI: MindAPI,
+    CLOCK_SCALE: CLOCK_SCALE, EYE_HEIGHT: EYE_HEIGHT, GOD_HAND: GOD_HAND,
     consent: { barAlwaysOnTop: true, stopEndsSceneAtOnce: true, adultScreensGated: true }
   };
 
@@ -859,7 +2224,157 @@
     switchBar.appendChild(switchLabel);
     switchBar.appendChild(switchBtn);
     switchBar.appendChild(btn('Character Select', 'user', function () { api.openWindow('character'); }));
+    /* Relaxed people choose-window (NOT a hold-button wheel): one tap
+     * opens a glass panel of living people + current activity; browse
+     * focuses the camera; a separate Switch confirms embody. */
+    switchBar.appendChild(btn('People in this world', 'users', function () {
+      togglePeopleWindow();
+      renderPeopleWindow();
+      renderHud();
+    }));
+    switchBar.appendChild(btn('While you were away', 'clock', function () {
+      var dig = getAwayDigest(8);
+      world.digestOpen = true;
+      var panel = doc.getElementById('v6Digest');
+      if (panel) {
+        panel.classList.add('is-open');
+        var body = doc.getElementById('v6DigestBody');
+        if (body) {
+          var rows = (dig.entries && dig.entries.length) ? dig.entries : dig.lines.map(function (ln) { return { line: ln, portrait: null, name: null }; });
+          body.innerHTML = rows.map(function (en) {
+            var img = en.portrait ? ('<img src="' + en.portrait + '" alt="">') : '<span></span>';
+            return '<div class="v6-digest-row">' + img + '<span>' + (en.line || '') + '</span></div>';
+          }).join('');
+        }
+      }
+      if (labCtx && labCtx.setHint) labCtx.setHint('While you were away — ' + dig.lines.length + ' note' + (dig.lines.length === 1 ? '' : 's') + '.');
+      renderHud();
+    }));
     rootEl.appendChild(switchBar);
+    var peopleWin = el('section', 'v6-people v6-glass'); peopleWin.id = 'v6PeopleWindow';
+    peopleWin.innerHTML = '<div class="v6-people-head"><span class="v6-window-title">People</span></div>' +
+      '<div class="v6-people-meta" id="v6PeopleHint">Tap a card to focus the live model. Switch embodies.</div>' +
+      '<div class="v6-people-list" id="v6PeopleList"></div>';
+    var peopleClose = btn('Close', 'close', function () { closePeopleWindow(); renderPeopleWindow(); });
+    peopleWin.appendChild(peopleClose);
+    rootEl.appendChild(peopleWin);
+    var digestWin = el('section', 'v6-digest v6-glass'); digestWin.id = 'v6Digest';
+    digestWin.innerHTML = '<div class="v6-people-head"><span class="v6-window-title">While you were away</span></div>' +
+      '<div id="v6DigestBody"></div>';
+    digestWin.appendChild(btn('Close', 'close', function () {
+      world.digestOpen = false;
+      var p = doc.getElementById('v6Digest'); if (p) p.classList.remove('is-open');
+    }));
+    rootEl.appendChild(digestWin);
+    var godBar = el('div', 'v6-godhand v6-glass'); godBar.id = 'v6GodHand';
+    godBar.appendChild(btn('Pick up', 'hand', function () {
+      var name = world.selectedCharacter || world.tappedNeighbour || switchTargetName();
+      if (!name) { if (labCtx && labCtx.setHint) labCtx.setHint('Tap someone first, then Pick up.'); return; }
+      var r = pickUpPerson(name);
+      if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Picked up ' + name + '. Drop or throw when ready.') : ('Could not pick up: ' + r.reason));
+      renderHud();
+    }));
+    godBar.appendChild(btn('Drop', 'arrow', function () {
+      var r = dropPerson();
+      if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Dropped ' + r.name + ' — they resume their day.') : 'Nothing held.');
+      renderHud();
+    }));
+    godBar.appendChild(btn('Tickle', 'heart', function () {
+      var name = GOD_HAND.heldName || world.selectedCharacter || switchTargetName();
+      if (!name) return;
+      var r = ticklePerson(name);
+      if (labCtx && labCtx.setHint && r.ok) labCtx.setHint('Tickled ' + name + '.');
+      renderHud();
+    }));
+    godBar.appendChild(btn('Throw', 'move', function () {
+      var r = throwHeldPerson(1.2, 0.4);
+      if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Threw ' + r.name + '.') : 'Nothing held to throw.');
+      renderHud();
+    }));
+    godBar.appendChild(btn('Freeze pose', 'pause', function () {
+      var name = world.selectedCharacter || switchTargetName();
+      if (!name) return;
+      var r = freezePose(name);
+      if (labCtx && labCtx.setHint) labCtx.setHint('Froze ' + name + ' in place (physics-gun hold).');
+      renderHud();
+    }));
+    godBar.appendChild(btn('Shrink to their eyes', 'eye', function () {
+      var name = world.selectedCharacter || world.tappedNeighbour || (world.lifeCycle && world.lifeCycle.currentName);
+      var r = shrinkToEyeLevel(name);
+      if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Shrinking to ' + r.character + "'s eye level — same world, no reload.") : ('Cannot shrink: ' + r.reason));
+      closePeopleWindow(); renderPeopleWindow(); renderHud();
+    }));
+    rootEl.appendChild(godBar);
+    function renderPeopleWindow() {
+      var panel = doc.getElementById('v6PeopleWindow');
+      var mainWin = doc.getElementById('menusV6Window');
+      if (!panel) return;
+      if (peopleWindowOpen) {
+        panel.classList.add('is-open');
+        if (mainWin) mainWin.style.visibility = 'hidden';
+      } else {
+        panel.classList.remove('is-open');
+        if (mainWin) mainWin.style.visibility = '';
+      }
+      var list = doc.getElementById('v6PeopleList');
+      if (!list) return;
+      list.innerHTML = '';
+      if (!peopleWindowOpen) return;
+      var rows = listLivingPeople();
+      rows.forEach(function (row) {
+        var card = el('div', 'v6-card v6-person-card');
+        var status = row.status || statusLine(row.activity, row.place);
+        var chip = '';
+        if (row.topBond && (row.topBond.stage === 'friend' || row.topBond.stage === 'close' || row.topBond.stage === 'partner' || row.topBond.stage === 'obsessed' || row.topBond.stage === 'rival')) {
+          chip = '<span class="v6-person-chip">' + row.topBond.stage + ' with ' + row.topBond.other + '</span>';
+        } else if (row.friendWith) {
+          chip = '<span class="v6-person-chip">friends with ' + row.friendWith + '</span>';
+        }
+        var life = ensureLife(row.name);
+        if (row.moodChip) {
+          chip += '<span class="v6-person-chip">' + row.moodChip + '</span>';
+        }
+        if (life && life.lastReaction) {
+          chip += '<span class="v6-person-chip">' + life.lastReaction + '</span>';
+        }
+        var img = row.portrait
+          ? ('<img class="v6-person-portrait" src="' + row.portrait + '" alt="">')
+          : '<div class="v6-person-portrait" role="img" aria-label=""></div>';
+        card.innerHTML = img + '<div><div class="v6-person-name">' + row.name + '</div>' +
+          '<div class="v6-person-status">' + status +
+          (row.held ? ' · held' : '') + (row.frozen ? ' · frozen' : '') + '</div>' + chip + '</div>';
+        var actions = el('div', 'v6-person-actions');
+        actions.appendChild(btn('Focus', 'eye', function () {
+          var plan = focusPersonCamera(row.name);
+          if (labCtx && labCtx.setHint) labCtx.setHint(plan.ok ? ('Flying to ' + row.name + '.') : ('Could not focus ' + row.name));
+          renderHud();
+        }));
+        actions.appendChild(btn('Switch', 'play', function () {
+          switchToCharacter(row.name, function (res) {
+            if (labCtx && labCtx.setHint) labCtx.setHint(res.ok || res.pending ? ('Now playing as ' + row.name + '.') : ('Could not switch (' + res.reason + ').'));
+            closePeopleWindow(); renderPeopleWindow(); renderHud();
+          });
+        }));
+        actions.appendChild(btn('Pick up', 'hand', function () {
+          setCameraMode('invisibleGod');
+          var r = pickUpPerson(row.name);
+          if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Picked up ' + row.name + '.') : ('Could not pick up: ' + r.reason));
+          renderPeopleWindow(); renderHud();
+        }));
+        actions.appendChild(btn('Talk', 'users', function () {
+          var r = interactWith(row.name, 'talk');
+          if (labCtx && labCtx.setHint) labCtx.setHint(row.name + ': ' + (r.reaction || r.reason || 'ok'));
+          renderPeopleWindow(); renderHud();
+        }));
+        card.appendChild(actions);
+        card.addEventListener('click', function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest('button')) return;
+          focusPersonCamera(row.name); renderHud();
+        });
+        list.appendChild(card);
+      });
+    }
+    api._renderPeopleWindow = renderPeopleWindow;
     /* Minimap, Cyberpunk pattern rebuilt as DOM: bottom-left lot
      * buttons + NPC names, not copied art. */
     var minimap = el('div', 'v6-minimap v6-glass'); minimap.id = 'v6Minimap';
@@ -901,9 +2416,32 @@
       var dbg = doc.getElementById('v6DebugBody'); if (dbg) dbg.textContent = 'Frames: ' + world.frameCount + ' · world: ' + world.worldId + ' · camera: ' + world.cameraMode + ' · render: ' + world.renderState.state;
       var ld = doc.getElementById('v6Loading');
       if (ld) {
-        if (world.renderState.state === 'ready') ld.textContent = 'World ready. Town, roads, lots and neighbours are playing.';
-        else if (world.renderState.state === 'webgl-unavailable') ld.textContent = '3D could not start on this device: ' + (world.renderState.error || 'unknown renderer error') + '. The flat town map below still works — pick a lot to open it.';
-        else ld.textContent = 'Loading world... step ' + world.renderState.step + ' of ' + world.renderState.steps + '. Town, roads, lots and neighbours are being built.';
+        if (world.renderState.state === 'ready') {
+          var life = world.lifeCycle.currentName ? (' Living: ' + world.lifeCycle.currentName + '.') : '';
+          ld.textContent = 'World ready.' + life;
+          if (ld.classList && ld.classList.add) ld.classList.add('is-ready');
+        } else if (world.renderState.state === 'webgl-unavailable') {
+          if (ld.classList && ld.classList.remove) ld.classList.remove('is-ready');
+          ld.textContent = '3D could not start on this device: ' + (world.renderState.error || 'unknown renderer error') + '. The flat town map below still works — pick a lot to open it.';
+        } else {
+          if (ld.classList && ld.classList.remove) ld.classList.remove('is-ready');
+          ld.textContent = 'Loading world... step ' + world.renderState.step + ' of ' + world.renderState.steps + '. Town, roads, lots and neighbours are being built.';
+        }
+      }
+      var lifeEl = doc.getElementById('v6LifeLabel');
+      if (lifeEl) {
+        var act = '';
+        if (world.lifeCycle.currentName) {
+          var lifeNow = ensureLife(world.lifeCycle.currentName);
+          act = lifeNow.activity ? (' · ' + lifeNow.activity) : '';
+        }
+        lifeEl.textContent = world.lifeCycle.currentName
+          ? ('Living now: ' + world.lifeCycle.currentName + act + (world.lifeCycle.currentClip ? (' · ' + world.lifeCycle.currentClip) : ''))
+          : 'Living now: loading first character…';
+      }
+      if (peopleWindowOpen && api._renderPeopleWindow) {
+        /* Keep activity labels fresh while the choose-window is open. */
+        try { api._renderPeopleWindow(); } catch (ePeep) {}
       }
     }
     function renderBody(content) {
@@ -921,6 +2459,20 @@
            * bare "Pick") so a headed check can find the switch
            * control by its own words, in this window and in the
            * in-world switch bar below. */
+          card.appendChild(btn('Focus ' + ctl.name, 'eye', function () {
+            world.selectedCharacter = ctl.name;
+            world.tappedNeighbour = ctl.name;
+            try { pickCharacter(ctl.name); } catch (e) {}
+            if (labCtx && labCtx.setHint) labCtx.setHint('Focused ' + ctl.name + ' — tap Start as them to play as that body.');
+            renderHud();
+          }));
+          card.appendChild(btn('Start as them', 'play', function () {
+            setCameraMode('firstPerson');
+            switchToCharacter(ctl.name, function (res) {
+              if (labCtx && labCtx.setHint) labCtx.setHint(res.ok || res.pending ? ('Now playing as ' + ctl.name + '.') : ('Could not start as ' + ctl.name + ' (' + res.reason + ').'));
+              renderHud();
+            });
+          }));
           card.appendChild(btn('Switch to ' + ctl.name, 'play', function () {
             switchToCharacter(ctl.name, function (res) {
               if (res.ok || res.pending) { renderHud(); }
@@ -943,7 +2495,46 @@
           card.innerHTML = '<b>' + ctl.name + '</b><br>' + ctl.detail + '<br>' + (ctl.complete ? 'Done' : 'In progress');
         } else if (ctl.type === 'camera-card') {
           card.innerHTML = '<b>' + ctl.label + '</b><br>' + ctl.description + (ctl.working ? '' : '<br>Not working yet');
-          card.appendChild(btn(ctl.current ? 'Current' : 'Use this camera', 'camera', function () { setCameraMode(ctl.id); renderHud(); }));
+          card.appendChild(btn(ctl.current ? 'Current' : 'Use this camera', 'camera', function () { setCameraMode(ctl.id); renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow); }));
+        } else if (ctl.type === 'viewcam') {
+          card.innerHTML = '<b>VIEW camera</b> <span style="opacity:.7">Prisma / WWE</span><br>Orbit · Crane ↑↓ · Truck ←→ · Dolly · Full/Bust/Face/Lower · keys WASD QE R 1–4 · pinch / Shift+wheel';
+          var grid = el('div', 'v6-viewcam');
+          var vc = ensureViewerCam();
+          var glass = (vc && vc.glassButtons) ? vc.glassButtons() : [];
+          glass.forEach(function (g) {
+            grid.appendChild(btn(g.label, 'camera', function () {
+              var v = ensureViewerCam();
+              if (v) v.nudge(g.action);
+              if (labCtx && labCtx.setHint) labCtx.setHint('VIEW: ' + g.label);
+            }));
+          });
+          card.appendChild(grid);
+          var parts = el('div', 'v6-viewcam-parts');
+          var pb = (vc && vc.partButtons) ? vc.partButtons() : [
+            { id: 'full', label: 'Full' }, { id: 'bust', label: 'Bust' },
+            { id: 'face', label: 'Face' }, { id: 'lower', label: 'Lower' }
+          ];
+          pb.forEach(function (g) {
+            parts.appendChild(btn(g.label, 'eye', function () {
+              var v = ensureViewerCam();
+              if (v) v.applyPreset(g.id || g.preset);
+              if (labCtx && labCtx.setHint) labCtx.setHint('Framing: ' + g.label);
+            }));
+          });
+          card.appendChild(parts);
+        } else if (ctl.type === 'item-card') {
+          card.innerHTML = '<b>' + ctl.id + '</b><br><span class="v6-life-label">' + (ctl.file || '') + '</span>';
+          card.appendChild(btn('USE ' + ctl.id, 'hand', function () {
+            var who = world.selectedCharacter || (world.lifeCycle && world.lifeCycle.currentName) || (LIFE_ROSTER[0] && LIFE_ROSTER[0].name);
+            if (!who) { if (labCtx && labCtx.setHint) labCtx.setHint('Pick a character first.'); return; }
+            var r = interactWithItem(who, ctl.id, { roll: 0.02 });
+            if (labCtx && labCtx.setHint) {
+              labCtx.setHint(r.ok
+                ? ('Used ' + ctl.id + ' with ' + who + ' — ' + (r.reaction || 'ok') + '.')
+                : ('Cannot USE ' + ctl.id + ': ' + (r.reason || 'blocked') + '.'));
+            }
+            renderHud();
+          }));
         } else if (ctl.type === 'slider') {
           card.innerHTML = '<b>' + ctl.key + '</b>: ' + ctl.value;
         } else if (ctl.type === 'list-row') {
@@ -1002,6 +2593,8 @@
               renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow);
             });
           }));
+        } else if (ctl.type === 'life-status') {
+          card.innerHTML = '<span class="v6-life-label" id="v6LifeLabel">' + ctl.text + '</span>';
         } else if (ctl.type === 'button') {
           if (ctl.label === 'Save game') {
             card.appendChild(btn(ctl.label, 'save', function () {
@@ -1009,6 +2602,81 @@
               if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Saved to slot ' + (r.slot + 1) + '.') : (r.reason === 'slots-full' ? 'All 3 save slots are full — delete one in Saves first.' : 'Could not save: ' + r.reason + '.'));
               renderHud();
             }));
+          } else if (ctl.action === 'stay-god') {
+            card.appendChild(btn(ctl.label, 'eye', function () {
+              setCameraMode('invisibleGod');
+              if (labCtx && labCtx.setHint) labCtx.setHint('Invisible God — free camera over the live town. Characters keep living.');
+              renderHud();
+            }));
+          } else if (ctl.action === 'open-people') {
+            card.appendChild(btn(ctl.label, 'users', function () {
+              openPeopleWindow();
+              if (api._renderPeopleWindow) api._renderPeopleWindow();
+              if (labCtx && labCtx.setHint) labCtx.setHint('People in this world — browse, focus, then Switch to them if you want to embody.');
+              renderHud();
+            }));
+          } else if (ctl.action === 'open-digest') {
+            card.appendChild(btn(ctl.label, 'clock', function () {
+              var dig = getAwayDigest(8);
+              var panel = doc.getElementById('v6Digest');
+              if (panel) {
+                panel.classList.add('is-open');
+                var body = doc.getElementById('v6DigestBody');
+                if (body) {
+                  var rows2 = (dig.entries && dig.entries.length) ? dig.entries : dig.lines.map(function (ln) { return { line: ln, portrait: null }; });
+                  body.innerHTML = rows2.map(function (en) {
+                    var img = en.portrait ? ('<img src="' + en.portrait + '" alt="">') : '<span></span>';
+                    return '<div class="v6-digest-row">' + img + '<span>' + (en.line || '') + '</span></div>';
+                  }).join('');
+                }
+              }
+              renderHud();
+            }));
+          } else if (ctl.action === 'shrink-eye') {
+            card.appendChild(btn(ctl.label, 'eye', function () {
+              var name = world.selectedCharacter || world.lifeCycle.currentName || (LIFE_ROSTER[0] && LIFE_ROSTER[0].name);
+              var r = shrinkToEyeLevel(name);
+              if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('At ' + r.character + "'s eyes — same world.") : ('Cannot shrink: ' + r.reason));
+              renderHud();
+            }));
+          } else if (ctl.action === 'choose-character') {
+            card.appendChild(btn(ctl.label, 'users', function () { api.openWindow('character'); }));
+          } else if (ctl.action === 'start-as-featured') {
+            card.appendChild(btn(ctl.label, 'play', function () {
+              var name = world.lifeCycle.currentName || world.selectedCharacter || (LIFE_ROSTER[0] && LIFE_ROSTER[0].name);
+              if (!name) { if (labCtx && labCtx.setHint) labCtx.setHint('No featured character yet.'); return; }
+              setCameraMode('firstPerson');
+              switchToCharacter(name, function (res) {
+                if (labCtx && labCtx.setHint) labCtx.setHint(res.ok || res.pending ? ('Now playing as ' + name + ' in this same world.') : ('Could not start as ' + name + ' (' + res.reason + ').'));
+                renderHud();
+              });
+            }));
+          } else if (ctl.action === 'create-own') {
+            card.appendChild(btn(ctl.label, 'plus', function () {
+              api.openWindow('maker');
+              if (labCtx && labCtx.setHint) labCtx.setHint('Create your own — Maker sliders (GNM face + MPFB body patterns). Build-A-Bod Female is also in the character list.');
+            }));
+          } else if (ctl.action === 'open-studio') {
+            card.appendChild(btn(ctl.label, 'photo', function () {
+              try {
+                if (root.PhysicsLab && typeof root.PhysicsLab.enter === 'function') root.PhysicsLab.enter('adultstudio');
+                else api.openWindow('studio');
+              } catch (e) { api.openWindow('studio'); }
+            }));
+          } else if (ctl.action === 'open-items') {
+            card.appendChild(btn(ctl.label, 'grid', function () {
+              api.openWindow('items');
+              if (labCtx && labCtx.setHint) labCtx.setHint('Items & Toys — USE an on-disk phone toy with consent.');
+            }));
+          } else if (ctl.action === 'open-view') {
+            card.appendChild(btn(ctl.label, 'camera', function () {
+              setCameraMode('viewInspect');
+              api.openWindow('camera');
+              if (labCtx && labCtx.setHint) labCtx.setHint('VIEW / Studio camera — orbit, crane, truck, dolly, Full/Bust/Face/Lower.');
+              renderHud();
+            }));
+          } else if (ctl.action === 'open-settings') {
+            card.appendChild(btn(ctl.label, 'settings', function () { api.openWindow('settings'); }));
           } else if (ctl.action === 'eat' || ctl.action === 'rest' || ctl.action === 'chat' || ctl.action === 'play') {
             card.appendChild(btn(ctl.label, 'heart', function () { doAction(ctl.action); api.openWindow('story'); }));
           } else if (ctl.action === 'poke-player') {
@@ -1022,7 +2690,7 @@
           } else if (ctl.label === 'Main Menu' || ctl.label === 'Character Select' || ctl.label === 'Town') {
             card.appendChild(btn(ctl.label, 'home', function () { api.openWindow(ctl.label === 'Main Menu' ? 'main' : ctl.label === 'Town' ? 'town' : 'character'); }));
           } else if (ctl.label === 'Play' || ctl.label === 'Continue') {
-            card.appendChild(btn(ctl.label, 'play', function () { api.openWindow('worldpreview'); }));
+            card.appendChild(btn(ctl.label, 'play', function () { api.openWindow('boot'); }));
           } else {
             card.appendChild(btn(ctl.label, 'play', function () {}));
           }
@@ -1082,6 +2750,156 @@
    * real lot geometry, interiors, lamp posts, walking figures
    * with legs and arms, a movable player figure, NPC schedules
    * (walk, then dwell at a lot, then walk on). */
+  /* Featured living character on the lobby: one real GLB + one real
+   * moving clip at a time, swapped every 3–15 seconds. Distant NPCs
+   * stay capsule stand-ins until their own GLB is loaded. */
+  var featuredRoot = null, featuredMixer = null, featuredLoadToken = 0;
+  function lifeRandomDelayMs() {
+    return LIFE_MIN_MS + Math.floor(Math.random() * (LIFE_MAX_MS - LIFE_MIN_MS + 1));
+  }
+  function disposeFeatured() {
+    if (featuredMixer) { try { featuredMixer.stopAllAction(); } catch (e) {} featuredMixer = null; }
+    if (featuredRoot) {
+      try {
+        if (worldGroup) worldGroup.remove(featuredRoot);
+        else if (labCtx && labCtx.scene) labCtx.scene.remove(featuredRoot);
+      } catch (e) {}
+      try {
+        featuredRoot.traverse(function (o) {
+          if (o.geometry && o.geometry.dispose) o.geometry.dispose();
+          if (o.material) {
+            var mats = Array.isArray(o.material) ? o.material : [o.material];
+            mats.forEach(function (m) { if (m && m.dispose) m.dispose(); });
+          }
+        });
+      } catch (e) {}
+      featuredRoot = null;
+    }
+  }
+  function pickFeaturedClip(clips, preferred) {
+    if (!clips || !clips.length) return null;
+    if (preferred) {
+      for (var i = 0; i < clips.length; i++) if (clips[i].name === preferred) return clips[i];
+      for (var j = 0; j < clips.length; j++) if (clips[j].name && clips[j].name.indexOf(preferred) >= 0) return clips[j];
+    }
+    for (var k = 0; k < clips.length; k++) {
+      var n = clips[k].name || '';
+      if (/Walk_Loop__retarget_ual|QHala_AUTHORED_LIFE_v01|AUTHORED_LIFE|AUTHORED_idle|AUTHORED_step|PondStep/i.test(n)) return clips[k];
+      if (/STUDY_v5_bvh/i.test(n)) return clips[k];
+      if (/Dance_Loop__retarget_ual|Idle_Loop__retarget_ual|Walk_Loop__retarget_ual/i.test(n)) return clips[k];
+    }
+    return clips[0];
+  }
+  function placeFeatured(root, THREE) {
+    if (!root || !THREE) return;
+    try {
+      var box = new THREE.Box3().setFromObject(root);
+      var size = new THREE.Vector3(); box.getSize(size);
+      var center = new THREE.Vector3(); box.getCenter(center);
+      var tall = Math.max(size.y, 0.001);
+      var scale = 1.7 / tall;
+      root.scale.setScalar(scale);
+      box.setFromObject(root); box.getCenter(center); box.getSize(size);
+      root.position.set(2.2 - center.x, -box.min.y, 1.5 - center.z);
+    } catch (e) {
+      root.position.set(2.2, 0, 1.5);
+    }
+  }
+  function loadFeaturedEntry(entry, token) {
+    if (!labCtx || !labCtx.THREE || !entry) return;
+    var THREE = labCtx.THREE;
+    var Loader = THREE.GLTFLoader;
+    if (!Loader) {
+      world.lifeCycle.loading = false;
+      world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + lifeRandomDelayMs();
+      return;
+    }
+    world.lifeCycle.loading = true;
+    var loader = new Loader();
+    loader.load(entry.file, function (gltf) {
+      if (token !== featuredLoadToken) return;
+      disposeFeatured();
+      var root = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+      if (!root) { world.lifeCycle.loading = false; return; }
+      placeFeatured(root, THREE);
+      root.userData.v6Featured = true;
+      root.userData.v6FeaturedName = entry.name;
+      if (worldGroup) worldGroup.add(root);
+      else if (labCtx.scene) labCtx.scene.add(root);
+      featuredRoot = root;
+      var clip = pickFeaturedClip(gltf.animations || [], entry.clip);
+      if (clip && THREE.AnimationMixer) {
+        featuredMixer = new THREE.AnimationMixer(root);
+        var action = featuredMixer.clipAction(clip);
+        action.reset(); action.setLoop(THREE.LoopRepeat, Infinity); action.play();
+        /* Layer UAL Dance under STUDY when both exist — GTA5-like fluidity without ripping */
+        var dance = null;
+        for (var di = 0; di < (gltf.animations || []).length; di++) {
+          if (/Dance_Loop__retarget_ual/i.test(gltf.animations[di].name || '')) { dance = gltf.animations[di]; break; }
+        }
+        if (dance && dance !== clip) {
+          var dAct = featuredMixer.clipAction(dance);
+          dAct.reset(); dAct.setLoop(THREE.LoopRepeat, Infinity); dAct.setEffectiveWeight(0.35); dAct.play();
+          try { action.setEffectiveWeight(1.0); } catch (eW) {}
+        }
+        world.lifeCycle.currentClip = clip.name;
+      } else {
+        world.lifeCycle.currentClip = null;
+      }
+      /* Real Verlet jiggle on deform bones — not mesh.scale */
+      try {
+        var JE = root.JiggleEngine;
+        if (JE && typeof JE.create === 'function') {
+          root.userData.v6Jiggle = JE.create(THREE, root, { stiffness: 60, damping: 1.4, gravity: 1.0 });
+        }
+      } catch (eJig) { root.userData.v6Jiggle = null; }
+      world.lifeCycle.currentName = entry.name;
+      world.lifeCycle.currentFile = entry.file;
+      world.lifeCycle.swaps += 1;
+      world.lifeCycle.loading = false;
+      world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + lifeRandomDelayMs();
+      if (labCtx.setHint) labCtx.setHint('Living in town: ' + entry.name + (world.lifeCycle.currentClip ? (' · ' + world.lifeCycle.currentClip) : '') + '.');
+      if (api._refreshHud) { try { api._refreshHud(); } catch (e) {} }
+      if (world.activeWindow === 'boot' || world.activeWindow === 'main') {
+        try { api.openWindow(world.activeWindow); } catch (e) {}
+      }
+    }, undefined, function () {
+      if (token !== featuredLoadToken) return;
+      world.lifeCycle.loading = false;
+      world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 2000;
+    });
+  }
+  function advanceLifeCycle(force) {
+    if (!LIFE_ROSTER.length) return;
+    if (world.lifeCycle.loading && !force) return;
+    var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    if (!force && world.lifeCycle.nextAtMs && now < world.lifeCycle.nextAtMs) return;
+    world.lifeCycle.index = (world.lifeCycle.index + 1) % LIFE_ROSTER.length;
+    var entry = LIFE_ROSTER[world.lifeCycle.index];
+    featuredLoadToken += 1;
+    loadFeaturedEntry(entry, featuredLoadToken);
+  }
+  function startLifeCycle() {
+    world.lifeCycle.index = -1;
+    world.lifeCycle.nextAtMs = 0;
+    world.lifeCycle.loading = false;
+    advanceLifeCycle(true);
+  }
+  function stopLifeCycle() {
+    featuredLoadToken += 1;
+    disposeFeatured();
+    world.lifeCycle.currentName = null;
+    world.lifeCycle.currentFile = null;
+    world.lifeCycle.currentClip = null;
+    world.lifeCycle.loading = false;
+  }
+  api.advanceLifeCycle = advanceLifeCycle;
+  api.startLifeCycle = startLifeCycle;
+  api.stopLifeCycle = stopLifeCycle;
+  api.getFeaturedLife = function () {
+    return { name: world.lifeCycle.currentName, file: world.lifeCycle.currentFile, clip: world.lifeCycle.currentClip, swaps: world.lifeCycle.swaps, index: world.lifeCycle.index };
+  };
+
   var labCtx = null, worldGroup = null, npcFigures = [], playerFigure = null, appliedMode = null;
   function mat(THREE, color) { return new THREE.MeshStandardMaterial({ color: color, roughness: 0.9, metalness: 0 }); }
   function box(THREE, w, h, d, color, x, y, z) {
@@ -1103,32 +2921,137 @@
     fig.userData = { armL: armL, armR: armR, legL: legL, legR: legR, body: body, head: head };
     return fig;
   }
-  function buildTown(THREE) {
-    var group = new THREE.Group();
-    var ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), mat(THREE, 0x7fb069));
-    ground.rotation.x = -Math.PI / 2; group.add(ground);
-    group.add(box(THREE, 2, 0.1, 30, 0x555555, 0, 0.05, 0));
-    group.add(box(THREE, 30, 0.1, 2, 0x555555, 0, 0.05, 0));
-    for (var li = 0; li < 6; li++) {
-      var lx = (li % 2 === 0) ? -2 : 2, lz = -12 + li * 5;
-      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), mat(THREE, 0x333333));
-      pole.position.set(lx, 1.2, lz); group.add(pole);
-      var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), mat(THREE, 0xffe9a0));
-      lamp.position.set(lx, 2.5, lz); group.add(lamp);
+  /* On-disk furniture / env pieces / toys to land into lots (t38).
+   * Files already in content/props, content/scenes/pieces, examples/toys|props.
+   * Patterns only — no commercial rips. */
+  var LOT_DRESSING = [
+    { lot: 'house-1', file: 'content/props/bedDouble.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 0, oz: -0.4 },
+    { lot: 'house-1', file: 'content/props/lampRoundTable.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 1.2, oz: 0.8 },
+    { lot: 'house-1', file: 'content/props/chair.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -1.1, oz: 0.6 },
+    { lot: 'house-2', file: 'content/props/Sofa_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 0, oz: 0.5 },
+    { lot: 'house-2', file: 'content/props/bookcaseOpen.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -1.2, oz: -0.6 },
+    { lot: 'house-3', file: 'content/props/GothicBed_01.glb', kind: 'furniture', y: 0, scale: 0.9, ox: 0, oz: -0.3 },
+    { lot: 'house-4', file: 'content/props/ArmChair_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 0.6, oz: 0.4 },
+    { lot: 'house-4', file: 'content/props/bookcaseOpen.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -1.0, oz: -0.5 },
+    { lot: 'cafe', file: 'content/props/dining_table.glb', kind: 'furniture', y: 0, scale: 0.85, ox: 0, oz: 2.2 },
+    { lot: 'cafe', file: 'content/props/dining_chair_02.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -0.9, oz: 2.2 },
+    { lot: 'cafe', file: 'content/props/dining_chair_02.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 0.9, oz: 2.2 },
+    { lot: 'cafe', file: 'content/scenes/pieces/outdoor_table_chair_set_01.glb', kind: 'piece', y: 0, scale: 0.7, ox: 3.5, oz: 1.5 },
+    { lot: 'park', file: 'content/scenes/pieces/outdoor_table_chair_set_01.glb', kind: 'piece', y: 0, scale: 0.8, ox: 2, oz: 2 },
+    { lot: 'park', file: 'content/props/Rockingchair_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -1.5, oz: 1 },
+    { lot: 'stage', file: 'content/scenes/pieces/large_castle_door.glb', kind: 'piece', y: 0, scale: 0.5, ox: 0, oz: -2.5 },
+    { lot: 'ring', file: 'content/scenes/pieces/modular_chainlink_fence.glb', kind: 'piece', y: 0, scale: 0.6, ox: 0, oz: -3.2 },
+    { lot: 'town-square', file: 'content/props/brass_vase_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: 2.5, oz: 2.5 },
+    { lot: 'town-square', file: 'content/props/ceramic_vase_01.glb', kind: 'furniture', y: 0, scale: 1.0, ox: -2.5, oz: 2.5 },
+    /* Studio / stage toy props already on disk — visible USE targets. */
+    { lot: 'stage', file: 'examples/toys/MagicWand_phone.glb', kind: 'toy', toyId: 'MagicWand', y: 0.6, scale: 0.04, ox: 1.4, oz: 0.6 },
+    { lot: 'stage', file: 'examples/toys/FloorDildo_phone.glb', kind: 'toy', toyId: 'FloorDildo', y: 0.2, scale: 0.04, ox: -1.4, oz: 0.6 },
+    { lot: 'house-1', file: 'examples/props/AnalHook_phone.glb', kind: 'toy', toyId: 'AnalHook', y: 0.4, scale: 0.04, ox: 1.0, oz: -1.0 },
+    { lot: 'house-1', file: 'examples/toys/BenWa_phone.glb', kind: 'toy', toyId: 'BenWa', y: 0.3, scale: 0.04, ox: -0.8, oz: -1.0 }
+  ];
+  var TOWN_HDRI = 'content/environments/autumn_park_1k.hdr';
+  var dressedRoots = [];
+  var viewerCam = null;
+  var viewerDispose = null;
+
+  function lotCoords(lotId) {
+    var lot = lotById(lotId);
+    return lot ? { x: lot.x, z: lot.z } : { x: 0, z: 0 };
+  }
+
+  function dressLots(THREE, parent) {
+    if (!THREE || !parent || !THREE.GLTFLoader) return { ok: false, reason: 'no-loader' };
+    var loader = new THREE.GLTFLoader();
+    var planned = LOT_DRESSING.length, loaded = 0, failed = 0;
+    LOT_DRESSING.forEach(function (entry) {
+      var lc = lotCoords(entry.lot);
+      loader.load(entry.file, function (gltf) {
+        var root = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+        if (!root) { failed += 1; return; }
+        try {
+          if (window.ModelPrep && window.ModelPrep.fixMaterials) window.ModelPrep.fixMaterials(root);
+        } catch (eFix) {}
+        try {
+          var box = new THREE.Box3().setFromObject(root);
+          var size = new THREE.Vector3(); box.getSize(size);
+          var tall = Math.max(size.y, 0.001);
+          var sc = entry.scale != null ? entry.scale : 1;
+          if (entry.kind === 'toy') {
+            /* Phone toys are often authored large; keep them hand-scale. */
+            sc = (size.y > 2 ? (0.35 / tall) : sc);
+          } else if (tall > 4) {
+            sc = Math.min(sc, 2.2 / tall);
+          }
+          root.scale.setScalar(sc);
+          box.setFromObject(root);
+          root.position.set(lc.x + (entry.ox || 0), (entry.y || 0) - box.min.y, lc.z + (entry.oz || 0));
+        } catch (ePlace) {
+          root.position.set(lc.x + (entry.ox || 0), entry.y || 0, lc.z + (entry.oz || 0));
+        }
+        root.userData.v6Dressing = entry;
+        parent.add(root);
+        dressedRoots.push(root);
+        loaded += 1;
+      }, undefined, function () { failed += 1; });
+    });
+    return { ok: true, planned: planned, loaded: loaded, failed: failed };
+  }
+
+  function ensureViewerCam() {
+    if (viewerCam) return viewerCam;
+    var VC = root.ViewerCamera;
+    if (!VC || typeof VC.create !== 'function') return null;
+    viewerCam = VC.create({ pivotY: 1.0, distance: 3.6 });
+    return viewerCam;
+  }
+
+  function disposeViewerCam() {
+    if (viewerDispose) { try { viewerDispose(); } catch (e) {} viewerDispose = null; }
+    viewerCam = null;
+  }
+
+  function viewerSubjectPos() {
+    if (labCtx && labCtx.model && labCtx.model.position) {
+      return { x: labCtx.model.position.x, y: 0, z: labCtx.model.position.z };
     }
+    return { x: world.player.x, y: 0, z: world.player.z };
+  }
+
+  function applyTownHdri(ctx) {
+    if (!ctx || !ctx.renderer || !root.ModelPrep || !root.ModelPrep.envHDRI) return;
+    try {
+      root.ModelPrep.envHDRI(ctx.renderer, TOWN_HDRI).then(function (tex) {
+        if (!tex || !labCtx || labCtx !== ctx) return;
+        try {
+          ctx.scene.environment = tex;
+          ctx.scene.userData.v6EnvTex = tex;
+        } catch (e) {}
+      });
+    } catch (e2) {}
+  }
+
+  function buildTown(THREE) {
+
+    var group = new THREE.Group();
+    var gsz = TOWN.groundSize || 560;
+    var ground = new THREE.Mesh(new THREE.PlaneGeometry(gsz, gsz), mat(THREE, 0x7fb069));
+    ground.rotation.x = -Math.PI / 2; group.add(ground);
+    /* District roads — downtown cross + spur toward residential / recreation. */
+    group.add(box(THREE, 6, 0.1, 220, 0x555555, 0, 0.05, 0));
+    group.add(box(THREE, 280, 0.1, 6, 0x555555, -40, 0.05, 0));
+    group.add(box(THREE, 6, 0.1, 160, 0x555555, -160, 0.05, 0));
+    group.add(box(THREE, 160, 0.1, 6, 0x555555, 80, 0.05, 40));
     WORLD_LOTS.forEach(function (lot) {
-      var pad = box(THREE, 5, 0.2, 5, 0xd8cfa8, lot.x, 0.1, lot.z); group.add(pad);
+      var pad = box(THREE, 8, 0.2, 8, 0xd8cfa8, lot.x, 0.1, lot.z); group.add(pad);
       if (lot.id === 'town-square') {
         var fountain = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.4, 0.8, 16), mat(THREE, 0xb8c8d8));
         fountain.position.set(lot.x, 0.5, lot.z); group.add(fountain);
-      } else if (lot.id === 'house-1') {
+      } else if (lot.kind === 'house') {
         group.add(box(THREE, 3, 2.4, 3, 0xe8e0d0, lot.x, 1.3, lot.z));
         var roof = new THREE.Mesh(new THREE.ConeGeometry(2.6, 1.4, 4), mat(THREE, 0x8a4a3a));
         roof.position.set(lot.x, 3.2, lot.z); roof.rotation.y = Math.PI / 4; group.add(roof);
         group.add(box(THREE, 1.6, 0.3, 0.9, 0x4a6a8a, lot.x - 0.6, 0.35, lot.z + 1.9));
         group.add(box(THREE, 0.9, 0.7, 0.9, 0x8a6a4a, lot.x + 0.8, 0.45, lot.z + 1.9));
-        group.add(box(THREE, 0.4, 0.7, 0.4, 0x8a6a4a, lot.x - 0.2, 0.45, lot.z + 1.2));
-        group.add(box(THREE, 0.4, 0.7, 0.4, 0x8a6a4a, lot.x + 1.4, 0.45, lot.z + 1.2));
       } else if (lot.id === 'cafe') {
         group.add(box(THREE, 3, 2.4, 3, 0xf2d8a0, lot.x, 1.3, lot.z));
         var roof2 = new THREE.Mesh(new THREE.ConeGeometry(2.6, 1.4, 4), mat(THREE, 0x8a4a3a));
@@ -1175,13 +3098,27 @@
     var mode = world.cameraMode;
     if (mode === appliedMode) return;
     appliedMode = mode;
+    if (mode !== 'viewInspect') {
+      disposeViewerCam();
+    }
     if (mode === 'invisibleGod' || mode === 'lifeSim') {
       if (ctx.controls) ctx.controls.enabled = true;
-      ctx.camera.position.set(0, mode === 'lifeSim' ? 30 : 18, mode === 'lifeSim' ? 2 : 28);
+      ctx.camera.position.set(0, mode === 'lifeSim' ? TOWN.cameraLifeY : TOWN.cameraGodY, mode === 'lifeSim' ? 40 : TOWN.cameraGodZ);
       if (ctx.controls && ctx.controls.target) ctx.controls.target.set(0, 0, 0);
     } else if (mode === 'firstPerson') {
       if (ctx.controls) ctx.controls.enabled = false;
       ctx.camera.position.set(world.player.x, 1.6, world.player.z);
+    } else if (mode === 'viewInspect') {
+      if (ctx.controls) ctx.controls.enabled = false;
+      var vc = ensureViewerCam();
+      if (vc) {
+        vc.setSubject(viewerSubjectPos());
+        vc.applyPreset('full');
+        vc.applyToThree(ctx.camera, ctx.controls);
+        if (!viewerDispose && ctx.renderer && ctx.renderer.domElement) {
+          viewerDispose = vc.bindInput(ctx.renderer.domElement, { preventDefault: true });
+        }
+      }
     }
   }
   (function register() {
@@ -1190,7 +3127,7 @@
     if (!PL.labs) PL.labs = {};
     PL.labs.menusv6 = {
       title: 'Live World v6',
-      hint: 'Live world that plays: walkable town, NPC schedules, movable player, icon menus with real controls. One window at a time, no black blank screen.',
+      hint: 'Live world under a left glass rail. Invisible God by default. Featured characters live with real clips every 3 to 15 seconds. Choose a body, start as them, or create your own.',
       enter: function (ctx) {
         labCtx = ctx;
         /* RE-ENTRY FIX: restore the saved position for this same
@@ -1205,7 +3142,12 @@
             sun.position.set(5, 10, 4); ctx.scene.add(sun); ctx.scene.userData.v6Sun = sun;
             if (ctx.THREE && ctx.THREE.Color) { try { ctx.scene.background = new ctx.THREE.Color(0xbfd4ff); } catch (e) {} }
           }
-          if (ctx && ctx.scene && ctx.THREE) { worldGroup = buildTown(ctx.THREE); ctx.scene.add(worldGroup); }
+          if (ctx && ctx.scene && ctx.THREE) {
+            worldGroup = buildTown(ctx.THREE);
+            ctx.scene.add(worldGroup);
+            try { dressLots(ctx.THREE, worldGroup); } catch (eDress) {}
+            try { applyTownHdri(ctx); } catch (eHdri) {}
+          }
           setRenderState('ready');
         } catch (e) {
           setRenderState('webgl-unavailable', String(e && e.message ? e.message : e));
@@ -1219,10 +3161,28 @@
           if (ctx.modelEntry && ctx.modelEntry.name) world.selectedCharacter = ctx.modelEntry.name;
         }
         appliedMode = null; applyCameraMode(ctx);
-        if (ctx && ctx.setHint) ctx.setHint('Live world is playing. Move the player with the arrows, poke a neighbour, pick a character and the camera bounces to them in this same world.');
+        /* Living lobby: start the featured real-GLB life cycle under
+         * Invisible God so the first screen shows characters + world. */
+        try { startLifeCycle(); } catch (e) {}
+        try { advanceAllSchedules(); } catch (e2) {}
+        if (!root.__v6GodPointer && doc) {
+          root.__v6GodPointer = true;
+          doc.addEventListener('pointermove', function (ev) {
+            var lab = root.PhysicsLab && root.PhysicsLab.labs && root.PhysicsLab.labs.menusv6;
+            if (lab && typeof lab.onPointerMove === 'function' && labCtx) lab.onPointerMove(ev);
+          });
+          doc.addEventListener('pointerup', function (ev) {
+            var lab = root.PhysicsLab && root.PhysicsLab.labs && root.PhysicsLab.labs.menusv6;
+            if (lab && typeof lab.onPointerUp === 'function' && labCtx) lab.onPointerUp(ev);
+          });
+        }
+        if (ctx && ctx.setHint) ctx.setHint('Invisible God over the live town. Schedules run on an accelerated clock. Open People in this world to browse who is living here — focus flies the camera; Switch embodies. Drag to pick up, release to drop.');
       },
       exit: function (ctx) {
         savePlayerPosition();
+        try { stopLifeCycle(); } catch (e) {}
+        try { disposeViewerCam(); } catch (eV) {}
+        dressedRoots = [];
         if (ctx && ctx.scene && worldGroup) ctx.scene.remove(worldGroup);
         if (ctx && ctx.scene && ctx.scene.userData.v6Hemi) ctx.scene.remove(ctx.scene.userData.v6Hemi);
         if (ctx && ctx.scene && ctx.scene.userData.v6Sun) ctx.scene.remove(ctx.scene.userData.v6Sun);
@@ -1231,6 +3191,34 @@
       },
       update: function (dt) {
         world.tick(dt);
+        if (featuredMixer) { try { featuredMixer.update(dt); } catch (e) {} }
+        try {
+          if (featuredRoot && featuredRoot.userData.v6Jiggle) {
+            var jig = featuredRoot.userData.v6Jiggle;
+            var lifeF = world.lifeCycle.currentName ? ensureLife(world.lifeCycle.currentName) : null;
+            if (lifeF && lifeF.body && lifeF.body.jiggle && lifeF.body.jiggle.energy > 0.05) {
+              try { jig.impulse(); } catch (eImp) {}
+              lifeF.body.jiggle.energy *= 0.92;
+            }
+            jig.step(dt);
+          }
+        } catch (eJStep) {}
+        try {
+          var BLTick = root.PhysicsLabBodyLoop;
+          if (BLTick && BLTick.tickActiveItem) {
+            Object.keys(world.lives || {}).forEach(function (nm) {
+              var L = world.lives[nm];
+              if (L && L.activeItem) {
+                BLTick.tickActiveItem(L, dt);
+                try {
+                  var DL = root.PhysicsLabDriveLoop;
+                  if (DL) DL.bodyInfluencesMind(L, dt);
+                } catch (eD) {}
+              }
+            });
+          }
+        } catch (eItemTick) {}
+        try { advanceLifeCycle(false); } catch (e) {}
         if (world.camera.flying && world.flyPlan && labCtx && labCtx.camera) {
           world.flyElapsedMs += dt * 1000;
           var dur = world.flyPlan.camera.durationMs || 900;
@@ -1240,17 +3228,19 @@
           if (labCtx.controls) labCtx.controls.enabled = false;
           if (t >= 1) {
             world.camera.flying = false; world.flyPlan = null;
-            if (labCtx.controls) labCtx.controls.enabled = (world.cameraMode !== 'firstPerson');
+            if (labCtx.controls) labCtx.controls.enabled = (world.cameraMode !== 'firstPerson' && world.cameraMode !== 'viewInspect');
           }
         } else {
           applyCameraMode(labCtx);
         }
         npcFigures.forEach(function (fig, i) {
           var npc = world.npcs[i]; if (!npc) return;
-          fig.position.set(npc.x, 0, npc.z);
-          var breath = 1 + Math.sin(npc.breathPhase * Math.PI * 2) * 0.02;
-          var pulse = 1 + npc.pokePulse * 0.15;
-          fig.scale.set(pulse, breath * pulse, pulse);
+          var lifeN = ensureLife(npc.name);
+          var yLift = lifeN.held ? (lifeN.y || 2.4) : (lifeN.stumbleLeft > 0 ? 0.12 * Math.sin(lifeN.stumbleLeft * 12) : 0);
+          fig.position.set(npc.x, yLift, npc.z);
+          /* t44/t46: no mesh.scale bust punch — breath/poke go through Verlet jiggle on skinned roots */
+          if (!fig.userData.baseScale) fig.userData.baseScale = fig.scale.clone ? fig.scale.clone() : { x: 1, y: 1, z: 1 };
+          fig.scale.set(1, 1, 1);
           if (fig.userData.armL) fig.userData.armL.rotation.x = Math.sin(npc.armSwing) * 0.5;
           if (fig.userData.armR) fig.userData.armR.rotation.x = -Math.sin(npc.armSwing) * 0.5;
           if (fig.userData.legL) fig.userData.legL.rotation.x = npc.state === 'walk' ? Math.sin(npc.armSwing) * 0.4 : 0;
@@ -1259,21 +3249,35 @@
         });
         if (playerFigure) {
           playerFigure.position.set(world.player.x, 0, world.player.z);
-          var pp = 1 + world.player.pokePulse * 0.2;
-          playerFigure.scale.set(pp, pp, pp);
-          /* CHAIN: a real loaded model replaces the capsule visually. */
-          playerFigure.visible = !(labCtx && labCtx.model);
+          /* no whole-figure scale punch */
+          if (playerFigure.userData.baseScale) {
+            playerFigure.scale.set(playerFigure.userData.baseScale.x || 1, playerFigure.userData.baseScale.y || 1, playerFigure.userData.baseScale.z || 1);
+          }
+          /* Invisible God = no body. Otherwise a real loaded model
+           * replaces the gold capsule visually. */
+          var god = (world.cameraMode === 'invisibleGod' || world.cameraMode === 'lifeSim');
+          playerFigure.visible = !god && !(labCtx && labCtx.model);
         }
         if (labCtx && labCtx.model) {
           labCtx.model.position.x = world.player.x;
           labCtx.model.position.z = world.player.z;
-          var pb = 1 + world.player.pokePulse * 0.15;
-          labCtx.model.scale.x = (labCtx.model.userData.baseScale ? labCtx.model.userData.baseScale.x : 1) * pb;
-          labCtx.model.scale.z = (labCtx.model.userData.baseScale ? labCtx.model.userData.baseScale.z : 1) * pb;
+          /* pokePulse kicks Verlet jiggle instead of scaling the mesh */
+          if (labCtx.model.userData.v6Jiggle && world.player.pokePulse > 0.05) {
+            try { labCtx.model.userData.v6Jiggle.impulse(); } catch (eJ) {}
+            world.player.pokePulse *= 0.5;
+          }
         }
         if (world.cameraMode === 'firstPerson' && labCtx && labCtx.camera && !world.camera.flying) {
           labCtx.camera.position.set(world.player.x, 1.6, world.player.z);
           try { labCtx.camera.lookAt(world.player.x, 1.6, world.player.z - 1); } catch (e) {}
+        }
+        if (world.cameraMode === 'viewInspect' && labCtx && labCtx.camera && !world.camera.flying) {
+          var vcU = ensureViewerCam();
+          if (vcU) {
+            vcU.setSubject(viewerSubjectPos());
+            vcU.step(dt);
+            vcU.applyToThree(labCtx.camera, labCtx.controls);
+          }
         }
         /* CHAIN: walking up to a neighbour says so, once per neighbour,
          * so the world is not silent about who is near. Tap still pokes. */
@@ -1289,30 +3293,25 @@
             labCtx.setHint('Near ' + near + ' — tap them in the world to poke, then use Switch to ' + near + ' in the switch bar.');
           } else if (!near) { world._lastNear = null; }
         }
-        if (labCtx && labCtx.model) {
-          var m = labCtx.model;
-          m.scale.y = (m.userData.baseScale ? m.userData.baseScale.y : 1) * (1 + Math.sin(world.npcs[0].breathPhase * Math.PI * 2) * 0.01);
-        }
+        /* breath scale removed — life body breath drives jiggle energy / bone secondary */
       },
       onPointerDown: function (e, ndc, raycaster) {
-        /* CHAIN + HEADED FIX: figures are tappable in 3D, not only
-         * in menu cards. lab.js already raycasts from the Lab
-         * camera before calling here; a hit pokes and claims the
-         * gesture so the camera does not also spin. No hit =
-         * camera keeps it. The loaded model IS the player body:
-         * the old code only raycast the capsule figures, and the
-         * gold capsule is hidden while a real model is present,
-         * so tapping the central (loaded) figure hit nothing.
-         * The model is therefore a target too, and poking it
-         * counts for the player and, when the controlled
-         * character is a neighbour, for that neighbour as well. */
+        /* Touch grammar (god + first-person share one path):
+         * tap = touch/poke, drag = grab (Invisible God), flick = throw
+         * or pull-to-hand, hold (~450ms without move) = freeze/pose.
+         * Character choose stays a glass WINDOW (People in this world),
+         * never a hold-to-open radial. */
         if (!raycaster || (!npcFigures.length && !playerFigure && !(labCtx && labCtx.model))) return false;
         var targets = npcFigures.slice();
         if (playerFigure && !(labCtx && labCtx.model)) targets.push(playerFigure);
         if (labCtx && labCtx.model) targets.push(labCtx.model);
         var hits = [];
         try { hits = raycaster.intersectObjects(targets, true); } catch (err) { return false; }
-        if (!hits.length) return false;
+        if (!hits.length) {
+          /* Click outside closes the people choose-window. */
+          if (peopleWindowOpen) { closePeopleWindow(); if (api._renderPeopleWindow) api._renderPeopleWindow(); }
+          return false;
+        }
         var obj = hits[0].object, name = null, hitModel = false;
         while (obj) {
           var pi = npcFigures.indexOf(obj);
@@ -1322,13 +3321,15 @@
           obj = obj.parent;
         }
         if (!name) return false;
-        /* GAP-FILL 2026-11-04: a 3D tap selects as well as pokes.
-         * Poke behaviour is unchanged (the headed poke pass is not
-         * regressed), but the tap now also records the tapped
-         * neighbour, so the in-world switch bar immediately offers
-         * "Switch to <that neighbour>" — tap, then Switch, is the
-         * in-world switch chain a headed check can follow. */
-        if (name !== 'player') { world.tappedNeighbour = name; world._lastNear = name; }
+        if (name !== 'player') { world.tappedNeighbour = name; world._lastNear = name; world.selectedCharacter = name; }
+        GOD_HAND.pointerDownAt = Date.now();
+        GOD_HAND.pointerDownName = name;
+        GOD_HAND.dragStart = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0 };
+        GOD_HAND.lastPointer = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0 };
+        GOD_HAND._moved = false;
+        GOD_HAND._didGrab = false;
+        GOD_HAND._lastMove = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0 };
+        GOD_HAND.lastDelta = { x: 0, y: 0 };
         var res = pokeFigure(name);
         if (hitModel && world.selectedCharacter && world.selectedCharacter !== 'player') {
           var npcRes = pokeFigure(world.selectedCharacter);
@@ -1340,11 +3341,74 @@
         if (labCtx && labCtx.setHint && res.ok) {
           var hint = 'Poked ' + name + ' — ' + res.pokeCount + ' poke' + (res.pokeCount === 1 ? '' : 's') + '.';
           if (res.affection !== undefined) hint = 'Poked ' + name + ' — ' + res.pokeCount + ' poke' + (res.pokeCount === 1 ? '' : 's') + ' · Affection ' + res.affection + ' · Trust ' + res.trust + '.';
-          if (name !== 'player') hint += ' Switch bar: Switch to ' + name + '.';
+          if (name !== 'player') hint += ' Switch bar: Switch to ' + name + '. Or open People in this world.';
           labCtx.setHint(hint);
         }
         if (world.activeWindow && api.openWindow) { try { api.openWindow(world.activeWindow); } catch (e) {} }
         return true;
+      },
+      onPointerMove: function (e) {
+        if (!GOD_HAND.pointerDownName || GOD_HAND.pointerDownName === 'player') return false;
+        var x = (e && e.clientX) || 0, y = (e && e.clientY) || 0;
+        var dx = x - (GOD_HAND.dragStart ? GOD_HAND.dragStart.x : x);
+        var dy = y - (GOD_HAND.dragStart ? GOD_HAND.dragStart.y : y);
+        GOD_HAND.lastPointer = { x: x, y: y };
+        if (Math.abs(dx) + Math.abs(dy) > 18) GOD_HAND._moved = true;
+        var god = (world.cameraMode === 'invisibleGod' || world.cameraMode === 'lifeSim');
+        if (god && GOD_HAND._moved && !GOD_HAND._didGrab) {
+          pickUpPerson(GOD_HAND.pointerDownName);
+          GOD_HAND._didGrab = true;
+          GOD_HAND.grabOrigin = { x: (GOD_HAND.dragStart && GOD_HAND.dragStart.x) || x, y: (GOD_HAND.dragStart && GOD_HAND.dragStart.y) || y };
+          GOD_HAND.lastDelta = { x: 0, y: 0 };
+          if (labCtx && labCtx.setHint) labCtx.setHint('Grabbed ' + GOD_HAND.pointerDownName + ' — release to drop, flick to throw.');
+          return true;
+        }
+        if (GOD_HAND.heldName && GOD_HAND._didGrab) {
+          /* Drag moves the held person across the ground plane roughly. */
+          var npc = findNpcByName(GOD_HAND.heldName);
+          var prev = GOD_HAND._lastMove || { x: x, y: y };
+          GOD_HAND.lastDelta = { x: x - prev.x, y: y - prev.y };
+          GOD_HAND._lastMove = { x: x, y: y };
+          if (npc) {
+            npc.x = clamp(npc.x + (x - prev.x) * 0.02, -21, 21);
+            npc.z = clamp(npc.z + (y - prev.y) * 0.02, -21, 21);
+          }
+          return true;
+        }
+        return !!GOD_HAND._didGrab;
+      },
+      onPointerUp: function (e) {
+        var name = GOD_HAND.pointerDownName;
+        var held = GOD_HAND.heldName;
+        var moved = GOD_HAND._moved;
+        var downAt = GOD_HAND.pointerDownAt || 0;
+        var last = GOD_HAND.lastPointer || { x: 0, y: 0 };
+        var start = GOD_HAND.dragStart || last;
+        var delta = GOD_HAND.lastDelta || { x: 0, y: 0 };
+        var flickX = delta.x, flickY = delta.y;
+        var heldMs = Date.now() - downAt;
+        GOD_HAND.pointerDownName = null; GOD_HAND.pointerDownAt = 0;
+        if (held && GOD_HAND._didGrab) {
+          var speed = Math.sqrt(flickX * flickX + flickY * flickY);
+          if (speed > 14) {
+            throwHeldPerson(flickX / 8, flickY / 8);
+            if (labCtx && labCtx.setHint) labCtx.setHint('Threw ' + held + '.');
+          } else {
+            dropPerson();
+            if (labCtx && labCtx.setHint) labCtx.setHint('Dropped ' + held + ' — they resume their schedule.');
+          }
+          GOD_HAND._didGrab = false; GOD_HAND._moved = false;
+          return true;
+        }
+        /* Hold without moving ≈ freeze/pose (Garry's Mod physics-gun pattern). */
+        if (name && name !== 'player' && !moved && heldMs >= 450) {
+          freezePose(name);
+          if (labCtx && labCtx.setHint) labCtx.setHint('Froze ' + name + ' in pose. Unfreeze from god hand or pick them up.');
+          GOD_HAND._moved = false;
+          return true;
+        }
+        GOD_HAND._didGrab = false; GOD_HAND._moved = false;
+        return false;
       },
       buildControls: function (container, ctx) {
         if (!doc || !container) return;
@@ -1374,6 +3438,29 @@
       if (!labCtx) return;
       var tag = doc.activeElement && doc.activeElement.tagName;
       if (/INPUT|TEXTAREA|SELECT/.test(tag || '')) return;
+      if (e.key === 'Escape') {
+        if (peopleWindowOpen) {
+          closePeopleWindow();
+          if (api._renderPeopleWindow) api._renderPeopleWindow();
+          try { e.preventDefault(); } catch (err) {}
+          return;
+        }
+        var dig = doc.getElementById('v6Digest');
+        if (dig && dig.classList && dig.classList.contains('is-open')) {
+          dig.classList.remove('is-open');
+          try { e.preventDefault(); } catch (err) {}
+          return;
+        }
+      }
+      /* P = People choose-window (tap once to open/close — never hold). */
+      if (e.key === 'p' || e.key === 'P') {
+        if (e.repeat) return;
+        togglePeopleWindow();
+        if (api._renderPeopleWindow) api._renderPeopleWindow();
+        if (api._refreshHud) { try { api._refreshHud(); } catch (err) {} }
+        try { e.preventDefault(); } catch (err) {}
+        return;
+      }
       var dx = 0, dz = 0;
       if (e.key === 'ArrowUp') dz = -1;
       else if (e.key === 'ArrowDown') dz = 1;

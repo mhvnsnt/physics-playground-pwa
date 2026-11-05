@@ -36,16 +36,19 @@
   /* servedName = the exact row name in the served Models list. null means
    * the file is device-only and must be loaded from Jay's device. */
   var FAVORITES = [
-    { name: 'Adri', servedName: null, status: 'Load from this device' },
-    { name: 'Kiriko (original)', servedName: null, status: 'Load from this device · SultryRenders' },
-  /* RESTORE-GLASS note (honest, not a status change): Adri (85,331,312 B phone GLB) and Kiriko original (39,333,284 B full / 27,063,092 B meshopt) are NOT in the repo — both are over GitHub web upload's 25 MB cap. A direct git push from a credentialed machine is still owed. Their entries stay device-only until those files actually land; do not flip them to local here. */
-    { name: 'Qhala', servedName: 'Qhala', status: 'In the app' },
-    { name: 'Daldri', servedName: null, status: 'Load from this device' },
-    { name: 'Conduit', servedName: null, status: 'Load from this device' },
-    { name: 'Melanie Hazelton', servedName: null, status: 'Load from this device' },
-    { name: 'Jessy 2.0', servedName: 'Jessy 2.0', status: 'In the app · file loads from device if missing' },
-    { name: 'Kasumi', servedName: null, status: 'Load from this device' },
-    { name: 'Chun-li Summer', servedName: null, status: 'Load from this device' }
+    { name: 'Qhala', servedName: 'Qhala', status: 'In the app · Qhala_complete + life clip' },
+    { name: 'Adri', servedName: 'Adri', status: 'In the app · Idle_Loop__retarget_ual' },
+    { name: 'Kiriko (original)', servedName: 'Kiriko', status: 'In the app · Idle_Loop__retarget_ual · SultryRenders' },
+    { name: 'Pond', servedName: 'Pond', status: 'In the app · PondStep' },
+    { name: 'Daldri', servedName: 'Daldri', status: 'In the app · Idle_Loop__retarget_ual' },
+    { name: 'Madelyn', servedName: 'Madelyn', status: 'In the app · Adult Studio default' },
+    { name: 'Scarlett', servedName: 'Scarlett', status: 'In the app · jiggle profile' },
+    { name: 'Conduit', servedName: 'Conduit', status: 'In the app · Idle_Loop__retarget_ual' },
+    { name: 'Melanie Hazelton', servedName: 'Melanie Hazelton', status: 'In the app · LBF RIGAction' },
+    { name: 'Jessy 2.0', servedName: 'Jessy 2.0', status: 'In the app · Idle_Loop__retarget_ual' },
+    { name: 'Kasumi', servedName: 'Kasumi', status: 'In the app · Idle_Loop__retarget_ual' },
+    { name: 'Chun-li Summer', servedName: 'Chun-li Summer', status: 'In the app · Idle_Loop__retarget_ual' },
+    { name: 'Build-A-Bod Female', servedName: 'Build-A-Bod Female', status: 'In the app · AUTHORED_step_sway_loop' }
   ];
   /* Simple geometric SVG icons, our own paths, 24x24, currentColor. */
   var ICON = {
@@ -59,7 +62,7 @@
     flask: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.2L4.6 17.6a2 2 0 0 0 1.8 2.9h11.2a2 2 0 0 0 1.8-2.9L14 8.2V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 14.5h8.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
   };
-  var state = { selected: FAVORITES[1], screen: 'boot' };
+  var state = { selected: FAVORITES.find(function (f) { return f.name === 'Qhala'; }) || FAVORITES[0], screen: 'boot' };
   /* CHAIN 2026-11-03: the menu no longer resets to Kiriko on reload.
    * A stored pick (written by this menu, the Models screen, or the Lab
    * chips, all under the same key) wins over the default. */
@@ -424,8 +427,8 @@
     if (window.__boot && window.__boot.hideAll) { try { window.__boot.hideAll(); } catch (e) {} }
     var root = document.createElement('div'); root.id = 'pl2-root';
     root.innerHTML =
-      '<div id="pl2-screen-boot" class="pl2-screen pl2-boot"><div class="pl2-boot-text"><h1>PHYSIQUE LAB</h1><p>Private 3D physics sandbox</p><button class="pl2-bigbtn" id="pl2-boot-start" type="button">' + ICON.play + ' Tap to start</button><button class="pl2-menubtn" id="pl2-boot-app" type="button">Go to the app (no menu)</button></div></div>' +
-      '<div id="pl2-screen-menu" class="pl2-screen is-hidden"><div class="pl2-menu-col"><h1>Main menu</h1>' +
+      '<div id="pl2-screen-boot" class="pl2-screen pl2-boot"><div class="pl2-boot-text"><h1>PHYSIQUE LAB</h1><p>Live town under Invisible God. Characters live with real motion.</p><button class="pl2-bigbtn" id="pl2-boot-start" type="button">' + ICON.play + ' Tap to start</button><button class="pl2-menubtn" id="pl2-boot-app" type="button">Go to the app (no menu)</button></div></div>' +
+      '<div id="pl2-screen-menu" class="pl2-screen is-hidden"><div class="pl2-menu-col"><h1>Main menu</h1><p class="pl2-hint">World stays visible. Default: Invisible God.</p>' +
       '<button class="pl2-menubtn" id="pl2-m-play" type="button">' + ICON.play + ' Play</button>' +
       '<button class="pl2-menubtn" id="pl2-m-select" type="button">' + ICON.person + ' Character Select</button>' +
       '<button class="pl2-menubtn" id="pl2-m-studio" type="button">' + ICON.palette + ' Studio / Maker</button>' +
@@ -449,13 +452,27 @@
     fl.innerHTML = ICON.home + ' Menu'; fl.addEventListener('click', function () { show('menu'); });
     document.body.appendChild(fl);
     var style = document.createElement('style');
-    style.textContent = '#pl2-root{position:fixed;inset:0;z-index:9999;background:transparent;color:#ffffff;font-family:system-ui,sans-serif;overflow:auto;pointer-events:none}.pl2-screen{pointer-events:auto;background:rgba(10,16,28,0.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.28);border-radius:20px;max-width:86%;max-height:78%;margin:6vh auto;transition:opacity 300ms ease,transform 300ms ease}@supports not (backdrop-filter:blur(1px)){.pl2-screen{background:rgba(10,16,28,0.88)}}.pl2-screen{position:relative;box-sizing:border-box;padding:20px}.pl2-screen.is-hidden{display:none}.pl2-boot-text,.pl2-menu-col{position:relative;z-index:2}.pl2-boot-text h1,.pl2-menu-col h1,.pl2-screen h1{font-size:34px;letter-spacing:2px;color:#16202e}.pl2-bigbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0;padding:16px 28px;font-size:19px;font-weight:700;color:#fff;background:#2f7fe0;border:2px solid #2f7fe0;border-radius:16px;cursor:pointer}.pl2-bigbtn svg,.pl2-menubtn svg,.pl2-bottomnav svg,.pl2-iconbtn svg{width:22px;height:22px;flex-shrink:0}.pl2-menubtn{display:flex;align-items:center;gap:8px;width:100%;max-width:420px;margin:8px 0;padding:15px 18px;min-height:48px;font-size:18px;color:#16202e;background:#ffffff;border:1.5px solid #2f7fe0;border-radius:14px;text-align:left;cursor:pointer}.pl2-bottomnav{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-around;gap:2px;padding:12px 4px;background:#ffffff;border-top:1px solid #c7d3e2;font-size:11px;box-sizing:border-box}.pl2-bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:#16202e;font-size:11px;cursor:pointer;padding:6px 4px}.pl2-select-head{display:flex;gap:12px;align-items:center}.pl2-avatar{width:56px;height:56px;border-radius:50%;background:#2f7fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}.pl2-avatar-lg{width:84px;height:84px;font-size:26px}.pl2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pl2-card{background:#ffffff;border:1.5px solid #c7d3e2;border-radius:14px;overflow:hidden;color:#16202e;text-align:left;padding:12px;cursor:pointer}.pl2-card-name{display:block;font-weight:700;padding:8px 0 0}.pl2-card-status{display:block;font-size:12px;color:#4a5a6e;padding:2px 0 0}.pl2-hudtop{display:flex;gap:12px;align-items:center;background:#ffffff;border:1px solid #c7d3e2;border-radius:14px;padding:10px}.pl2-hudbars{flex:1}.pl2-bar{height:12px;background:#dbe3ec;border-radius:8px;overflow:hidden;margin:5px 0}.pl2-bar i{display:block;height:100%;background:#22c55e}.pl2-bar2 i{background:#f59e0b}.pl2-iconbtn{display:inline-flex;background:#ffffff;color:#16202e;border:1px solid #c7d3e2;border-radius:12px;padding:10px 14px;cursor:pointer}.pl2-row{display:block;margin:14px 0;font-size:18px}.pl2-hint{color:#4a5a6e}#pl2-status{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(232,238,246,.92)}.pl2-status-card{background:#fff;border:2px solid #2f7fe0;border-radius:12px;padding:20px;max-width:420px;color:#16202e}.pl2-status-actions{display:flex;flex-direction:column;gap:8px}.pl2-float-menu{position:fixed;right:14px;bottom:86px;z-index:9998;padding:12px 18px;border-radius:999px;border:0;background:#2f7fe0;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.pl2-float-menu.is-hidden{display:none}.pl2-float-menu svg{width:20px;height:20px}';
+    style.textContent = '#pl2-root{position:fixed;inset:0;z-index:9999;background:transparent;color:#ffffff;font-family:system-ui,sans-serif;overflow:auto;pointer-events:none}.pl2-screen{pointer-events:auto;background:rgba(10,16,28,0.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.28);border-radius:20px;position:fixed;top:12px;left:12px;bottom:12px;width:min(28vw,320px);min-width:260px;max-width:320px;max-height:none;margin:0;overflow-y:auto;transition:opacity 300ms ease,transform 300ms ease}@supports not (backdrop-filter:blur(1px)){.pl2-screen{background:rgba(10,16,28,0.88)}}.pl2-screen{position:relative;box-sizing:border-box;padding:20px}.pl2-screen.is-hidden{display:none}.pl2-boot-text,.pl2-menu-col{position:relative;z-index:2}.pl2-boot-text h1,.pl2-menu-col h1,.pl2-screen h1{font-size:22px;letter-spacing:1px;color:#ffffff}.pl2-bigbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0;padding:16px 28px;font-size:19px;font-weight:700;color:#fff;background:#2f7fe0;border:2px solid #2f7fe0;border-radius:16px;cursor:pointer}.pl2-bigbtn svg,.pl2-menubtn svg,.pl2-bottomnav svg,.pl2-iconbtn svg{width:22px;height:22px;flex-shrink:0}.pl2-menubtn{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;margin:8px 0;padding:12px 14px;min-height:48px;font-size:15px;color:#ffffff;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.28);border-radius:14px;text-align:left;cursor:pointer}.pl2-bottomnav{position:sticky;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-around;gap:2px;padding:8px 4px;margin-top:12px;background:rgba(255,255,255,0.12);border-top:1px solid rgba(255,255,255,0.22);border-radius:12px;font-size:11px;box-sizing:border-box}.pl2-bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:#ffffff;font-size:11px;cursor:pointer;padding:6px 4px}.pl2-select-head{display:flex;gap:12px;align-items:center}.pl2-avatar{width:56px;height:56px;border-radius:50%;background:#2f7fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}.pl2-avatar-lg{width:84px;height:84px;font-size:26px}.pl2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pl2-card{background:#ffffff;border:1.5px solid #c7d3e2;border-radius:14px;overflow:hidden;color:#16202e;text-align:left;padding:12px;cursor:pointer}.pl2-card-name{display:block;font-weight:700;padding:8px 0 0}.pl2-card-status{display:block;font-size:12px;color:#4a5a6e;padding:2px 0 0}.pl2-hudtop{display:flex;gap:12px;align-items:center;background:#ffffff;border:1px solid #c7d3e2;border-radius:14px;padding:10px}.pl2-hudbars{flex:1}.pl2-bar{height:12px;background:#dbe3ec;border-radius:8px;overflow:hidden;margin:5px 0}.pl2-bar i{display:block;height:100%;background:#22c55e}.pl2-bar2 i{background:#f59e0b}.pl2-iconbtn{display:inline-flex;background:#ffffff;color:#16202e;border:1px solid #c7d3e2;border-radius:12px;padding:10px 14px;cursor:pointer}.pl2-row{display:block;margin:14px 0;font-size:18px}.pl2-hint{color:rgba(255,255,255,0.78);font-size:13px}#pl2-status{position:fixed;inset:0;z-index:10002;display:flex;align-items:flex-start;justify-content:flex-start;padding:24px 24px 24px calc(min(28vw,320px) + 28px);background:transparent;pointer-events:none}.pl2-status-card{pointer-events:auto}.pl2-status-card{background:#fff;border:2px solid #2f7fe0;border-radius:12px;padding:20px;max-width:420px;color:#16202e}.pl2-status-actions{display:flex;flex-direction:column;gap:8px}.pl2-float-menu{position:fixed;right:14px;bottom:86px;z-index:9998;padding:12px 18px;border-radius:999px;border:0;background:#2f7fe0;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.pl2-float-menu.is-hidden{display:none}.pl2-float-menu svg{width:20px;height:20px}';
     document.head.appendChild(style);
-    document.getElementById('pl2-boot-start').onclick = function () { show('menu'); };
+    document.getElementById('pl2-boot-start').onclick = function () {
+      /* Living lobby: enter Live World v6 first so the town + featured
+       * character are visible behind this left glass rail. */
+      try { openLabWorld(); } catch (e) {}
+      show('menu');
+    };
     document.getElementById('pl2-boot-app').onclick = dismissToApp;
     document.getElementById('pl2-m-play').onclick = loadSelected;
     document.getElementById('pl2-m-select').onclick = function () { renderSelect(); show('select'); };
-    document.getElementById('pl2-m-studio').onclick = function () { openLabWorld(); };
+    document.getElementById('pl2-m-studio').onclick = function () {
+      /* PLAYER-FIRST 2026-11-05: Studio opens Adult Studio with a served
+       * character + live jiggle — not the empty Lab world. */
+      if (window.PhysicsLab && window.PhysicsLab.openAdultStudio) {
+        dismissToApp();
+        window.PhysicsLab.openAdultStudio({ character: 'Madelyn' });
+      } else {
+        openLabWorld();
+      }
+    };
     document.getElementById('pl2-m-world').onclick = function () { openLabWorld(); };
     document.getElementById('pl2-m-settings').onclick = function () { show('settings'); };
     document.getElementById('pl2-m-saves').onclick = function () { renderSaves(); show('saves'); };

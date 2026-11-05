@@ -1,1 +1,82 @@
-{"Category":"","Description":"PhysiqueLabMobile — own game, Lyra-start flow, Physique Lab on top, mobile-optimized. SKELETON ONLY: not compiled, not run in Editor. Lyra Content is UE-Only and is NOT shipped here; Lyra sample modes require Lyra Content present (see lyra-mobile-game-flow.md). No Lyra maps, weapons, bots, or characters are shipped as Jay's game.","EngineAssociation":"","FileVersion":3,"Modules":[{"AdditionalDependencies":["DeveloperSettings","Engine"],"LoadingPhase":"Default","Name":"PhysiqueLabMobile","Type":"Runtime"},{"LoadingPhase":"Default","Name":"PhysiqueLabMobileEditor","Type":"Editor"}],"Plugins":[{"Enabled":true,"Name":"GameplayAbilities"},{"Enabled":true,"Name":"GameFeatures"},{"Enabled":true,"Name":"ModularGameplay"},{"Enabled":true,"Name":"ModularGameplayActors"},{"Enabled":true,"Name":"EnhancedInput"},{"Enabled":true,"Name":"CommonUI"},{"Enabled":true,"Name":"CommonLoadingScreen"},{"Enabled":true,"Name":"CommonUser"},{"Enabled":true,"Name":"GameSettings"},{"Enabled":true,"Name":"MassGameplay"},{"Enabled":true,"Name":"StateTree"},{"Enabled":true,"Name":"SmartObjects"},{"Comment":"Opt-in only for Lyra online sample modes. Local play must never require EOS.","Enabled":false,"Name":"OnlineSubsystemEOS"}],"TargetPlatforms":["Android","IOS","Windows"]}
+{
+ "Category": "",
+ "Description": "PhysiqueLabMobile \u2014 own game, Lyra-start flow, Physique Lab on top, mobile-optimized. Targets UE 5.8 (mhvnsnt/UnrealEngine release = 5.8.2, verified 2026-11-05). Module/Target/Build.cs present; NOT yet compiled or opened in Editor. Lyra Content is UE-Only and is NOT shipped here; Lyra sample modes require Lyra Content present (see lyra-mobile-game-flow.md). No Lyra maps, weapons, bots, or characters are shipped as Jay's game.",
+ "EngineAssociation": "5.8",
+ "FileVersion": 3,
+ "Modules": [
+  {
+   "AdditionalDependencies": [
+    "DeveloperSettings",
+    "Engine"
+   ],
+   "LoadingPhase": "Default",
+   "Name": "PhysiqueLabMobile",
+   "Type": "Runtime"
+  },
+  {
+   "LoadingPhase": "Default",
+   "Name": "PhysiqueLabMobileEditor",
+   "Type": "Editor"
+  }
+ ],
+ "Plugins": [
+  {
+   "Enabled": true,
+   "Name": "GameplayAbilities"
+  },
+  {
+   "Enabled": true,
+   "Name": "GameFeatures"
+  },
+  {
+   "Enabled": true,
+   "Name": "ModularGameplay"
+  },
+  {
+   "Enabled": true,
+   "Name": "ModularGameplayActors"
+  },
+  {
+   "Enabled": true,
+   "Name": "EnhancedInput"
+  },
+  {
+   "Enabled": true,
+   "Name": "CommonUI"
+  },
+  {
+   "Enabled": true,
+   "Name": "CommonLoadingScreen"
+  },
+  {
+   "Enabled": true,
+   "Name": "CommonUser"
+  },
+  {
+   "Enabled": true,
+   "Name": "GameSettings"
+  },
+  {
+   "Enabled": true,
+   "Name": "MassGameplay"
+  },
+  {
+   "Enabled": true,
+   "Name": "StateTree"
+  },
+  {
+   "Enabled": true,
+   "Name": "SmartObjects"
+  },
+  {
+   "Comment": "Opt-in only for Lyra online sample modes. Local play must never require EOS.",
+   "Enabled": false,
+   "Name": "OnlineSubsystemEOS"
+  }
+ ],
+ "TargetPlatforms": [
+  "Android",
+  "IOS",
+  "Windows"
+ ]
+}

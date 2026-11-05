@@ -26,12 +26,17 @@
   var NEEDS = ['energy', 'hunger', 'hygiene', 'fun', 'social', 'comfort'];
   var LOTS = [
     { id: 'town-square', name: 'Town Square', hasFile: false, x: 0, z: 0 },
-    { id: 'house-1', name: 'House 1', hasFile: false, x: -6, z: -4 },
-    { id: 'cafe', name: 'Cafe', hasFile: false, x: 6, z: -4 },
-    { id: 'park', name: 'Park', hasFile: false, x: -6, z: 5 },
-    { id: 'beach', name: 'Sandy Beach', hasFile: false, x: 7, z: 6 },
-    { id: 'ring', name: 'Boxing Ring', hasFile: false, x: 0, z: -8 },
-    { id: 'stage', name: 'Concert Stage', hasFile: false, x: 0, z: 8 }
+    { id: 'cafe', name: 'Cafe', hasFile: false, x: 48, z: -36 },
+    { id: 'stage', name: 'Concert Stage', hasFile: false, x: 0, z: 72 },
+    { id: 'house-1', name: 'House 1', hasFile: false, x: -160, z: -40 },
+    { id: 'house-2', name: 'House 2', hasFile: false, x: -200, z: -8 },
+    { id: 'house-3', name: 'House 3', hasFile: false, x: -176, z: 48 },
+    { id: 'house-4', name: 'House 4', hasFile: false, x: -224, z: -64 },
+    { id: 'house-5', name: 'House 5', hasFile: false, x: -140, z: 24 },
+    { id: 'house-6', name: 'House 6', hasFile: false, x: -192, z: 80 },
+    { id: 'park', name: 'Park', hasFile: false, x: 140, z: 96 },
+    { id: 'beach', name: 'Sandy Beach', hasFile: false, x: 220, z: 40 },
+    { id: 'ring', name: 'Boxing Ring', hasFile: false, x: 96, z: -140 }
   ];
 
   function newCharacter(name) {
@@ -50,6 +55,8 @@
   }
 
   function stageFor(score) {
+    if (score <= 5) return 'rival';
+    if (score >= 92) return 'obsessed';
     if (score >= 80) return 'partner';
     if (score >= 55) return 'close';
     if (score >= 25) return 'friend';
@@ -65,6 +72,7 @@
     char.needs.fun = clamp(char.needs.fun - 3, 0, 100);
     char.needs.social = clamp(char.needs.social - 2, 0, 100);
     char.needs.comfort = clamp(char.needs.comfort - 2, 0, 100);
+    /* Low needs change mood/availability only — never mark dead/unplayable. */
     for (var i = 0; i < char.schedule.length; i++) {
       if (char.schedule[i].hour === hour) char.lot = char.schedule[i].lot;
     }

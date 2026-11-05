@@ -37,6 +37,30 @@ and the HEAD it was verified at. When a URL is recovered, replace
   after a failed/terminal job.
 - `not_started` — never attempted, or reported NOT LANDED by its job.
 
+
+## Branch note — feat/source-first-roster-and-dcc (2026-11-05 America/Chicago)
+
+The **GLB rule / `glb_repo_landed: 0` counts above are outdated for THIS branch**.
+Many character and toy GLBs are already playable under `examples/` on
+`feat/source-first-roster-and-dcc` (Qhala, Adri, Kiriko, Pond, roster, toys, props).
+Distinguish batch-URL queue rows from files already on disk here.
+
+Live inventory of on-disk vs URL-only + wiring landed this pass:
+`docs/staged-url-inventory-2026-11-05.md`.
+
+Download rules unchanged: one SmutBase at a time; never invent
+`URL NOT RECOVERED`; honor Batch M / Kyoko / Amethyst / Vo / Sketchfab /
+Areola blockers pending Jay. No next fetch started this pass (age-gate +
+DCC render slot busy).
+
+
+## t39/t40 progress — 2026-11-05 America/Chicago
+
+- **Adri (t39):** `examples/adri/Adri.glb` confirmed bald body-only phone export (1 mesh). Complete `Adrii_v5.2.rar`/`.blend` not on this box (Drive empty; only disconnected Android machine; hatch path absent). Official SmutBase project URL recovered. Cloud `curl`/`WebFetch` hit Cloudflare “Making sure you're not a bot!” — **no download started**, no age-gate bypass. Need box-browser subagent (+ user Route-traffic / CF handoff). Do not render bald GLB as complete Adri; do not AI hair.
+- **Queue (t40):** STEP 1 Batch H head not fetched yet (same CF wall; one-at-a-time rule). Blocked-pending-Jay list unchanged. 151 URL NOT RECOVERED untouched.
+- Diagnosis: `docs/adri-bald-regression-t39-2026-11-05.md`
+
+
 ## GLB rule (why 0 GLBs are repo-landed)
 
 Binary GLBs cannot go through the repo's UTF-8 snapshot push at all, even

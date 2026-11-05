@@ -53,6 +53,7 @@
     if (entry.deviceOnly || entry.local === true || entry.imported) return null;
     if (entry.source === 'terabox') return null;
     if (entry.url) return entry.url;
+    if (entry.select_file) return entry.select_file;
     if (entry.file) return (entry.base || '') + entry.file;
     return null;
   }

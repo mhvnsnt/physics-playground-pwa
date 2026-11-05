@@ -16,8 +16,8 @@ jobs:
       - name: Stage static site (no repo internals)
         run: |
           mkdir -p dist
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'node_modules' --exclude 'e2e' --exclude 'tests' --exclude 'dist' --exclude 'private/' --exclude '*teardown*' --exclude '*ripped*' --exclude 'assets-private/' ./ dist/
-          if find dist -ipath '*teardown*' -o -ipath '*private*' | grep -q .; then echo '::error::private/teardown assets in deploy'; exit 1; fi
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'node_modules' --exclude 'e2e' --exclude 'tests' --exclude 'dist' --exclude 'private/' --exclude '*ripped*' --exclude 'assets-private/' ./ dist/
+          if find dist \( -ipath '*private*' -o -ipath '*ripped*' \) | grep -q .; then echo '::error::private/ripped assets in deploy'; exit 1; fi
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

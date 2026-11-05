@@ -1,0 +1,3256 @@
+[
+ {
+  "path": "content/animations/business_man.glb",
+  "bytes": 1529248,
+  "meshes": 4,
+  "images": 0,
+  "nodes": 85,
+  "skins": 4,
+  "joints": 62,
+  "generator": "FBX2glTF v0.9.7",
+  "animations": 24,
+  "clips": [
+   {
+    "name": "CharacterArmature|Death",
+    "channels": 30,
+    "duration_s": 1.042,
+    "max_keys": 26,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Gun_Shoot",
+    "channels": 34,
+    "duration_s": 0.583,
+    "max_keys": 15,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|HitRecieve",
+    "channels": 18,
+    "duration_s": 0.542,
+    "max_keys": 14,
+    "moving_nodes": 11,
+    "moving_skin_joints": 11,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|HitRecieve_2",
+    "channels": 19,
+    "duration_s": 0.542,
+    "max_keys": 14,
+    "moving_nodes": 11,
+    "moving_skin_joints": 11,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Idle",
+    "channels": 21,
+    "duration_s": 1.667,
+    "max_keys": 41,
+    "moving_nodes": 20,
+    "moving_skin_joints": 20,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Idle_Gun",
+    "channels": 35,
+    "duration_s": 1.667,
+    "max_keys": 41,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Idle_Gun_Pointing",
+    "channels": 35,
+    "duration_s": 1.667,
+    "max_keys": 41,
+    "moving_nodes": 22,
+    "moving_skin_joints": 22,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Idle_Gun_Shoot",
+    "channels": 38,
+    "duration_s": 0.667,
+    "max_keys": 17,
+    "moving_nodes": 26,
+    "moving_skin_joints": 26,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Idle_Neutral",
+    "channels": 29,
+    "duration_s": 1.667,
+    "max_keys": 41,
+    "moving_nodes": 8,
+    "moving_skin_joints": 8,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Idle_Sword",
+    "channels": 34,
+    "duration_s": 1.667,
+    "max_keys": 41,
+    "moving_nodes": 20,
+    "moving_skin_joints": 20,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Interact",
+    "channels": 23,
+    "duration_s": 1.25,
+    "max_keys": 31,
+    "moving_nodes": 14,
+    "moving_skin_joints": 14,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Kick_Left",
+    "channels": 54,
+    "duration_s": 0.917,
+    "max_keys": 23,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Kick_Right",
+    "channels": 56,
+    "duration_s": 0.917,
+    "max_keys": 23,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Punch_Left",
+    "channels": 55,
+    "duration_s": 0.833,
+    "max_keys": 21,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Punch_Right",
+    "channels": 56,
+    "duration_s": 0.833,
+    "max_keys": 21,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Roll",
+    "channels": 58,
+    "duration_s": 1.333,
+    "max_keys": 33,
+    "moving_nodes": 34,
+    "moving_skin_joints": 34,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Run",
+    "channels": 54,
+    "duration_s": 0.792,
+    "max_keys": 20,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Run_Back",
+    "channels": 54,
+    "duration_s": 0.833,
+    "max_keys": 21,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Run_Left",
+    "channels": 55,
+    "duration_s": 0.792,
+    "max_keys": 20,
+    "moving_nodes": 16,
+    "moving_skin_joints": 16,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Run_Right",
+    "channels": 56,
+    "duration_s": 0.792,
+    "max_keys": 20,
+    "moving_nodes": 16,
+    "moving_skin_joints": 16,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Run_Shoot",
+    "channels": 54,
+    "duration_s": 0.833,
+    "max_keys": 21,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Sword_Slash",
+    "channels": 37,
+    "duration_s": 1.0,
+    "max_keys": 25,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Walk",
+    "channels": 37,
+    "duration_s": 1.333,
+    "max_keys": 33,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "CharacterArmature|Wave",
+    "channels": 23,
+    "duration_s": 1.667,
+    "max_keys": 41,
+    "moving_nodes": 20,
+    "moving_skin_joints": 20,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "content/animations/kaykit_knight.glb",
+  "bytes": 3659532,
+  "meshes": 15,
+  "images": 1,
+  "nodes": 57,
+  "skins": 1,
+  "joints": 41,
+  "generator": "Khronos glTF Blender I/O v1.7.33",
+  "animations": 76,
+  "clips": [
+   {
+    "name": "1H_Melee_Attack_Chop",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 20,
+    "moving_skin_joints": 20,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "1H_Melee_Attack_Slice_Diagonal",
+    "channels": 123,
+    "duration_s": 1.0,
+    "max_keys": 31,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "1H_Melee_Attack_Slice_Horizontal",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "1H_Melee_Attack_Stab",
+    "channels": 123,
+    "duration_s": 1.6,
+    "max_keys": 49,
+    "moving_nodes": 22,
+    "moving_skin_joints": 22,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "1H_Ranged_Aiming",
+    "channels": 120,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 27,
+    "moving_skin_joints": 27,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "1H_Ranged_Reload",
+    "channels": 122,
+    "duration_s": 1.167,
+    "max_keys": 36,
+    "moving_nodes": 22,
+    "moving_skin_joints": 22,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "1H_Ranged_Shoot",
+    "channels": 120,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 26,
+    "moving_skin_joints": 26,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "1H_Ranged_Shooting",
+    "channels": 101,
+    "duration_s": 1.6,
+    "max_keys": 49,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Melee_Attack_Chop",
+    "channels": 98,
+    "duration_s": 1.633,
+    "max_keys": 50,
+    "moving_nodes": 24,
+    "moving_skin_joints": 24,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Melee_Attack_Slice",
+    "channels": 94,
+    "duration_s": 1.1,
+    "max_keys": 34,
+    "moving_nodes": 22,
+    "moving_skin_joints": 22,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Melee_Attack_Spin",
+    "channels": 98,
+    "duration_s": 2.4,
+    "max_keys": 73,
+    "moving_nodes": 25,
+    "moving_skin_joints": 25,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Melee_Attack_Spinning",
+    "channels": 87,
+    "duration_s": 0.667,
+    "max_keys": 21,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Melee_Attack_Stab",
+    "channels": 97,
+    "duration_s": 1.6,
+    "max_keys": 49,
+    "moving_nodes": 25,
+    "moving_skin_joints": 25,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Melee_Idle",
+    "channels": 94,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Ranged_Aiming",
+    "channels": 123,
+    "duration_s": 1.6,
+    "max_keys": 49,
+    "moving_nodes": 26,
+    "moving_skin_joints": 26,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Ranged_Reload",
+    "channels": 109,
+    "duration_s": 1.6,
+    "max_keys": 49,
+    "moving_nodes": 14,
+    "moving_skin_joints": 14,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Ranged_Shoot",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 26,
+    "moving_skin_joints": 26,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "2H_Ranged_Shooting",
+    "channels": 108,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 20,
+    "moving_skin_joints": 20,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Block",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 24,
+    "moving_skin_joints": 24,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Block_Attack",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Block_Hit",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Blocking",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Cheer",
+    "channels": 123,
+    "duration_s": 1.667,
+    "max_keys": 51,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Death_A",
+    "channels": 123,
+    "duration_s": 0.8,
+    "max_keys": 25,
+    "moving_nodes": 29,
+    "moving_skin_joints": 29,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Death_A_Pose",
+    "channels": 83,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Death_B",
+    "channels": 123,
+    "duration_s": 2.633,
+    "max_keys": 80,
+    "moving_nodes": 31,
+    "moving_skin_joints": 31,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Death_B_Pose",
+    "channels": 83,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Dodge_Backward",
+    "channels": 123,
+    "duration_s": 0.4,
+    "max_keys": 13,
+    "moving_nodes": 22,
+    "moving_skin_joints": 22,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Dodge_Forward",
+    "channels": 123,
+    "duration_s": 0.4,
+    "max_keys": 13,
+    "moving_nodes": 27,
+    "moving_skin_joints": 27,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Dodge_Left",
+    "channels": 123,
+    "duration_s": 0.4,
+    "max_keys": 13,
+    "moving_nodes": 28,
+    "moving_skin_joints": 28,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Dodge_Right",
+    "channels": 123,
+    "duration_s": 0.4,
+    "max_keys": 13,
+    "moving_nodes": 27,
+    "moving_skin_joints": 27,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Dualwield_Melee_Attack_Chop",
+    "channels": 123,
+    "duration_s": 1.267,
+    "max_keys": 39,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Dualwield_Melee_Attack_Slice",
+    "channels": 96,
+    "duration_s": 1.167,
+    "max_keys": 36,
+    "moving_nodes": 26,
+    "moving_skin_joints": 26,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Dualwield_Melee_Attack_Stab",
+    "channels": 94,
+    "duration_s": 1.6,
+    "max_keys": 49,
+    "moving_nodes": 22,
+    "moving_skin_joints": 22,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Hit_A",
+    "channels": 123,
+    "duration_s": 0.667,
+    "max_keys": 21,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Hit_B",
+    "channels": 123,
+    "duration_s": 0.867,
+    "max_keys": 27,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Idle",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Interact",
+    "channels": 123,
+    "duration_s": 1.3,
+    "max_keys": 40,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Jump_Full_Long",
+    "channels": 123,
+    "duration_s": 2.333,
+    "max_keys": 71,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Jump_Full_Short",
+    "channels": 123,
+    "duration_s": 1.167,
+    "max_keys": 36,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Jump_Idle",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Jump_Land",
+    "channels": 123,
+    "duration_s": 0.667,
+    "max_keys": 21,
+    "moving_nodes": 23,
+    "moving_skin_joints": 23,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Jump_Start",
+    "channels": 123,
+    "duration_s": 0.6,
+    "max_keys": 19,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Lie_Down",
+    "channels": 123,
+    "duration_s": 3.0,
+    "max_keys": 91,
+    "moving_nodes": 31,
+    "moving_skin_joints": 31,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Lie_Idle",
+    "channels": 102,
+    "duration_s": 2.667,
+    "max_keys": 81,
+    "moving_nodes": 15,
+    "moving_skin_joints": 15,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Lie_Pose",
+    "channels": 102,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Lie_StandUp",
+    "channels": 123,
+    "duration_s": 2.333,
+    "max_keys": 71,
+    "moving_nodes": 31,
+    "moving_skin_joints": 31,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "PickUp",
+    "channels": 123,
+    "duration_s": 1.3,
+    "max_keys": 40,
+    "moving_nodes": 20,
+    "moving_skin_joints": 20,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Running_A",
+    "channels": 122,
+    "duration_s": 0.8,
+    "max_keys": 25,
+    "moving_nodes": 25,
+    "moving_skin_joints": 25,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Running_B",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 23,
+    "moving_skin_joints": 23,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Running_Strafe_Left",
+    "channels": 123,
+    "duration_s": 0.8,
+    "max_keys": 25,
+    "moving_nodes": 26,
+    "moving_skin_joints": 26,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Running_Strafe_Right",
+    "channels": 123,
+    "duration_s": 0.8,
+    "max_keys": 25,
+    "moving_nodes": 26,
+    "moving_skin_joints": 26,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sit_Chair_Down",
+    "channels": 123,
+    "duration_s": 0.8,
+    "max_keys": 25,
+    "moving_nodes": 30,
+    "moving_skin_joints": 30,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sit_Chair_Idle",
+    "channels": 89,
+    "duration_s": 3.6,
+    "max_keys": 109,
+    "moving_nodes": 11,
+    "moving_skin_joints": 11,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sit_Chair_Pose",
+    "channels": 85,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Sit_Chair_StandUp",
+    "channels": 123,
+    "duration_s": 0.8,
+    "max_keys": 25,
+    "moving_nodes": 31,
+    "moving_skin_joints": 31,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sit_Floor_Down",
+    "channels": 123,
+    "duration_s": 1.0,
+    "max_keys": 31,
+    "moving_nodes": 28,
+    "moving_skin_joints": 28,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sit_Floor_Idle",
+    "channels": 89,
+    "duration_s": 4.0,
+    "max_keys": 121,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sit_Floor_Pose",
+    "channels": 84,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Sit_Floor_StandUp",
+    "channels": 94,
+    "duration_s": 1.133,
+    "max_keys": 35,
+    "moving_nodes": 29,
+    "moving_skin_joints": 29,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Spellcast_Long",
+    "channels": 123,
+    "duration_s": 2.533,
+    "max_keys": 77,
+    "moving_nodes": 24,
+    "moving_skin_joints": 24,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Spellcast_Raise",
+    "channels": 123,
+    "duration_s": 2.1,
+    "max_keys": 64,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Spellcast_Shoot",
+    "channels": 123,
+    "duration_s": 0.933,
+    "max_keys": 29,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Spellcasting",
+    "channels": 95,
+    "duration_s": 0.667,
+    "max_keys": 21,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "T-Pose",
+    "channels": 123,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Throw",
+    "channels": 100,
+    "duration_s": 1.367,
+    "max_keys": 42,
+    "moving_nodes": 25,
+    "moving_skin_joints": 25,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Unarmed_Idle",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 16,
+    "moving_skin_joints": 16,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Unarmed_Melee_Attack_Kick",
+    "channels": 123,
+    "duration_s": 0.933,
+    "max_keys": 29,
+    "moving_nodes": 23,
+    "moving_skin_joints": 23,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Unarmed_Melee_Attack_Punch_A",
+    "channels": 123,
+    "duration_s": 1.467,
+    "max_keys": 45,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Unarmed_Melee_Attack_Punch_B",
+    "channels": 123,
+    "duration_s": 1.667,
+    "max_keys": 51,
+    "moving_nodes": 23,
+    "moving_skin_joints": 23,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Unarmed_Pose",
+    "channels": 123,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Use_Item",
+    "channels": 123,
+    "duration_s": 1.6,
+    "max_keys": 49,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Walking_A",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 23,
+    "moving_skin_joints": 23,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Walking_B",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 22,
+    "moving_skin_joints": 22,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Walking_Backwards",
+    "channels": 123,
+    "duration_s": 1.067,
+    "max_keys": 33,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Walking_C",
+    "channels": 119,
+    "duration_s": 1.6,
+    "max_keys": 49,
+    "moving_nodes": 20,
+    "moving_skin_joints": 20,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "content/animations/ual_standard.glb",
+  "bytes": 6671104,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 55,
+  "skins": 1,
+  "joints": 53,
+  "generator": "Khronos glTF Blender I/O v4.3.47",
+  "animations": 46,
+  "clips": [
+   {
+    "name": "A_TPose",
+    "channels": 159,
+    "duration_s": 0.167,
+    "max_keys": 6,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Crouch_Fwd_Loop",
+    "channels": 159,
+    "duration_s": 2.0,
+    "max_keys": 61,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Crouch_Idle_Loop",
+    "channels": 159,
+    "duration_s": 2.933,
+    "max_keys": 89,
+    "moving_nodes": 44,
+    "moving_skin_joints": 44,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Dance_Loop",
+    "channels": 159,
+    "duration_s": 1.0,
+    "max_keys": 31,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Death01",
+    "channels": 159,
+    "duration_s": 2.4,
+    "max_keys": 73,
+    "moving_nodes": 50,
+    "moving_skin_joints": 50,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Driving_Loop",
+    "channels": 159,
+    "duration_s": 1.667,
+    "max_keys": 51,
+    "moving_nodes": 11,
+    "moving_skin_joints": 11,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Fixing_Kneeling",
+    "channels": 159,
+    "duration_s": 5.2,
+    "max_keys": 157,
+    "moving_nodes": 50,
+    "moving_skin_joints": 50,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Hit_Chest",
+    "channels": 159,
+    "duration_s": 0.333,
+    "max_keys": 11,
+    "moving_nodes": 45,
+    "moving_skin_joints": 45,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Hit_Head",
+    "channels": 159,
+    "duration_s": 0.433,
+    "max_keys": 14,
+    "moving_nodes": 45,
+    "moving_skin_joints": 45,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Idle_Loop",
+    "channels": 159,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Idle_Talking_Loop",
+    "channels": 159,
+    "duration_s": 2.933,
+    "max_keys": 89,
+    "moving_nodes": 41,
+    "moving_skin_joints": 41,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Idle_Torch_Loop",
+    "channels": 159,
+    "duration_s": 1.267,
+    "max_keys": 39,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Interact",
+    "channels": 159,
+    "duration_s": 2.0,
+    "max_keys": 61,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Jog_Fwd_Loop",
+    "channels": 159,
+    "duration_s": 0.933,
+    "max_keys": 29,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Jump_Land",
+    "channels": 159,
+    "duration_s": 1.267,
+    "max_keys": 39,
+    "moving_nodes": 49,
+    "moving_skin_joints": 49,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Jump_Loop",
+    "channels": 159,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 16,
+    "moving_skin_joints": 16,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Jump_Start",
+    "channels": 159,
+    "duration_s": 1.333,
+    "max_keys": 41,
+    "moving_nodes": 47,
+    "moving_skin_joints": 47,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "PickUp_Table",
+    "channels": 159,
+    "duration_s": 0.833,
+    "max_keys": 26,
+    "moving_nodes": 29,
+    "moving_skin_joints": 29,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Pistol_Aim_Down",
+    "channels": 159,
+    "duration_s": 0.167,
+    "max_keys": 6,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Pistol_Aim_Neutral",
+    "channels": 159,
+    "duration_s": 0.167,
+    "max_keys": 6,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Pistol_Aim_Up",
+    "channels": 159,
+    "duration_s": 0.167,
+    "max_keys": 6,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Pistol_Idle_Loop",
+    "channels": 159,
+    "duration_s": 1.667,
+    "max_keys": 51,
+    "moving_nodes": 10,
+    "moving_skin_joints": 10,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Pistol_Reload",
+    "channels": 159,
+    "duration_s": 1.667,
+    "max_keys": 51,
+    "moving_nodes": 34,
+    "moving_skin_joints": 34,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Pistol_Shoot",
+    "channels": 159,
+    "duration_s": 0.633,
+    "max_keys": 20,
+    "moving_nodes": 8,
+    "moving_skin_joints": 8,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Punch_Cross",
+    "channels": 159,
+    "duration_s": 1.0,
+    "max_keys": 31,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Punch_Enter",
+    "channels": 159,
+    "duration_s": 0.867,
+    "max_keys": 27,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Punch_Jab",
+    "channels": 159,
+    "duration_s": 0.867,
+    "max_keys": 27,
+    "moving_nodes": 16,
+    "moving_skin_joints": 16,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Push_Loop",
+    "channels": 159,
+    "duration_s": 2.667,
+    "max_keys": 81,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Roll",
+    "channels": 159,
+    "duration_s": 1.467,
+    "max_keys": 45,
+    "moving_nodes": 49,
+    "moving_skin_joints": 49,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Roll_RM",
+    "channels": 159,
+    "duration_s": 1.467,
+    "max_keys": 45,
+    "moving_nodes": 50,
+    "moving_skin_joints": 50,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sitting_Enter",
+    "channels": 159,
+    "duration_s": 1.3,
+    "max_keys": 40,
+    "moving_nodes": 48,
+    "moving_skin_joints": 48,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sitting_Exit",
+    "channels": 159,
+    "duration_s": 1.033,
+    "max_keys": 32,
+    "moving_nodes": 48,
+    "moving_skin_joints": 48,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sitting_Idle_Loop",
+    "channels": 159,
+    "duration_s": 1.667,
+    "max_keys": 51,
+    "moving_nodes": 26,
+    "moving_skin_joints": 26,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sitting_Talking_Loop",
+    "channels": 159,
+    "duration_s": 2.933,
+    "max_keys": 89,
+    "moving_nodes": 39,
+    "moving_skin_joints": 39,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Spell_Simple_Enter",
+    "channels": 159,
+    "duration_s": 0.533,
+    "max_keys": 17,
+    "moving_nodes": 47,
+    "moving_skin_joints": 47,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Spell_Simple_Exit",
+    "channels": 159,
+    "duration_s": 0.433,
+    "max_keys": 14,
+    "moving_nodes": 47,
+    "moving_skin_joints": 47,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Spell_Simple_Idle_Loop",
+    "channels": 159,
+    "duration_s": 2.1,
+    "max_keys": 64,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Spell_Simple_Shoot",
+    "channels": 159,
+    "duration_s": 0.5,
+    "max_keys": 16,
+    "moving_nodes": 39,
+    "moving_skin_joints": 39,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sprint_Loop",
+    "channels": 159,
+    "duration_s": 0.667,
+    "max_keys": 21,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Swim_Fwd_Loop",
+    "channels": 159,
+    "duration_s": 1.333,
+    "max_keys": 41,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Swim_Idle_Loop",
+    "channels": 159,
+    "duration_s": 3.333,
+    "max_keys": 101,
+    "moving_nodes": 43,
+    "moving_skin_joints": 43,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sword_Attack",
+    "channels": 159,
+    "duration_s": 1.533,
+    "max_keys": 47,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sword_Attack_RM",
+    "channels": 159,
+    "duration_s": 1.533,
+    "max_keys": 47,
+    "moving_nodes": 22,
+    "moving_skin_joints": 22,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Sword_Idle",
+    "channels": 159,
+    "duration_s": 1.667,
+    "max_keys": 51,
+    "moving_nodes": 30,
+    "moving_skin_joints": 30,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Walk_Formal_Loop",
+    "channels": 159,
+    "duration_s": 1.333,
+    "max_keys": 41,
+    "moving_nodes": 19,
+    "moving_skin_joints": 19,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "Walk_Loop",
+    "channels": 159,
+    "duration_s": 1.333,
+    "max_keys": 41,
+    "moving_nodes": 21,
+    "moving_skin_joints": 21,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "content/props/ArmChair_01.glb",
+  "bytes": 768184,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/GothicBed_01.glb",
+  "bytes": 1154248,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/Rockingchair_01.glb",
+  "bytes": 803788,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/Sofa_01.glb",
+  "bytes": 516996,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/antique_ceramic_vase_01.glb",
+  "bytes": 524936,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/barrel_03.glb",
+  "bytes": 573188,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/bedDouble.glb",
+  "bytes": 23368,
+  "meshes": 4,
+  "images": 0,
+  "nodes": 4,
+  "skins": 0,
+  "joints": 0,
+  "generator": "UniGLTF-1.24",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/bleach_bottle.glb",
+  "bytes": 1267596,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v3.3.32",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/bookcaseOpen.glb",
+  "bytes": 18020,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "UniGLTF-1.24",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/brass_vase_01.glb",
+  "bytes": 841260,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/ceramic_vase_01.glb",
+  "bytes": 417476,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/chair.glb",
+  "bytes": 10756,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "UniGLTF-1.24",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/dining_chair_02.glb",
+  "bytes": 920096,
+  "meshes": 1,
+  "images": 3,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/dining_table.glb",
+  "bytes": 2282336,
+  "meshes": 2,
+  "images": 3,
+  "nodes": 2,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v5.1.20",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/lampRoundTable.glb",
+  "bytes": 6604,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "UniGLTF-1.24",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/props/throw_pillows_01.glb",
+  "bytes": 1192668,
+  "meshes": 2,
+  "images": 3,
+  "nodes": 2,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/scenes/pieces/large_castle_door.glb",
+  "bytes": 3268624,
+  "meshes": 3,
+  "images": 3,
+  "nodes": 3,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v3.6.27",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/scenes/pieces/modular_chainlink_fence.glb",
+  "bytes": 7274868,
+  "meshes": 20,
+  "images": 6,
+  "nodes": 20,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v3.6.27",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "content/scenes/pieces/outdoor_table_chair_set_01.glb",
+  "bytes": 1239832,
+  "meshes": 3,
+  "images": 6,
+  "nodes": 3,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v1.6.16",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "examples/adri/Adri.glb",
+  "bytes": 85128300,
+  "meshes": 1,
+  "images": 20,
+  "nodes": 731,
+  "skins": 1,
+  "joints": 727,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 727,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/astra/Astra.glb",
+  "bytes": 29632116,
+  "meshes": 21,
+  "images": 1,
+  "nodes": 1121,
+  "skins": 1,
+  "joints": 1099,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 4,
+  "clips": [
+   {
+    "name": "Armature_Astra",
+    "channels": 3297,
+    "duration_s": 0.367,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "Armature_Astra.001",
+    "channels": 3297,
+    "duration_s": 0.867,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "PoseLib",
+    "channels": 3297,
+    "duration_s": 0.083,
+    "max_keys": 5,
+    "moving_nodes": 274,
+    "moving_skin_joints": 274,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "TOBI_u_1_2_WHtimed",
+    "channels": 3297,
+    "duration_s": 1.0,
+    "max_keys": 60,
+    "moving_nodes": 128,
+    "moving_skin_joints": 128,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/baigo/Baigo.glb",
+  "bytes": 6794744,
+  "meshes": 22,
+  "images": 9,
+  "nodes": 674,
+  "skins": 15,
+  "joints": 651,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "rigAction",
+    "channels": 1954,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   }
+  ],
+  "verdict": "FROZEN_CLIPS"
+ },
+ {
+  "path": "examples/biofemale/BioFemale.glb",
+  "bytes": 10278884,
+  "meshes": 2,
+  "images": 21,
+  "nodes": 248,
+  "skins": 2,
+  "joints": 246,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 246,
+  "skin_count": 2
+ },
+ {
+  "path": "examples/buildabod/buildabod_phone_clip.glb",
+  "bytes": 1682040,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 176,
+  "skins": 1,
+  "joints": 174,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "AUTHORED_step_sway_loop",
+    "channels": 522,
+    "duration_s": 2.833,
+    "max_keys": 85,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/chatur/Chatur.glb",
+  "bytes": 2391572,
+  "meshes": 1,
+  "images": 5,
+  "nodes": 54,
+  "skins": 1,
+  "joints": 52,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 52,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/chunli-summer/ChunliSummer.glb",
+  "bytes": 18758524,
+  "meshes": 13,
+  "images": 26,
+  "nodes": 699,
+  "skins": 2,
+  "joints": 670,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 684,
+  "skin_count": 2
+ },
+ {
+  "path": "examples/conduit/Conduit.glb",
+  "bytes": 44834940,
+  "meshes": 10,
+  "images": 44,
+  "nodes": 701,
+  "skins": 3,
+  "joints": 663,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 688,
+  "skin_count": 3
+ },
+ {
+  "path": "examples/daldri/Daldri.glb",
+  "bytes": 31770244,
+  "meshes": 31,
+  "images": 13,
+  "nodes": 1079,
+  "skins": 1,
+  "joints": 1047,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 1047,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/environments/town-square-lot.glb",
+  "bytes": 83720,
+  "meshes": 23,
+  "images": 0,
+  "nodes": 23,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "examples/essi/Essi.glb",
+  "bytes": 12571164,
+  "meshes": 16,
+  "images": 11,
+  "nodes": 559,
+  "skins": 15,
+  "joints": 501,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 542,
+  "skin_count": 15
+ },
+ {
+  "path": "examples/goldenthumbs/goldenthumbs_phone_clip.glb",
+  "bytes": 876948,
+  "meshes": 2,
+  "images": 0,
+  "nodes": 710,
+  "skins": 1,
+  "joints": 706,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 2,
+  "clips": [
+   {
+    "name": "AUTHORED_step_sway_loop",
+    "channels": 2118,
+    "duration_s": 2.833,
+    "max_keys": 85,
+    "moving_nodes": 85,
+    "moving_skin_joints": 85,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "EmptyAction",
+    "channels": 1,
+    "duration_s": 1.033,
+    "max_keys": 31,
+    "moving_nodes": 1,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/jessy/jessy_phone.glb",
+  "bytes": 15730680,
+  "meshes": 8,
+  "images": 7,
+  "nodes": 811,
+  "skins": 2,
+  "joints": 526,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 630,
+  "skin_count": 2
+ },
+ {
+  "path": "examples/kasumi/Kasumi.glb",
+  "bytes": 45038340,
+  "meshes": 68,
+  "images": 110,
+  "nodes": 944,
+  "skins": 1,
+  "joints": 875,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 875,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/kiriko/Kiriko.glb",
+  "bytes": 27092980,
+  "meshes": 4,
+  "images": 14,
+  "nodes": 251,
+  "skins": 1,
+  "joints": 246,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 246,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/kiriko/Kiriko_full.glb",
+  "bytes": 39363172,
+  "meshes": 4,
+  "images": 14,
+  "nodes": 251,
+  "skins": 1,
+  "joints": 246,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 246,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/kirillvolkov/KirillVolkov.glb",
+  "bytes": 7537700,
+  "meshes": 18,
+  "images": 19,
+  "nodes": 763,
+  "skins": 9,
+  "joints": 743,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 743,
+  "skin_count": 9
+ },
+ {
+  "path": "examples/laezel/laezel_real.glb",
+  "bytes": 4756452,
+  "meshes": 2,
+  "images": 0,
+  "nodes": 421,
+  "skins": 1,
+  "joints": 418,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "BG3 Female Rig.001|Scene",
+    "channels": 1251,
+    "duration_s": 5.0,
+    "max_keys": 150,
+    "moving_nodes": 34,
+    "moving_skin_joints": 34,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/lestya/Lestya.glb",
+  "bytes": 3785300,
+  "meshes": 14,
+  "images": 9,
+  "nodes": 794,
+  "skins": 13,
+  "joints": 779,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 6,
+  "clips": [
+   {
+    "name": "rig_anus",
+    "channels": 2338,
+    "duration_s": 12690.33,
+    "max_keys": 11,
+    "moving_nodes": 779,
+    "moving_skin_joints": 779,
+    "time_ok": false,
+    "motion": "MOVES"
+   },
+   {
+    "name": "rig_blink_bot",
+    "channels": 2338,
+    "duration_s": 3.67573895453828e+27,
+    "max_keys": 4,
+    "moving_nodes": 779,
+    "moving_skin_joints": 779,
+    "time_ok": false,
+    "motion": "MOVES"
+   },
+   {
+    "name": "rig_blink_top",
+    "channels": 2338,
+    "duration_s": 1.7914180374195548e+28,
+    "max_keys": 5,
+    "moving_nodes": 779,
+    "moving_skin_joints": 779,
+    "time_ok": false,
+    "motion": "MOVES"
+   },
+   {
+    "name": "rig_fist",
+    "channels": 2338,
+    "duration_s": 2.31140307236946e+38,
+    "max_keys": 11,
+    "moving_nodes": 779,
+    "moving_skin_joints": 779,
+    "time_ok": false,
+    "motion": "MOVES"
+   },
+   {
+    "name": "rig_vag",
+    "channels": 2338,
+    "duration_s": 2.5687817591963255e+19,
+    "max_keys": 10,
+    "moving_nodes": 779,
+    "moving_skin_joints": 779,
+    "time_ok": false,
+    "motion": "MOVES"
+   },
+   {
+    "name": "shoes",
+    "channels": 2338,
+    "duration_s": 1.8027443755773044e+38,
+    "max_keys": 11,
+    "moving_nodes": 779,
+    "moving_skin_joints": 779,
+    "time_ok": false,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "MOTION_BUT_BROKEN_TIMES"
+ },
+ {
+  "path": "examples/madelyn/Madelyn.glb",
+  "bytes": 3827096,
+  "meshes": 5,
+  "images": 16,
+  "nodes": 181,
+  "skins": 1,
+  "joints": 170,
+  "generator": "gltfpack 1.3",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/megami/Megami.glb",
+  "bytes": 19541000,
+  "meshes": 24,
+  "images": 65,
+  "nodes": 101,
+  "skins": 1,
+  "joints": 52,
+  "generator": "gltfpack 1.3",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 52,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/melanie/Melanie.glb",
+  "bytes": 80391596,
+  "meshes": 41,
+  "images": 64,
+  "nodes": 540,
+  "skins": 5,
+  "joints": 436,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "LBF RIGAction",
+    "channels": 1308,
+    "duration_s": 4.25,
+    "max_keys": 4,
+    "moving_nodes": 145,
+    "moving_skin_joints": 145,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/menajerii/Menajerii.glb",
+  "bytes": 13926336,
+  "meshes": 28,
+  "images": 0,
+  "nodes": 81,
+  "skins": 1,
+  "joints": 52,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 52,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/mrsmith/MrSmith.glb",
+  "bytes": 10692012,
+  "meshes": 17,
+  "images": 25,
+  "nodes": 626,
+  "skins": 17,
+  "joints": 609,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 609,
+  "skin_count": 17
+ },
+ {
+  "path": "examples/orn/Orn.glb",
+  "bytes": 20020868,
+  "meshes": 15,
+  "images": 35,
+  "nodes": 513,
+  "skins": 2,
+  "joints": 460,
+  "generator": "gltfpack 1.3",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 482,
+  "skin_count": 2
+ },
+ {
+  "path": "examples/piranha-plant/PiranhaPlant.glb",
+  "bytes": 20382992,
+  "meshes": 10,
+  "images": 11,
+  "nodes": 128,
+  "skins": 1,
+  "joints": 117,
+  "generator": "Khronos glTF Blender I/O v5.2.41",
+  "animations": 3,
+  "clips": [
+   {
+    "name": "FlipMocap",
+    "channels": 352,
+    "duration_s": 21.375,
+    "max_keys": 513,
+    "moving_nodes": 20,
+    "moving_skin_joints": 20,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "UAL_Idle",
+    "channels": 352,
+    "duration_s": 2.5,
+    "max_keys": 61,
+    "moving_nodes": 18,
+    "moving_skin_joints": 18,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "UAL_Walk",
+    "channels": 352,
+    "duration_s": 1.333,
+    "max_keys": 33,
+    "moving_nodes": 22,
+    "moving_skin_joints": 22,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/pond/Pond.glb",
+  "bytes": 11763020,
+  "meshes": 8,
+  "images": 10,
+  "nodes": 233,
+  "skins": 1,
+  "joints": 224,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "PondStep",
+    "channels": 674,
+    "duration_s": 1.292,
+    "max_keys": 31,
+    "moving_nodes": 8,
+    "moving_skin_joints": 8,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/poppy/Poppy.glb",
+  "bytes": 11183860,
+  "meshes": 20,
+  "images": 17,
+  "nodes": 486,
+  "skins": 20,
+  "joints": 425,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 465,
+  "skin_count": 20
+ },
+ {
+  "path": "examples/props/AnalHook_phone.glb",
+  "bytes": 47460,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 5,
+  "skins": 1,
+  "joints": 3,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "ArmatureAction",
+    "channels": 10,
+    "duration_s": 2.25,
+    "max_keys": 2,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   }
+  ],
+  "verdict": "FROZEN_CLIPS"
+ },
+ {
+  "path": "examples/props/candycorn_phone.glb",
+  "bytes": 6560,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 1,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "examples/props/cum_geometry_phone.glb",
+  "bytes": 95532,
+  "meshes": 2,
+  "images": 1,
+  "nodes": 2,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "examples/props/fusta_phone.glb",
+  "bytes": 215720,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 5,
+  "skins": 1,
+  "joints": 3,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/props/htst_variant2_phone.glb",
+  "bytes": 14503888,
+  "meshes": 14,
+  "images": 10,
+  "nodes": 104,
+  "skins": 6,
+  "joints": 53,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 3,
+  "clips": [
+   {
+    "name": "DildoK2RigAction",
+    "channels": 27,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "DildoK2RigAction.002",
+    "channels": 15,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "DildoK2RigAction.001",
+    "channels": 15,
+    "duration_s": 0,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": false,
+    "motion": "FROZEN"
+   }
+  ],
+  "verdict": "FROZEN_CLIPS"
+ },
+ {
+  "path": "examples/props/milking_machine_v1.03.glb",
+  "bytes": 26242976,
+  "meshes": 26,
+  "images": 7,
+  "nodes": 74,
+  "skins": 1,
+  "joints": 38,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/props/owtbp_phone.glb",
+  "bytes": 3364816,
+  "meshes": 11,
+  "images": 14,
+  "nodes": 11,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "examples/props/speculum_phone.glb",
+  "bytes": 208928,
+  "meshes": 4,
+  "images": 0,
+  "nodes": 5,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "examples/qhala/Qhala.glb",
+  "bytes": 3531852,
+  "meshes": 8,
+  "images": 10,
+  "nodes": 1471,
+  "skins": 8,
+  "joints": 1463,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS",
+  "all_skin_joints": 1463,
+  "skin_count": 8
+ },
+ {
+  "path": "examples/qhala/Qhala_complete.glb",
+  "bytes": 30880812,
+  "meshes": 8,
+  "images": 10,
+  "nodes": 2250,
+  "skins": 2,
+  "joints": 1463,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 3,
+  "clips": [
+   {
+    "name": "QHala_AUTHORED_LIFE_v01",
+    "channels": 4396,
+    "duration_s": 6.0,
+    "max_keys": 144,
+    "moving_nodes": 226,
+    "moving_skin_joints": 226,
+    "time_ok": true,
+    "motion": "MOVES"
+   },
+   {
+    "name": "QHala_AUTHORED_LIFE_lash_shapekeys",
+    "channels": 1,
+    "duration_s": 6.0,
+    "max_keys": 144,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "QHala_AUTHORED_LIFE_head_shapekeys",
+    "channels": 1,
+    "duration_s": 6.0,
+    "max_keys": 144,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "all_skin_joints": 2237,
+  "skin_count": 2
+ },
+ {
+  "path": "examples/rahkasa/Rahkasa.glb",
+  "bytes": 51042472,
+  "meshes": 2,
+  "images": 7,
+  "nodes": 1319,
+  "skins": 2,
+  "joints": 975,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 1109,
+  "skin_count": 2
+ },
+ {
+  "path": "examples/ryusan/Ryusan.glb",
+  "bytes": 2121260,
+  "meshes": 8,
+  "images": 0,
+  "nodes": 82,
+  "skins": 8,
+  "joints": 73,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "CMU135_04_boxing",
+    "channels": 219,
+    "duration_s": 0.0,
+    "max_keys": 72,
+    "moving_nodes": 69,
+    "moving_skin_joints": 69,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/scarlett/Scarlett.glb",
+  "bytes": 19940956,
+  "meshes": 8,
+  "images": 16,
+  "nodes": 260,
+  "skins": 1,
+  "joints": 251,
+  "generator": "Khronos glTF Blender I/O v5.2.41",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 251,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/spooki/spooki_phone.glb",
+  "bytes": 2706916,
+  "meshes": 11,
+  "images": 1,
+  "nodes": 327,
+  "skins": 1,
+  "joints": 284,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/studio-female/studio_female_clip.glb",
+  "bytes": 3531488,
+  "meshes": 3,
+  "images": 0,
+  "nodes": 710,
+  "skins": 1,
+  "joints": 706,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "AUTHORED_step_sway_loop",
+    "channels": 2118,
+    "duration_s": 2.833,
+    "max_keys": 85,
+    "moving_nodes": 85,
+    "moving_skin_joints": 85,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/succubus/Succubus.glb",
+  "bytes": 12109192,
+  "meshes": 26,
+  "images": 58,
+  "nodes": 615,
+  "skins": 21,
+  "joints": 557,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 587,
+  "skin_count": 21
+ },
+ {
+  "path": "examples/tobi/Tobi.glb",
+  "bytes": 4119856,
+  "meshes": 11,
+  "images": 6,
+  "nodes": 85,
+  "skins": 11,
+  "joints": 73,
+  "generator": "glTF-Transform v4.5.1",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "CMU135_04_boxing",
+    "channels": 219,
+    "duration_s": 1.2742542819600106e+29,
+    "max_keys": 72,
+    "moving_nodes": 45,
+    "moving_skin_joints": 45,
+    "time_ok": false,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "MOTION_BUT_BROKEN_TIMES"
+ },
+ {
+  "path": "examples/toys/BaseballBat_phone.glb",
+  "bytes": 11300208,
+  "meshes": 2,
+  "images": 3,
+  "nodes": 2,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "examples/toys/BenWa_phone.glb",
+  "bytes": 53448,
+  "meshes": 2,
+  "images": 0,
+  "nodes": 51,
+  "skins": 1,
+  "joints": 45,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/toys/CokeBottle_phone.glb",
+  "bytes": 129816,
+  "meshes": 4,
+  "images": 0,
+  "nodes": 9,
+  "skins": 1,
+  "joints": 3,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/toys/CokeCan_phone.glb",
+  "bytes": 81520,
+  "meshes": 1,
+  "images": 1,
+  "nodes": 6,
+  "skins": 1,
+  "joints": 3,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/toys/Corncob_phone.glb",
+  "bytes": 171016,
+  "meshes": 2,
+  "images": 1,
+  "nodes": 8,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "STATIC_PROP"
+ },
+ {
+  "path": "examples/toys/DoggyDong_phone.glb",
+  "bytes": 317124,
+  "meshes": 1,
+  "images": 1,
+  "nodes": 51,
+  "skins": 1,
+  "joints": 49,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/toys/DoubleEnder_phone.glb",
+  "bytes": 71200,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 56,
+  "skins": 1,
+  "joints": 51,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/toys/FloorDildo_phone.glb",
+  "bytes": 146500,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 78,
+  "skins": 2,
+  "joints": 59,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/toys/HairBrush_phone.glb",
+  "bytes": 50136,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 4,
+  "skins": 1,
+  "joints": 1,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/toys/HorseDilder_phone.glb",
+  "bytes": 98200,
+  "meshes": 1,
+  "images": 0,
+  "nodes": 17,
+  "skins": 1,
+  "joints": 14,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 2,
+  "clips": [
+   {
+    "name": "ArmatureAction",
+    "channels": 43,
+    "duration_s": 6.75,
+    "max_keys": 2,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   },
+   {
+    "name": "PoseLib",
+    "channels": 43,
+    "duration_s": 0.083,
+    "max_keys": 2,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   }
+  ],
+  "verdict": "FROZEN_CLIPS"
+ },
+ {
+  "path": "examples/toys/LubeTube_phone.glb",
+  "bytes": 173580,
+  "meshes": 2,
+  "images": 1,
+  "nodes": 7,
+  "skins": 1,
+  "joints": 4,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/toys/MagicWand_phone.glb",
+  "bytes": 74592,
+  "meshes": 2,
+  "images": 0,
+  "nodes": 10,
+  "skins": 1,
+  "joints": 5,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "ArmatureAction",
+    "channels": 15,
+    "duration_s": 0.042,
+    "max_keys": 1,
+    "moving_nodes": 0,
+    "moving_skin_joints": 0,
+    "time_ok": true,
+    "motion": "FROZEN"
+   }
+  ],
+  "verdict": "FROZEN_CLIPS"
+ },
+ {
+  "path": "examples/toys/Sharpie_phone.glb",
+  "bytes": 602056,
+  "meshes": 2,
+  "images": 3,
+  "nodes": 6,
+  "skins": 1,
+  "joints": 3,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 0,
+  "clips": [],
+  "verdict": "NO_CLIPS"
+ },
+ {
+  "path": "examples/wolf-werewolf/wolf_werewolf_phone.glb",
+  "bytes": 6454188,
+  "meshes": 1,
+  "images": 8,
+  "nodes": 745,
+  "skins": 1,
+  "joints": 707,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 707,
+  "skin_count": 1
+ },
+ {
+  "path": "examples/wolf-womens/wolf_womens_phone.glb",
+  "bytes": 3342616,
+  "meshes": 24,
+  "images": 8,
+  "nodes": 33,
+  "skins": 0,
+  "joints": 0,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "AUTHORED_idle_60",
+    "channels": 1,
+    "duration_s": 2.5,
+    "max_keys": 60,
+    "moving_nodes": 1,
+    "moving_skin_joints": 1,
+    "time_ok": true,
+    "motion": "BARELY"
+   }
+  ],
+  "verdict": "FROZEN_CLIPS"
+ },
+ {
+  "path": "examples/yeahboy/yeahboy_phone.glb",
+  "bytes": 5439332,
+  "meshes": 31,
+  "images": 0,
+  "nodes": 107,
+  "skins": 1,
+  "joints": 74,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "AnonRigAction",
+    "channels": 222,
+    "duration_s": 1.0,
+    "max_keys": 13,
+    "moving_nodes": 31,
+    "moving_skin_joints": 31,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ },
+ {
+  "path": "examples/yeahgal/yeahgal_phone.glb",
+  "bytes": 4818840,
+  "meshes": 30,
+  "images": 0,
+  "nodes": 106,
+  "skins": 1,
+  "joints": 74,
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "animations": 1,
+  "clips": [
+   {
+    "name": "AnonRigAction",
+    "channels": 222,
+    "duration_s": 1.0,
+    "max_keys": 13,
+    "moving_nodes": 31,
+    "moving_skin_joints": 31,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION"
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "format": "physique-lab-expression-v1",
+  "description": "Named expression presets for Adult Studio. Channel names match lab/core/humanoid.js EXPRESSIONS (FACS-ish / ARKit). Applied onto morph targets when name matches; ignored when the mesh has no matching keys. Not a commercial game face card.",
+  "presets": [
+    { "id": "neutral", "label": "Neutral", "weights": {} },
+    { "id": "happy", "label": "Happy", "weights": { "mouthSmileLeft": 0.85, "mouthSmileRight": 0.85, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "eyeSquintLeft": 0.25, "eyeSquintRight": 0.25 } },
+    { "id": "angry", "label": "Angry", "weights": { "browDownLeft": 1, "browDownRight": 1, "noseSneerLeft": 0.6, "noseSneerRight": 0.6, "mouthFrownLeft": 0.5, "mouthFrownRight": 0.5, "jawOpen": 0.1 } },
+    { "id": "sad", "label": "Sad", "weights": { "browInnerUp": 0.7, "mouthFrownLeft": 0.8, "mouthFrownRight": 0.8, "eyeSquintLeft": 0.2, "eyeSquintRight": 0.2 } },
+    { "id": "surprised", "label": "Surprised", "weights": { "browInnerUp": 1, "browOuterUpLeft": 0.8, "browOuterUpRight": 0.8, "eyeWideLeft": 0.8, "eyeWideRight": 0.8, "jawOpen": 0.45 } },
+    { "id": "relaxed", "label": "Relaxed", "weights": { "eyeBlinkLeft": 0.18, "eyeBlinkRight": 0.18, "mouthSmileLeft": 0.2, "mouthSmileRight": 0.2, "browInnerUp": 0.1 } },
+    { "id": "blink", "label": "Blink", "weights": { "eyeBlinkLeft": 1, "eyeBlinkRight": 1 } }
+  ]
+}

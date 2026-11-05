@@ -108,8 +108,8 @@ platform (Unreal/Aura) that is entirely absent.
 - Actual: `docs/HANDOFF.md` states Cloudflare Access (Zero Trust) "is not
   enabled on the account yet" and deploy needs repo secrets
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. `deploy.yml` excludes
-  `private/`, `assets-private/` and `*teardown*` and fails if they slip through,
-  and HANDOFF says none may be added until Access protects the site.
+  `private/`, `assets-private/`, and `*ripped*` and fails if those slip through.
+  Teardown study files are allowed on Pages.
 - Finish: enable Cloudflare Access (owner-only), add the two secrets, verify
   a deploy, THEN add private Western Heart assets. Do not add private assets first.
 

@@ -1,0 +1,64 @@
+{
+  "video": 121,
+  "share_url": "https://www.facebook.com/share/r/1bkBhne9tU/",
+  "canonical_url": "https://www.facebook.com/reel/4276275436017171",
+  "owner": "unknown (FDown thumbnail matched; no caption returned \u2014 not invented)",
+  "caption": "On-screen text: 'Itscalypsobitch'",
+  "bytes": 2259938,
+  "sha256": "d6bba041b6ffb299c83b9f64abf874de64422dc3afc21ea35da4719e35ad5717",
+  "codec": "H.264",
+  "resolution": "720x1280",
+  "fps": 30,
+  "duration_s": 10.5,
+  "frames": 315,
+  "tracks": {
+    "pose": 315,
+    "face_mesh": 0,
+    "blendshapes": 0,
+    "eyes_lips": 0,
+    "hands_frames": 312,
+    "body_params_rows": 315
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width": 0.2365,
+    "hip_width": 0.1571,
+    "hip_cx": 0.5934,
+    "hip_cy": 0.4806,
+    "hip_cx_range": [
+      0.4922,
+      0.6417
+    ],
+    "hip_cy_range": [
+      0.47,
+      0.4914
+    ]
+  },
+  "body_params_pose_norm_median_upright": {
+    "shoulder_width": 0.2365,
+    "hip_width": 0.1571,
+    "hip_cx": 0.5934,
+    "hip_cy": 0.4806
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder": 222.0,
+    "hip": 256.0,
+    "waist": 276.0,
+    "chest": 279.0,
+    "thigh": 274.0,
+    "calf": 303.0
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0012,
+    "shoulder_width_sd": 0.0017,
+    "hip_cy_sd": 0.0019
+  },
+  "buttocks": "NOT VISIBLE (front view throughout; no rear view in the frame checks).",
+  "blender_lessons": [
+    "Frontal dance/pose with arm gestures \u2014 a strong arm/hand reference (hands 312/315, both hands in most frames) with weight shifts, NOT a walk or a poke reference.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+    "Hips are nearly static vertically (hip_cy range 0.4700\u20130.4914) \u2014 the motion is arms/upper body and weight shift, not hip bounce; jiggle proxies are tiny (0.001\u20130.002).",
+    "Face-layer anomaly flagged: face reads 0/315 even though a frontal face is visible in the frame checks \u2014 tracker miss, reason not established from the CSVs; face layer must come from another source."
+  ],
+  "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
+  "notes": "Thigh gap not reported as a stable figure (front stance with legs apart varies through the dance; only 18/315 mask thigh-gap rows are nonzero, so no gap figure is reported). Knee visibility: left knee >=0.5 on 315/315 frames, right knee 315/315. Segmentation frames 315/315. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape."
+}

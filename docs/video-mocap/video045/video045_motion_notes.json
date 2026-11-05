@@ -1,0 +1,57 @@
+{
+  "video": 45,
+  "share_url": "https://www.facebook.com/share/r/1FVzUB6qZH/",
+  "canonical_url": "https://www.facebook.com/reel/3081168382086204",
+  "owner": "unknown (no caption returned \u2014 not invented)",
+  "caption": "",
+  "bytes": 1696362,
+  "sha256": "03a2894dcc1daa109c299e3edf5778b51bc399d2a8011f43bf35c806e12f0234",
+  "codec": "H.264",
+  "resolution": "720x1280",
+  "fps": 30,
+  "duration_s": 12.7,
+  "frames": 381,
+  "tracks": {
+    "pose": 381,
+    "face_mesh": 17,
+    "blendshapes": 17,
+    "eyes_lips": 17,
+    "hands_frames": 265,
+    "body_params_rows": 381
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width_pose_norm_median_upright": 0.2688,
+    "hip_width_pose_norm_median_upright": 0.2032,
+    "hip_cx_median_horiz": 0.4146,
+    "hip_cy_median_horiz": 0.7662,
+    "hip_cx_range_horiz": [
+      0.3196,
+      0.5043
+    ],
+    "hip_cy_range_horiz": [
+      0.7403,
+      0.909
+    ]
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder_px": 261.0,
+    "hip_px": 313.0,
+    "waist_px": 257.0,
+    "chest_px": 310.0,
+    "thigh_px": 348.0,
+    "calf_px": null
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.019,
+    "shoulder_width_sd": 0.0263,
+    "hip_cy_sd": 0.0035
+  },
+  "buttocks": "Visible from behind in the opening back-view section (clothed in the dress); no 3D depth claimed.",
+  "blender_lessons": [
+    "Full turning dance (back to side to front) with raised arms: strong pose reference (381/381) with a good hand layer (265/381) for arm-raise dance timing.",
+    "Face layer is thin (17/381) even though she ends facing the camera \u2014 sunglasses, turning and motion blur limit it; use pose/hands from this clip, face from elsewhere.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing."
+  ],
+  "recovery": "yt-dlp cannot_parse_data, recovered via FDown browser download 2026-11-04, public link box only",
+  "notes": "Thigh-gap rows 347/381, median 0 px; the legs do open in the dance stance, but the measured thigh row sits high where the thighs meet under the dress hem, so this is not a clean standing gap figure. Knee visibility: left knee >=0.5 on 347/381 frames, right knee 347/381. Hands: 265/381 frames. Segmentation frames 381/381. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape."
+}

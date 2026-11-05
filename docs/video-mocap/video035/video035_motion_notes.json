@@ -1,0 +1,57 @@
+{
+  "video": 35,
+  "share_url": "https://www.facebook.com/reel/1240589228184482/?mibextid=9drbnH&s=yWDuG2&fs=e",
+  "canonical_url": "https://www.facebook.com/reel/1240589228184482",
+  "owner": "unknown (no caption returned \u2014 not invented)",
+  "caption": "",
+  "bytes": 7547336,
+  "sha256": "e426792d856d6a2f83f965887e6c288835ea4d81be33a20ea88b8f71d17c2f72",
+  "codec": "VP9",
+  "resolution": "720x1280",
+  "fps": 30,
+  "duration_s": 41.33,
+  "frames": 1240,
+  "tracks": {
+    "pose": 863,
+    "face_mesh": 31,
+    "blendshapes": 31,
+    "eyes_lips": 31,
+    "hands_frames": 16,
+    "body_params_rows": 1240
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width_pose_norm_median_upright": 0.1118,
+    "hip_width_pose_norm_median_upright": 0.0606,
+    "hip_cx_median_horiz": 0.4643,
+    "hip_cy_median_horiz": 0.582,
+    "hip_cx_range_horiz": [
+      -1.0967,
+      1.2144
+    ],
+    "hip_cy_range_horiz": [
+      -0.7162,
+      2.1947
+    ]
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder_px": 591.0,
+    "hip_px": 435.0,
+    "waist_px": 481.0,
+    "chest_px": 508.0,
+    "thigh_px": 416.0,
+    "calf_px": 301.5
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0568,
+    "shoulder_width_sd": 0.0884,
+    "hip_cy_sd": 0.084
+  },
+  "buttocks": "Visible from behind throughout the back-to-camera dance (clothed); no 3D depth claimed.",
+  "blender_lessons": [
+    "Close handheld back-view dance: hip-rhythm timing is the usable layer, but the trajectory is camera-contaminated (shake, rotation, push-ins) \u2014 use as a rhythm reference only, not a clean hip path.",
+    "Pose drops (863/1240) track the blur/close-up sections; face (31/1240) and hands (16/1240) are essentially absent, so those layers must come from elsewhere.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing."
+  ],
+  "recovery": "yt-dlp cannot_parse_data, recovered via FDown browser download 2026-11-04, public link box only",
+  "notes": "Thigh-gap rows 450/1240, median 0 px (thighs together where measurable); legs frequently out of frame in the close handheld shots, so this is not a clean standing figure. Knee visibility: left knee >=0.5 on 617/1240 frames, right knee 472/1240. Hands: 16/1240 frames. Segmentation frames 1234/1240. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape."
+}

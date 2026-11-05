@@ -1,0 +1,65 @@
+{
+  "video": 99,
+  "share_url": "https://www.facebook.com/share/r/1Fx1QPPjnD/",
+  "canonical_url": "https://www.facebook.com/reel/28969319499330908",
+  "owner": "unknown (FDown thumbnail matched; no caption returned \u2014 not invented)",
+  "caption": "unknown \u2014 not invented",
+  "bytes": 11136405,
+  "sha256": "82ce40b1df3ae338f771bfd03d7da814dbd7db338dc754dd116d62858c536b9f",
+  "codec": "H.264",
+  "resolution": "720x1280",
+  "fps": 30,
+  "duration_s": 51.467,
+  "frames": 1544,
+  "tracks": {
+    "pose": 985,
+    "face_mesh": 3,
+    "blendshapes": 3,
+    "eyes_lips": 3,
+    "hands_frames": 125,
+    "body_params_rows": 1544
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width": 0.4158,
+    "hip_width": 0.2634,
+    "hip_cx": 0.4783,
+    "hip_cy": 0.3407,
+    "hip_cx_range": [
+      -1.5029,
+      1.5092
+    ],
+    "hip_cy_range": [
+      -0.2811,
+      0.9266
+    ]
+  },
+  "body_params_pose_norm_median_upright": {
+    "shoulder_width": 0.3235,
+    "hip_width": 0.2161,
+    "hip_cx": 0.4509,
+    "hip_cy": 0.5614
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder": 555.0,
+    "hip": 616.0,
+    "waist": 578.0,
+    "chest": 563.5,
+    "thigh": 607.0,
+    "calf": null
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0614,
+    "shoulder_width_sd": 0.0925,
+    "hip_cy_sd": 0.0727
+  },
+  "buttocks": "Visible in rear close-up, clothed; garment centre seam visible but no anatomical separation measured from 2D video; no 3D depth claimed.",
+  "blender_lessons": [
+    "Close-up rear hip-dance motion \u2014 a reference for rhythmic hip sway/bounce timing and hip secondary motion, NOT a walk or a poke reference.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+    "Pose widths are projection-affected by extreme close framing and partial out-of-frame poses (hip centre range spans beyond the frame) \u2014 do NOT use these as body measurements.",
+    "Face layer must come from another source (only 3 face frames \u2014 face is turned away for most of the clip).",
+    "Jiggle proxies are large because the subject moves in and out of close framing \u2014 motion-dominated, NOT tissue jiggle."
+  ],
+  "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
+  "notes": "Thigh gap NOT MEASURABLE as a frontal gap (rear close-up, subject cropped by the frame \u2014 only 21 mask thigh-gap rows in 1544 frames, so no gap figure is reported). Knee visibility: left knee >=0.5 on 325/1544 frames, right knee 26/1544. Segmentation frames 1531/1544. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape."
+}

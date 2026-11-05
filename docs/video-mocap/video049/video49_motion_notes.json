@@ -1,0 +1,57 @@
+{
+  "video": 49,
+  "share_url": "https://www.facebook.com/share/r/1CZhGjbJuu/",
+  "canonical_url": "https://www.facebook.com/reel/2011705146085502",
+  "owner": null,
+  "caption": null,
+  "bytes": 2583999,
+  "sha256": "bae87cec2f1854054c529f0c3f14d22ebf8ae86d32bab53fa5ffa34a9fb09f89",
+  "codec": "H.264",
+  "resolution": "720x1280",
+  "fps": 30.0,
+  "duration_s": 18.156599,
+  "frames": 537,
+  "tracks": {
+    "pose": 537,
+    "face_mesh": 536,
+    "blendshapes": 536,
+    "eyes_lips": 536,
+    "hands_frames": 0,
+    "body_params_rows": 537
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width_pose_norm_median": 0.2818,
+    "hip_width_pose_norm_median": 0.1389,
+    "hip_cx_median": 0.9838,
+    "hip_cy_median": 0.429,
+    "hip_cx_range": [
+      0.7214,
+      2.043
+    ],
+    "hip_cy_range": [
+      0.329,
+      0.6666
+    ]
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder_px": 682.0,
+    "hip_px": 201.0,
+    "waist_px": 414.0,
+    "chest_px": 460.0,
+    "thigh_px": null,
+    "calf_px": null
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0153,
+    "shoulder_width_sd": 0.0279,
+    "hip_cy_sd": 0.0123
+  },
+  "buttocks": "Visible in back view, clothed (swimwear); any central line is clothing, NOT a measured anatomical separation; no 3D depth claimed.",
+  "blender_lessons": [
+    "Leaning-out-of-sunroof posing and back-view hip movement in a selfie-held shot \u2014 a reference for leaning poses, NOT a walk or a poke reference.",
+    "Selfie camera moves with the subject, so hip-centre movement mixes camera motion with body motion \u2014 do NOT read hip_cx/cy drift as pure body travel.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters."
+  ],
+  "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
+  "notes": "Tracker ran on the original H.264 file (no working copy needed). On-screen handle @KAYMONROE is observed in the frames; no other owner/caption metadata was returned. Upright filter: 22/537 pose-detected frames have shoulders above hips in image coords; medians below are over all pose-detected frames, not upright-only, so they include back-view/turning frames \u2014 projection, NOT anatomical widths."
+}

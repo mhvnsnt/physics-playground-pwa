@@ -1,0 +1,64 @@
+{
+  "video": 124,
+  "share_url": "https://www.facebook.com/share/r/1EEtJuWxiY/",
+  "canonical_url": "https://www.facebook.com/reel/2288308415238571",
+  "owner": "unknown (FDown thumbnail matched; no caption returned \u2014 not invented)",
+  "caption": "unknown \u2014 not invented",
+  "bytes": 4341641,
+  "sha256": "7d016f787fd5f58ca4b062c1f2d5ac4969ecc01b0505f75f11e8b4eccf9f74d7",
+  "codec": "H.264",
+  "resolution": "720x1280",
+  "fps": 30,
+  "duration_s": 27.067,
+  "frames": 812,
+  "tracks": {
+    "pose": 809,
+    "face_mesh": 0,
+    "blendshapes": 0,
+    "eyes_lips": 0,
+    "hands_frames": 383,
+    "body_params_rows": 812
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width": 0.0831,
+    "hip_width": 0.0597,
+    "hip_cx": 0.5258,
+    "hip_cy": 0.5673,
+    "hip_cx_range": [
+      0.4269,
+      0.9682
+    ],
+    "hip_cy_range": [
+      0.5081,
+      0.6264
+    ]
+  },
+  "body_params_pose_norm_median_upright": {
+    "shoulder_width": 0.0831,
+    "hip_width": 0.0597,
+    "hip_cx": 0.5258,
+    "hip_cy": 0.5673
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder": 170.0,
+    "hip": 189.0,
+    "waist": 148.0,
+    "chest": 162.0,
+    "thigh": 174.0,
+    "calf": 152.0
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0089,
+    "shoulder_width_sd": 0.0126,
+    "hip_cy_sd": 0.0013
+  },
+  "buttocks": "Visible in rear/side poses, clothed; no anatomical separation measured from 2D video; no 3D depth claimed.",
+  "blender_lessons": [
+    "Studio behind-the-scenes posing \u2014 standing pose holds on a backdrop with a makeup-touchup interaction; a two-person interaction reference for posing, with only the lead subject tracked, NOT a walk or a poke reference.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+    "Pose widths are small because the subject is distant in the frame (silhouette widths about 150\u2013190 px) \u2014 distance artefact, NOT anatomical widths.",
+    "Face layer must come from another source (0 face frames \u2014 lead face is away, in profile, or distant in the frame checks)."
+  ],
+  "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
+  "notes": "Thigh gap not reported as a stable figure (rear/side views dominate; only 82/723 mask thigh-gap rows are nonzero, so no gap figure is reported). Knee visibility: left knee >=0.5 on 776/812 frames, right knee 749/812. Segmentation frames 812/812. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape."
+}

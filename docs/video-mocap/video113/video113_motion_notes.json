@@ -1,0 +1,65 @@
+{
+  "video": 113,
+  "share_url": "https://www.facebook.com/share/r/1Cgov41whe/",
+  "canonical_url": "https://www.facebook.com/reel/3700306950138753",
+  "owner": "unknown (FDown thumbnail matched; no caption returned \u2014 not invented)",
+  "caption": "On-screen text: 'Stretch Your Spine and make space for: Breathing, Inner Stability, Emotional Release'",
+  "bytes": 1156107,
+  "sha256": "b4bf81be48742dd127d1a00e0b195903e8ba71d3ed75d16641c29b569351bccb",
+  "codec": "H.264",
+  "resolution": "720x1280",
+  "fps": 30,
+  "duration_s": 11.833,
+  "frames": 355,
+  "tracks": {
+    "pose": 355,
+    "face_mesh": 0,
+    "blendshapes": 0,
+    "eyes_lips": 0,
+    "hands_frames": 0,
+    "body_params_rows": 355
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width": 0.0054,
+    "hip_width": 0.0124,
+    "hip_cx": 0.5536,
+    "hip_cy": 0.555,
+    "hip_cx_range": [
+      0.5464,
+      0.5878
+    ],
+    "hip_cy_range": [
+      0.5471,
+      0.5853
+    ]
+  },
+  "body_params_pose_norm_median_upright": {
+    "shoulder_width": null,
+    "hip_width": null,
+    "hip_cx": null,
+    "hip_cy": null
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder": 274.0,
+    "hip": 102.0,
+    "waist": 121.0,
+    "chest": 139.0,
+    "thigh": null,
+    "calf": null
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0012,
+    "shoulder_width_sd": 0.0011,
+    "hip_cy_sd": 0.0022
+  },
+  "buttocks": "Visible in side/back profile in the kneeling stretch, clothed; lobe separation / crack line NOT VISIBLE as a separation line in this pose; no 3D depth claimed.",
+  "blender_lessons": [
+    "Held kneeling spine-stretch / child's-pose hold \u2014 a reference for static stretch poses and spine-extension lines, NOT a walk or a poke reference.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+    "Static hold gives near-zero jiggle proxies (0.001\u20130.002) \u2014 a stillness baseline, NOT tissue jiggle; do not read stillness as stiffness.",
+    "Pose widths collapse in distant side profile (shoulder median 0.0054, hip 0.0124 normalised) \u2014 projection/distance artefacts, NOT anatomical widths.",
+    "Face layer must come from another source (0 face frames \u2014 face is down toward the mat) and hands read 0/355 (hands flat on the mat at the frame edge, too small/distant for the hand tracker)."
+  ],
+  "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
+  "notes": "Thigh gap NOT MEASURABLE (kneeling side profile, legs folded \u2014 0 mask thigh-gap rows in 355 frames, so no gap figure is reported). Knee visibility: left knee >=0.5 on 355/355 frames, right knee 0/355. Segmentation frames 355/355. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape."
+}

@@ -1,0 +1,58 @@
+{
+  "video": 31,
+  "share_url": "https://www.facebook.com/share/r/1AAU9fsJtE/",
+  "canonical_url": "https://www.facebook.com/reel/1AAU9fsJtE",
+  "owner": "unknown (no caption returned \u2014 not invented)",
+  "caption": "",
+  "bytes": 6352821,
+  "sha256": "ded74dc0de414c29794f052cff1fda96e6f1d7c7040c4f340083e59b68c09511",
+  "codec": "H.264",
+  "resolution": "720x1280",
+  "fps": 29.97,
+  "duration_s": 13.56,
+  "frames": 406,
+  "tracks": {
+    "pose": 232,
+    "face_mesh": 0,
+    "blendshapes": 0,
+    "eyes_lips": 0,
+    "hands_frames": 158,
+    "body_params_rows": 406
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width_pose_norm_median_upright": 0.1643,
+    "hip_width_pose_norm_median_upright": 0.1004,
+    "hip_cx_median_horiz": 0.6391,
+    "hip_cy_median_horiz": 0.6679,
+    "hip_cx_range_horiz": [
+      0.5139,
+      0.711
+    ],
+    "hip_cy_range_horiz": [
+      0.5837,
+      0.7263
+    ]
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder_px": 135.5,
+    "hip_px": 153.0,
+    "waist_px": 154.0,
+    "chest_px": 161.0,
+    "thigh_px": 62.5,
+    "calf_px": null
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0092,
+    "shoulder_width_sd": 0.0102,
+    "hip_cy_sd": 0.0084
+  },
+  "buttocks": "Visible from behind while wading (swimwear, back view in mid-clip); no 3D depth claimed.",
+  "blender_lessons": [
+    "Wading/swimming-away locomotion in water: reference for moving through waist-deep water, turning, and receding from camera \u2014 but the lower body is water-occluded, so leg/knee data below the hips is unreliable here.",
+    "Distance scaling: the subject shrinks from near to far across the clip, so normalised widths fall steadily; do not read those as body-shape change.",
+    "Face layer must come from another source (0 face frames \u2014 side/back/distant throughout).",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing."
+  ],
+  "recovery": "yt-dlp timeout, recovered via FDown browser download 2026-11-04, public link box only",
+  "notes": "Thigh gap NOT MEASURABLE (only 6/406 rows have a thigh row; legs submerged in water and distant for most of the clip \u2014 no gap figure reported). Knee visibility: left knee >=0.5 on 116/406 frames, right knee 21/406. Hands: 158/406 frames. Segmentation frames 334/406. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape."
+}

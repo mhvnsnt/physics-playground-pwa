@@ -135,5 +135,82 @@ check('boot has Studio', boot.controls.some((c) => c.label === 'Studio'));
 check('lifeCycle state exists', !!V6.world.lifeCycle && typeof V6.advanceLifeCycle === 'function' && typeof V6.startLifeCycle === 'function');
 check('glass rail width measured 260-320', V6.GLASS.railMinPx === 260 && V6.GLASS.railMaxPx === 320);
 
+
+
+// 12. Living systems 2026-11-05: schedules, people window (not hold-wheel),
+// pick-up/drop, digest, shrink-to-eye-level, thin memory.
+check('schedules embedded with 20+ people', V6.DEFAULT_LIVING_SCHEDULES && Object.keys(V6.DEFAULT_LIVING_SCHEDULES.people).length >= 20);
+check('Qhala has schedule slots', (V6.scheduleFor('Qhala').slots || []).length >= 4);
+check('clock scale is accelerated', V6.DEFAULT_LIVING_SCHEDULES.clockScale >= 12);
+const slotMorning = V6.slotAtMinutes(V6.scheduleFor('Qhala').slots, 10 * 60);
+check('slotAtMinutes returns place+activity', !!slotMorning && !!slotMorning.place && !!slotMorning.activity);
+V6.world.clockMinutes = 10 * 60;
+V6.loadSchedules(V6.DEFAULT_LIVING_SCHEDULES);
+const people0 = V6.listLivingPeople();
+check('listLivingPeople returns roster', people0.length >= 10, String(people0.length));
+check('living person has activity label', people0.every((p) => typeof p.activity === 'string' && p.activity.length > 0));
+const act0 = people0.find((p) => p.name === 'Qhala');
+// Advance accelerated clock across a slot boundary and prove activity can change.
+V6.world.clockMinutes = 8 * 60; // 08:00
+V6.loadSchedules(V6.DEFAULT_LIVING_SCHEDULES);
+const lifeQ1 = V6.world.lives['Qhala'];
+const actBefore = lifeQ1 && lifeQ1.activity;
+V6.world.tick(5); // +5s * clockScale minutes
+V6.world.clockMinutes = 12 * 60 + 30; // force afternoon slot
+// Re-run schedule advance via tick
+V6.world.tick(0.5);
+const lifeQ2 = V6.world.lives['Qhala'];
+check('schedule life exists for Qhala', !!lifeQ2 && !!lifeQ2.place);
+check('afternoon slot differs or memory grew', (lifeQ2.activity !== actBefore) || (lifeQ2.memory && lifeQ2.memory.length >= 1), actBefore + ' -> ' + lifeQ2.activity + ' mem=' + (lifeQ2.memory||[]).length);
+const nextA = V6.nextScheduleAction('Qhala');
+check('nextScheduleAction wraps table', !!nextA && !!nextA.place && !!nextA.activity);
+// People window: open/close by tap API — never hold.
+check('people window starts closed', V6.world.peopleWindowOpen === false);
+const openedP = V6.openPeopleWindow();
+check('openPeopleWindow lists people', openedP.ok && openedP.open && openedP.people.length >= 10);
+check('people window flag open', V6.world.peopleWindowOpen === true);
+const closedP = V6.closePeopleWindow();
+check('closePeopleWindow works', closedP.ok && closedP.open === false && V6.world.peopleWindowOpen === false);
+check('togglePeopleWindow opens', V6.togglePeopleWindow().open === true);
+V6.closePeopleWindow();
+// Focus is browse-only (camera), not auto-swap.
+const focus = V6.focusPersonCamera('Adri');
+check('focusPersonCamera browseOnly fly', focus.ok && focus.browseOnly === true && focus.keepsWorld && !focus.reload && focus.camera.durationMs === 900);
+check('focus sets selectedCharacter', V6.world.selectedCharacter === 'Adri');
+// Pick-up / drop (Tomodachi) in Invisible God.
+V6.setCameraMode('invisibleGod');
+const npcName = V6.world.npcs[0].name;
+const up = V6.pickUpPerson(npcName);
+check('pickUpPerson lifts in god mode', up.ok && up.y > 0 && V6.world.lives[npcName].held === true);
+const dropped = V6.dropPerson();
+check('dropPerson resumes', dropped.ok && dropped.resumed && V6.world.lives[npcName].held === false);
+const badMode = (V6.setCameraMode('firstPerson'), V6.pickUpPerson(npcName));
+check('pickUp rejected outside god modes', badMode.ok === false && badMode.reason === 'god-mode-only');
+V6.setCameraMode('invisibleGod');
+// Digest from memory.
+V6.world.lives['Qhala'].memory.push({ t: 600, place: 'cafe', activity: 'at the cafe' });
+const dig = V6.getAwayDigest(5);
+check('digest has plain sentences', dig.ok && dig.lines.length >= 1 && /Qhala/.test(dig.lines[0]));
+// Shrink to eye level — same world, no reload.
+const eye = V6.shrinkToEyeLevel(npcName);
+check('shrinkToEyeLevel same world', eye.ok && eye.eyeLevel && eye.keepsWorld && !eye.reload && !eye.blackScreen);
+check('shrink switches to firstPerson', V6.world.cameraMode === 'firstPerson');
+V6.setCameraMode('invisibleGod');
+// Tickle reuses poke; freeze pose.
+const tick = V6.ticklePerson(npcName);
+check('ticklePerson reuses poke', tick.ok && tick.action === 'tickle');
+const fr = V6.freezePose(npcName);
+check('freezePose sets frozen', fr.ok && V6.world.lives[npcName].frozen === true);
+check('unfreezePose clears', V6.unfreezePose(npcName).ok && V6.world.lives[npcName].frozen === false);
+// Boot menu exposes People / Digest / Shrink (relaxed window, not hold-wheel).
+const boot2 = V6.windowContent('boot');
+check('boot has People in this world', boot2.controls.some((c) => c.label === 'People in this world'));
+check('boot has While you were away', boot2.controls.some((c) => c.label === 'While you were away'));
+check('boot has Shrink to eye level', boot2.controls.some((c) => c.label === 'Shrink to eye level'));
+// CSS includes people window; no hold-wheel class.
+check('glass css has people window', V6.GLASS_CSS.includes('.v6-people') && V6.GLASS_CSS.includes('.v6-digest'));
+check('no hold-wheel class in css', !V6.GLASS_CSS.includes('hold-wheel') && !V6.GLASS_CSS.includes('radial-wheel'));
+check('api exposes living helpers', typeof V6.listLivingPeople === 'function' && typeof V6.openPeopleWindow === 'function' && typeof V6.shrinkToEyeLevel === 'function');
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

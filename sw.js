@@ -1,4 +1,4 @@
-/* Physics Playground service worker — cache v57 (ADULT-STUDIO 2026-11-05: player-first Adult Studio lab + jiggle-engine + studio card/poses; v56 was GAP-FILL 2026-11-04: v6 world neighbour-switch + named-building push-out; v55 was POND-BOOTS 2026-11-04: Pond.glb boots-corrected original-rig build; v54 was LAND-FOLD 2026-11-04: v53 glass-entry header wording fix only; v53 was RESTORE-GLASS 2026-11-04: glass entry + v6-first picker; v52 was AnalHook models entry 2026-11-03; v50 was real systems: D-pad/poke/About/re-entry fixes, world save slots, in-world switch, Play bridge; v49 was already used by a sibling models-entries push for a different shell, so v50 avoids a cache-name collision).
+/* Physics Playground service worker — cache v58 (LIVING-SYSTEMS 2026-11-05: Stardew schedules + people choose-window + pick-up/digest/god-hand; v57 was ADULT-STUDIO 2026-11-05: player-first Adult Studio lab + jiggle-engine + studio card/poses; v56 was GAP-FILL 2026-11-04: v6 world neighbour-switch + named-building push-out; v55 was POND-BOOTS 2026-11-04: Pond.glb boots-corrected original-rig build; v54 was LAND-FOLD 2026-11-04: v53 glass-entry header wording fix only; v53 was RESTORE-GLASS 2026-11-04: glass entry + v6-first picker; v52 was AnalHook models entry 2026-11-03; v50 was real systems: D-pad/poke/About/re-entry fixes, world save slots, in-world switch, Play bridge; v49 was already used by a sibling models-entries push for a different shell, so v50 avoids a cache-name collision).
  * Plain words: v43 tried to download EVERYTHING on first visit — about
  * 193 files, 7.5 MB, including docs, test files, tools, and old menus —
  * before the app could finish starting. That is a big reason the first
@@ -12,7 +12,7 @@
  * file is added on its own, and a failed file is skipped and logged.
  * Licence: our own code, written for Physique Lab.
  */
-const CACHE = 'physics-playground-v57';
+const CACHE = 'physics-playground-v58';
 const SHELL = [
   './',
   'index.html',
@@ -43,6 +43,7 @@ const SHELL = [
   'lab/lab-glass-entry.js',
   'lab/lab-world-save.js',
   'lab/lab-menus-v6-world.js',
+  'data/schedules/living-town-schedules.json',
   'lab/menus-v6.test.mjs',
   'docs/menus-v6-2026-11-03.md',
   'lab/perf.test.mjs',

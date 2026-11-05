@@ -8,6 +8,20 @@ Related files: `docs/conversation-and-reference-log-2026-11-05.md`, `docs/MASTER
 
 ---
 
+## Living systems wiring status (2026-11-05)
+
+Source-first pass on `feat/source-first-roster-and-dcc` (PR #50 — do not merge). Real wiring in `lab/lab-menus-v6-world.js` + `data/schedules/living-town-schedules.json`. Proof: `/workspace/rt/living-systems/`.
+
+| Source | What we pull | Status | Notes |
+|--------|--------------|--------|-------|
+| Stardew Valley | Time-keyed schedule tables (startMin → place → activity → clip) | **Wired** | Accelerated clock (`clockScale` 48). `applyScheduleSlot` / `advanceAllSchedules` / `nextScheduleAction`. Thin memory `{t,place,activity}` capped at 24. No LLM. |
+| (UI grammar) | Character choose UI | **Wired** | Relaxed glass **people choose-window** (blur 16 / saturate 160 / rgba(10,16,28,0.55) / radius 20 / 48px targets). One tap open, tap again / outside / Esc close. **Not** a GTA hold-button wheel. Focus = camera tween only; separate “Switch to them” embodies. Keeps existing Switch bar. |
+| Tomodachi Life | Pick-up / drop / throw + “while you were away” digest | **Wired** | God-mode `pickUpPerson` / `dropPerson` / `throwPerson`. Digest from thin memory (`getAwayDigest`). |
+| Townsmen VR / Black & White | God hand + shrink-to-eye-level | **Wired** | Grab / drop / throw / tickle (poke reuse) / freeze pose. `shrinkToEyeLevel` → firstPerson same world, no reload. |
+| Shared touch grammar | Tap / drag / flick / hold on existing Jolt/Verlet/poke | **Wired** | Pointer path on canvas; no new physics engine. Hold ~450ms freezes; flick uses lastDelta from grabOrigin. |
+| Generative Agents | Thin memory only | **Wired (thin)** | Append `{t,place,activity}`; next-action = next schedule row. No LLM; no AI Town wholesale. |
+| Honey Select | Maker / posing only | Unchanged | Not a living-town runtime source. |
+
 ## Top 5 to pull from (agreed this session)
 
 These are the highest-leverage systems for a living town you watch as a god, then drop into.
@@ -17,7 +31,7 @@ These are the highest-leverage systems for a living town you watch as a god, the
 | 1 | Stanford Generative Agents / a16z AI Town | Memory and planning so people live real lives instead of looping one idle clip | Schedule + memory + next-action planner (Beehave / LimboAI can drive the tree). The living lobby already cycles real clips; this is the layer *above* the clip | Open code on the list. MIT-family AI Town / published Generative Agents paper. Pull the design, vendor only what the licence allows |
 | 2 | Stardew Valley | Schedule tables — a small time-keyed table per person | `time → place → activity → clip` per character. Most directly buildable schedule system | Closed commercial game. Pattern only: data tables, never their characters or dialogue |
 | 3 | Tomodachi Life / Living the Dream | Invisible god. Pick someone up and put them down. A daily news digest of what they did while you were away | Default camera is already Invisible God. Still owed: pick-up/drop, and a “while you were away” digest | Closed commercial. Pattern only |
-| 4 | Grand Theft Auto V | The swap: hold-button wheel, camera flies to the other person, people off-screen keep living | Live World v6 already has an in-world Switch bar. Still owed: hold-to-open wheel, fly-across-map camera, true off-screen life (schedules + AI Town), not a paused NPC | Closed commercial. Pattern only |
+| 4 | Grand Theft Auto V | The swap: relaxed glass people choose-window, camera flies to the other person, people off-screen keep living | Live World v6 already has an in-world Switch bar. Still owed: hold-to-open wheel, fly-across-map camera, true off-screen life (schedules + AI Town), not a paused NPC | Closed commercial. Pattern only |
 | 5 | Townsmen VR + Black & White | The touch-god hand: grab, throw, tickle, shrink down to eye level — the bridge from god mode to first person | God-hand gestures on the same touch grammar as first-person grab (below). Shrink-to-eye-level is how Invisible God becomes VE / first-person without a loading screen | Closed commercial. Pattern only |
 
 ---
@@ -78,9 +92,9 @@ The 127-item catalog on `main` (`docs/nsfw-games-research/catalog.md`) is the lo
 | System | State as of 2026-11-05 |
 |---|---|
 | Invisible God default, left glass rail, 3–15 s real-GLB life cycle | Wired — PR #50 `7d48d2c` |
-| In-world GTA-style body swap (tap neighbour → Switch) | Wired — Live World v6. Hold-button wheel and fly-across-map camera still owed |
+| In-world body swap (Switch bar) + people choose-window | Wired — Live World v6. Relaxed glass people window (NOT hold-button wheel). Focus = camera fly; Switch = embody. |
 | Maker sliders + Adult Studio | Wired — PR #48; GNM+MPFB as a real creator pipeline still a documented path |
-| Jolt / Verlet jiggle / XPBD | Partially wired — poke/jiggle exists; full god-hand + gravity-glove grammar still owed |
+| Jolt / Verlet jiggle / XPBD | Wired (living pass) — poke/jiggle + god-hand grab/drop/throw/tickle/freeze on existing path; no new physics engine. Gravity-glove polish still optional. |
 | Stardew-style per-model schedule tables | Not wired |
 | AI Town memory/planning | Not wired (tools named, no engine in the PWA yet) |
 | Tomodachi pick-up/drop + daily digest | Not wired |

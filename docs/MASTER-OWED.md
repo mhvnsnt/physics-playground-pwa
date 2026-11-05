@@ -403,3 +403,13 @@ Built 2026-11-05 by the everything-owed sweep (Jay's blanket order ~07:38). Thre
 - Fragments: `fragments/videos.json` (235), `fragments/models.json` (40), `fragments/landings.json` (60). Machine-readable master: `MASTER-OWED.json` (same entries).
 - Reconciliation script: `reconcile_454_463.py`. Index backup: `mocap-library/MASTER-INDEX.json.bak-2026-11-05-reconcile-454-463`.
 - Cross-check note: items whose owner is a running job (favorites hold 1/2, Qhala life clip, Adri deform, models-do-top15, body-mocap, 454 lock-on fix — DONE, Angel Fernandez study, sent-URLs audit) are marked with that job; everything else is UNOWNED. Owner strings are the slice agents' wording, normalized only for the UNOWNED prefix.
+
+## Living systems (2026-11-05)
+
+- [x] Stardew time-keyed schedules + thin memory (no LLM) on LIFE_ROSTER
+- [x] Relaxed glass people choose-window (NOT hold-button wheel); Focus ≠ auto-swap
+- [x] Tomodachi pick-up/drop + while-you-were-away digest
+- [x] God hand + shrink-to-eye-level (same world)
+- [x] Shared tap/drag/flick/hold grammar on existing poke/Verlet path
+- [ ] Clip names in schedules → real animation assets (when ready)
+- [ ] Do not merge PR #50 until Jay says; do not overwrite Qhala_complete.glb

@@ -206,3 +206,18 @@ First-person physics grammar: Half-Life: Alyx gravity gloves + Boneworks weight 
 
 Forgotten candidates Muse named (unconfirmed which one Jay meant): Second Life, VRChat, inZOI, Black & White, AI Town.
 
+## Living systems land (2026-11-05, America/Chicago)
+
+Jay: keep wiring living-town systems from the locked research map into physics-playground-pwa on `feat/source-first-roster-and-dcc` (PR #50 — do not merge).
+
+User correction (binding): character swap is **not** a GTA hold-button wheel. Build a relaxed glass **people choose-window** (one tap open/close; Focus flies camera; separate Switch embodies). Keep Switch bar.
+
+Landed this pass:
+- `data/schedules/living-town-schedules.json` — Stardew-style tables for LIFE_ROSTER (~26), clockScale 48, memoryCap 24.
+- `lab/lab-menus-v6-world.js` — schedules + thin memory, people window UI, pick-up/drop/throw/tickle/freeze, shrinkToEyeLevel, away digest, shared pointer grammar, boot controls.
+- `lab/menus-v6.test.mjs` — 109 passed / 0 failed (prior suite + living systems).
+- `sw.js` — cache bump v57 → v58; schedule JSON in shell list.
+- Proof: `/workspace/rt/living-systems/` (SVG frames, HTML dump, proof-state.json, test-output). Full headed lobby screenshot not available on this box; static UI dump used instead.
+
+Not done / next: wire schedule clip names to real animation clips when assets exist; richer digest from more life events; optional fetch of schedules JSON over embedded defaults; do not merge #48/#49/#50; do not overwrite Qhala_complete.glb.
+

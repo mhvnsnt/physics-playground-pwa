@@ -111,3 +111,13 @@ The 127-item catalog on `main` (`docs/nsfw-games-research/catalog.md`) is the lo
 | Parallel needs (no death) | Tomodachi/AC/Bethesda/GTA ambient; player optional | Yes — tickNeedsAutonomy / playerNeedAction |
 | Neural minds + dark spiral | Stanford Generative Agents + Project Sid PIANO (patterns) | Yes — lab-living-mind.js / ensureMind |
 
+## Muse paste additions (t41u, patterns only — no file copies)
+
+Extra games/tools named for **pattern research** (mechanics/UX/code patterns only; no Honey Select 2 / Koikatsu / VaM / paid-game asset rips):
+
+**Games (additions):** The Witcher 2, Kingdom Come: Deliverance, Succubus, Mass Effect Legendary Edition, Catherine, BLUE REFLECTION: Second Light, Lust from Beyond, Eternum, Sugar Service, Omega Factorial Omega, Harem Hotel, Once in a Lifetime, Lust Harem, Castaway Harem, Summertime Saga, Breeders of the Nephilim, Mirror, HuniePop / HuniePop 2, Fear & Hunger 2: Termina, FreshWomen, Summer Clover, With Your Coworker, Isekai Waifu / Love and Sex: Second Base, NSFW Solitaire 69, Sexy Airlines EVO, Lustflame Bonsai, House Party, Fortnite, Street Fighter 6, Ghost of Tsushima, Genshin Impact, The Sims 4, Tekken 8, WWE wrestling viewers, The Last of Us Part II, Stardew Valley, Persona 5, Tomodachi Life, HoneySelect2Libido DX (pattern only), Monster Girl Island: Prologue.
+
+**Tools (additions):** Ren'Py, Godot, Jolt Physics, OPL2, MediaPipe Tasks, yt-dlp, OpenCV, CMU MoCap, Kaggle GPU, mdown, SmutBase, Vercel, Wiggle Bones 1.1.2, meshopt/glTF-Transform, Unreal, MPFB, Daz + Diffeomorphic, GNM Studio / FaceCap, MetaHuman, FLAME, VRM Perfect Sync, ARKit 52, Live Link Face, Rokoko, Quaternius, Mixamo, Draco, gltfpack, PySceneDetect, KTX2/Basis, XPBD, SheepIt, AnatomyTOOL, qwenGPU, Colab, FDown, Sketchfab, Aura AI, Prisma 3D, Cobalt, gallery-dl, Playwright, Steam, itch.io, Beehave, LimboAI, Stanford Generative Agents, a16z AI Town, Dialogue Manager / Dialogic 2 / Yarn Spinner / Ink / Twine, Piper TTS / Kokoro-82M / Chatterbox / eSpeak NG, Howler.js, gettext.
+
+**Lists (discovery only):** LEWDzone, fap-nation, Steam Adult curator/charts, The Porn Dude 2026, SteamDB/Steam250 adult, GG.deals NSFW, G2A, Freesound, Pixabay Sound, OpenGameArt, Mixkit, Sonniss GDC.
+

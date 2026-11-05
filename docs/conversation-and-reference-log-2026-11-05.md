@@ -226,3 +226,13 @@ Not done / next: wire schedule clip names to real animation clips when assets ex
 - PIANO parallel modules pattern from Project Sid / Altera.
 - Dark spiral states (withdrawn→broken-down); player optional rescue; never babysit-or-die.
 - Landed with UX/town/react/needs on feat/source-first-roster-and-dcc.
+
+## t41u — Muse 20% rebuttal + favorites/phone UAL (2026-11-05 ~11:30 America/Chicago)
+
+Jay asked to finish better than Muse’s “20%” paste using existing source. Status doc: `docs/muse-20pct-vs-repo-truth-2026-11-05.md`.
+
+- Schedules/needs/memory/god/VIEW/toys already in repo — Muse out of date.
+- Qhala: `retarget_inject` DEF-bip_* map fix → `examples/qhala/Qhala_ual_phone.glb` (Idle/Dance/Walk, ~3.4 MiB). Featured clip Dance. Complete untouched.
+- Pond: `examples/pond/Pond_ual_phone.glb` Idle+Walk.
+- Adri hair still MASTER-OWED (complete blend/rar off-box; CF on SmutBase).
+- No PR merge; UAL on 23 example GLBs wired via FEATURED list + schedules.

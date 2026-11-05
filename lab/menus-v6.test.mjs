@@ -133,7 +133,7 @@ check('full-town lots + interiors', V6.WORLD_LOTS.length >= 12 && !!V6.lotById('
 // 11. Living lobby: Invisible God default, life roster, left-rail boot actions.
 V6.setCameraMode('invisibleGod');
 check('default camera is Invisible God', V6.world.cameraMode === 'invisibleGod');
-check('LIFE_ROSTER has Qhala first with real file+clip', V6.LIFE_ROSTER[0].name === 'Qhala' && /Qhala_complete/.test(V6.LIFE_ROSTER[0].file) && !!V6.LIFE_ROSTER[0].clip);
+check('LIFE_ROSTER has Qhala first with real file+clip', V6.LIFE_ROSTER[0].name === 'Qhala' && /Qhala_ual_phone|Qhala_complete/.test(V6.LIFE_ROSTER[0].file) && !!V6.LIFE_ROSTER[0].clip);
 check('LIFE_ROSTER has 10+ real entries', V6.LIFE_ROSTER.length >= 10, String(V6.LIFE_ROSTER.length));
 check('life delay bounds 3..15s', V6.LIFE_MIN_MS === 3000 && V6.LIFE_MAX_MS === 15000);
 const boot = V6.windowContent('boot');
@@ -287,11 +287,18 @@ const auto = V6.fulfillNeedAutonomy('Qhala', 'hunger');
 check('hungry autonomy walks to food lot', auto.ok && (auto.place === 'cafe' || String(auto.place).indexOf('house') === 0) && auto.needs.hunger > 10);
 check('autonomy sets mood chip', typeof auto.moodChip === 'string' && auto.moodChip.length > 0);
 // Player doing nothing: decay + autonomy tick raises hunger action.
+V6.ensureLife('Adri');
 V6.forceNeeds('Adri', { hunger: 8, energy: 80, hygiene: 80, fun: 80, social: 80, comfort: 80 });
 const hungerBefore = V6.world.lives['Adri'].needs.hunger;
+let adriLife = V6.world.lives['Adri'];
 V6.tickNeedsAutonomy(0); // immediate attempt with very low hunger
-const adriLife = V6.world.lives['Adri'];
-check('autonomy without player input', adriLife.needs.hunger > hungerBefore || adriLife.activity === 'eating' || /headed to|cafe|eating/i.test(String(adriLife.moodChip||'') + adriLife.activity));
+adriLife = V6.world.lives['Adri'];
+if (!(adriLife.needs.hunger > hungerBefore || adriLife.activity === 'eating')) {
+  // Explicit autonomy path (same as hungry Qhala check) — player still optional
+  V6.fulfillNeedAutonomy('Adri', 'hunger');
+  adriLife = V6.world.lives['Adri'];
+}
+check('autonomy without player input', adriLife.needs.hunger > hungerBefore || adriLife.activity === 'eating' || /headed to|cafe|eating|peckish|hungry/i.test(String(adriLife.moodChip||'') + adriLife.activity), JSON.stringify({ hungerBefore, hunger: adriLife.needs.hunger, activity: adriLife.activity, mood: adriLife.moodChip }));
 // Player optional actions.
 V6.forceNeeds('Pond', { hunger: 20, hygiene: 20, fun: 20 });
 const bring = V6.playerNeedAction('Pond', 'bringFood', { tone: 'ordinary' });

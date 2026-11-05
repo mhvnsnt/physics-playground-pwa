@@ -1,0 +1,720 @@
+{
+ "model": "Rahkasa",
+ "slug": "rahkasa",
+ "control_type": "bone (mouth/eyes/cheeks) — morphs are body-only, NOT face morphs",
+ "source_file": "all-models-work/phone-glbs/rahkasa_phone.glb (skins: RahkasaRIG 975 joints; RahkasaRIG_Deform 134 joints; body mesh 98 morph targets with targetNames) and browser-download original Rahkasa.blend (rig 975 bones; rig_deform 133 bones; RahkasaBody 99 shape keys incl. Basis)",
+ "verification": "VERIFIED from file (GLB JSON-chunk parse with targetNames + read-only headless-Blender dump of the original blend)",
+ "face_bones": 40,
+ "mouth_bones": 12,
+ "tongue_bones": 0,
+ "tongue": {
+  "count": 0,
+  "bone_names": [],
+  "note": "Zero tongue bones in both rigs and zero tongue morphs. tongueOut is UNMAPPED."
+ },
+ "mouth": {
+  "upper_lip": [
+   "uppermouthMid",
+   "uppermouth01.L",
+   "uppermouth02.L",
+   "uppermouth01.R",
+   "uppermouth02.R"
+  ],
+  "lower_lip": [
+   "lowermouthMid",
+   "lowermouth01.L",
+   "lowermouth02.L",
+   "lowermouth03.L",
+   "lowermouth01.R",
+   "lowermouth02.R",
+   "lowermouth03.R"
+  ],
+  "corners": [],
+  "jaw": [],
+  "chin": [],
+  "teeth": [],
+  "note": "No corner, jaw, chin or teeth bones exist. Mouth shapes use upper/lower segments only."
+ },
+ "brows": {
+  "bones": [],
+  "note": "No brow bones exist."
+ },
+ "eyes": {
+  "eyeballs": [
+   "eyeball.L",
+   "eyeball.R"
+  ],
+  "upper_L": [
+   "uppereye01.L",
+   "uppereye02.L",
+   "uppereye03.L"
+  ],
+  "upper_R": [
+   "uppereye01.R",
+   "uppereye02.R",
+   "uppereye03.R"
+  ],
+  "lower_L": [
+   "lowereye01.L",
+   "lowereye02.L",
+   "lowereye03.L"
+  ],
+  "lower_R": [
+   "lowereye01.R",
+   "lowereye02.R",
+   "lowereye03.R"
+  ],
+  "eyelashes_L": [
+   "eyelash01.L",
+   "eyelash02.L",
+   "eyelash03.L",
+   "eyelash04.L",
+   "eyelash05.L",
+   "eyelash06.L"
+  ],
+  "eyelashes_R": [
+   "eyelash01.R",
+   "eyelash02.R",
+   "eyelash03.R",
+   "eyelash04.R",
+   "eyelash05.R",
+   "eyelash06.R"
+  ]
+ },
+ "cheeks": {
+  "left": [
+   "cheek.L"
+  ],
+  "right": [
+   "cheek.R"
+  ]
+ },
+ "nose": {
+  "bones": [],
+  "note": "No nose bones exist."
+ },
+ "morphs": {
+  "total_targets": 98,
+  "total_shape_keys_in_original_incl_basis": 99,
+  "face_related": 0,
+  "all_morph_target_names": [
+   "Local Adjust Shapes",
+   "Torso Shapes",
+   "PelvisWidth",
+   "WaistWidth",
+   "ChestWidth",
+   "ShoulderWidth",
+   "BackCurve",
+   "RibcageDefine",
+   "WaistBoneDefine",
+   "Legs Shapes",
+   "HipsThiccness",
+   "HipsSlim",
+   "AnklesThiccness",
+   "ThighGap",
+   "FeetCurve",
+   "Arms Shapes",
+   "ArmsThiccness",
+   "ArmsSlim",
+   "ForearmsDefined",
+   "NailsLonger",
+   "Breasts Shapes",
+   "BreastsLarge",
+   "BreastsSmall",
+   "BreastsUpwards",
+   "BreastsRounded",
+   "BreastsGrab",
+   "BreastsPaizuri",
+   "BreastsBalloons",
+   "BreastsApart",
+   "BreastsTogether",
+   "BreastsCleavage",
+   "BreastsRaise",
+   "BreastsLonger",
+   "BreastsDefine",
+   "BreastsSpread",
+   "BreastsWider",
+   "BreastsSmoosh",
+   "Nipple Shapes",
+   "No Nipples",
+   "BreastsNipplePerky",
+   "BreastsNippleSize",
+   "BreastsNippleOutwards",
+   "BreastsNippleRound",
+   "BreastsNippleInvertedTriangle",
+   "BreastsNippleInvertedLine",
+   "BreastsNippleCannon",
+   "BreastsAreolaBigger",
+   "Belly Shapes",
+   "BellyPregnant",
+   "BellyDefine",
+   "BellyChubby",
+   "BellyUndefined",
+   "BulgeGroin1",
+   "BulgeGroin2",
+   "Inflation Shapes",
+   "BellyStuffed",
+   "BellyBalloon",
+   "BellyBulgeStruggle1",
+   "BellyBulgeStruggle2",
+   "BellyBulgeStruggle3",
+   "BellyBulgeStruggle4",
+   "BellyBulgeStruggle5",
+   "BellyBulgeStruggle6",
+   "Ass Shapes",
+   "AssThiccness",
+   "AssUndefined",
+   "AssLowered",
+   "Fitness Shapes",
+   "Genitals Shapes",
+   "Vagina Shapes",
+   "VagOpen",
+   "VagOpen2",
+   "VagOpen3",
+   "VagPuffy",
+   "VagLipsPuffy",
+   "VagClitBigger",
+   "AnusOpen",
+   "Fullbody Shapes",
+   "BodyPositive",
+   "BodyPetite",
+   "BodyDefine",
+   "BodyshapeMale",
+   "NONFUNCTIONAL (RIG CHANGE REQUIRED)",
+   "BodyshapeShortstack",
+   "FOR SHAPEKEY TRANSFERS",
+   "ShapeV5Old",
+   "ShapeV4",
+   "ShapeV3",
+   "ShapeV4.1",
+   "Corrective Shapes",
+   "KneeBendCorrect.L",
+   "KneeBendCorrect.R",
+   "FootBendCorrect.L",
+   "FootBendCorrect.R",
+   "ToesBendCorrect.L",
+   "ToesBendCorrect.R",
+   "ArmBendCorrect.L",
+   "ArmBendCorrect.R"
+  ],
+  "count_correction": "CORRECTION TO TASK PREMISE: the task brief called Rahkasa's 98 morphs face morphs. Measured: all 98 are body/breast/belly/genital/corrective shapes; ZERO are face expressions. Rahkasa's face is bone-driven (mouth/eye/cheek bones above), not morph-driven. The 98 names are listed in full in this JSON for audit."
+ },
+ "mapping": {
+  "jawOpen": {
+   "targets": [
+    "lowermouthMid",
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": "No jaw bone exists; jawOpen is approximated by lowering the lower-lip bones."
+  },
+  "jawForward": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No jaw bone and no jaw morph."
+  },
+  "jawLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No jaw bone and no jaw morph."
+  },
+  "jawRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No jaw bone and no jaw morph."
+  },
+  "mouthClose": {
+   "targets": [
+    "uppermouthMid",
+    "lowermouthMid"
+   ],
+   "kind": "candidate",
+   "note": "Lip mids together; no jaw bone to close."
+  },
+  "mouthFunnel": {
+   "targets": [
+    "uppermouthMid",
+    "lowermouthMid",
+    "uppermouth01.L",
+    "uppermouth02.L",
+    "uppermouth01.R",
+    "uppermouth02.R",
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": "No corner bones and no *_out bones; funnel is approximate."
+  },
+  "mouthPucker": {
+   "targets": [
+    "uppermouthMid",
+    "lowermouthMid",
+    "uppermouth01.L",
+    "uppermouth02.L",
+    "uppermouth01.R",
+    "uppermouth02.R",
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": "No corner bones; pucker is approximate."
+  },
+  "mouthLeft": {
+   "targets": [
+    "uppermouth01.L",
+    "uppermouth02.L",
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L"
+   ],
+   "kind": "candidate",
+   "note": "Same-side segments only; no corner bone."
+  },
+  "mouthRight": {
+   "targets": [
+    "uppermouth01.R",
+    "uppermouth02.R",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": "Same-side segments only; no corner bone."
+  },
+  "mouthSmileLeft": {
+   "targets": [
+    "uppermouth01.L",
+    "uppermouth02.L",
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L"
+   ],
+   "kind": "candidate",
+   "note": "No corner bone; smile is approximate."
+  },
+  "mouthSmileRight": {
+   "targets": [
+    "uppermouth01.R",
+    "uppermouth02.R",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": "No corner bone; smile is approximate."
+  },
+  "mouthFrownLeft": {
+   "targets": [
+    "uppermouth01.L",
+    "uppermouth02.L",
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L"
+   ],
+   "kind": "candidate",
+   "note": "Same segments as smile; direction is opposite and unverified here."
+  },
+  "mouthFrownRight": {
+   "targets": [
+    "uppermouth01.R",
+    "uppermouth02.R",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": "Same segments as smile; direction is opposite and unverified here."
+  },
+  "mouthDimpleLeft": {
+   "targets": [
+    "cheek.L"
+   ],
+   "kind": "candidate",
+   "note": "Dimple is approximate; no dedicated dimple bone."
+  },
+  "mouthDimpleRight": {
+   "targets": [
+    "cheek.R"
+   ],
+   "kind": "candidate",
+   "note": "Dimple is approximate; no dedicated dimple bone."
+  },
+  "mouthStretchLeft": {
+   "targets": [
+    "uppermouth01.L",
+    "uppermouth02.L",
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "mouthStretchRight": {
+   "targets": [
+    "uppermouth01.R",
+    "uppermouth02.R",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "mouthRollLower": {
+   "targets": [
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R",
+    "lowermouthMid"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "mouthRollUpper": {
+   "targets": [
+    "uppermouth01.L",
+    "uppermouth02.L",
+    "uppermouth01.R",
+    "uppermouth02.R",
+    "uppermouthMid"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "mouthShrugLower": {
+   "targets": [
+    "lowermouthMid",
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": "Shrug direction unverified here."
+  },
+  "mouthShrugUpper": {
+   "targets": [
+    "uppermouthMid",
+    "uppermouth01.L",
+    "uppermouth02.L",
+    "uppermouth01.R",
+    "uppermouth02.R"
+   ],
+   "kind": "candidate",
+   "note": "Shrug direction unverified here."
+  },
+  "mouthPressLeft": {
+   "targets": [
+    "uppermouth01.L",
+    "uppermouth02.L",
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "mouthPressRight": {
+   "targets": [
+    "uppermouth01.R",
+    "uppermouth02.R",
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "mouthLowerDownLeft": {
+   "targets": [
+    "lowermouth01.L",
+    "lowermouth02.L",
+    "lowermouth03.L"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "mouthLowerDownRight": {
+   "targets": [
+    "lowermouth01.R",
+    "lowermouth02.R",
+    "lowermouth03.R"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "mouthUpperUpLeft": {
+   "targets": [
+    "uppermouth01.L",
+    "uppermouth02.L"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "mouthUpperUpRight": {
+   "targets": [
+    "uppermouth01.R",
+    "uppermouth02.R"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "browDownLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No brow bones and no brow morphs."
+  },
+  "browDownRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No brow bones and no brow morphs."
+  },
+  "browInnerUp": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No brow bones and no brow morphs."
+  },
+  "browOuterUpLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No brow bones and no brow morphs."
+  },
+  "browOuterUpRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No brow bones and no brow morphs."
+  },
+  "cheekPuff": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "Cheek bones exist (cheek.L/R) but no forward/puff control by name."
+  },
+  "cheekSquintLeft": {
+   "targets": [
+    "cheek.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "cheekSquintRight": {
+   "targets": [
+    "cheek.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeBlinkLeft": {
+   "targets": [
+    "uppereye01.L",
+    "uppereye02.L",
+    "uppereye03.L",
+    "lowereye01.L",
+    "lowereye02.L",
+    "lowereye03.L",
+    "eyelash01.L",
+    "eyelash02.L",
+    "eyelash03.L",
+    "eyelash04.L",
+    "eyelash05.L",
+    "eyelash06.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeBlinkRight": {
+   "targets": [
+    "uppereye01.R",
+    "uppereye02.R",
+    "uppereye03.R",
+    "lowereye01.R",
+    "lowereye02.R",
+    "lowereye03.R",
+    "eyelash01.R",
+    "eyelash02.R",
+    "eyelash03.R",
+    "eyelash04.R",
+    "eyelash05.R",
+    "eyelash06.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeSquintLeft": {
+   "targets": [
+    "lowereye01.L",
+    "lowereye02.L",
+    "lowereye03.L",
+    "cheek.L"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "eyeSquintRight": {
+   "targets": [
+    "lowereye01.R",
+    "lowereye02.R",
+    "lowereye03.R",
+    "cheek.R"
+   ],
+   "kind": "candidate",
+   "note": ""
+  },
+  "eyeWideLeft": {
+   "targets": [
+    "uppereye01.L",
+    "uppereye02.L",
+    "uppereye03.L"
+   ],
+   "kind": "candidate",
+   "note": "Same upper-eye bones as blink; direction is opposite and unverified here."
+  },
+  "eyeWideRight": {
+   "targets": [
+    "uppereye01.R",
+    "uppereye02.R",
+    "uppereye03.R"
+   ],
+   "kind": "candidate",
+   "note": "Same upper-eye bones as blink; direction is opposite and unverified here."
+  },
+  "eyeLookDownLeft": {
+   "targets": [
+    "eyeball.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookDownRight": {
+   "targets": [
+    "eyeball.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookInLeft": {
+   "targets": [
+    "eyeball.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookInRight": {
+   "targets": [
+    "eyeball.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookOutLeft": {
+   "targets": [
+    "eyeball.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookOutRight": {
+   "targets": [
+    "eyeball.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookUpLeft": {
+   "targets": [
+    "eyeball.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookUpRight": {
+   "targets": [
+    "eyeball.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "noseSneerLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No nose bones and no nose morphs."
+  },
+  "noseSneerRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No nose bones and no nose morphs."
+  },
+  "tongueOut": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "TONGUE BONES: ZERO and tongue morphs: ZERO. No tongue target exists; fallback = author a tongue later, or leave the tongue still. No chain is faked here."
+  }
+ },
+ "counts": {
+  "mapped": 12,
+  "candidate": 28,
+  "unmapped": 12
+ },
+ "unmapped": [
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekPuff",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "tongueOut"
+ ],
+ "candidates": [
+  "jawOpen",
+  "mouthClose",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "eyeWideLeft",
+  "eyeWideRight"
+ ]
+}

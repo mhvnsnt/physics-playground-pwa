@@ -37,6 +37,9 @@ SHA: `3cf3441` + follow-ups this pass. Branch: `feat/source-first-roster-and-dcc
 
 ## Preview
 
-Deploy with wrangler **feature branch alias only** (never `--branch main`). Expected alias shape: `https://feat-source-first-roster-and.physics-playground-pwa.pages.dev`
+Deploy with wrangler **feature branch alias only** (never `--branch main`). Deployed this pass (Cloudflare Pages, **not** `--branch main`):
+- Deployment: https://683205a5.physics-playground-pwa.pages.dev
+- Alias: https://feat-source-first-roster-and-t9pn.physics-playground-pwa.pages.dev
+- Includes `Qhala_ual_phone.glb` + `Pond_ual_phone.glb` + viewer-camera; oversize GLBs stripped for 25 MiB cap
 
 _Generated 2026-11-05 11:31 box-local (America/Chicago)._

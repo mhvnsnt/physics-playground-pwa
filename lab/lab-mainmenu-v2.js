@@ -39,6 +39,8 @@
     { name: 'Adri', servedName: null, status: 'Load from this device' },
     { name: 'Kiriko (original)', servedName: null, status: 'Load from this device · SultryRenders' },
   /* RESTORE-GLASS note (honest, not a status change): Adri (85,331,312 B phone GLB) and Kiriko original (39,333,284 B full / 27,063,092 B meshopt) are NOT in the repo — both are over GitHub web upload's 25 MB cap. A direct git push from a credentialed machine is still owed. Their entries stay device-only until those files actually land; do not flip them to local here. */
+    { name: 'Madelyn', servedName: 'Madelyn', status: 'In the app · Adult Studio default' },
+    { name: 'Scarlett', servedName: 'Scarlett', status: 'In the app · jiggle profile' },
     { name: 'Qhala', servedName: 'Qhala', status: 'In the app' },
     { name: 'Daldri', servedName: null, status: 'Load from this device' },
     { name: 'Conduit', servedName: null, status: 'Load from this device' },
@@ -59,7 +61,7 @@
     flask: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.2L4.6 17.6a2 2 0 0 0 1.8 2.9h11.2a2 2 0 0 0 1.8-2.9L14 8.2V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 14.5h8.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
   };
-  var state = { selected: FAVORITES[1], screen: 'boot' };
+  var state = { selected: FAVORITES.find(function (f) { return f.name === 'Madelyn'; }) || FAVORITES[0], screen: 'boot' };
   /* CHAIN 2026-11-03: the menu no longer resets to Kiriko on reload.
    * A stored pick (written by this menu, the Models screen, or the Lab
    * chips, all under the same key) wins over the default. */
@@ -455,7 +457,16 @@
     document.getElementById('pl2-boot-app').onclick = dismissToApp;
     document.getElementById('pl2-m-play').onclick = loadSelected;
     document.getElementById('pl2-m-select').onclick = function () { renderSelect(); show('select'); };
-    document.getElementById('pl2-m-studio').onclick = function () { openLabWorld(); };
+    document.getElementById('pl2-m-studio').onclick = function () {
+      /* PLAYER-FIRST 2026-11-05: Studio opens Adult Studio with a served
+       * character + live jiggle — not the empty Lab world. */
+      if (window.PhysicsLab && window.PhysicsLab.openAdultStudio) {
+        dismissToApp();
+        window.PhysicsLab.openAdultStudio({ character: 'Madelyn' });
+      } else {
+        openLabWorld();
+      }
+    };
     document.getElementById('pl2-m-world').onclick = function () { openLabWorld(); };
     document.getElementById('pl2-m-settings').onclick = function () { show('settings'); };
     document.getElementById('pl2-m-saves').onclick = function () { renderSaves(); show('saves'); };

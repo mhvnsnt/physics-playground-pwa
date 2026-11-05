@@ -1,0 +1,56 @@
+{
+  "format": "physique-lab-pose-v1",
+  "description": "Original Physique Lab studio pose library. Joint names use the Physique Lab / VRM humanoid map (lab/core/humanoid.js), not any commercial game's bone names. Rotations are degrees. HS2/Koikatsu studio pose libraries are REFERENCE ONLY — this file is rebuilt originally.",
+  "templates": [
+    {
+      "name": "Standing",
+      "description": "Neutral standing pose",
+      "joints": { "leftUpperArm": 0, "rightUpperArm": 0, "leftUpperLeg": 0, "rightUpperLeg": 0, "spine": 0 }
+    },
+    {
+      "name": "Sitting",
+      "description": "Seated, relaxed — good softbody / jiggle settle check",
+      "joints": { "leftUpperArm": 15, "rightUpperArm": 15, "leftUpperLeg": 90, "rightUpperLeg": 90, "spine": 10 }
+    },
+    {
+      "name": "Arm raised",
+      "description": "One arm raised — checks chest / cloth chain motion",
+      "joints": { "leftUpperArm": 120, "rightUpperArm": 0, "leftUpperLeg": 0, "rightUpperLeg": 0, "spine": 5 }
+    },
+    {
+      "name": "Contrapposto",
+      "description": "Weight on one leg, slight hip shift",
+      "joints": {
+        "hips": { "y": 8 },
+        "spine": { "z": -4 },
+        "leftUpperLeg": { "x": 6 },
+        "rightUpperLeg": { "x": -4 },
+        "leftUpperArm": { "z": -20 },
+        "rightUpperArm": { "z": 12 }
+      }
+    },
+    {
+      "name": "Hands on hips",
+      "description": "Studio portrait stance",
+      "joints": {
+        "leftUpperArm": { "z": -45 },
+        "rightUpperArm": { "z": 45 },
+        "leftLowerArm": { "x": -50 },
+        "rightLowerArm": { "x": -50 },
+        "spine": { "x": 4 }
+      }
+    },
+    {
+      "name": "Look over shoulder",
+      "description": "Turned torso, head glance — hair chain stress",
+      "joints": {
+        "spine": { "y": 25 },
+        "chest": { "y": 15 },
+        "neck": { "y": -20 },
+        "head": { "y": -25 },
+        "leftUpperArm": { "z": -15 },
+        "rightUpperArm": { "z": 35 }
+      }
+    }
+  ]
+}

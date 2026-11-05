@@ -655,3 +655,30 @@ Batch total: 541873 B, 46 files, 4 content commits.
 - Deploy / start-flow: still running per parent; nothing in this batch is claimed
   live or playable on a phone.
 
+
+## Side-chat land — Facebook batch 361–375 (2026-11-04, landed from afdc957)
+
+- Files: `docs/video-mocap/batch-361-375.md` (11,657 B),
+  `docs/video-mocap/batch-361-375.json` (15 entries, 9 TRACKED / 6 FAILED).
+- Tracked, docs/index only: 361, 364, 366, 368, 369, 370, 372, 373, 374 —
+  per-video share + canonical URL, source mp4 filename + size + SHA-256,
+  codec / dimensions / fps / duration / frames, pose / face / hands counts,
+  motion label, segments, and motion-notes summary. Source REPORT.md,
+  motion-notes JSONs, and CSVs stay on disk under
+  `~/workspace/video-mocap/videoNNN/`; they are NOT in this repo.
+- Video 370 is landed as MONTAGE, frame-exact shot split OWED, never as a
+  single continuous take. Its 4 visible shots (mirror selfie; food-container
+  non-person cutaway, kept and labelled; second person back view placing
+  sticky notes; shadow walk outdoors) are described in system-level terms.
+- Failed, owed, never claimed tracked: 362 (1633995028468906), 363
+  (915484651531130), 365 (user video 127354398202548, not a reel), 367
+  (1605145504690598), 371 (961645320106160), 375 (1800611914686298) —
+  all yt-dlp "Cannot parse data" on all pinned forms; remaining route is a
+  live-browser / FDown browser download (separate parent job).
+- Master index: NOT overwritten here. Reconciliation must APPEND the 15
+  entries in `batch-361-375.json` to `~/workspace/mocap-library/MASTER-INDEX.json`
+  and recompute totals from the list; do not paste totals over a newer total.
+- NOT in this landing: no raw videos, images, .blend files, GLBs, keys, or
+  cookies; no retarget to Adri / Kiriko original for this batch; no claim
+  that anything in this batch is live or playable on a phone; Scruppy97
+  gif work is separate and is NOT in this landing.

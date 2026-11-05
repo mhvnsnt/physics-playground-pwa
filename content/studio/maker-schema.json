@@ -1,0 +1,29 @@
+{
+  "$schema": "physique-lab-character-maker-v1",
+  "version": 1,
+  "description": "Original Physique Lab character maker schema for Adult Studio. Adults only. Sliders are 0-100 unless noted. Card format physique-lab-card-v1 — NOT an HS2 or Koikatsu card.",
+  "bodySliders": [
+    { "id": "height", "label": "Height", "min": 0, "max": 100, "default": 50, "target": "boneScale.y" },
+    { "id": "build", "label": "Build (slim to thick)", "min": 0, "max": 100, "default": 60, "target": "morph:build" },
+    { "id": "bust", "label": "Bust", "min": 0, "max": 100, "default": 50, "target": "morph:bust" },
+    { "id": "waist", "label": "Waist", "min": 0, "max": 100, "default": 50, "target": "morph:waist" },
+    { "id": "hips", "label": "Hips", "min": 0, "max": 100, "default": 55, "target": "morph:hips" },
+    { "id": "legLength", "label": "Leg length", "min": 0, "max": 100, "default": 50, "target": "boneScale.legs" },
+    { "id": "armLength", "label": "Arm length", "min": 0, "max": 100, "default": 50, "target": "boneScale.arms" }
+  ],
+  "faceSliders": [
+    { "id": "faceWidth", "label": "Face width", "min": 0, "max": 100, "default": 50, "target": "morph:faceWidth" },
+    { "id": "eyeSize", "label": "Eye size", "min": 0, "max": 100, "default": 50, "target": "morph:eyeSize" },
+    { "id": "jaw", "label": "Jaw", "min": 0, "max": 100, "default": 50, "target": "morph:jaw" }
+  ],
+  "morphs": [
+    { "id": "smile", "label": "Smile", "min": 0, "max": 100, "default": 0, "target": "morph:smile" },
+    { "id": "muscle", "label": "Muscle definition", "min": 0, "max": 100, "default": 20, "target": "morph:muscle" }
+  ],
+  "clothingSlots": ["top", "bottom", "shoes", "accessory", "outer"],
+  "characterCard": {
+    "format": "physique-lab-card-v1",
+    "fields": ["cardVersion", "name", "sliders", "morphs", "clothing", "unlockedItems", "expression", "pose", "createdWith"],
+    "note": "Original Physique Lab card. Cannot be loaded into HS2 or Koikatsu."
+  }
+}

@@ -123,7 +123,14 @@
   document.getElementById('plPlay').addEventListener('click', function () { hideAll(); goTab('tab-models'); });
   document.getElementById('plChars').addEventListener('click', function () { menu.classList.add('is-hidden'); chars.classList.remove('is-hidden'); });
   document.getElementById('plCharsBack').addEventListener('click', showMenu);
-  document.getElementById('plStudio').addEventListener('click', function () { hideAll(); goTab('tab-lab'); });
+  document.getElementById('plStudio').addEventListener('click', function () {
+    hideAll();
+    if (window.PhysicsLab && window.PhysicsLab.openAdultStudio) {
+      window.PhysicsLab.openAdultStudio({ character: 'Madelyn' });
+    } else {
+      goTab('tab-lab');
+    }
+  });
   document.getElementById('plSettings').addEventListener('click', function () { menu.classList.add('is-hidden'); settings.classList.remove('is-hidden'); });
   document.getElementById('plSettingsBack').addEventListener('click', showMenu);
   document.getElementById('plGoApp').addEventListener('click', hideAll);

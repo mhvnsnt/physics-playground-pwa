@@ -669,3 +669,70 @@ except this document's pattern notes).
   Rigify + Wiggle 2 stub on one own-built character, measure one jiggle
   chain, and get the user's preview confirmation. That is the first
   real "wired" proof; everything else in this file is preparation for it.
+
+---
+
+## Player-first Adult Studio vertical slice (landed 2026-11-05)
+
+**Status: PLAYABLE vertical slice in served files — not a finished HS2 clone.**
+
+### Why the NSFW / adult game path did not work for players (diagnosis)
+
+1. **Studio / Maker was a dead end.** Main Menu v2 `pl2-m-studio` and
+   `lab-boot.js` Studio both dumped the player into the Lab tab / Lab world
+   (`openLabWorld` / `goTab('tab-lab')`) with no character studio, no live
+   jiggle, and no maker. Same as "Open Lab world".
+2. **`scalingadult` / `scalingstudio` are number/UI labs.** They work without
+   a 3D model. Useful controls; not a playable character studio.
+3. **Favorites were almost all device-only.** Default pick was Kiriko
+   (not in the repo). Play explained the failure, but first-run Studio felt
+   broken.
+4. **`local/hold-none-hs2` maker/studio were not in the served PWA.** Card and
+   pose logic lived under hold-none and were never loaded by `index.html` /
+   PerfLoad.
+5. **Real physics labs (jiggle / softbody) existed but were not the Studio
+   entry.** A player had to know to open Lab → Jiggle Bones after loading a
+   model by hand.
+6. **Gameplay modules** under `lab/gameplay-*.js` are logic APIs / stubs, not
+   a finished Three.js adult game loop.
+
+### What is now playable (this slice)
+
+| Step | What happens |
+|------|----------------|
+| Open app → **Studio / Maker** | Calls `PhysicsLab.openAdultStudio({ character: 'Madelyn' })` |
+| Character on screen | Prefers served **Madelyn** (≈3.7 MB, measured jiggle chains); Scarlett fallback |
+| Touch physics | Shared `lab/core/jiggle-engine.js` Verlet ropes, profile defaults, tap-to-poke |
+| Maker sliders | `content/studio/maker-schema.json` + `lab/core/studio-card.js` card-as-data |
+| Expressions | `content/studio/expression-presets.json` via humanoid channel names |
+| Poses | `content/studio/pose-library.json` through `HumanoidCore.resolve` + smoothstep blend |
+| Idle | Embedded GLB clip if present; else procedural breath/sway driving jiggle |
+
+Served files: `lab/lab-adult-studio.js`, `lab/core/jiggle-engine.js`,
+`lab/core/studio-card.js`, `content/studio/*`, menu wiring in
+`lab/lab-mainmenu-v2.js` + `lab/lab-boot.js`, PerfLoad group `studio`,
+SW cache **physics-playground-v57**.
+
+### Still NOT DONE (honest)
+
+- Clothing unlock / cross-combine catalogue UI on a live mesh
+- Softbody XPBD cage auto-applied to the live character (engine exists)
+- Full `AnimationRuntime` / `Inertializer` / `PoseBlender` port from
+  Physics-sandbox-playground- (only a smoothstep pose blend shipped)
+- Device-only favorites (Adri, Kiriko, …) until their GLBs land under the
+  25 MB GitHub web-upload cap via a credentialed push
+- `scalingadult` Relationships & Scenes remaining a separate number lab
+- Haptics (stay opt-in, local, OFF by default — not prioritized)
+
+### How to preview locally
+
+```bash
+cd physics-playground-pwa
+python3 -m http.server 8765
+# open http://localhost:8765/ → Tap to start → Studio / Maker
+# or Lab tab → Adult Studio
+node --test tests/adult-studio.test.mjs
+```
+
+HS2 / Libido DX / Koikatsu / VaM remain **REFERENCE ONLY**. No game code,
+cards, meshes, textures, animations, or DLC were copied.

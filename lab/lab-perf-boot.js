@@ -143,7 +143,9 @@
        * Lab picker was built once at boot, before any lab registered, and
        * was never rebuilt. Rebuild it once the groups finish loading, so
        * Lab buttons actually appear. A script load alone is not proof. */
-      Promise.all([loadGroup('lab-menus'), loadGroup('physics')]).then(function () {
+      /* DEPLOY-FIX v57: the face group (Face / Visemes lab) had no loader
+       * either, so that lab never appeared in the picker. */
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('face')]).then(function () {
         refreshLabPicker();
       });
     }

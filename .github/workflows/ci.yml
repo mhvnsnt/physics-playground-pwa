@@ -19,14 +19,8 @@ jobs:
           test -s dist/index.html
           test -s dist/lab/lab-menus-v6-world.js
           test -s dist/examples/qhala/Qhala.glb
-      - name: Upload verified public dist artifact (no deployment)
-        uses: actions/upload-artifact@v4
-        with:
-          name: public-dist-preflight
-          path: |
-            dist/
-            dist.sha256
-          if-no-files-found: error
+      # No dist artifact upload: ~385 MB per run hit the account's Actions
+      # artifact storage quota. The build + checks above are the preflight.
   test:
     runs-on: ubuntu-latest
     steps:
@@ -60,4 +54,6 @@ jobs:
           node e2e/local.mjs e2e-shots
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: e2e-screenshots, path: e2e-shots }
+        # Screenshots are a debugging aid; a full artifact quota must not fail CI.
+        continue-on-error: true
+        with: { name: e2e-screenshots, path: e2e-shots, retention-days: 3 }

@@ -2,16 +2,16 @@
  * staged behaviour in code; headed live proof is a separate step
  * (stage/headed/PROCEDURE.md, NOT-PROVEN-LIVE from this job). */
 const assert = require('assert');
-const Touch = require('../stage/lab/gameplay-touch.js');
-const Haptics = require('../stage/lab/gameplay-haptics.js');
-const Pushout = require('../stage/lab/gameplay-pushout.js');
-const Switch = require('../stage/lab/gameplay-switch.js');
-const Phys = require('../stage/lab/gameplay-physics.js');
-const Preview = require('../stage/lab/gameplay-preview.js');
-const Save = require('../stage/lab/gameplay-save.js');
-const Senses = require('../stage/lab/gameplay-senses.js');
-const World = require('../stage/lab/gameplay-world.js');
-const Blend = require('../stage/lab/gameplay-blend.js');
+const Touch = require('../lab/gameplay-touch.js');
+const Haptics = require('../lab/gameplay-haptics.js');
+const Pushout = require('../lab/gameplay-pushout.js');
+const Switch = require('../lab/gameplay-switch.js');
+const Phys = require('../lab/gameplay-physics.js');
+const Preview = require('../lab/gameplay-preview.js');
+const Save = require('../lab/gameplay-save.js');
+const Senses = require('../lab/gameplay-senses.js');
+const World = require('../lab/gameplay-world.js');
+const Blend = require('../lab/gameplay-blend.js');
 let n = 0; const ok = (c, msg) => { assert(c, msg); n++; console.log('PASS:', msg); };
 
 // Touch (research thresholds)

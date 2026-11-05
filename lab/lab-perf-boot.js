@@ -77,7 +77,9 @@
       'lab/lab-softbody.js', 'lab/lab-fluid.js', 'lab/lab-ragdoll.js',
       'lab/lab-rapier-bridge.js', 'lab/core/rapier-loader.js', 'lab/lab-morph.js',
       'lab/lab-inspect.js', 'lab/lab-rig.js', 'lab/lab-moveset.js',
-      'lab/lab-fight.js', 'lab/core/fight-ai.js', 'lab/lab-exertion.js',
+      /* DEPLOY-FIX v57: fight-ai.js (window.FightCore) must load before
+       * lab-fight.js, which returns early without it. */
+      'lab/core/fight-ai.js', 'lab/lab-fight.js', 'lab/lab-exertion.js',
       'lab/lab-bulge.js', 'lab/lab-biomech.js',
       /* DEPLOY-FIX v57: the Lab capture bar (Snap/Rec) was listed as lazy in
        * v45 but no group ever loaded lab/core/capture.js, so it vanished. */

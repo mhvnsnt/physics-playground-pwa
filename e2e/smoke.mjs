@@ -215,7 +215,7 @@ fs = await T(() => window.__labTest.state('fight'));
 ok('AI harness runs 200 sims', fs.batch && fs.batch.n === 200 && fs.batch.A + fs.batch.B + fs.batch.draw === 200, JSON.stringify(fs.batch));
 await shot('18-ai-harness');
 await page.selectOption('#labControls .fight-sel:has-text("Fighter B") select', 'Scarlett');
-await page.waitForFunction(() => { const s = window.__labTest.state('fight'); return s && !s.clipsB && s.frame > 30; }, null, { timeout: 120000 }).catch(() => {});
+await page.waitForFunction(() => { const s = window.__labTest.state('fight'); return s && s.clipsA && !s.clipsB && s.frame > 30; }, null, { timeout: 120000 }).catch(() => {});
 fs = await T(() => window.__labTest.state('fight'));
 ok('fight: clipless rig uses procedural moves', fs && fs.clipsA && !fs.clipsB && fs.frame > 30, JSON.stringify(fs));
 await shot('19-fight-procedural');

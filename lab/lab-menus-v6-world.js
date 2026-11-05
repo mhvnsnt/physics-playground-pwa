@@ -329,7 +329,7 @@
   var LIFE_ROSTER = [
     { name: 'Qhala', file: 'examples/qhala/Qhala_complete.glb', clip: 'QHala_AUTHORED_LIFE_v01' },
     { name: 'Adri', file: 'examples/adri/Adri.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Kiriko', file: 'examples/kiriko/Kiriko_study_v5.glb', clip: 'STUDY_v5_bvh' },
+    { name: 'Kiriko', file: 'examples/kiriko/Kiriko_study_phone.glb', clip: 'STUDY_v5_bvh' },
     { name: 'Pond', file: 'examples/pond/Pond.glb', clip: 'PondStep' },
     { name: 'Daldri', file: 'examples/daldri/Daldri.glb', clip: 'Idle_Loop__retarget_ual' },
     { name: 'Conduit', file: 'examples/conduit/Conduit.glb', clip: 'Idle_Loop__retarget_ual' },

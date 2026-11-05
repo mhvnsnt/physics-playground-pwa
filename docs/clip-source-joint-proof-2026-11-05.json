@@ -1142,10 +1142,13 @@
     ],
     "life_roster": {
       "Qhala": "examples/qhala/Qhala_complete.glb#QHala_AUTHORED_LIFE_v01 (no overwrite of file)",
-      "Kiriko": "examples/kiriko/Kiriko_study_v5.glb#STUDY_v5_bvh",
+      "Kiriko": "examples/kiriko/Kiriko_study_phone.glb#STUDY_v5_bvh (22MiB, same STUDY_v5_bvh from data/video-study/v5/v5.bvh)",
       "Pond": "examples/pond/Pond.glb#PondStep",
       "Adri": "examples/adri/Adri.glb#Idle_Loop__retarget_ual (AUTHORED_idle_60 is root-only 2ch < UAL; Adri_study_v5.glb kept local 82MiB proof)"
     },
-    "product": "in-game AnimationMixer on real GLB clips \u2014 not Cycles MP4 prototypes"
+    "product": "in-game AnimationMixer on real GLB clips \u2014 not Cycles MP4 prototypes",
+    "kiriko_pages_file": "examples/kiriko/Kiriko_study_phone.glb",
+    "kiriko_pages_bytes": 22489024,
+    "kiriko_full_study_sibling": "examples/kiriko/Kiriko_study_v5.glb (38MiB, force-tracked; over Pages cap)"
   }
 }

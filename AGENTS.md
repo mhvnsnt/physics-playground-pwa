@@ -55,3 +55,8 @@ It starts empty and is meant to grow slowly. Don't pad it; a short, accurate fil
 - **Suggestions every pass, with examples.** Every turn, bring suggestions from the games and software that handle that mechanic/system best: name the game/software, show how it does it (example image, timing, layout, flow), and say how we will do it in our own code. Per system, best-in-class reference, recorded with the pattern used — never a generic redesign, never copied files/art/code/dialogue.
 - **Dark-glass theme, user-friendly.** The dark glass look is right and stays; usability comes from the top-acclaimed reference for each system. World-first menus, live character visible, game always visible behind small glass windows.
 - **Remember this without being told again.** These rules live in AGENTS.md, SOUL.md, MEMORY.md, and the repo copies — if a future turn contradicts them, the rules win and the turn gets corrected, not Jay repeating himself.
+
+## Handoff + references (2026-11-04)
+
+- **Start here:** [`docs/HANDOFF.md`](docs/HANDOFF.md) covers what the app is, a file-by-file architecture map, running it locally and with Playwright e2e, the deploy pipeline and its known failures, owner rules, open PRs and known bugs, and the Pond/Ryusan hold.
+- **Owner's reference list:** [`docs/REFERENCES.md`](docs/REFERENCES.md) gives each game, tool and list, what it informs in this app, and which tools the repo already uses.

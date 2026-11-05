@@ -1,5 +1,8 @@
 # Character-Wheel Living World — Physique Lab
 
+> **2026-11-05 correction (binding):** The product UI is a **relaxed glass people choose-window**, not a GTA hold-button radial wheel. One tap opens the panel; Focus flies the camera; a separate Switch embodies. Historical GTA teardown notes below stay as research only.
+
+
 Status at writing: **DESIGN ONLY. NOT WIRED, NOT RUN, NOT TESTED ON A PHONE.**
 No game code, assets, characters, voices, or textures from GTA, Rockstar,
 Lyra, or any other game are copied here. The character wheel is a *pattern*

@@ -528,3 +528,130 @@ Cache: v55 -> v56 in group 3 (lab-menus-v6-world.js is precached).
 - tools/blender-5.2.0/blender-5.2.0-linux-x64.tar.xz.part24 — 6953868 B — sha256 098590997988c31cbc9cb29041b24bea43d4038094165f792b11d116744864e4
   group total (working-tree files): 352983948 B
 
+
+## Side-chat land + stage + wire — 2026-11-04 (staged first, then landed, in that order)
+
+Base: main e31a74c, working tree clean. Repo: mhvnsnt/physics-playground-pwa (private).
+All items below are text / code / docs / JSON / scripts only. No videos, no images,
+no GLBs, no .blend files, no model downloads, no cookies, no keys in this batch.
+No item is called landed without a commit below; the manifest commit itself is
+reported separately in the job handoff (it cannot list its own SHA inside itself).
+
+### 1. Fullstack wiring — commit a7b6a52
+
+Research + wiring for video references, jiggle/volume/mass, top 10 free tools.
+
+- docs/fullstack-wiring/JIGGLE-VOLUME-MASS.md — 8091 B — sha256 e7235ec5d374945bfa3375f8a24eb52db5e14e198fe1fa57b2eb4944b2a5af63
+- docs/fullstack-wiring/LANDING-MANIFEST.md — 6329 B — sha256 bbb70129d9e35ba83b86219cb5ef5f628c10ddb176d73a83bd7c50df391853a8
+- docs/fullstack-wiring/PIPELINE.md — 7555 B — sha256 eef29ecdc3b0428e3a8daa0e3a4daf99f122caf102835c9e3a1e3b07c4dc6ba3
+- docs/fullstack-wiring/README.md — 5269 B — sha256 014fdab6514284c00f6708a4dd197a1b2043bb32fbd25274a04d7cf73d8f112c
+- docs/fullstack-wiring/TOP10.md — 8195 B — sha256 2fcfa568505a2b229b43d3c238cd4e686dc70477f484f8722c731d40c69c1dfd
+- docs/fullstack-wiring/VIDEO-REFERENCES.md — 10926 B — sha256 b30a3181293620b340f2a394dd917cd9184a11dedbe85a6bee208d802151743a
+- docs/fullstack-wiring/config/blocked.json — 3282 B — sha256 e36081254b203228ea9fbfbda9b23f1a207f8b054c47454395d6b4aacfe107b5
+- docs/fullstack-wiring/config/tools.json — 10119 B — sha256 40eb5c4fabe0b34c75bb4307ffef24c92b4abd22da3a2ac69c25fbeeeb115eeb
+- docs/fullstack-wiring/orientation_audit.jsonl — 17891 B — sha256 8358450fbdc65b15964a3498c5a5a4a49fa0cc78e9f9f58bcd7f27b49011e02c
+- docs/fullstack-wiring/orientation_audit_par.jsonl — 8447 B — sha256 8cbda123f5efbd83b20442d3913489e2cd58ed061c74ccdfb41e98daa1a2cd87
+- docs/fullstack-wiring/scripts/audit_orient.py — 1599 B — sha256 cdc75734f4bcd7d931edc9fc243b116d8c9d695253495050eabe1ca19eff0729
+- docs/fullstack-wiring/scripts/audit_orient_par.py — 1968 B — sha256 2f216df85531ca2267117ca3af44097156a4d6873ca5e6df171691879763b713
+- docs/fullstack-wiring/scripts/check_orientation.py — 1632 B — sha256 21b20fbb560a9bedbc1744f47ff1ba98fed76e587dcd82460c5e595d123ae2fd
+- docs/fullstack-wiring/scripts/depth_proxy.py — 1815 B — sha256 e2e8ae06ec3eca6881695a0d5577de468d1160cbd9e5d0c2a0814602666920d6
+- docs/fullstack-wiring/scripts/install_free_tools.sh — 2600 B — sha256 048b52bb50b56a161774acf80ff6cbb0349c42687870b12f4836ed6366152de0
+- docs/fullstack-wiring/scripts/jiggle_volume_mass.py — 5879 B — sha256 348537373d0ff096587ecf36dd8bf9e1781aed3d98ac15c9c18cc5abb1efbd43
+- docs/fullstack-wiring/tests/test_fullstack.py — 3598 B — sha256 7b347e7b1a066bda6906563ca69b67886b8e1981ae0192dca3c24f3dc44ba2ea
+  group total: 105195 B, 17 files
+
+### 2. Mature faces/acts — commit 8a9ba72
+
+System-level technical language only, no erotica, no graphic detail beyond technical names.
+
+- docs/mature-faces-actions/ACTS-CATALOG.md — 39076 B — sha256 269f88d0628a45a800a31eb357332e84bb0bc8754041dbdc2cf6bcfd7f03d707
+- docs/mature-faces-actions/CATALOG.md — 20115 B — sha256 4a54af70e6a350978666cddbb9b57d4cb6b3ff490883afb25e9077c7632bfc02
+- docs/mature-faces-actions/COVERAGE.md — 7473 B — sha256 3bb2ff9a95816ccec40252a032ad4044a321447937ed102b23dbd86626920269
+- docs/mature-faces-actions/SOURCES-ACTS.md — 15190 B — sha256 be2eb86e9ce4d17cb70d6629ad87fc5a6a25d85fc46feaf00c797aa1a8e9d1c8
+- docs/mature-faces-actions/SOURCES.md — 11545 B — sha256 87500b0fea9a1e74c8bdbf2f0f0bd367631b5454adbc9a70e63161b8a3aad9a0
+  group total: 93399 B, 5 files
+
+### 3. Face/tongue mappings + blink — commit f8dd87d
+
+ARKit 52 mappings + blink map from real tracked eyelid data.
+
+- docs/face-tongue/BLINK-MAP.md — 8494 B — sha256 4a27217dd956cb63d0bcabaab651013fe9a9531723098724fea77561823ee3dd
+- docs/face-tongue/mappings/SUMMARY.md — 8834 B — sha256 180d219d771edf4d71239de592015dd29ac1bff63b9ea2218f0f1f0d1302d3f5
+- docs/face-tongue/mappings/_gen.py — 80715 B — sha256 c4d25ed4c5c8ca38a055f2a8f904f1dfd8d0f63713b2d29394c4b0c3e3761e4a
+- docs/face-tongue/mappings/adri.json — 14691 B — sha256 2770dd7d787442ba95897877cdf049fd060c9a540176441ef7b3b946c8f7841d
+- docs/face-tongue/mappings/adri.md — 12144 B — sha256 e8779fc42995ac602c01caa51f1342e853a74e3b5c71bc0b7a5e83511b903aea
+- docs/face-tongue/mappings/daldri.json — 12138 B — sha256 c534d3a02005db84a65ef9320fafcb5ab8ed1d71b4f02bf30e0c66579cf6ea11
+- docs/face-tongue/mappings/daldri.md — 9743 B — sha256 0791e75a6eee13ecba7ad571f8028e6819bc87038bdd893544fdffb74286ecfa
+- docs/face-tongue/mappings/jessy.json — 11262 B — sha256 fc873eb5a7cabbb5b67a2919dc0a64d600feb9ceec36bbe3a185440e57a37716
+- docs/face-tongue/mappings/jessy.md — 9395 B — sha256 534e8c1e7b1071ff71d4ebca1ab41dd4aa00e8a5207852715878c9a39adae1a7
+- docs/face-tongue/mappings/kasumi.json — 11408 B — sha256 bb1937738f418a68c3e66cade0527f5ebbea65477a1427010f3f00eb4707a54c
+- docs/face-tongue/mappings/kasumi.md — 9012 B — sha256 98ae7bb49f2e85287ce9eef3f6555f83946bf09a432316cfbbe5900a59d0843d
+- docs/face-tongue/mappings/kiriko-original.json — 16184 B — sha256 1b3186189fb8277035a5d88f18af669dcc4830c391667c1acb067881cda2bf8d
+- docs/face-tongue/mappings/kiriko-original.md — 13476 B — sha256 3dd79687454681feab83f3489a475da3fa7c5ffaf54671ff02515d4db8b963ee
+- docs/face-tongue/mappings/madelyn.json — 9950 B — sha256 c3bbc54d877c303eafc9efb17d48ef5c3d7852e315c48f12b94e6c7a5f5c5b46
+- docs/face-tongue/mappings/madelyn.md — 8144 B — sha256 ad158296918549a87228c8f213d548934c74ca2841fbbd9059fe3d4c5ed7e22b
+- docs/face-tongue/mappings/pond.json — 14415 B — sha256 54bf246234a8b627396f3e21c3130df8f4308dd4722e9a4696262b76fc361357
+- docs/face-tongue/mappings/pond.md — 11748 B — sha256 3839352733bd96273028190ff125f92e37aca8f0dc08557fddc1ae727f017285
+- docs/face-tongue/mappings/qhala.json — 21081 B — sha256 7c93422cc69105db9a647e995fd495f078468cd79573be4fc5034736b342fa53
+- docs/face-tongue/mappings/qhala.md — 17678 B — sha256 31b4252210b1c20b86929cb18fdd5f3bbcd410657e1f9330c74639a03b61006e
+- docs/face-tongue/mappings/rahkasa.json — 14658 B — sha256 a937c628a5dd1efe5db2a0b2be94b25938f3059e3f93c8493e27dc275ed31d44
+- docs/face-tongue/mappings/rahkasa.md — 12093 B — sha256 bbd38b79beef7ef1ada0096486b3067659cb75edf61739b2d4bdc636b70a996e
+  group total: 327263 B, 21 files
+
+### 4. Toolchain verification, Scruppy97 stills study, stars research — commit 9afa469
+
+Verified toolchain versions, stills study only (no images), 25-name research list (docs only).
+
+- docs/scruppy97-stills-study.md — 6232 B — sha256 4349d0ac6f20d590045302ca1c3b4e3c96db0c83f58151f486faadeb4cd84d73
+- docs/stars-research-2026-11-04.md — 4854 B — sha256 a44d578c4070398395e9cf4e67798ab795db9a65f4105064aee40fd5451f3c30
+- docs/toolchain-verification-2026-11-04.md — 4930 B — sha256 63fed48afd7b3241d5a4a14a7f5fbc09160ed0c5d0363bb26286d1ffd8be8c40
+  group total: 16016 B, 3 files
+
+Batch total: 541873 B, 46 files, 4 content commits.
+
+### Tests (local, before pushing)
+
+- Fullstack: `PYTHONDONTWRITEBYTECODE=1 python3 docs/fullstack-wiring/tests/test_fullstack.py` — 9 tests, OK.
+- Repo syntax test: `node --test tests/syntax.test.mjs` — 511 pass, 0 fail (includes new JSONs).
+- Repo full test list on Node 24 locally: 539 pass, 1 fail, pre-existing:
+  tests/gameplay.test.cjs requires `../stage/lab/gameplay-touch.js`, which is not in
+  this clone; it failed the same way on the clean tree before staging.
+- GitHub Actions CI (Node 20, e2e smoke) and Cloudflare Pages deploy run on push
+  and are NOT verifiable locally; their result is pending after push, NOT claimed green here.
+
+### Deliberately NOT landed in this batch, and why
+
+- Raw videos, raw gif/jpeg stills of real performers, original .blend files, model
+  downloads, cookies, keys, passwords, textures alone: never landed, per the job rules
+  and the repo .gitignore (which also excludes *.png, *.jpg, *.blend, *.glb, *.mp4).
+- Phone GLBs: none landed in this batch; no per-file GLB inventory was verified for
+  this batch, so none is claimed. Served-GLB download limit (anyone with the link can
+  download a served GLB) is recorded in the parent handoff, not hidden.
+- Sandbox toolchain branch chore/sandbox-toolchain-roadmap-20261104 and draft PRs
+  #44 / #46 / #47: NOT in this clone, NOT verified, NOT claimed landed. Their
+  reported content is listed only in docs/toolchain-verification-2026-11-04.md as
+  reported-by-parent, with verified versions replacing pasted versions where they differ.
+- Blender 4.3.2, yt-dlp 2025.04.30, ffmpeg 7.1.5, MediaPipe 1.2.2 from the pasted
+  report: NOT used. Verified here: ffmpeg 8.1.2, yt-dlp 2026.10.26, OpenCV 5.0.0,
+  Python 3.12.3, Node 24.22.1 locally; Blender not on PATH; MediaPipe pip 1.2.0
+  installed but import fails on NumPy 1.x vs 2.5.4 — a blocker, not ignored.
+- Scruppy97 gif mocap: NOT done, because the 10 files are single-frame JPEG stills,
+  not animated gifs (verified with `file` + Pillow). Study notes only are landed;
+  authored motion is labelled authored and separate from tracked data in that doc.
+
+### Owed / blocked — staged inventory only, do NOT land until ready
+
+- Facebook 15-link batch (side-chat agent f3fb25b7): share codes 19z4ToNdUR,
+  14sn4whtRVP, 1JCPbsn782, 1DSMNRjxjt, 14vnLatrUf2, 1CJD3i25o6, 1ETRcTJCHA,
+  1CVbFBADy3, 1DtpbERPqZ, 14yohSiZr3u, 1EjGa16P4Q, reel 4906840122883481,
+  1CG2onGcaX, reel 1092520250427696, reel 1800611914686298. Land their tracks only
+  after that job reports TRACKED with CSV row counts.
+- 25 thick adult stars research: docs only in docs/stars-research-2026-11-04.md.
+  0 star videos verified collected; all motion owed; retarget to Adri first, then
+  Kiriko original, owed pending a real tracked clip.
+- Qhala back video, Adri face video, Kiriko face video, Live Dev Mode panel, world
+  content with real models: all still owed, no video/panel file exists to land.
+  Stills are NOT landed as videos.
+- Deploy / start-flow: still running per parent; nothing in this batch is claimed
+  live or playable on a phone.
+

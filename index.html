@@ -259,7 +259,8 @@ html,body{background:#e8eef6;color:#16202e}
 <script defer src="vendor/marked/marked.min.js"></script>
 <script defer src="vendor/three/three.min.js"></script>
 <script defer src="vendor/three/fflate.min.js"></script>
-<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/three/FBXLoader.js -->
+<!-- DEPLOY-FIX v57: FBXLoader back on boot. v45 marked it lazy but nothing ever loaded it, so FBX models (Lab + Models viewer) threw "THREE.FBXLoader is not a constructor". -->
+<script defer src="vendor/three/FBXLoader.js"></script>
 <script defer src="vendor/three/GLTFLoader.js"></script>
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/three/RGBELoader.js -->
 <script type="module">import { MeshoptDecoder } from './vendor/three/meshopt_decoder.mjs'; window.MeshoptDecoder = MeshoptDecoder;</script>

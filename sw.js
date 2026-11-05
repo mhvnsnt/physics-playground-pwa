@@ -24,6 +24,7 @@ const SHELL = [
   'vendor/marked/marked.min.js',
   'vendor/three/three.min.js',
   'vendor/three/fflate.min.js',
+  'vendor/three/FBXLoader.js',
   'vendor/three/GLTFLoader.js',
   'vendor/three/OrbitControls.js',
   'vendor/three/meshopt_decoder.mjs',

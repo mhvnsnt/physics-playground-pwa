@@ -1235,7 +1235,12 @@
       "status": "failed",
       "on_disk_path": "",
       "repo_path": "",
-      "next_step": "RETRY FIRST, ALONE, after the CDN limit clears and no other SmutBase download is running: the 404 B txt file first, then the main .blend. Asset library, NOT a character."
+      "next_step": "RETRY FIRST, ALONE, after the CDN limit clears and no other SmutBase download is running: the 404 B txt file first, then the main .blend. Asset library, NOT a character.",
+      "t40_note_2026_11_05": {
+        "queue_position": "STEP 1 head",
+        "not_started_reason": "waiting_single_smutbase_slot + same Cloudflare bot wall from cloud IP; browser subagent required",
+        "updated": "2026-11-05T11:26:00-06:00"
+      }
     },
     {
       "id": 88,
@@ -1690,7 +1695,33 @@
       "status": "wired_device_only",
       "on_disk_path": "browser_downloads/sess-3768164200/Adrii_v5.2.rar",
       "repo_path": "NOT in repo: phone GLB is device-only",
-      "next_step": "WIRING OWED: verify adri_phone.glb (85,331,312 bytes, over any snapshot limit anyway), measure rig (repo measured 727 bones, 204,249 polys), then add device-only menu entry + defaults profile for parent to push. GLB stays device-only. Jay's top favourite."
+      "next_step": "WIRING OWED: verify adri_phone.glb (85,331,312 bytes, over any snapshot limit anyway), measure rig (repo measured 727 bones, 204,249 polys), then add device-only menu entry + defaults profile for parent to push. GLB stays device-only. Jay's top favourite.",
+      "t39_note_2026_11_05": {
+        "phone_glb": "examples/adri/Adri.glb",
+        "phone_glb_has_hair": false,
+        "meshes": [
+          "Adri Mesh"
+        ],
+        "missing": [
+          "Hair 1",
+          "Hair 2",
+          "Hair 1 Rig",
+          "Hair 2 Rig"
+        ],
+        "complete_source_on_this_box": false,
+        "expected_rar": "browser_downloads/sess-3768164200/Adrii_v5.2.rar",
+        "expected_blend": "real-model-demo-v2/_adri/Adrii_v5.2.blend",
+        "diagnosis_doc": "docs/adri-bald-regression-t39-2026-11-05.md",
+        "do_not_render_bald_as_complete": true,
+        "smutbase_url": "https://smutba.se/project/e371196e-c8ac-4c48-b9ee-a73450bc474e/",
+        "cloud_fetch": "blocked_cloudflare_bot_interstitial",
+        "drive_search": "empty",
+        "machines": "android_edge_disconnected_only",
+        "needs": "box_browser_subagent + Route-traffic-through-this-computer if CF persists; single-file official download Adrii_v5.2.rar",
+        "updated": "2026-11-05T11:26:00-06:00"
+      },
+      "on_disk_path_verified_this_box": false,
+      "status_detail": "phone_glb_bald_incomplete \u2014 complete Adrii_v5.2.rar/blend NOT on this box; cloud curl hits Cloudflare bot interstitial; need box-browser + user egress/CF challenge (no age-gate bypass)"
     },
     {
       "id": 123,
@@ -2720,5 +2751,22 @@
     ],
     "next_download": "NOT started \u2014 Ultimate Cum Library cats.txt is recovered-URL head but SmutBase age-gate pending Jay; DCC alive-render occupies single slot",
     "updated": "2026-11-05T11:10:00-06:00"
+  },
+  "t40_progress_2026_11_05": {
+    "updated": "2026-11-05T11:26:00-06:00",
+    "adri_t39": "blocked_on_box_browser_for_official_smutbase_or_jay_upload_of_Adrii_v5.2",
+    "step1_batch_h": "not_fetched_same_cf_wall",
+    "blocked_pending_jay": [
+      "Batch M 18+ dialog",
+      "Kyoko",
+      "Amethyst",
+      "Vo/Replacement 4",
+      "Sketchfab sign-in",
+      "Areola retry method"
+    ],
+    "url_not_recovered_count": 151,
+    "do_not_guess": true,
+    "executor_missing_computer_tools": true,
+    "ask_parent": "dispatch browser subagent to open Adri SmutBase project, pass CF/age honestly, download Adrii_v5.2.rar once into browser_downloads/sess-t40-adri/"
   }
 }

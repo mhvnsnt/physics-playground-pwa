@@ -51,7 +51,15 @@ for a in arms:
 print("SOFT_BONES", [b.name for _, b in soft_names[:12]], "count", len(soft_names))
 
 sc = bpy.context.scene
-sc.render.engine = "BLENDER_EEVEE_NEXT"
+try:
+    sc.render.engine = "BLENDER_EEVEE_NEXT"
+except TypeError:
+    try:
+        sc.render.engine = "BLENDER_EEVEE"
+    except Exception:
+        sc.render.engine = "CYCLES"
+        sc.cycles.device = "CPU"
+        sc.cycles.samples = 12
 try:
     sc.eevee.taa_render_samples = 8
 except Exception:

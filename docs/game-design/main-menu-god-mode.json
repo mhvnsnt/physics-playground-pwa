@@ -1,0 +1,579 @@
+{
+ "conflicts": [
+  {
+   "a": "LEFT (Jay 2026-11-05 ~07:56)",
+   "b": "BOTTOM-RIGHT (staged v2 island-interaction UI, 68% W x 46% H)",
+   "id": "C1",
+   "resolution": "unresolved — v2 must move or Jay confirms",
+   "topic": "menu side"
+  },
+  {
+   "a": "verbatim '15 to 3 seconds'",
+   "b": "likely 15-30s (dropped 0)",
+   "id": "C2",
+   "resolution": "SETTLED — confirmed 15-30s by Jay 2026-11-05 ~09:49 CST",
+   "topic": "rotation interval"
+  },
+  {
+   "a": "god by default (2026-11-05)",
+   "b": "character-pick first, god as alternative (2026-11-03 + Game Start lab)",
+   "id": "C3",
+   "resolution": "unresolved — Q2",
+   "topic": "default start"
+  },
+  {
+   "a": "GNM Studio/FaceCap (MIT, 52 morphs)",
+   "b": "Google GNM parametric head, Western Heart tools/gnm/ (Apache-2.0) + 20-param manifest",
+   "id": "C4",
+   "resolution": "unresolved — Q3",
+   "topic": "GNM referent"
+  },
+  {
+   "a": "Jay: wire it up from real game code/files; code is not proprietary in pieces",
+   "b": "Muse limit (stands, Jay's position recorded as his): no commercial game code/models/art/audio/logos/dialogue copied even privately; patterns rebuilt in own code; open-licensed code only",
+   "id": "C5",
+   "resolution": "recorded, not adopted — implementers must not treat Jay's words as permission to lift commercial files",
+   "topic": "'real game code' vs copy limit"
+  },
+  {
+   "a": "v4 windows max 86% W x 78% H (landed HEAD aa5ecbde)",
+   "b": "HS2-measured small panels ~8% of screen (Jay's direction since)",
+   "id": "C6",
+   "resolution": "v4 size superseded — resize owed, not a re-decision",
+   "topic": "menu size"
+  }
+ ],
+ "design": {
+  "build_a_bod": {
+   "combination": "PROPOSED, not established: MPFB body + Rigify rig; GNM face mapped to shared 52-slider language (ARKit 52); Daz Genesis via Diffeomorphic as alternate base for owned figures; phone version <=50k tris/1K textures; FBX to Unreal + GLB to web, same bone map",
+   "gnm": "FACE/head: TWO records, possibly different referents — (i) GNM Studio/FaceCap (MIT, 52 morphs); (ii) Google GNM parametric head in Western Heart tools/gnm/ (Apache-2.0, no skin texture/hair, weights fetch-on-demand) + GNM-derived face-morph manifest (20 semantic params). Referent NOT settled — see C4/Q3",
+   "mpfb": "MakeHuman for Blender — BODY base: free, GPL code, CC0 core, 13,380 verts, Rigify rigs, body sliders, thick presets"
+  },
+  "gta_swap": {
+   "life": {
+    "critical_override": "any need <25 overrides schedule",
+    "decay_per_game_hour": {
+     "energy": 2,
+     "fun": 2,
+     "hunger": 3,
+     "hygiene": 1,
+     "social": 2
+    },
+    "needs": [
+     "hunger",
+     "energy",
+     "hygiene",
+     "fun",
+     "social"
+    ]
+   },
+   "pattern": "GTA V story: prologue-as-tutorial, protagonist switch, minimap/GPS, heat, phone, radial wheel, mission retry (pattern only, nothing copied)",
+   "rule": "NO despawning, NO freezing NPCs, NO teleporting NPCs",
+   "save_schema": "physique-lab.roster-save/1",
+   "status": "DESIGN ONLY — 5 completion items PARTIAL/BLOCKED",
+   "wheel": {
+    "camera": "~0.8s fly, or 0.3s fade if far",
+    "list_fallback": "vertical list, always available",
+    "open": "hold button 250ms",
+    "pick": "drag/tilt to slice, release to switch"
+   }
+  },
+  "live_menu_rotation": {
+   "content": "a new model living their life in the world, in full view",
+   "interval_seconds": "15 to 30 seconds — CONFIRMED by Jay 2026-11-05 ~09:49 CST (Q1 settled)",
+   "roster": "loaded characters with real life clips only; favorites order first (TBD Q6)",
+   "scope": "main menu through all menus to game start",
+   "stops_at": "Play — rotation ends, control passes to the start mode"
+  },
+  "menu_chrome": {
+   "measured_targets": {
+    "hs2_action_buttons": "14.5% W x 3.9% H, top-left stack, max 5",
+    "hs2_dialogue_box": "60% W x 13-15% H, bottom-centre, ~8% of screen, max 23 words",
+    "hs2_focus": "~92% model/world",
+    "v2_rebuild_panel": "68% W x 46% H docked bottom-right (CONFLICTS with left)",
+    "v2_words": {
+     "act": 18,
+     "gift": 10,
+     "studio": 11,
+     "talk": 12
+    }
+   },
+   "side": "LEFT (Jay 2026-11-05; conflicts with staged v2 bottom-right panel — see C1)",
+   "size": "small, barely obstructing, still seeable",
+   "style": "glass, dark-glass theme kept (blur ~16px, saturate 160%, fill rgba(10,16,28,0.55), radius 20px, 48px targets)"
+  },
+  "start_modes": [
+   "omniscient god (DEFAULT)",
+   "embodied character from the roster",
+   "invisible god like Tomodachi Life: Living the Dream",
+   "build-a-bod custom character (GNM + MPFB)"
+  ]
+ },
+ "doc": "Main Menu, God Mode & Character Swap — Design (Jay's words, Nov 2–5, 2026)",
+ "landing": {
+  "push_route": "parent runs github push-files when Jay is present to tap the card; verify by read-back; never claim landed before verification",
+  "repo": "mhvnsnt/physics-playground-pwa (PRIVATE)",
+  "snapshot": "~/workspace/main-menu-god-mode-land-push/",
+  "targets": [
+   "docs/game-design/main-menu-god-mode.md",
+   "docs/game-design/main-menu-god-mode.json"
+  ]
+ },
+ "mined": "2026-11-05",
+ "new_owed_items_for_master_owed": [
+  "main-menu auto-rotation build",
+  "god modes build (omniscient default + invisible god + embodied character)",
+  "GTA-style wheel + living-NPC system build",
+  "GNM+MPFB maker build (blocked on Q3)"
+ ],
+ "open_questions": [
+  {
+   "id": "Q1",
+   "q": "Rotation interval: SETTLED — every 15 to 30 seconds (confirmed by Jay 2026-11-05 ~09:49 CST; his words were '15 to 3 seconds')."
+  },
+  {
+   "id": "Q2",
+   "q": "Default start: omniscient god by default (Nov 5), or character-pick first with god as an option (Nov 3 + Game Start lab)?"
+  },
+  {
+   "id": "Q3",
+   "q": "GNM + MPFB: which GNM — GNM Studio/FaceCap (MIT, 52 morphs) or the Google GNM parametric head in Western Heart tools/gnm/ (Apache-2.0)? How should they combine — MPFB body + GNM face, or something else?"
+  },
+  {
+   "id": "Q4",
+   "q": "Menu side: left (Nov 5) or bottom-right (staged v2 panel)? Should the v2 panel move to the left?"
+  },
+  {
+   "id": "Q5",
+   "q": "Rotation scope: through ALL menus up to game start, or only on the main menu? Does it stop the moment you press Play?"
+  },
+  {
+   "id": "Q6",
+   "q": "Rotation roster: favorites order first, or the full roster? Only characters with real life clips, or any loaded character (idle fallback labelled)?"
+  },
+  {
+   "id": "Q7",
+   "q": "'Living their life': real world activity (eating, working, playing — schedule life), or is an idle/breathing showcase enough for the first version?"
+  },
+  {
+   "id": "Q8",
+   "q": "God modes: are 'omniscient god' (default) and 'invisible god like Tomodachi' the same mode with two names, or two separate modes?"
+  },
+  {
+   "id": "Q9",
+   "q": "'me them': at the end of your Nov 5 character-creation sentence you wrote 'create ur own character me them' — what did 'me them' mean?"
+  },
+  {
+   "id": "Q10",
+   "q": "God <-> character switching: can the god take over a living NPC mid-life and switch back to god, or is god vs character a choice made once at game start?"
+  }
+ ],
+ "other_systems_named": [
+  {
+   "id": "E1",
+   "source": "S5 2026-11-04 18:30",
+   "status": "PARTIAL — 17/17 tests staged; Dev panel NOT built; live-browser run owed; MASTER-OWED land-live-dev-mode",
+   "system": "Live Dev Mode"
+  },
+  {
+   "id": "E2",
+   "source": "S7 2026-11-04",
+   "status": "STAGED — tables + converter + unit tests; proof stills owed",
+   "system": "FACS face vocabulary 100%"
+  },
+  {
+   "id": "E3",
+   "source": "S21 2026-11-03 09:20",
+   "status": "LANDED structure (HEAD aa9af386, cache v40); preview figures are CSS stand-ins, not final art",
+   "system": "Animation library + portraits + organized menus"
+  },
+  {
+   "id": "E4",
+   "source": "S17 2026-11-03 09:35",
+   "status": "LANDED (HEAD 97713d0, cache v35)",
+   "system": "Lyra start flow / Game Start lab"
+  },
+  {
+   "id": "E5",
+   "source": "2026-11-03 09:39",
+   "status": "LANDED docs-only (HEAD 35a1510); merged model NOT run (needs ~16GB RAM)",
+   "system": "qwenGPU"
+  },
+  {
+   "id": "E6",
+   "source": "S11 2026-11-03 11:05",
+   "status": "Per-model, all-models-fix queue; Pond method is the standard",
+   "system": "Bare-base variants"
+  },
+  {
+   "id": "E7",
+   "source": "S10 2026-11-03 11:14",
+   "status": "Walk v2: CMU 137_38 Adri + Jessy done, unjudged; Kiriko + Qhala owed",
+   "system": "Real walks (not zombie arms)"
+  },
+  {
+   "id": "E8",
+   "source": "S9 2026-11-03 11:19",
+   "status": "DELIVERED 2026-11-03; SUPERSEDED by MASTER-OWED.md (335 entries, 2026-11-05)",
+   "system": "Progress list with percentages"
+  },
+  {
+   "id": "E9",
+   "source": "S25 2026-11-02",
+   "status": "RESEARCH ONLY",
+   "system": "Photo-to-model route"
+  },
+  {
+   "id": "E10",
+   "source": "S24 2026-11-02",
+   "status": "Spec delivered; ORIGINAL-02 rebuild job (e3680b10) running at last flush, no results on record",
+   "system": "Make-own character pipeline"
+  },
+  {
+   "id": "E11",
+   "source": "S25 2026-11-02",
+   "status": "RESEARCH + wiring plan",
+   "system": "Daz top-10 tools"
+  },
+  {
+   "id": "E12",
+   "source": "S23 2026-11-02",
+   "status": "RESEARCH delivered",
+   "system": "Life-sim top-10 tools"
+  },
+  {
+   "id": "E13",
+   "source": "S25 2026-11-02",
+   "status": "LIST ONLY for the 30; Toybox 14 on disk, 13 EXPORTED-STAGED; AnalHook landed",
+   "system": "Props (30 SmutBase + anal/rectal)"
+  },
+  {
+   "id": "E14",
+   "source": "S2 2026-11-05 05:59",
+   "status": "STAGED only; headed in-world check owed before landing",
+   "system": "Island direction + HS2 teardown + v2 interaction UI"
+  },
+  {
+   "id": "E15",
+   "source": "S27 2026-11-03 09:44",
+   "status": "IN AGENTS.md",
+   "system": "No-lazy-label rule"
+  },
+  {
+   "id": "E16",
+   "source": "S15 2026-11-03 10:45",
+   "status": "STANDING RULE",
+   "system": "Headed browser for checks"
+  },
+  {
+   "id": "E17",
+   "source": "S9 2026-11-03 11:19",
+   "status": "LANDED v4 (HEAD aa5ecbde) + v6 (HEAD 31055491); live site on 2026-11-04 served an OLDER UI — live/staged gap open",
+   "system": "Menus v4 + v6"
+  },
+  {
+   "id": "E18",
+   "source": "S16 2026-11-03 09:50",
+   "status": "PATTERN-ONLY wires named; wheel spec is section 2d; rest named, not built",
+   "system": "GTA V story systems (prologue-as-tutorial, switch, minimap/GPS, heat, phone, radial wheel, missions)"
+  }
+ ],
+ "references": [
+  {
+   "game": "Honey Select 2",
+   "our_rebuild": "left-docked small glass panels; dialogue strip 60% W x ~10% H, <=12 words; max 5 actions per tab; stage as a dot",
+   "pattern": "small collapsible menus, action in focus 100%; dialogue box 60% W x 13-15% H ~8% screen max 23 words; action buttons 14.5% W x 3.9% H top-left max 5; focus ~92%"
+  },
+  {
+   "game": "Koikatsu Party",
+   "our_rebuild": "maker with live character visible; live minis in select",
+   "pattern": "Maker first; live character in maker; talk UI 4 words, box 63% W x 25% H"
+  },
+  {
+   "game": "VR Kanojo",
+   "our_rebuild": "minimal-words rule; voice-led where a voice exists",
+   "pattern": "5 words (YES/NO + bubble), 0 dialogue words in-game, face circles ~9% W, focus 100%"
+  },
+  {
+   "game": "VR Paradise",
+   "our_rebuild": "big-button minimal pattern for simple choices",
+   "pattern": "7 words, 0 dialogue box, buttons 30% W x 14-15% H x2, focus 100%"
+  },
+  {
+   "game": "GTA V (story)",
+   "our_rebuild": "character wheel + camera fly; prologue-as-tutorial; minimap/GPS, heat, phone, missions as named pattern wires",
+   "pattern": "prologue-as-tutorial; protagonist switch; minimap/GPS; heat; diegetic phone; radial wheel; objective missions with checkpoint retry"
+  },
+  {
+   "game": "Tomodachi Life: Living the Dream",
+   "our_rebuild": "invisible god mode — free god camera, direct the world, distinct from first-person",
+   "pattern": "invisible god over islanders living their lives"
+  },
+  {
+   "game": "The Sims 4",
+   "our_rebuild": "maker-first option; needs/schedule life-sim; first sandbox goal finishable in minutes",
+   "pattern": "Create-a-Sim first; Live Mode, clock runs, needs decay; first goal is Aspiration first step + keeping needs up"
+  },
+  {
+   "game": "Fortnite",
+   "our_rebuild": "live lobby character on main menu",
+   "pattern": "lobby with locker character idling live; mode card + Ready"
+  },
+  {
+   "game": "Genshin / Honkai: Star Rail",
+   "our_rebuild": "live menu rotation + roster/team pick; quest markers",
+   "pattern": "live-idle menu + team pick + quest marker"
+  },
+  {
+   "game": "Street Fighter 6 / Tekken 8",
+   "our_rebuild": "live select minis in real poses; fight secondary/tertiary only",
+   "pattern": "live idle + pose showcase select; frame data 60fps / 1 frame = 16.7ms"
+  },
+  {
+   "game": "Baldur's Gate 3",
+   "our_rebuild": "maker-first option; camp/world base; party = roster",
+   "pattern": "maker-first; Nautiloid tutorial; camp; party goal"
+  },
+  {
+   "game": "Skyrim Special Edition",
+   "our_rebuild": "HUD/menus pattern: compass strip, bars, tabbed menus, journal/map/fast-travel as named wires",
+   "pattern": "compass strip; three-pool HUD; four-tab menu; categorised inventory + favourites; quest journal + map + fast travel"
+  },
+  {
+   "game": "Lyra",
+   "our_rebuild": "OUR start flow: Boot -> live Menu -> live Select -> Play -> Tutorial Sandbox -> First Goal -> Free play",
+   "pattern": "frontend menu over frontend level; mode select NOT character select; Experience loads async; spawn manager picks free Player Start; first goal is the mode goal"
+  },
+  {
+   "game": "Elden Ring",
+   "our_rebuild": "creation-first option; optional tutorial sandbox, skippable",
+   "pattern": "creation first; optional Cave of Knowledge tutorial; world opens after"
+  },
+  {
+   "game": "Cyberpunk 2077",
+   "our_rebuild": "maker depth + prologue-as-tutorial",
+   "pattern": "lifepath + deep maker; prologue teaches move/shoot/drive before city opens"
+  },
+  {
+   "game": "Koikatsu Studio",
+   "our_rebuild": "Studio mode pattern",
+   "pattern": "empty viewport -> add characters -> pose/FK-IK/gaze -> face -> stage/props -> lights -> cameras -> timeline -> save separately"
+  },
+  {
+   "game": "MPFB",
+   "our_rebuild": "body side of build-a-bod",
+   "pattern": "free body base: sliders, Rigify rigs, 13,380 verts, CC0 core, GPL code"
+  },
+  {
+   "game": "GNM",
+   "our_rebuild": "face side of build-a-bod",
+   "pattern": "parametric head / face morphs (20 semantic params WH manifest; 52 morphs FaceCap reference) — referent NOT settled, see C4"
+  },
+  {
+   "game": "Unreal Mass + StateTree + Smart Objects",
+   "our_rebuild": "living-NPC runtime pattern (clock -> schedule -> needs -> walk to object -> use -> save)",
+   "pattern": "NPC crowds with schedules; state trees; usable Smart Objects"
+  },
+  {
+   "game": "Yarn Spinner / Ink / Dialogic 2",
+   "our_rebuild": "Talk/Act dialogue layer for island + NPC talk loops",
+   "pattern": "dialogue as data (nodes/graphs), not hard-coded lines"
+  }
+ ],
+ "statement_count": 27,
+ "statements": [
+  {
+   "date": "2026-11-05 ~07:56 CST",
+   "flags": [
+    "interval '15 to 3 seconds' — SETTLED 2026-11-05 ~09:49 CST: every 15 to 30 seconds",
+    "'me them' meaning unclear"
+   ],
+   "id": "S1",
+   "topic": "main-menu rotation, god modes, build-a-bod, GTA swap",
+   "verbatim": "U should be able to see the characters and world from main menu and while u sit on main menu and go through the menus all the way to game start it will be swapping ever 15 to 3 seconds to a new model living their life in the world in full view with the menus small and to the left and barley obstruction any views but setiol seeable and glass and easy to use user friendly and industry standard just pull from any things like this and build it then u start as the omnisniscinet god by default but can choose a character with a body from our character models too or be the invisible god like Tomodachi living the dream or u can choose to start as a character in game or build a bod and customization and gmn and mfpb all combined to create ur own character me them then there's a GTA 5 swap like mechanic and there's a bunch of other things too I named already that should be wired up from real game code and industry standard stuff not hand tooled that u already asked for in the code and files and production conversations"
+  },
+  {
+   "date": "2026-11-05 ~05:59 CST",
+   "id": "S2",
+   "summary": "Island demo has too many words/menus vs visual gameplay. Honey Select 2 menus are really small, collapsible, action stays in focus 100% of the time. Drove HS2 teardown + v2 UI rebuild. Jay re-asserted wanting games' exact code/files/systems; Muse stated the copy limit and did not adopt it.",
+   "topic": "HS2 small collapsible menus, action in focus 100%",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-04 ~19:00 CST",
+   "id": "S3",
+   "summary": "Character select wrong (Qhala T-pose on grid, favorites as text rows, Adri/Kiriko Load from device), world wrong (Live World v6 tiny diorama, no people), characters must not rest in T-pose, world full-scale with multiple characters, favorites loaded in-app. Rebuild from top of roster, select + world first.",
+   "topic": "live-site play verdict",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-04",
+   "id": "S4",
+   "source": "memory/2026-11-04.md#L1138",
+   "topic": "ORIGINAL-01 rejection, real base templates, MPFB, Google GNM",
+   "verbatim": "We need to actually use some uh character templates that those look too handled and not good enough I think we have better base templates that we pulled from the URLs like and then we also have MFPB and um we have Google GNM and we have like so many other things that would make better industry standard stuff that looks way too procedural way too prototype way too hand tooled it doesn't have it really doesn't have enough body going on it doesn't look realistic or human enough and I don't know if you used blender I know there's better things like 10 things you can wire up to do that better bro"
+  },
+  {
+   "date": "2026-11-04 ~18:30 CST",
+   "id": "S5",
+   "summary": "Edit/code the game from inside the game, vibe-coding-like but with real coding, game builds while running, Muse can do work/fixes while the game runs — 'or better than what I'm saying based on research' — clarified: 'U find a way to do it in the browser'.",
+   "topic": "Live Dev Mode",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-04",
+   "id": "S6",
+   "summary": "Game looks too terminal and technical; menus must be user-friendly windows out of the way so the game is ALWAYS visible after main menu and game start; main menu should show the world mostly, more than the menu. Correction with screenshots: dark-glass look WAS right, keep theme, make it user-friendly, top most acclaimed game/software for EVERY mechanic, each with its own best-in-class reference.",
+   "topic": "dark-glass direction, theme vs usability",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-04",
+   "id": "S7",
+   "summary": "'And FACS and better 100% wired up and landed' — FACS as master face vocabulary onto ARKit 52, MediaPipe 52 blendshapes, tracker CSVs, every model's real face system.",
+   "topic": "FACS 100% wiring",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~12:14 CST",
+   "id": "S8",
+   "summary": "Live real-time render of the world needed, menus/texts must look better, current shots all overlapping and hand-tooled/prototyping, not a real game; pull code/files from actual games and teardown files, research what games do exactly, pool pieces from all of them. Menus/windows need transparent text boxes and UI, glass transparency, top industry-standard open source or teardown/game research.",
+   "topic": "Menus v4 screenshots rejected",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~11:19-11:20 CST",
+   "id": "S9",
+   "summary": "Menus must be WINDOWS not full screens once in game, same for all menus; full preview window of world always active, live and in-game like already playing before character select, then bounces to whoever picked, GTA 5 style; or pick to be omniscient invisible — clarified as 'Invisible god' (invisible, not a character, free god camera, direct the world, distinct from first-person, NOT merged into it); Tomodachi style from first person, play VR/Sims/Tomodachi mixed with adult industry/NSFW/mature inspirations; list everything with percentage done per item.",
+   "topic": "Menus v4 order",
+   "verbatim": "Invisible god; GTA 5 style (fragments preserved in record)"
+  },
+  {
+   "date": "2026-11-03 ~11:14 CST",
+   "id": "S10",
+   "summary": "Bad walk all together, legs OK but not good/great, arm motions zombie-like; pull animations from NSFW games and communities and M-rated games + mocap study videos; characters must move/walk sexy with natural movement, not zombie arms. AUTHORED_LIFE walk is NOT a finished walk.",
+   "topic": "Adri authored walk rejected",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~11:05 CST",
+   "id": "S11",
+   "summary": "All need to be fully skinned, textured, their rigs that come with the files attached, and all their stuff from their files attached, except clothes, to decrease obstruction.",
+   "topic": "bare-base variants",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~10:49 CST",
+   "id": "S12",
+   "summary": "Current screens are all menus and text and ugly hand-tooled stuff; research how real games do it, wire it up from their code and files — menus and animations and such, and code, are not proprietary in pieces like Muse acts like they are — wire them all up industry-standard style 100% and get it all landed in the repo.",
+   "topic": "menus and animation code pieces",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~10:47 CST",
+   "id": "S13",
+   "summary": "Use industry standard and research examples of how real games and studios do it and our influences, wired 100%. HUD minimal at edges only, fading when idle; Settings/Save/Pause/inventory/journal/moves/studio as translucent panels OVER the live scene; select/maker/main menu dominated by the live model with slim side/bottom control strips; named pattern examples per game (Elden Ring, Skyrim, GTA V, Genshin/Star Rail, SF6/Tekken 8, BG3, Sims, Koikatsu Studio).",
+   "topic": "menu screen-share rule",
+   "verbatim": "menus take up too much of the screen, we need to see the game"
+  },
+  {
+   "date": "2026-11-03 ~10:46 CST",
+   "id": "S14",
+   "summary": "The menus are ugly, hand-tooled prototype menus are ugly; build better menus using the real-game teardown files/patterns.",
+   "topic": "immersive menus rejected, rebuild v3",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~10:45 CST",
+   "id": "S15",
+   "summary": "Standing rule since: headed (visible, live) browser for viewer/menu checks; headless-only harness screenshots are not final proof.",
+   "topic": "headed browser",
+   "verbatim": "U don't need to run headless? U can run in a headed browser and get the industry standard for that wired up."
+  },
+  {
+   "date": "2026-11-03 ~09:50 CST",
+   "id": "S16",
+   "summary": "Get all of that wired up 100%, everything mentioned and everything Muse went and got, landing in the repo, NOT super terminal-looking menu screens — immersive like the games we're building from; study and pull from the code and files for those things; every menu feels authored, fully interactive, with art, fully immersive, 100%. Then: find other things horizontally and vertically from ANY of these games, also Skyrim SE and GTA and others, wire all of it 100% industry-standard, fully altered visually on the hood and layout. GTA V story systems named: prologue-as-tutorial, protagonist switch, minimap/GPS, heat, phone, radial wheel, mission retry.",
+   "topic": "immersive menus + horizontal/vertical expansion",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~09:35 CST",
+   "id": "S17",
+   "summary": "Once you select a character in Lyra, what is the start of Lyra / first thing that happens, how do the other researched/teardown games start, and how can we wire all that up so we can see how our game should start. Get all of it done 100%.",
+   "topic": "Lyra start-flow research",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~09:33-09:34 CST",
+   "id": "S18",
+   "summary": "Get all models textured, rigged, moving, shown and previewed in chat, and into the menus — models come over perfectly, must not be presented deconstructed (load originals as-is first, verify, derive phone copy only). Identify everything else built that is not finished/incomplete, 'from where we are to 100%'.",
+   "topic": "all models perfect + incomplete-to-100% audit",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~09:32 CST",
+   "id": "S19",
+   "summary": "Characters need actual live 3D renders instead of 'those little purple ghost things' on Character Select cards. CSS placeholders NOT acceptable as select art/minis. Minis must be real live 3D models (loaded GLB, textured, hair/eyes on, rigged, animated idle), or a plain 'No model yet' card with NO fake figure.",
+   "topic": "no purple ghosts",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~09:31 CST",
+   "id": "S20",
+   "summary": "Main menu must be a live preview, real-time, like how it would be in the game — models idling, breathing, alive and moving around on the menu like they would before you get into the game and interact with them, NOT a still image. Research games that do live-menu/idle-menu characters and pull in/wire up how they do it.",
+   "topic": "main menu must be LIVE",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~09:20 CST",
+   "id": "S21",
+   "summary": "Get portraits and more art, poses and animations for EVERY character and show them here; start attaching animations and building an animation library; research how industry-standard/top games organize their stuff (character select, maker, animation/pose libraries, wardrobe, emotes, locker, gallery, saves — categories, tabs, filters, favourites, search, recent, loadouts), then set up Physique Lab's menus that way and wire it 100%.",
+   "topic": "portraits, animation library, menu organization",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~09:19 CST",
+   "id": "S22",
+   "summary": "T-pose and pose renders may be saved into the repo as records, but they are NOT the art for Character Select or the minis. Minis must be live, fully rigged, animated models in actual poses/animations, looking good; ALL menus must be fully authored, none hand-tooled words-and-boxes — pulling in and wiring 100% from all teardown games, target games, industry-standard sources.",
+   "topic": "live minis rule",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-02",
+   "id": "S23",
+   "summary": "Project is Sims mixed with Tomodachi Life: Living the Dream (Switch) — a life/world-building game with characters living, interacting, testing physics. Asked for a top 5-10 list of open-source/public/industry-standard, high-level life-sim, world-building and adult/NSFW-capable game tools to wire up 100%.",
+   "topic": "life-sim direction",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-02",
+   "id": "S24",
+   "summary": "Does not know how to make/generate 3D models other than Tripo 3D; wants to learn with Blender and the wired tools how to generate/make accurate models with full physics. Tripo is sketch/reference only. Start from MPFB (free, CC0 core, 13,380 verts, Rigify rigs) or Blender Studio bases or Daz Genesis via Diffeomorphic if legally owned; sliders one at a time front+side; clean/T-pose; Rigify; one jiggle chain at a time; phone version <=50k tris/1K textures; export FBX to Unreal + GLB to web with same bone map.",
+   "topic": "character creation pipeline / make-own",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-02",
+   "id": "S25",
+   "summary": "Daz 3D and Daz rigs are top level; wants top 10 tools/software for Daz-style character work + other adult-industry 3D/NSFW tools, pulled in and wired up 100%. Separately: top high-quality, easy, fast, almost AI-generated way to make models, including sending photos and making bare-skinned models straight from photos in Blender. And: props for anal/rectal physics (plugs, beads, gaping/stretching), neutral technical terms only, 100%.",
+   "topic": "Daz top-10 + photo-to-model + props",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-02 ~17:14 CST",
+   "id": "S26",
+   "summary": "Design doc from his direction (not a verbatim quote): one small world, several characters at once; you control one, others keep living (walk, eat, sleep, wash, play, talk, schedule + needs); hold a button, radial wheel pops up, flick to another character, let go, camera flies to them; the one you were playing keeps spot/needs and starts living on its own. Spec: ~/workspace/character-wheel-living-world.md — DESIGN ONLY.",
+   "topic": "character-wheel living world design",
+   "verbatim": null
+  },
+  {
+   "date": "2026-11-03 ~09:44 CST",
+   "id": "S27",
+   "summary": "Logged in ~/AGENTS.md. A 'No model yet' card is only temporary while the download is actually running — never a finished answer.",
+   "topic": "no-lazy-label rule",
+   "verbatim": "The ones that have no model use the URLs and go get them, stop just saying no model bro ur being lazy, remember that and put it in ur agents MD."
+  }
+ ],
+ "status": "DESIGN DOC ONLY — nothing built, wired, pushed, or live"
+}

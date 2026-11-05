@@ -78,39 +78,20 @@
       "physics": "defaults only",
       "repo_status_2026_11_05": {
         "in_repo": "examples/jessy/jessy_phone.glb",
-        "verdict": "FROZEN_CLIPS",
-        "bytes": 15701368,
+        "verdict": "HAS_REAL_MOTION",
+        "bytes": 15730680,
         "joints": 526,
         "meshes": 8,
         "images": 7,
         "clips": [
           {
-            "name": "Esfera_acción.003",
-            "duration_s": 0,
-            "moving_joints": 0,
-            "motion": "FROZEN"
-          },
-          {
-            "name": "Esfera_acción.008",
-            "duration_s": 0,
-            "moving_joints": 0,
-            "motion": "FROZEN"
-          },
-          {
-            "name": "Esfera_acción.009",
-            "duration_s": 0,
-            "moving_joints": 0,
-            "motion": "FROZEN"
-          },
-          {
-            "name": "Esfera_acción.010",
-            "duration_s": 0,
-            "moving_joints": 0,
-            "motion": "FROZEN"
+            "name": "Idle_Loop__retarget_ual",
+            "duration_s": 2.5,
+            "moving_joints": 17,
+            "motion": "MOVES"
           }
         ],
-        "measured": "2026-11-05 tools/roster/measure_glb.py",
-        "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+        "measured": "2026-11-05 tools/roster/measure_glb.py"
       }
     },
     {
@@ -409,21 +390,20 @@
       "profile": "none — defaults only",
       "repo_status_2026_11_05": {
         "in_repo": "examples/adri/Adri.glb",
-        "verdict": "FROZEN_CLIPS",
-        "bytes": 85331312,
+        "verdict": "HAS_REAL_MOTION",
+        "bytes": 85128300,
         "joints": 727,
         "meshes": 1,
         "images": 20,
         "clips": [
           {
-            "name": "AUTHORED_idle_60",
+            "name": "Idle_Loop__retarget_ual",
             "duration_s": 2.5,
-            "moving_joints": 0,
-            "motion": "FROZEN"
+            "moving_joints": 17,
+            "motion": "MOVES"
           }
         ],
-        "measured": "2026-11-05 tools/roster/measure_glb.py",
-        "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+        "measured": "2026-11-05 tools/roster/measure_glb.py"
       }
     },
     {
@@ -484,14 +464,20 @@
       "profile": "none — defaults only",
       "repo_status_2026_11_05": {
         "in_repo": "examples/rahkasa/Rahkasa.glb",
-        "verdict": "NO_CLIPS",
-        "bytes": 51012464,
+        "verdict": "HAS_REAL_MOTION",
+        "bytes": 51042472,
         "joints": 975,
         "meshes": 2,
         "images": 7,
-        "clips": [],
-        "measured": "2026-11-05 tools/roster/measure_glb.py",
-        "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+        "clips": [
+          {
+            "name": "Idle_Loop__retarget_ual",
+            "duration_s": 2.5,
+            "moving_joints": 17,
+            "motion": "MOVES"
+          }
+        ],
+        "measured": "2026-11-05 tools/roster/measure_glb.py"
       }
     },
     {

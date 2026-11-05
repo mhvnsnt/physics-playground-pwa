@@ -1750,7 +1750,7 @@
  },
  {
   "path": "examples/adri/Adri.glb",
-  "bytes": 85331312,
+  "bytes": 85128300,
   "meshes": 1,
   "images": 20,
   "nodes": 731,
@@ -1760,17 +1760,21 @@
   "animations": 1,
   "clips": [
    {
-    "name": "AUTHORED_idle_60",
-    "channels": 2183,
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
     "duration_s": 2.5,
-    "max_keys": 60,
-    "moving_nodes": 1,
-    "moving_skin_joints": 0,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
     "time_ok": true,
-    "motion": "FROZEN"
+    "motion": "MOVES"
    }
   ],
-  "verdict": "FROZEN_CLIPS"
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 727,
+  "skin_count": 1
  },
  {
   "path": "examples/astra/Astra.glb",
@@ -1852,16 +1856,31 @@
  },
  {
   "path": "examples/biofemale/BioFemale.glb",
-  "bytes": 10248792,
+  "bytes": 10278884,
   "meshes": 2,
   "images": 21,
   "nodes": 248,
   "skins": 2,
   "joints": 246,
   "generator": "glTF-Transform v4.5.1",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 246,
+  "skin_count": 2
  },
  {
   "path": "examples/buildabod/buildabod_phone_clip.glb",
@@ -1889,55 +1908,115 @@
  },
  {
   "path": "examples/chatur/Chatur.glb",
-  "bytes": 2361776,
+  "bytes": 2391572,
   "meshes": 1,
   "images": 5,
   "nodes": 54,
   "skins": 1,
   "joints": 52,
   "generator": "glTF-Transform v4.5.1",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 52,
+  "skin_count": 1
  },
  {
   "path": "examples/chunli-summer/ChunliSummer.glb",
-  "bytes": 18728556,
+  "bytes": 18758524,
   "meshes": 13,
   "images": 26,
   "nodes": 699,
   "skins": 2,
   "joints": 670,
   "generator": "Khronos glTF Blender I/O v5.2.39",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 684,
+  "skin_count": 2
  },
  {
   "path": "examples/conduit/Conduit.glb",
-  "bytes": 44804972,
+  "bytes": 44834940,
   "meshes": 10,
   "images": 44,
   "nodes": 701,
   "skins": 3,
   "joints": 663,
   "generator": "Khronos glTF Blender I/O v5.2.39",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 688,
+  "skin_count": 3
  },
  {
   "path": "examples/daldri/Daldri.glb",
-  "bytes": 31740268,
+  "bytes": 31770244,
   "meshes": 31,
   "images": 13,
   "nodes": 1079,
   "skins": 1,
   "joints": 1047,
   "generator": "Khronos glTF Blender I/O v5.2.39",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 1047,
+  "skin_count": 1
  },
  {
   "path": "examples/environments/town-square-lot.glb",
@@ -1954,7 +2033,7 @@
  },
  {
   "path": "examples/essi/Essi.glb",
-  "bytes": 12701728,
+  "bytes": 12571164,
   "meshes": 16,
   "images": 11,
   "nodes": 559,
@@ -1964,17 +2043,21 @@
   "animations": 1,
   "clips": [
    {
-    "name": "00_A_RIG_MiruAction",
-    "channels": 1508,
-    "duration_s": 0,
-    "max_keys": 1,
-    "moving_nodes": 0,
-    "moving_skin_joints": 0,
-    "time_ok": false,
-    "motion": "FROZEN"
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
    }
   ],
-  "verdict": "FROZEN_CLIPS"
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 542,
+  "skin_count": 15
  },
  {
   "path": "examples/goldenthumbs/goldenthumbs_phone_clip.glb",
@@ -2012,100 +2095,119 @@
  },
  {
   "path": "examples/jessy/jessy_phone.glb",
-  "bytes": 15701368,
+  "bytes": 15730680,
   "meshes": 8,
   "images": 7,
   "nodes": 811,
   "skins": 2,
   "joints": 526,
   "generator": "Khronos glTF Blender I/O v5.2.39",
-  "animations": 4,
+  "animations": 1,
   "clips": [
    {
-    "name": "Esfera_acci\u00f3n.003",
-    "channels": 1,
-    "duration_s": 0,
-    "max_keys": 1,
-    "moving_nodes": 0,
-    "moving_skin_joints": 0,
-    "time_ok": false,
-    "motion": "FROZEN"
-   },
-   {
-    "name": "Esfera_acci\u00f3n.008",
-    "channels": 1,
-    "duration_s": 0,
-    "max_keys": 1,
-    "moving_nodes": 0,
-    "moving_skin_joints": 0,
-    "time_ok": false,
-    "motion": "FROZEN"
-   },
-   {
-    "name": "Esfera_acci\u00f3n.009",
-    "channels": 1,
-    "duration_s": 0,
-    "max_keys": 1,
-    "moving_nodes": 0,
-    "moving_skin_joints": 0,
-    "time_ok": false,
-    "motion": "FROZEN"
-   },
-   {
-    "name": "Esfera_acci\u00f3n.010",
-    "channels": 1,
-    "duration_s": 0,
-    "max_keys": 1,
-    "moving_nodes": 0,
-    "moving_skin_joints": 0,
-    "time_ok": false,
-    "motion": "FROZEN"
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
    }
   ],
-  "verdict": "FROZEN_CLIPS"
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 630,
+  "skin_count": 2
  },
  {
   "path": "examples/kasumi/Kasumi.glb",
-  "bytes": 45008308,
+  "bytes": 45038340,
   "meshes": 68,
   "images": 110,
   "nodes": 944,
   "skins": 1,
   "joints": 875,
   "generator": "Khronos glTF Blender I/O v5.2.39",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 875,
+  "skin_count": 1
  },
  {
   "path": "examples/kiriko/Kiriko.glb",
-  "bytes": 27063092,
+  "bytes": 27092980,
   "meshes": 4,
   "images": 14,
   "nodes": 251,
   "skins": 1,
   "joints": 246,
   "generator": "Khronos glTF Blender I/O v5.2.39",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 246,
+  "skin_count": 1
  },
  {
   "path": "examples/kiriko/Kiriko_full.glb",
-  "bytes": 39333284,
+  "bytes": 39363172,
   "meshes": 4,
   "images": 14,
   "nodes": 251,
   "skins": 1,
   "joints": 246,
   "generator": "Khronos glTF Blender I/O v5.2.39",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 246,
+  "skin_count": 1
  },
  {
   "path": "examples/kirillvolkov/KirillVolkov.glb",
-  "bytes": 7741220,
+  "bytes": 7537700,
   "meshes": 18,
   "images": 19,
   "nodes": 763,
@@ -2115,17 +2217,21 @@
   "animations": 1,
   "clips": [
    {
-    "name": "rigAction",
-    "channels": 2226,
-    "duration_s": 12690.33,
-    "max_keys": 1,
-    "moving_nodes": 0,
-    "moving_skin_joints": 0,
-    "time_ok": false,
-    "motion": "FROZEN"
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
    }
   ],
-  "verdict": "FROZEN_CLIPS"
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 743,
+  "skin_count": 9
  },
  {
   "path": "examples/laezel/laezel_real.glb",
@@ -2240,16 +2346,31 @@
  },
  {
   "path": "examples/megami/Megami.glb",
-  "bytes": 19511148,
+  "bytes": 19541000,
   "meshes": 24,
   "images": 65,
   "nodes": 101,
   "skins": 1,
   "joints": 52,
   "generator": "gltfpack 1.3",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 52,
+  "skin_count": 1
  },
  {
   "path": "examples/melanie/Melanie.glb",
@@ -2277,33 +2398,63 @@
  },
  {
   "path": "examples/menajerii/Menajerii.glb",
-  "bytes": 13896480,
+  "bytes": 13926336,
   "meshes": 28,
   "images": 0,
   "nodes": 81,
   "skins": 1,
   "joints": 52,
   "generator": "glTF-Transform v4.5.1",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 52,
+  "skin_count": 1
  },
  {
   "path": "examples/mrsmith/MrSmith.glb",
-  "bytes": 10661612,
+  "bytes": 10692012,
   "meshes": 17,
   "images": 25,
   "nodes": 626,
   "skins": 17,
   "joints": 609,
   "generator": "glTF-Transform v4.5.1",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 609,
+  "skin_count": 17
  },
  {
   "path": "examples/orn/Orn.glb",
-  "bytes": 20017256,
+  "bytes": 20020868,
   "meshes": 15,
   "images": 35,
   "nodes": 513,
@@ -2313,17 +2464,21 @@
   "animations": 1,
   "clips": [
    {
-    "name": "000_HorsemannAction",
-    "channels": 249,
-    "duration_s": 0,
-    "max_keys": 1,
-    "moving_nodes": 0,
-    "moving_skin_joints": 0,
-    "time_ok": false,
-    "motion": "FROZEN"
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
    }
   ],
-  "verdict": "FROZEN_CLIPS"
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 482,
+  "skin_count": 2
  },
  {
   "path": "examples/piranha-plant/PiranhaPlant.glb",
@@ -2395,7 +2550,7 @@
  },
  {
   "path": "examples/poppy/Poppy.glb",
-  "bytes": 11290196,
+  "bytes": 11183860,
   "meshes": 20,
   "images": 17,
   "nodes": 486,
@@ -2405,17 +2560,21 @@
   "animations": 1,
   "clips": [
    {
-    "name": "000_RIG_PoppyAction",
-    "channels": 1281,
-    "duration_s": 0,
-    "max_keys": 1,
-    "moving_nodes": 0,
-    "moving_skin_joints": 0,
-    "time_ok": false,
-    "motion": "FROZEN"
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
    }
   ],
-  "verdict": "FROZEN_CLIPS"
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 465,
+  "skin_count": 20
  },
  {
   "path": "examples/props/AnalHook_phone.glb",
@@ -2574,7 +2733,9 @@
   "generator": "glTF-Transform v4.5.1",
   "animations": 0,
   "clips": [],
-  "verdict": "NO_CLIPS"
+  "verdict": "NO_CLIPS",
+  "all_skin_joints": 1463,
+  "skin_count": 8
  },
  {
   "path": "examples/qhala/Qhala_complete.glb",
@@ -2618,20 +2779,37 @@
     "motion": "FROZEN"
    }
   ],
-  "verdict": "HAS_REAL_MOTION"
+  "verdict": "HAS_REAL_MOTION",
+  "all_skin_joints": 2237,
+  "skin_count": 2
  },
  {
   "path": "examples/rahkasa/Rahkasa.glb",
-  "bytes": 51012464,
+  "bytes": 51042472,
   "meshes": 2,
   "images": 7,
   "nodes": 1319,
   "skins": 2,
   "joints": 975,
   "generator": "Khronos glTF Blender I/O v5.2.39",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 1109,
+  "skin_count": 2
  },
  {
   "path": "examples/ryusan/Ryusan.glb",
@@ -2659,16 +2837,31 @@
  },
  {
   "path": "examples/scarlett/Scarlett.glb",
-  "bytes": 19910992,
+  "bytes": 19940956,
   "meshes": 8,
   "images": 16,
   "nodes": 260,
   "skins": 1,
   "joints": 251,
   "generator": "Khronos glTF Blender I/O v5.2.41",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 251,
+  "skin_count": 1
  },
  {
   "path": "examples/spooki/spooki_phone.glb",
@@ -2709,16 +2902,31 @@
  },
  {
   "path": "examples/succubus/Succubus.glb",
-  "bytes": 12078648,
+  "bytes": 12109192,
   "meshes": 26,
   "images": 58,
   "nodes": 615,
   "skins": 21,
   "joints": 557,
   "generator": "glTF-Transform v4.5.1",
-  "animations": 0,
-  "clips": [],
-  "verdict": "NO_CLIPS"
+  "animations": 1,
+  "clips": [
+   {
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
+    "duration_s": 2.5,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
+    "time_ok": true,
+    "motion": "MOVES"
+   }
+  ],
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "NO_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 587,
+  "skin_count": 21
  },
  {
   "path": "examples/tobi/Tobi.glb",
@@ -2947,7 +3155,7 @@
  },
  {
   "path": "examples/wolf-werewolf/wolf_werewolf_phone.glb",
-  "bytes": 6650388,
+  "bytes": 6454188,
   "meshes": 1,
   "images": 8,
   "nodes": 745,
@@ -2957,17 +3165,21 @@
   "animations": 1,
   "clips": [
    {
-    "name": "AUTHORED_idle_60",
-    "channels": 2120,
+    "name": "Idle_Loop__retarget_ual",
+    "channels": 20,
     "duration_s": 2.5,
-    "max_keys": 60,
-    "moving_nodes": 1,
-    "moving_skin_joints": 0,
+    "max_keys": 76,
+    "moving_nodes": 17,
+    "moving_skin_joints": 17,
     "time_ok": true,
-    "motion": "FROZEN"
+    "motion": "MOVES"
    }
   ],
-  "verdict": "FROZEN_CLIPS"
+  "verdict": "HAS_REAL_MOTION",
+  "previous_verdict": "FROZEN_CLIPS",
+  "remeasured": "2026-11-05 after retarget_inject (UAL Idle_Loop)",
+  "all_skin_joints": 707,
+  "skin_count": 1
  },
  {
   "path": "examples/wolf-womens/wolf_womens_phone.glb",

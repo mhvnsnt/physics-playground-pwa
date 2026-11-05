@@ -10,14 +10,20 @@ window.MODELS_DATA = [
     "profile": "scarlett",
     "notes": "Rigged character, 251-bone deform-only rig (fixed 2026-11-03 from scarlett_base.blend: the shipped 1111-bone control rig stripped to DEF + weight-bearing bones), 145K tris, 17 morphs, 16 embedded textures. Physics profile: content/profiles/scarlett.json. Practice body for jiggle/binding drills.",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 19910992,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 19940956,
       "joints": 251,
       "meshes": 8,
       "images": 16,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -133,14 +139,20 @@ window.MODELS_DATA = [
     "tekkenBase": "Roger Jr.",
     "notes": "Western Heart fighter Menajerii (source model: Vixen). 52-bone rig, 28 meshes, ~403K tris. DEFECT FLAG: 0 embedded textures in current game-loaded file (owner-flagged 2026-10-23: Vixen missing textures fully) — WH fix lane is baking intake textures; refresh pending. Moves: content/movesets/menajerii.json (real WH data, Roger Jr./TTT2).",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 13896480,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 13926336,
       "joints": 52,
       "meshes": 28,
       "images": 0,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -154,14 +166,20 @@ window.MODELS_DATA = [
     "tekkenBase": "Jun Kazama",
     "notes": "Western Heart fighter Megami (source model: Parvati). 52-bone rig, 65 embedded textures, ~311K tris. Meshopt-packed 30.9MB -> 19.5MB (textures/skin preserved, verified parse). Owner flag: clothing textures incomplete in source — WH fix lane; refresh pending. Moves: content/movesets/megami.json (real WH data, Jun Kazama/TTT2).",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 19511148,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 19541000,
       "joints": 52,
       "meshes": 24,
       "images": 65,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -175,14 +193,20 @@ window.MODELS_DATA = [
     "tekkenBase": "True Ogre",
     "notes": "Western Heart fighter Chatur (source model: Rahkasa, the Oversoul spirit body). 52-bone rig, 5 embedded textures, ~59K tris, heavy-mass physics profile. Moves: content/movesets/chatur.json (real WH data, True Ogre/T3). WH audit verdict on this rig: OK.",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 2361776,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 2391572,
       "joints": 52,
       "meshes": 1,
       "images": 5,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -221,39 +245,20 @@ window.MODELS_DATA = [
     "profile": null,
     "notes": "On-disk collection, private. Phone GLB jessy_phone.glb (15701368 bytes) generated locally in Blender 5.2, served in the repo. Rig: Rigify metarig 104 + rig 525 bones. Polys: 18658. Moving: NOT DONE — 7 actions, all 0 frames. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview.",
     "measured": {
-      "verdict": "FROZEN_CLIPS",
-      "bytes": 15701368,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 15730680,
       "joints": 526,
       "meshes": 8,
       "images": 7,
       "clips": [
         {
-          "name": "Esfera_acción.003",
-          "duration_s": 0,
-          "moving_joints": 0,
-          "motion": "FROZEN"
-        },
-        {
-          "name": "Esfera_acción.008",
-          "duration_s": 0,
-          "moving_joints": 0,
-          "motion": "FROZEN"
-        },
-        {
-          "name": "Esfera_acción.009",
-          "duration_s": 0,
-          "moving_joints": 0,
-          "motion": "FROZEN"
-        },
-        {
-          "name": "Esfera_acción.010",
-          "duration_s": 0,
-          "moving_joints": 0,
-          "motion": "FROZEN"
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
         }
       ],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1379,21 +1384,20 @@ window.MODELS_DATA = [
     "profile": "essi",
     "source": "local",
     "measured": {
-      "verdict": "FROZEN_CLIPS",
-      "bytes": 12701728,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 12571164,
       "joints": 501,
       "meshes": 16,
       "images": 11,
       "clips": [
         {
-          "name": "00_A_RIG_MiruAction",
-          "duration_s": 0,
-          "moving_joints": 0,
-          "motion": "FROZEN"
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
         }
       ],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1406,21 +1410,20 @@ window.MODELS_DATA = [
     "profile": "poppy",
     "source": "local",
     "measured": {
-      "verdict": "FROZEN_CLIPS",
-      "bytes": 11290196,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 11183860,
       "joints": 425,
       "meshes": 20,
       "images": 17,
       "clips": [
         {
-          "name": "000_RIG_PoppyAction",
-          "duration_s": 0,
-          "moving_joints": 0,
-          "motion": "FROZEN"
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
         }
       ],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1441,7 +1444,9 @@ window.MODELS_DATA = [
       "clips": [],
       "measured": "2026-11-05 tools/roster/measure_glb.py",
       "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
-    }
+    },
+    "select_file": "examples/qhala/Qhala_complete.glb",
+    "select_note": "Select/play uses Qhala_complete.glb (2 skins, 2237 unique joints; clip QHala_AUTHORED_LIFE_v01 moves 230 joints on qhala_rig). Qhala.glb has no animations. Blender 5.2 glTF importer crashes on Qhala_complete (shape-key weight channel on a mesh without shape keys); file left untouched, no clip invented."
   },
   {
     "base": "examples/orn/",
@@ -1453,21 +1458,20 @@ window.MODELS_DATA = [
     "profile": "orn",
     "source": "local",
     "measured": {
-      "verdict": "FROZEN_CLIPS",
-      "bytes": 20017256,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 20020868,
       "joints": 460,
       "meshes": 15,
       "images": 35,
       "clips": [
         {
-          "name": "000_HorsemannAction",
-          "duration_s": 0,
-          "moving_joints": 0,
-          "motion": "FROZEN"
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
         }
       ],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1480,14 +1484,20 @@ window.MODELS_DATA = [
     "profile": "mrsmith",
     "source": "local",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 10661612,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 10692012,
       "joints": 609,
       "meshes": 17,
       "images": 25,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1500,21 +1510,20 @@ window.MODELS_DATA = [
     "profile": "kirillvolkov",
     "source": "local",
     "measured": {
-      "verdict": "FROZEN_CLIPS",
-      "bytes": 7741220,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 7537700,
       "joints": 743,
       "meshes": 18,
       "images": 19,
       "clips": [
         {
-          "name": "rigAction",
-          "duration_s": 12690.33,
-          "moving_joints": 0,
-          "motion": "FROZEN"
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
         }
       ],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1611,14 +1620,20 @@ window.MODELS_DATA = [
     "profile": "biofemale",
     "source": "local",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 10248792,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 10278884,
       "joints": 246,
       "meshes": 2,
       "images": 21,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1631,14 +1646,20 @@ window.MODELS_DATA = [
     "profile": "succubus",
     "source": "local",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 12078648,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 12109192,
       "joints": 557,
       "meshes": 26,
       "images": 58,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1799,21 +1820,20 @@ window.MODELS_DATA = [
     "profile": null,
     "notes": "Phone file landed 2026-11-03 (6,650,388 B, verified live). 1 mesh, 8 images, 1 skin, AUTHORED_idle_60.",
     "measured": {
-      "verdict": "FROZEN_CLIPS",
-      "bytes": 6650388,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 6454188,
       "joints": 707,
       "meshes": 1,
       "images": 8,
       "clips": [
         {
-          "name": "AUTHORED_idle_60",
+          "name": "Idle_Loop__retarget_ual",
           "duration_s": 2.5,
-          "moving_joints": 0,
-          "motion": "FROZEN"
+          "moving_joints": 17,
+          "motion": "MOVES"
         }
       ],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1898,21 +1918,20 @@ window.MODELS_DATA = [
     "deviceOnly": false,
     "notes": "Phone file landed 2026-11-04 (85,331,312 B). 1 mesh, 20 images, 1 anim. Favorite.",
     "measured": {
-      "verdict": "FROZEN_CLIPS",
-      "bytes": 85331312,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 85128300,
       "joints": 727,
       "meshes": 1,
       "images": 20,
       "clips": [
         {
-          "name": "AUTHORED_idle_60",
+          "name": "Idle_Loop__retarget_ual",
           "duration_s": 2.5,
-          "moving_joints": 0,
-          "motion": "FROZEN"
+          "moving_joints": 17,
+          "motion": "MOVES"
         }
       ],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1926,14 +1945,20 @@ window.MODELS_DATA = [
     "deviceOnly": false,
     "notes": "Phone file landed 2026-11-04 (27,063,092 B, meshopt). 4 meshes, 14 images, 0 anims. Favorite, original (SultryRenders).",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 27063092,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 27092980,
       "joints": 246,
       "meshes": 4,
       "images": 14,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -1947,14 +1972,20 @@ window.MODELS_DATA = [
     "deviceOnly": false,
     "notes": "Phone file landed 2026-11-04 (39,333,284 B, full textured alternate). 4 meshes, 14 images, 0 anims. Favorite, original.",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 39333284,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 39363172,
       "joints": 246,
       "meshes": 4,
       "images": 14,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -2007,14 +2038,20 @@ window.MODELS_DATA = [
     "deviceOnly": false,
     "notes": "Phone file landed 2026-11-04 (31,740,268 B, static). 31 meshes, 13 images, 0 anims. Favorite.",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 31740268,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 31770244,
       "joints": 1047,
       "meshes": 31,
       "images": 13,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -2073,14 +2110,20 @@ window.MODELS_DATA = [
     "deviceOnly": false,
     "notes": "Phone file landed 2026-11-04 (51,012,464 B). 2 meshes, 7 images, 0 anims.",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 51012464,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 51042472,
       "joints": 975,
       "meshes": 2,
       "images": 7,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -2115,14 +2158,20 @@ window.MODELS_DATA = [
     "deviceOnly": false,
     "notes": "Phone file landed 2026-11-04 (44,804,972 B). 10 meshes, 44 images, 0 anims. WORKING version: recovery-job export, textures reduced to max 1024 px, source shape keys not baked; finished 100% version still owed. Favorite.",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 44804972,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 44834940,
       "joints": 663,
       "meshes": 10,
       "images": 44,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -2163,14 +2212,20 @@ window.MODELS_DATA = [
     "deviceOnly": false,
     "notes": "Phone file landed 2026-11-04 (45,008,308 B). 68 meshes, 110 images, 0 anims. WORKING version: recovery-job export, morphs not baked; finished 100% version still owed. Favorite.",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 45008308,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 45038340,
       "joints": 875,
       "meshes": 68,
       "images": 110,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {
@@ -2184,14 +2239,20 @@ window.MODELS_DATA = [
     "deviceOnly": false,
     "notes": "Phone file landed 2026-11-04 (18,728,556 B). 13 meshes, 26 images, 0 anims. WORKING version: recovery-job export, morphs not baked; finished 100% version still owed. Summer version only, never Thick. Favorite.",
     "measured": {
-      "verdict": "NO_CLIPS",
-      "bytes": 18728556,
+      "verdict": "HAS_REAL_MOTION",
+      "bytes": 18758524,
       "joints": 670,
       "meshes": 13,
       "images": 26,
-      "clips": [],
-      "measured": "2026-11-05 tools/roster/measure_glb.py",
-      "fix": "WORKING-METHOD.md: re-export from the original blend, or retarget a real clip onto this rig in Blender 5.2; no JS breathing/guard"
+      "clips": [
+        {
+          "name": "Idle_Loop__retarget_ual",
+          "duration_s": 2.5,
+          "moving_joints": 17,
+          "motion": "MOVES"
+        }
+      ],
+      "measured": "2026-11-05 tools/roster/measure_glb.py"
     }
   },
   {

@@ -13,7 +13,7 @@ Add `?nosw` or clear site data if the service worker serves stale files. Always 
 - Work on branches and open PRs. Merge only when the PR is clean, CI is green, and `git diff --diff-filter=D origin/main...HEAD` is empty.
 - No force-push, rebase of pushed branches, amend, `reset --hard`, or branch/asset deletes.
 - Licensed sources only. Each third-party asset or library goes in `docs/THIRD-PARTY-LICENSES.md`, and model sources go in `docs/ASSET_SOURCES.md`.
-- No teardown/ripped content in the deploy: `deploy.yml` excludes `private/`, `assets-private/` and `*teardown*`, and fails if any slip through. None may be added until Cloudflare Access protects the site (see DEPLOY-CLOUDFLARE.md).
+- `deploy.yml` excludes `private/`, `assets-private/`, and `*ripped*` (and fails if those slip through). Teardown study files are allowed on Pages.
 - No sexual/arousal simulation subsystems. Explicit morph/bone names are filtered in Face.
 
 ## Adding things

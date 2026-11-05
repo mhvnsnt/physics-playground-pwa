@@ -34,3 +34,14 @@ Method: `tools/roster/retarget_inject.py` secondary expand (twists, fingers, toe
 ## Constraints honored
 
 No PR merge, no production `--branch main`, no `Qhala_complete` overwrite, no BioMechania, no smutba.se until routed, no HS2/VaM/Koikatsu extraction.
+
+## Preview (feat alias only, not `--branch main`)
+
+- See latest wrangler deploy output in session; alias `feat-source-first-roster-and.physics-playground-pwa.pages.dev`.
+
+## Preview (feat alias only — not `--branch main`)
+
+- Deployment: https://2b02f09f.physics-playground-pwa.pages.dev
+- Alias: https://feat-source-first-roster-and.physics-playground-pwa.pages.dev
+- menus-v6 tests: **213 passed**
+

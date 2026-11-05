@@ -1,0 +1,37 @@
+{
+  "status": "STAGED-PROPOSED-ONLY",
+  "warning": "Not applied live, not baked, not verified on Kiriko's mesh. Jay preview required before any live use. Derived from area-a-softbody.md research; Blender/Chaos/Obi/XPBD units are NOT interchangeable.",
+  "method": "Closed all-quad manifold belly proxy -> Cloth with pressure -> Surface Deform on body (Falloff 4.000, Strength 1.00). Belly-only patch, poke in the middle, judged from a straight front view AND 3/4 view.",
+  "kiriko_belly": {
+    "quality": 12, "speed": 0.4, "mass_kg": 6,
+    "bending_stiffness": 5, "bending_damping": 5,
+    "internal_compression": 30,
+    "pressure": 1.5, "pressure_scale_kpa": 300, "fluid_density": 150,
+    "escalation_if_volume_loss_measured": "Scale 300 -> 1000 -> 3000 -> 10000, dropping Density to 1 at the top; never set Density 10000 (documented mistake)",
+    "pin": "rim + back plate 1.0, gradient to 0 over 2-3 rings (~3-5 cm), centre 0",
+    "caps": {"dent_cm": "4-6", "overshoot_cm": "<=1", "settle_s": "~1"}
+  },
+  "breast_per_side": {
+    "note": "Separate proxy per side, never crossing centreline",
+    "quality": 12, "mass_kg": "1-2", "tension": "1.6-2", "shear_damping": "30-50",
+    "pressure": 0, "pressure_max": 0.1, "pressure_scale_kpa": 10000, "fluid_density": 1, "shrinking": 0.1,
+    "caps": {"squash_cm": "3-4", "settle_s": "0.8-1"}
+  },
+  "buttock_per_side": {
+    "quality": 12, "speed": 0.7, "mass_kg": "3-4", "tension": "5-8", "compression": "8-12",
+    "internal_compression": 20, "pressure": 0.5, "pressure_scale_kpa": 1000, "fluid_density": "1-5",
+    "caps": {"dent_cm": "3-4", "settle_s": "0.7-1"}
+  },
+  "thigh_per_side": {
+    "note": "Closed sleeve, not an open tube; firmest, smallest excursion",
+    "quality": 10, "mass_kg": "2-3", "tension": "8-12", "compression": "10-15",
+    "internal_compression": "20-30", "pressure": 0, "pressure_scale_kpa": 1000, "fluid_density": 1,
+    "caps": {"dent_cm": "2-3", "settle_s": "0.5-0.8"}
+  },
+  "common": {
+    "proxy": "closed all-quad manifold, no doubles/concave/collinear faces",
+    "surface_deform": {"falloff": 4.0, "strength": 1.0, "fallback_falloff_if_rim_crease": "2-3"},
+    "collider": {"outer_start": 0.003, "inner_start": 0.001, "cloth_collision_distance": 0.001, "self_collision_first_pass": false},
+    "motion": "press ~0.5s, hold, release, settle ~1s with 1-2 small overshoots, no frozen wrinkle"
+  }
+}

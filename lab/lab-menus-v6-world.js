@@ -2482,7 +2482,7 @@
           card.innerHTML = '<b>' + ctl.label + '</b><br>' + ctl.description + (ctl.working ? '' : '<br>Not working yet');
           card.appendChild(btn(ctl.current ? 'Current' : 'Use this camera', 'camera', function () { setCameraMode(ctl.id); renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow); }));
         } else if (ctl.type === 'viewcam') {
-          card.innerHTML = '<b>VIEW camera</b><br>Orbit · Raise/Lower (crane) · Left/Right (truck) · Dolly · part presets';
+          card.innerHTML = '<b>VIEW camera</b> <span style="opacity:.7">Prisma / WWE</span><br>Orbit · Crane ↑↓ · Truck ←→ · Dolly · Full/Bust/Face/Lower · keys WASD QE R 1–4 · pinch / Shift+wheel';
           var grid = el('div', 'v6-viewcam');
           var vc = ensureViewerCam();
           var glass = (vc && vc.glassButtons) ? vc.glassButtons() : [];

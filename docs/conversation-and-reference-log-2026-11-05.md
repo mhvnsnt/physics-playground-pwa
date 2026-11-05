@@ -236,3 +236,11 @@ Jay asked to finish better than Muse’s “20%” paste using existing source. 
 - Pond: `examples/pond/Pond_ual_phone.glb` Idle+Walk.
 - Adri hair still MASTER-OWED (complete blend/rar off-box; CF on SmutBase).
 - No PR merge; UAL on 23 example GLBs wired via FEATURED list + schedules.
+
+## t42u — Allowed sources + ViewerCamera tighten (2026-11-05 ~11:33 America/Chicago)
+
+Jay: professional work from allowed sources only. Skip SmutBase until desktop traffic routing. No HS2/Koikatsu/VaM/Lyra Content rips.
+
+- `docs/allowed-sources-licenses-2026-11-05.md` — origin+license table (three.js MIT, UAL CC0, Generative Agents design, Funnel/Physics-sandbox Jay-owned, meshopt, etc.).
+- `lab/core/viewer-camera.js` tightened: Prisma/WWE/OrbitControls grammar — Shift/MMB/RMB pan, pinch dolly, Shift/Alt+wheel crane/truck, double-click reset, keys 1–4 presets, film labels Crane/Truck/Dolly, softer preset ease.
+- SmutBase/Adrii still blocked pending Jay Route-traffic; not attempted this pass.

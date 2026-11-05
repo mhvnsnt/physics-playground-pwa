@@ -1,15 +1,19 @@
 /**
- * Viewer camera — Prisma 3D / WWE create-a-superstar / model-viewer grammar,
- * rebuilt in our PWA. Patterns only: orbit, crane (raise/lower), truck (side),
- * dolly, part presets. No commercial assets or code.
+ * Viewer camera — rebuilt from Prisma 3D / WWE create-a-superstar / three.js
+ * OrbitControls (MIT) grammar for our PWA. Patterns only: no commercial assets
+ * or proprietary SDK code.
  *
- * Controls:
- *   one-finger / left-drag  → orbit (azimuth + elevation, polar-clamped)
- *   two-finger / right-drag / WASD → pan: X truck, Y crane
- *   wheel / pinch → dolly
- *   glass 48px buttons + Full/Bust/Face/Lower presets move the SAME camera
+ * Film / industry control map (accessible + mouse/touch):
+ *   LMB / 1-finger drag     → orbit (azimuth + elevation, polar-clamped)
+ *   RMB / MMB / Shift+drag / 2-finger drag → pan: X = truck, Y = crane
+ *   Wheel / pinch             → dolly (exponential)
+ *   Shift+wheel               → crane nudge
+ *   Alt+wheel                 → truck nudge
+ *   Double-click              → reset framing on subject
+ *   WASD / QE / R             → crane, truck, orbit, reset
+ *   Glass 48px rail + Full/Bust/Face/Lower presets (same camera, eased)
  *
- * Works for dedicated VIEW/STUDIO and in-world inspect. Character stays subject.
+ * Origin notes: see docs/allowed-sources-licenses-2026-11-05.md
  */
 (function (root, factory) {
   var api = factory();
@@ -20,31 +24,36 @@
 
   var DEG = Math.PI / 180;
   var DEFAULTS = {
-    azimuth: 25 * DEG,
-    elevation: 12 * DEG,
+    azimuth: 28 * DEG,
+    elevation: 10 * DEG,
     distance: 3.6,
-    minElev: -20 * DEG,
-    maxElev: 75 * DEG,
-    minDist: 0.55,
-    maxDist: 12,
+    minElev: -25 * DEG,
+    maxElev: 80 * DEG,
+    minDist: 0.45,
+    maxDist: 14,
     panX: 0,
     panY: 0,
     pivotY: 1.0,
-    ease: 10, // exponential-ish follow rate
-    orbitSens: 0.007,
-    panSens: 0.004,
-    dollySens: 0.0015
+    ease: 12,
+    presetEase: 7,
+    orbitSens: 0.0065,
+    panSens: 0.0038,
+    dollySens: 0.00135
   };
 
-  /* Part presets — move camera framing like our Cycles bust/full/face clips. */
+  /* Part presets — WWE/Prisma "look at body part" by moving camera, not crop. */
   var PART_PRESETS = {
-    full:  { pivotY: 0.95, distance: 3.8, elevation: 8 * DEG, panY: 0, label: 'Full' },
-    bust:  { pivotY: 1.35, distance: 1.55, elevation: 5 * DEG, panY: 0.05, label: 'Bust' },
-    face:  { pivotY: 1.55, distance: 0.85, elevation: 2 * DEG, panY: 0.02, label: 'Face' },
-    lower: { pivotY: 0.55, distance: 2.2, elevation: 10 * DEG, panY: -0.05, label: 'Lower' }
+    full:  { pivotY: 0.95, distance: 3.9, elevation: 8 * DEG, panY: 0, label: 'Full' },
+    bust:  { pivotY: 1.38, distance: 1.5, elevation: 4 * DEG, panY: 0.04, label: 'Bust' },
+    face:  { pivotY: 1.58, distance: 0.78, elevation: 1 * DEG, panY: 0.02, label: 'Face' },
+    lower: { pivotY: 0.52, distance: 2.15, elevation: 12 * DEG, panY: -0.06, label: 'Lower' }
   };
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function dist2(a, b) {
+    var dx = a.x - b.x, dy = a.y - b.y;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
 
   function create(opts) {
     opts = opts || {};
@@ -57,7 +66,7 @@
       minElev: DEFAULTS.minElev, maxElev: DEFAULTS.maxElev,
       minDist: DEFAULTS.minDist, maxDist: DEFAULTS.maxDist,
       ease: opts.ease != null ? opts.ease : DEFAULTS.ease,
-      // smoothed (displayed) state
+      _easeTarget: opts.ease != null ? opts.ease : DEFAULTS.ease,
       _az: null, _el: null, _dist: null, _px: null, _py: null, _pyivot: null
     };
     s._az = s.azimuth; s._el = s.elevation; s._dist = s.distance;
@@ -66,7 +75,7 @@
     function setSubject(pos) {
       if (!pos) return;
       s.pivot.x = pos.x || 0;
-      s.pivot.y = pos.y != null ? pos.y : s.pivot.y;
+      if (pos.y != null) s.pivot.y = pos.y;
       s.pivot.z = pos.z || 0;
     }
 
@@ -78,49 +87,59 @@
       s.elevation = p.elevation;
       s.panY = p.panY;
       s.panX = 0;
+      /* Softer ease into presets (WWE photo-style settle). */
+      s._easeTarget = DEFAULTS.presetEase;
       return { ok: true, preset: id, label: p.label };
     }
 
     function orbit(dx, dy) {
       s.azimuth -= dx * DEFAULTS.orbitSens;
       s.elevation = clamp(s.elevation + dy * DEFAULTS.orbitSens, s.minElev, s.maxElev);
+      s._easeTarget = DEFAULTS.ease;
     }
 
     function pan(dx, dy) {
-      /* Screen-right → truck; screen-up → crane (raise). */
-      s.panX += dx * DEFAULTS.panSens * s.distance;
-      s.panY += -dy * DEFAULTS.panSens * s.distance;
-      s.panY = clamp(s.panY, -2.5, 3.5);
-      s.panX = clamp(s.panX, -3.5, 3.5);
+      /* Screen-right → truck; screen-up → crane (raise camera / target). */
+      var scale = DEFAULTS.panSens * Math.max(0.6, s.distance);
+      s.panX += dx * scale;
+      s.panY += -dy * scale;
+      s.panY = clamp(s.panY, -2.8, 3.8);
+      s.panX = clamp(s.panX, -4.0, 4.0);
+      s._easeTarget = DEFAULTS.ease;
     }
 
     function dolly(delta) {
       s.distance = clamp(s.distance * Math.exp(delta * DEFAULTS.dollySens * 80), s.minDist, s.maxDist);
+      s._easeTarget = DEFAULTS.ease;
     }
 
     function nudge(action) {
-      var stepOrbit = 12 * DEG, stepPan = 0.18, stepDolly = 0.18;
+      var stepOrbit = 10 * DEG, stepPan = 0.16, stepDolly = 0.16;
       switch (action) {
         case 'orbitLeft': s.azimuth += stepOrbit; break;
         case 'orbitRight': s.azimuth -= stepOrbit; break;
-        case 'raise': s.panY = clamp(s.panY + stepPan, -2.5, 3.5); break;
-        case 'lower': s.panY = clamp(s.panY - stepPan, -2.5, 3.5); break;
-        case 'left': s.panX = clamp(s.panX - stepPan, -3.5, 3.5); break;
-        case 'right': s.panX = clamp(s.panX + stepPan, -3.5, 3.5); break;
+        case 'raise': s.panY = clamp(s.panY + stepPan, -2.8, 3.8); break;
+        case 'lower': s.panY = clamp(s.panY - stepPan, -2.8, 3.8); break;
+        case 'left': s.panX = clamp(s.panX - stepPan, -4.0, 4.0); break;
+        case 'right': s.panX = clamp(s.panX + stepPan, -4.0, 4.0); break;
         case 'closer': s.distance = clamp(s.distance - stepDolly, s.minDist, s.maxDist); break;
         case 'further': s.distance = clamp(s.distance + stepDolly, s.minDist, s.maxDist); break;
         case 'reset':
           s.azimuth = DEFAULTS.azimuth; s.elevation = DEFAULTS.elevation;
           s.distance = DEFAULTS.distance; s.panX = 0; s.panY = 0;
           s.pivot.y = DEFAULTS.pivotY;
+          s._easeTarget = DEFAULTS.presetEase;
           break;
         default: return { ok: false, reason: 'unknown-nudge' };
       }
+      if (action !== 'reset') s._easeTarget = DEFAULTS.ease;
       return { ok: true, action: action };
     }
 
     function step(dt) {
       dt = dt == null ? 1 / 60 : dt;
+      /* Blend ease rate toward target so presets settle softer. */
+      s.ease += (s._easeTarget - s.ease) * Math.min(1, dt * 4);
       var k = 1 - Math.exp(-s.ease * dt);
       s._az += (s.azimuth - s._az) * k;
       s._el += (s.elevation - s._el) * k;
@@ -161,16 +180,29 @@
       return pose;
     }
 
-    /** Bind pointer/wheel/keys on an element. Returns dispose(). */
     function bindInput(el, opts2) {
       opts2 = opts2 || {};
       var dragging = false, mode = null, last = null, pointers = {};
+      var pinch0 = null, lastTap = 0;
+
       function onDown(e) {
-        if (e.pointerType === 'mouse' && e.button === 2) mode = 'pan';
+        var now = Date.now();
+        if (e.pointerType === 'mouse' && e.button === 0 && now - lastTap < 320) {
+          nudge('reset');
+          lastTap = 0;
+          if (opts2.preventDefault !== false) e.preventDefault();
+          return;
+        }
+        if (e.pointerType === 'mouse' && e.button === 0) lastTap = now;
+        else lastTap = 0;
+
+        if (e.pointerType === 'mouse' && (e.button === 2 || e.button === 1)) mode = 'pan';
+        else if (e.shiftKey) mode = 'pan';
         else if (e.pointerType === 'mouse' && e.button === 0) mode = 'orbit';
         else mode = 'orbit';
         pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
         dragging = true; last = { x: e.clientX, y: e.clientY };
+        pinch0 = null;
         try { el.setPointerCapture(e.pointerId); } catch (err) {}
         if (opts2.preventDefault !== false) e.preventDefault();
       }
@@ -181,7 +213,18 @@
         if (ids.length >= 2) {
           var a = pointers[ids[0]], b = pointers[ids[1]];
           var mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-          if (last) pan(mid.x - last.x, mid.y - last.y);
+          var d = dist2(a, b);
+          if (pinch0 == null) pinch0 = { d: d, mid: mid };
+          else {
+            /* Two-finger: pan on mid move, dolly on pinch distance (Prisma mobile). */
+            pan(mid.x - pinch0.mid.x, mid.y - pinch0.mid.y);
+            var ratio = pinch0.d > 1 ? d / pinch0.d : 1;
+            if (Math.abs(ratio - 1) > 0.01) {
+              s.distance = clamp(s.distance / ratio, s.minDist, s.maxDist);
+              s._easeTarget = DEFAULTS.ease;
+            }
+            pinch0 = { d: d, mid: mid };
+          }
           last = mid;
         } else if (last) {
           var dx = e.clientX - last.x, dy = e.clientY - last.y;
@@ -192,14 +235,25 @@
       }
       function onUp(e) {
         delete pointers[e.pointerId];
-        if (!Object.keys(pointers).length) { dragging = false; mode = null; last = null; }
-        else last = null;
+        if (!Object.keys(pointers).length) {
+          dragging = false; mode = null; last = null; pinch0 = null;
+        } else {
+          last = null; pinch0 = null;
+        }
       }
       function onWheel(e) {
-        dolly(e.deltaY);
+        if (e.shiftKey) {
+          /* Crane with Shift+wheel — photo-mode vertical. */
+          pan(0, e.deltaY * 0.35);
+        } else if (e.altKey) {
+          pan(e.deltaY * 0.35, 0);
+        } else {
+          dolly(e.deltaY);
+        }
         e.preventDefault();
       }
       function onKey(e) {
+        if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
         var k = e.key.toLowerCase();
         if (k === 'w') nudge('raise');
         else if (k === 's') nudge('lower');
@@ -208,6 +262,12 @@
         else if (k === 'q') nudge('orbitLeft');
         else if (k === 'e') nudge('orbitRight');
         else if (k === 'r') nudge('reset');
+        else if (k === '=' || k === '+') nudge('closer');
+        else if (k === '-' || k === '_') nudge('further');
+        else if (k === '1') applyPreset('full');
+        else if (k === '2') applyPreset('bust');
+        else if (k === '3') applyPreset('face');
+        else if (k === '4') applyPreset('lower');
         else return;
         e.preventDefault();
       }
@@ -217,7 +277,7 @@
       el.addEventListener('pointercancel', onUp);
       el.addEventListener('wheel', onWheel, { passive: false });
       window.addEventListener('keydown', onKey);
-      el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      el.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
       return function dispose() {
         el.removeEventListener('pointerdown', onDown);
         el.removeEventListener('pointermove', onMove);
@@ -228,17 +288,16 @@
       };
     }
 
-    /** Glass rail button descriptors (48px targets). */
     function glassButtons() {
       return [
         { id: 'orbitLeft', label: 'Orbit L', action: 'orbitLeft' },
         { id: 'orbitRight', label: 'Orbit R', action: 'orbitRight' },
-        { id: 'raise', label: 'Raise', action: 'raise' },
-        { id: 'lower', label: 'Lower', action: 'lower' },
-        { id: 'left', label: 'Left', action: 'left' },
-        { id: 'right', label: 'Right', action: 'right' },
-        { id: 'closer', label: 'Closer', action: 'closer' },
-        { id: 'further', label: 'Further', action: 'further' },
+        { id: 'raise', label: 'Crane ↑', action: 'raise' },
+        { id: 'lower', label: 'Crane ↓', action: 'lower' },
+        { id: 'left', label: 'Truck ←', action: 'left' },
+        { id: 'right', label: 'Truck →', action: 'right' },
+        { id: 'closer', label: 'Dolly in', action: 'closer' },
+        { id: 'further', label: 'Dolly out', action: 'further' },
         { id: 'reset', label: 'Reset', action: 'reset' }
       ];
     }
@@ -264,11 +323,11 @@
     create: create,
     PART_PRESETS: PART_PRESETS,
     DEFAULTS: DEFAULTS,
-    /* Research pull-sources (patterns only, 2026-11-05): */
     RESEARCH: {
-      prisma3d: 'Prisma 3D mobile viewer — orbit/pan/dolly around a subject, part framing by moving camera not cropping renders',
-      wwe: 'WWE create-a-superstar / model viewer / photo-style cameras — raise/lower crane, truck, orbit around wrestler, accessible presets',
-      also: ['HS2 Studio camera', 'VaM scene view', 'inZOI photo', 'Spider-Man/Ghost of Tsushima photo mode', 'Sims live camera', 'Bethesda free-cam', 'GTA director', 'VRChat inspect', 'three.js OrbitControls MIT']
+      prisma3d: 'Prisma 3D — subject-centric orbit/pan/dolly; part framing by camera move; pinch zoom on mobile',
+      wwe: 'WWE create-a-superstar / model viewer — crane raise/lower, truck, orbit, accessible photo presets',
+      threeOrbit: 'three.js OrbitControls (MIT) — LMB rotate, RMB/MMB pan, wheel dolly; we rebuild the grammar, do not vendor their class verbatim',
+      also: ['inZOI photo', 'Spider-Man/Ghost photo mode', 'Sims live cam', 'Bethesda free-cam', 'GTA director', 'VRChat inspect', 'Blender view navigation (MMB orbit, Shift+MMB pan)']
     }
   };
 });

@@ -70,15 +70,21 @@
     // NOTE: matter/hammer/marked stay in boot on purpose — app.js exits
     // early if Matter is missing, so deferring them would break tab switching.
     'demos': ['vendor/zzfx/ZzFX.js', 'vendor/lil-gui/lil-gui.umd.min.js'],
-    'lab-menus': ['lab/lab-menus-v5-world.js', 'lab/lab-menus-v6-world.js'],
+    'lab-menus': ['lab/core/jiggle-engine.js', 'lab/core/xpbd.js', 'lab/lab-living-mind.js', 'lab/lab-body-loop.js', 'lab/lab-tissue-lattice.js', 'lab/lab-drive-loop.js', 'lab/core/viewer-camera.js', 'lab/lab-menus-v5-world.js', 'lab/lab-menus-v6-world.js'],
     'menus-legacy': ['lab/lab-menus-v3.js', 'lab/lab-menus-v3-scaling.js',
       'lab/lab-menus-v4-world.js', 'lab/lab-menus-v4-life.js'],
-    'physics': ['lab/core/xpbd.js', 'lab/core/moveset.js', 'lab/lab-jiggle.js',
+    'physics': ['lab/core/xpbd.js', 'lab/core/moveset.js', 'lab/core/humanoid.js',
+      'lab/core/jiggle-engine.js', /* 'lab/core/studio-card.js' HELD 2026-11-05 —
+         branch-only file, Adult Studio card module; restore with #49 decision */
+      'lab/lab-jiggle.js',
       'lab/lab-softbody.js', 'lab/lab-fluid.js', 'lab/lab-ragdoll.js',
       'lab/lab-rapier-bridge.js', 'lab/core/rapier-loader.js', 'lab/lab-morph.js',
       'lab/lab-inspect.js', 'lab/lab-rig.js', 'lab/lab-moveset.js',
       'lab/lab-fight.js', 'lab/core/fight-ai.js', 'lab/lab-exertion.js',
       'lab/lab-bulge.js', 'lab/lab-biomech.js'],
+    /* HELD 2026-11-05 (PR #49 decision): 'studio': ['lab/lab-adult-studio.js'] —
+       Adult Studio loads Madelyn with breathing-only life, which the source-first
+       pin forbids. Restore this line only after Jay decides #49. */
     'face': ['lab/core/face.js', 'lab/core/face-landmarker.js',
       'lab/lab-face.js', 'lab/lab-faceparams.js', 'lab/lab-mocap.js'],
     'anatomy': ['lab/lab-anatomy.js', 'lab/lab-anatomy-layers.js'],
@@ -140,7 +146,7 @@
        * Lab picker was built once at boot, before any lab registered, and
        * was never rebuilt. Rebuild it once the groups finish loading, so
        * Lab buttons actually appear. A script load alone is not proof. */
-      Promise.all([loadGroup('lab-menus'), loadGroup('physics')]).then(function () {
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics')]) /* studio group HELD, see above */.then(function () {
         refreshLabPicker();
       });
     }

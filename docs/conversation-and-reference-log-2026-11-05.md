@@ -163,3 +163,46 @@ PRs #48, #49, and #50 are open (not drafts). #50 is based on #49 — merge #49 f
 ## How to use this file
 
 When building a feature, pick the row above for that feature and rebuild the system in our code, using in-repo files first. If a commercial game is named, measure menus, layout, timing, and player feel — then write original Physique Lab code. Never drop their characters, logos, dialogue, art, meshes, or animation files into the repo.
+
+---
+
+## Muse, 2026-11-05 ~08:51 America/Chicago — said vs landed
+
+Muse said they would read this branch’s handoff (measured roster, source-first method, Blender and Unreal lanes), then push every staged package in order: island, lust, the god-mode design, the sent-URLs list, the owed list, and the Grokbot reconciliation, each verified after it lands. Nothing would be merged: PRs #48, #49, and #50 stay open, and the #50 question about patched files stays open.
+
+Muse also said two docs were written and staged: a games-like-this map (later “34 games and 32 tools”) and a four-day work log that lists “32 decisions still open.”
+
+### What is actually on `main` as of this note
+
+Verified by reading `origin/main` (not claimed from chat):
+
+| Commit | What landed | Kind |
+|---|---|---|
+| `d2700b0` | `docs/island-game-direction.md` — island game direction v0.1 | Docs only, text only |
+| `7164796` | `docs/nsfw-games-research/catalog.md` + `catalog.json` — 127-item NSFW games research catalog | Docs only, text only |
+
+Not found on `origin/main` or on `feat/source-first-roster-and-dcc` at the time of this note:
+
+- The 34-game / 32-tool “games like this” systems map Muse described (the Top 5 + forgotten-candidates write-up)
+- The four-day work log with “32 decisions still open”
+- Lust research package
+- God-mode design package (as its own landing)
+- Sent-URLs list landing
+- A separate “Grokbot reconciliation” package
+
+`docs/MASTER-OWED.md` lists **25** `decision-*` items that need Jay, not 32. Do not silently rename that count. The owed list on this branch is `c39352e` (`docs/MASTER-OWED.md`).
+
+Our PRs were not merged.
+
+### Muse’s Top 5 and forgotten names (recorded here, rebuilt in `docs/games-we-pull-from-2026-11-05.md`)
+
+1. Stanford Generative Agents / AI Town — open-code memory and planning.
+2. Stardew Valley — time-keyed schedule tables.
+3. Tomodachi Life: Living the Dream — invisible god, pick up/drop, daily digest.
+4. GTA 5 — hold-button swap wheel, flying camera, off-screen life.
+5. Townsmen VR + Black & White — god hand (grab, throw, tickle, shrink to eye level).
+
+First-person physics grammar: Half-Life: Alyx gravity gloves + Boneworks weight + Garry's Mod physics gun + Blade & Sorcery. Tap / drag / flick / hold.
+
+Forgotten candidates Muse named (unconfirmed which one Jay meant): Second Life, VRChat, inZOI, Black & White, AI Town.
+

@@ -96,6 +96,18 @@ The 127-item catalog on `main` (`docs/nsfw-games-research/catalog.md`) is the lo
 | Maker sliders + Adult Studio | Wired — PR #48; GNM+MPFB as a real creator pipeline still a documented path |
 | Jolt / Verlet jiggle / XPBD | Wired (living pass) — poke/jiggle + god-hand grab/drop/throw/tickle/freeze on existing path; no new physics engine. Gravity-glove polish still optional. |
 | Stardew-style per-model schedule tables | Not wired |
-| AI Town memory/planning | Not wired (tools named, no engine in the PWA yet) |
+| AI Town memory/planning | Wired (our rebuild) — lab-living-mind.js + v6 ensureMind |
 | Tomodachi pick-up/drop + daily digest | Not wired |
 | Black & White / Townsmen god hand | Not wired |
+
+## UX + town + reactions + needs (landed 2026-11-05 America/Chicago)
+
+| System | Source pattern (rebuild, never copy) | Wired |
+| People left-rail portrait cards | Fortnite/Genshin/Sims/Tomodachi/Persona UI density | Yes — `lab-menus-v6-world.js` |
+| Full-town lots + homes | Minecraft/Sims/GTA scale; Skyrim packages | Yes — WORLD_LOTS / TOWN / PERSON_HOMES |
+| Personalities + friendships | Sims traits + Bethesda disposition + RDR2 bonds | Yes — PERSON_TRAITS / relatePair / stageFor |
+| Living reactions | House Party walk-up; HS2/Koikatsu prefs; HuniePop meters | Yes — interactWith / PERSON_PREFS / REACTION_IDS |
+| Consent + Stop on adult beats | Existing v4-life | Yes — adultSetConsent / adultStop on top |
+| Parallel needs (no death) | Tomodachi/AC/Bethesda/GTA ambient; player optional | Yes — tickNeedsAutonomy / playerNeedAction |
+| Neural minds + dark spiral | Stanford Generative Agents + Project Sid PIANO (patterns) | Yes — lab-living-mind.js / ensureMind |
+

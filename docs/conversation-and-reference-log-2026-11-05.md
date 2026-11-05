@@ -221,3 +221,8 @@ Landed this pass:
 
 Not done / next: wire schedule clip names to real animation clips when assets exist; richer digest from more life events; optional fetch of schedules JSON over embedded defaults; do not merge #48/#49/#50; do not overwrite Qhala_complete.glb.
 
+## t25 neural minds + dark spiral (2026-11-05 America/Chicago)
+- Stanford Generative Agents memory/retrieve/reflect/plan rebuilt in `lab/lab-living-mind.js` (deterministic scorer, no LLM required).
+- PIANO parallel modules pattern from Project Sid / Altera.
+- Dark spiral states (withdrawn→broken-down); player optional rescue; never babysit-or-die.
+- Landed with UX/town/react/needs on feat/source-first-roster-and-dcc.

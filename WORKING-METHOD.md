@@ -36,3 +36,8 @@ Qhala, Adri, Kiriko, and every other collected character use this same path. One
 ## 6. Proof
 
 Show the model moving in the real lab/game — picture or video of the actual screen — not a paragraph about a guard or a plan. Say plainly what the original file has versus what a derived copy dropped.
+
+## Live World player-facing rule (2026-11-05)
+
+Nothing player-facing in Live World v6 looks like a fullscreen text log. People = left-rail portrait cards. Digest = small newspaper card. Reactions/moods = body + compact chips. Needs = autonomy, not a Sims babysitting death loop.
+

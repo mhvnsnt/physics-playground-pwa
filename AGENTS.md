@@ -62,7 +62,17 @@ Muse's T-pose guard, "not playable" labels, fallback-to-another-character, and a
 ## Jay's professional standard + visual-first rule (2026-11-04, logged at his order — do not make him repeat this)
 
 - **Work like a real developer and a real producer.** Professional standard, good direction, exactly what Jay asks for — or better. Never below what he asked, never a lazy version of it. If a better way exists that still does what he asked, do that and show him why it's better.
-- **Visual learner, hands-on.** Jay learns by seeing and touching, not by reading walls of text. Every pass brings as much visual/video/picture proof as talk: a clip, a render, a screenshot, a playable step — not a report alone. Keep chat replies tight; detail goes in the work and the visuals, not in long text dumps.
+- 
+## Live World UX — never a fullscreen text dump (pinned 2026-11-05)
+
+- People, digest, bonds, moods, and reactions are **cards + live body**, not a terminal log.
+- People list lives **inside the left glass rail** (≤320px, same column as the v6 window). Never a second fat column that eats the majority viewport.
+- Status / digest grammar: if the activity already names the place ("at the cafe"), do **not** append "at Cafe".
+- Portraits come from real model pixels under `content/menu-portraits/`, not emoji placeholders.
+- Reaction + mood chips are short labels on the person card ("surprised, into it", "headed to the cafe"). No psychology wall of log lines.
+- Needs are parallel-lives numbers (they act on themselves). Never a caretaking death-timer HUD. Low needs change mood/reactions; they do not kill or soft-lock.
+
+**Visual learner, hands-on.** Jay learns by seeing and touching, not by reading walls of text. Every pass brings as much visual/video/picture proof as talk: a clip, a render, a screenshot, a playable step — not a report alone. Keep chat replies tight; detail goes in the work and the visuals, not in long text dumps.
 - **Too much text on screen is a fault, in the game AND in chat.** Game screens: no stub labels, no frame counters, no developer readouts, no stacked panels, no empty cards. Chat: short, plain, visual-first. Jay likes detail — detail means visible proof and clear choices, not more paragraphs.
 - **Suggestions every pass, with examples.** Every turn, bring suggestions from the games and software that handle that mechanic/system best: name the game/software, show how it does it (example image, timing, layout, flow), and say how we will do it in our own code. Per system, best-in-class reference, recorded with the pattern used — never a generic redesign, never copied files/art/code/dialogue.
 - **Dark-glass theme, user-friendly.** The dark glass look is right and stays; usability comes from the top-acclaimed reference for each system. World-first menus, live character visible, game always visible behind small glass windows.

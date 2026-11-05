@@ -18,13 +18,19 @@
   // Lots from the live v6 WORLD_LOTS (same ids/coords, so the
   // staged world cannot drift from the served one).
   const LOTS = [
-    { id: 'town-square', name: 'Town Square', x: 0, z: 0, kind: 'plaza' },
-    { id: 'house-1', name: 'House 1', x: -8, z: -5, kind: 'house', interior: 'Bed, table, 2 chairs, lamp' },
-    { id: 'cafe', name: 'Cafe', x: 8, z: -5, kind: 'cafe', interior: 'Counter, 3 tables, chairs' },
-    { id: 'park', name: 'Park', x: -8, z: 6, kind: 'park' },
-    { id: 'beach', name: 'Sandy Beach', x: 9, z: 7, kind: 'beach' },
-    { id: 'ring', name: 'Boxing Ring', x: 0, z: -10, kind: 'ring' },
-    { id: 'stage', name: 'Concert Stage', x: 0, z: 10, kind: 'stage' },
+    /* Keep ids/coords aligned with lab-menus-v6-world WORLD_LOTS (full-town). */
+    { id: 'town-square', name: 'Town Square', x: 0, z: 0, kind: 'plaza', district: 'downtown' },
+    { id: 'cafe', name: 'Cafe', x: 48, z: -36, kind: 'cafe', district: 'downtown', interior: 'Counter, 3 tables, chairs' },
+    { id: 'stage', name: 'Concert Stage', x: 0, z: 72, kind: 'stage', district: 'downtown' },
+    { id: 'house-1', name: 'House 1', x: -160, z: -40, kind: 'house', district: 'residential', interior: 'Bed, table, 2 chairs, lamp' },
+    { id: 'house-2', name: 'House 2', x: -200, z: -8, kind: 'house', district: 'residential', interior: 'Bed, couch, desk' },
+    { id: 'house-3', name: 'House 3', x: -176, z: 48, kind: 'house', district: 'residential', interior: 'Bed, kitchenette' },
+    { id: 'house-4', name: 'House 4', x: -224, z: -64, kind: 'house', district: 'residential', interior: 'Bed, bookshelf' },
+    { id: 'house-5', name: 'House 5', x: -140, z: 24, kind: 'house', district: 'residential', interior: 'Bed, plant' },
+    { id: 'house-6', name: 'House 6', x: -192, z: 80, kind: 'house', district: 'residential', interior: 'Bed, mirror' },
+    { id: 'park', name: 'Park', x: 140, z: 96, kind: 'park', district: 'recreation' },
+    { id: 'beach', name: 'Sandy Beach', x: 220, z: 40, kind: 'beach', district: 'recreation' },
+    { id: 'ring', name: 'Boxing Ring', x: 96, z: -140, kind: 'ring', district: 'recreation' }
   ];
   // Smart-Object slots: claimed by one NPC at a time, released after.
   // dwellActivity is what the NPC does while dwelling on that lot.
@@ -56,9 +62,9 @@
   // kind decides the action; the caller performs the world effect.
   function createInteractables() {
     const items = [
-      { id: 'cafe-counter-use', lot: 'cafe', kind: 'use', prompt: 'Rest at the counter', radius: 1.5, x: 8, z: -5 },
-      { id: 'house-bed-use', lot: 'house-1', kind: 'use', prompt: 'Lie down', radius: 1.5, x: -8, z: -5 },
-      { id: 'park-bench-use', lot: 'park', kind: 'sit', prompt: 'Sit', radius: 1.5, x: -8, z: 6 },
+      { id: 'cafe-counter-use', lot: 'cafe', kind: 'use', prompt: 'Rest at the counter', radius: 1.5, x: 48, z: -36 },
+      { id: 'house-bed-use', lot: 'house-1', kind: 'use', prompt: 'Lie down', radius: 1.5, x: -160, z: -40 },
+      { id: 'park-bench-use', lot: 'park', kind: 'sit', prompt: 'Sit', radius: 1.5, x: 140, z: 96 },
       { id: 'stage-use', lot: 'stage', kind: 'perform', prompt: 'Perform', radius: 2.0, x: 0, z: 10 },
       { id: 'ring-use', lot: 'ring', kind: 'train', prompt: 'Train', radius: 2.0, x: 0, z: -10 },
     ];

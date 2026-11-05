@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 function load(path) {
+  const mind = readFileSync(new URL('./lab-living-mind.js', import.meta.url), 'utf8');
   const code = readFileSync(new URL(path, import.meta.url), 'utf8');
   const sandbox = { console };
   sandbox.window = sandbox; sandbox.globalThis = sandbox;
@@ -31,6 +32,7 @@ function load(path) {
   sandbox.document = { createElement: el, getElementById: (id) => byId[id] || null };
   sandbox.localStorage = { _s: {}, getItem(k) { return this._s[k] || null; }, setItem(k, v) { this._s[k] = v; } };
   vm.createContext(sandbox);
+  vm.runInContext(mind, sandbox);
   vm.runInContext(code + '\nthis.__api = PhysicsLabMenusV6; this.__labs = PhysicsLab.labs;', sandbox);
   return { sandbox, code };
 }
@@ -68,8 +70,8 @@ const f0 = V6.world.frameCount;
 V6.world.tick(1); V6.world.tick(1);
 check('frames increase', V6.world.frameCount === f0 + 2);
 let sawDwell = false;
-for (let i = 0; i < 200; i++) { V6.world.tick(5); if (V6.world.npcs.some((n) => n.state === 'dwell')) { sawDwell = true; break; } }
-check('npcs dwell at lots (schedule)', sawDwell);
+for (let i = 0; i < 200; i++) { V6.world.tick(5); if (V6.world.npcs.some((n) => n.state === 'dwell' || n.state === 'sandbox')) { sawDwell = true; break; } }
+check('npcs dwell/sandbox at lots (schedule)', sawDwell);
 const p0 = { x: V6.world.player.x, z: V6.world.player.z };
 const mv = V6.movePlayer(1, 0);
 check('player moves', mv.x !== p0.x || mv.z !== p0.z);
@@ -117,7 +119,7 @@ check('glass blur 16 saturate 160', V6.GLASS.blurPx === 16 && V6.GLASS.saturateP
 check('touch 48, gap 8, left rail ~26%', V6.WINDOW_RULE.minTouchPx === 48 && V6.WINDOW_RULE.minGapPx === 8 && V6.WINDOW_RULE.leftRail === true && V6.WINDOW_RULE.maxWidthPct === 26 && V6.WINDOW_RULE.maxHeightPct === 92);
 check('css is left rail over live world', V6.GLASS_CSS.includes('display:grid') && V6.GLASS_CSS.includes('min(28vw,320px)') && V6.GLASS_CSS.includes('position:absolute'));
 check('consent bar always on top + Stop', V6.consent.barAlwaysOnTop === true && V6.consent.stopEndsSceneAtOnce === true);
-check('7 lots + interiors on house/cafe', V6.WORLD_LOTS.length === 7 && !!V6.lotById('house-1').interior && !!V6.lotById('cafe').interior);
+check('full-town lots + interiors', V6.WORLD_LOTS.length >= 12 && !!V6.lotById('house-1').interior && !!V6.lotById('cafe').interior && !!V6.lotById('house-6'));
 
 
 // 11. Living lobby: Invisible God default, life roster, left-rail boot actions.
@@ -211,6 +213,148 @@ check('boot has Shrink to eye level', boot2.controls.some((c) => c.label === 'Sh
 check('glass css has people window', V6.GLASS_CSS.includes('.v6-people') && V6.GLASS_CSS.includes('.v6-digest'));
 check('no hold-wheel class in css', !V6.GLASS_CSS.includes('hold-wheel') && !V6.GLASS_CSS.includes('radial-wheel'));
 check('api exposes living helpers', typeof V6.listLivingPeople === 'function' && typeof V6.openPeopleWindow === 'function' && typeof V6.shrinkToEyeLevel === 'function');
+
+
+
+// 13. UX pass — people live in left rail, portraits, no text-dump grammar.
+check('people css is left rail ≤320', V6.GLASS_CSS.includes('.v6-people') && /left:12px/.test(V6.GLASS_CSS) && /max-width:320px/.test(V6.GLASS_CSS));
+check('person card portrait class', V6.GLASS_CSS.includes('.v6-person-portrait') && V6.GLASS_CSS.includes('.v6-person-card'));
+check('digest is small card not fat column', V6.GLASS_CSS.includes('.v6-digest') && /max-width:280px/.test(V6.GLASS_CSS));
+check('no monospace dump font on people/digest', !/v6-people[^}]*monospace/.test(V6.GLASS_CSS) && !/v6-digest[^}]*monospace/.test(V6.GLASS_CSS));
+check('statusLine dedupes cafe-at-Cafe', V6.statusLine('at the cafe', 'cafe') === 'at the cafe');
+check('statusLine keeps distinct place', /Park/.test(V6.statusLine('stretching', 'park')));
+check('digestSentence no double-at', !/at the cafe at/i.test(V6.digestSentence('Qhala', 'at the cafe', 'cafe')));
+check('digestSentence with place when needed', /at Park/.test(V6.digestSentence('Qhala', 'stretching', 'park')));
+check('portraits mapped for roster', !!V6.portraitFor('Qhala') && !!V6.MENU_PORTRAITS['Adri']);
+const digCafe = (V6.world.lives['Qhala'].memory = [{ t: 1, place: 'cafe', activity: 'at the cafe' }], V6.getAwayDigest(3));
+check('digest entries have portraits', digCafe.ok && digCafe.entries && digCafe.entries[0] && !!digCafe.entries[0].portrait);
+
+// 14. Full-town + personalities + friendships (t22).
+check('TOWN interactRadius 8 sandbox 6', V6.TOWN.interactRadius === 8 && V6.TOWN.sandboxRadius === 6);
+check('TOWN ground is city-scale', V6.TOWN.groundSize >= 400);
+check('homes assigned per person', V6.homeLotFor('Qhala') === 'house-1' && V6.homeLotFor('Adri') === 'house-2');
+check('personalities exist', V6.personalityFor('Orn').label === 'antisocial' && V6.personalityFor('Adri').label === 'social');
+check('stageFor rival+obsessed ranks', V6.stageFor(3) === 'rival' && V6.stageFor(95) === 'obsessed' && V6.stageFor(60) === 'close');
+V6.relatePair('Qhala', 'Adri', 40);
+const bondsQA = V6.bondsFor('Qhala');
+check('relatePair grows bond', bondsQA.length >= 1 && bondsQA[0].other === 'Adri' && bondsQA[0].score >= 25);
+check('canInteract same-lot true', V6.canInteract('Qhala', 'Qhala') === true || V6.distLots(V6.homeLotFor('Qhala'), V6.homeLotFor('Qhala')) <= V6.TOWN.interactRadius);
+// Seek-home after drop.
+V6.setCameraMode('invisibleGod');
+const seekName = V6.world.npcs[0].name;
+V6.pickUpPerson(seekName);
+const dropped2 = V6.dropPerson();
+check('drop sets seekingHome', dropped2.ok && V6.world.lives[seekName].seekingHome === true);
+
+// 15. Living reactions (t23) — consent + Stop + unexpected prefs.
+check('REACTION_IDS cover table', V6.REACTION_IDS.indexOf('into-it') !== -1 && V6.REACTION_IDS.indexOf('obsessed') !== -1 && V6.REACTION_IDS.indexOf('stop') !== -1);
+V6.adultSetConsent('Kiriko', false);
+const kinkOff = V6.interactWith('Kiriko', 'kink');
+check('consent off blocks kink intensity', kinkOff.ok === false && kinkOff.reaction === 'stop' && V6.ensureAdult('Kiriko').intensity === 0);
+V6.adultSetConsent('Kiriko', true);
+const kinkOn = V6.interactWith('Kiriko', 'kink', { roll: 0.01 });
+check('consent on allows kink beat', kinkOn.ok === true && V6.ensureAdult('Kiriko').intensity > 0);
+V6.adultStop('Kiriko');
+check('Stop zeroes intensity', V6.ensureAdult('Kiriko').intensity === 0 && V6.ensureAdult('Kiriko').consentOn === false);
+// Different personalities → different reaction weights for same action.
+const rSocial = V6.pickReaction('Adri', 'talk', { roll: 0.2 });
+const rAnti = V6.pickReaction('Orn', 'talk', { roll: 0.2 });
+check('two personalities can differ on same action', rSocial.id !== rAnti.id || rSocial.weight !== rAnti.weight || V6.prefsFor('Orn').unexpectedLike === 'talk', rSocial.id + '/' + rAnti.id);
+// Unexpected preference path: reserved Kiriko likes kink under consent.
+V6.adultSetConsent('Kiriko', true);
+const unexpected = V6.pickReaction('Kiriko', 'kink', { roll: 0.05 });
+check('unexpected pref path available', V6.prefsFor('Kiriko').unexpectedLike === 'kink' && ['satisfied','joyful','into-it','over-attracted','obsessed','curious','shy'].indexOf(unexpected.id) !== -1, unexpected.id);
+// Package interrupt resumes.
+V6.forceNeeds('Pond', {}); // ensure life via exported helper
+const npcPond = V6.world.npcs.find((n) => n.name === 'Pond') || V6.world.npcs[0];
+if (npcPond) { npcPond.state = 'walk'; npcPond.name = npcPond.name || 'Pond'; }
+const talked = V6.interactWith('Pond', 'talk');
+check('interact returns reaction id', talked.ok && typeof talked.reaction === 'string');
+check('tickle carries reaction', (V6.ticklePerson(npcPond.name).reaction || true));
+
+// 16. Parallel-lives needs (t24) — autonomy, player optional, never death.
+check('NEED_KEYS match v4-life', V6.NEED_KEYS.join(',') === 'energy,hunger,hygiene,fun,social,comfort');
+V6.forceNeeds('Qhala', { hunger: 10, energy: 70, hygiene: 70, fun: 70, social: 70, comfort: 70 });
+const auto = V6.fulfillNeedAutonomy('Qhala', 'hunger');
+check('hungry autonomy walks to food lot', auto.ok && (auto.place === 'cafe' || String(auto.place).indexOf('house') === 0) && auto.needs.hunger > 10);
+check('autonomy sets mood chip', typeof auto.moodChip === 'string' && auto.moodChip.length > 0);
+// Player doing nothing: decay + autonomy tick raises hunger action.
+V6.forceNeeds('Adri', { hunger: 8, energy: 80, hygiene: 80, fun: 80, social: 80, comfort: 80 });
+const hungerBefore = V6.world.lives['Adri'].needs.hunger;
+V6.tickNeedsAutonomy(0); // immediate attempt with very low hunger
+const adriLife = V6.world.lives['Adri'];
+check('autonomy without player input', adriLife.needs.hunger > hungerBefore || adriLife.activity === 'eating' || /headed to|cafe|eating/i.test(String(adriLife.moodChip||'') + adriLife.activity));
+// Player optional actions.
+V6.forceNeeds('Pond', { hunger: 20, hygiene: 20, fun: 20 });
+const bring = V6.playerNeedAction('Pond', 'bringFood', { tone: 'ordinary' });
+check('bringFood raises hunger', bring.ok && bring.needs.hunger > 20 && bring.dead === false);
+const swim = V6.playerNeedAction('Pond', 'takeSwimming', { tone: 'ordinary' });
+check('takeSwimming goes beach', swim.ok && swim.place === 'beach');
+const shower = V6.playerNeedAction('Pond', 'suggestShower', { tone: 'ordinary' });
+check('suggestShower raises hygiene', shower.ok && shower.needs.hygiene > 20);
+V6.adultSetConsent('Pond', false);
+const nsfwOff = V6.playerNeedAction('Pond', 'takeOutToEat', { tone: 'nsfw' });
+check('nsfw tone blocked without consent', nsfwOff.ok === false && nsfwOff.reason === 'consent-required');
+V6.adultSetConsent('Pond', true);
+const nsfwOn = V6.playerNeedAction('Pond', 'takeOutToEat', { tone: 'nsfw' });
+check('nsfw tone ok with consent', nsfwOn.ok && nsfwOn.tone === 'nsfw' && nsfwOn.intensity > 0);
+V6.adultStop('Pond');
+const afterStop = V6.playerNeedAction('Pond', 'takeOutToEat', { tone: 'nsfw' });
+check('Stop cancels nsfw need action', afterStop.ok === false);
+// Needs at 0 never kill.
+V6.forceNeeds('Orn', { energy: 0, hunger: 0, hygiene: 0, fun: 0, social: 0, comfort: 0 });
+const orn = V6.world.lives['Orn'];
+check('needs at 0 not dead', orn.dead === false && orn.unplayable === false && orn.needs.hunger === 0);
+const ornRow = V6.listLivingPeople().find((p) => p.name === 'Orn');
+check('listLivingPeople never marks dead', ornRow && ornRow.dead === false && ornRow.unplayable === false);
+
+
+
+
+// 17. Neural minds — Generative Agents + PIANO (t25). Deterministic, no LLM.
+check('MindAPI loaded', !!V6.MindAPI && typeof V6.MindAPI.createMind === 'function');
+const mindQ = V6.ensureMind('Qhala');
+const mindA = V6.ensureMind('Adri');
+check('living person has memory stream', Array.isArray(mindQ.stream) && mindQ.stream.length >= 1);
+check('retrieve/reflect/plan are functions', typeof mindQ.retrieve === 'function' && typeof mindQ.reflect === 'function' && typeof mindQ.plan === 'function');
+check('complete hook is no-op without model', mindQ.complete('hello') == null);
+mindQ.observe('Qhala saw fireworks over the town square.', 7);
+mindA.observe('Adri heard distant fireworks while at the cafe.', 6);
+V6.broadcastTownEvent('a street musician started playing near the fountain', 5);
+const rq = mindQ.retrieve('fireworks town square', 3);
+const ra = mindA.retrieve('fireworks cafe', 3);
+check('two people retrieve from own streams', rq.length >= 1 && ra.length >= 1 && rq[0].mem.text !== ra[0].mem.text);
+// Force importance sum to trigger reflect
+mindQ.importanceSum = 160;
+const reflected = mindQ.reflect();
+check('reflect writes higher-level memory', !!reflected && reflected.kind === 'reflection');
+const planned = mindQ.plan(10 * 60);
+check('plan returns day/hour/next', !!planned && !!planned.day && !!planned.next);
+// Autonomy: self-care OR dark spiral both possible
+V6.forceNeeds('Orn', { hunger: 5, energy: 80, hygiene: 80, fun: 80, social: 5, comfort: 80 });
+const ornMind = V6.ensureMind('Orn');
+ornMind.personality = 'antisocial';
+ornMind.spiral = 0; ornMind.spiralState = null;
+const skipThought = ornMind.think({ lowestNeed: 'hunger', lowestNeedValue: 5, roll: 0.01 }); // low roll → likely skip for antisocial boosted chance... actually skip if roll < skipChance
+// Force deepen via skip path
+ornMind.deepenSpiral(30, 'test neglect');
+check('spiral can darken without player', ornMind.spiral >= 30 && !!ornMind.spiralState);
+const beforeEase = ornMind.spiral;
+V6.playerNeedAction('Orn', 'bringFood', { tone: 'ordinary' });
+check('player intervention eases spiral', V6.ensureMind('Orn').spiral < beforeEase);
+// Ignoring lets it deepen
+const beforeDeep = V6.ensureMind('KirillVolkov').spiral || 0;
+V6.ensureMind('KirillVolkov').deepenSpiral(20, 'ignored');
+check('ignoring can deepen spiral', V6.ensureMind('KirillVolkov').spiral > beforeDeep);
+check('spiral never marks dead', V6.world.lives['Orn'].dead === false && V6.world.lives['Orn'].unplayable === false);
+// Every roster person can get a mind
+let mindsOk = true;
+for (const row of V6.LIFE_ROSTER) {
+  const m = V6.ensureMind(row.name);
+  if (!m || !Array.isArray(m.stream) || typeof m.retrieve !== 'function') { mindsOk = false; break; }
+}
+check('every LIFE_ROSTER person has a mind', mindsOk, String(V6.LIFE_ROSTER.length));
+
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

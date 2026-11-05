@@ -110,15 +110,208 @@
     return '<svg class="v6-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
   }
 
+  /* Full-town spacing (Minecraft/Sims/GTA pattern): districts tens-to-
+   * hundreds of units apart so people travel, meet at a lot, and can
+   * get distance. Pads only — hasFile stays false until a real mesh. */
   var WORLD_LOTS = [
-    { id: 'town-square', name: 'Town Square', x: 0, z: 0, kind: 'plaza' },
-    { id: 'house-1', name: 'House 1', x: -8, z: -5, kind: 'house', interior: 'Bed, table, 2 chairs, lamp' },
-    { id: 'cafe', name: 'Cafe', x: 8, z: -5, kind: 'cafe', interior: 'Counter, 3 tables, chairs' },
-    { id: 'park', name: 'Park', x: -8, z: 6, kind: 'park' },
-    { id: 'beach', name: 'Sandy Beach', x: 9, z: 7, kind: 'beach' },
-    { id: 'ring', name: 'Boxing Ring', x: 0, z: -10, kind: 'ring' },
-    { id: 'stage', name: 'Concert Stage', x: 0, z: 10, kind: 'stage' }
+    { id: 'town-square', name: 'Town Square', x: 0, z: 0, kind: 'plaza', district: 'downtown', hasFile: false },
+    { id: 'cafe', name: 'Cafe', x: 48, z: -36, kind: 'cafe', district: 'downtown', hasFile: false, interior: 'Counter, 3 tables, chairs' },
+    { id: 'stage', name: 'Concert Stage', x: 0, z: 72, kind: 'stage', district: 'downtown', hasFile: false },
+    { id: 'house-1', name: 'House 1', x: -160, z: -40, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, table, 2 chairs, lamp' },
+    { id: 'house-2', name: 'House 2', x: -200, z: -8, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, couch, desk' },
+    { id: 'house-3', name: 'House 3', x: -176, z: 48, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, kitchenette' },
+    { id: 'house-4', name: 'House 4', x: -224, z: -64, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, bookshelf' },
+    { id: 'house-5', name: 'House 5', x: -140, z: 24, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, plant' },
+    { id: 'house-6', name: 'House 6', x: -192, z: 80, kind: 'house', district: 'residential', hasFile: false, interior: 'Bed, mirror' },
+    { id: 'park', name: 'Park', x: 140, z: 96, kind: 'park', district: 'recreation', hasFile: false },
+    { id: 'beach', name: 'Sandy Beach', x: 220, z: 40, kind: 'beach', district: 'recreation', hasFile: false },
+    { id: 'ring', name: 'Boxing Ring', x: 96, z: -140, kind: 'ring', district: 'recreation', hasFile: false }
   ];
+  var TOWN = {
+    interactRadius: 8,
+    sandboxRadius: 6,
+    walkSpeed: 5.5,
+    groundSize: 560,
+    cameraGodY: 220,
+    cameraGodZ: 280,
+    cameraLifeY: 260,
+    bounds: { minX: -280, maxX: 260, minZ: -180, maxZ: 140 }
+  };
+  var PERSONALITY_TRAITS = {
+    social: { seekFriend: 0.85, preferEmpty: 0.1, relateDelta: 3, label: 'social' },
+    friendly: { seekFriend: 0.6, preferEmpty: 0.2, relateDelta: 2, label: 'friendly' },
+    reserved: { seekFriend: 0.25, preferEmpty: 0.55, relateDelta: 1, label: 'reserved' },
+    antisocial: { seekFriend: 0.05, preferEmpty: 0.9, relateDelta: -1, label: 'antisocial' },
+    independent: { seekFriend: 0.35, preferEmpty: 0.45, relateDelta: 1, label: 'independent' }
+  };
+  var PERSON_TRAITS = {
+    'Qhala': 'friendly', 'Adri': 'social', 'Kiriko': 'reserved', 'Pond': 'friendly',
+    'Daldri': 'social', 'Conduit': 'independent', 'Kasumi': 'friendly', 'Chun-li Summer': 'social',
+    'Jessy 2.0': 'friendly', 'Scarlett': 'reserved', 'Megami': 'social', 'Menajerii': 'friendly',
+    'Chatur': 'independent', 'Essi': 'reserved', 'Poppy': 'social', 'Orn': 'antisocial',
+    'BioFemale': 'friendly', 'Succubus': 'social', 'Rahkasa': 'independent', 'MrSmith': 'reserved',
+    'KirillVolkov': 'antisocial', 'Wolf werewolf': 'independent', 'Melanie Hazelton': 'friendly',
+    'Astra': 'social', "Lae'zel": 'reserved', 'Build-A-Bod Female': 'friendly', 'Madelyn': 'social'
+  };
+  var PERSON_HOMES = {
+    'Qhala': 'house-1', 'Adri': 'house-2', 'Kiriko': 'house-3', 'Pond': 'house-4',
+    'Daldri': 'house-5', 'Conduit': 'house-6', 'Kasumi': 'house-1', 'Chun-li Summer': 'house-2',
+    'Jessy 2.0': 'house-3', 'Scarlett': 'house-4', 'Megami': 'house-5', 'Menajerii': 'house-6',
+    'Chatur': 'house-1', 'Essi': 'house-2', 'Poppy': 'house-3', 'Orn': 'house-4',
+    'BioFemale': 'house-5', 'Succubus': 'house-6', 'Rahkasa': 'house-1', 'MrSmith': 'house-2',
+    'KirillVolkov': 'house-3', 'Wolf werewolf': 'house-4', 'Melanie Hazelton': 'house-5',
+    'Astra': 'house-6', "Lae'zel": 'house-1', 'Build-A-Bod Female': 'house-2', 'Madelyn': 'house-3'
+  };
+  var MENU_PORTRAITS = {
+    'Qhala': 'content/menu-portraits/qhala.png',
+    'Adri': 'content/menu-portraits/adri.png',
+    'Kiriko': 'content/menu-portraits/kiriko.png',
+    'Pond': 'content/menu-portraits/pond.png',
+    'Daldri': 'content/menu-portraits/daldri.png',
+    'Conduit': 'content/menu-portraits/conduit.png',
+    'Kasumi': 'content/menu-portraits/kasumi.png',
+    'Chun-li Summer': 'content/menu-portraits/chun-li-summer.png',
+    'Jessy 2.0': 'content/menu-portraits/jessy-2-0.png',
+    'Scarlett': 'content/menu-portraits/scarlett.png',
+    'Megami': 'content/menu-portraits/megami.png',
+    'Menajerii': 'content/menu-portraits/menajerii.png',
+    'Chatur': 'content/menu-portraits/chatur.png',
+    'Essi': 'content/menu-portraits/essi.png',
+    'Poppy': 'content/menu-portraits/poppy.png',
+    'Orn': 'content/menu-portraits/orn.png',
+    'BioFemale': 'content/menu-portraits/biofemale.png',
+    'Succubus': 'content/menu-portraits/succubus.png',
+    'Rahkasa': 'content/menu-portraits/rahkasa.png',
+    'MrSmith': 'content/menu-portraits/mrsmith.png',
+    'KirillVolkov': 'content/menu-portraits/kirillvolkov.png',
+    'Wolf werewolf': 'content/menu-portraits/wolf-werewolf.png',
+    'Melanie Hazelton': 'content/menu-portraits/melanie-hazelton.png',
+    'Astra': 'content/menu-portraits/astra.png',
+    "Lae'zel": 'content/menu-portraits/laezel.png',
+    'Build-A-Bod Female': 'content/menu-portraits/build-a-bod-female.png',
+    'Madelyn': 'content/menu-portraits/madelyn.png'
+  };
+  function portraitFor(name) {
+    return MENU_PORTRAITS[name] || null;
+  }
+  function personalityFor(name) {
+    var key = PERSON_TRAITS[name] || 'friendly';
+    return PERSONALITY_TRAITS[key] || PERSONALITY_TRAITS.friendly;
+  }
+  function homeLotFor(name) {
+    return PERSON_HOMES[name] || 'house-1';
+  }
+  function placeDisplayName(placeId) {
+    var lot = lotById(placeId);
+    return lot ? lot.name : String(placeId || '');
+  }
+  function activityNamesPlace(activity, placeName) {
+    if (!activity || !placeName) return false;
+    var a = String(activity).toLowerCase();
+    var p = String(placeName).toLowerCase().replace(/^the\s+/, '');
+    if (a.indexOf(p) !== -1) return true;
+    var stem = p.replace(/\s+\d+$/, '');
+    if (stem && a.indexOf(stem) !== -1) return true;
+    if (/\bat home\b|\bhome\b/.test(a) && /house|home/.test(p)) return true;
+    return false;
+  }
+  function statusLine(activity, placeId) {
+    var placeName = placeDisplayName(placeId);
+    var act = String(activity || 'hanging out').trim();
+    if (activityNamesPlace(act, placeName)) return act;
+    return act + ' · ' + placeName;
+  }
+  function digestSentence(name, activity, placeId) {
+    var placeName = placeDisplayName(placeId);
+    var act = String(activity || 'hanging out').trim();
+    if (activityNamesPlace(act, placeName)) return name + ' was ' + act + '.';
+    return name + ' was ' + act + ' at ' + placeName + '.';
+  }
+  function stageFor(score) {
+    /* Bethesda-style disposition ranks + adult obsession as a high
+     * consented-bond state. Numbers only — map onto relate() 0–100. */
+    if (score <= 5) return 'rival';
+    if (score >= 92) return 'obsessed';
+    if (score >= 80) return 'partner';
+    if (score >= 55) return 'close';
+    if (score >= 25) return 'friend';
+    return 'stranger';
+  }
+  function bondKey(a, b) {
+    return a < b ? (a + '|' + b) : (b + '|' + a);
+  }
+  function relatePair(a, b, delta) {
+    if (!a || !b || a === b) return null;
+    if (!world.bonds) world.bonds = {};
+    var key = bondKey(a, b);
+    var rel = world.bonds[key] || { score: 0, stage: 'stranger', a: a, b: b };
+    rel.score = clamp(rel.score + delta, 0, 100);
+    rel.stage = stageFor(rel.score);
+    world.bonds[key] = rel;
+    return rel;
+  }
+  function bondsFor(name) {
+    var out = [];
+    if (!world.bonds) return out;
+    Object.keys(world.bonds).forEach(function (k) {
+      var rel = world.bonds[k];
+      if (rel.a === name || rel.b === name) {
+        out.push({ other: rel.a === name ? rel.b : rel.a, score: rel.score, stage: rel.stage });
+      }
+    });
+    out.sort(function (x, y) { return y.score - x.score; });
+    return out;
+  }
+  function bestFriendName(name) {
+    var list = bondsFor(name);
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].stage === 'friend' || list[i].stage === 'close' || list[i].stage === 'partner') return list[i].other;
+    }
+    return null;
+  }
+  function peopleAtLot(lotId, withinRadius) {
+    var lot = lotById(lotId);
+    var r = withinRadius == null ? TOWN.interactRadius : withinRadius;
+    var out = [];
+    for (var i = 0; i < world.npcs.length; i++) {
+      var n = world.npcs[i];
+      var dx = n.x - lot.x, dz = n.z - lot.z;
+      if (Math.sqrt(dx * dx + dz * dz) <= r) out.push(n);
+    }
+    return out;
+  }
+  function canInteract(aName, bName) {
+    var a = findNpcByName(aName), b = findNpcByName(bName);
+    if (!a || !b) return false;
+    var dx = a.x - b.x, dz = a.z - b.z;
+    return Math.sqrt(dx * dx + dz * dz) <= TOWN.interactRadius;
+  }
+  function distLots(aId, bId) {
+    var a = lotById(aId), b = lotById(bId);
+    var dx = a.x - b.x, dz = a.z - b.z;
+    return Math.sqrt(dx * dx + dz * dz);
+  }
+  function chooseSocialDestination(name, fallbackPlace) {
+    var trait = personalityFor(name);
+    var friend = bestFriendName(name);
+    if (friend && Math.random() < trait.seekFriend) {
+      var fl = ensureLife(friend);
+      if (fl && fl.place) return fl.place;
+      var fn = findNpcByName(friend);
+      if (fn && fn.lot) return fn.lot;
+    }
+    if (Math.random() < trait.preferEmpty) {
+      var home = homeLotFor(name);
+      var emptiest = home, best = 1e9;
+      for (var i = 0; i < WORLD_LOTS.length; i++) {
+        var lot = WORLD_LOTS[i];
+        var count = peopleAtLot(lot.id, TOWN.interactRadius).length;
+        if (count < best) { best = count; emptiest = lot.id; }
+      }
+      return emptiest;
+    }
+    return fallbackPlace;
+  }
   function lotById(id) {
     for (var i = 0; i < WORLD_LOTS.length; i++) if (WORLD_LOTS[i].id === id) return WORLD_LOTS[i];
     return WORLD_LOTS[0];
@@ -205,39 +398,67 @@
   function ensureLife(name) {
     if (!world.lives) world.lives = {};
     if (!world.lives[name]) {
+      var home = homeLotFor(name);
       world.lives[name] = {
-        name: name, place: 'town-square', activity: 'idle', clip: null,
-        slotStart: -1, memory: [], y: 0, stumbleLeft: 0, held: false, frozen: false
+        name: name, place: home, activity: 'idle', clip: null,
+        homeLot: home, personality: (PERSON_TRAITS[name] || 'friendly'),
+        slotStart: -1, memory: [], y: 0, stumbleLeft: 0, held: false, frozen: false,
+        seekingHome: false, lastReaction: null, reactionAnim: null, reactionUntil: 0,
+        packageInterrupted: false, resumeLot: null,
+        needs: defaultNeeds(), moodChip: null, dead: false, unplayable: false
       };
+    } else {
+      if (!world.lives[name].homeLot) world.lives[name].homeLot = homeLotFor(name);
+      if (!world.lives[name].personality) world.lives[name].personality = PERSON_TRAITS[name] || 'friendly';
+      if (!world.lives[name].needs) world.lives[name].needs = defaultNeeds();
+      world.lives[name].dead = false;
+      world.lives[name].unplayable = false;
     }
+    try { ensureMind(name); } catch (eMind) {}
     return world.lives[name];
   }
   function remember(name, place, activity) {
     var life = ensureLife(name);
     life.memory.push({ t: Math.floor(world.clockMinutes), place: place, activity: activity });
     while (life.memory.length > MEMORY_CAP) life.memory.shift();
+    try {
+      ensureMind(name).observe(name + ' was ' + activity + (place ? (' at ' + place) : '') + '.', 3);
+    } catch (eR) {}
   }
   function applyScheduleSlot(name, slot, opts) {
     if (!slot) return null;
     var life = ensureLife(name);
-    var changed = (life.slotStart !== (slot.startMin | 0)) || life.place !== slot.place || life.activity !== slot.activity;
+    var placeId = slot.place;
+    if (placeId === 'house-1' || placeId === 'home') placeId = life.homeLot || homeLotFor(name);
+    if (!(opts && opts.skipSocial)) {
+      var traitS = personalityFor(name);
+      /* Ambient Rockstar/Sims choice: sometimes seek a friend or empty lot. */
+      if (Math.random() < Math.max(traitS.seekFriend, traitS.preferEmpty) * 0.55) {
+        var socialPick = chooseSocialDestination(name, placeId);
+        if (socialPick) placeId = socialPick;
+      }
+    }
+    var changed = (life.slotStart !== (slot.startMin | 0)) || life.place !== placeId || life.activity !== slot.activity;
     if (changed) {
-      if (life.slotStart >= 0 || life.activity !== 'idle') remember(name, slot.place, slot.activity);
-      life.place = slot.place;
+      if (life.slotStart >= 0 || life.activity !== 'idle') remember(name, placeId, slot.activity);
+      life.place = placeId;
       life.activity = slot.activity;
       life.clip = slot.clip || null;
       life.slotStart = slot.startMin | 0;
+      life.seekingHome = false;
       if (!(opts && opts.skipMove)) {
-        var lot = lotById(slot.place);
-        /* Drive matching capsule NPC toward the scheduled lot. */
+        var lot = lotById(placeId);
+        var sand = TOWN.sandboxRadius * 0.4;
+        var tx = lot.x + (Math.random() * 2 - 1) * sand;
+        var tz = lot.z + (Math.random() * 2 - 1) * sand;
         for (var i = 0; i < world.npcs.length; i++) {
           if (world.npcs[i].name === name && !world.npcs[i].held) {
             world.npcs[i].targetLot = lot.id;
-            world.npcs[i].targetX = lot.x;
-            world.npcs[i].targetZ = lot.z;
+            world.npcs[i].targetX = tx;
+            world.npcs[i].targetZ = tz;
             world.npcs[i].activity = slot.activity;
-            world.npcs[i].place = slot.place;
-            if (world.npcs[i].state === 'dwell') {
+            world.npcs[i].place = placeId;
+            if (world.npcs[i].state === 'dwell' || world.npcs[i].state === 'sandbox') {
               world.npcs[i].state = 'walk';
             }
           }
@@ -284,12 +505,28 @@
       }
       var npc = null;
       for (var i = 0; i < world.npcs.length; i++) if (world.npcs[i].name === name) npc = world.npcs[i];
+      var friend = bestFriendName(name);
+      var bonds = bondsFor(name);
       out.push({
         name: name,
         place: life.place,
         activity: life.activity,
+        status: statusLine(life.activity, life.place),
         clip: life.clip,
         source: source,
+        portrait: portraitFor(name),
+        homeLot: life.homeLot || homeLotFor(name),
+        personality: life.personality || (PERSON_TRAITS[name] || 'friendly'),
+        friendWith: friend,
+        topBond: bonds[0] || null,
+        moodChip: life.moodChip || life.spiralState || (typeof moodFromNeeds === 'function' ? moodFromNeeds(life.needs) : null),
+        spiral: life.spiral || 0,
+        spiralState: life.spiralState || null,
+        needs: life.needs ? {
+          energy: life.needs.energy, hunger: life.needs.hunger, hygiene: life.needs.hygiene,
+          fun: life.needs.fun, social: life.needs.social, comfort: life.needs.comfort
+        } : null,
+        dead: false, unplayable: false,
         x: npc ? npc.x : (lotById(life.place).x),
         z: npc ? npc.z : (lotById(life.place).z),
         y: life.y || 0,
@@ -314,20 +551,27 @@
   function getAwayDigest(limit) {
     var lim = limit || 8;
     var lines = [];
+    var entries = [];
     var people = listLivingPeople();
     for (var i = 0; i < people.length; i++) {
       var life = ensureLife(people[i].name);
       if (!life.memory.length) continue;
       var last = life.memory[life.memory.length - 1];
-      var lot = lotById(last.place);
-      lines.push(people[i].name + ' was ' + last.activity + ' at ' + (lot ? lot.name : last.place) + '.');
+      var line = digestSentence(people[i].name, last.activity, last.place);
+      /* Guard: never emit place-duplicating slop like "at the cafe at Cafe". */
+      if (/\bat\s+.+\bat\s+/i.test(line)) {
+        line = digestSentence(people[i].name, last.activity, null);
+      }
+      lines.push(line);
+      entries.push({ name: people[i].name, line: line, portrait: portraitFor(people[i].name), place: last.place, activity: last.activity });
       if (lines.length >= lim) break;
     }
     if (!lines.length) {
       lines.push('Nothing much happened yet — people are just starting their day.');
+      entries.push({ name: null, line: lines[0], portrait: null });
     }
-    world.lastDigest = { atMinutes: Math.floor(world.clockMinutes), lines: lines.slice() };
-    return { ok: true, lines: lines, atMinutes: world.lastDigest.atMinutes };
+    world.lastDigest = { atMinutes: Math.floor(world.clockMinutes), lines: lines.slice(), entries: entries.slice() };
+    return { ok: true, lines: lines, entries: entries, atMinutes: world.lastDigest.atMinutes };
   }
   function findNpcByName(name) {
     for (var i = 0; i < world.npcs.length; i++) if (world.npcs[i].name === name) return world.npcs[i];
@@ -357,9 +601,26 @@
     var npc = findNpcByName(name);
     if (npc) { npc.held = false; npc.state = 'dwell'; npc.dwellLeft = 1.2; }
     GOD_HAND.heldName = null; GOD_HAND.mode = 'idle'; GOD_HAND.holdY = 0;
-    /* Resume schedule after a short stumble. */
-    var sched = scheduleFor(name);
-    if (sched && sched.slots) applyScheduleSlot(name, slotAtMinutes(sched.slots, world.clockMinutes), null);
+    /* If thrown/dropped far from home, path home or toward a friend. */
+    var home = lotById(life.homeLot || homeLotFor(name));
+    var dxh = (npc ? npc.x : home.x) - home.x, dzh = (npc ? npc.z : home.z) - home.z;
+    var away = Math.sqrt(dxh * dxh + dzh * dzh);
+    if (away > TOWN.interactRadius * 2) {
+      var friend = bestFriendName(name);
+      var dest = home;
+      if (friend && Math.random() < 0.45) {
+        var fl = ensureLife(friend);
+        dest = lotById(fl.place || fl.homeLot || homeLotFor(friend));
+      }
+      life.seekingHome = true;
+      life.place = dest.id;
+      if (npc) {
+        npc.targetLot = dest.id; npc.targetX = dest.x; npc.targetZ = dest.z; npc.state = 'walk';
+      }
+    } else {
+      var sched = scheduleFor(name);
+      if (sched && sched.slots) applyScheduleSlot(name, slotAtMinutes(sched.slots, world.clockMinutes), { skipSocial: true });
+    }
     return { ok: true, name: name, resumed: true };
   }
   function throwHeldPerson(dx, dz) {
@@ -379,14 +640,14 @@
     return { ok: true, name: name, thrown: true, x: npc ? npc.x : null, z: npc ? npc.z : null };
   }
   function ticklePerson(name) {
-    /* Reuse existing poke/jiggle path — Tomodachi / Townsmen tickle. */
     var r = pokeFigure(name);
+    var react = interactWith(name, 'tickle');
     if (r.ok) {
       var life = ensureLife(name);
       life.y = Math.max(life.y, 0.15);
       life.stumbleLeft = Math.max(life.stumbleLeft, 0.4);
     }
-    return r.ok ? { ok: true, name: name, action: 'tickle', pokeCount: r.pokeCount, affection: r.affection, trust: r.trust } : r;
+    return r.ok ? { ok: true, name: name, action: 'tickle', reaction: react.reaction, pokeCount: r.pokeCount, affection: r.affection, trust: r.trust } : r;
   }
   function freezePose(name) {
     var life = ensureLife(name);
@@ -461,15 +722,484 @@
     return peopleWindowOpen ? closePeopleWindow() : openPeopleWindow();
   }
 
+  /* Parallel-lives needs — Tomodachi / Animal Crossing / Bethesda
+   * packages / GTA+RDR2 ambient. Numbers exist; THEY act on them.
+   * Player can optionally add/take. Low needs change mood + reaction
+   * weights. Never die / pass-out-fail / caretaking HUD. No Sims
+   * babysitting loop. */
+  var NEED_KEYS = ['energy', 'hunger', 'hygiene', 'fun', 'social', 'comfort'];
+  var NEED_LOTS = {
+    hunger: ['cafe', 'house-1', 'house-2', 'house-3', 'house-4', 'house-5', 'house-6'],
+    energy: ['house-1', 'house-2', 'house-3', 'house-4', 'house-5', 'house-6'],
+    hygiene: ['house-1', 'house-2', 'house-3', 'house-4', 'house-5', 'house-6', 'beach'],
+    fun: ['park', 'beach', 'stage', 'ring', 'town-square'],
+    social: ['cafe', 'town-square', 'park', 'stage'],
+    comfort: ['house-1', 'house-2', 'house-3', 'house-4', 'house-5', 'house-6', 'park']
+  };
+  var NEED_ACTIONS = {
+    hunger: { activity: 'eating', delta: { hunger: 28, energy: 4 } },
+    energy: { activity: 'resting', delta: { energy: 35, comfort: 10 } },
+    hygiene: { activity: 'showering', delta: { hygiene: 32, comfort: 8 } },
+    fun: { activity: 'playing', delta: { fun: 24, social: 6 } },
+    social: { activity: 'chatting', delta: { social: 22, fun: 6 } },
+    comfort: { activity: 'resting', delta: { comfort: 20, energy: 8 } }
+  };
+  function defaultNeeds() {
+    return { energy: 72, hunger: 68, hygiene: 70, fun: 65, social: 60, comfort: 74 };
+  }
+  function moodFromNeeds(needs) {
+    if (!needs) return null;
+    var lowest = null, val = 101;
+    for (var i = 0; i < NEED_KEYS.length; i++) {
+      var k = NEED_KEYS[i];
+      if (needs[k] < val) { val = needs[k]; lowest = k; }
+    }
+    if (val >= 45) return null;
+    if (lowest === 'hunger') return val < 20 ? 'hungry' : 'peckish';
+    if (lowest === 'energy') return val < 20 ? 'tired' : 'in a mood';
+    if (lowest === 'hygiene') return val < 20 ? 'wants a wash' : 'in a mood';
+    if (lowest === 'fun') return val < 20 ? 'bored' : 'in a mood';
+    if (lowest === 'social') return val < 20 ? 'distant' : 'in a mood';
+    if (lowest === 'comfort') return val < 20 ? 'cranky' : 'in a mood';
+    return 'in a mood';
+  }
+  function applyNeedDelta(life, delta) {
+    if (!life.needs) life.needs = defaultNeeds();
+    Object.keys(delta || {}).forEach(function (k) {
+      if (NEED_KEYS.indexOf(k) === -1) return;
+      life.needs[k] = clamp(life.needs[k] + delta[k], 0, 100);
+    });
+    life.moodChip = moodFromNeeds(life.needs);
+    life.dead = false;
+    life.unplayable = false;
+    return life.needs;
+  }
+  function decayNeeds(life, minutes) {
+    if (!life.needs) life.needs = defaultNeeds();
+    var hours = Math.max(0, minutes) / 60;
+    if (hours <= 0) return life.needs;
+    life.needs.energy = clamp(life.needs.energy - 4 * hours, 0, 100);
+    life.needs.hunger = clamp(life.needs.hunger - 6 * hours, 0, 100);
+    life.needs.hygiene = clamp(life.needs.hygiene - 3 * hours, 0, 100);
+    life.needs.fun = clamp(life.needs.fun - 3 * hours, 0, 100);
+    life.needs.social = clamp(life.needs.social - 2 * hours, 0, 100);
+    life.needs.comfort = clamp(life.needs.comfort - 2 * hours, 0, 100);
+    life.moodChip = moodFromNeeds(life.needs);
+    life.dead = false;
+    life.unplayable = false;
+    return life.needs;
+  }
+  function pickAutonomousNeed(life) {
+    var needs = life.needs || defaultNeeds();
+    var trait = personalityFor(life.name);
+    var candidates = [];
+    for (var i = 0; i < NEED_KEYS.length; i++) {
+      var k = NEED_KEYS[i];
+      if (needs[k] <= 35) candidates.push({ key: k, urgency: 40 - needs[k] });
+    }
+    if (!candidates.length) return null;
+    candidates.sort(function (a, b) { return b.urgency - a.urgency; });
+    var top = candidates[0];
+    var skipChance = 0.12;
+    if ((top.key === 'social' || top.key === 'fun') && (trait.label === 'antisocial' || trait.label === 'independent')) skipChance = 0.55;
+    if (trait.label === 'reserved' && top.key === 'social') skipChance = 0.35;
+    if (Math.random() < skipChance) return { key: top.key, skipped: true };
+    return { key: top.key, skipped: false };
+  }
+  function fulfillNeedAutonomy(name, needKey) {
+    var life = ensureLife(name);
+    if (life.held || life.frozen) return { ok: false, reason: 'busy' };
+    var plan = NEED_ACTIONS[needKey];
+    if (!plan) return { ok: false, reason: 'unknown-need' };
+    var lots = NEED_LOTS[needKey] || [];
+    var home = life.homeLot || homeLotFor(name);
+    var destId = home;
+    for (var i = 0; i < lots.length; i++) {
+      if (lots[i] === home || lotById(lots[i])) { destId = lots[i]; break; }
+    }
+    if (needKey === 'hunger' && lots.indexOf('cafe') !== -1) destId = 'cafe';
+    if (needKey === 'hygiene' && Math.random() < 0.35 && lots.indexOf('beach') !== -1) destId = 'beach';
+    if (needKey === 'energy' || needKey === 'comfort') destId = home;
+    var dest = lotById(destId);
+    life.place = dest.id;
+    life.activity = plan.activity;
+    life.moodChip = 'headed to the ' + String(dest.name || dest.id).toLowerCase().replace(/^the\s+/, '');
+    applyNeedDelta(life, plan.delta);
+    remember(name, dest.id, plan.activity);
+    var npc = findNpcByName(name);
+    if (npc && !npc.held) {
+      npc.targetLot = dest.id; npc.targetX = dest.x; npc.targetZ = dest.z;
+      npc.state = 'walk'; npc.activity = plan.activity; npc.place = dest.id;
+    }
+    return { ok: true, name: name, need: needKey, place: dest.id, activity: plan.activity, needs: life.needs, moodChip: life.moodChip };
+  }
+  function tickNeedsAutonomy(dtMinutes) {
+    var names = Object.keys(world.lives || {});
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i];
+      var life = ensureLife(name);
+      if (life.held || life.frozen) continue;
+      decayNeeds(life, dtMinutes);
+      var pick = pickAutonomousNeed(life);
+      if (pick && pick.skipped) {
+        try {
+          var md = ensureMind(name);
+          md.deepenSpiral(8, 'skipped ' + pick.key);
+          life.spiral = md.spiral; life.spiralState = md.spiralState;
+          life.moodChip = md.spiralState || life.moodChip;
+        } catch (eSkip) {}
+        continue;
+      }
+      if (!pick) continue;
+      if (life.needs[pick.key] > 28 && Math.random() > 0.08) continue;
+      fulfillNeedAutonomy(name, pick.key);
+      try { ensureMind(name).easeSpiral(5, 'self-care ' + pick.key); } catch (eCare) {}
+    }
+  }
+  function playerNeedAction(name, action, opts) {
+    opts = opts || {};
+    var life = ensureLife(name);
+    var adult = ensureAdult(name);
+    var tone = opts.tone || 'ordinary';
+    if (tone === 'nsfw' && (!adult.consentOn || adult.stopped)) {
+      return { ok: false, reason: 'consent-required', tone: tone, reaction: 'stop', dead: false, unplayable: false };
+    }
+    if (adult.stopped && (tone === 'romantic' || tone === 'nsfw')) {
+      return { ok: false, reason: 'stopped', tone: tone, reaction: 'stop', dead: false, unplayable: false };
+    }
+    var delta = {};
+    var activity = action;
+    var place = life.place;
+    if (action === 'bringFood' || action === 'takeOutToEat') {
+      delta = { hunger: 30, fun: 6, social: 8, comfort: 4 };
+      activity = action === 'takeOutToEat' ? 'eating out' : 'eating';
+      place = action === 'takeOutToEat' ? 'cafe' : (life.place || homeLotFor(name));
+    } else if (action === 'suggestShower') {
+      delta = { hygiene: 34, comfort: 10 };
+      activity = 'showering';
+      place = life.homeLot || homeLotFor(name);
+    } else if (action === 'takeSwimming') {
+      delta = { fun: 22, hygiene: 12, energy: -6, social: 8 };
+      activity = 'swimming';
+      place = 'beach';
+    } else {
+      return { ok: false, reason: 'unknown-action', dead: false, unplayable: false };
+    }
+    if (tone === 'romantic') { delta.social = (delta.social || 0) + 10; delta.fun = (delta.fun || 0) + 6; }
+    if (tone === 'nsfw' && adult.consentOn) {
+      delta.social = (delta.social || 0) + 8;
+      adult.intensity = clamp(adult.intensity + 10, 0, 100);
+    }
+    applyNeedDelta(life, delta);
+    life.place = place;
+    life.activity = activity;
+    life.moodChip = moodFromNeeds(life.needs) || activity;
+    try {
+      var mindRescue = ensureMind(name);
+      mindRescue.easeSpiral(14, action);
+      life.spiral = mindRescue.spiral;
+      life.spiralState = mindRescue.spiralState;
+    } catch (eRescue) {}
+    remember(name, place, activity);
+    var npc = findNpcByName(name);
+    if (npc && !npc.held) {
+      var dest = lotById(place);
+      npc.targetLot = dest.id; npc.targetX = dest.x; npc.targetZ = dest.z;
+      npc.state = 'walk'; npc.activity = activity; npc.place = place;
+    }
+    var reactKind = tone === 'nsfw' ? 'kink' : 'talk';
+    var react = interactWith(name, reactKind, { withName: opts.withName });
+    return {
+      ok: true, name: name, action: action, tone: tone,
+      needs: life.needs, moodChip: life.moodChip, place: place, activity: activity,
+      reaction: react.reaction, intensity: adult.intensity, consentOn: adult.consentOn,
+      dead: false, unplayable: false
+    };
+  }
+  function forceNeeds(name, values) {
+    var life = ensureLife(name);
+    life.needs = defaultNeeds();
+    Object.keys(values || {}).forEach(function (k) {
+      if (NEED_KEYS.indexOf(k) !== -1) life.needs[k] = clamp(values[k], 0, 100);
+    });
+    life.moodChip = moodFromNeeds(life.needs);
+    life.dead = false;
+    life.unplayable = false;
+    return life.needs;
+  }
+
+
+  /* Neural minds — Generative Agents memory/retrieve/reflect/plan +
+   * PIANO parallel modules (Sid/Altera). Uses lab-living-mind.js when
+   * loaded; deterministic local scorer (no paid LLM). */
+  var MindAPI = (typeof PhysicsLabLivingMind !== 'undefined') ? PhysicsLabLivingMind : null;
+  var minds = {};
+  function ensureMind(name) {
+    if (minds[name]) return minds[name];
+    if (!MindAPI || !MindAPI.createMind) {
+      minds[name] = {
+        name: name, stream: [], spiral: 0, spiralState: null, mood: 'steady', dayPlan: null, lastThinkMin: -1,
+        observe: function (t, i) { this.stream.push({ text: t, importance: i || 3, kind: 'observation', tokens: String(t).toLowerCase().split(/\s+/), clockMin: world.clockMinutes || 0 }); return this.stream[this.stream.length - 1]; },
+        retrieve: function () { return this.stream.slice(-5).map(function (m) { return { mem: m, score: 1 }; }); },
+        reflect: function () { return null; },
+        plan: function () { return { day: null, hour: null, next: null }; },
+        think: function () { return { proposals: [], chosen: { action: 'idle' }, spiral: this.spiral, spiralState: this.spiralState }; },
+        deepenSpiral: function (a) { this.spiral = Math.min(100, (this.spiral || 0) + (a || 8)); if (this.spiral >= 25) this.spiralState = 'withdrawn'; if (this.spiral >= 40) this.spiralState = 'messy'; if (this.spiral >= 55) this.spiralState = 'obsessive'; if (this.spiral >= 70) this.spiralState = 'hostile'; if (this.spiral >= 85) this.spiralState = 'broken-down'; return this; },
+        easeSpiral: function (a) { this.spiral = Math.max(0, (this.spiral || 0) - (a || 12)); if (this.spiral < 25) this.spiralState = null; return this; },
+        perceive: function (t, i) { return this.observe(t, i); },
+        act: function () { return null; },
+        complete: function () { return null; },
+        personality: PERSON_TRAITS[name] || 'friendly'
+      };
+      return minds[name];
+    }
+    var mind = MindAPI.createMind(name, {
+      personality: PERSON_TRAITS[name] || 'friendly',
+      clockMinutes: function () { return world.clockMinutes || 0; }
+    });
+    minds[name] = mind;
+    mind.observe(name + ' wakes into the living town.', 4);
+    return mind;
+  }
+  function broadcastTownEvent(text, importance) {
+    var names = Object.keys(world.lives || {});
+    for (var i = 0; i < names.length; i++) {
+      ensureMind(names[i]).perceive(names[i] + ' notices: ' + text, importance == null ? 5 : importance);
+    }
+    return { ok: true, heardBy: names.length };
+  }
+  function tickMinds(dtMinutes) {
+    var names = Object.keys(world.lives || {});
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i];
+      var life = ensureLife(name);
+      var mind = ensureMind(name);
+      mind.personality = life.personality || PERSON_TRAITS[name] || 'friendly';
+      if (!mind.dayPlan || (Math.floor(world.clockMinutes / 60) !== Math.floor((mind.lastThinkMin || 0) / 60))) {
+        mind.plan(world.clockMinutes);
+        mind.lastThinkMin = world.clockMinutes;
+      }
+      var needs = life.needs || defaultNeeds();
+      var lowest = 'hunger', lowVal = needs.hunger;
+      NEED_KEYS.forEach(function (k) { if (needs[k] < lowVal) { lowest = k; lowVal = needs[k]; } });
+      var nearby = null;
+      var here = peopleAtLot(life.place, TOWN.interactRadius);
+      for (var h = 0; h < here.length; h++) if (here[h] !== name) { nearby = here[h]; break; }
+      var thought = mind.think({
+        lowestNeed: lowest,
+        lowestNeedValue: lowVal,
+        nearbyName: nearby,
+        roll: Math.random()
+      });
+      if (thought.chosen && thought.chosen.action === 'self-care' && thought.chosen.need) {
+        fulfillNeedAutonomy(name, thought.chosen.need);
+      } else if (thought.chosen && thought.chosen.action === 'skip-care') {
+        life.moodChip = mind.spiralState || 'in a mood';
+      } else if (thought.chosen && thought.chosen.action === 'withdraw') {
+        life.moodChip = 'withdrawn';
+      }
+      if (mind.spiralState) life.moodChip = mind.spiralState;
+      life.spiral = mind.spiral;
+      life.spiralState = mind.spiralState;
+      life.dead = false;
+      life.unplayable = false;
+    }
+  }
+
+
+  /* Living reactions — Bethesda package interrupt + resume, Rockstar
+   * ambient encounters, adult/NSFW preference+reaction tables as OUR
+   * data (HS2/Koikatsu/HuniePop/House Party patterns only). Never
+   * copies commercial assets. Consent + Stop from v4-life stay on top. */
+  var REACTION_IDS = ['satisfied', 'joyful', 'curious', 'shy', 'into-it', 'over-attracted', 'obsessed', 'not-into-it', 'stop'];
+  var PERSON_PREFS = {
+    /* hidden preference tags + one unexpectedLike (surprise path). */
+    'Qhala': { seeks: ['talk', 'tickle'], refuses: [], unexpectedLike: 'kink' },
+    'Adri': { seeks: ['talk', 'poke'], refuses: [], unexpectedLike: null },
+    'Kiriko': { seeks: ['talk'], refuses: ['grab'], unexpectedLike: 'kink' },
+    'Pond': { seeks: ['talk', 'tickle'], refuses: [], unexpectedLike: null },
+    'Daldri': { seeks: ['talk', 'poke'], refuses: [], unexpectedLike: null },
+    'Conduit': { seeks: ['talk'], refuses: ['kink'], unexpectedLike: null },
+    'Orn': { seeks: [], refuses: ['talk', 'tickle'], unexpectedLike: 'talk' },
+    'KirillVolkov': { seeks: [], refuses: ['tickle', 'poke'], unexpectedLike: null },
+    'Scarlett': { seeks: ['talk'], refuses: [], unexpectedLike: 'kink' },
+    'Essi': { seeks: ['talk'], refuses: ['grab'], unexpectedLike: null },
+    'MrSmith': { seeks: ['talk'], refuses: ['kink'], unexpectedLike: null },
+    "Lae'zel": { seeks: ['talk'], refuses: ['tickle'], unexpectedLike: 'kink' }
+  };
+  function prefsFor(name) {
+    return PERSON_PREFS[name] || { seeks: ['talk'], refuses: [], unexpectedLike: null };
+  }
+  function ensureAdult(name) {
+    var life = ensureLife(name);
+    if (!life.adult) life.adult = { consentOn: false, intensity: 0, stopped: false, kinkBeat: false };
+    return life.adult;
+  }
+  function adultSetConsent(name, on) {
+    var a = ensureAdult(name);
+    a.consentOn = !!on;
+    if (!on) { a.intensity = 0; a.kinkBeat = false; }
+    a.stopped = false;
+    return a;
+  }
+  function adultStop(name) {
+    var a = ensureAdult(name);
+    a.stopped = true; a.intensity = 0; a.consentOn = false; a.kinkBeat = false;
+    var life = ensureLife(name);
+    life.lastReaction = 'stop';
+    life.reactionAnim = 'stop';
+    return a;
+  }
+  function pickReaction(name, kind, opts) {
+    opts = opts || {};
+    var life = ensureLife(name);
+    var trait = personalityFor(name);
+    var prefs = prefsFor(name);
+    var adult = ensureAdult(name);
+    var bonds = bondsFor(name);
+    var top = bonds[0] ? bonds[0].score : 0;
+    if (kind === 'kink' || kind === 'posed') {
+      if (!adult.consentOn || adult.stopped) return { id: 'stop', weight: 1, blocked: true };
+    }
+    if (prefs.refuses.indexOf(kind) !== -1 && prefs.unexpectedLike !== kind) {
+      return { id: 'not-into-it', weight: 1 };
+    }
+    var weights = {
+      satisfied: 10, joyful: 8, curious: 12, shy: 10,
+      'into-it': 10, 'over-attracted': 2, obsessed: 1,
+      'not-into-it': 6, stop: 0
+    };
+    if (prefs.seeks.indexOf(kind) !== -1) {
+      weights.satisfied += 12; weights.joyful += 8; weights['into-it'] += 10; weights['not-into-it'] = Math.max(0, weights['not-into-it'] - 4);
+    }
+    if (prefs.unexpectedLike === kind && adult.consentOn) {
+      /* Reserved/unlikely surprise path — can still land satisfied/joyful/obsessed. */
+      weights.satisfied += 18; weights.joyful += 14; weights['into-it'] += 12;
+      weights['over-attracted'] += 8; weights.obsessed += 6; weights.shy += 4;
+      weights['not-into-it'] = Math.max(0, weights['not-into-it'] - 6);
+    }
+    if (trait.label === 'reserved' || trait.label === 'antisocial') {
+      weights.shy += 10; weights.curious += 4; weights.joyful = Math.max(2, weights.joyful - 4);
+    }
+    var needsN = life.needs || defaultNeeds();
+    if (needsN.hunger < 25 || needsN.energy < 25) {
+      weights['not-into-it'] += 6; weights.shy += 4; weights.joyful = Math.max(1, weights.joyful - 4);
+    }
+    if (needsN.social < 25) { weights.curious += 6; weights['into-it'] += 4; }
+    if (needsN.fun < 25) { weights.joyful += 4; weights.curious += 4; }
+    var sp = life.spiral || 0;
+    if (sp >= 55) { weights['not-into-it'] += 8; weights.joyful = Math.max(0, weights.joyful - 6); }
+    if (sp >= 70) { weights.obsessed += 6; weights['over-attracted'] += 4; }
+    if (life.spiralState === 'hostile') { weights['not-into-it'] += 10; weights.shy += 4; }
+    if (life.spiralState === 'withdrawn') { weights.shy += 12; weights.curious = Math.max(1, weights.curious - 4); }
+    if (trait.label === 'social' || trait.label === 'friendly') {
+      weights.joyful += 6; weights.satisfied += 4; weights.curious += 4;
+    }
+    if (top >= 55) { weights['into-it'] += 6; weights.satisfied += 4; }
+    if (top >= 80 && adult.consentOn) { weights['over-attracted'] += 6; weights.obsessed += 4; }
+    if (kind === 'grab') { weights.shy += 6; weights.curious += 4; }
+    if (kind === 'tickle' || kind === 'poke') { weights.joyful += 8; weights.satisfied += 4; }
+    if (adult.stopped) { weights.stop = 100; }
+    var total = 0, ids = Object.keys(weights);
+    for (var i = 0; i < ids.length; i++) total += Math.max(0, weights[ids[i]]);
+    if (opts.forceId && weights[opts.forceId] != null) return { id: opts.forceId, weight: weights[opts.forceId] };
+    var roll = (opts.roll != null ? opts.roll : Math.random()) * total;
+    var acc = 0;
+    for (var j = 0; j < ids.length; j++) {
+      acc += Math.max(0, weights[ids[j]]);
+      if (roll <= acc) return { id: ids[j], weight: weights[ids[j]], total: total };
+    }
+    return { id: 'curious', weight: 1, total: total };
+  }
+  function applyReactionAnim(name, reactionId) {
+    var life = ensureLife(name);
+    life.lastReaction = reactionId;
+    life.reactionAnim = reactionId;
+    life.reactionUntil = (world.clockMinutes || 0) + 2;
+    var npc = findNpcByName(name);
+    if (npc) {
+      npc.pokePulse = Math.max(npc.pokePulse || 0, reactionId === 'not-into-it' || reactionId === 'stop' ? 0.4 : 1.0);
+      npc.headYaw = reactionId === 'shy' ? -0.5 : (reactionId === 'joyful' || reactionId === 'satisfied' ? 0.45 : npc.headYaw);
+      if (reactionId === 'stop' || reactionId === 'not-into-it') {
+        npc.state = 'dwell'; npc.dwellLeft = Math.max(npc.dwellLeft || 0, 2);
+      }
+    }
+    /* Clip gap bookkeeping: prefer a real reaction clip on the GLB when present. */
+    if (!world.owedClips) world.owedClips = {};
+    if (!world.owedClips[name]) world.owedClips[name] = [];
+    var want = 'react_' + reactionId;
+    if (world.owedClips[name].indexOf(want) === -1) world.owedClips[name].push(want);
+    return { reaction: reactionId, anim: reactionId, owedClip: want };
+  }
+  function interactWith(name, kind, opts) {
+    opts = opts || {};
+    kind = kind || 'talk';
+    var life = ensureLife(name);
+    var adult = ensureAdult(name);
+    /* Interrupt current AI package (Bethesda), then they resume. */
+    var npc = findNpcByName(name);
+    if (npc && npc.state === 'walk') {
+      life.packageInterrupted = true;
+      life.resumeLot = life.place || life.homeLot || homeLotFor(name);
+    }
+    if (kind === 'kink' || kind === 'posed') {
+      if (!adult.consentOn || adult.stopped) {
+        var blocked = applyReactionAnim(name, 'stop');
+        return { ok: false, reason: 'consent-required', reaction: 'stop', name: name, intensity: adult.intensity };
+      }
+      adult.kinkBeat = true;
+      adult.intensity = clamp(adult.intensity + (opts.intensityDelta == null ? 12 : opts.intensityDelta), 0, 100);
+    }
+    var picked = pickReaction(name, kind, opts);
+    if (picked.blocked) {
+      applyReactionAnim(name, 'stop');
+      return { ok: false, reason: 'consent-required', reaction: 'stop', name: name, intensity: adult.intensity };
+    }
+    var anim = applyReactionAnim(name, picked.id);
+    /* Relationship meters (HuniePop / Mass Effect rhyme with relate()). */
+    var delta = 0;
+    if (picked.id === 'satisfied' || picked.id === 'joyful' || picked.id === 'into-it') delta = 4;
+    else if (picked.id === 'curious' || picked.id === 'shy') delta = 2;
+    else if (picked.id === 'over-attracted') delta = 6;
+    else if (picked.id === 'obsessed') delta = 8;
+    else if (picked.id === 'not-into-it') delta = -3;
+    else if (picked.id === 'stop') delta = -8;
+    if (opts.withName) relatePair(name, opts.withName, delta);
+    else bumpRelationship(name, delta, delta > 0 ? 1 : -1);
+    if (picked.id === 'obsessed' || picked.id === 'over-attracted') {
+      /* Still must respect Stop — intensity only while consentOn. */
+      if (adult.consentOn) adult.intensity = clamp(adult.intensity + 5, 0, 100);
+    }
+    /* Resume package after a short reaction beat. */
+    if (life.packageInterrupted) {
+      life.seekingHome = false;
+      var dest = lotById(life.resumeLot || life.place || homeLotFor(name));
+      life.place = dest.id;
+      if (npc) {
+        npc.targetLot = dest.id; npc.targetX = dest.x; npc.targetZ = dest.z;
+        npc.state = 'walk';
+      }
+      life.packageInterrupted = false;
+    }
+    return {
+      ok: true, name: name, kind: kind, reaction: picked.id,
+      anim: anim.anim, intensity: adult.intensity, consentOn: adult.consentOn,
+      owedClip: anim.owedClip, personality: life.personality
+    };
+  }
+
+
   /* Buildings block the player: centre + radius, in world units.
    * Pushing out (not walking through) is the honest version of
    * collision for a town this size; a full NavMesh is a later
    * step, not faked here. */
   var OBSTACLES = [
-    { x: -8, z: -5, r: 2.2, name: 'House 1' },
-    { x: 8, z: -5, r: 2.2, name: 'Cafe' },
-    { x: 0, z: 10, r: 2.6, name: 'Concert Stage' },
-    { x: 0, z: -10, r: 2.2, name: 'Boxing Ring' }
+    { x: -160, z: -40, r: 3.2, name: 'House 1' },
+    { x: -200, z: -8, r: 3.2, name: 'House 2' },
+    { x: -176, z: 48, r: 3.2, name: 'House 3' },
+    { x: 48, z: -36, r: 3.2, name: 'Cafe' },
+    { x: 0, z: 72, r: 3.6, name: 'Concert Stage' },
+    { x: 96, z: -140, r: 3.2, name: 'Boxing Ring' }
   ];
   /* GAP-FILL 2026-11-04 (own code, no commercial code copied):
    * Named-building AABB push-out. The circles above are kept as a
@@ -488,12 +1218,13 @@
    * the axis of least penetration. Tangential movement is kept,
    * so walking along a wall slides instead of sticking. */
   var PLAYER_RADIUS = 0.35;
-  var BUILDINGS = [
-    { id: 'house-1', name: 'House 1', minX: -9.5, maxX: -6.5, minZ: -6.5, maxZ: -3.5 },
-    { id: 'cafe', name: 'Cafe', minX: 6.5, maxX: 9.5, minZ: -6.5, maxZ: -3.5 },
-    { id: 'stage', name: 'Concert Stage', minX: -2.5, maxX: 2.5, minZ: 8.5, maxZ: 11.5 },
-    { id: 'ring', name: 'Boxing Ring', minX: -2, maxX: 2, minZ: -12, maxZ: -8 }
-  ];
+  var BUILDINGS = WORLD_LOTS.filter(function (lot) {
+    return lot.kind === 'house' || lot.kind === 'cafe' || lot.kind === 'stage' || lot.kind === 'ring';
+  }).map(function (lot) {
+    var hx = lot.kind === 'stage' ? 2.5 : (lot.kind === 'ring' ? 2 : 1.5);
+    var hz = lot.kind === 'stage' ? 1.5 : (lot.kind === 'ring' ? 2 : 1.5);
+    return { id: lot.id, name: lot.name, minX: lot.x - hx, maxX: lot.x + hx, minZ: lot.z - hz, maxZ: lot.z + hz };
+  });
   function resolveBuildingCollision(x, z) {
     var px = x, pz = z, building = null, mtv = { x: 0, z: 0 }, pushed = false;
     for (var pass = 0; pass < 3; pass++) {
@@ -550,13 +1281,13 @@
     running: true, alwaysOn: true, worldId: 'physique-lab-world-1',
     clockMinutes: 9 * 60, selectedCharacter: null, cameraMode: 'invisibleGod',
     frameCount: 0, lastFrameAt: 0, stopped: false,
-    lives: {}, peopleWindowOpen: false, lastDigest: null, godHand: GOD_HAND,
+    lives: {}, peopleWindowOpen: false, digestOpen: false, lastDigest: null, godHand: GOD_HAND, bonds: {},
     lifeCycle: { index: -1, currentName: null, currentFile: null, currentClip: null, nextAtMs: 0, loading: false, swaps: 0 },
     money: 120,
     needs: { energy: 80, hunger: 70, mood: 70, fun: 60, social: 50, comfort: 75 },
     relationships: {},
-    camera: { x: 0, y: 18, z: 28, target: 'town-square', flying: false, flyProgress: 0 },
-    player: { x: 0, z: 3, moving: false, pokePulse: 0, pokeCount: 0 },
+    camera: { x: 0, y: TOWN.cameraGodY, z: TOWN.cameraGodZ, target: 'town-square', flying: false, flyProgress: 0 },
+    player: { x: 0, z: 8, moving: false, pokePulse: 0, pokeCount: 0 },
     quests: [
       { id: 'visit-all', name: 'Walk the town', detail: 'Visit Town Square, Park and Beach', steps: ['town-square', 'park', 'beach'], done: {}, complete: false },
       { id: 'meet-3', name: 'Meet three neighbours', detail: 'Poke or talk to 3 different NPCs', steps: [], met: [], complete: false },
@@ -565,13 +1296,12 @@
     renderState: { state: 'loading', step: 1, steps: 3, error: null },
     /* Distant neighbours stay capsule stand-ins (prototype look).
      * Featured living character is a real GLB from LIFE_ROSTER. */
-    npcs: FAVORITES.slice(0, 8).map(function (name, i) {
-      var lotId = ['town-square', 'house-1', 'cafe', 'park'][i % 4];
+    npcs: FAVORITES.slice(0, 16).map(function (name, i) {
+      var lotId = homeLotFor(name);
       var lot = lotById(lotId);
-      var nextLot = WORLD_LOTS[(i + 1) % WORLD_LOTS.length];
-      return { name: name, lot: lotId, x: lot.x, z: lot.z,
-        targetLot: nextLot.id, targetX: nextLot.x, targetZ: nextLot.z,
-        state: 'walk', dwellLeft: 0, walking: true,
+      return { name: name, lot: lotId, x: lot.x + (i % 3) - 1, z: lot.z + ((i * 0.7) % 3) - 1,
+        targetLot: lotId, targetX: lot.x, targetZ: lot.z,
+        state: 'sandbox', dwellLeft: 4 + (i % 5), walking: false,
         breathPhase: 0, armSwing: 0, headYaw: 0, pokePulse: 0, pokeCount: 0 };
     }),
     tick: function (dtSeconds) {
@@ -583,6 +1313,8 @@
       this.clockMinutes = (this.clockMinutes + dtSeconds * CLOCK_SCALE) % (24 * 60);
       if (this.player.pokePulse > 0) this.player.pokePulse = Math.max(0, this.player.pokePulse - dtSeconds * 2);
       try { advanceAllSchedules(); } catch (eSched) {}
+      try { tickNeedsAutonomy((dtSeconds || 0) * (CLOCK_SCALE || 48) / 60); } catch (eNeed) {}
+      try { tickMinds((dtSeconds || 0) * (CLOCK_SCALE || 48) / 60); } catch (eMindTick) {}
       for (var i = 0; i < this.npcs.length; i++) {
         var npc = this.npcs[i];
         var life = ensureLife(npc.name);
@@ -604,30 +1336,62 @@
           npc.state = 'dwell';
           continue;
         }
-        if (npc.state === 'dwell') {
+        /* Off-screen life still ticks (GTA/Minecraft sim-distance). */
+        var lifeNow = ensureLife(npc.name);
+        if (lifeNow.seekingHome) {
+          var homeLot = lotById(lifeNow.homeLot || homeLotFor(npc.name));
+          npc.targetLot = homeLot.id; npc.targetX = homeLot.x; npc.targetZ = homeLot.z;
+          npc.state = 'walk';
+        } else if (lifeNow.place && lifeNow.place !== npc.targetLot && npc.state !== 'sandbox') {
+          var lotSched = lotById(lifeNow.place);
+          npc.targetLot = lotSched.id;
+          npc.targetX = lotSched.x + (Math.random() * 2 - 1) * TOWN.sandboxRadius * 0.3;
+          npc.targetZ = lotSched.z + (Math.random() * 2 - 1) * TOWN.sandboxRadius * 0.3;
+          npc.state = 'walk';
+        }
+        if (npc.state === 'dwell' || npc.state === 'sandbox') {
           npc.dwellLeft -= dtSeconds;
-          if (npc.dwellLeft <= 0) { npc.state = 'walk'; }
+          /* Sandbox wander inside lot radius (Skyrim AI package). */
+          if (npc.state === 'sandbox' && (this.frameCount + i) % 40 === 0) {
+            var lotW = lotById(npc.lot || npc.targetLot);
+            npc.targetX = lotW.x + (Math.random() * 2 - 1) * TOWN.sandboxRadius;
+            npc.targetZ = lotW.z + (Math.random() * 2 - 1) * TOWN.sandboxRadius;
+            npc.state = 'walk';
+            npc.dwellLeft = 3 + (i % 4);
+          }
+          if (npc.dwellLeft <= 0) {
+            /* Meet neighbours at this lot; personality drives relate(). */
+            var here = peopleAtLot(npc.lot || npc.targetLot, TOWN.interactRadius);
+            var trait = personalityFor(npc.name);
+            for (var hi = 0; hi < here.length; hi++) {
+              if (here[hi].name === npc.name) continue;
+              relatePair(npc.name, here[hi].name, trait.relateDelta);
+            }
+            if (lifeNow.place && lifeNow.place !== (npc.lot || npc.targetLot)) {
+              var lotGo = lotById(lifeNow.place);
+              npc.targetLot = lotGo.id; npc.targetX = lotGo.x; npc.targetZ = lotGo.z;
+              npc.state = 'walk';
+            } else {
+              npc.state = 'sandbox';
+              npc.dwellLeft = 5 + (i % 4) * 2;
+            }
+          }
         } else if (npc.state === 'held') {
           npc.state = 'walk';
         } else {
           var dx = npc.targetX - npc.x, dz = npc.targetZ - npc.z;
           var dist = Math.sqrt(dx * dx + dz * dz);
-          var step = 0.9 * dtSeconds;
-          if (dist <= step) {
+          var step = TOWN.walkSpeed * dtSeconds;
+          if (dist <= Math.max(step, 0.35)) {
             npc.x = npc.targetX; npc.z = npc.targetZ; npc.lot = npc.targetLot;
-            npc.state = 'dwell'; npc.dwellLeft = 6 + (i % 3) * 3;
-            /* Prefer schedule next place when present; else old loop. */
-            var lifeNow = ensureLife(npc.name);
-            if (lifeNow.place && lifeNow.place !== npc.lot) {
-              var lotS = lotById(lifeNow.place);
-              npc.targetLot = lotS.id; npc.targetX = lotS.x; npc.targetZ = lotS.z;
-            } else {
-              var cur = WORLD_LOTS.indexOf(lotById(npc.lot));
-              var nxt = WORLD_LOTS[(cur + 1) % WORLD_LOTS.length];
-              npc.targetLot = nxt.id; npc.targetX = nxt.x; npc.targetZ = nxt.z;
+            if (lifeNow.seekingHome && (npc.lot === (lifeNow.homeLot || homeLotFor(npc.name)))) {
+              lifeNow.seekingHome = false;
             }
+            npc.state = 'sandbox'; npc.dwellLeft = 6 + (i % 3) * 3;
           } else if (dist > 0) {
             npc.x += dx / dist * step; npc.z += dz / dist * step;
+            npc.x = clamp(npc.x, TOWN.bounds.minX, TOWN.bounds.maxX);
+            npc.z = clamp(npc.z, TOWN.bounds.minZ, TOWN.bounds.maxZ);
           }
         }
       }
@@ -748,11 +1512,12 @@
         world.npcs[i].pokePulse = 1; world.npcs[i].pokeCount += 1;
         var rel = bumpRelationship(name, 5, 2);
         rel.pokeCount = world.npcs[i].pokeCount;
+        var react = interactWith(name, 'poke');
         var q = world.quests[1];
         if (q.met.indexOf(name) === -1) q.met.push(name);
         if (q.met.length >= 3) q.complete = true;
         return { ok: true, name: name, pokeCount: world.npcs[i].pokeCount,
-                 affection: rel.affection, trust: rel.trust };
+                 affection: rel.affection, trust: rel.trust, reaction: react.reaction };
       }
     }
     return { ok: false, reason: 'unknown-figure', name: name };
@@ -761,7 +1526,8 @@
     if (FAVORITES.indexOf(name) === -1) return { ok: false, reason: 'unknown-character', name: name };
     var rel = bumpRelationship(name, 3, 1);
     var acted = doAction('chat');
-    return { ok: true, name: name, affection: rel.affection, trust: rel.trust, social: acted.needs ? acted.needs.social : null };
+    var react = interactWith(name, 'talk');
+    return { ok: true, name: name, affection: rel.affection, trust: rel.trust, social: acted.needs ? acted.needs.social : null, reaction: react.reaction };
   }
   function doAction(action) {
     var n = world.needs;
@@ -1054,15 +1820,27 @@
     '.v6-consent{background:rgba(255,220,120,0.18);border:1px solid rgba(255,220,120,0.5);border-radius:12px;padding:12px;font-size:14px}',
     '.v6-dpad{display:grid;grid-template-columns:48px 48px 48px;gap:8px;justify-content:center}',
     '.v6-life-label{font-size:13px;opacity:0.9}',
-    '.v6-people{position:absolute;top:64px;left:calc(min(28vw,320px) + 20px);width:min(42vw,420px);max-width:420px;min-width:280px;max-height:70vh;overflow-y:auto;padding:12px;box-sizing:border-box;z-index:6;display:none}',
+    /* People list LIVES IN the left rail (same box as .v6-window) — never a second fat column. */
+    '.v6-root,.v6-window,.v6-people,.v6-digest,.v6-card{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}',
+    '.v6-people{position:absolute;top:8px;left:12px;bottom:72px;width:min(28vw,320px);max-width:320px;min-width:260px;overflow-y:auto;overflow-x:hidden;padding:12px;box-sizing:border-box;z-index:6;display:none}',
     '.v6-people.is-open{display:block}',
     '.v6-people-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}',
     '.v6-people-list{display:grid;grid-template-columns:1fr;gap:8px}',
-    '.v6-people-row{display:grid;grid-template-columns:1fr;gap:8px}',
+    '.v6-person-card{display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;padding:8px;min-height:56px;cursor:pointer}',
+    '.v6-person-portrait{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.28);background:#1a1520;display:block}',
+    '.v6-person-name{font-size:14px;font-weight:700;line-height:1.2}',
+    '.v6-person-status{font-size:12px;opacity:0.9;line-height:1.3}',
+    '.v6-person-chip{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.14);font-size:11px;line-height:1.4}',
+    '.v6-person-actions{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}',
+    '.v6-person-actions .v6-btn{min-height:40px;width:auto;flex:1 1 40%;font-size:12px;padding:6px 8px}',
     '.v6-people-meta{font-size:13px;opacity:0.92;line-height:1.4}',
-    '.v6-digest{position:absolute;right:12px;top:72px;width:min(36vw,320px);max-width:320px;min-width:220px;max-height:40vh;overflow-y:auto;padding:12px;box-sizing:border-box;z-index:5;display:none}',
+    /* Digest = small newspaper card, not a second fat column. */
+    '.v6-digest{position:absolute;right:12px;bottom:88px;width:min(28vw,280px);max-width:280px;max-height:28vh;overflow-y:auto;padding:10px;box-sizing:border-box;z-index:5;display:none}',
     '.v6-digest.is-open{display:block}',
-    '.v6-godhand{position:absolute;left:calc(min(28vw,320px) + 20px);bottom:72px;display:flex;flex-wrap:wrap;gap:8px;padding:8px;box-sizing:border-box;z-index:4}'
+    '.v6-digest-row{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;margin-bottom:8px}',
+    '.v6-digest-row img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.22)}',
+    '.v6-digest-row span{font-size:12px;line-height:1.35}',
+    '.v6-godhand{position:absolute;left:calc(min(28vw,320px) + 20px);bottom:72px;display:flex;flex-wrap:wrap;gap:8px;padding:8px;box-sizing:border-box;z-index:4;max-width:min(52vw,420px)}'
   ].join('\n');
 
   /* Window content, as plain data the DOM builder and the tests
@@ -1212,6 +1990,22 @@
     ticklePerson: ticklePerson, freezePose: freezePose, unfreezePose: unfreezePose,
     focusPersonCamera: focusPersonCamera, shrinkToEyeLevel: shrinkToEyeLevel,
     openPeopleWindow: openPeopleWindow, closePeopleWindow: closePeopleWindow, togglePeopleWindow: togglePeopleWindow,
+    TOWN: TOWN, MENU_PORTRAITS: MENU_PORTRAITS, portraitFor: portraitFor,
+    statusLine: statusLine, digestSentence: digestSentence, activityNamesPlace: activityNamesPlace,
+    PERSONALITY_TRAITS: PERSONALITY_TRAITS, PERSON_TRAITS: PERSON_TRAITS, personalityFor: personalityFor,
+    homeLotFor: homeLotFor, PERSON_HOMES: PERSON_HOMES,
+    stageFor: stageFor, relatePair: relatePair, bondsFor: bondsFor, bestFriendName: bestFriendName,
+    peopleAtLot: peopleAtLot, canInteract: canInteract, distLots: distLots,
+    interactWith: interactWith, pickReaction: pickReaction, prefsFor: prefsFor,
+    adultSetConsent: adultSetConsent, adultStop: adultStop, ensureAdult: ensureAdult,
+    REACTION_IDS: REACTION_IDS, PERSON_PREFS: PERSON_PREFS,
+    NEED_KEYS: NEED_KEYS, NEED_LOTS: NEED_LOTS, NEED_ACTIONS: NEED_ACTIONS,
+    defaultNeeds: defaultNeeds, moodFromNeeds: moodFromNeeds, applyNeedDelta: applyNeedDelta,
+    decayNeeds: decayNeeds, pickAutonomousNeed: pickAutonomousNeed,
+    fulfillNeedAutonomy: fulfillNeedAutonomy, tickNeedsAutonomy: tickNeedsAutonomy,
+    playerNeedAction: playerNeedAction, forceNeeds: forceNeeds, ensureLife: ensureLife,
+    ensureMind: ensureMind, broadcastTownEvent: broadcastTownEvent, tickMinds: tickMinds,
+    minds: minds, MindAPI: MindAPI,
     CLOCK_SCALE: CLOCK_SCALE, EYE_HEIGHT: EYE_HEIGHT, GOD_HAND: GOD_HAND,
     consent: { barAlwaysOnTop: true, stopEndsSceneAtOnce: true, adultScreensGated: true }
   };
@@ -1278,19 +2072,26 @@
     }));
     switchBar.appendChild(btn('While you were away', 'clock', function () {
       var dig = getAwayDigest(8);
+      world.digestOpen = true;
       var panel = doc.getElementById('v6Digest');
       if (panel) {
         panel.classList.add('is-open');
         var body = doc.getElementById('v6DigestBody');
-        if (body) body.innerHTML = dig.lines.map(function (ln) { return '<div class="v6-people-meta">' + ln + '</div>'; }).join('');
+        if (body) {
+          var rows = (dig.entries && dig.entries.length) ? dig.entries : dig.lines.map(function (ln) { return { line: ln, portrait: null, name: null }; });
+          body.innerHTML = rows.map(function (en) {
+            var img = en.portrait ? ('<img src="' + en.portrait + '" alt="">') : '<span></span>';
+            return '<div class="v6-digest-row">' + img + '<span>' + (en.line || '') + '</span></div>';
+          }).join('');
+        }
       }
       if (labCtx && labCtx.setHint) labCtx.setHint('While you were away — ' + dig.lines.length + ' note' + (dig.lines.length === 1 ? '' : 's') + '.');
       renderHud();
     }));
     rootEl.appendChild(switchBar);
     var peopleWin = el('section', 'v6-people v6-glass'); peopleWin.id = 'v6PeopleWindow';
-    peopleWin.innerHTML = '<div class="v6-people-head"><span class="v6-window-title">People in this world</span></div>' +
-      '<div class="v6-people-meta" id="v6PeopleHint">Browse calmly. Focus flies the camera. Switch to them embodies — browsing alone does not swap your body.</div>' +
+    peopleWin.innerHTML = '<div class="v6-people-head"><span class="v6-window-title">People</span></div>' +
+      '<div class="v6-people-meta" id="v6PeopleHint">Tap a card to focus the live model. Switch embodies.</div>' +
       '<div class="v6-people-list" id="v6PeopleList"></div>';
     var peopleClose = btn('Close', 'close', function () { closePeopleWindow(); renderPeopleWindow(); });
     peopleWin.appendChild(peopleClose);
@@ -1299,6 +2100,7 @@
     digestWin.innerHTML = '<div class="v6-people-head"><span class="v6-window-title">While you were away</span></div>' +
       '<div id="v6DigestBody"></div>';
     digestWin.appendChild(btn('Close', 'close', function () {
+      world.digestOpen = false;
       var p = doc.getElementById('v6Digest'); if (p) p.classList.remove('is-open');
     }));
     rootEl.appendChild(digestWin);
@@ -1343,40 +2145,70 @@
     rootEl.appendChild(godBar);
     function renderPeopleWindow() {
       var panel = doc.getElementById('v6PeopleWindow');
+      var mainWin = doc.getElementById('menusV6Window');
       if (!panel) return;
-      if (peopleWindowOpen) panel.classList.add('is-open'); else panel.classList.remove('is-open');
+      if (peopleWindowOpen) {
+        panel.classList.add('is-open');
+        if (mainWin) mainWin.style.visibility = 'hidden';
+      } else {
+        panel.classList.remove('is-open');
+        if (mainWin) mainWin.style.visibility = '';
+      }
       var list = doc.getElementById('v6PeopleList');
       if (!list) return;
       list.innerHTML = '';
       if (!peopleWindowOpen) return;
       var rows = listLivingPeople();
       rows.forEach(function (row) {
-        var card = el('div', 'v6-card v6-people-row');
-        var lot = lotById(row.place);
-        card.innerHTML = '<b>' + row.name + '</b><div class="v6-people-meta">' +
-          row.activity + ' · ' + (lot ? lot.name : row.place) +
-          (row.held ? ' · held' : '') + (row.frozen ? ' · frozen' : '') + '</div>';
-        card.appendChild(btn('Focus ' + row.name, 'eye', function () {
+        var card = el('div', 'v6-card v6-person-card');
+        var status = row.status || statusLine(row.activity, row.place);
+        var chip = '';
+        if (row.topBond && (row.topBond.stage === 'friend' || row.topBond.stage === 'close' || row.topBond.stage === 'partner' || row.topBond.stage === 'obsessed' || row.topBond.stage === 'rival')) {
+          chip = '<span class="v6-person-chip">' + row.topBond.stage + ' with ' + row.topBond.other + '</span>';
+        } else if (row.friendWith) {
+          chip = '<span class="v6-person-chip">friends with ' + row.friendWith + '</span>';
+        }
+        var life = ensureLife(row.name);
+        if (row.moodChip) {
+          chip += '<span class="v6-person-chip">' + row.moodChip + '</span>';
+        }
+        if (life && life.lastReaction) {
+          chip += '<span class="v6-person-chip">' + life.lastReaction + '</span>';
+        }
+        var img = row.portrait
+          ? ('<img class="v6-person-portrait" src="' + row.portrait + '" alt="">')
+          : '<div class="v6-person-portrait" role="img" aria-label=""></div>';
+        card.innerHTML = img + '<div><div class="v6-person-name">' + row.name + '</div>' +
+          '<div class="v6-person-status">' + status +
+          (row.held ? ' · held' : '') + (row.frozen ? ' · frozen' : '') + '</div>' + chip + '</div>';
+        var actions = el('div', 'v6-person-actions');
+        actions.appendChild(btn('Focus', 'eye', function () {
           var plan = focusPersonCamera(row.name);
-          if (labCtx && labCtx.setHint) labCtx.setHint(plan.ok ? ('Flying to ' + row.name + ' — still browsing, not swapped.') : ('Could not focus ' + row.name));
+          if (labCtx && labCtx.setHint) labCtx.setHint(plan.ok ? ('Flying to ' + row.name + '.') : ('Could not focus ' + row.name));
           renderHud();
         }));
-        card.appendChild(btn('Switch to them', 'play', function () {
+        actions.appendChild(btn('Switch', 'play', function () {
           switchToCharacter(row.name, function (res) {
-            if (labCtx && labCtx.setHint) labCtx.setHint(res.ok || res.pending ? ('Now playing as ' + row.name + '.') : ('Could not switch to ' + row.name + ' (' + res.reason + ').'));
+            if (labCtx && labCtx.setHint) labCtx.setHint(res.ok || res.pending ? ('Now playing as ' + row.name + '.') : ('Could not switch (' + res.reason + ').'));
             closePeopleWindow(); renderPeopleWindow(); renderHud();
           });
         }));
-        card.appendChild(btn('Pick up', 'hand', function () {
+        actions.appendChild(btn('Pick up', 'hand', function () {
           setCameraMode('invisibleGod');
           var r = pickUpPerson(row.name);
           if (labCtx && labCtx.setHint) labCtx.setHint(r.ok ? ('Picked up ' + row.name + '.') : ('Could not pick up: ' + r.reason));
           renderPeopleWindow(); renderHud();
         }));
-        card.appendChild(btn('Shrink to eyes', 'eye', function () {
-          shrinkToEyeLevel(row.name);
-          closePeopleWindow(); renderPeopleWindow(); renderHud();
+        actions.appendChild(btn('Talk', 'users', function () {
+          var r = interactWith(row.name, 'talk');
+          if (labCtx && labCtx.setHint) labCtx.setHint(row.name + ': ' + (r.reaction || r.reason || 'ok'));
+          renderPeopleWindow(); renderHud();
         }));
+        card.appendChild(actions);
+        card.addEventListener('click', function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest('button')) return;
+          focusPersonCamera(row.name); renderHud();
+        });
         list.appendChild(card);
       });
     }
@@ -1589,7 +2421,13 @@
               if (panel) {
                 panel.classList.add('is-open');
                 var body = doc.getElementById('v6DigestBody');
-                if (body) body.innerHTML = dig.lines.map(function (ln) { return '<div class="v6-people-meta">' + ln + '</div>'; }).join('');
+                if (body) {
+                  var rows2 = (dig.entries && dig.entries.length) ? dig.entries : dig.lines.map(function (ln) { return { line: ln, portrait: null }; });
+                  body.innerHTML = rows2.map(function (en) {
+                    var img = en.portrait ? ('<img src="' + en.portrait + '" alt="">') : '<span></span>';
+                    return '<div class="v6-digest-row">' + img + '<span>' + (en.line || '') + '</span></div>';
+                  }).join('');
+                }
               }
               renderHud();
             }));
@@ -1853,30 +2691,25 @@
   }
   function buildTown(THREE) {
     var group = new THREE.Group();
-    var ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), mat(THREE, 0x7fb069));
+    var gsz = TOWN.groundSize || 560;
+    var ground = new THREE.Mesh(new THREE.PlaneGeometry(gsz, gsz), mat(THREE, 0x7fb069));
     ground.rotation.x = -Math.PI / 2; group.add(ground);
-    group.add(box(THREE, 2, 0.1, 30, 0x555555, 0, 0.05, 0));
-    group.add(box(THREE, 30, 0.1, 2, 0x555555, 0, 0.05, 0));
-    for (var li = 0; li < 6; li++) {
-      var lx = (li % 2 === 0) ? -2 : 2, lz = -12 + li * 5;
-      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 6), mat(THREE, 0x333333));
-      pole.position.set(lx, 1.2, lz); group.add(pole);
-      var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), mat(THREE, 0xffe9a0));
-      lamp.position.set(lx, 2.5, lz); group.add(lamp);
-    }
+    /* District roads — downtown cross + spur toward residential / recreation. */
+    group.add(box(THREE, 6, 0.1, 220, 0x555555, 0, 0.05, 0));
+    group.add(box(THREE, 280, 0.1, 6, 0x555555, -40, 0.05, 0));
+    group.add(box(THREE, 6, 0.1, 160, 0x555555, -160, 0.05, 0));
+    group.add(box(THREE, 160, 0.1, 6, 0x555555, 80, 0.05, 40));
     WORLD_LOTS.forEach(function (lot) {
-      var pad = box(THREE, 5, 0.2, 5, 0xd8cfa8, lot.x, 0.1, lot.z); group.add(pad);
+      var pad = box(THREE, 8, 0.2, 8, 0xd8cfa8, lot.x, 0.1, lot.z); group.add(pad);
       if (lot.id === 'town-square') {
         var fountain = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.4, 0.8, 16), mat(THREE, 0xb8c8d8));
         fountain.position.set(lot.x, 0.5, lot.z); group.add(fountain);
-      } else if (lot.id === 'house-1') {
+      } else if (lot.kind === 'house') {
         group.add(box(THREE, 3, 2.4, 3, 0xe8e0d0, lot.x, 1.3, lot.z));
         var roof = new THREE.Mesh(new THREE.ConeGeometry(2.6, 1.4, 4), mat(THREE, 0x8a4a3a));
         roof.position.set(lot.x, 3.2, lot.z); roof.rotation.y = Math.PI / 4; group.add(roof);
         group.add(box(THREE, 1.6, 0.3, 0.9, 0x4a6a8a, lot.x - 0.6, 0.35, lot.z + 1.9));
         group.add(box(THREE, 0.9, 0.7, 0.9, 0x8a6a4a, lot.x + 0.8, 0.45, lot.z + 1.9));
-        group.add(box(THREE, 0.4, 0.7, 0.4, 0x8a6a4a, lot.x - 0.2, 0.45, lot.z + 1.2));
-        group.add(box(THREE, 0.4, 0.7, 0.4, 0x8a6a4a, lot.x + 1.4, 0.45, lot.z + 1.2));
       } else if (lot.id === 'cafe') {
         group.add(box(THREE, 3, 2.4, 3, 0xf2d8a0, lot.x, 1.3, lot.z));
         var roof2 = new THREE.Mesh(new THREE.ConeGeometry(2.6, 1.4, 4), mat(THREE, 0x8a4a3a));
@@ -1925,7 +2758,7 @@
     appliedMode = mode;
     if (mode === 'invisibleGod' || mode === 'lifeSim') {
       if (ctx.controls) ctx.controls.enabled = true;
-      ctx.camera.position.set(0, mode === 'lifeSim' ? 30 : 18, mode === 'lifeSim' ? 2 : 28);
+      ctx.camera.position.set(0, mode === 'lifeSim' ? TOWN.cameraLifeY : TOWN.cameraGodY, mode === 'lifeSim' ? 40 : TOWN.cameraGodZ);
       if (ctx.controls && ctx.controls.target) ctx.controls.target.set(0, 0, 0);
     } else if (mode === 'firstPerson') {
       if (ctx.controls) ctx.controls.enabled = false;

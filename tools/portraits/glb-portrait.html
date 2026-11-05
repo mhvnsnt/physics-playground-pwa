@@ -1,0 +1,94 @@
+<!doctype html>
+<html><head><meta charset=utf-8>
+<style>html,body{margin:0;background:#1a1520;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<script src="/vendor/three/three.min.js"></script>
+<script src="/vendor/three/GLTFLoader.js"></script>
+<script type="module">
+import { MeshoptDecoder } from '/vendor/three/meshopt_decoder.mjs';
+window.MeshoptDecoder = MeshoptDecoder;
+window.__meshoptReady = MeshoptDecoder.ready ? MeshoptDecoder.ready.then(() => true) : Promise.resolve(true);
+</script>
+<script>
+const params = new URLSearchParams(location.search);
+const file = params.get('file');
+const SIZE = 256;
+window.__ready = false; window.__error = null; window.__dataUrl = null; window.__info = null;
+(async function(){
+  try {
+    if (!file) throw new Error('no file');
+    for (let i = 0; i < 200 && !window.__meshoptReady; i++) await new Promise(r => setTimeout(r, 25));
+    if (window.__meshoptReady) await window.__meshoptReady;
+    if (!THREE.GLTFLoader) throw new Error('no GLTFLoader');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x2a2038);
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 500);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+    renderer.setSize(SIZE, SIZE); renderer.setPixelRatio(1);
+    renderer.outputColorSpace = THREE.SRGBColorSpace || THREE.sRGBEncoding;
+    document.body.appendChild(renderer.domElement);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    scene.add(new THREE.HemisphereLight(0xfff5ea, 0x3a2848, 1.0));
+    const key = new THREE.DirectionalLight(0xffe8d4, 1.4); key.position.set(2.5, 4, 3); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xa8c4ff, 0.7); fill.position.set(-3, 2, -1.5); scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffc0e0, 0.45); rim.position.set(0, 2, -3); scene.add(rim);
+    const loader = new THREE.GLTFLoader();
+    if (window.MeshoptDecoder) loader.setMeshoptDecoder(window.MeshoptDecoder);
+    const gltf = await new Promise((res, rej) => loader.load(file, res, undefined, rej));
+    const root = gltf.scene; scene.add(root);
+    let meshCount = 0;
+    root.traverse(o => {
+      if (o.isSkinnedMesh || o.isMesh) {
+        meshCount++;
+        o.frustumCulled = false;
+        o.visible = true;
+        if (o.material) {
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach(m => {
+            if (!m) return;
+            m.transparent = false;
+            m.opacity = 1;
+            m.depthWrite = true;
+            m.side = THREE.DoubleSide;
+            if (m.map) m.map.colorSpace = THREE.SRGBColorSpace || THREE.sRGBEncoding;
+            m.needsUpdate = true;
+          });
+        }
+      }
+    });
+    // Reset skeleton to bind pose if present
+    root.traverse(o => {
+      if (o.isSkinnedMesh && o.skeleton) {
+        o.skeleton.pose();
+        o.skeleton.update();
+      }
+    });
+    root.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(root);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    window.__info = { meshCount, size: [size.x, size.y, size.z], center: [center.x, center.y, center.z], empty: box.isEmpty() };
+    if (box.isEmpty() || size.length() < 1e-4) throw new Error('empty bbox meshes=' + meshCount);
+    // Face / upper-torso crop
+    const faceY = box.min.y + size.y * 0.78;
+    const target = new THREE.Vector3(center.x, faceY, center.z);
+    const maxDim = Math.max(size.x, size.y * 0.35, size.z, 0.2);
+    const dist = maxDim * 2.1;
+    camera.near = Math.max(0.01, dist / 100);
+    camera.far = dist * 20;
+    camera.updateProjectionMatrix();
+    camera.position.set(target.x + dist * 0.12, target.y + dist * 0.02, target.z + dist);
+    camera.lookAt(target);
+    for (let i = 0; i < 8; i++) {
+      await new Promise(r => requestAnimationFrame(r));
+      renderer.render(scene, camera);
+    }
+    window.__dataUrl = renderer.domElement.toDataURL('image/png');
+    window.__ready = true;
+  } catch (e) {
+    window.__error = String(e && e.message || e);
+    window.__ready = true;
+  }
+})();
+</script>
+</body></html>

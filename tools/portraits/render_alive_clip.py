@@ -350,18 +350,35 @@ def add_ground(z0):
     return ground
 
 def place_feet_on_ground():
-    """Translate all armature roots so bbox min Z == 0 at frame_start (upright pose)."""
+    """Feet on Z=0 at frame_start, then per-frame Z so lowest mesh stays grounded."""
     sc.frame_set(sc.frame_start)
     bpy.context.view_layer.update()
     mins, maxs, found = eval_bbox()
     if not found:
         return 0.0
-    dz = -mins.z
-    for o in bpy.data.objects:
-        if o.type == "ARMATURE" and o.parent is None:
-            o.location.z += dz
+    dz0 = -mins.z
+    roots = [o for o in bpy.data.objects if o.type == "ARMATURE" and o.parent is None]
+    for o in roots:
+        o.location.z += dz0
     bpy.context.view_layer.update()
-    print("PLACE_GROUND dz", round(dz, 4))
+    print("PLACE_GROUND dz", round(dz0, 4))
+    for o in roots:
+        o.keyframe_insert(data_path="location", index=2, frame=sc.frame_start)
+    for fr in range(sc.frame_start, sc.frame_end + 1):
+        sc.frame_set(fr)
+        bpy.context.view_layer.update()
+        mins, maxs, found = eval_bbox()
+        if not found:
+            continue
+        dz = -mins.z
+        for o in roots:
+            if abs(dz) >= 1e-5:
+                o.location.z += dz
+            o.keyframe_insert(data_path="location", index=2, frame=fr)
+        bpy.context.view_layer.update()
+    sc.frame_set(sc.frame_start)
+    bpy.context.view_layer.update()
+    print("PLACE_GROUND per-frame plant", sc.frame_start, "-", sc.frame_end)
     return 0.0
 
 def fit_camera():

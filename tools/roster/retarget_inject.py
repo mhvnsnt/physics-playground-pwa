@@ -67,7 +67,7 @@ def pats(key, sd=None):
     L = {'L': ['l', 'Left', '.L', '_l', '_L'], 'R': ['r', 'Right', '.R', '_r', '_R']}
     s = sd or ''
     c = {
-     'hips': [r'DEF-bip_pelvis', r'^hips$', r'DEF-hips', r'DEF-spine$', r'(mixamorig:)?Hips', r'^hip$', r'pelvis', r'root\.x', r'bip_pelvis', r'^spine$'],
+     'hips': [r'DEF-bip_pelvis', r'^hips$', r'DEF-hips', r'DEF-spine$', r'(mixamorig:)?Hips', r'pelvis', r'^hip$', r'root\.x', r'bip_pelvis', r'^spine$'],
      'spine1': [r'DEF-bip_spine_0', r'DEF-spine\.001', r'(mixamorig:)?Spine$', r'abdomenLower', r'spine_?01', r'spine_01\.x', r'bip_spine_0', r'spine\.001$'],
      'spine2': [r'DEF-bip_spine_1', r'DEF-spine\.002', r'(mixamorig:)?Spine1', r'abdomenUpper', r'spine_?02', r'spine_02\.x', r'bip_spine_1', r'spine\.002$'],
      'chest': [r'DEF-bip_spine_2', r'DEF-bip_spine_3', r'DEF-spine\.003', r'(mixamorig:)?Spine2', r'^chest$', r'chestLower', r'spine_?03', r'spine_03\.x', r'bip_spine_2', r'bip_spine_3', r'spine\.003$'],
@@ -191,18 +191,32 @@ def main():
             Pw = Tg.world(par, tover)[1] if par is not None else np.array([0, 0, 0, 1.0])
             L = qmul(qinv(Pw), Q); L /= np.linalg.norm(L)
             if f and np.dot(L, out[ti][f-1]) < 0: L = -L
-            # t61 upright: correct hips BEFORE children so FK stays coherent
+            # t61-v3 upright: swing so REST-up axis stays world +Y (Genesis hip
+            # rest has local +Y -> world -Y; forcing raw local +Y flipped pelvis 180°).
             if a.upright_hips and k == 'hips':
                 Pw = Tg.world(Tg.parent.get(ti), tover)[1] if Tg.parent.get(ti) is not None else np.array([0.,0.,0.,1.])
                 Ww = qmul(Pw, L)
-                x,y,z,w = Ww
-                up = np.array([2*(x*y - w*z), 1 - 2*(x*x + z*z), 2*(y*z + w*x)])
+                rest_up_local = qrot(qinv(Rt), np.array([0., 1., 0.]))
+                up = qrot(Ww, rest_up_local)
                 n = np.linalg.norm(up)
                 if n > 1e-8:
                     up /= n
-                    Ww = qmul(qbetween(up, np.array([0.,1.,0.])), Ww)
-                    L = qmul(qinv(Pw), Ww); L /= np.linalg.norm(L)
-                    if f and np.dot(L, out[ti][f-1]) < 0: L = -L
+                    if float(np.dot(up, np.array([0., 1., 0.]))) < 0.98:
+                        Ww = qmul(qbetween(up, np.array([0., 1., 0.])), Ww)
+                        L = qmul(qinv(Pw), Ww); L /= np.linalg.norm(L)
+                        if f and np.dot(L, out[ti][f-1]) < 0: L = -L
+            # Soften legs toward rest so Genesis proportions don't read as a deep squat.
+            if a.upright_hips and (k.startswith('thigh.') or k.startswith('shin.')):
+                rest_l = Tg.local(ti)[1]; rest_l = rest_l / np.linalg.norm(rest_l)
+                if np.dot(L, rest_l) < 0: L = -L
+                sl = 0.40
+                d = float(np.clip(np.dot(L, rest_l), -1, 1))
+                if d > 0.9995:
+                    L = L + sl * (rest_l - L); L = L / np.linalg.norm(L)
+                else:
+                    th = np.arccos(d); s = np.sin(th)
+                    L = (np.sin((1 - sl) * th) * L + np.sin(sl * th) * rest_l) / s
+                if f and np.dot(L, out[ti][f - 1]) < 0: L = -L
             tover[ti] = L; out[ti][f] = L
 
     an_extras_sec = {'secondary': 0}

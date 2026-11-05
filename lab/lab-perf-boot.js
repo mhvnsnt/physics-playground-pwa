@@ -70,7 +70,7 @@
     // NOTE: matter/hammer/marked stay in boot on purpose — app.js exits
     // early if Matter is missing, so deferring them would break tab switching.
     'demos': ['vendor/zzfx/ZzFX.js', 'vendor/lil-gui/lil-gui.umd.min.js'],
-    'lab-menus': ['lab/lab-living-mind.js', 'lab/lab-menus-v5-world.js', 'lab/lab-menus-v6-world.js'],
+    'lab-menus': ['lab/lab-living-mind.js', 'lab/lab-body-loop.js', 'lab/lab-tissue-lattice.js', 'lab/lab-drive-loop.js', 'lab/lab-menus-v5-world.js', 'lab/lab-menus-v6-world.js'],
     'menus-legacy': ['lab/lab-menus-v3.js', 'lab/lab-menus-v3-scaling.js',
       'lab/lab-menus-v4-world.js', 'lab/lab-menus-v4-life.js'],
     'physics': ['lab/core/xpbd.js', 'lab/core/moveset.js', 'lab/core/humanoid.js',

@@ -4,6 +4,9 @@ import vm from 'node:vm';
 
 function load(path) {
   const mind = readFileSync(new URL('./lab-living-mind.js', import.meta.url), 'utf8');
+  const body = readFileSync(new URL('./lab-body-loop.js', import.meta.url), 'utf8');
+  const tissue = readFileSync(new URL('./lab-tissue-lattice.js', import.meta.url), 'utf8');
+  const drive = readFileSync(new URL('./lab-drive-loop.js', import.meta.url), 'utf8');
   const code = readFileSync(new URL(path, import.meta.url), 'utf8');
   const sandbox = { console };
   sandbox.window = sandbox; sandbox.globalThis = sandbox;
@@ -33,6 +36,9 @@ function load(path) {
   sandbox.localStorage = { _s: {}, getItem(k) { return this._s[k] || null; }, setItem(k, v) { this._s[k] = v; } };
   vm.createContext(sandbox);
   vm.runInContext(mind, sandbox);
+  vm.runInContext(body, sandbox);
+  vm.runInContext(tissue, sandbox);
+  vm.runInContext(drive, sandbox);
   vm.runInContext(code + '\nthis.__api = PhysicsLabMenusV6; this.__labs = PhysicsLab.labs;', sandbox);
   return { sandbox, code };
 }
@@ -355,6 +361,113 @@ for (const row of V6.LIFE_ROSTER) {
 }
 check('every LIFE_ROSTER person has a mind', mindsOk, String(V6.LIFE_ROSTER.length));
 
+
+
+/* ---- Body loop + Stop (t28) ---- */
+check('body loop API loaded', !!S.PhysicsLabBodyLoop && typeof S.PhysicsLabBodyLoop.stepBody === 'function');
+check('toy catalog has MagicWand + AnalHook', !!(S.PhysicsLabBodyLoop && S.PhysicsLabBodyLoop.TOY_CATALOG.MagicWand && S.PhysicsLabBodyLoop.TOY_CATALOG.AnalHook));
+{
+  V6.adultSetConsent('Qhala', true);
+  const before = V6.bodyFor('Qhala');
+  const r = V6.interactWith('Qhala', 'kink', { roll: 0.01, intensityDelta: 20, withName: 'Adri' });
+  const after = V6.bodyFor('Qhala');
+  check('interact moves saturation S upward', !!(after && before && after.S > before.S), JSON.stringify({ before: before && before.S, after: after && after.S, reaction: r && r.reaction }));
+  check('interact raises jiggle energy', !!(after && after.jiggleEnergy > 0), String(after && after.jiggleEnergy));
+  check('interact returns body chips', Array.isArray(r.chips) && r.chips.length >= 1 && r.chips.length <= 8, String(r.chips && r.chips.length));
+  const spiral0 = (V6.world.lives.Qhala && V6.world.lives.Qhala.spiral) || 0;
+  check('spiral number present after body loop', typeof spiral0 === 'number');
+  const rel = V6.world.relationships;
+  check('relate map exists after interact', !!rel);
+}
+{
+  const item = V6.interactWithItem('Qhala', 'MagicWand', { roll: 0.02 });
+  check('item interact ok with consent', item && item.ok === true, JSON.stringify(item));
+  const miss = V6.interactWithItem('Qhala', 'NotARealToy');
+  check('missing item refused honestly', miss && miss.ok === false && miss.reason === 'unknown-or-missing-item');
+}
+{
+  V6.adultSetConsent('Qhala', true);
+  V6.interactWith('Qhala', 'kink', { roll: 0.01, intensityDelta: 40 });
+  const mid = V6.ensureAdult('Qhala');
+  check('intensity rose under consent', mid.intensity > 0, String(mid.intensity));
+  V6.adultStop('Qhala');
+  const stopped = V6.ensureAdult('Qhala');
+  const body = V6.bodyFor('Qhala');
+  check('Stop zeroes adult intensity', stopped.intensity === 0 && stopped.consentOn === false && stopped.stopped === true);
+  check('Stop clears jiggle energy', !!(body && body.jiggleEnergy === 0), String(body && body.jiggleEnergy));
+  const blocked = V6.interactWith('Qhala', 'kink', { roll: 0.01 });
+  check('kink blocked after Stop until consent', blocked.ok === false && blocked.reaction === 'stop');
+}
+
+
+/* ---- Tissue lattice from Funnel-and-rod / Physics-sandbox (t29) ---- */
+check('tissue lattice API loaded', !!S.PhysicsLabTissueLattice && typeof S.PhysicsLabTissueLattice.stepTissue === 'function');
+check('XPBD compliance from sandbox', S.PhysicsLabTissueLattice.XPBD.compliance.distance === 0.001 && S.PhysicsLabTissueLattice.XPBD.substeps === 5);
+check('Funnel tear threshold 2.5', S.PhysicsLabTissueLattice.FUNNEL.tearingThreshold === 2.5);
+{
+  V6.adultSetConsent('Adri', true);
+  V6.interactWith('Adri', 'kink', { roll: 0.01, intensityDelta: 30, dt: 2 });
+  const tissue = V6.tissueFor('Adri');
+  check('tissue stretch moves above rest', !!(tissue && tissue.stretch > 1.0), JSON.stringify(tissue && { stretch: tissue.stretch, bulge: tissue.bulge }));
+  check('tissue viscosity is a number', !!(tissue && typeof tissue.viscosity === 'number'));
+  check('tissue stretch clamped at tear limit', !!(tissue && tissue.stretch <= tissue.limits.tear + 1e-6));
+  // Lattice 2D solver smoke: pin two ends, pull middle
+  const TL = S.PhysicsLabTissueLattice;
+  const parts = [
+    { x: 0, y: 0, vx: 0, vy: 0, px: 0, py: 0, pin: true },
+    { x: 1, y: 0, vx: 0, vy: 0, px: 1, py: 0, pin: false },
+    { x: 2, y: 0, vx: 0, vy: 0, px: 2, py: 0, pin: true }
+  ];
+  const springs = [{ i: 0, j: 1, rest: 1, lambda: 0 }, { i: 1, j: 2, rest: 1, lambda: 0 }];
+  parts[1].y = 0.5; // displace
+  TL.stepLattice2D(parts, springs, { dt: 1/30, substeps: 5 });
+  check('lattice 2D pulls middle back toward rest line', Math.abs(parts[1].y) < 0.5, String(parts[1].y));
+  V6.adultStop('Adri');
+  const afterStop = V6.tissueFor('Adri');
+  check('Stop zeros lattice energy', !!(afterStop && afterStop.latticeEnergy === 0), String(afterStop && afterStop.latticeEnergy));
+}
+
+
+
+/* ---- Drive loop mind↔body (t30/t31) — Bancroft / Berridge / headspace ---- */
+check('drive loop API loaded', !!S.PhysicsLabDriveLoop && typeof S.PhysicsLabDriveLoop.bodyInfluencesMind === 'function');
+{
+  V6.adultSetConsent('Pond', true);
+  const d0 = V6.drivesFor('Pond');
+  check('drives default has excitation+inhibition', !!(d0 && typeof d0.excitation === 'number' && typeof d0.inhibition === 'number'));
+  check('drives start idle stage', d0.stage === 'idle');
+  // Raise body S/strain via consented kink — should raise craving / excitation
+  V6.interactWith('Pond', 'kink', { roll: 0.01, intensityDelta: 35, dt: 2 });
+  V6.interactWith('Pond', 'kink', { roll: 0.01, intensityDelta: 25, dt: 2 });
+  const d1 = V6.drivesFor('Pond');
+  const b1 = V6.bodyFor('Pond');
+  check('body S rose under consent', !!(b1 && b1.S > 0.05), String(b1 && b1.S));
+  check('body→mind: craving rose with S', !!(d1 && d1.craving > d0.craving), JSON.stringify({ before: d0.craving, after: d1 && d1.craving }));
+  check('body→mind: excitation rose', !!(d1 && d1.excitation >= d0.excitation), JSON.stringify({ before: d0.excitation, after: d1 && d1.excitation }));
+  check('stage left idle under intensity', !!(d1 && d1.stage !== 'idle'), String(d1 && d1.stage));
+  // Force high headspace by simulating consented intensity + body influence steps
+  const life = V6.ensureLife('Pond');
+  life.adult.intensity = 80;
+  life.body.S = 0.7;
+  S.PhysicsLabDriveLoop.bodyInfluencesMind(life, 3);
+  S.PhysicsLabDriveLoop.bodyInfluencesMind(life, 3);
+  const d2 = V6.drivesFor('Pond');
+  check('headspace rises under consent+intensity', !!(d2 && d2.headspace > 10), String(d2 && d2.headspace));
+  // Mind→body: high craving/excitation should amplify I vs low
+  const lifeHi = V6.ensureLife('Pond');
+  lifeHi.drives.craving = 80; lifeHi.drives.excitation = 80; lifeHi.drives.inhibition = 10; lifeHi.drives.headspace = 60;
+  const Ihi = S.PhysicsLabDriveLoop.mindInfluencesBodyInput(lifeHi, 0.4);
+  lifeHi.drives.craving = 5; lifeHi.drives.excitation = 20; lifeHi.drives.inhibition = 80; lifeHi.drives.headspace = 0;
+  const Ilo = S.PhysicsLabDriveLoop.mindInfluencesBodyInput(lifeHi, 0.4);
+  check('mind→body: high craving/excitation amplifies I', Ihi > Ilo, JSON.stringify({ Ihi, Ilo }));
+  // Stop clears intensity + headspace escalation
+  V6.adultStop('Pond');
+  const dStop = V6.drivesFor('Pond');
+  const aStop = V6.ensureAdult('Pond');
+  check('Stop zeroes intensity+consent', aStop.intensity === 0 && aStop.consentOn === false && aStop.stopped === true);
+  check('Stop clears headspace', !!(dStop && dStop.headspace === 0), String(dStop && dStop.headspace));
+  check('Stop clears absorption', !!(dStop && dStop.absorption === 0), String(dStop && dStop.absorption));
+}
 
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

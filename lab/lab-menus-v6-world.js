@@ -405,7 +405,7 @@
         slotStart: -1, memory: [], y: 0, stumbleLeft: 0, held: false, frozen: false,
         seekingHome: false, lastReaction: null, reactionAnim: null, reactionUntil: 0,
         packageInterrupted: false, resumeLot: null,
-        needs: defaultNeeds(), moodChip: null, dead: false, unplayable: false
+        needs: defaultNeeds(), moodChip: null, dead: false, unplayable: false, body: null
       };
     } else {
       if (!world.lives[name].homeLot) world.lives[name].homeLot = homeLotFor(name);
@@ -415,6 +415,18 @@
       world.lives[name].unplayable = false;
     }
     try { ensureMind(name); } catch (eMind) {}
+    try {
+      var BL0 = root.PhysicsLabBodyLoop;
+      if (BL0) BL0.ensureBody(world.lives[name]);
+    } catch (eBody) {}
+    try {
+      var DL0 = root.PhysicsLabDriveLoop;
+      if (DL0) DL0.ensureDrives(world.lives[name]);
+    } catch (eDrv) {}
+    try {
+      var TL0e = root.PhysicsLabTissueLattice;
+      if (TL0e) TL0e.ensureTissue(world.lives[name]);
+    } catch (eTis) {}
     return world.lives[name];
   }
   function remember(name, place, activity) {
@@ -1048,6 +1060,14 @@
     var life = ensureLife(name);
     life.lastReaction = 'stop';
     life.reactionAnim = 'stop';
+    try {
+      var BL = root.PhysicsLabBodyLoop;
+      if (BL) life.bodySnap = BL.zeroAdultBody(life);
+    } catch (eStopBody) {}
+    try {
+      var DL = root.PhysicsLabDriveLoop;
+      if (DL) life.driveSnap = DL.clearHeadspace(life);
+    } catch (eStopDrv) {}
     return a;
   }
   function pickReaction(name, kind, opts) {
@@ -1100,6 +1120,16 @@
     if (kind === 'grab') { weights.shy += 6; weights.curious += 4; }
     if (kind === 'tickle' || kind === 'poke') { weights.joyful += 8; weights.satisfied += 4; }
     if (adult.stopped) { weights.stop = 100; }
+    try {
+      var DLw = root.PhysicsLabDriveLoop;
+      if (DLw) {
+        var mods = DLw.reactionWeightMods(life);
+        var mk = Object.keys(mods);
+        for (var mi = 0; mi < mk.length; mi++) {
+          if (weights[mk[mi]] != null) weights[mk[mi]] = Math.max(0, weights[mk[mi]] + mods[mk[mi]]);
+        }
+      }
+    } catch (eW) {}
     var total = 0, ids = Object.keys(weights);
     for (var i = 0; i < ids.length; i++) total += Math.max(0, weights[ids[i]]);
     if (opts.forceId && weights[opts.forceId] != null) return { id: opts.forceId, weight: weights[opts.forceId] };
@@ -1181,11 +1211,74 @@
       }
       life.packageInterrupted = false;
     }
+    var bodySnap = null;
+    try {
+      var BL = root.PhysicsLabBodyLoop;
+      if (BL) {
+        bodySnap = BL.applyInteractToBody(life, kind, {
+          reactionId: picked.id,
+          itemId: opts.itemId || null,
+          dt: opts.dt == null ? 1 : opts.dt
+        });
+        life.bodySnap = bodySnap;
+        /* Neuro bonding/stress feeds spiral + relate lightly. */
+        if (bodySnap && bodySnap.neuro) {
+          if (bodySnap.neuro.stress > 70) {
+            try { ensureMind(name).deepenSpiral(4); } catch (eSp) {}
+          } else if (bodySnap.neuro.bonding > 60 && bodySnap.neuro.comfort > 40) {
+            try { ensureMind(name).easeSpiral(3); } catch (eEs) {}
+          }
+          life.spiral = (minds[name] && minds[name].spiral) || life.spiral || 0;
+          life.spiralState = (minds[name] && minds[name].spiralState) || life.spiralState || null;
+        }
+      }
+    } catch (eBodyLoop) {}
+    var driveSnap = null;
+    try {
+      var DL = root.PhysicsLabDriveLoop;
+      if (DL) {
+        driveSnap = DL.noteEncounter(life, {
+          reactionId: picked.id,
+          dt: opts.dt == null ? 1 : opts.dt,
+          seductionDelta: (kind === 'kink' || kind === 'posed' || kind === 'item') ? 6 : 2
+        });
+        life.driveSnap = driveSnap;
+        try {
+          ensureMind(name).observe(
+            name + ' felt ' + picked.id + ' (stage ' + (driveSnap.stage || 'idle') + ').',
+            driveSnap.headspace > 40 ? 6 : 3
+          );
+        } catch (eMem) {}
+      }
+    } catch (eDrv) {}
+    var chipsOut = [];
+    try {
+      if (root.PhysicsLabBodyLoop) chipsOut = root.PhysicsLabBodyLoop.bodyChips(life);
+    } catch (eCh) {}
     return {
       ok: true, name: name, kind: kind, reaction: picked.id,
       anim: anim.anim, intensity: adult.intensity, consentOn: adult.consentOn,
-      owedClip: anim.owedClip, personality: life.personality
+      owedClip: anim.owedClip, personality: life.personality,
+      body: bodySnap, drives: driveSnap,
+      chips: chipsOut
     };
+  }
+
+  /** Item use: only if the toy file is catalogued. Drives arousal/jiggle via body loop. */
+  function interactWithItem(name, itemId, opts) {
+    opts = opts || {};
+    var BL = root.PhysicsLabBodyLoop;
+    if (!BL || !BL.TOY_CATALOG[itemId]) {
+      return { ok: false, reason: 'unknown-or-missing-item', itemId: itemId };
+    }
+    var adult = ensureAdult(name);
+    if (!adult.consentOn || adult.stopped) {
+      adultStop(name);
+      return { ok: false, reason: 'consent-required', itemId: itemId, reaction: 'stop', intensity: 0 };
+    }
+    opts.itemId = itemId;
+    opts.intensityDelta = opts.intensityDelta == null ? 10 : opts.intensityDelta;
+    return interactWith(name, 'item', opts);
   }
 
 
@@ -1996,8 +2089,37 @@
     homeLotFor: homeLotFor, PERSON_HOMES: PERSON_HOMES,
     stageFor: stageFor, relatePair: relatePair, bondsFor: bondsFor, bestFriendName: bestFriendName,
     peopleAtLot: peopleAtLot, canInteract: canInteract, distLots: distLots,
-    interactWith: interactWith, pickReaction: pickReaction, prefsFor: prefsFor,
+    interactWith: interactWith, interactWithItem: interactWithItem, pickReaction: pickReaction, prefsFor: prefsFor,
     adultSetConsent: adultSetConsent, adultStop: adultStop, ensureAdult: ensureAdult,
+    bodyFor: function (name) {
+      var life = ensureLife(name);
+      var BL = root.PhysicsLabBodyLoop;
+      return BL ? BL.snapshot(life) : null;
+    },
+    bodyChipsFor: function (name) {
+      var life = ensureLife(name);
+      var BL = root.PhysicsLabBodyLoop;
+      return BL ? BL.bodyChips(life) : [];
+    },
+    listToys: function () {
+      var BL = root.PhysicsLabBodyLoop;
+      return BL ? BL.listToys() : [];
+    },
+    tissueFor: function (name) {
+      var life = ensureLife(name);
+      var TL = root.PhysicsLabTissueLattice;
+      return TL ? TL.snapshotTissue(life) : null;
+    },
+    drivesFor: function (name) {
+      var life = ensureLife(name);
+      var DL = root.PhysicsLabDriveLoop;
+      return DL ? DL.snapshot(life) : null;
+    },
+    driveChipsFor: function (name) {
+      var life = ensureLife(name);
+      var DL = root.PhysicsLabDriveLoop;
+      return DL ? DL.driveChips(life) : [];
+    },
     REACTION_IDS: REACTION_IDS, PERSON_PREFS: PERSON_PREFS,
     NEED_KEYS: NEED_KEYS, NEED_LOTS: NEED_LOTS, NEED_ACTIONS: NEED_ACTIONS,
     defaultNeeds: defaultNeeds, moodFromNeeds: moodFromNeeds, applyNeedDelta: applyNeedDelta,

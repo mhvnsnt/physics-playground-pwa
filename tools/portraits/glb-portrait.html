@@ -12,7 +12,9 @@ window.__meshoptReady = MeshoptDecoder.ready ? MeshoptDecoder.ready.then(() => t
 <script>
 const params = new URLSearchParams(location.search);
 const file = params.get('file');
-const SIZE = 256;
+const clipWant = params.get('clip') || '';
+const sampleT = parseFloat(params.get('t') || ''); // absolute seconds; default mid
+const SIZE = parseInt(params.get('size') || '256', 10) || 256;
 window.__ready = false; window.__error = null; window.__dataUrl = null; window.__info = null;
 (async function(){
   try {
@@ -22,16 +24,16 @@ window.__ready = false; window.__error = null; window.__dataUrl = null; window._
     if (!THREE.GLTFLoader) throw new Error('no GLTFLoader');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x2a2038);
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 500);
+    const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 500);
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
     renderer.setSize(SIZE, SIZE); renderer.setPixelRatio(1);
     renderer.outputColorSpace = THREE.SRGBColorSpace || THREE.sRGBEncoding;
     document.body.appendChild(renderer.domElement);
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    scene.add(new THREE.HemisphereLight(0xfff5ea, 0x3a2848, 1.0));
-    const key = new THREE.DirectionalLight(0xffe8d4, 1.4); key.position.set(2.5, 4, 3); scene.add(key);
-    const fill = new THREE.DirectionalLight(0xa8c4ff, 0.7); fill.position.set(-3, 2, -1.5); scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xffc0e0, 0.45); rim.position.set(0, 2, -3); scene.add(rim);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+    scene.add(new THREE.HemisphereLight(0xfff5ea, 0x3a2848, 0.95));
+    const key = new THREE.DirectionalLight(0xffe8d4, 1.55); key.position.set(2.5, 4, 3); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xa8c4ff, 0.75); fill.position.set(-3, 2, -1.5); scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffc0e0, 0.55); rim.position.set(0, 2, -3); scene.add(rim);
     const loader = new THREE.GLTFLoader();
     if (window.MeshoptDecoder) loader.setMeshoptDecoder(window.MeshoptDecoder);
     const gltf = await new Promise((res, rej) => loader.load(file, res, undefined, rej));
@@ -56,30 +58,67 @@ window.__ready = false; window.__error = null; window.__dataUrl = null; window._
         }
       }
     });
-    // Reset skeleton to bind pose if present
-    root.traverse(o => {
-      if (o.isSkinnedMesh && o.skeleton) {
-        o.skeleton.pose();
-        o.skeleton.update();
-      }
-    });
+
+    // Play REAL clip — mid sample (never force bind/T-pose)
+    const clips = gltf.animations || [];
+    let clip = null;
+    if (clipWant) {
+      clip = clips.find(c => c.name === clipWant)
+        || clips.find(c => c.name.toLowerCase().includes(clipWant.toLowerCase()));
+    }
+    if (!clip && clips.length) {
+      clip = clips.find(c => /idle|life|authored|step/i.test(c.name)) || clips[0];
+    }
+    let clipTime = 0;
+    let clipName = null;
+    let posed = false;
+    if (clip && THREE.AnimationMixer) {
+      const mixer = new THREE.AnimationMixer(root);
+      const action = mixer.clipAction(clip);
+      action.play();
+      const dur = Math.max(clip.duration || 0, 0.001);
+      clipTime = Number.isFinite(sampleT) && sampleT >= 0 ? Math.min(sampleT, dur * 0.95) : dur * 0.45;
+      mixer.setTime(clipTime);
+      root.updateMatrixWorld(true);
+      posed = clipTime > 0.001;
+      clipName = clip.name;
+    } else {
+      // Honest: no moving clip — do NOT reset to bind pose; leave file default
+      clipName = null;
+    }
+
     root.updateMatrixWorld(true);
+    // Prefer head bone for look-at if present
+    let head = null;
+    root.traverse(o => {
+      if (head) return;
+      if (o.isBone && /head|neck|Head|Neck/i.test(o.name)) head = o;
+    });
     const box = new THREE.Box3().setFromObject(root);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
-    window.__info = { meshCount, size: [size.x, size.y, size.z], center: [center.x, center.y, center.z], empty: box.isEmpty() };
-    if (box.isEmpty() || size.length() < 1e-4) throw new Error('empty bbox meshes=' + meshCount);
-    // Face / upper-torso crop
-    const faceY = box.min.y + size.y * 0.78;
-    const target = new THREE.Vector3(center.x, faceY, center.z);
-    const maxDim = Math.max(size.x, size.y * 0.35, size.z, 0.2);
-    const dist = maxDim * 2.1;
+    let target;
+    if (head) {
+      const hp = new THREE.Vector3();
+      head.getWorldPosition(hp);
+      target = hp;
+    } else {
+      const faceY = box.min.y + size.y * 0.82;
+      target = new THREE.Vector3(center.x, faceY, center.z);
+    }
+    const maxDim = Math.max(size.x * 0.45, size.y * 0.22, size.z * 0.45, 0.15);
+    const dist = maxDim * 2.35;
     camera.near = Math.max(0.01, dist / 100);
     camera.far = dist * 20;
     camera.updateProjectionMatrix();
-    camera.position.set(target.x + dist * 0.12, target.y + dist * 0.02, target.z + dist);
+    camera.position.set(target.x + dist * 0.1, target.y + dist * 0.02, target.z + dist);
     camera.lookAt(target);
-    for (let i = 0; i < 8; i++) {
+    window.__info = {
+      meshCount, clipName, clipTime, posed, clipCount: clips.length,
+      size: [size.x, size.y, size.z], empty: box.isEmpty()
+    };
+    if (box.isEmpty() || size.length() < 1e-4) throw new Error('empty bbox meshes=' + meshCount);
+    for (let i = 0; i < 10; i++) {
       await new Promise(r => requestAnimationFrame(r));
       renderer.render(scene, camera);
     }
@@ -92,3 +131,4 @@ window.__ready = false; window.__error = null; window.__dataUrl = null; window._
 })();
 </script>
 </body></html>
+echo "glb-portrait.html updated"

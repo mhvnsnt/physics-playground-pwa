@@ -31,3 +31,10 @@ Deployable feat-branch preview. Product = in-game mixer on phone/study GLBs, not
 ## Constraints
 
 No PR merge (#48/#49/#50), no `--branch main`, no Qhala_complete overwrite, no HS2/smutba download.
+
+## Preview (feat only — not `--branch main`)
+
+- Deployment: https://02b02d56.physics-playground-pwa.pages.dev
+- Alias: https://feat-source-first-roster-and.physics-playground-pwa.pages.dev
+- menus-v6: **213 passed**
+- HEAD: `bcc4883`

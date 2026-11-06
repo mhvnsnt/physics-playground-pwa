@@ -1,0 +1,68 @@
+{
+  "name": "Conduit",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/favorites-lane1/conduit/extract/Conduit Model.blend",
+  "measurement_source_note": "",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "Body Suit",
+    "Conduit Mesh",
+    "conduit upper kit Mesh",
+    "Harness",
+    "suit Mesh"
+  ],
+  "measurements": {
+    "height": {
+      "feet_inches": "6 ft 2.3 in",
+      "inches": 74.3,
+      "cm": 188.8,
+      "method": "Body mesh bounding height in the file, feet to top of head, in a standing rest pose."
+    },
+    "waist_circumference_inches": 31.4,
+    "hip_circumference_inches": 41.7,
+    "thigh_circumference_inches": 28.4,
+    "hip_to_ankle_inches": 38.1
+  },
+  "ratios": {
+    "waist_hip": 0.75
+  },
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
+  },
+  "weight_estimate": {
+    "kg_central": 104.9,
+    "kg_range": [
+      101.1,
+      111.8
+    ],
+    "lb_central": 231,
+    "lb_range": [
+      223,
+      246
+    ],
+    "volume_m3": 0.1065
+  },
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "bust circumference",
+      "reason": "Bust slice did not give a clean torso-only loop in this mesh (arms, clothing, or a multi-layer body mesh got in the way). Not guessed."
+    },
+    {
+      "measurement": "neck circumference",
+      "reason": "Neck slice did not give a clean loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "shoulder width",
+      "reason": "Shoulder bone heads in this file sit near the spine, so bone distance is not shoulder width, and the shoulder slice merges with the arms. Not guessed."
+    }
+  ],
+  "raw": {
+    "height_m": 1.8882556036114693,
+    "bust_m": 1.8934463264100072,
+    "waist_m": 0.7963979815805001,
+    "hip_m": 1.0590547032068265,
+    "volume_slice_m3": 0.10645845108227325
+  }
+}

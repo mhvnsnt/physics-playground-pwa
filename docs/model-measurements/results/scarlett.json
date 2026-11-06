@@ -1,0 +1,110 @@
+{
+  "label": "Scarlett",
+  "source": "/home/hatch/workspace/hold-none-work/src/Scarlett.glb",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "Mouth ",
+    "Scarlett "
+  ],
+  "all_mesh": [
+    [
+      "Brows",
+      20,
+      true
+    ],
+    [
+      "Eyes",
+      578,
+      true
+    ],
+    [
+      "Hair",
+      1368,
+      true
+    ],
+    [
+      "Hair.001",
+      50136,
+      true
+    ],
+    [
+      "Icosphere",
+      42,
+      false
+    ],
+    [
+      "Lashes",
+      246,
+      true
+    ],
+    [
+      "Mouth ",
+      5653,
+      true
+    ],
+    [
+      "Scarlett ",
+      30037,
+      true
+    ],
+    [
+      "Tongue",
+      561,
+      true
+    ]
+  ],
+  "height_m": 2.401970311999321,
+  "raw_height_units": 2.401970311999321,
+  "landmarks_z_raw": {
+    "bust_z": 1.2300000190734863,
+    "waist_z": 1.0517808198928833,
+    "hip_z": 1.0517809391021729,
+    "neck_z": 1.543299674987793,
+    "ankle_z": 0.08829796314239502,
+    "shoulder_z": 1.4696255922317505
+  },
+  "bust": {
+    "perimeter_m": 1.5060246153112142,
+    "area_m2": 0.16592005421449998,
+    "points": 308,
+    "width_m": 0.5369009294186223,
+    "slice_z_m": 1.2300000190734863
+  },
+  "waist": {
+    "perimeter_m": 0.9368473883016951,
+    "area_m2": 0.025227479383000007,
+    "points": 44,
+    "width_m": 0.45108508610652664,
+    "slice_z_m": 1.101780939102173
+  },
+  "hip": {
+    "perimeter_m": 1.1983423379953562,
+    "area_m2": 0.0851216504925,
+    "points": 652,
+    "width_m": 0.4754870511605977,
+    "slice_z_m": 1.1439385640621187
+  },
+  "neck": {
+    "perimeter_m": 1.4203996801326135,
+    "area_m2": 0.14616325037900002,
+    "points": 416,
+    "width_m": 0.4587535213163838,
+    "slice_z_m": 1.603299674987793
+  },
+  "thigh_mid": {
+    "perimeter_m": 0.6758271027797138,
+    "legs": [
+      0.6762797862375785,
+      0.6753744193218493
+    ]
+  },
+  "shoulder_width_m": 0.05708214454352868,
+  "arm_length_m": 0.20455681532621384,
+  "leg_length_m": 0.3386559411883354,
+  "inseam_m": 0.9634829759597778,
+  "volume_slice_m3": 0.1248747541949099,
+  "weight_kg_slice": 123.00163288198625,
+  "armature_bone_counts": {
+    "RIG-SCARLETT": 1111
+  }
+}

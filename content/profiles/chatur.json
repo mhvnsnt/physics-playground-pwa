@@ -1,32 +1,62 @@
 {
-  "id": "chatur",
-  "character": "Chatur",
-  "tekkenBase": "True Ogre",
-  "source": "Defaults derived from the fighter's build (Western Heart ships no numeric physics params for these fighters); scaled per lab-jiggle/lab-softbody parameter meanings.",
-  "jiggle": {
-    "stiffness": 75,
-    "damping": 1.8,
-    "gravity": 1.0,
-    "sizes": {
-      "breast": 0.8,
-      "butt": 1.2,
-      "thigh": 1.5,
-      "belly": 1.1,
-      "hair": 1.0,
-      "tail": 1.0,
-      "skirt": 1.0
+  "name": "Chatur",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/hold-none-work/src/Chatur.glb",
+  "measurement_source_note": "",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "Mesh_0"
+  ],
+  "measurements": {
+    "height": {
+      "feet_inches": "5 ft 10.9 in",
+      "inches": 70.9,
+      "cm": 180.0,
+      "method": "Body mesh bounding height in the file, feet to top of head, in a standing rest pose."
     },
-    "chainsDetectedOnCurrentRig": []
+    "bust_circumference_inches": 33.5,
+    "waist_circumference_inches": 30.9,
+    "hip_circumference_inches": 50.8,
+    "shoulder_width_inches": 8.1,
+    "hip_to_ankle_inches": 32.7
   },
-  "softbody": {
-    "stiffness": 16,
-    "damping": 0.16,
-    "pressure": 1.0
+  "ratios": {
+    "bust_waist": 1.08,
+    "waist_hip": 0.61
   },
-  "ragdoll": {
-    "massScale": 2.2,
-    "friction": 0.6,
-    "restitution": 0.2
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
   },
-  "notes": "Large creature build (True Ogre base) \u2014 heavy mass, firm springs, strong pressure term."
+  "weight_estimate": {
+    "kg_central": 79.3,
+    "kg_range": [
+      76.5,
+      84.5
+    ],
+    "lb_central": 175,
+    "lb_range": [
+      169,
+      186
+    ],
+    "volume_m3": 0.0805
+  },
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "neck circumference",
+      "reason": "Neck slice did not give a clean loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "thigh circumference",
+      "reason": "Mid-thigh slice did not give a clean per-leg loop in this mesh (leg groups are merged with the pelvis in this file). Not guessed."
+    }
+  ],
+  "raw": {
+    "height_m": 1.8000001199543476,
+    "bust_m": 0.8506025893922107,
+    "waist_m": 0.7855467841978959,
+    "hip_m": 1.2893764106928758,
+    "volume_slice_m3": 0.0805171463174193
+  }
 }

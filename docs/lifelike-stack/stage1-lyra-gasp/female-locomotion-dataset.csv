@@ -1,0 +1,23 @@
+clip,model,motion,frames,dataset_role,caveat,source_status
+301,Adri,posing+sway,523,idle_sway,"Ankles mostly extrapolated (L 29% R 2% seen) — feet hold rest",CSV verified; retarget not baked
+139,Adri,talking+sway,3715,upper_body_talking,"LONGEST clip (~124 s). Legs cut below thigh (knees 8%/4% ankles 0%) — upper-body only",CSV verified; retarget not baked
+027,Adri,doorway dance,276,dance,"Ankles 0% — feet hold rest. Hands drop out 79 rows",CSV verified; retarget not baked
+070,Adri,hip sway hands on hair,259,hip_sway,"Knees partly seen (46%/24%) ankles 0% — lower legs hold rest",CSV verified; retarget not baked
+098,Adri,red hair dance/posing,319,dance,"Knees partly seen (38%/25%) ankles 0% — lower legs hold rest",CSV verified; retarget not baked
+386,Kiriko,hip sway/body roll,451,hip_sway,"Ankles 0% (lower legs cropped) — feet hold rest. Knees 93%/86% seen",CSV verified; retarget not baked
+341,Kiriko,mirror dance,1035,dance_small_moves,"Face drops 218 rows; ankles ~3-4% seen",CSV verified; retarget not baked
+151,Kiriko,mirror posing/pout face,160,face_and_pose,"CLEANEST clip: everything 160/160 ankles 100%. Face-heavy (lip-suck); small moves not a walk",DONE — baked + rendered 160/160 (2026-11-05)
+111,Kiriko,horror-doll posing side-to-front turn,376,turn_side_to_front,"One continuous take (fast camera whip not a cut). Ankles ~3-4%; pose keys weak through blurred frames ~50-65",CSV verified; segment check DONE one segment; retarget not baked
+136,Kiriko,lying face/expression,223,face_only,"FACE-FIRST not a body clip. Lying on bed; knees 0%/15% ankles 0% — do NOT present as standing dance",CSV verified; retarget not baked
+034,Pond,lip-sync+sway,292,idle_sway,"Cut below knees (knees 27%/20% ankles 0%) — lower legs hold rest",CSV verified; retarget not baked
+295,Pond,boat posing turns side-to-rear,92,turn_side_to_rear,"Right knee 0% ankles 0%. 2D-proxy has no yaw — lean split only",DONE — baked + rendered 92/92 (2026-11-04)
+333,Pond,bedroom posing/hip sway,102,hip_sway,"Ankles 100% (rare real feet). Face keys start row 29 (first 29 rows no face data)",CSV verified; retarget not baked (blocked on Blender slot 2026-11-05)
+029,Pond,talking+gesturing,265,upper_body_talking,"Upper-body framing; face drops 40 rows; ankles 2%/0%",CSV verified; retarget not baked
+354,Pond,pool posing turns front-to-rear,533,turn_front_to_rear,"Face drops 132 rows (turns to rear). Ankles 0%",CSV verified; retarget not baked
+153,backup (Qhala lane),dance/hip sway/lip-sync,1917,backup_long_workhorse,"Backup only — use if a top-15 clip turns out unretargetable. Qhala is parked; retarget deferred",CSV verified; retarget not baked
+052,backup,front dance + turns,2154,backup_long_workhorse,"Backup only — use if a top-15 clip turns out unretargetable",CSV verified; retarget not baked
+GAP-01,TO CAPTURE,female straight walk/run cycles several speeds,0,walk_run_missing,"MISSING — no top-15 clip is a straight walk. GASP clips fill this on day one (retargeted); own female walks replace them when tracked",not captured
+GAP-02,TO CAPTURE,turn-in-place 45/90/180 L+R planted pivot,0,turn_in_place_missing,"MISSING — top-15 turns are turns while posing not clean turn-in-place",not captured
+GAP-03,TO CAPTURE,idle-to-walk walk-to-idle walk-to-run run-to-stop,0,start_stop_missing,"MISSING — hardest 0.5 s in locomotion; database needs them or starts/stops slide or snap",not captured
+GAP-04,TO CAPTURE,stairs/slope set,0,slope_missing,"MISSING — only after flat-ground foot lock is proven",not captured
+GAP-05,TO CAPTURE,sit/stand/lie transitions any approach angle,0,interaction_missing,"MISSING — GASP Smart Objects pattern; stage 6 territory; database structure reserved now",not captured

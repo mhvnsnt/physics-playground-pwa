@@ -1,0 +1,90 @@
+{
+  "label": "Madelyn",
+  "source": "/home/hatch/workspace/hold-none-work/src/Madelyn.glb",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "Body",
+    "Face",
+    "Head"
+  ],
+  "all_mesh": [
+    [
+      "Body",
+      40992,
+      true
+    ],
+    [
+      "Face",
+      4020,
+      true
+    ],
+    [
+      "goat_tongue.dmx",
+      1002,
+      true
+    ],
+    [
+      "Hair",
+      15901,
+      true
+    ],
+    [
+      "Head",
+      1992,
+      true
+    ],
+    [
+      "Icosphere",
+      42,
+      false
+    ]
+  ],
+  "height_m": 1.675194820476463,
+  "raw_height_units": 1.675194820476463,
+  "landmarks_z_raw": {
+    "bust_z": 1.2727290819375776,
+    "waist_z": 1.021449858866108,
+    "hip_z": 0.8874342732279911,
+    "neck_z": 60.56959915161133,
+    "ankle_z": 7.126473903656006,
+    "shoulder_z": 58.294857025146484
+  },
+  "bust": {
+    "perimeter_m": 0.646359643177764,
+    "area_m2": 0.0328153146945,
+    "points": 476,
+    "width_m": 0.19099542656251975,
+    "slice_z_m": 1.2727290819375776
+  },
+  "waist": {
+    "perimeter_m": 0.21990568352059228,
+    "area_m2": 0.0038078901650000015,
+    "points": 128,
+    "width_m": 0.07306296381755693,
+    "slice_z_m": 1.138457651685167
+  },
+  "hip": {
+    "perimeter_m": 0.6237627398118166,
+    "area_m2": 0.028604984810000005,
+    "points": 416,
+    "width_m": 0.18905026837272065,
+    "slice_z_m": 0.9549537552756372
+  },
+  "neck": null,
+  "thigh_mid": {
+    "perimeter_m": 0.11612181577376167,
+    "legs": [
+      0.11612181577376166,
+      0.11612181577376168
+    ]
+  },
+  "shoulder_width_m": 4.185493946138082,
+  "arm_length_m": null,
+  "leg_length_m": null,
+  "inseam_m": null,
+  "volume_slice_m3": 0.023063292569267577,
+  "weight_kg_slice": 22.717343180728562,
+  "armature_bone_counts": {
+    "Control Rig": 522
+  }
+}

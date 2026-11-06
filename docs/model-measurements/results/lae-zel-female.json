@@ -1,0 +1,79 @@
+{
+  "label": "Lae'zel female",
+  "source": "/home/hatch/workspace/real-model-demo-v2/laezel_real.glb",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "BG3 Female"
+  ],
+  "all_mesh": [
+    [
+      "BG3 Eye Moisture",
+      1118,
+      true
+    ],
+    [
+      "BG3 Female",
+      26879,
+      true
+    ],
+    [
+      "Icosphere",
+      42,
+      false
+    ]
+  ],
+  "height_m": 1.8216331992298365,
+  "raw_height_units": 1.8216331992298365,
+  "landmarks_z_raw": {
+    "bust_z": 1.2567574977874756,
+    "waist_z": 1.1157153769768775,
+    "hip_z": 1.0766342878341675,
+    "neck_z": 1.5403597354888916,
+    "ankle_z": 0.08104105293750763,
+    "shoulder_z": 1.498258348815143
+  },
+  "bust": {
+    "perimeter_m": 0.7771977386429235,
+    "area_m2": 0.046159442933,
+    "points": 200,
+    "width_m": 0.27288195130866516,
+    "slice_z_m": 1.2567574977874756
+  },
+  "waist": {
+    "perimeter_m": 0.7051717883521854,
+    "area_m2": 0.0380766507165,
+    "points": 176,
+    "width_m": 0.2548804709000918,
+    "slice_z_m": 1.1994996158033608
+  },
+  "hip": {
+    "perimeter_m": 1.020705229348046,
+    "area_m2": 0.0750055920525,
+    "points": 398,
+    "width_m": 0.36429440513057887,
+    "slice_z_m": 0.9766342878341675
+  },
+  "neck": {
+    "perimeter_m": 0.30473339648443454,
+    "area_m2": 0.0072794023745,
+    "points": 186,
+    "width_m": 0.09937812966931533,
+    "slice_z_m": 1.6003597354888917
+  },
+  "thigh_mid": {
+    "perimeter_m": 0.6197041028718338,
+    "legs": [
+      0.6197042566886503,
+      0.6197039490550171
+    ]
+  },
+  "shoulder_width_m": 0.47336046744515414,
+  "arm_length_m": null,
+  "leg_length_m": null,
+  "inseam_m": 0.9955932348966599,
+  "volume_slice_m3": 0.04583571218107168,
+  "weight_kg_slice": 45.1481764983556,
+  "armature_bone_counts": {
+    "BG3 Female Rig": 418
+  }
+}

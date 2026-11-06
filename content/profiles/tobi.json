@@ -1,34 +1,75 @@
 {
-  "id": "tobi",
-  "character": "Tobi",
-  "tekkenBase": "Hwoarang",
-  "source": "Defaults derived from the fighter's build (Western Heart ships no numeric physics params for these fighters); scaled per lab-jiggle/lab-softbody parameter meanings.",
-  "jiggle": {
-    "stiffness": 70,
-    "damping": 1.6,
-    "gravity": 1.0,
-    "sizes": {
-      "breast": 1.0,
-      "butt": 1.2,
-      "thigh": 1.4,
-      "belly": 0.9,
-      "hair": 1.0,
-      "tail": 1.0,
-      "skirt": 1.0
+  "name": "Tobi",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/hold-none-work/src/Tobi.glb",
+  "measurement_source_note": "",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "Mesh_0",
+    "Mesh_1",
+    "Mesh_10",
+    "Mesh_2",
+    "Mesh_3",
+    "Mesh_4",
+    "Mesh_5",
+    "Mesh_6",
+    "Mesh_7",
+    "Mesh_8",
+    "Mesh_9"
+  ],
+  "measurements": {
+    "height": {
+      "feet_inches": "5 ft 10.9 in",
+      "inches": 70.9,
+      "cm": 180.0,
+      "method": "Body mesh bounding height in the file, feet to top of head, in a standing rest pose."
     },
-    "chainsDetectedOnCurrentRig": [
-      "breast"
-    ]
+    "bust_circumference_inches": 34.7,
+    "shoulder_width_inches": 9.1,
+    "hip_to_ankle_inches": 20.9
   },
-  "softbody": {
-    "stiffness": 14,
-    "damping": 0.14,
-    "pressure": 0.9
+  "ratios": {},
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
   },
-  "ragdoll": {
-    "massScale": 1.05,
-    "friction": 0.6,
-    "restitution": 0.2
+  "weight_estimate": {
+    "kg_central": 169.3,
+    "kg_range": [
+      163.3,
+      180.5
+    ],
+    "lb_central": 373,
+    "lb_range": [
+      360,
+      398
+    ],
+    "volume_m3": 0.1719
   },
-  "notes": "Muscular athletic build \u2014 firm springs, powerful legs. Current rig has LeftBreast/RightBreast bones: chest chain live today."
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "waist circumference",
+      "reason": "Waist slice did not give a clean torso-only loop, or the waist value was larger than bust/hip by more than expected, which points to a wrong landmark. Not guessed."
+    },
+    {
+      "measurement": "hip circumference",
+      "reason": "Hip slice did not give a clean torso-only loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "neck circumference",
+      "reason": "Neck slice did not give a clean loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "thigh circumference",
+      "reason": "Mid-thigh slice did not give a clean per-leg loop in this mesh (leg groups are merged with the pelvis in this file). Not guessed."
+    }
+  ],
+  "raw": {
+    "height_m": 1.8000007245743745,
+    "bust_m": 0.8822986130914949,
+    "waist_m": 1.0967982113348453,
+    "hip_m": 1.8989763029335383,
+    "volume_slice_m3": 0.17189586641134097
+  }
 }

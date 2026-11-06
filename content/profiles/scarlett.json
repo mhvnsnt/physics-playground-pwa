@@ -1,64 +1,55 @@
 {
-  "character": "Scarlett",
-  "id": "scarlett",
-  "jiggle": {
-    "chainsDetectedOnCurrentRig": [
-      "breast L/R (DEF-breastL/R chains, 4 bones each)",
-      "thigh L/R (DEF-thighL/R chains, 2 bones each)",
-      "hair (Hair1/Hair2 chains skinning the hair mesh, 47 bones)",
-      "tail (DEF-tail chains, 7 + 2 bones)"
-    ],
-    "damping": 0.24,
-    "gravity": 1.0,
-    "sizes": {
-      "belly": 1.0,
-      "breast": 1.36,
-      "butt": 1.98,
-      "hair": 1.0,
-      "skirt": 1.0,
-      "tail": 1.0,
-      "thigh": 1.5
+  "name": "Scarlett",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/hold-none-work/src/Scarlett.glb",
+  "measurement_source_note": "",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "Mouth ",
+    "Scarlett "
+  ],
+  "measurements": {
+    "waist_circumference_inches": 36.9,
+    "hip_circumference_inches": 47.2,
+    "thigh_circumference_inches": 26.6,
+    "hip_to_ankle_inches": 37.9
+  },
+  "ratios": {
+    "waist_hip": 0.78
+  },
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
+  },
+  "weight_estimate": null,
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "height",
+      "reason": "File height 2.40 m is outside the 1.2-2.2 m adult range, so the file scale or pose is not a clean standing scale. Raw bounding height is reported, not used as a standing height. Next step: check the file scale and rest pose, then re-measure."
     },
-    "stiffness": 70
-  },
-  "morphs": {
-    "count": 17,
-    "names": [
-      "NipplesHide",
-      "SwimsuitSqusih",
-      "SportSquish",
-      "DressSquish",
-      "ThightsSqiush",
-      "PussyPuffy",
-      "PussyOpen1",
-      "PussyOpen2",
-      "PussyOpen3",
-      "AnusOpen1",
-      "AnusOpen2",
-      "AnusOpen3",
-      "JeansFix",
-      "FlarePantsFix",
-      "Eye Heart",
-      "Eye Size",
-      "Armature (tongue junk key, shipped as-is)"
-    ],
-    "faceMap": {}
-  },
-  "humanoid": {
-    "jointCountBefore": 1111,
-    "jointCountAfter": 251,
-    "rigCoreRoles": "19/21 name-matched after fix; the shipped file's 21/21 included 'hips'/'neck' roles pointing at zero-weight control bones. Canonical anchors retained: DEF-spine chain (8), DEF-pelvis.L/R, head."
-  },
-  "notes": "Deform-only fix landed 2026-11-03. Shipped GLB carried the full 1111-bone Rigify-style control rig as its skin (Lab chain detector found 119 mostly-junk chains); the fixed file skins only DEF + weight-bearing bones (251 joints, detector finds 34 chains, all real). c_* face bones that carry the eyes/nose/ears/lips (e.g. c_eye.r at weight 1.0) are genuine deformers in this DAZ conversion and are kept; ORG/MCH/Link bones carried zero weight and are gone. Bounds in source blend: 1.9 units tall (the old GLB displayed ~3.35 units \u2014 overscaled by its export's root transform; the fixed file matches the blend). Morphs: all 17 source keys preserved; faceMap is empty because none of her keys are ARKit-52 face keys (they are clothing/squish/anatomical + Eye Heart/Eye Size).",
-  "ragdoll": {
-    "friction": 0.6,
-    "massScale": 1.0,
-    "restitution": 0.22
-  },
-  "softbody": {
-    "damping": 0.12,
-    "pressure": 0.9,
-    "stiffness": 10
-  },
-  "source": "Re-export from scarlett_base.blend (owner's protected backup, western-heart release scarlett-source-blends-v1) with Blender 5.2.3, deform bones only, morphs on. Measured on the shipped file: 19,910,992 bytes, sha256 8b678c2c468bde6e58e98cdf72dcf5791f1464f5842b0e4cde922acdc908a129, 145,371 tris, Khronos validator 0 errors. Jiggle defaults anchored to the mocap flip study (spring-fit.json: stiffness 70, damping 0.24, measured per-region sizes), same scale as content/profiles/pond.json."
+    {
+      "measurement": "bust circumference",
+      "reason": "Bust slice did not give a clean torso-only loop in this mesh (arms, clothing, or a multi-layer body mesh got in the way). Not guessed."
+    },
+    {
+      "measurement": "neck circumference",
+      "reason": "Neck slice did not give a clean loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "shoulder width",
+      "reason": "Shoulder bone heads in this file sit near the spine, so bone distance is not shoulder width, and the shoulder slice merges with the arms. Not guessed."
+    },
+    {
+      "measurement": "weight estimate",
+      "reason": "Height scale in this file is not reliable (outside 1.2-2.2 m), so volume and weight from that same scale would not be honest either. Weight is owed after the scale/pose is fixed and the file is re-measured."
+    }
+  ],
+  "raw": {
+    "height_m": 2.401970311999321,
+    "bust_m": 1.5060246153112142,
+    "waist_m": 0.9368473883016951,
+    "hip_m": 1.1983423379953562,
+    "volume_slice_m3": null
+  }
 }

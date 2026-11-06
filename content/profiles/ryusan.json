@@ -1,34 +1,69 @@
 {
-  "id": "ryusan",
-  "character": "Ryusan",
-  "tekkenBase": "Lucky Chloe",
-  "source": "Defaults derived from the fighter's build (Western Heart ships no numeric physics params for these fighters); scaled per lab-jiggle/lab-softbody parameter meanings.",
-  "jiggle": {
-    "stiffness": 55,
-    "damping": 1.2,
-    "gravity": 1.0,
-    "sizes": {
-      "breast": 1.1,
-      "butt": 1.1,
-      "thigh": 1.1,
-      "belly": 0.9,
-      "hair": 1.0,
-      "tail": 1.0,
-      "skirt": 1.0
+  "name": "Ryusan",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/hold-none-work/src/Ryusan.glb",
+  "measurement_source_note": "",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "Mesh_0",
+    "Mesh_1",
+    "Mesh_2",
+    "Mesh_3",
+    "Mesh_4",
+    "Mesh_5",
+    "Mesh_6",
+    "Mesh_7"
+  ],
+  "measurements": {
+    "height": {
+      "feet_inches": "5 ft 10.9 in",
+      "inches": 70.9,
+      "cm": 180.0,
+      "method": "Body mesh bounding height in the file, feet to top of head, in a standing rest pose."
     },
-    "chainsDetectedOnCurrentRig": [
-      "breast"
-    ]
+    "bust_circumference_inches": 43.9,
+    "waist_circumference_inches": 21.6,
+    "hip_circumference_inches": 58.1,
+    "shoulder_width_inches": 9.9,
+    "hip_to_ankle_inches": 21.0
   },
-  "softbody": {
-    "stiffness": 11,
-    "damping": 0.1,
-    "pressure": 0.85
+  "ratios": {
+    "bust_waist": 2.04,
+    "waist_hip": 0.37
   },
-  "ragdoll": {
-    "massScale": 0.95,
-    "friction": 0.6,
-    "restitution": 0.2
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
   },
-  "notes": "Dancer build \u2014 softer/livelier springs. Current rig has LeftBreast/RightBreast bones: chest chain live today."
+  "weight_estimate": {
+    "kg_central": 92.2,
+    "kg_range": [
+      88.9,
+      98.3
+    ],
+    "lb_central": 203,
+    "lb_range": [
+      196,
+      217
+    ],
+    "volume_m3": 0.0936
+  },
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "neck circumference",
+      "reason": "Neck slice did not give a clean loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "thigh circumference",
+      "reason": "Mid-thigh slice did not give a clean per-leg loop in this mesh (leg groups are merged with the pelvis in this file). Not guessed."
+    }
+  ],
+  "raw": {
+    "height_m": 1.8000125363469124,
+    "bust_m": 1.115463902480038,
+    "waist_m": 0.5476963691911916,
+    "hip_m": 1.4750975137607274,
+    "volume_slice_m3": 0.09361431997397604
+  }
 }

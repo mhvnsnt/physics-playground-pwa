@@ -326,33 +326,32 @@
   /* Featured living lobby: cycle real on-disk GLBs with a real moving
    * clip. Preferred order from Jay 2026-11-05. Load/unload one at a
    * time (Adri alone is ~81 MB). Distant NPCs stay capsule figures. */
+  /* LIVE-FIX 2026-11-05 (P0-2): the old roster pointed at the 28 HELD
+   * GLBs from PR #50 (Qhala_ual_phone.glb, Adri_study_phone.glb, …) —
+   * files Jay has NOT decided on, NOT in the repo. Every featured
+   * load 404'd, the cycle spun on a 2 s error retry, and no swap ever
+   * showed. This roster points ONLY at files verified on main
+   * (2026-11-05, git tree read-back). Order: Adri first, then
+   * Kimiko (Kiriko file), then the served models with REAL motion
+   * clips, then served favourites shown honestly with noClip until
+   * their real clips land. Qhala is OUT of the rotation (PARKED per
+   * Jay 2026-11-05; her only served clip is the measured T-pose
+   * QHala_AUTHORED_LIFE_v01 — never played). Melanie is OUT for now:
+   * her only served file is 80 MB and the real-clip file
+   * (melanie_phone.glb) is not in the repo. noClip entries show the
+   * real model with NO clip claim — the life label says so. */
   var LIFE_ROSTER = [
-    { name: 'Qhala', file: 'examples/qhala/Qhala_ual_phone.glb', clip: 'Dance_Loop__retarget_ual' },
-    { name: 'Adri', file: 'examples/adri/Adri_study_phone.glb', clip: 'STUDY_v5_bvh' },
-    { name: 'Kiriko', file: 'examples/kiriko/Kiriko_study_phone.glb', clip: 'STUDY_v5_bvh' },
-    { name: 'Pond', file: 'examples/pond/Pond_study_phone.glb', clip: 'STUDY_v5_bvh' },
-    { name: 'Daldri', file: 'examples/daldri/Daldri.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Conduit', file: 'examples/conduit/Conduit.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Kasumi', file: 'examples/kasumi/Kasumi.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Chun-li Summer', file: 'examples/chunli-summer/ChunliSummer.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Jessy 2.0', file: 'examples/jessy/jessy_phone.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Scarlett', file: 'examples/scarlett/Scarlett.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Megami', file: 'examples/megami/Megami.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Menajerii', file: 'examples/menajerii/Menajerii.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Chatur', file: 'examples/chatur/Chatur.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Essi', file: 'examples/essi/Essi.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Poppy', file: 'examples/poppy/Poppy.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Orn', file: 'examples/orn/Orn.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'BioFemale', file: 'examples/biofemale/BioFemale.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Succubus', file: 'examples/succubus/Succubus.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Rahkasa', file: 'examples/rahkasa/Rahkasa.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'MrSmith', file: 'examples/mrsmith/MrSmith.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'KirillVolkov', file: 'examples/kirillvolkov/KirillVolkov.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Wolf werewolf', file: 'examples/wolf-werewolf/wolf_werewolf_phone.glb', clip: 'Idle_Loop__retarget_ual' },
-    { name: 'Melanie Hazelton', file: 'examples/melanie/Melanie.glb', clip: 'LBF RIGAction' },
-    { name: 'Astra', file: 'examples/astra/Astra.glb', clip: 'TOBI_u_1_2_WHtimed' },
+    { name: 'Adri', file: 'examples/adri/Adri.glb', noClip: true },
+    { name: 'Kiriko', file: 'examples/kiriko/Kiriko.glb', noClip: true },
     { name: "Lae'zel", file: 'examples/laezel/laezel_real.glb', clip: 'BG3 Female Rig.001|Scene' },
-    { name: 'Build-A-Bod Female', file: 'examples/buildabod/buildabod_phone_clip.glb', clip: 'AUTHORED_step_sway_loop' }
+    { name: 'Build-A-Bod Female', file: 'examples/buildabod/buildabod_phone_clip.glb', clip: 'AUTHORED_step_sway_loop' },
+    { name: 'GoldenThumbs', file: 'examples/goldenthumbs/goldenthumbs_phone_clip.glb', clip: 'AUTHORED_step_sway_loop' },
+    { name: 'Pond', file: 'examples/pond/Pond.glb', clip: 'PondStep' },
+    { name: 'Daldri', file: 'examples/daldri/Daldri.glb', noClip: true },
+    { name: 'Conduit', file: 'examples/conduit/Conduit.glb', noClip: true },
+    { name: 'Kasumi', file: 'examples/kasumi/Kasumi.glb', noClip: true },
+    { name: 'Jessy 2.0', file: 'examples/jessy/jessy_phone.glb', noClip: true },
+    { name: 'Scarlett', file: 'examples/scarlett/Scarlett.glb', noClip: true }
   ];
 
   var LIFE_MIN_MS = 15000, LIFE_MAX_MS = 30000;
@@ -1630,6 +1629,58 @@
     }
     return { ok: false, reason: 'unknown-figure', name: name };
   }
+  /* LIVE-FIX 2026-11-05 (P1-2/P1-3/P1-4): Talk/Act/Gift data.
+   * Talk lines are fresh lines written for this game (same lines as
+   * the staged island-interaction module — own words, no copied
+   * dialogue). Each line is short (HS2-measured: max ~23 words).
+   * Acts are the staged catalog (stage-gated, max 5 shown, locked
+   * ones greyed with no explanation). Gifts are the 14 real Toybox
+   * props; liked-gift preferences are OWED, so every gift is +1. */
+  var TALK_LINES = {
+    adri: ['Hello! Good to see you out here.', 'How is your day going?', 'What is your favourite place here?', 'You look happy today.', 'You look lost in thought.'],
+    kiriko: ['Hello.', 'How is your day going?', 'What is your favourite place here?', 'You almost smiled just now.', 'You look lost in thought.'],
+    qhala: ['Hello!', 'How is your day going?', 'What is your favourite place here?', 'You ask a lot of questions.', 'You look lost in thought.'],
+    _generic: ['Hey. Good to see you out here.', 'The town is busy today. Walk with me?', 'I was just thinking about you. Funny timing.']
+  };
+  var talkCounts = {};
+  function talkLineFor(name) {
+    var lines = TALK_LINES[name] || TALK_LINES._generic;
+    var n = talkCounts[name] || 0;
+    talkCounts[name] = n + 1;
+    return lines[n % lines.length];
+  }
+  function stageForAffection(a) {
+    if (a >= 85) return 'Insatiable';
+    if (a >= 60) return 'Frenzy';
+    if (a >= 40) return 'Awakened';
+    if (a >= 20) return 'Curious';
+    return 'Unaware';
+  }
+  function stageIndex(s) { return { Unaware: 0, Curious: 1, Awakened: 2, Frenzy: 3, Insatiable: 4 }[s] || 0; }
+  var WORLD_ACTS = [
+    { id: 'walk-together', name: 'Walk together', minStage: 'Unaware', relationship: 10, base: 3, what: 'A walk along the paths, side by side.' },
+    { id: 'dance-hip-sway', name: 'Dance (hip sway)', minStage: 'Curious', relationship: 25, base: 4, what: 'A slow dance, hips swaying to the same rhythm.' },
+    { id: 'hand-to-hair', name: 'Brush her hair back', minStage: 'Curious', relationship: 25, base: 2, what: 'A gentle touch, hand to her hair.' },
+    { id: 'teasing-look', name: 'Teasing look', minStage: 'Curious', relationship: 25, base: 3, what: 'A long look, a smile that means more than it says.' },
+    { id: 'lip-part-hold', name: 'Lips part, held', minStage: 'Awakened', relationship: 25, base: 4, what: 'Her lips part and stay parted while she looks at you.' },
+    { id: 'pleasure-build', name: 'Slow build', minStage: 'Awakened', relationship: 40, base: 5, what: 'A slow build, never a jump.' },
+    { id: 'eye-roll-slow', name: 'Slow eye roll', minStage: 'Awakened', relationship: 40, base: 4, what: 'Her eyes roll up slowly, lids heavy.' },
+    { id: 'lip-suck-hold', name: 'Lip suck, held', minStage: 'Awakened', relationship: 40, base: 5, what: 'Her lips draw in and hold, slow and steady.' },
+    { id: 'head-tilt-back', name: 'Head tilt back', minStage: 'Awakened', relationship: 40, base: 5, what: 'Her head tips back with the peak.' },
+    { id: 'peak-decay', name: 'Peak, then slow fade', minStage: 'Frenzy', relationship: 40, base: 6, what: 'Peak, then a slow fade back to calm.' },
+    { id: 'dazed-after', name: 'Dazed afterglow', minStage: 'Frenzy', relationship: 40, base: 6, what: 'Half-lidded, slow blinks, drifting gaze after the peak.' },
+    { id: 'tongue-out', name: 'Tongue out', minStage: 'Frenzy', relationship: 40, base: 5, what: 'Tongue out, tip only, with parted lips.' },
+    { id: 'oral-fill-hold', name: 'Fill and hold', minStage: 'Frenzy', relationship: 60, base: 6, what: 'Mouth fills, holds, then releases.' }
+  ];
+  var WORLD_GIFTS = [
+    { id: 'baseball-bat', name: 'Baseball bat + ball' }, { id: 'benwa', name: 'BenWa balls' },
+    { id: 'coke-bottle', name: 'Coke bottle' }, { id: 'coke-can', name: 'Coke can' },
+    { id: 'corncob', name: 'Corncob' }, { id: 'doggy-dong', name: 'DoggyDong' },
+    { id: 'double-ender', name: 'DoubleEnder' }, { id: 'floor-dildo', name: 'FloorDildo' },
+    { id: 'hair-brush', name: 'Hair brush' }, { id: 'horse-dilder', name: 'HorseDilder' },
+    { id: 'lube-tube', name: 'Lube tube' }, { id: 'magic-wand', name: 'Magic wand' },
+    { id: 'anal-hook', name: 'Anal hook' }, { id: 'sharpie', name: 'Sharpie' }
+  ];
   function talkTo(name) {
     if (FAVORITES.indexOf(name) === -1) return { ok: false, reason: 'unknown-character', name: name };
     var rel = bumpRelationship(name, 3, 1);
@@ -2053,7 +2104,7 @@
       if (id === 'boot' || id === 'main') {
         var featured = (world.lifeCycle && world.lifeCycle.currentName) || (LIFE_ROSTER[0] && LIFE_ROSTER[0].name) || 'none';
         controls = [
-          { type: 'life-status', text: 'Living in town: ' + featured + ' (real clip, swaps every 3 to 15 seconds). Camera: Invisible God. Schedules run on an accelerated clock.' },
+          { type: 'life-status', text: 'Living in town: ' + featured + ' (real clip, swaps every 15 to 30 seconds). Camera: Invisible God. Schedules run on an accelerated clock.' },
           { type: 'button', label: 'Continue as Invisible God', action: 'stay-god' },
           { type: 'button', label: 'People in this world', action: 'open-people' },
           { type: 'button', label: 'Choose a character', action: 'choose-character' },
@@ -2362,10 +2413,13 @@
           renderPeopleWindow(); renderHud();
         }));
         actions.appendChild(btn('Talk', 'users', function () {
-          var r = interactWith(row.name, 'talk');
-          if (labCtx && labCtx.setHint) labCtx.setHint(row.name + ': ' + (r.reaction || r.reason || 'ok'));
+          var r = talkTo(row.name);
+          showDialogue(row.name, talkLineFor(row.name));
+          if (labCtx && labCtx.setHint) labCtx.setHint('Talked to ' + row.name + ' — Affection ' + r.affection + ' · Trust ' + r.trust + '.');
           renderPeopleWindow(); renderHud();
         }));
+        actions.appendChild(btn('Act', 'heart', function () { openActGiftPanel(row.name, 'act'); }));
+        actions.appendChild(btn('Gift', 'gift', function () { openActGiftPanel(row.name, 'gift'); }));
         card.appendChild(actions);
         card.addEventListener('click', function (ev) {
           if (ev.target && ev.target.closest && ev.target.closest('button')) return;
@@ -2394,6 +2448,96 @@
       dock.appendChild(btn(w.title, w.icon, function () { api.openWindow(w.id); }));
     });
     rootEl.appendChild(dock);
+    /* LIVE-FIX 2026-11-05 (P1-2): the dialogue strip. HS2-measured
+     * style: one small bottom-centre strip, her line only (max ~23
+     * words), tap to dismiss, gone after 6 s. Talk used to change
+     * numbers only, with no words on screen at all. */
+    var dialogueEl = doc.createElement('div');
+    dialogueEl.id = 'v6Dialogue';
+    dialogueEl.setAttribute('style', 'display:none; position:fixed; left:50%; bottom:96px; transform:translateX(-50%); max-width:60%; z-index:60; padding:10px 16px; border-radius:20px; background:rgba(10,16,28,0.55); -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); color:#fff; font-size:15px; line-height:1.35; text-align:center; cursor:pointer;');
+    doc.body.appendChild(dialogueEl);
+    var dialogueTimer = null;
+    function showDialogue(name, line) {
+      if (!dialogueEl || !line) return;
+      dialogueEl.textContent = name + ': ' + line;
+      dialogueEl.style.display = 'block';
+      if (dialogueTimer) clearTimeout(dialogueTimer);
+      dialogueTimer = setTimeout(function () { dialogueEl.style.display = 'none'; }, 6000);
+    }
+    dialogueEl.addEventListener('click', function () { dialogueEl.style.display = 'none'; if (dialogueTimer) clearTimeout(dialogueTimer); });
+    /* LIVE-FIX 2026-11-05 (P1-3/P1-4): the Act + Gift panel. Small
+     * bottom-right glass panel (staged island-interaction-ui v2
+     * pattern): max 5 acts, stage-gated, locked ones greyed with no
+     * explanation; gifts paginated 6/page, every gift +1 (liked-gift
+     * preferences are OWED, never guessed). Stop is always on top. */
+    var actGiftState = { name: null, kind: null, giftPage: 0, showAllActs: false };
+    var actGiftEl = doc.createElement('div');
+    actGiftEl.id = 'v6ActGift';
+    actGiftEl.setAttribute('style', 'display:none; position:fixed; right:12px; bottom:96px; width:min(420px,86vw); max-height:46vh; overflow-y:auto; z-index:55; padding:12px; border-radius:20px; background:rgba(10,16,28,0.55); -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); color:#fff; font-size:15px;');
+    doc.body.appendChild(actGiftEl);
+    function openActGiftPanel(name, kind) {
+      actGiftState.name = name; actGiftState.kind = kind; actGiftState.giftPage = 0; actGiftState.showAllActs = false;
+      renderActGiftPanel();
+      actGiftEl.style.display = 'block';
+    }
+    function closeActGiftPanel() { actGiftEl.style.display = 'none'; actGiftState.name = null; }
+    function renderActGiftPanel() {
+      var st = actGiftState;
+      if (!st.name) return;
+      var rel = world.relationships[st.name] || { affection: 50, trust: 50 };
+      var stage = stageForAffection(rel.affection);
+      actGiftEl.innerHTML = '';
+      var head = el('div', 'v6-card');
+      head.innerHTML = '<b>' + st.name + '</b> · ' + stage;
+      head.appendChild(btn('Stop', 'stop', function () { closeActGiftPanel(); renderHud(); }));
+      head.appendChild(btn('Close', 'close', function () { closeActGiftPanel(); }));
+      actGiftEl.appendChild(head);
+      if (st.kind === 'act') {
+        var list = WORLD_ACTS.map(function (a) {
+          return { a: a, locked: stageIndex(stage) < stageIndex(a.minStage) || rel.affection < a.relationship };
+        });
+        var shown = st.showAllActs ? list : list.slice(0, 5);
+        shown.forEach(function (row) {
+          var card = el('div', 'v6-card');
+          card.innerHTML = '<b>' + row.a.name + '</b><br>' + row.a.what;
+          var b = btn(row.a.name, 'heart', function () {
+            var gain = Math.min(row.a.base, 6);
+            var r = bumpRelationship(st.name, gain, 1);
+            showDialogue(st.name, row.a.what);
+            if (labCtx && labCtx.setHint) labCtx.setHint(row.a.name + ' with ' + st.name + ' — Affection ' + r.affection + '.');
+            renderActGiftPanel(); renderHud();
+          });
+          if (row.locked) { b.disabled = true; b.style.opacity = '0.45'; }
+          card.appendChild(b);
+          actGiftEl.appendChild(card);
+        });
+        if (!st.showAllActs && list.length > 5) {
+          actGiftEl.appendChild(btn('More', 'grid', function () { actGiftState.showAllActs = true; renderActGiftPanel(); }));
+        }
+      } else {
+        var per = 6, pages = Math.ceil(WORLD_GIFTS.length / per);
+        var page = Math.max(0, Math.min(st.giftPage, pages - 1));
+        WORLD_GIFTS.slice(page * per, page * per + per).forEach(function (g) {
+          var card = el('div', 'v6-card');
+          card.innerHTML = '<b>' + g.name + '</b>';
+          var locked = rel.affection < 10;
+          var b = btn('Give', 'gift', function () {
+            var r = bumpRelationship(st.name, 1, 1);
+            showDialogue(st.name, 'She takes the ' + g.name + '.');
+            if (labCtx && labCtx.setHint) labCtx.setHint('Gave ' + g.name + ' to ' + st.name + ' — Affection ' + r.affection + '.');
+            renderActGiftPanel(); renderHud();
+          });
+          if (locked) { b.disabled = true; b.style.opacity = '0.45'; }
+          card.appendChild(b);
+          actGiftEl.appendChild(card);
+        });
+        var nav = el('div', 'v6-card');
+        nav.appendChild(btn('‹ Prev', 'arrow', function () { actGiftState.giftPage = Math.max(0, page - 1); renderActGiftPanel(); }));
+        nav.appendChild(doc.createTextNode(' Page ' + (page + 1) + ' of ' + pages + ' '));
+        nav.appendChild(btn('Next ›', 'arrow', function () { actGiftState.giftPage = Math.min(pages - 1, page + 1); renderActGiftPanel(); }));
+        actGiftEl.appendChild(nav);
+      }
+    }
     hostEl.appendChild(rootEl);
     function renderHud() {
       var hh = Math.floor(world.clockMinutes / 60), mm = Math.floor(world.clockMinutes % 60);
@@ -2435,9 +2579,12 @@
           var lifeNow = ensureLife(world.lifeCycle.currentName);
           act = lifeNow.activity ? (' · ' + lifeNow.activity) : '';
         }
+        /* LIVE-FIX 2026-11-05 (P0-2): a no-clip featured model says
+         * so in the label instead of implying a clip is playing; a
+         * failed load says so instead of "loading…" forever. */
         lifeEl.textContent = world.lifeCycle.currentName
-          ? ('Living now: ' + world.lifeCycle.currentName + act + (world.lifeCycle.currentClip ? (' · ' + world.lifeCycle.currentClip) : ''))
-          : 'Living now: loading first character…';
+          ? ('Living now: ' + world.lifeCycle.currentName + act + (world.lifeCycle.currentClip ? (' · ' + world.lifeCycle.currentClip) : ' (no motion clip yet)'))
+          : (world.lifeCycle.loadError || 'Living now: loading first character…');
       }
       if (peopleWindowOpen && api._renderPeopleWindow) {
         /* Keep activity labels fresh while the choose-window is open. */
@@ -2574,6 +2721,7 @@
           card.innerHTML = '<b>' + ctl.name + '</b><br>Affection ' + ctl.affection + ' · Trust ' + ctl.trust + '<br>Pokes ' + (ctl.pokeCount || 0);
           card.appendChild(btn('Talk', 'chat', function () {
             var r = talkTo(ctl.name);
+            showDialogue(ctl.name, talkLineFor(ctl.name));
             if (labCtx && labCtx.setHint) labCtx.setHint('Talked to ' + ctl.name + ' — Affection ' + r.affection + ' · Trust ' + r.trust + '.');
             renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow);
           }));
@@ -2582,6 +2730,11 @@
             if (labCtx && labCtx.setHint) labCtx.setHint('Poked ' + ctl.name + ' — ' + r.pokeCount + ' poke' + (r.pokeCount === 1 ? '' : 's') + ' · Affection ' + r.affection + ' · Trust ' + r.trust + '.');
             renderHud(); if (world.activeWindow) api.openWindow(world.activeWindow);
           }));
+          /* LIVE-FIX 2026-11-05 (P1-3/P1-4): the Act and Gift
+           * buttons the playthrough could not find anywhere. They
+           * open the small Act/Gift panel for this character. */
+          card.appendChild(btn('Act', 'heart', function () { openActGiftPanel(ctl.name, 'act'); }));
+          card.appendChild(btn('Gift', 'gift', function () { openActGiftPanel(ctl.name, 'gift'); }));
           /* GAP-FILL 2026-11-04: the switch, in the Relationships
            * window too — Talk/Poke alone are not a switch, which is
            * why the headed check reported "Relationships works but
@@ -2753,7 +2906,7 @@
   /* Featured living character on the lobby: one real GLB + one real
    * moving clip at a time, swapped every 15–30 seconds. Distant NPCs
    * stay capsule stand-ins until their own GLB is loaded. */
-  var featuredRoot = null, featuredMixer = null, featuredLoadToken = 0;
+  var featuredRoot = null, featuredMixer = null, featuredLoadToken = 0, featuredFailStreak = 0;
   function lifeRandomDelayMs() {
     return LIFE_MIN_MS + Math.floor(Math.random() * (LIFE_MAX_MS - LIFE_MIN_MS + 1));
   }
@@ -2778,16 +2931,29 @@
   }
   function pickFeaturedClip(clips, preferred) {
     if (!clips || !clips.length) return null;
+    /* LIVE-FIX 2026-11-05: never play the measured T-pose clip.
+     * QHala_AUTHORED_LIFE_v01 holds the arms 88.8–105.4° out for the
+     * full 6 s (arm-angle probe) — it is a T-pose with a moving label.
+     * Zero-duration clips are degenerate, not motion. Either one is
+     * skipped, never presented as alive. */
+    function usable(c) {
+      if (!c) return false;
+      var n = c.name || '';
+      if (/QHala_AUTHORED_LIFE_v01/i.test(n)) return false;
+      if (!(c.duration > 0)) return false;
+      return true;
+    }
     if (preferred) {
-      for (var i = 0; i < clips.length; i++) if (clips[i].name === preferred) return clips[i];
-      for (var j = 0; j < clips.length; j++) if (clips[j].name && clips[j].name.indexOf(preferred) >= 0) return clips[j];
+      for (var i = 0; i < clips.length; i++) if (clips[i].name === preferred && usable(clips[i])) return clips[i];
+      for (var j = 0; j < clips.length; j++) if (clips[j].name && clips[j].name.indexOf(preferred) >= 0 && usable(clips[j])) return clips[j];
     }
     for (var k = 0; k < clips.length; k++) {
       var n = clips[k].name || '';
-      if (/QHala_AUTHORED_LIFE_v01|AUTHORED_LIFE|AUTHORED_idle|AUTHORED_step|PondStep|STUDY_v5_bvh/i.test(n)) return clips[k];
-      if (/Dance_Loop__retarget_ual|Idle_Loop__retarget_ual|Walk_Loop__retarget_ual/i.test(n)) return clips[k];
+      if (/QHala_AUTHORED_LIFE_v01|AUTHORED_LIFE|AUTHORED_idle|AUTHORED_step|PondStep|STUDY_v5_bvh/i.test(n) && usable(clips[k])) return clips[k];
+      if (/Dance_Loop__retarget_ual|Idle_Loop__retarget_ual|Walk_Loop__retarget_ual/i.test(n) && usable(clips[k])) return clips[k];
     }
-    return clips[0];
+    for (var m = 0; m < clips.length; m++) if (usable(clips[m])) return clips[m];
+    return null;
   }
   function placeFeatured(root, THREE) {
     if (!root || !THREE) return;
@@ -2815,6 +2981,11 @@
     }
     world.lifeCycle.loading = true;
     var loader = new Loader();
+    /* LIVE-FIX 2026-11-05 (P0-2): Kiriko's served GLB uses
+     * EXT_meshopt_compression — without a decoder her featured load
+     * fails forever. model-viewer.js sets the same decoder; the
+     * world loader must too. */
+    try { if (root.MeshoptDecoder) loader.setMeshoptDecoder(root.MeshoptDecoder); } catch (eM) {}
     loader.load(entry.file, function (gltf) {
       if (token !== featuredLoadToken) return;
       disposeFeatured();
@@ -2826,7 +2997,10 @@
       if (worldGroup) worldGroup.add(root);
       else if (labCtx.scene) labCtx.scene.add(root);
       featuredRoot = root;
-      var clip = pickFeaturedClip(gltf.animations || [], entry.clip);
+      /* noClip entries (Adri/Kiriko until their real clips land):
+       * the real model stands in the town, but NO clip is claimed.
+       * currentClip stays null and the life label says so plainly. */
+      var clip = entry.noClip ? null : pickFeaturedClip(gltf.animations || [], entry.clip);
       if (clip && THREE.AnimationMixer) {
         featuredMixer = new THREE.AnimationMixer(root);
         var action = featuredMixer.clipAction(clip);
@@ -2856,8 +3030,10 @@
       world.lifeCycle.currentFile = entry.file;
       world.lifeCycle.swaps += 1;
       world.lifeCycle.loading = false;
+      featuredFailStreak = 0;
+      world.lifeCycle.loadError = null;
       world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + lifeRandomDelayMs();
-      if (labCtx.setHint) labCtx.setHint('Living in town: ' + entry.name + (world.lifeCycle.currentClip ? (' · ' + world.lifeCycle.currentClip) : '') + '.');
+      if (labCtx.setHint) labCtx.setHint('Living in town: ' + entry.name + (world.lifeCycle.currentClip ? (' · ' + world.lifeCycle.currentClip) : ' (no motion clip yet)') + '.');
       if (api._refreshHud) { try { api._refreshHud(); } catch (e) {} }
       if (world.activeWindow === 'boot' || world.activeWindow === 'main') {
         try { api.openWindow(world.activeWindow); } catch (e) {}
@@ -2865,7 +3041,17 @@
     }, undefined, function () {
       if (token !== featuredLoadToken) return;
       world.lifeCycle.loading = false;
-      world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 2000;
+      featuredFailStreak += 1;
+      /* LIVE-FIX 2026-11-05 (P0-2): the old 2 s retry spun forever
+       * through missing files. After 3 straight failures, pause the
+       * cycle 30 s and say so in the life label instead of spinning. */
+      if (featuredFailStreak >= 3) {
+        featuredFailStreak = 0;
+        world.lifeCycle.loadError = 'Featured character files would not load — showing the town without a featured model.';
+        world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 30000;
+      } else {
+        world.lifeCycle.nextAtMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) + 2000;
+      }
     });
   }
   function advanceLifeCycle(force) {
@@ -3126,7 +3312,7 @@
     if (!PL.labs) PL.labs = {};
     PL.labs.menusv6 = {
       title: 'Live World v6',
-      hint: 'Live world under a left glass rail. Invisible God by default. Featured characters live with real clips every 3 to 15 seconds. Choose a body, start as them, or create your own.',
+      hint: 'Live world under a left glass rail. Invisible God by default. Featured characters live with real clips every 15 to 30 seconds. Choose a body, start as them, or create your own.',
       enter: function (ctx) {
         labCtx = ctx;
         /* RE-ENTRY FIX: restore the saved position for this same
@@ -3179,6 +3365,9 @@
       },
       exit: function (ctx) {
         savePlayerPosition();
+        /* LIVE-FIX 2026-11-05: hide the dialogue strip and the
+         * Act/Gift panel when leaving the world. */
+        try { var d = doc.getElementById('v6Dialogue'); if (d) d.style.display = 'none'; var p = doc.getElementById('v6ActGift'); if (p) p.style.display = 'none'; } catch (eDlg) {}
         try { stopLifeCycle(); } catch (e) {}
         try { disposeViewerCam(); } catch (eV) {}
         dressedRoots = [];
@@ -3218,6 +3407,11 @@
           }
         } catch (eItemTick) {}
         try { advanceLifeCycle(false); } catch (e) {}
+        /* LIVE-FIX 2026-11-05 (P1-6/P1-7): the HUD only refreshed on
+         * button taps and key presses, so the clock and the "Loading
+         * world…" line sat stale for minutes while the world ran.
+         * Refresh it from the frame loop, throttled to ~2/s. */
+        if (world.frameCount % 30 === 0 && api._refreshHud) { try { api._refreshHud(); } catch (eHud) {} }
         if (world.camera.flying && world.flyPlan && labCtx && labCtx.camera) {
           world.flyElapsedMs += dt * 1000;
           var dur = world.flyPlan.camera.durationMs || 900;

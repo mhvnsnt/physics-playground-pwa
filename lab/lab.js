@@ -220,7 +220,12 @@ function showLoading(on) {
 var hintEl = document.getElementById('labHint');
 
 /* ---------- models ---------- */
-var MODELS = ((window.MODELS_DATA && window.MODELS_DATA.models) || []).slice();
+/* MERGE FIX 2026-11-05: content/models-data.js is a bare ARRAY
+ * (window.MODELS_DATA = [52 entries]), not {models:[...]} — the old
+ * .models read returned undefined, so MODELS started empty until the
+ * models.json fetch resolved. Accept both shapes so the list is
+ * present at boot. */
+var MODELS = ((window.MODELS_DATA && (window.MODELS_DATA.models || (Array.isArray(window.MODELS_DATA) ? window.MODELS_DATA : []))) || []).slice();
 /* CC0 Quaternius test characters (FBX, with animation clips) for the lab */
 ['Warrior', 'Rogue'].forEach(function (n) {
   MODELS.push({ name: n, kind: 'fbx', base: 'examples/quaternius/', file: n + '.fbx', license: 'CC0 (Quaternius)', cc0: true });
@@ -701,6 +706,10 @@ function markModelChips() {
 }
 function buildModelChips() {
   if (!modelListEl) return;
+  /* LIVE-FIX 2026-11-05 (P2-1): rebuilding the list wiped its scroll
+   * position (same bug the viewer fixed in renderModelList). Save and
+   * restore it across the rebuild. */
+  var savedScrollTop = modelListEl.scrollTop, savedScrollLeft = modelListEl.scrollLeft;
   modelListEl.innerHTML = '';
   MODELS.forEach(function (m, i) {
     var b = document.createElement('button');
@@ -722,6 +731,7 @@ function buildModelChips() {
   imp.addEventListener('click', function () { fi.click(); });
   modelListEl.appendChild(imp); modelListEl.appendChild(fi);
   markModelChips();
+  modelListEl.scrollTop = savedScrollTop; modelListEl.scrollLeft = savedScrollLeft;
 }
 function selectModel(i) {
   var entry = MODELS[i];
@@ -806,13 +816,19 @@ function endClaim(e) {
 window.addEventListener('pointerup', endClaim, true);
 window.addEventListener('pointercancel', endClaim, true);
 
-/* ---------- main loop (only while tab active) ---------- */
+/* ---------- main loop ---------- */
+/* LIVE-FIX 2026-11-05 (P0-2/P1-7): the old loop returned early unless
+ * the Lab tab was the active tab, so once the player flipped to the
+ * Models tab (the default tab) the world froze: no tick, no clock,
+ * no NPC walks, no 15–30 s swap. A lab that was explicitly entered
+ * keeps simulating ("off-screen life still ticks"); only the RENDER
+ * is gated on the tab being visible. */
 function isActive() { return panel.classList.contains('is-active'); }
 function animate() {
   requestAnimationFrame(animate);
-  if (!isActive()) return;
   var dt = Math.min(clock.getDelta(), 0.05);
   if (activeLab && activeLab.update) { try { activeLab.update(dt); } catch (e) {} }
+  if (!isActive()) return;
   updateCOM();
   controls.update();
   renderer.render(scene, camera);

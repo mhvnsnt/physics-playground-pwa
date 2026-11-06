@@ -132,7 +132,15 @@ body {
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 .demo-side {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;         /* P2-1: the sheet scrolls instead of clipping
+                               when its content (list + local-load box +
+                               controls) is taller than the space left
+                               under the canvas — before this fix it was
+                               flex 0 0 auto with no overflow, so tall
+                               content was cut off with no way to reach it */
+  -webkit-overflow-scrolling: touch;
   background: var(--panel);
   border-top: 1px solid #2a3342;
   padding: 10px 16px calc(10px);
@@ -179,6 +187,8 @@ body {
   cursor: pointer;
 }
 .btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: default; } /* P2-2: "No clip" state */
+.btn:disabled:active { transform: none; }
 .btn, .tab-btn, .scene-dot, .drill-card { touch-action: manipulation; }
 .btn[aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
 .btn-link {
@@ -327,13 +337,29 @@ body {
   display: block;
   touch-action: none;       /* LAW: OrbitControls owns touch on this canvas */
 }
+/* P2-1: the model list was a horizontal-only strip (flex row,
+ * overflow-x:auto). A mouse wheel sends VERTICAL scroll, so over the list
+ * the wheel did nothing, and dragging a chip selected its text instead
+ * of scrolling. It is now a vertical list with a real max-height: the
+ * wheel scrolls it on desktop, touch drags scroll it on phone, and the
+ * 52 rows are all reachable. Same class also styles #labModelList, so
+ * the Lab tab list gets the identical fix. */
 .model-list {
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  overflow-x: auto;
+  max-height: 220px;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 2px 2px 6px;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #2a3342 transparent;
 }
+.model-list::-webkit-scrollbar { width: 6px; }
+.model-list::-webkit-scrollbar-thumb { background: #2a3342; border-radius: 3px; }
 .model-chip {
   flex: 0 0 auto;
   min-height: 48px;         /* LAW: thumb targets */
@@ -349,6 +375,14 @@ body {
   padding: 8px 12px;
   cursor: pointer;
   white-space: nowrap;
+  user-select: none;         /* P2-1: drags scroll the list, not select text */
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.model-chip .mc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 .model-chip.is-active { border-color: var(--accent); background: #1e2c44; }
 .mc-badge {

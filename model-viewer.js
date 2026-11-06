@@ -24,7 +24,12 @@ var MODELS_BASE = 'examples/quaternius/';
 var TERABOX_URL = 'https://www.terabox.com';
 var TERABOX_FOLDER = '/blend-physics-playground/grey-area/wrestling-moves/';
 
-var MODELS = (window.MODELS_DATA && window.MODELS_DATA.models) || [];
+/* MERGE FIX 2026-11-05: content/models-data.js is a bare ARRAY
+ * (window.MODELS_DATA = [52 entries]), not {models:[...]} — the old
+ * .models read returned undefined, so MODELS started empty until the
+ * models.json fetch resolved. Accept both shapes so the list is
+ * present at boot. */
+var MODELS = (window.MODELS_DATA && (window.MODELS_DATA.models || (Array.isArray(window.MODELS_DATA) ? window.MODELS_DATA : []))) || [];
 // Refresh from models.json when fetch works (http hosting); file:// falls back to embedded data.
 try {
   fetch('content/models.json').then(function (r) { return r.ok ? r.json() : null; })
@@ -41,6 +46,18 @@ var canvas = document.getElementById('viewer');
 var wrap = document.getElementById('viewerWrap');
 var renderer, scene, camera, controls, mixer = null, clock = null;
 var currentGroup = null, currentEntry = null, playing = true, actions = [], idle = null;
+
+/* ---- poke (tap) state — P0-3 -------------------------------------------
+ * A tap on the loaded model is a poke. OrbitControls owns drags, so the
+ * detector below only watches pointerdown/up timing + distance and never
+ * calls preventDefault / stopPropagation — rotate / zoom keep working.
+ * window.__viewerPoke is the honest counter: how many pokes landed and
+ * what was hit last. It never claims a deform or a jiggle — the toast
+ * says "Poked" only, and the visible reaction is a scale/rotation spring
+ * pulse (plus a best-effort jiggle impulse when a jiggle system is
+ * actually loaded; the pulse alone is the visible reaction). */
+var pokeRay = null, pokePtr = null, pokePulses = [];
+window.__viewerPoke = { count: 0, last: null, lastAt: 0 };
 
 function initThree() {
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: !(window.matchMedia && window.matchMedia('(pointer:coarse)').matches) }); }
@@ -130,6 +147,7 @@ function animate() {
   var dt = clock ? Math.min(clock.getDelta(), 0.05) : 0;
   if (mixer && playing) mixer.update(dt);
   if (idle && playing) idle.apply(clock.elapsedTime);
+  if (pokePulses.length) stepPokePulses(performance.now());
   if (controls) controls.update();
   if (renderer) renderer.render(scene, camera);
 }
@@ -151,6 +169,11 @@ var viewerHead = document.getElementById('viewerName');
 
 function renderModelList() {
   if (!listEl) return;
+  /* P2-1: rebuilding the list must not wipe where the user had scrolled
+   * to. Before this fix the models.json fetch arriving after boot
+   * re-rendered the whole list and the scroll position snapped back to
+   * the top — and the active row lost its highlight too. */
+  var st = listEl.scrollTop, sl = listEl.scrollLeft;
   listEl.innerHTML = '';
   MODELS.forEach(function (m, i) {
     var b = document.createElement('button');
@@ -163,6 +186,15 @@ function renderModelList() {
     b.addEventListener('click', function () { selectModel(i); });
     listEl.appendChild(b);
   });
+  if (currentEntry) { /* match by name: a fetch re-render replaces the
+                         * MODELS objects, so object identity would miss */
+    var ci = -1;
+    for (var k = 0; k < MODELS.length; k++) {
+      if (MODELS[k].name === currentEntry.name) { ci = k; break; }
+    }
+    if (ci >= 0 && listEl.children[ci]) listEl.children[ci].classList.add('is-active');
+  }
+  listEl.scrollTop = st; listEl.scrollLeft = sl;
 }
 
 function clearScene() {
@@ -178,6 +210,7 @@ function clearScene() {
   }
   if (idle) idle.reset();
   mixer = null; actions = []; idle = null;
+  pokePulses = []; /* a pulse on a removed model must not keep running */
   clipSel.innerHTML = '';
   clipSel.disabled = true;
 }
@@ -236,13 +269,136 @@ function onModelLoaded(obj, entry) {
     var idleIdx = clips.findIndex(function (c) { return /idle/i.test(c.name); });
     playClip(idleIdx >= 0 ? idleIdx : 0);
   }
+  /* P2-2: a model with no real clips and no working procedural idle has
+   * nothing to pause. Show an honest disabled "No clip" button instead
+   * of a dead "Pause" that looks pressed. (idle is null here exactly
+   * when there is no working idle: the "Rest pose" case, or no
+   * ModelPrep at all. mixer is set only when real clips exist.) */
+  var hasMotion = (mixer && actions.length > 0) || !!idle;
   playing = true;
-  btnPlay.textContent = 'Pause';
-  btnPlay.setAttribute('aria-pressed', 'true');
+  if (hasMotion) {
+    btnPlay.disabled = false;
+    btnPlay.removeAttribute('aria-disabled');
+    btnPlay.textContent = 'Pause';
+    btnPlay.setAttribute('aria-pressed', 'true');
+  } else {
+    btnPlay.disabled = true;
+    btnPlay.setAttribute('aria-disabled', 'true');
+    btnPlay.textContent = 'No clip';
+    btnPlay.setAttribute('aria-pressed', 'false');
+  }
   if (viewerHead) viewerHead.textContent = entry.name + ' — ' + meshes + ' meshes, ' + clips.length + ' clips';
   loadEl.classList.add('is-hidden');
   mtoast(entry.name + ' loaded');
 }
+
+/* ---- poke (tap on the model) — P0-3 ------------------------------------
+ * Tap vs orbit-drag: pointerdown records x/y/time; pointerup within
+ * 250 ms AND under 10 px of movement is a tap. Anything else is a drag
+ * and OrbitControls already owns it. These listeners never preventDefault
+ * or stopPropagation, so rotate / zoom / pan keep working untouched.
+ * On a tap, raycast against the loaded model; on a hit, fire a VISIBLE
+ * spring pulse on the hit mesh (or its nearest skinned parent), a short
+ * "Poked <name>" toast, and the window.__viewerPoke counter. If a jiggle
+ * system is actually loaded, a small impulse goes through it too — but
+ * the toast never claims a jiggle or a deform that did not happen. */
+function onPokeDown(ev) {
+  if (ev.button !== undefined && ev.button !== 0) return;
+  if (pokePtr) { pokePtr = null; return; } /* second finger down: a pinch, never a tap */
+  pokePtr = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: performance.now() };
+}
+function onPokeUp(ev) {
+  if (!pokePtr || (ev.pointerId !== undefined && ev.pointerId !== pokePtr.id)) return;
+  var dt = performance.now() - pokePtr.t;
+  var dx = ev.clientX - pokePtr.x, dy = ev.clientY - pokePtr.y;
+  var moved = Math.sqrt(dx * dx + dy * dy);
+  pokePtr = null;
+  if (dt > 250 || moved >= 10) return; /* an orbit drag, not a tap */
+  handlePokeTap(ev.clientX, ev.clientY);
+}
+function onPokeCancel(ev) {
+  if (pokePtr && (ev.pointerId === undefined || ev.pointerId === pokePtr.id)) pokePtr = null;
+}
+function pokeTargetFor(hitObj) {
+  var o = hitObj;
+  while (o) { if (o.isSkinnedMesh) return o; o = o.parent; }
+  return (hitObj && hitObj.isMesh) ? hitObj : currentGroup;
+}
+function startPokePulse(obj) {
+  if (!obj) return;
+  for (var i = 0; i < pokePulses.length; i++) {
+    if (pokePulses[i].obj === obj) { /* re-poke mid-pulse: restart cleanly */
+      obj.scale.copy(pokePulses[i].baseScale);
+      obj.rotation.copy(pokePulses[i].baseRot);
+      pokePulses[i].t0 = performance.now();
+      return;
+    }
+  }
+  pokePulses.push({
+    obj: obj, t0: performance.now(),
+    baseScale: obj.scale.clone(), baseRot: obj.rotation.clone(),
+    dir: Math.random() < 0.5 ? -1 : 1
+  });
+}
+function stepPokePulses(now) {
+  for (var i = pokePulses.length - 1; i >= 0; i--) {
+    var p = pokePulses[i];
+    var t = (now - p.t0) / 450; /* one pulse lasts 450 ms */
+    if (t >= 1) { /* done: restore the exact pre-poke transform */
+      p.obj.scale.copy(p.baseScale);
+      p.obj.rotation.copy(p.baseRot);
+      pokePulses.splice(i, 1);
+      continue;
+    }
+    var env = Math.sin(t * Math.PI); /* 0 -> 1 -> 0, no snap at either end */
+    var s = 1 + 0.05 * env; /* +5% scale swell — visible, not a deform claim */
+    p.obj.scale.set(p.baseScale.x * s, p.baseScale.y * s, p.baseScale.z * s);
+    p.obj.rotation.z = p.baseRot.z + 0.04 * env * p.dir; /* small wobble */
+  }
+}
+function fireJiggleImpulse(target) {
+  /* Best effort only, and only through a system that is really loaded:
+   * the Lab world's Verlet jiggle attached to the model (v6Jiggle), or a
+   * window.Jiggle with an impulse/poke entry point. lab-jiggle.js is a
+   * lazy-loaded Lab group, so on the Models tab this is usually absent —
+   * the spring pulse above is the visible reaction either way. */
+  try {
+    var j = currentGroup && currentGroup.userData && currentGroup.userData.v6Jiggle;
+    if (j && typeof j.impulse === 'function') { j.impulse(); return true; }
+  } catch (e) {}
+  try {
+    var J = window.Jiggle;
+    if (J) {
+      if (typeof J.impulse === 'function') { J.impulse(target); return true; }
+      if (typeof J.poke === 'function') { J.poke(target); return true; }
+      if (typeof J.pokeAt === 'function') { J.pokeAt(target); return true; }
+    }
+  } catch (e) {}
+  return false;
+}
+function handlePokeTap(clientX, clientY) {
+  if (!currentGroup || !window.THREE || !camera || !renderer) return;
+  var rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  if (!pokeRay) pokeRay = new THREE.Raycaster();
+  var ndc = new THREE.Vector2(
+    ((clientX - rect.left) / rect.width) * 2 - 1,
+    -((clientY - rect.top) / rect.height) * 2 + 1);
+  pokeRay.setFromCamera(ndc, camera);
+  var hits = pokeRay.intersectObject(currentGroup, true);
+  if (!hits.length) return; /* tapped empty space: no poke, no toast */
+  var target = pokeTargetFor(hits[0].object);
+  var targetName = (target && target.name) || (currentEntry && currentEntry.name) || 'model';
+  startPokePulse(target);
+  fireJiggleImpulse(target);
+  window.__viewerPoke.count++;
+  window.__viewerPoke.last = targetName;
+  window.__viewerPoke.lastAt = Date.now();
+  mtoast('Poked ' + (currentEntry ? currentEntry.name : targetName));
+}
+canvas.addEventListener('pointerdown', onPokeDown);
+canvas.addEventListener('pointerup', onPokeUp);
+canvas.addEventListener('pointercancel', onPokeCancel);
 
 function selectModel(i) {
   var entry = MODELS[i];
@@ -309,6 +465,7 @@ function selectModel(i) {
 }
 
 btnPlay.addEventListener('click', function () {
+  if (btnPlay.disabled) return; /* P2-2: "No clip" state — nothing to pause */
   if (!mixer && !idle) return;
   playing = !playing;
   btnPlay.textContent = playing ? 'Pause' : 'Play';

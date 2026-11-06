@@ -216,3 +216,88 @@ crash, 1 X metadata timeout, 1 share-URL IncompleteRead, 1 no-video.
 Pattern holding: the wall is Facebook's 18+ login gate on these
 reels, which no logged-out tool can pass. Pornhub entries in the
 FAILED set are NOT attempted (site-wide blocked in Tennessee).
+
+## Authenticated mode — built 2026-11-06 (Jay's correction ~11:04)
+
+Jay: "We literally have the login for my fb and we are 18+." He is
+right — the live browser IS signed into his Facebook (read-only page
+checks loaded reel pages with no login prompt), and the headless
+resolver runs LOGGED OUT, which is why 15 reels hit the 18+ gate.
+
+Mechanism finding (measured, not guessed): there is NO Chrome profile
+with Jay's Facebook session anywhere on this VM's disk. Checked:
+~/.config/chromium (only Crash Reports), ~/.config/chromium-headless
+(empty), ~/.config/google-chrome-for-testing (Local State, no profile
+dir, no os_crypt key), ~/.config/google-chrome-for-testing-headless
+(5 leftover Playwright scoped dirs from Nov 4, no Cookies files),
+/tmp, ~/.local/share, /opt/hatch, /var/lib/hatch-browser (only an
+empty rootfs-base). No Chrome process is running; no devtools port is
+listening. The live browser runs in a LEASED browser VM managed by
+the hatch browser-broker (`/opt/hatch/bin/browser-broker`: "routes
+browser sessions to leased VMVM browsers"); its shared profile lives
+in a broker-managed profile store, and the broker socket
+(/run/hatch/browser-broker/) is DELIBERATELY not bind-mounted into
+this runtime cell — the cell has no path to it. A profile copy is
+therefore IMPOSSIBLE from here. The only route is a Playwright
+storage_state export from a live-browser session (a browser task does
+the export — see AUTH-EXPORT-BRIEF.md in this directory). The export
+must come from the browser CONTEXT, not page JavaScript: Facebook's
+session cookies are HttpOnly, so document.cookie cannot see them.
+
+What was built (download.py, not yet re-landed):
+- `browser_resolve(url, auth=True)`: loads the exported state
+  (~/workspace/mdown/.auth/facebook-storage-state.json, or
+  $MDOWN_AUTH_STATE) into the fresh headless context via Playwright
+  `storage_state`. Same page, same video capture; Facebook just sees
+  Jay's own 18+ account, so the gate passes. Resolver name in the
+  result becomes "browser headless-chromium (authenticated)".
+- `load_auth_state()` / `auth_status()`: missing/invalid state fails
+  cleanly with a plain message (never asks for a password, never
+  types one); auth-status reports counts + earliest facebook.com
+  cookie expiry date only — cookie/session VALUES are never printed
+  or logged anywhere.
+- Age-gate error is auth-aware: with auth=True it says the exported
+  session has probably expired and to re-export.
+- Commands: `browser-info-auth <url>` (listing only),
+  `download --auth <url>`, `auth-status`. Logged-out stays the
+  default; `do_download` passes auth through only when --auth is set.
+- The state file NEVER goes in the repo (lives in mdown/.auth/,
+  outside the staging dir) and is used only for the reels on the run
+  list. Public reels only, no private videos, no paywall, no DRM.
+
+Plumbing tests (2026-11-06 ~11:15, no real session state exists yet):
+- `download.py auth-status` with no state file: present=false, clean
+  JSON — OK.
+- `browser-info-auth` on video 486 with no state file: clean
+  "no signed-in session state found at ..." error, no crash — OK.
+- `browser-info-auth` on video 486 with a syntactically valid EMPTY
+  state ({"cookies": [], "origins": []} via MDOWN_AUTH_STATE):
+  Playwright accepted the state, page loaded, age gate detected, and
+  the auth-aware hint fired ("even with the signed-in session — the
+  exported session state has probably expired; re-export it"). The
+  code path works end to end. This does NOT prove the gate passes
+  with a real session — that needs the real export.
+
+Still owed (parent arranges): a browser task exports the live
+browser's storage_state to ~/workspace/mdown/.auth/
+facebook-storage-state.json (brief in AUTH-EXPORT-BRIEF.md). Then the
+486 test: `browser-info-auth` on reel 1867691874611962 — if the video
+URL resolves, the mode is proven and the batch below runs.
+
+Authenticated run list (newest first) — run only after the 486 test
+passes, small batches, one browser attempt per video:
+505 (reel 1883873866377031, share 19jby5Sf7W — FAILED all four
+yt-dlp forms 2026-11-06 ~11:11, FAILED.md written, gate status
+unknown), 486, 480, 477, 475, 464, 492, 493, 494, 461, 391, 358, 357,
+502 (reel 2208756906656594), 504 (reel 1372423801440057). Per win:
+ffprobe verify + full deeper mocap + INDEX-UPDATE (never edit
+MASTER-INDEX.json directly). Per fail: exact verdict in its FAILED.md.
+MOCAP HOLD (2026-11-06 ~11:07–11:12, Jay's quality complaint): the
+tracker pipeline itself is being rebuilt as ONE standard pipeline
+(quality coordinator 80933731 — VIDEO tracking, smoothing, gating,
+face-crop recovery, regions visibility check, clean overlay renderer;
+proof first on 498 before any rollout). Do NOT run mocap on
+authenticated-mode wins with the old per-video scripts — download +
+verify + INDEX-UPDATE only, and hand the wins to the fixed pipeline
+when it is proven. Batch 5 (logged-out, pid 31291, Miss Anjela era
+356/350/348/346/345/344/343/340) is unaffected and still running.

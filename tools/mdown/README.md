@@ -47,7 +47,28 @@ enhancement is verified and re-landed.
   limit, measured 2026-11-06: reels Facebook flags 18+ show a login
   wall ("Log in to view this 18+ content") to a logged-out browser on
   every public form (reel, watch, m.watch, mbasic) — the resolver
-  reports that as age-gated and stops; mdown does not log in.
+  reports that as age-gated and stops.
+- **Authenticated mode (new, 2026-11-06):** Jay's correction — "We
+  literally have the login for my fb and we are 18+." The logged-out
+  resolver hits the 18+ gate on most failed reels (15 of 22 in batches
+  1–4), so `browser_resolve(..., auth=True)` runs the same resolver
+  with HIS OWN signed-in session: a Playwright storage_state export
+  from the live browser (see AUTH-EXPORT-BRIEF.md), kept at
+  `~/workspace/mdown/.auth/facebook-storage-state.json` (or
+  $MDOWN_AUTH_STATE). No password anywhere on this machine, none asked
+  for, none typed — the session lives in the live browser, which runs
+  in a leased browser VM whose profile store this VM cannot reach, so
+  a profile copy is impossible and the export is the only route. Same
+  public reels, same capture; Facebook just sees his 18+ account, so
+  the gate passes. That is normal authenticated use of his account,
+  not a bypass: public reels only, no private videos, no paywall, no
+  DRM, no FDown. The state file holds session cookies: it NEVER goes
+  in the repo, is never printed or logged (only counts, via
+  `download.py auth-status`), and is used only for the reels on the
+  run list. If it expires, the resolver says so and a re-export is
+  needed. Commands: `download.py browser-info-auth <url>` (listing
+  only) and `download.py download --auth <url>`. Logged-out stays the
+  default.
 - **Chain order:** yt-dlp first, then the FDown-style public-page
   resolver, then the browser resolver. A fix on the way: mdown's
   yt-dlp calls now pass `--no-check-certificates` (the pinned route —
@@ -58,12 +79,17 @@ enhancement is verified and re-landed.
 ## Files
 
 - `download.py` — downloader: `sites`, `info`, `list`, `fdown-info`,
-  `browser-info`, `download`, `bulk`, `probe`, `verify`. Every download appends a JSON line to
+  `browser-info`, `browser-info-auth`, `auth-status`, `download`
+  (add `--auth` for Jay's signed-in session), `bulk`, `probe`,
+  `verify`. Every download appends a JSON line to
   `<out>/download-log.jsonl` (site, share URL, canonical URL, quality,
   file, bytes, SHA-256, duration, resolution). Run it with the venv
   python (`mdown/venv/bin/python download.py ...`) — the venv carries
   playwright + yt-dlp; the system python has neither playwright
   installed (browsers are already in `~/.cache/ms-playwright/`).
+  AUTH-EXPORT-BRIEF.md (in this directory) is the exact brief for
+  exporting the signed-in session from the live browser; the state
+  file itself lives in `mdown/.auth/` and NEVER goes in the repo.
 - `watch.py` — the eyes + 60 Hz viewing chain: probe source fps →
   extract frames at min(source fps, 60) → MediaPipe track (pose 33,
   face mesh 478 + 52 blendshapes, eyes/lips, hands 2×21, silhouette/body
@@ -93,7 +119,9 @@ python3 download.py sites
 python3 download.py info <url>
 python3 download.py fdown-info <url>   # FDown-style resolver listing only, no download
 python3 download.py browser-info <url> # browser resolver listing only, no download
-python3 download.py download <url> [--quality 1080p|720p|540p|360p|best] [--audio] [--out DIR] [--name STEM]
+python3 download.py browser-info-auth <url> # same, with Jay's signed-in session
+python3 download.py auth-status        # session state check (counts only, never values)
+python3 download.py download <url> [--quality 1080p|720p|540p|360p|best] [--audio] [--out DIR] [--name STEM] [--auth]
 python3 download.py bulk <list.txt> [--quality ...] [--out DIR]
 python3 download.py probe <file>
 python3 download.py verify <file> <sha256>
@@ -128,5 +156,8 @@ python3 watch.py --reuse <file.mp4> --csvs <csv-dir> --out DIR
   not copy FDown's branding, design, articles, or service, and it does
   not call FDown's service.
 - Not a private-video tool. Not a login/paywall/DRM bypass.
+  Authenticated mode is Jay's OWN signed-in session on public reels his
+  account can already see — it does not log in as anyone else, does not
+  touch private videos, and stores no password.
 - Not a claim that tracking CSVs are playable clips — clips are a
   separate retarget step, judged on a model before they count.

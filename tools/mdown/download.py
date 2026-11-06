@@ -36,6 +36,30 @@ TCP splice after the proxy's 200). Needs `pip install playwright` and
 a Chromium build; if the browser also cannot see the video, the
 resolver fails cleanly and says what the browser saw.
 
+Authenticated mode (new 2026-11-06, see `browser_resolve(..., auth=True)`):
+the logged-out browser hits Facebook's 18+ login gate on many reels
+("Log in to view this 18+ content") — the wall measured on 15 of 22
+reels in batches 1–4. Jay's correction (2026-11-06 ~11:04): "We
+literally have the login for my fb and we are 18+." He is right, and
+the fix is to run the resolver with HIS OWN signed-in session. There
+is no password anywhere on this machine (no facebook.com login in the
+Secure Vault; never ask for one, never type one). The session lives in
+the live browser, which runs in a leased browser VM managed by the
+hatch browser-broker — its profile store is unreachable from this VM
+by design, so no profile can be copied. The route is a Playwright
+storage_state export from the live browser (a browser task does the
+export; see AUTH-EXPORT-BRIEF.md), saved to
+~/workspace/mdown/.auth/facebook-storage-state.json (override with
+MDOWN_AUTH_STATE). The authenticated resolver loads that state into
+its fresh headless context — same page, same video capture, only now
+Facebook sees Jay's own 18+ account, so the age gate passes. That is
+normal authenticated use of his account on public reels, not a
+bypass: no private videos, no paywall, no DRM, no FDown. The state
+file holds session cookies: it NEVER goes in the repo, is never
+printed or logged (only a count is ever reported by `auth-status`),
+and is used only for the reels on the run list. If the state is stale,
+the resolver reports the age gate again and says to re-export.
+
 User-facing flow, as FDown's own public pages describe it:
   1. Copy a video link (Share -> Copy link).
   2. Paste the link, press Download.
@@ -53,9 +77,11 @@ Usage:
   python3 download.py info <url>                # resolve + list qualities (yt-dlp, FDown-style fallback, browser fallback)
   python3 download.py fdown-info <url>         # FDown-style resolver listing only, no download
   python3 download.py browser-info <url>       # browser resolver listing only, no download
+  python3 download.py browser-info-auth <url>  # same, with Jay's signed-in session (see authenticated mode)
+  python3 download.py auth-status              # check the exported session state (counts only, never values)
   python3 download.py list <url>                # same, qualities only
   python3 download.py download <url> [--quality 1080p|720p|540p|360p|best]
-                                               [--audio] [--out DIR] [--name STEM]
+                                               [--audio] [--out DIR] [--name STEM] [--auth]
   python3 download.py bulk <list.txt> [--quality ...] [--out DIR]
   python3 download.py probe <file>              # ffprobe + sha256
   python3 download.py verify <file> <sha256>    # check a recorded hash
@@ -321,7 +347,76 @@ class _ConnectRelay:
         t2.join()
 
 
-def browser_resolve(url):
+AUTH_STATE_ENV = "MDOWN_AUTH_STATE"
+AUTH_STATE_DEFAULT = os.path.expanduser(
+    "~/workspace/mdown/.auth/facebook-storage-state.json")
+
+
+def auth_state_path():
+    """Path of the exported signed-in session state, if set.
+
+    Default ~/workspace/mdown/.auth/facebook-storage-state.json, or
+    $MDOWN_AUTH_STATE. The file is created by a browser task exporting
+    the live browser's storage state (see AUTH-EXPORT-BRIEF.md); it is
+    NEVER written by mdown itself and NEVER goes in the repo.
+    """
+    return os.environ.get(AUTH_STATE_ENV) or AUTH_STATE_DEFAULT
+
+
+def load_auth_state(path=None):
+    """Load the exported signed-in session (Playwright storage_state).
+
+    Returns the parsed dict. Raises RuntimeError with a plain message
+    when the file is missing, unreadable, or not a storage-state dict.
+    Cookie/session VALUES are never printed or logged anywhere — only
+    the caller ever reports a count.
+    """
+    path = path or auth_state_path()
+    if not os.path.exists(path):
+        raise RuntimeError(
+            "no signed-in session state found at "
+            f"{path} — export it from the live browser first "
+            "(see AUTH-EXPORT-BRIEF.md); mdown never asks for a "
+            "password and never types one")
+    try:
+        with open(path) as fh:
+            state = json.load(fh)
+    except Exception as exc:
+        raise RuntimeError(f"session state at {path} is not valid JSON: {exc}")
+    if not isinstance(state, dict) or not isinstance(
+            state.get("cookies"), list):
+        raise RuntimeError(
+            f"session state at {path} is not a Playwright storage_state "
+            "(expected a dict with a 'cookies' list)")
+    return state
+
+
+def auth_status():
+    """Report on the exported session state — counts only, never values.
+
+    Returns {"present", "cookies", "facebook_cookies", "earliest_expiry"}
+    where earliest_expiry is a date string (or None). Safe to print.
+    """
+    path = auth_state_path()
+    if not os.path.exists(path):
+        return {"present": False, "path": path, "cookies": 0,
+                "facebook_cookies": 0, "earliest_expiry": None}
+    state = load_auth_state(path)
+    cookies = state["cookies"]
+    fb = [c for c in cookies
+          if "facebook.com" in (c.get("domain") or "")]
+    expiries = [c["expires"] for c in fb
+                if isinstance(c.get("expires"), (int, float)) and c["expires"] > 0]
+    earliest = None
+    if expiries:
+        import datetime
+        earliest = datetime.datetime.fromtimestamp(
+            min(expiries), datetime.timezone.utc).date().isoformat()
+    return {"present": True, "path": path, "cookies": len(cookies),
+            "facebook_cookies": len(fb), "earliest_expiry": earliest}
+
+
+def browser_resolve(url, auth=False):
     """Browser resolver: load the public reel page in a real headless
     browser and capture the direct video URL the page loads.
 
@@ -338,6 +433,12 @@ def browser_resolve(url):
     CDN links); only label/field/host are recorded, same as the other
     resolvers. Raises RuntimeError with what the browser actually saw
     when the video does not appear.
+
+    auth=True runs the same resolver with Jay's OWN signed-in session
+    (Playwright storage_state exported from the live browser — see
+    load_auth_state). Same public reels, same capture; only now
+    Facebook sees his 18+ account, so the age gate passes instead of
+    stopping the run. No password is ever read, typed, or stored.
     """
     try:
         from playwright.sync_api import sync_playwright
@@ -353,6 +454,7 @@ def browser_resolve(url):
     if not upstream:
         raise RuntimeError("no HTTPS_PROXY in the environment — the "
                            "browser resolver needs the egress proxy")
+    state = load_auth_state() if auth else None
     el_srcs, net_urls, page_urls = [], [], []
 
     def note(lst, u):
@@ -372,9 +474,17 @@ def browser_resolve(url):
                 proxy={"server": f"http://127.0.0.1:{relay.port}"},
                 args=["--disable-blink-features=AutomationControlled"])
             try:
-                ctx = browser.new_context(
+                ctx_kwargs = dict(
                     ignore_https_errors=True, user_agent=BROWSER_UA,
                     viewport={"width": 1280, "height": 800})
+                if state is not None:
+                    # Jay's own signed-in session, exported from the live
+                    # browser (storage_state). Same page, same capture —
+                    # Facebook just sees his 18+ account, so the age
+                    # gate passes. The state dict is passed to Playwright
+                    # directly and never printed or logged.
+                    ctx_kwargs["storage_state"] = state
+                ctx = browser.new_context(**ctx_kwargs)
                 # Hide the headless flag so the page treats this like a
                 # normal browser (it changes bot treatment, not any
                 # login/age gate — those still apply and are reported).
@@ -442,10 +552,16 @@ def browser_resolve(url):
                         pass
                     if ("Log in to view" in body_text
                             and "18+ content" in body_text):
+                        hint = (" — no video is served to a logged-out "
+                                "browser")
+                        if auth:
+                            hint = (" even with the signed-in session — "
+                                    "the exported session state has "
+                                    "probably expired; re-export it from "
+                                    "the live browser and retry")
                         raise RuntimeError(
                             "reel is age-gated (18+): Facebook requires a "
-                            "login to view it, and mdown does not log in — "
-                            "no video is served to a logged-out browser")
+                            "login to view it" + hint)
                     for field, _label in _FDOWN_FIELDS:
                         for raw in re.findall(
                                 r'"' + field + r'":\s*"([^"]+)"', html):
@@ -473,7 +589,9 @@ def browser_resolve(url):
                  "network-response" if u in net_urls else "page-data")
         qualities.append({"label": "browser", "field": field,
                           "url_host": host, "direct_url": u})
-    return {"resolver": "browser headless-chromium", "canonical_url": reel,
+    return {"resolver": ("browser headless-chromium (authenticated)"
+                         if auth else "browser headless-chromium"),
+            "canonical_url": reel,
             "video_id": vid, "title": title, "qualities": qualities}
 
 
@@ -585,13 +703,16 @@ def _download_from_resolver(res, share_url, outdir, stem, quality):
     return entry
 
 
-def do_download(share_url, outdir, stem, quality, audio):
+def do_download(share_url, outdir, stem, quality, audio, auth=False):
     """Resolve -> list -> download chosen quality -> verify -> log.
 
     yt-dlp first; on a Facebook "Cannot parse data" failure, fall back
     to the FDown-style public-page resolver (HD first, then SD), then
     to the browser resolver (real headless Chromium — the page loads
     there when server-side fetching gets an error page / JS shell).
+    With auth=True the browser resolver runs with Jay's own signed-in
+    session (see browser_resolve), so the 18+ gate passes on public
+    reels his account can already see.
     """
     os.makedirs(outdir, exist_ok=True)
     try:
@@ -600,13 +721,18 @@ def do_download(share_url, outdir, stem, quality, audio):
         if "Cannot parse data" not in str(exc) or audio:
             raise
         errors = [f"yt-dlp: {exc}"]
-        for resolver in (fdown_style_resolve, browser_resolve):
-            try:
-                res = resolver(share_url)
-                return _download_from_resolver(
-                    res, share_url, outdir, stem, quality)
-            except RuntimeError as rexc:
-                errors.append(f"{resolver.__name__}: {rexc}")
+        try:
+            res = fdown_style_resolve(share_url)
+            return _download_from_resolver(
+                res, share_url, outdir, stem, quality)
+        except RuntimeError as rexc:
+            errors.append(f"fdown_style_resolve: {rexc}")
+        try:
+            res = browser_resolve(share_url, auth=auth)
+            return _download_from_resolver(
+                res, share_url, outdir, stem, quality)
+        except RuntimeError as rexc:
+            errors.append(f"browser_resolve: {rexc}")
         raise RuntimeError(
             "; ".join(errors) + ". Proven route left for this reel: the "
             "live browser link box, or Jay sends the file.")
@@ -694,15 +820,26 @@ def cmd_fdown_info(url):
     return 0
 
 
-def cmd_browser_info(url):
-    """List only: run the browser resolver, never yt-dlp, no download."""
-    _print_resolver(browser_resolve(url), url)
+def cmd_browser_info(url, auth=False):
+    """List only: run the browser resolver, never yt-dlp, no download.
+
+    With auth=True the resolver loads Jay's signed-in session state
+    (see load_auth_state) — the 18+ gate passes on public reels his
+    account can already see.
+    """
+    _print_resolver(browser_resolve(url, auth=auth), url)
     return 0
 
 
-def cmd_download(url, outdir, stem, quality, audio):
+def cmd_auth_status():
+    """Report on the exported signed-in session — counts only, never values."""
+    print(json.dumps({"tool": TOOL_NAME, "auth": auth_status()}, indent=2))
+    return 0
+
+
+def cmd_download(url, outdir, stem, quality, audio, auth=False):
     try:
-        entry = do_download(url, outdir, stem, quality, audio)
+        entry = do_download(url, outdir, stem, quality, audio, auth=auth)
     except RuntimeError as exc:
         print(f"[{TOOL_NAME}] FAILED: {exc}", file=sys.stderr)
         return 1
@@ -765,18 +902,28 @@ def main(argv):
             return cmd_browser_info(argv[2])
         except RuntimeError as exc:
             print(f"[{TOOL_NAME}] FAILED: {exc}", file=sys.stderr); return 1
+    if cmd == "browser-info-auth":
+        if len(argv) < 3:
+            print("usage: download.py browser-info-auth <url>"); return 2
+        try:
+            return cmd_browser_info(argv[2], auth=True)
+        except RuntimeError as exc:
+            print(f"[{TOOL_NAME}] FAILED: {exc}", file=sys.stderr); return 1
+    if cmd == "auth-status":
+        return cmd_auth_status()
     if cmd == "download":
         if len(argv) < 3:
-            print("usage: download.py download <url> [--quality ...] [--audio] [--out DIR] [--name STEM]"); return 2
-        url, outdir, stem, quality, audio = argv[2], ".", None, "best", False
+            print("usage: download.py download <url> [--quality ...] [--audio] [--out DIR] [--name STEM] [--auth]"); return 2
+        url, outdir, stem, quality, audio, auth = argv[2], ".", None, "best", False, False
         i = 3
         while i < len(argv):
             if argv[i] == "--out": outdir = argv[i + 1]; i += 2
             elif argv[i] == "--name": stem = argv[i + 1]; i += 2
             elif argv[i] == "--quality": quality = argv[i + 1]; i += 2
             elif argv[i] == "--audio": audio = True; i += 1
+            elif argv[i] == "--auth": auth = True; i += 1
             else: i += 1
-        return cmd_download(url, outdir, stem, quality, audio)
+        return cmd_download(url, outdir, stem, quality, audio, auth=auth)
     if cmd == "bulk":
         if len(argv) < 3:
             print("usage: download.py bulk <list.txt> [--quality ...] [--out DIR]"); return 2

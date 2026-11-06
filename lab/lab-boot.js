@@ -9,24 +9,38 @@
  * - Then shows a main menu: Play, Character Select, Studio/Maker, Settings.
  * - Character Select and the top of the Models list both show Jay's
  *   favorites FIRST, in his confirmed order, instead of Scarlett first.
- * - Honest limit: only Qhala of the favorites has its file in the repo today;
- *   Jessy 2.0 is listed but her file is device-only. The rest are device-only files, so their
- *   rows say "Load from this device" and take you to the device-load
- *   buttons. Nothing here pretends a device-only model is served.
+ * - Honest limit, corrected 2026-11-05: all nine favorites are served
+ *   in the repo (content/models.json, landed 2026-11-04). The old note
+ *   saying only Qhala was served was stale and is removed.
  * Vanilla JS, no build step. Safe to load last: it only adds overlays
  * and one favorites box; it never rewrites the served model list. */
 (function () {
   'use strict';
+  /* SINGLE BOOT PATH 2026-11-05 (P0-1): lab-mainmenu-v2.js owns the
+   * boot. If its script tag is on the page, v2 is the menu — do NOT
+   * build the v1 overlays at all, return before any node is created.
+   * The tag check works because both files are defer scripts: they
+   * run after the page is parsed, so v2's <script> tag is already in
+   * the DOM when this file runs (v2 loads after v1 in index.html).
+   * v2 also hides AND removes any v1 nodes if they somehow exist.
+   * If v2's script tag is ever removed from the page, v1 builds
+   * again as the fallback menu — it is not deleted, only stood down.
+   * Trade-off, stated plainly: if v2's file itself failed to load
+   * (404), no menu appears at all and the player lands on the bare
+   * app tabs, which still work. v2 is a local file in the same
+   * deploy, so a 404 there would mean the deploy itself is broken. */
+  if (document.querySelector('script[src*="lab-mainmenu-v2"]') ||
+      document.getElementById('pl2-root') || window.PhysiqueLabMainMenuV2) return;
   var FAVORITES = [
-    { name: 'Adri', servedName: null, note: 'Load from this device' },
-    { name: 'Kiriko', servedName: null, note: 'Original, SultryRenders — Load from this device' },
+    { name: 'Adri', servedName: 'Adri', note: 'In the app' },
+    { name: 'Kiriko', servedName: 'Kiriko', note: 'Original, SultryRenders — In the app' },
     { name: 'Qhala', servedName: 'Qhala', note: 'In the app' },
-    { name: 'Daldri', servedName: null, note: 'Load from this device' },
-    { name: 'Conduit', servedName: null, note: 'Load from this device' },
-    { name: 'Melanie Hazelton', servedName: null, note: 'Load from this device' },
-    { name: 'Jessy 2.0', servedName: 'Jessy 2.0', note: 'Listed — file loads from device' },
-    { name: 'Kasumi', servedName: null, note: 'Load from this device' },
-    { name: 'Chun-li Summer', servedName: null, note: 'Load from this device' }
+    { name: 'Daldri', servedName: 'Daldri', note: 'In the app' },
+    { name: 'Conduit', servedName: 'Conduit', note: 'In the app' },
+    { name: 'Melanie Hazelton', servedName: 'Melanie Hazelton', note: 'In the app' },
+    { name: 'Jessy 2.0', servedName: 'Jessy 2.0', note: 'In the app' },
+    { name: 'Kasumi', servedName: 'Kasumi', note: 'In the app' },
+    { name: 'Chun-li Summer', servedName: 'Chun-li Summer', note: 'In the app' }
   ];
 
   function goTab(tabId) {

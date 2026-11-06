@@ -5,10 +5,10 @@
  *
  * What this version does differently, in plain words:
  * - BRIGHT first paint: light background, dark text, light buttons. Never
- *   a black full-screen screen. If a portrait picture is missing (portrait
- *   PNGs are local-only and are NOT in the repo, so the old <img> tags
- *   always 404'd into a broken-image icon), no picture tag is used at all — the
- *   character gets a plain initials circle with their name under it.
+ *   a black full-screen screen. The Character Select hero shows the real
+ *   portrait picture when content/menu-portraits/<slug>.png loads, and
+ *   falls back to the plain initials circle when it does not — never a
+ *   broken-image icon (the <img> hides itself on error).
  * - NO emoji anywhere: every button is an inline SVG icon (our own simple
  *   shapes, 24x24, currentColor) plus a text label. A test scans this file
  *   for emoji characters and fails if any are found.
@@ -16,37 +16,186 @@
  *   Collection, Settings. Lab and Collection hide this overlay and switch
  *   to the real app tab underneath (the overlay must never trap you over
  *   tappable rows). A floating "Menu" button re-opens the menu.
- * - Play ACTUALLY LOADS the picked character: served favorites (Qhala,
- *   Jessy 2.0) hide the overlay, switch to the Models tab, and click that
- *   model's row, then watch for a load failure and show a readable error
- *   with Retry. Device-only favorites hide the overlay, switch to the
- *   Models tab, scroll to "Load from this device", and show a bright
- *   status card with an "Open files" button — never silent, never a popup alert box. Missing entries get the same readable card, never a
- *   silent no-op and never presented as playable.
+ * - Play ACTUALLY LOADS the picked character: served favorites hide the
+ *   overlay, switch to the Models tab, and click that model's row, then
+ *   watch for a load failure and show a readable error with Retry — and
+ *   a loaded model bridges straight into Live World v6 with her in it.
+ *   A favorite that is device-only at runtime keeps the honest status
+ *   card with an "Open files" path AND a "Play with <best served alive
+ *   model> instead" button, so Play never dead-ends at a file picker.
+ *   Missing entries get the same readable card, never a silent no-op
+ *   and never presented as playable.
+ * - LOOK-FIRST Character Select: tapping a card only previews her
+ *   (portrait, name, status, "Tap Play to play as <name>"). Nothing
+ *   loads, no tab switches, no world switches until the Play button.
+ * - BOOT AUTO-LOAD: "Tap to start" enters Live World v6 AND loads the
+ *   default character (Adri while her file is served) into the Models
+ *   viewer in the background, so the viewport is never empty. If she
+ *   cannot load, the best served model with a real moving clip
+ *   (Lae'zel, then Melanie) loads instead and a status card says so.
  * - One menu system only: when this menu builds, it hides the older
- *   lab-boot.js overlays (window.__boot.hideAll) so two dark full-screen
- *   menus can never stack on top of each other again.
+ *   lab-boot.js overlays (window.__boot.hideAll) AND removes their
+ *   nodes from the DOM, so two dark full-screen menus can never stack
+ *   on top of each other again. lab-boot.js itself now stands down
+ *   entirely when this file's script tag is on the page.
+ * - Served truth is derived at runtime from window.MODELS_DATA
+ *   (content/models-data.js, loaded before this file) with a fetch
+ *   refresh from content/models.json — never hardcoded. A favorite is
+ *   served when its models.json entry exists, deviceOnly is not true,
+ *   and source is not 'terabox'. The static table below is only the
+ *   fallback, derived from content/models.json on 2026-11-05.
  * - If this menu's own script fails to load, nothing here breaks the
  *   underlying app — the app underneath keeps working.
+ * LIVE FIX 2026-11-05 (boot/menu/play side): single boot path, served
+ * derivation, look-first select, boot auto-load. Adri's model file,
+ * clips, deform and face are owned by a separate coordinator — this
+ * file never hardcodes her filename; it picks up whatever file
+ * models.json points at by row name.
  * Own code. Patterns only from Lyra/Common UI, Fortnite/Sims/Skyrim/GTA/
  * Koikatsu menu layouts (never their files/art/code). Private use only.
  */
 (function () {
   'use strict';
-  /* servedName = the exact row name in the served Models list. null means
-   * the file is device-only and must be loaded from Jay's device. */
+  /* servedName = the exact row name in the served Models list.
+   * Static fallback values below, derived from content/models.json
+   * on 2026-11-05 (all nine favorites landed 2026-11-04). The
+   * runtime truth is resolveFavorites() underneath, which re-derives
+   * servedName/status from window.MODELS_DATA / models.json at build
+   * and again when the models.json fetch returns — so if a file ever
+   * leaves the repo, the menu corrects itself instead of going stale.
+   * entryName = the exact name in models.json (the viewer row name).
+   * slug = the portrait file, content/menu-portraits/<slug>.png.
+   * Motion notes come from models.json notes + the 2026-11-05 brief:
+   * Adri's 1 clip is frozen (coordinator is replacing her file);
+   * Qhala has 0 real clips; Lae'zel / Melanie are the real-motion
+   * served models. Never present a T-posed or frozen file as alive. */
   var FAVORITES = [
-    { name: 'Adri', servedName: null, status: 'Load from this device' },
-    { name: 'Kiriko (original)', servedName: null, status: 'Load from this device · SultryRenders' },
-  /* RESTORE-GLASS note (honest, not a status change): Adri (85,331,312 B phone GLB) and Kiriko original (39,333,284 B full / 27,063,092 B meshopt) are NOT in the repo — both are over GitHub web upload's 25 MB cap. A direct git push from a credentialed machine is still owed. Their entries stay device-only until those files actually land; do not flip them to local here. */
-    { name: 'Qhala', servedName: 'Qhala', status: 'In the app' },
-    { name: 'Daldri', servedName: null, status: 'Load from this device' },
-    { name: 'Conduit', servedName: null, status: 'Load from this device' },
-    { name: 'Melanie Hazelton', servedName: null, status: 'Load from this device' },
-    { name: 'Jessy 2.0', servedName: 'Jessy 2.0', status: 'In the app · file loads from device if missing' },
-    { name: 'Kasumi', servedName: null, status: 'Load from this device' },
-    { name: 'Chun-li Summer', servedName: null, status: 'Load from this device' }
+    { name: 'Adri', entryName: 'Adri', slug: 'adri', servedName: 'Adri', status: 'In the app · 1 clip (frozen — new motion coming)' },
+    { name: 'Kiriko (original)', entryName: 'Kiriko', slug: 'kiriko', servedName: 'Kiriko', status: 'In the app · still pose (0 anims)' },
+    { name: 'Qhala', entryName: 'Qhala', slug: 'qhala', servedName: 'Qhala', status: 'In the app · 0 real clips (T-pose only)' },
+    { name: 'Daldri', entryName: 'Daldri', slug: 'daldri', servedName: 'Daldri', status: 'In the app · still pose (0 anims)' },
+    { name: 'Conduit', entryName: 'Conduit', slug: 'conduit', servedName: 'Conduit', status: 'In the app · 0 anims' },
+    { name: 'Melanie Hazelton', entryName: 'Melanie Hazelton', slug: 'melanie', servedName: 'Melanie Hazelton', status: 'In the app · 1 real clip (4.25 s)' },
+    { name: 'Jessy 2.0', entryName: 'Jessy 2.0', slug: 'jessy', servedName: 'Jessy 2.0', status: 'In the app · 0-frame actions only' },
+    { name: 'Kasumi', entryName: 'Kasumi', slug: 'kasumi', servedName: 'Kasumi', status: 'In the app · 0 anims' },
+    { name: 'Chun-li Summer', entryName: 'Chun-li Summer', slug: 'chunli-summer', servedName: 'Chun-li Summer', status: 'In the app · 0 anims' }
   ];
+  /* Motion note per served entry name, appended to "In the app".
+   * Keyed by models.json entry name, not favorite display name. */
+  var MOTION_NOTE = {
+    'Adri': ' · 1 clip (frozen — new motion coming)',
+    'Kiriko': ' · still pose (0 anims)',
+    'Qhala': ' · 0 real clips (T-pose only)',
+    'Daldri': ' · still pose (0 anims)',
+    'Conduit': ' · 0 anims',
+    'Melanie Hazelton': ' · 1 real clip (4.25 s)',
+    'Jessy 2.0': ' · 0-frame actions only',
+    'Kasumi': ' · 0 anims',
+    'Chun-li Summer': ' · 0 anims',
+    "Lae'zel": ' · 1 real clip (5.0 s)'
+  };
+  /* Best served models with a REAL moving clip, in order. Used as the
+   * boot fallback when Adri cannot load, and as the "Play with …
+   * instead" offer when Play is tapped on a device-only favorite.
+   * Qhala is never here: 0 real clips, T-pose only. */
+  var BEST_ALIVE_NAMES = ["Lae'zel", 'Melanie Hazelton'];
+  function modelsEntries() {
+    if (window.MODELS_DATA && window.MODELS_DATA.models) return window.MODELS_DATA.models;
+    /* MERGE FIX 2026-11-05: content/models-data.js is a bare ARRAY
+     * (window.MODELS_DATA = [52 entries]), not {models:[...]} — the
+     * .models read above returns undefined and this used to return []
+     * until the models.json fetch corrected it. Accept both shapes. */
+    if (window.MODELS_DATA && Array.isArray(window.MODELS_DATA)) return window.MODELS_DATA;
+    return [];
+  }
+  function findEntry(entries, name) {
+    if (!entries) return null;
+    for (var i = 0; i < entries.length; i++) if (entries[i].name === name) return entries[i];
+    return null;
+  }
+  /* Served rule, mirroring lab.js PhysiqueLabChain.fileFor /
+   * lab-world-save.js servedFileFor: a models.json entry counts as
+   * served only when it exists, is not device-only / local / imported,
+   * and is not a TeraBox pointer (a TeraBox entry has no file to fetch). */
+  function entryIsServed(e) {
+    return !!e && e.deviceOnly !== true && e.source !== 'terabox' && e.local !== true && !e.imported;
+  }
+  function resolveFavorites(entries) {
+    if (!entries || !entries.length) return;
+    FAVORITES.forEach(function (f) {
+      var e = findEntry(entries, f.entryName || f.name) || findEntry(entries, f.name);
+      if (entryIsServed(e)) {
+        f.servedName = e.name;
+        f.status = 'In the app' + (MOTION_NOTE[e.name] || '');
+      } else if (e && e.source === 'terabox') {
+        f.servedName = null;
+        f.status = 'In TeraBox — load from this device';
+      } else {
+        f.servedName = null;
+        f.status = e ? 'Load from this device' : 'Load from this device · not in the served list';
+      }
+    });
+  }
+  /* A favorite counts as served right now. When no entries data has
+   * arrived yet (MODELS_DATA missing AND the fetch still out), fall
+   * back to the static table above instead of claiming nothing is
+   * served — the static table was derived from models.json. */
+  function favoriteIsServed(f) {
+    var entries = modelsEntries();
+    if (!entries.length) return !!f.servedName;
+    var e = findEntry(entries, f.entryName || f.name) || findEntry(entries, f.name);
+    return entryIsServed(e);
+  }
+  function bestAliveFavorite() {
+    var entries = modelsEntries();
+    for (var i = 0; i < BEST_ALIVE_NAMES.length; i++) {
+      var e = findEntry(entries, BEST_ALIVE_NAMES[i]);
+      if (entries.length && entryIsServed(e)) {
+        return { name: e.name, entryName: e.name, slug: e.name === "Lae'zel" ? 'laezel' : 'melanie', servedName: e.name, status: 'In the app' + (MOTION_NOTE[e.name] || '') };
+      }
+    }
+    if (!entries.length) {
+      /* No entries data yet: static truth from models.json — Lae'zel
+       * is served with a real 5.0 s clip. Corrected at runtime once
+       * MODELS_DATA / the fetch arrives. */
+      return { name: "Lae'zel", entryName: "Lae'zel", slug: 'laezel', servedName: "Lae'zel", status: 'In the app · 1 real clip (5.0 s)' };
+    }
+    return null;
+  }
+  /* Boot default, focus order: Adri first while her file is served,
+   * else the best served model with a real moving clip. Never Qhala
+   * (0 real clips, T-pose only). Never a hardcoded filename — the
+   * viewer row is clicked by entry name, so whatever file models.json
+   * points at for that name is what loads. */
+  function defaultFavorite() {
+    var adri = null;
+    for (var i = 0; i < FAVORITES.length; i++) if (FAVORITES[i].name === 'Adri') adri = FAVORITES[i];
+    if (adri && favoriteIsServed(adri)) return adri;
+    return bestAliveFavorite();
+  }
+  function setChainCharacter(name) {
+    /* The world entry reads this one stored name (the same key the
+     * Models screen and the Lab chain use), so the Lab scene loads
+     * her file before the world opens. */
+    remember(name);
+    try { if (window.PhysiqueLabChain && window.PhysiqueLabChain.setCharacter) window.PhysiqueLabChain.setCharacter(name); } catch (e) {}
+  }
+  /* Re-derive served truth from the live models.json (same fetch the
+   * Models viewer does). Silent on failure — the MODELS_DATA /
+   * static values stand. Re-renders the select list + hero so a
+   * changed served list shows up without a reload. */
+  function refreshServedFromModelsJson() {
+    try {
+      fetch('content/models.json').then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.models && d.models.length) {
+            resolveFavorites(d.models);
+            renderSelect();
+            updateHero(state.selected);
+          }
+        }).catch(function () {});
+    } catch (e) {}
+  }
   /* Simple geometric SVG icons, our own paths, 24x24, currentColor. */
   var ICON = {
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
@@ -59,7 +208,7 @@
     flask: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.2L4.6 17.6a2 2 0 0 0 1.8 2.9h11.2a2 2 0 0 0 1.8-2.9L14 8.2V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 14.5h8.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
   };
-  var state = { selected: FAVORITES.find(function (f) { return f.name === 'Qhala'; }) || FAVORITES[0], screen: 'boot' };
+  var state = { selected: FAVORITES.find(function (f) { return f.name === 'Adri'; }) || FAVORITES[0], screen: 'boot' };
   /* CHAIN 2026-11-03: the menu no longer resets to Kiriko on reload.
    * A stored pick (written by this menu, the Models screen, or the Lab
    * chips, all under the same key) wins over the default. */
@@ -264,8 +413,31 @@
     document.body.appendChild(d);
     return d;
   }
-  function loadSelected() {
-    var f = state.selected; remember(f.name);
+  /* Play starts the game: the picked character ends up loaded in the
+   * Live World. Served = click her real Models row, watch the load,
+   * bridge into the world. Device-only at runtime = honest status
+   * card with "Open files" AND "Play with <best served alive model>
+   * instead", so Play never dead-ends at a file picker. */
+  function loadSelected() { loadFavorite(state.selected); }
+  function playBestAliveInstead() {
+    var b = bestAliveFavorite();
+    var s = document.getElementById('pl2-status'); if (s) s.remove();
+    if (!b) {
+      statusCard('No live character is served right now',
+        'No served model with a real moving clip is available. Pick a character in Character Select, or load a file from this device.',
+        [{ label: 'Character Select', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
+         { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
+      return;
+    }
+    loadFavorite(b);
+  }
+  function fallbackPlayAction() {
+    var b = bestAliveFavorite();
+    if (!b) return null;
+    return { label: 'Play with ' + b.name + ' instead', fn: function () { playBestAliveInstead(); } };
+  }
+  function loadFavorite(f) {
+    remember(f.name);
     if (!f.servedName) {
       /* Device-only: go to the real Models screen and point at the
        * device-load buttons. Never pretend a served file exists,
@@ -275,10 +447,13 @@
       setTimeout(function () {
         var ll = document.getElementById('localLoad');
         if (ll) ll.scrollIntoView({ block: 'nearest' });
+        var acts = [{ label: 'Open files', fn: function () { var b = document.getElementById('llFiles'); if (b) b.click(); } }];
+        var fb = fallbackPlayAction();
+        if (fb) acts.push(fb);
+        acts.push({ label: 'Back to menu', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); show('menu'); } });
         statusCard(f.name + ' — load from this device',
-          f.name + ' is not served by the app. Her file stays on your device and is never uploaded. Tap "Open files" and pick her file, then she will appear in the Models list.',
-          [{ label: 'Open files', fn: function () { var b = document.getElementById('llFiles'); if (b) b.click(); } },
-           { label: 'Back to menu', fn: function () { var s = document.getElementById('pl2-status'); if (s) s.remove(); show('menu'); } }]);
+          f.name + ' is not served by the app. Her file stays on your device and is never uploaded. Tap "Open files" and pick her file, then she will appear in the Models list. Or play right now with a served character who really moves instead.',
+          acts);
         watchDeviceLoad(f);
       }, 150);
       return;
@@ -306,10 +481,13 @@
       var text = head ? head.textContent : '';
       if (text.indexOf('loaded') >= 0 || text.indexOf('meshes') >= 0) {
         var old = document.getElementById('pl2-status'); if (old) old.remove();
+        var acts2 = [{ label: 'Pick another character', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } }];
+        var fb2 = fallbackPlayAction();
+        if (fb2) acts2.push(fb2);
+        acts2.push({ label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } });
         statusCard(f.name + ' loaded in Models view',
-          f.name + ' is loaded in the Models view. The Lab world needs a served file for her, so it cannot take her into the town yet. Pick a served character for the world, or go back to the menu.',
-          [{ label: 'Pick another character', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
-           { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
+          f.name + ' is loaded in the Models view. The Lab world needs a served file for her, so it cannot take her into the town yet. Pick a served character for the world, or play right now with a served character who really moves instead.',
+          acts2);
         return;
       }
       if (++seen < 240) setTimeout(tick, 250);
@@ -372,10 +550,12 @@
     dismissToApp(); goTab('tab-lab');
     var expected = f.servedName || f.name;
     function failPlay(reason) {
-      statusCard('Could not take ' + f.name + ' into the world', reason,
-        [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); loadSelected(); } },
+      var acts = [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); loadFavorite(f); } },
          { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } },
-         { label: 'Load from this device', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); dismissToApp(); goTab('tab-models'); } }]);
+         { label: 'Load from this device', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); dismissToApp(); goTab('tab-models'); } }];
+      var fb = fallbackPlayAction();
+      if (fb && fb.label.indexOf(f.name) < 0) acts.push(fb);
+      statusCard('Could not take ' + f.name + ' into the world', reason, acts);
     }
     function check(tries) {
       if (window.__labTest && window.__labTest.active && window.__labTest.active() === 'menusv6') {
@@ -398,30 +578,140 @@
       }).catch(function () { check(0); });
     } else if (!enter()) { check(0); }
   }
+  /* BOOT AUTO-LOAD 2026-11-05 (P0-1): "Tap to start" must never land
+   * on an empty viewport. The default character's Models row is
+   * clicked in the background (the viewer loads even while the Lab
+   * tab is showing — the GLB fetch does not need its tab visible),
+   * while openLabWorld() enters Live World v6 with the same pick
+   * (the world entry reads the stored name and loads her file into
+   * the Lab scene). If the default cannot load, the best served
+   * model with a real moving clip loads instead and a status card
+   * says so — never an empty viewport, never a T-posed placeholder
+   * presented as alive. */
+  function autoLoadDefaultIntoViewer(def) {
+    if (!def) {
+      statusCard('No character is served right now',
+        'No served character file is available, so nothing could load on its own. Pick a character in Character Select, or load a file from this device.',
+        [{ label: 'Character Select', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
+         { label: 'Load from this device', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); dismissToApp(); goTab('tab-models'); } }]);
+      return;
+    }
+    setChainCharacter(def.name);
+    var tries = 0;
+    (function tick() {
+      if (clickModelChip(def.servedName)) { watchBootLoad(def); return; }
+      if (++tries < 40) setTimeout(tick, 250);
+      else fallbackBootLoad(def, 'Her row did not appear in the Models list.');
+    })();
+  }
+  function watchBootLoad(def) {
+    var seen = 0;
+    (function tick() {
+      var head = document.getElementById('viewerName');
+      var text = head ? head.textContent : '';
+      if (text.indexOf('Load failed') >= 0) { fallbackBootLoad(def, def.name + ' failed to load.'); return; }
+      if (text.indexOf('loaded') >= 0 || text.indexOf('meshes') >= 0) return; /* viewer holds her; the world entry loads the same pick into the Lab scene */
+      if (++seen < 120) setTimeout(tick, 250); /* up to 30 s (Adri's file is 85 MB), then a stall counts as cannot-load and falls back */
+      else fallbackBootLoad(def, def.name + ' was still loading after 30 seconds.');
+    })();
+  }
+  function fallbackBootLoad(def, reason) {
+    var b = bestAliveFavorite();
+    if (!b || b.name === def.name) {
+      statusCard('Could not load ' + def.name,
+        reason + ' No other live character is served right now — pick a character in Character Select, or load a file from this device.',
+        [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); autoLoadDefaultIntoViewer(defaultFavorite()); } },
+         { label: 'Character Select', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
+         { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
+      return;
+    }
+    /* Swap the stored pick so the world entry takes the fallback
+     * body too, then re-enter the world: enterLab loads the new
+     * chain character into the Lab scene when it differs from the
+     * body already there. The menu rail is put back if it was open. */
+    setChainCharacter(b.name);
+    var tries = 0;
+    (function tick() {
+      if (clickModelChip(b.servedName)) {
+        var root = document.getElementById('pl2-root');
+        var menuWasOpen = !!root && root.style.display !== 'none';
+        try { openLabWorld(); } catch (e) {}
+        if (menuWasOpen) show('menu');
+        return;
+      }
+      if (++tries < 40) setTimeout(tick, 250);
+    })();
+    statusCard(def.name + ' did not load — playing with ' + b.name + ' instead',
+      reason + ' ' + b.name + ' is served and has a real moving clip, so the world opens with her instead. ' + def.name + ' stays first in Character Select — tap Play there once her new file lands.',
+      [{ label: 'Retry ' + def.name, fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); autoLoadDefaultIntoViewer(defaultFavorite()); } },
+       { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
+  }
   function cardHTML(f) {
     return '<button type="button" class="pl2-card" data-name="' + esc(f.name) + '">' +
       '<div class="pl2-avatar">' + esc(initials(f.name)) + '</div>' +
       '<span class="pl2-card-name">' + esc(f.name) + '</span><span class="pl2-card-status">' + esc(f.status) + '</span></button>';
   }
+  var heroSlug = null;
+  function heroPortraitSrc(f) { return 'content/menu-portraits/' + (f.slug || 'unknown') + '.png'; }
+  /* Hero preview for Character Select. Shows the live portrait when
+   * content/menu-portraits/<slug>.png loads; on any error the <img>
+   * hides itself and the initials circle shows instead — never a
+   * broken-image icon. Also states the look-first rule in plain
+   * words, so the screen itself says a tap only previews. */
+  function updateHero(f) {
+    if (!f) return;
+    var ini = document.getElementById('pl2-select-hero-initials');
+    var img = document.getElementById('pl2-select-hero-img');
+    var nm = document.getElementById('pl2-select-hero-name');
+    var st = document.getElementById('pl2-select-hero-status');
+    var hint = document.getElementById('pl2-select-hero-playhint');
+    if (ini) ini.textContent = initials(f.name);
+    if (nm) nm.textContent = f.name;
+    if (st) st.textContent = f.status;
+    if (hint) hint.textContent = 'Look first — nothing loads until you tap Play. Tap Play to play as ' + f.name + '.';
+    if (img && heroSlug !== f.slug) {
+      heroSlug = f.slug;
+      img.style.display = 'none';
+      if (ini) ini.style.display = '';
+      img.onerror = function () { img.style.display = 'none'; if (ini) ini.style.display = ''; };
+      img.onload = function () { if (img.naturalWidth) { img.style.display = 'block'; if (ini) ini.style.display = 'none'; } };
+      img.src = heroPortraitSrc(f);
+    }
+  }
   function renderSelect() {
     var list = document.getElementById('pl2-select-list'); if (!list) return;
     list.innerHTML = FAVORITES.map(cardHTML).join('');
     list.querySelectorAll('.pl2-card').forEach(function (b) {
+      b.classList.toggle('is-selected', b.dataset.name === state.selected.name);
       b.onclick = function () {
         var f = FAVORITES.find(function (x) { return x.name === b.dataset.name; });
         if (f) {
+          /* LOOK-FIRST (P1-1): a card tap ONLY previews her — hero
+           * portrait, name, status, and the "Tap Play" line. It
+           * never loads a model, never switches tab, never enters
+           * the world. Only the separate Play button loads. */
           state.selected = f; remember(f.name);
-          document.getElementById('pl2-select-hero-initials').textContent = initials(f.name);
-          document.getElementById('pl2-select-hero-name').textContent = f.name;
-          document.getElementById('pl2-select-hero-status').textContent = f.status;
+          list.querySelectorAll('.pl2-card').forEach(function (c) { c.classList.toggle('is-selected', c === b); });
+          updateHero(f);
         }
       };
     });
   }
   function build() {
     if (document.getElementById('pl2-root')) return;
-    /* One menu system only: hide the older lab-boot overlays, if present. */
+    /* SINGLE BOOT PATH 2026-11-05: v2 owns the boot. If the older
+     * lab-boot.js overlays are already in the DOM (v1 runs first in
+     * script order, and its own guard normally stops it building),
+     * hide them AND remove their nodes, so v1 can never cover the
+     * screen. Hiding alone left v1's wording ("Private 3D physics
+     * sandbox") on screen in the 2026-11-05 playthrough. plFavBox
+     * is v1's favorites box in the Models panel; v2 has its own
+     * Character Select, so it goes too. */
     if (window.__boot && window.__boot.hideAll) { try { window.__boot.hideAll(); } catch (e) {} }
+    ['plBoot', 'plMenu', 'plChars', 'plSettings', 'plFavBox'].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n && n.parentNode) n.parentNode.removeChild(n);
+    });
     var root = document.createElement('div'); root.id = 'pl2-root';
     root.innerHTML =
       '<div id="pl2-screen-boot" class="pl2-screen pl2-boot"><div class="pl2-boot-text"><h1>PHYSIQUE LAB</h1><p>Live town under Invisible God.</p><button class="pl2-bigbtn" id="pl2-boot-start" type="button">' + ICON.play + ' Tap to start</button><button class="pl2-menubtn" id="pl2-boot-app" type="button">Go to the app (no menu)</button></div></div>' +
@@ -439,7 +729,7 @@
       '<button type="button" data-nav="lab">' + ICON.flask + ' Lab</button>' +
       '<button type="button" data-nav="collection">' + ICON.grid + ' Collection</button>' +
       '<button type="button" data-nav="settings">' + ICON.gear + ' Settings</button></nav></div>' +
-      '<div id="pl2-screen-select" class="pl2-screen is-hidden"><h1>Character Select</h1><div class="pl2-select-head"><div class="pl2-avatar pl2-avatar-lg" id="pl2-select-hero-initials"></div><div><div id="pl2-select-hero-name"></div><div id="pl2-select-hero-status"></div></div></div><button class="pl2-bigbtn" id="pl2-s-play" type="button">' + ICON.play + ' Play this character</button> <button class="pl2-menubtn" id="pl2-s-back" type="button">Back to menu</button><div id="pl2-select-list" class="pl2-grid"></div></div>' +
+      '<div id="pl2-screen-select" class="pl2-screen is-hidden"><h1>Character Select</h1><div class="pl2-select-head"><img id="pl2-select-hero-img" class="pl2-hero-img" alt=""><div class="pl2-avatar pl2-avatar-lg" id="pl2-select-hero-initials"></div><div><div id="pl2-select-hero-name"></div><div id="pl2-select-hero-status"></div><div id="pl2-select-hero-playhint" class="pl2-hint"></div></div></div><button class="pl2-bigbtn" id="pl2-s-play" type="button">' + ICON.play + ' Play this character</button> <button class="pl2-menubtn" id="pl2-s-back" type="button">Back to menu</button><div id="pl2-select-list" class="pl2-grid"></div></div>' +
       '<div id="pl2-screen-hud" class="pl2-screen is-hidden"><div class="pl2-hudtop"><div class="pl2-avatar" id="pl2-hud-initials">KI</div><div class="pl2-hudbars"><b id="pl2-hud-name">Kiriko (original)</b><div class="pl2-bar"><i style="width:100%"></i></div><div class="pl2-bar pl2-bar2"><i style="width:82%"></i></div></div><button class="pl2-iconbtn" id="pl2-hud-pause" type="button" aria-label="Pause">' + ICON.pause + '</button></div><p class="pl2-hint">1 finger rotate · 2 fingers pinch zoom</p><p class="pl2-hint">Play loads the picked character in the Models screen. If nothing loads, the status card explains why.</p><button class="pl2-menubtn" id="pl2-hud-play" type="button">' + ICON.play + ' Load this character now</button><button class="pl2-menubtn" id="pl2-hud-menu" type="button">' + ICON.home + ' Main menu</button></div>' +
       '<div id="pl2-screen-settings" class="pl2-screen is-hidden"><h1>Settings</h1><label class="pl2-row">Quality <select id="pl2-set-quality"><option>Low</option><option selected>Medium</option><option>High</option><option>Epic</option></select></label><label class="pl2-row"><input type="checkbox" checked> Sound on</label><label class="pl2-row"><input type="checkbox" checked> Touch hints on</label><button class="pl2-menubtn" id="pl2-set-update" type="button">Check for app update</button><p class="pl2-hint" id="pl2-set-update-note"></p><button class="pl2-bigbtn" id="pl2-set-back" type="button">Save &amp; back</button></div>' +
       '<div id="pl2-screen-saves" class="pl2-screen is-hidden"><h1>Save / Load</h1><p class="pl2-hint">Saves live only on this device and are never uploaded. Load restores the character file into the Lab world, plus player position, world time, and needs.</p><div id="pl2-saves-list"></div><button class="pl2-bigbtn" id="pl2-save-now" type="button">' + ICON.save + ' Save current game</button><p class="pl2-hint" id="pl2-save-note"></p><button class="pl2-bigbtn" id="pl2-save-back" type="button">Back</button></div>' +
@@ -449,15 +739,25 @@
     fl.innerHTML = ICON.home + ' Menu'; fl.addEventListener('click', function () { show('menu'); });
     document.body.appendChild(fl);
     var style = document.createElement('style');
-    style.textContent = '#pl2-root{position:fixed;inset:0;z-index:9999;background:transparent;color:#ffffff;font-family:system-ui,sans-serif;overflow:auto;pointer-events:none}.pl2-screen{pointer-events:auto;background:rgba(10,16,28,0.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.28);border-radius:20px;position:fixed;top:12px;left:12px;bottom:12px;width:min(28vw,320px);min-width:260px;max-width:320px;max-height:none;margin:0;overflow-y:auto;transition:opacity 300ms ease,transform 300ms ease}@supports not (backdrop-filter:blur(1px)){.pl2-screen{background:rgba(10,16,28,0.88)}}.pl2-screen{position:relative;box-sizing:border-box;padding:20px}.pl2-screen.is-hidden{display:none}.pl2-boot-text,.pl2-menu-col{position:relative;z-index:2}.pl2-boot-text h1,.pl2-menu-col h1,.pl2-screen h1{font-size:22px;letter-spacing:1px;color:#ffffff}.pl2-bigbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0;padding:16px 28px;font-size:19px;font-weight:700;color:#fff;background:#2f7fe0;border:2px solid #2f7fe0;border-radius:16px;cursor:pointer}.pl2-bigbtn svg,.pl2-menubtn svg,.pl2-bottomnav svg,.pl2-iconbtn svg{width:22px;height:22px;flex-shrink:0}.pl2-menubtn{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;margin:8px 0;padding:12px 14px;min-height:48px;font-size:15px;color:#ffffff;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.28);border-radius:14px;text-align:left;cursor:pointer}.pl2-bottomnav{position:sticky;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-around;gap:2px;padding:8px 4px;margin-top:12px;background:rgba(255,255,255,0.12);border-top:1px solid rgba(255,255,255,0.22);border-radius:12px;font-size:11px;box-sizing:border-box}.pl2-bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:#ffffff;font-size:11px;cursor:pointer;padding:6px 4px}.pl2-select-head{display:flex;gap:12px;align-items:center}.pl2-avatar{width:56px;height:56px;border-radius:50%;background:#2f7fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}.pl2-avatar-lg{width:84px;height:84px;font-size:26px}.pl2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pl2-card{background:#ffffff;border:1.5px solid #c7d3e2;border-radius:14px;overflow:hidden;color:#16202e;text-align:left;padding:12px;cursor:pointer}.pl2-card-name{display:block;font-weight:700;padding:8px 0 0}.pl2-card-status{display:block;font-size:12px;color:#4a5a6e;padding:2px 0 0}.pl2-hudtop{display:flex;gap:12px;align-items:center;background:#ffffff;border:1px solid #c7d3e2;border-radius:14px;padding:10px}.pl2-hudbars{flex:1}.pl2-bar{height:12px;background:#dbe3ec;border-radius:8px;overflow:hidden;margin:5px 0}.pl2-bar i{display:block;height:100%;background:#22c55e}.pl2-bar2 i{background:#f59e0b}.pl2-iconbtn{display:inline-flex;background:#ffffff;color:#16202e;border:1px solid #c7d3e2;border-radius:12px;padding:10px 14px;cursor:pointer}.pl2-row{display:block;margin:14px 0;font-size:18px}.pl2-hint{color:rgba(255,255,255,0.78);font-size:13px}#pl2-status{position:fixed;inset:0;z-index:10002;display:flex;align-items:flex-start;justify-content:flex-start;padding:24px 24px 24px calc(min(28vw,320px) + 28px);background:transparent;pointer-events:none}.pl2-status-card{pointer-events:auto}.pl2-status-card{background:#fff;border:2px solid #2f7fe0;border-radius:12px;padding:20px;max-width:420px;color:#16202e}.pl2-status-actions{display:flex;flex-direction:column;gap:8px}.pl2-float-menu{position:fixed;right:14px;bottom:86px;z-index:9998;padding:12px 18px;border-radius:999px;border:0;background:#2f7fe0;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.pl2-float-menu.is-hidden{display:none}.pl2-float-menu svg{width:20px;height:20px}';
+    style.textContent = '#pl2-root{position:fixed;inset:0;z-index:9999;background:transparent;color:#ffffff;font-family:system-ui,sans-serif;overflow:auto;pointer-events:none}.pl2-screen{pointer-events:auto;background:rgba(10,16,28,0.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.28);border-radius:20px;position:fixed;top:12px;left:12px;bottom:12px;width:min(28vw,320px);min-width:260px;max-width:320px;max-height:none;margin:0;overflow-y:auto;transition:opacity 300ms ease,transform 300ms ease}@supports not (backdrop-filter:blur(1px)){.pl2-screen{background:rgba(10,16,28,0.88)}}.pl2-screen{position:relative;box-sizing:border-box;padding:20px}.pl2-screen.is-hidden{display:none}.pl2-boot-text,.pl2-menu-col{position:relative;z-index:2}.pl2-boot-text h1,.pl2-menu-col h1,.pl2-screen h1{font-size:22px;letter-spacing:1px;color:#ffffff}.pl2-bigbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0;padding:16px 28px;font-size:19px;font-weight:700;color:#fff;background:#2f7fe0;border:2px solid #2f7fe0;border-radius:16px;cursor:pointer}.pl2-bigbtn svg,.pl2-menubtn svg,.pl2-bottomnav svg,.pl2-iconbtn svg{width:22px;height:22px;flex-shrink:0}.pl2-menubtn{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;margin:8px 0;padding:12px 14px;min-height:48px;font-size:15px;color:#ffffff;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.28);border-radius:14px;text-align:left;cursor:pointer}.pl2-bottomnav{position:sticky;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-around;gap:2px;padding:8px 4px;margin-top:12px;background:rgba(255,255,255,0.12);border-top:1px solid rgba(255,255,255,0.22);border-radius:12px;font-size:11px;box-sizing:border-box}.pl2-bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:#ffffff;font-size:11px;cursor:pointer;padding:6px 4px}.pl2-select-head{display:flex;gap:12px;align-items:center}.pl2-avatar{width:56px;height:56px;border-radius:50%;background:#2f7fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}.pl2-avatar-lg{width:84px;height:84px;font-size:26px}.pl2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pl2-card{background:#ffffff;border:1.5px solid #c7d3e2;border-radius:14px;overflow:hidden;color:#16202e;text-align:left;padding:12px;cursor:pointer}.pl2-card-name{display:block;font-weight:700;padding:8px 0 0}.pl2-card-status{display:block;font-size:12px;color:#4a5a6e;padding:2px 0 0}.pl2-hudtop{display:flex;gap:12px;align-items:center;background:#ffffff;border:1px solid #c7d3e2;border-radius:14px;padding:10px}.pl2-hudbars{flex:1}.pl2-bar{height:12px;background:#dbe3ec;border-radius:8px;overflow:hidden;margin:5px 0}.pl2-bar i{display:block;height:100%;background:#22c55e}.pl2-bar2 i{background:#f59e0b}.pl2-iconbtn{display:inline-flex;background:#ffffff;color:#16202e;border:1px solid #c7d3e2;border-radius:12px;padding:10px 14px;cursor:pointer}.pl2-row{display:block;margin:14px 0;font-size:18px}.pl2-hint{color:rgba(255,255,255,0.78);font-size:13px}#pl2-status{position:fixed;inset:0;z-index:10002;display:flex;align-items:flex-start;justify-content:flex-start;padding:24px 24px 24px calc(min(28vw,320px) + 28px);background:transparent;pointer-events:none}.pl2-status-card{pointer-events:auto}.pl2-status-card{background:#fff;border:2px solid #2f7fe0;border-radius:12px;padding:20px;max-width:420px;color:#16202e}.pl2-status-actions{display:flex;flex-direction:column;gap:8px}.pl2-float-menu{position:fixed;right:14px;bottom:86px;z-index:9998;padding:12px 18px;border-radius:999px;border:0;background:#2f7fe0;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.pl2-float-menu.is-hidden{display:none}.pl2-float-menu svg{width:20px;height:20px}.pl2-hero-img{width:84px;height:84px;border-radius:50%;object-fit:cover;display:none;flex-shrink:0}.pl2-card.is-selected{outline:3px solid #2f7fe0;outline-offset:1px}';
     document.head.appendChild(style);
     document.getElementById('pl2-boot-start').onclick = function () {
-      /* Living lobby: enter Live World v6 first so the town + featured
-       * character are visible behind this left glass rail. */
+      /* SINGLE BOOT PATH 2026-11-05: "Tap to start" enters Live World
+       * v6 AND auto-loads the default character into the Models
+       * viewer, so arrival is never an empty viewport. The menu
+       * shows at once — neither step blocks it. The world canvas
+       * renders behind this left glass rail (the root is transparent
+       * with pointer-events:none outside the rail). */
+      try { autoLoadDefaultIntoViewer(defaultFavorite()); } catch (e) {}
       try { openLabWorld(); } catch (e) {}
       show('menu');
     };
-    document.getElementById('pl2-boot-app').onclick = dismissToApp;
+    document.getElementById('pl2-boot-app').onclick = function () {
+      /* Same never-empty rule for "Go to the app": the Models tab
+       * she lands on already has the default character loading. */
+      try { autoLoadDefaultIntoViewer(defaultFavorite()); } catch (e) {}
+      dismissToApp();
+    };
     document.getElementById('pl2-m-play').onclick = loadSelected;
     document.getElementById('pl2-m-select').onclick = function () { renderSelect(); show('select'); };
     document.getElementById('pl2-m-studio').onclick = function () {
@@ -517,13 +817,15 @@
         else if (nav === 'collection') { dismissToApp(); goTab('tab-library'); }
       });
     });
+    /* Served truth first: derive servedName/status from MODELS_DATA
+     * before the first render, then refresh from models.json. */
+    resolveFavorites(modelsEntries());
     renderSelect();
-    document.getElementById('pl2-select-hero-initials').textContent = initials(state.selected.name);
-    document.getElementById('pl2-select-hero-name').textContent = state.selected.name;
-    document.getElementById('pl2-select-hero-status').textContent = state.selected.status;
+    updateHero(state.selected);
     var hash = (location.hash || '').replace('#', '');
     show(['boot', 'menu', 'select', 'hud', 'settings', 'saves', 'pause'].indexOf(hash) >= 0 ? hash : 'boot');
-    window.PhysiqueLabMainMenuV2 = { show: show, dismissToApp: dismissToApp, loadSelected: loadSelected, favorites: FAVORITES };
+    refreshServedFromModelsJson();
+    window.PhysiqueLabMainMenuV2 = { show: show, dismissToApp: dismissToApp, loadSelected: loadSelected, favorites: FAVORITES, defaultFavorite: defaultFavorite, bestAlive: bestAliveFavorite };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

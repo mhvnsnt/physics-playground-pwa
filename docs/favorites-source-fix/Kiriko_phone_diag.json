@@ -1,0 +1,221 @@
+{
+ "file": "/home/hatch/workspace/integrated-rebuild/models/Kiriko_phone.glb",
+ "size_bytes": 45569364,
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v5.2.39",
+  "version": "2.0"
+ },
+ "counts": {
+  "nodes": 626,
+  "meshes": 1,
+  "skins": 1,
+  "animations": 1,
+  "images": 7,
+  "materials": 21,
+  "accessors": 1443
+ },
+ "skins_detail": [
+  {
+   "joints": 624,
+   "skeleton": null
+  }
+ ],
+ "meshes_detail": [
+  {
+   "name": "Genesis8Female",
+   "primitives": [
+    {
+     "verts": 2635,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 0
+    },
+    {
+     "verts": 1667,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 1
+    },
+    {
+     "verts": 204,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 2
+    },
+    {
+     "verts": 1454,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 3
+    },
+    {
+     "verts": 458,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 4
+    },
+    {
+     "verts": 3736,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 5
+    },
+    {
+     "verts": 142,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 6
+    },
+    {
+     "verts": 1061,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 7
+    },
+    {
+     "verts": 4324,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 8
+    },
+    {
+     "verts": 82,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 9
+    },
+    {
+     "verts": 266,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 10
+    },
+    {
+     "verts": 680,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 11
+    },
+    {
+     "verts": 82,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 12
+    },
+    {
+     "verts": 128,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 13
+    },
+    {
+     "verts": 298,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 14
+    },
+    {
+     "verts": 520,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 15
+    },
+    {
+     "verts": 1222,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 16
+    },
+    {
+     "verts": 1167,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 17
+    },
+    {
+     "verts": 156,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 18
+    },
+    {
+     "verts": 2611,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 19
+    },
+    {
+     "verts": 20,
+     "skinned": false,
+     "morph_targets": 0,
+     "material": 20
+    }
+   ],
+   "weights": null
+  }
+ ],
+ "skinned_nodes": [],
+ "static_mesh_nodes": [
+  "Kiriko Mesh"
+ ],
+ "animations_detail": [
+  {
+   "name": "AUTHORED_idle_60",
+   "channels": 1874,
+   "duration_s": 2.5,
+   "samplers": 1874
+  }
+ ],
+ "node_names_sample": [
+  "Kiriko Mesh",
+  "gaze.L",
+  "gaze.R",
+  "gaze",
+  "gaze1",
+  "f_index.01_ik.L",
+  "MCH-f_index.01_ik.parent.L",
+  "f_index.01_ik.R",
+  "MCH-f_index.01_ik.parent.R",
+  "f_middle.01_ik.L",
+  "MCH-f_middle.01_ik.parent.L",
+  "f_middle.01_ik.R"
+ ],
+ "images_detail": [
+  {
+   "name": "Kiriko_Body_D",
+   "mime": "image/png",
+   "bufferView": 6
+  },
+  {
+   "name": "Kiriko_Face_D",
+   "mime": "image/png",
+   "bufferView": 13
+  },
+  {
+   "name": "Kiriko_Mouth_D",
+   "mime": "image/jpeg",
+   "bufferView": 26
+  },
+  {
+   "name": "Kiriko_Legs_D",
+   "mime": "image/png",
+   "bufferView": 39
+  },
+  {
+   "name": "Kiriko_Arms_D",
+   "mime": "image/png",
+   "bufferView": 58
+  },
+  {
+   "name": "Kiriko_Eyes_D",
+   "mime": "image/jpeg",
+   "bufferView": 65
+  },
+  {
+   "name": "Kiriko_Eyes_B",
+   "mime": "image/png",
+   "bufferView": 72
+  }
+ ],
+ "images_total": 7
+}

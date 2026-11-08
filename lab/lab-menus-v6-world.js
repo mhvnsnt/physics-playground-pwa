@@ -1993,6 +1993,7 @@
     '.v6-btn{min-width:48px;min-height:48px;width:100%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.3;display:inline-flex;align-items:center;gap:8px;justify-content:flex-start;box-sizing:border-box}',
     '.v6-icon{width:24px;height:24px;flex:none}',
     '.v6-textbox{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:8px 10px;color:#ffffff;font-size:13px;line-height:1.4;overflow-wrap:break-word;white-space:normal}',
+    '.v6-build{opacity:.65;font-size:11px}',
     '.v6-debug{margin-top:8px}.v6-debug summary{min-height:48px;display:flex;align-items:center}',
     /* OVERLAP FIX 2026-11-08: the minimap sat at bottom:12 in the
      * same band as the switch bar, so its lot buttons covered the
@@ -2282,7 +2283,8 @@
       '<span class="v6-textbox" id="v6HudMoney"></span>' +
       '<span class="v6-textbox" id="v6HudCamera"></span>' +
       '<span class="v6-textbox" id="v6HudPicked"></span>' +
-      '<span class="v6-textbox" id="v6HudPlayer"></span>';
+      '<span class="v6-textbox" id="v6HudPlayer"></span>' +
+      '<span class="v6-textbox v6-build" id="v6HudBuild"></span>';
     hud.appendChild(btn('Stop', 'stop', function () { world.stopped = true; renderHud(); }));
     rootEl.appendChild(hud);
     /* GAP-FILL 2026-11-04: the labelled IN-WORLD switch control the
@@ -2581,6 +2583,13 @@
        * HUD too, refreshed on every renderHud, so a D-pad move is
        * visible even when the worldpreview window is not open. */
       var pp = doc.getElementById('v6HudPlayer'); if (pp) pp.textContent = 'Player at ' + world.player.x.toFixed(1) + ', ' + world.player.z.toFixed(1);
+      /* BUILD MARKER 2026-11-08: the build tag rides in the in-world
+       * HUD too, so a re-test can prove which build a tab runs at
+       * the exact moment Play lands ("Playing as …" and the tag on
+       * the same screen). Read from window.PhysiqueLabBuild, stamped
+       * by the menu script — blank when the menu script did not
+       * load, never a guessed tag. */
+      var bd = doc.getElementById('v6HudBuild'); if (bd) bd.textContent = (typeof window !== 'undefined' && window.PhysiqueLabBuild) ? ('Build ' + window.PhysiqueLabBuild) : '';
       /* GAP-FILL 2026-11-04: keep the in-world switch bar honest on
        * every HUD refresh, so a headed check reads the real player
        * and the real target instead of a stale label. */

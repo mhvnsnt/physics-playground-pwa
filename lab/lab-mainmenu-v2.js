@@ -29,10 +29,11 @@
  *   (portrait, name, status, "Tap Play to play as <name>"). Nothing
  *   loads, no tab switches, no world switches until the Play button.
  * - BOOT AUTO-LOAD: "Tap to start" enters Live World v6 AND loads the
- *   default character (Adri while her file is served) into the Models
- *   viewer in the background, so the viewport is never empty. If she
- *   cannot load, the best served model with a real moving clip
- *   (Lae'zel, then Melanie) loads instead and a status card says so.
+ *   boot pick (the stored pick when one is served, else the default —
+ *   Adri while her file is served) into the Models viewer in the
+ *   background, so the viewport is never empty. If she cannot load,
+ *   the best served model with a real moving clip (Lae'zel, then
+ *   Melanie) loads instead and a status card says so.
  * - One menu system only: when this menu builds, it hides the older
  *   lab-boot.js overlays (window.__boot.hideAll) AND removes their
  *   nodes from the DOM, so two dark full-screen menus can never stack
@@ -89,15 +90,17 @@
     { name: "Lae'zel", entryName: "Lae'zel", slug: 'laezel', servedName: "Lae'zel", status: 'In the app · 1 real clip (5.0 s)' }
   ];
   /* BUILD MARKER 2026-11-08: a short human-readable build tag, shown
-   * in the menu footer (boot + main menu screens) and on
-   * window.PhysiqueLabBuild, so a screenshot — or one read from the
-   * tab — proves exactly which build a tab is running. This ends the
-   * stale-tab guessing: three re-tests in one day ran three different
-   * stale builds while the live site already served the fix.
-   * Bump the trailing letter on EVERY release that changes this file
-   * or any served lab file (a = first release of the day, then b, c…);
-   * a new date restarts at a. Never reuse a tag. */
-  var BUILD_TAG = '2026-11-08-a';
+   * in the menu footer (boot + main menu screens), in the in-world
+   * v6 HUD, and on window.PhysiqueLabBuild, so a screenshot — or
+   * one read from the tab — proves exactly which build a tab is
+   * running, including at the moment Play lands in the world.
+   * This ends the stale-tab guessing: three re-tests in one day
+   * ran three different stale builds while the live site already
+   * served the fix. Bump the trailing letter on EVERY release
+   * that changes this file or any served lab file (a = first
+   * release of the day, then b, c…); a new date restarts at a.
+   * Never reuse a tag. */
+  var BUILD_TAG = '2026-11-08-b';
   /* Motion note per served entry name, appended to "In the app".
    * Keyed by models.json entry name, not favorite display name. */
   var MOTION_NOTE = {
@@ -190,6 +193,24 @@
     for (var i = 0; i < FAVORITES.length; i++) if (FAVORITES[i].name === 'Adri') adri = FAVORITES[i];
     if (adri && favoriteIsServed(adri)) return adri;
     return bestAliveFavorite();
+  }
+  /* BOOT PICK 2026-11-08 (re-test #4): "Tap to start" used to load
+   * the DEFAULT character and overwrite the shared pick, so a Pond
+   * picked in Models became Adri by Play time — and the Play guard
+   * could not catch it, because Play faithfully read the overwritten
+   * key. The boot now loads the STORED pick when one is served, and
+   * only falls back to the default when there is no stored served
+   * pick. A stored device-only pick is NOT loaded here (no served
+   * file to click): the default loads instead, exactly as before. */
+  function bootPick() {
+    try {
+      var stored = window.localStorage.getItem('physiqueLabSelectedCharacter');
+      if (stored) {
+        var fav = favoriteForName(stored);
+        if (fav && fav.servedName) return fav;
+      }
+    } catch (e) {}
+    return defaultFavorite();
   }
   function setChainCharacter(name) {
     /* The world entry reads this one stored name (the same key the
@@ -760,7 +781,7 @@
     if (!b || b.name === def.name) {
       statusCard('Could not load ' + def.name,
         reason + ' No other live character is served right now — pick a character in Character Select, or load a file from this device.',
-        [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); autoLoadDefaultIntoViewer(defaultFavorite()); } },
+        [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); autoLoadDefaultIntoViewer(def); } },
          { label: 'Character Select', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
          { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
       return;
@@ -783,7 +804,7 @@
     })();
     statusCard(def.name + ' did not load — playing with ' + b.name + ' instead',
       reason + ' ' + b.name + ' is served and has a real moving clip, so the world opens with her instead. ' + def.name + ' stays first in Character Select — tap Play there once her new file lands.',
-      [{ label: 'Retry ' + def.name, fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); autoLoadDefaultIntoViewer(defaultFavorite()); } },
+      [{ label: 'Retry ' + def.name, fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); autoLoadDefaultIntoViewer(def); } },
        { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
   }
   function cardHTML(f) {
@@ -887,19 +908,22 @@
     document.head.appendChild(style);
     document.getElementById('pl2-boot-start').onclick = function () {
       /* SINGLE BOOT PATH 2026-11-05: "Tap to start" enters Live World
-       * v6 AND auto-loads the default character into the Models
-       * viewer, so arrival is never an empty viewport. The menu
+       * v6 AND auto-loads the boot pick into the Models viewer, so
+       * arrival is never an empty viewport. The boot pick is the
+       * stored pick when one is served (BOOT PICK 2026-11-08) — it
+       * used to be the default every time, which overwrote a Pond
+       * picked in Models with Adri before Play ever ran. The menu
        * shows at once — neither step blocks it. The world canvas
        * renders behind this left glass rail (the root is transparent
        * with pointer-events:none outside the rail). */
-      try { autoLoadDefaultIntoViewer(defaultFavorite()); } catch (e) {}
+      try { autoLoadDefaultIntoViewer(bootPick()); } catch (e) {}
       try { openLabWorld(); } catch (e) {}
       show('menu');
     };
     document.getElementById('pl2-boot-app').onclick = function () {
       /* Same never-empty rule for "Go to the app": the Models tab
-       * she lands on already has the default character loading. */
-      try { autoLoadDefaultIntoViewer(defaultFavorite()); } catch (e) {}
+       * she lands on already has the boot pick loading. */
+      try { autoLoadDefaultIntoViewer(bootPick()); } catch (e) {}
       dismissToApp();
     };
     document.getElementById('pl2-m-play').onclick = loadSelected;

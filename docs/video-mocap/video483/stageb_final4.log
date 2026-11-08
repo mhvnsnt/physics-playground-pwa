@@ -1,0 +1,31 @@
+ByteTrack ids: 97 total, 59 in-ring, dropped audience [4, 6, 25, 27, 39, 41, 53, 66, 79, 90, 110, 118, 120, 122, 123, 131, 146, 154, 157, 158, 163, 170, 175, 184, 192, 200, 201, 211, 218, 228, 233, 242, 245, 253, 271, 273, 282, 298]
+dedup removed 16 duplicate boxes
+stable tracks created: 75
+merges: 8
+saved v483_assignments.json
+anchors at f30: {17: 'S7', 5: 'S3', 1: 'S4', 3: 'S2', 'REF': 'S6', 2: 'S5', 7: 'S1'}
+cluster override loaded: 17 sids, 50 orphans
+REF: 1 fragments, sids=['S6']
+W1: 3 fragments, sids=['S12', 'S13', 'S3']
+W2: 3 fragments, sids=['S10', 'S5', 'S75']
+W3: 5 fragments, sids=['S2', 'S37', 'S45', 'S50', 'S57']
+W4: 2 fragments, sids=['S4', 'S46']
+W5: 1 fragments, sids=['S1']
+W6: 2 fragments, sids=['S15', 'S7']
+W1: cov=0.134 n=127 jump med=20.4 p95=95.6 max=199.6 tele(>163.2px)=2 bone_maxflag=0.236 GATE=FAIL
+W2: cov=0.087 n=82 jump med=14.9 p95=59.6 max=75.6 tele(>119.2px)=0 bone_maxflag=0.354 GATE=FAIL
+W3: cov=0.277 n=262 jump med=13.9 p95=81.0 max=1395.8 tele(>111.2px)=9 bone_maxflag=0.170 GATE=FAIL
+W4: cov=0.354 n=335 jump med=19.2 p95=75.2 max=159.6 tele(>153.6px)=1 bone_maxflag=0.234 GATE=FAIL
+W5: cov=0.058 n=55 jump med=11.9 p95=53.8 max=127.5 tele(>95.2px)=1 bone_maxflag=0.377 GATE=FAIL
+W6: cov=0.089 n=84 jump med=23.0 p95=98.7 max=125.7 tele(>184.0px)=0 bone_maxflag=0.469 GATE=FAIL
+REF: cov=0.852 n=805 jump med=11.5 p95=37.8 max=112.5 tele(>92.0px)=3 bone_maxflag=0.057 GATE=PASS
+v483_pose_multi.csv: 5670 rows
+v483_pose_multi_REF.csv: 945 rows
+v483_pose_multi_W1.csv: 945 rows
+v483_pose_multi_W2.csv: 945 rows
+v483_pose_multi_W3.csv: 945 rows
+v483_pose_multi_W4.csv: 945 rows
+v483_pose_multi_W5.csv: 945 rows
+v483_pose_multi_W6.csv: 945 rows
+v483_body_regions_multi.csv: 1750 rows
+Stage B v2 DONE

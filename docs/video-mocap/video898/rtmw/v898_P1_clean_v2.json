@@ -1,0 +1,149 @@
+{
+ "segments": [
+  [
+   0,
+   333
+  ]
+ ],
+ "pose": {
+  "frames": 334,
+  "jump_rejected": 248,
+  "bone_rejected": 258,
+  "out_of_frame_rejected": 2,
+  "mask_rejected": 120,
+  "mask_checked": true,
+  "joints_ok": 1505,
+  "joints_total": 11022,
+  "jump_after": [
+   [
+    "nose",
+    18.7,
+    46.1
+   ],
+   [
+    "l_eye_in",
+    22.1,
+    36.1
+   ],
+   [
+    "l_eye",
+    19.3,
+    36.8
+   ],
+   [
+    "l_eye_out",
+    23.5,
+    43.6
+   ],
+   [
+    "r_eye_in",
+    21.0,
+    31.4
+   ],
+   [
+    "r_eye",
+    24.1,
+    43.3
+   ],
+   [
+    "r_eye_out",
+    20.6,
+    29.1
+   ],
+   [
+    "l_ear",
+    30.3,
+    48.6
+   ],
+   [
+    "r_ear",
+    28.0,
+    67.4
+   ],
+   [
+    "l_mouth",
+    16.4,
+    21.3
+   ],
+   [
+    "r_mouth",
+    14.6,
+    21.6
+   ],
+   [
+    "l_shoulder",
+    28.6,
+    38.8
+   ],
+   [
+    "r_shoulder",
+    33.0,
+    52.0
+   ],
+   [
+    "r_wrist",
+    13.1,
+    15.1
+   ],
+   [
+    "l_pinky",
+    12.9,
+    17.0
+   ],
+   [
+    "r_pinky",
+    11.6,
+    15.8
+   ],
+   [
+    "r_index",
+    13.7,
+    34.2
+   ],
+   [
+    "l_thumb",
+    15.8,
+    20.5
+   ],
+   [
+    "r_thumb",
+    14.3,
+    31.9
+   ]
+  ],
+  "bone_rejected_smoothed": 14,
+  "min_run_dropped": 891,
+  "min_run_frames": 10,
+  "jump_before_med": 57.1,
+  "jump_before_p95": 1269.7
+ },
+ "face": {
+  "face_nose_teleports": 0
+ },
+ "hands": {
+  "hands_dropped_wrist_gate": 18
+ },
+ "view_correction": {
+  "0-333": {
+   "rule": "min-run 10, no segment forcing",
+   "reassigned": 6,
+   "detected": 71,
+   "counts": {
+    "front": 48,
+    "back": 23
+   },
+   "runs": [
+    [
+     "front",
+     0,
+     202
+    ],
+    [
+     "back",
+     309,
+     333
+    ]
+   ]
+  }
+ }
+}

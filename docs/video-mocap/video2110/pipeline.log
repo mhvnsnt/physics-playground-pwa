@@ -1,0 +1,54 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794113275.594170   39374 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113276.271702   39374 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113276.368686   39381 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794113276.482933   39383 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113276.766743   39383 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113277.386813   39388 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113277.981532   39388 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113278.265850   39393 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113279.299451   39388 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+h264 copy: 341 frames (matches source)
+== stage track ==
+frame 60 pose=True face=False hands=0
+frame 120 pose=True face=False hands=0
+frame 180 pose=False face=False hands=0
+frame 240 pose=True face=False hands=0
+frame 300 pose=True face=False hands=0
+W0000 00:00:1794113638.382344   42126 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113638.779583   42126 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113638.896816   42131 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== stage pose_recover ==
+pose retry frame 60 pose=True
+pose retry frame 120 pose=True
+pose retry frame 180 pose=False
+pose retry frame 240 pose=True
+pose retry frame 300 pose=True
+W0000 00:00:1794113936.957629   43380 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794113937.080460   43382 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113937.201507   43382 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114020.602197   44001 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=front
+regions frame 120 view=front
+regions frame 180 view=
+regions frame 240 view=back
+regions frame 300 view=back
+Traceback (most recent call last):
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 1486, in <module>
+    main()
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 1471, in main
+    log["stages"]["regions"] = stage_regions(d, vid, W, H)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 940, in stage_regions
+    write_csv(out_p, rows)
+object address  : 0x768b603177c0
+object refcount : 3
+object type     : 0xa35e80
+object type name: OSError
+object repr     : OSError(122, 'Disk quota exceeded')
+lost sys.stderr
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 108, in write_csv

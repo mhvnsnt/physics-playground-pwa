@@ -1,0 +1,193 @@
+{
+ "segments": [
+  [
+   0,
+   526
+  ]
+ ],
+ "pose": {
+  "frames": 527,
+  "jump_rejected": 472,
+  "bone_rejected": 801,
+  "out_of_frame_rejected": 1632,
+  "mask_rejected": 2434,
+  "mask_checked": true,
+  "joints_ok": 11470,
+  "joints_total": 17391,
+  "jump_after": [
+   [
+    "nose",
+    2.2,
+    10.6
+   ],
+   [
+    "l_eye_in",
+    2.2,
+    9.8
+   ],
+   [
+    "l_eye",
+    2.2,
+    9.8
+   ],
+   [
+    "l_eye_out",
+    2.1,
+    9.9
+   ],
+   [
+    "r_eye_in",
+    2.2,
+    10.3
+   ],
+   [
+    "r_eye",
+    2.2,
+    10.3
+   ],
+   [
+    "r_eye_out",
+    2.1,
+    10.4
+   ],
+   [
+    "l_ear",
+    1.8,
+    9.9
+   ],
+   [
+    "r_ear",
+    2.0,
+    9.9
+   ],
+   [
+    "l_mouth",
+    2.1,
+    10.4
+   ],
+   [
+    "r_mouth",
+    2.1,
+    10.6
+   ],
+   [
+    "l_shoulder",
+    2.1,
+    7.5
+   ],
+   [
+    "r_shoulder",
+    2.1,
+    8.0
+   ],
+   [
+    "l_elbow",
+    4.2,
+    9.7
+   ],
+   [
+    "r_elbow",
+    3.6,
+    13.9
+   ],
+   [
+    "l_wrist",
+    3.6,
+    12.2
+   ],
+   [
+    "r_wrist",
+    5.1,
+    16.5
+   ],
+   [
+    "l_pinky",
+    6.0,
+    23.1
+   ],
+   [
+    "r_pinky",
+    7.3,
+    28.3
+   ],
+   [
+    "l_index",
+    6.6,
+    21.2
+   ],
+   [
+    "r_index",
+    6.8,
+    28.6
+   ],
+   [
+    "l_thumb",
+    6.0,
+    20.2
+   ],
+   [
+    "r_thumb",
+    6.7,
+    28.0
+   ],
+   [
+    "l_hip",
+    2.9,
+    9.7
+   ],
+   [
+    "r_hip",
+    2.8,
+    13.0
+   ],
+   [
+    "l_knee",
+    3.1,
+    6.9
+   ],
+   [
+    "l_heel",
+    5.6,
+    10.3
+   ],
+   [
+    "r_heel",
+    6.6,
+    11.8
+   ],
+   [
+    "l_foot",
+    4.7,
+    8.2
+   ]
+  ],
+  "bone_rejected_smoothed": 186,
+  "min_run_dropped": 554,
+  "min_run_frames": 10,
+  "jump_before_med": 7.9,
+  "jump_before_p95": 704.2
+ },
+ "face": {
+  "face_nose_teleports": 0
+ },
+ "hands": {
+  "hands_dropped_wrist_gate": 414
+ },
+ "view_correction": {
+  "0-526": {
+   "rule": "min-run 10, no segment forcing",
+   "reassigned": 0,
+   "detected": 527,
+   "counts": {
+    "front": 527
+   },
+   "runs": [
+    [
+     "front",
+     0,
+     526
+    ]
+   ]
+  }
+ }
+}

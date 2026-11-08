@@ -1,0 +1,56 @@
+{
+ "viewer_verdict": "FAIL",
+ "viewer_fail_reasons": [
+  "flicker: r_pinky toggles ok 11 times (limit 10, 214 frames)",
+  "flicker: r_index toggles ok 11 times (limit 10, 214 frames)"
+ ],
+ "viewer_bone_list": "current",
+ "viewer_flicker_worst": [
+  {
+   "joint": "r_pinky",
+   "toggles": 11
+  },
+  {
+   "joint": "r_index",
+   "toggles": 11
+  },
+  {
+   "joint": "r_thumb",
+   "toggles": 10
+  },
+  {
+   "joint": "r_elbow",
+   "toggles": 9
+  },
+  {
+   "joint": "r_wrist",
+   "toggles": 9
+  },
+  {
+   "joint": "l_knee",
+   "toggles": 6
+  },
+  {
+   "joint": "r_knee",
+   "toggles": 6
+  },
+  {
+   "joint": "l_elbow",
+   "toggles": 4
+  },
+  {
+   "joint": "l_wrist",
+   "toggles": 4
+  },
+  {
+   "joint": "l_pinky",
+   "toggles": 3
+  }
+ ],
+ "viewer_flicker_total_toggles": 83,
+ "viewer_chest_line_frames": 191,
+ "viewer_chest_line_csv_frames": 0,
+ "viewer_face_zigzag_frames": 53,
+ "viewer_face_zigzag_csv_frames": 0,
+ "viewer_frames_decoded": 214
+}

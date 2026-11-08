@@ -1,0 +1,49 @@
+=== 032 start 2026-11-07T02:37:27+00:00 ===
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794019099.977341    6995 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794019100.076084    6999 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794019100.099957    6999 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794019130.063692    7052 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=front
+regions frame 120 view=front
+regions frame 180 view=back
+regions frame 240 view=side
+regions frame 300 view=back
+regions frame 360 view=side
+regions frame 420 view=side
+regions frame 480 view=front
+regions frame 540 view=side
+regions frame 600 view=side
+== stage overlay ==
+== stage gate ==
+GATE: PASS []
+pipeline log: /home/hatch/workspace/video-mocap/video032/v032_pipeline_v2.json
+=== 032 exit 0 2026-11-07T02:40:02+00:00 ===
+=== 054 start 2026-11-07T02:40:02+00:00 ===
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794019241.176743    7340 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794019241.376707    7345 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794019241.566290    7345 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794019264.776680    7396 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+h264 copy: 450 frames (matches source)
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=front
+regions frame 120 view=front
+regions frame 180 view=front
+regions frame 240 view=front
+regions frame 300 view=front
+regions frame 360 view=front
+regions frame 420 view=front
+== stage overlay ==
+== stage gate ==
+GATE: PASS []
+pipeline log: /home/hatch/workspace/video-mocap/video054/v054_pipeline_v2.json
+=== 054 exit 0 2026-11-07T02:42:00+00:00 ===
+=== ALL DONE ===

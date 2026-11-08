@@ -1,0 +1,27 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G  103G   47G  69% /home/hatch
+CHUNK 1868..1883 attempt 1 start 02:39:13
+CHUNK 1868..1883 attempt 1 done 02:40:10 rc=0 missing=0
+CHUNK 1884..1899 attempt 1 start 02:40:10
+CHUNK 1884..1899 attempt 1 done 02:40:54 rc=0 missing=0
+CHUNK 1900..1915 attempt 1 start 02:40:54
+CHUNK 1900..1915 attempt 1 done 02:41:19 rc=0 missing=0
+CHUNK 1916..1931 attempt 1 start 02:41:19
+CHUNK 1916..1931 attempt 1 done 02:41:41 rc=0 missing=0
+CHUNK 1932..1947 attempt 1 start 02:41:41
+CHUNK 1932..1947 attempt 1 done 02:42:10 rc=0 missing=0
+CHUNK 1948..1963 attempt 1 start 02:42:10
+CHUNK 1948..1963 attempt 1 done 02:42:30 rc=0 missing=0
+CHUNK 1964..1979 attempt 1 start 02:42:31
+CHUNK 1964..1979 attempt 1 done 02:42:56 rc=0 missing=0
+CHUNK 1980..1995 attempt 1 start 02:42:56
+CHUNK 1980..1995 attempt 1 done 02:45:02 rc=0 missing=0
+CHUNK 1996..2011 attempt 1 start 02:45:02
+CHUNK 1996..2011 attempt 1 done 02:46:44 rc=0 missing=0
+CHUNK 2012..2027 attempt 1 start 02:46:44
+CHUNK 2012..2027 attempt 1 done 02:48:11 rc=0 missing=0
+CHUNK 2028..2043 attempt 1 start 02:48:11
+./run_w1feetend_zoom.sh: line 62: 46951 Killed                  "$BLENDER" -b "$BLEND" --python "$SCRIPT" -- --model pond --out-dir "$OUT" --start $s --end $e --res 540x960 --samples 32 --tex-dir "$TEX" --cam-start $START --cam-end $END --frame-max-extent --dist-scale 0.667 >> "$LOG" 2>&1
+CHUNK 2028..2043 attempt 1 done 03:01:30 rc=137 missing=4
+CHUNK 2028..2043 missing 4 frames — retrying in 60s (disk quota may clear)
+CHUNK 2028..2043 attempt 2 start 03:02:31

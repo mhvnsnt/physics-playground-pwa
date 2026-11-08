@@ -1,0 +1,214 @@
+{
+ "segments": [
+  [
+   0,
+   550
+  ]
+ ],
+ "pose": {
+  "frames": 551,
+  "jump_rejected": 1360,
+  "bone_rejected": 939,
+  "out_of_frame_rejected": 886,
+  "mask_rejected": 1716,
+  "mask_checked": true,
+  "joints_ok": 8172,
+  "joints_total": 18183,
+  "jump_after": [
+   [
+    "nose",
+    7.9,
+    32.6
+   ],
+   [
+    "l_eye_in",
+    8.1,
+    32.9
+   ],
+   [
+    "l_eye",
+    8.0,
+    33.6
+   ],
+   [
+    "l_eye_out",
+    8.0,
+    33.7
+   ],
+   [
+    "r_eye_in",
+    7.9,
+    32.2
+   ],
+   [
+    "r_eye",
+    7.7,
+    30.4
+   ],
+   [
+    "r_eye_out",
+    7.5,
+    30.8
+   ],
+   [
+    "l_ear",
+    7.0,
+    25.8
+   ],
+   [
+    "r_ear",
+    6.9,
+    30.0
+   ],
+   [
+    "l_mouth",
+    7.3,
+    33.5
+   ],
+   [
+    "r_mouth",
+    7.2,
+    32.8
+   ],
+   [
+    "l_shoulder",
+    6.4,
+    23.6
+   ],
+   [
+    "r_shoulder",
+    10.3,
+    36.2
+   ],
+   [
+    "r_elbow",
+    14.3,
+    36.7
+   ],
+   [
+    "l_wrist",
+    17.9,
+    63.0
+   ],
+   [
+    "r_wrist",
+    9.8,
+    35.3
+   ],
+   [
+    "l_pinky",
+    12.8,
+    54.4
+   ],
+   [
+    "r_pinky",
+    9.7,
+    35.2
+   ],
+   [
+    "l_index",
+    12.4,
+    53.5
+   ],
+   [
+    "r_index",
+    10.3,
+    37.9
+   ],
+   [
+    "l_thumb",
+    13.0,
+    43.9
+   ],
+   [
+    "r_thumb",
+    10.3,
+    36.4
+   ],
+   [
+    "l_hip",
+    6.3,
+    33.6
+   ],
+   [
+    "r_hip",
+    6.5,
+    32.2
+   ],
+   [
+    "l_knee",
+    13.2,
+    27.8
+   ],
+   [
+    "r_knee",
+    11.6,
+    37.2
+   ],
+   [
+    "l_ankle",
+    12.1,
+    25.0
+   ],
+   [
+    "r_ankle",
+    13.1,
+    38.1
+   ],
+   [
+    "l_heel",
+    14.7,
+    57.4
+   ],
+   [
+    "r_heel",
+    9.9,
+    31.5
+   ],
+   [
+    "l_foot",
+    15.0,
+    58.0
+   ],
+   [
+    "r_foot",
+    11.5,
+    22.9
+   ]
+  ],
+  "bone_rejected_smoothed": 108,
+  "min_run_dropped": 1671,
+  "min_run_frames": 10,
+  "jump_before_med": 41.8,
+  "jump_before_p95": 1052.1
+ },
+ "face": {
+  "face_nose_teleports": 0
+ },
+ "hands": {
+  "hands_dropped_wrist_gate": 351
+ },
+ "view_correction": {
+  "0-550": {
+   "rule": "min-run 10, no segment forcing",
+   "reassigned": 23,
+   "detected": 416,
+   "counts": {
+    "front": 402,
+    "side": 14
+   },
+   "runs": [
+    [
+     "front",
+     0,
+     439
+    ],
+    [
+     "side",
+     475,
+     550
+    ]
+   ]
+  }
+ }
+}

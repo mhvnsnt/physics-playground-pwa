@@ -1,0 +1,28 @@
+== stage pose_recover ==
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794116459.383284   10380 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794116460.070485   10380 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794116460.645205   10384 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794116461.754825   10381 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+pose retry frame 60 pose=True
+pose retry frame 120 pose=True
+pose retry frame 180 pose=False
+pose retry frame 240 pose=True
+pose retry frame 300 pose=True
+== stage clean ==
+== stage recover ==
+W0000 00:00:1794116794.388134   11349 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794116794.577544   11351 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794116795.473548   11351 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== stage regions ==
+W0000 00:00:1794116899.473705   11681 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+regions frame 60 view=front
+regions frame 120 view=front
+regions frame 180 view=
+regions frame 240 view=back
+regions frame 300 view=back
+== stage overlay ==
+== stage gate ==
+GATE: FAIL ['pose ok-rate 0.429 < 0.60', 'flicker: l_ear ok toggles 0.059 of frame pairs > 0.05']
+pipeline log: /home/hatch/workspace/video-mocap/video2110/v2110_pipeline_v2.json

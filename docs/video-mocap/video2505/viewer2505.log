@@ -1,0 +1,21 @@
+{
+ "video": "v2505_overlay_v2.mp4",
+ "frames": 262,
+ "fps": 30.0,
+ "decoded": 262,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "flicker: l_elbow toggles ok 18 times (limit 13, 262 frames)",
+  "flicker: l_thumb toggles ok 16 times (limit 13, 262 frames)",
+  "flicker: l_pinky toggles ok 15 times (limit 13, 262 frames)",
+  "flicker: l_index toggles ok 15 times (limit 13, 262 frames)",
+  "flicker: r_index toggles ok 15 times (limit 13, 262 frames)",
+  "flicker: r_thumb toggles ok 15 times (limit 13, 262 frames)"
+ ]
+}
+{
+ "contact_sheets": 18,
+ "first": "/home/hatch/workspace/video-mocap/video2505/viewer/sheets/sheet_000_f0000.png",
+ "last": "/home/hatch/workspace/video-mocap/video2505/viewer/sheets/sheet_017_f0255.png"
+}
+EXIT=0

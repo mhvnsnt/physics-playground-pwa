@@ -1,0 +1,115 @@
+{
+ "method": "animation layering: two-bone IK + foot planting (procedural additive layer under tracked torso/face)",
+ "tool": "complete_legs.py (thin glue around the tracked CSVs; IK math is the standard two-bone solve, no learned model)",
+ "licence": "own glue (no third-party model); the IK/foot-planting technique is the industry-standard game method (Unreal Control Rig / Final IK pattern), not copied code",
+ "cost": "free",
+ "input": "v887_pose.csv",
+ "output": "v887_pose_completed.csv",
+ "frames": 527,
+ "cuts": [
+  29,
+  91,
+  247,
+  335,
+  429
+ ],
+ "segments": [
+  {
+   "segment": [
+    29,
+    90
+   ],
+   "ankle_l": [
+    0.6358999999999999,
+    1.1740240000000002
+   ],
+   "ankle_r": [
+    0.37639999999999996,
+    1.1670740000000002
+   ]
+  },
+  {
+   "segment": [
+    91,
+    246
+   ],
+   "ankle_l": [
+    0.602,
+    1.1832740000000002
+   ],
+   "ankle_r": [
+    0.3056,
+    1.180724
+   ]
+  },
+  {
+   "segment": [
+    247,
+    334
+   ],
+   "ankle_l": [
+    0.60605,
+    1.2109740000000002
+   ],
+   "ankle_r": [
+    0.3839,
+    1.209924
+   ]
+  },
+  {
+   "segment": [
+    335,
+    428
+   ],
+   "ankle_l": [
+    0.6156,
+    1.163674
+   ],
+   "ankle_r": [
+    0.3821,
+    1.1709740000000002
+   ]
+  },
+  {
+   "segment": [
+    429,
+    526
+   ],
+   "ankle_l": [
+    0.5405,
+    1.151974
+   ],
+   "ankle_r": [
+    0.3139,
+    1.1711740000000002
+   ]
+  }
+ ],
+ "torso_dy_median": 0.3162,
+ "leg_length": 0.5597,
+ "thigh": 0.2798,
+ "shin": 0.2798,
+ "leg_ratio": 1.77,
+ "completed_frames": 498,
+ "knees_completed": 996,
+ "ankles_completed": 996,
+ "thigh_angle_deg_from_down": {
+  "n": 789,
+  "median": 0.0,
+  "min": -11.83,
+  "max": 9.43
+ },
+ "shin_angle_deg_from_down": {
+  "n": 789,
+  "median": 0.0,
+  "min": -11.83,
+  "max": 9.43
+ },
+ "knee_bend_deg": {
+  "n": 789,
+  "median": 0.0,
+  "min": 0.0,
+  "max": 0.0
+ },
+ "note": "Completed knees/ankles are INFERRED (foot planted, IK from tracked hips), not tracked. Marked *_completed=1. Ankles sit below the frame (y>1) because the feet are behind the countertop and below the frame edge; the overlay draws the completed thighs (in-frame) only. Heels/feet are NOT completed (the retarget does not key the foot bone; it stays in rest pose, flat on the floor)."
+}

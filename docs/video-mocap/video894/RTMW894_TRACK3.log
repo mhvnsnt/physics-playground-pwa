@@ -1,0 +1,22 @@
+[0;93m2026-11-08 05:10:49.301575379 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1701'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-08 05:10:49.301715630 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1706'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-08 05:10:49.301766696 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1709'. It is not used by any node and should be removed from the model.[m
+video /home/hatch/workspace/video-mocap/video894/v894_h264.mp4 720x1280 2072f @30.0fps mode=performance
+load /home/hatch/.cache/rtmlib/hub/checkpoints/yolox_m_8xb8-300e_humanart-c2c7a14a.onnx with onnxruntime backend
+load /home/hatch/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
+Wholebody loaded (mode=performance)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794114661.861414    2679 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794114662.045344    2683 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114662.356271    2683 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114663.177390    2702 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114664.020777    2702 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114664.263751    2721 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114675.580065    2701 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 30/2072 (377s, 12.55s/f) det={'P1': True}
+frame 60/2072 (727s, 12.11s/f) det={'P1': True}
+frame 90/2072 (1216s, 13.51s/f) det={'P1': True}
+frame 120/2072 (1821s, 15.18s/f) det={'P1': True}
+frame 150/2072 (2262s, 15.08s/f) det={'P1': True}
+frame 180/2072 (2844s, 15.80s/f) det={'P1': True}

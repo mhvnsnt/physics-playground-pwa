@@ -1,0 +1,21 @@
+# Video 2111 — INDEX UPDATE (2026-11-07)
+
+- Share: https://www.facebook.com/share/r/19yEZvgFhQ/
+- Reel: https://www.facebook.com/reel/1875597413599492 (canonical, from yt-dlp redirect)
+- Reel ID: 1875597413599492
+- Uploader: Yeahimtyeshae (61574856196124) — same poster as 899 / 902
+- Title: "Suuupperrmaannnnn" — description "Suuupperrmaannnnn"
+- Uploaded: 2026-10-28. 12,255 views, 2.6K reactions (per yt-dlp metadata)
+- File: v2111.mp4 — 5,471,716 B, SHA256 8a30532ad7ef666421e79b4c7a971ae8dc70403d66344163c387e22b45709524
+- Format: AV1 720×1280, 30 fps, 1338 frames, 44.6 s — yt-dlp first form (share link)
+- Duplicate check: CLEAN — share code 19yEZvgFhQ + reel ID 1875597413599492, 0 hits in MASTER-INDEX + all INDEX-UPDATE/FAILED files
+- Numbering: video2111 — highest folder at claim time was video2110 (recovery sweep's 2100–2109 Yeahimtyeshae grid + 2110 FAILED)
+- Content: one woman, one take, no cuts. Seen from behind, extreme close-up, low angle, dancing/twerking in place indoors (white wall, green-framed window behind her). Yellow/gold T-shirt, blue + yellow patterned shorts, dark bob hair, face turned away (back of head; she looks back over her shoulder at f1000, face in profile). Instagram watermark @YEAHIMTYESHAE at left. Heavy motion blur at the start (f0 is almost all blur).
+- Gate: FAIL — pose ok-rate 0.313 < 0.60 (ONLY fail reason). Worst cleaned median 8.8 r_knee (passes), teleports 0, flicker 0.028 r_eye (passes). Pose 1162/1338, face 77/1338, hands 653/1338. One segment [0,1337]. Overlay drew only 27 bones in 1338 frames.
+- Viewer: PASS (no fail reasons) — BUT near-vacuous: only 3 bones ever measured (l_shoulder-l_hip 7f, l_hip-l_knee 8f, r_heel-r_foot 12f; CVs 0.012–0.209). Chest line 0, face zigzag 0, face mesh 18 frames. The three 498 faults ABSENT.
+- Face piece: face detected 77/1338 frames only. Eyes open ~0.19–0.20 when visible; jaw closed (max 0.013); no usable blink/pucker/gaze story — face turned away ~94% of the clip. NOT a face-retarget source.
+- Verdict: THIN FAIL — honestly thin, not broken. Same family as 902/890/894/895/507: extreme close-up from behind, face away, fast hip motion + motion blur. Needs better body tracking (RTMW candidate, not tried), not a bar change. NOT a retarget source as-is.
+- Overlay: v2111_overlay_v2.mp4 — 24,167,710 B, SHA256 582db1ee1c0bdd58d3649196da51c4429a5a31cf3f26570d917be0778c5f5ab7, H.264 720×1280, 30 fps, 1338f
+- Pipeline incident: the first full run died in the overlay stage on a transient "Disk quota exceeded" (tee) error — writes on /home/hatch were failing at ~02:31 UTC while df showed 47G free; ~2G freed elsewhere between 02:33–02:42 (df Used 104G → 102G) and the `--only overlay,gate` re-run then completed cleanly. Track/clean/recover/regions outputs survived; only the overlay file was truncated and was deleted before the re-run.
+- Files: v2111.mp4, v2111_h264.mp4, v2111_pose.csv, v2111_face_mesh.csv, v2111_face_blendshapes.csv, v2111_eyes_lips.csv, v2111_hands.csv, v2111_body_params.csv, v2111_gate_v2.json, v2111_pipeline_v2.json, v2111_overlay_v2.mp4, viewer/ (viewer_gate.json, viewer_report.json, sheets/ 90 sheets), watch/frames_source/ (5 source frames)
+- MASTER-INDEX.json NOT edited (INDEX-UPDATE.md only).

@@ -1,0 +1,18 @@
+W1: blanked 787 joints _c<0.30; jump_rejected=169 bone_rejected=746 bone_rejected_smoothed=68 out_of_frame=0 min_run_dropped=1113 joints_ok=2191/31185
+W2: blanked 309 joints _c<0.30; jump_rejected=84 bone_rejected=241 bone_rejected_smoothed=8 out_of_frame=0 min_run_dropped=299 joints_ok=1008/31185
+W3: blanked 1920 joints _c<0.30; jump_rejected=425 bone_rejected=1127 bone_rejected_smoothed=97 out_of_frame=0 min_run_dropped=1589 joints_ok=2671/31185
+W4: blanked 2565 joints _c<0.30; jump_rejected=465 bone_rejected=1461 bone_rejected_smoothed=101 out_of_frame=6 min_run_dropped=2099 joints_ok=3743/31185
+W5: blanked 1063 joints _c<0.30; jump_rejected=254 bone_rejected=727 bone_rejected_smoothed=75 out_of_frame=0 min_run_dropped=855 joints_ok=1808/31185
+W6: blanked 2607 joints _c<0.30; jump_rejected=495 bone_rejected=1856 bone_rejected_smoothed=149 out_of_frame=0 min_run_dropped=1749 joints_ok=3665/31185
+wrote /home/hatch/workspace/video-mocap/video483/v483_pose_multi_v2_clean.csv (5670 rows)
+rendered 200
+rendered 400
+rendered 600
+rendered 800
+rendered 945 frames
+wrote /home/hatch/workspace/video-mocap/video483/overlays/v483_overlay_multi_v4.mp4
+VERIFICATION: drawn-joint jumps >100px: 0 total (per person: {'W1': 0, 'W2': 0, 'W3': 0, 'W4': 0, 'W5': 0, 'W6': 0})
+VERIFICATION: drawn joints v4 (ok=1): {'W1': 651, 'W2': 601, 'W3': 878, 'W4': 1335, 'W5': 791, 'W6': 1513} total=5769
+VERIFICATION: old-rule drawable (detected + _c>=0.5, pre bone-gate): {'W1': 2932, 'W2': 1266, 'W3': 4695, 'W4': 6029, 'W5': 2889, 'W6': 6407} total=24218
+VERIFICATION: pre-filter blanked _c<0.30: 9251 total {'W1': 787, 'W2': 309, 'W3': 1920, 'W4': 2565, 'W5': 1063, 'W6': 2607}
+wrote v483_multi_v4_summary.json

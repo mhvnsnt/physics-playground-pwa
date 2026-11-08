@@ -1,0 +1,247 @@
+{
+  "path": "/home/hatch/workspace/browser_downloads/sess-1062573267/browser-download-20261103T175113.252892865Z-0-AnalHook_V1.0.0.blend",
+  "objects": [
+    {
+      "name": "AnalHook_Armature",
+      "type": "ARMATURE",
+      "dims": [
+        0.4301,
+        0.4301,
+        0.1229
+      ],
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bones": 3,
+      "bone_names": [
+        "Root",
+        "Ball.Scale",
+        "Attachment"
+      ]
+    },
+    {
+      "name": "Hook",
+      "type": "MESH",
+      "dims": [
+        0.3208,
+        1.1101,
+        1.6918
+      ],
+      "loc": [
+        0.0,
+        0.0093,
+        1.1097
+      ],
+      "verts": 352,
+      "polys": 352,
+      "shapekeys": [
+        "Basis",
+        "Ball.Scale",
+        "Eyelet.Scale"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Armature"
+        ],
+        [
+          "SUBSURF",
+          "Subdivision"
+        ]
+      ]
+    },
+    {
+      "name": "WDGT_Attachment",
+      "type": "MESH",
+      "dims": [
+        2.719,
+        2.719,
+        2.719
+      ],
+      "loc": [
+        0.0,
+        0.0075,
+        -1.1497
+      ],
+      "verts": 48,
+      "polys": 0,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    {
+      "name": "WDGT_Ball",
+      "type": "MESH",
+      "dims": [
+        1.886,
+        1.886,
+        1.886
+      ],
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "verts": 72,
+      "polys": 0,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    {
+      "name": "WDGT_Eyelet",
+      "type": "MESH",
+      "dims": [
+        2.3451,
+        2.2943,
+        1.7494
+      ],
+      "loc": [
+        0.0,
+        9.6153,
+        15.3883
+      ],
+      "verts": 64,
+      "polys": 0,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    {
+      "name": "WDGT_Root_old",
+      "type": "MESH",
+      "dims": [
+        8.534,
+        8.534,
+        0.0
+      ],
+      "loc": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "verts": 48,
+      "polys": 0,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    {
+      "name": "WGT.Square.001",
+      "type": "MESH",
+      "dims": [
+        0.0146,
+        0.0152,
+        0.0
+      ],
+      "loc": [
+        5.8221,
+        4.5848,
+        1.7997
+      ],
+      "verts": 56,
+      "polys": 0,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    {
+      "name": "WGT.Square.002",
+      "type": "MESH",
+      "dims": [
+        0.0239,
+        0.0665,
+        0.0
+      ],
+      "loc": [
+        5.8221,
+        4.5848,
+        1.7997
+      ],
+      "verts": 56,
+      "polys": 0,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    {
+      "name": "WGT.Square.003",
+      "type": "MESH",
+      "dims": [
+        0.0566,
+        0.0572,
+        0.0
+      ],
+      "loc": [
+        3.6693,
+        3.1544,
+        1.1091
+      ],
+      "verts": 416,
+      "polys": 0,
+      "shapekeys": [],
+      "modifiers": []
+    }
+  ],
+  "armatures": {
+    "AnalHook_Armature": {
+      "bones": 3,
+      "names": [
+        "Root",
+        "Ball.Scale",
+        "Attachment"
+      ]
+    }
+  },
+  "meshes": {
+    "Hook": {
+      "verts": 352,
+      "shapekeys": [
+        "Basis",
+        "Ball.Scale",
+        "Eyelet.Scale"
+      ],
+      "modifiers": [
+        [
+          "ARMATURE",
+          "Armature"
+        ],
+        [
+          "SUBSURF",
+          "Subdivision"
+        ]
+      ]
+    },
+    "WDGT_Attachment": {
+      "verts": 48,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    "WDGT_Ball": {
+      "verts": 72,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    "WDGT_Eyelet": {
+      "verts": 64,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    "WDGT_Root_old": {
+      "verts": 48,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    "WGT.Square.001": {
+      "verts": 56,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    "WGT.Square.002": {
+      "verts": 56,
+      "shapekeys": [],
+      "modifiers": []
+    },
+    "WGT.Square.003": {
+      "verts": 416,
+      "shapekeys": [],
+      "modifiers": []
+    }
+  }
+}

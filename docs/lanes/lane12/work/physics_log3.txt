@@ -1,0 +1,13 @@
+00:17.523  blend            | Read blend: "/home/hatch/workspace/lane12-physics-rugged-test/work/kiriko_work.blend"
+00:41.408  anim.driver      | WARNING Invalid driver on Object 'Hook' - modifiers["Scale Eyelet"].strength[0]
+00:41.408  anim.driver      | WARNING Invalid driver on Object 'Hook' - modifiers["Scale Ball"].strength[0]
+BASELINE {'note': 'Evaluated body mesh at frame 1 with no physics modifier, minus raw mesh data coords. This is the pose/bind offset present in EVERY frame-1 measurement (softbody frame 1 and cloth frame 1 are identical, confirming it is not physics).', 'mean_mm': 5.3089, 'max_mm': 51.962, 'verts_over_1mm': 3529, 'verts_over_5mm': 2908}
+Traceback (most recent call last):
+  File "/home/hatch/workspace/lane12-physics-rugged-test/work/physics_test3.py", line 56, in <module>
+    "perkey_max_mm_min":round(min(perkey),3),"perkey_max_mm_median":round(ps[len(ps)//2],3),
+                              ~~~^^^^^^^^
+ValueError: min() iterable argument is empty
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+scripts disabled for "/home/hatch/workspace/lane12-physics-rugged-test/work/kiriko_work.blend", skipping 'rig_ui.py'
+
+Blender quit

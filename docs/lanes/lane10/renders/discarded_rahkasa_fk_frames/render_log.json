@@ -1,0 +1,51 @@
+{
+ "bbox_center": [
+  1.1920928955078125e-07,
+  -0.015001416206359863,
+  4.637324898503721
+ ],
+ "bbox_size": 9.3351810593158,
+ "armatures": [
+  [
+   "RahkasaRIG",
+   975
+  ],
+  [
+   "RahkasaRIG_Deform",
+   133
+  ]
+ ],
+ "action": "EMPTY",
+ "bonemap": {
+  "root": "root",
+  "spine": "spine_fk.001",
+  "head": "head",
+  "armL": "upper_arm_fk.L",
+  "armR": "upper_arm_fk.R",
+  "legL": "thigh_fk.L",
+  "legR": "thigh_fk.R",
+  "leg_axis": "x",
+  "arm_axis": "x"
+ },
+ "used": {
+  "RahkasaRIG": [
+   "root",
+   "spine",
+   "head",
+   "armL",
+   "armR",
+   "legL",
+   "legR"
+  ],
+  "RahkasaRIG_Deform": []
+ },
+ "missing": [
+  "root",
+  "spine",
+  "head",
+  "armL",
+  "armR",
+  "legL",
+  "legR"
+ ]
+}

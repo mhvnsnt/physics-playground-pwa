@@ -1,0 +1,541 @@
+{
+  "source": "/home/hatch/workspace/hold-none-work/src/Scarlett.glb",
+  "source_bytes": 20732212,
+  "objects_total": 11,
+  "mesh_count": 9,
+  "meshes": [
+    {
+      "name": "Brows",
+      "verts": 20,
+      "tris": 18,
+      "materials": [
+        "Material.001"
+      ],
+      "shape_keys": 0,
+      "vertex_groups": 1111
+    },
+    {
+      "name": "Eyes",
+      "verts": 578,
+      "tris": 752,
+      "materials": [
+        "Tiny Iris 1.3 (Style Light Blue)",
+        "Tiny Sclera 1.3 (Style Light Blue)"
+      ],
+      "shape_keys": 3,
+      "vertex_groups": 1111
+    },
+    {
+      "name": "Hair",
+      "verts": 1368,
+      "tris": 2556,
+      "materials": [
+        "Hair"
+      ],
+      "shape_keys": 0,
+      "vertex_groups": 1111
+    },
+    {
+      "name": "Hair.001",
+      "verts": 50136,
+      "tris": 93744,
+      "materials": [
+        "Hair"
+      ],
+      "shape_keys": 0,
+      "vertex_groups": 1111
+    },
+    {
+      "name": "Icosphere",
+      "verts": 42,
+      "tris": 80,
+      "materials": [],
+      "shape_keys": 0,
+      "vertex_groups": 0
+    },
+    {
+      "name": "Lashes",
+      "verts": 246,
+      "tris": 352,
+      "materials": [
+        "Material"
+      ],
+      "shape_keys": 0,
+      "vertex_groups": 1111
+    },
+    {
+      "name": "Mouth ",
+      "verts": 5653,
+      "tris": 9396,
+      "materials": [
+        "Mouth-1.001"
+      ],
+      "shape_keys": 0,
+      "vertex_groups": 1111
+    },
+    {
+      "name": "Scarlett ",
+      "verts": 30037,
+      "tris": 37906,
+      "materials": [
+        "Torso",
+        "Face",
+        "Legs",
+        "Arms",
+        "Fingernails.001",
+        "Neck",
+        "Toenails"
+      ],
+      "shape_keys": 15,
+      "vertex_groups": 1111
+    },
+    {
+      "name": "Tongue",
+      "verts": 561,
+      "tris": 714,
+      "materials": [
+        "Tongue.001"
+      ],
+      "shape_keys": 2,
+      "vertex_groups": 1111
+    }
+  ],
+  "total_verts": 88641,
+  "total_tris": 145518,
+  "armatures": [
+    {
+      "name": "RIG-SCARLETT",
+      "bones": 1111,
+      "bone_names_sample": [
+        "root",
+        "ORG-breast.R",
+        "ORG-breast.R.001",
+        "ORG-breast.R.002",
+        "ORG-breast.R.003",
+        "ORG-breast.L",
+        "ORG-breast.L.001",
+        "ORG-breast.L.002",
+        "ORG-breast.L.003",
+        "DEF-spine",
+        "DEF-spine.001",
+        "DEF-spine.002"
+      ]
+    }
+  ],
+  "total_bones": 1111,
+  "other_objects": [
+    {
+      "name": "rig:tongue:spline",
+      "type": "EMPTY"
+    }
+  ],
+  "actions": [],
+  "action_count": 0,
+  "images": [
+    {
+      "name": "Anus",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "goth-mu-g8f-lips-ol-4",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "HF_TH_Arms_B",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "HF_TH_Legs_B",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "Kaede9 Extra2 W_1001",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "metal-30_height",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "metal-30_roughness",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "OsoSnakefolk Mouth C",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 2
+    },
+    {
+      "name": "OsoSnakefolk Mouth R",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "OsoSnakefolk Mouth R.001",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "OsoSnakefolk Skin Pattern2 1001 Mask",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 5
+    },
+    {
+      "name": "SonkSweatBump",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 12
+    },
+    {
+      "name": "SonkSweatBump.001",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 5
+    },
+    {
+      "name": "T_M_LRG_Clash_V_Head_D",
+      "width": 1024,
+      "height": 512,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 1
+    },
+    {
+      "name": "Untitled",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 4
+    },
+    {
+      "name": "Untitled.001",
+      "width": 1024,
+      "height": 1024,
+      "source": "FILE",
+      "filepath": "",
+      "packed": true,
+      "has_data": true,
+      "users": 4
+    }
+  ],
+  "image_count": 16,
+  "missing_image_nodes": [],
+  "jiggle_bone_hits": [
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-breast.R"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-breast.R.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-breast.R.002"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-breast.R.003"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-breast.L"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-breast.L.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-breast.L.002"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-breast.L.003"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R.002"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R.003"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R.004"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L.002"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L.003"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L.004"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R.005"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R.006"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R.007"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R.008"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.R.009"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L.005"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L.006"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L.007"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L.008"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair2.L.009"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.R.008"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.R.009"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.R.010"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.R.011"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.R.012"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.L.008"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.L.009"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.L.010"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.L.011"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Hair1.L.012"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_R"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_R.002"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_R.003"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_R.004"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_R.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_L"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_L.002"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_L.003"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_L.004"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "Butt_L.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "VIS_thigh_ik_pole.L"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "VIS_thigh_ik_pole.R"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "chest"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-thigh.L"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "MCH-thigh_parent_widget.L"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "MCH-thigh_tweak.L.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "thigh_tweak.L.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-thigh.R"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "MCH-thigh_parent_widget.R"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "MCH-thigh_tweak.R.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "thigh_tweak.R.001"
+    },
+    {
+      "armature": "RIG-SCARLETT",
+      "bone": "ORG-tail"
+    }
+  ],
+  "jiggle_bone_hit_count": 190
+}

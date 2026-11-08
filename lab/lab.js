@@ -366,6 +366,7 @@ function loadProfileFor(entry) {
     .catch(function () {});
 }
 function setModel(entry, obj) {
+  ctx.modelError = null;
   if (ctx.model) scene.remove(ctx.model);
   ctx.model = obj;
   ctx.modelEntry = entry;
@@ -375,9 +376,15 @@ function setModel(entry, obj) {
   frameObject(obj);
   markModelChips();
 }
+/* PLAY FIX 2026-11-07: a failed load used to call cb() exactly
+ * like a success, so callers entered the world with the previous
+ * body and the menu could only guess it was wrong. cb now
+ * receives the loaded object, or null when the file could not
+ * be fetched — a failure is a failure, never a silent success. */
 function ensureModel(entry, cb) {
-  if (!entry) { if (cb) cb(); return; }
-  loadModel(entry, function (obj) { if (obj) setModel(entry, obj); if (cb) cb(); });
+  if (!entry) { if (cb) cb(null); return; }
+  ctx.modelError = null;
+  loadModel(entry, function (obj) { if (obj) setModel(entry, obj); if (cb) cb(obj || null); });
 }
 /* Load (or fetch from cache) a model without making it the current one.
  * Used by labs that stage several models (Fight). cb(obj|null). */
@@ -650,9 +657,26 @@ function enterLab(name) {
      * still opens with its capsule figures. */
     var chainName = window.PhysiqueLabChain ? window.PhysiqueLabChain.getCharacter() : null;
     var chainEntry = chainName ? window.PhysiqueLabChain.entryFor(chainName) : null;
-    if (chainEntry && (!ctx.modelEntry || ctx.modelEntry !== chainEntry)) { ensureModel(chainEntry, go); return; }
+    if (chainEntry && (!ctx.modelEntry || ctx.modelEntry !== chainEntry)) {
+      /* PLAY FIX 2026-11-07: never open the world when the picked
+       * file failed to load — the old body is not the picked
+       * character. Record the failure (with a timestamp, so a
+       * stale error from an earlier attempt is never mistaken
+       * for this one) so the menu guard can say so at once
+       * instead of waiting out the 30 s clock. */
+      ensureModel(chainEntry, function (obj) {
+        if (obj) { go(); return; }
+        ctx.modelError = { name: chainName, reason: 'load-failed', at: Date.now() };
+      });
+      return;
+    }
   }
-  if (MODEL_LABS[name] && !ctx.model && MODELS.length) ensureModel(MODELS[0], go);
+  if (MODEL_LABS[name] && !ctx.model && MODELS.length) {
+    ensureModel(MODELS[0], function (obj) {
+      if (obj) { go(); return; }
+      ctx.modelError = { name: MODELS[0].name, reason: 'load-failed', at: Date.now() };
+    });
+  }
   else go();
 }
 if (document.getElementById('labBack')) {
@@ -739,7 +763,10 @@ function selectModel(i) {
   if (window.PhysiqueLabChain) window.PhysiqueLabChain.setCharacter(entry.name);
   var labName = activeLabName;
   exitLab();
-  ensureModel(entry, function () { if (labName) enterLab(labName); });
+  /* PLAY FIX 2026-11-07: only re-enter the lab when the new body
+   * actually loaded — a failed swap must not re-open the lab
+   * with the previous body in her name. */
+  ensureModel(entry, function (obj) { if (obj && labName) enterLab(labName); });
   markModelChips();
 }
 
@@ -866,6 +893,10 @@ window.__labTest = {
   refreshPicker: buildPicker,
   selectModel: function (i) { selectModel(i); },
   model: function () { return ctx.modelEntry && ctx.modelEntry.name; },
+  /* PLAY FIX 2026-11-07: the last Lab-scene load failure, or null.
+   * { name, reason, at } — the menu guard fails fast on an error
+   * recorded after Play started, instead of waiting 30 s. */
+  modelError: function () { return ctx.modelError || null; },
   modelFile: function () { return ctx.modelEntry ? window.PhysiqueLabChain.fileFor(ctx.modelEntry.name) : null; },
   switchCharacter: switchCharacter,
   servedFileFor: function (name) { return window.PhysiqueLabChain.fileFor(name); },

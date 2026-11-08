@@ -1,0 +1,24 @@
+{
+ "video": "468",
+ "window": 30,
+ "channels": {
+  "pose": {
+   "opening_detected": 30,
+   "clip_detected": 706,
+   "frames": 707,
+   "expected_opening": 29.96,
+   "drop_frames": -0.04,
+   "verdict": "PASS"
+  },
+  "face": {
+   "opening_detected": 0,
+   "clip_detected": 581,
+   "frames": 707,
+   "expected_opening": 24.65,
+   "drop_frames": 24.65,
+   "verdict": "FLAG"
+  }
+ },
+ "flagged": true,
+ "action": "RETRACK_OPENING with warm start (retrack_opening.py)"
+}

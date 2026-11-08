@@ -1,0 +1,16 @@
+master load failed: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+rank 1 video301: already in index entries, skip
+rank 2 video151: already in index entries, skip
+rank 3 video367: already in index entries, skip
+rank 4 video34: already in index entries, skip
+rank 5 video372: already in index entries, skip
+rank 6 video295: already in index entries, skip
+[av1 @ 0x204a2100] Your platform doesn't support hardware accelerated AV1 decoding.
+[av1 @ 0x204a2100] Failed to get pixel format.
+[av1 @ 0x204a2100] Get current frame error
+{"rank": 7, "folder": "video331", "video": 331, "mp4": "v331-h264.mp4", "tag": "331", "video_tried": ["v331.mp4:UNREADABLE/321f", "v331-h264.mp4:ok/321f"], "pose_csv": "v331_pose.csv", "pose_source": "vpose.csv copied to v331_pose.csv (original tracker pose, 321 rows; not re-tracked); vface_mesh.csv copied to standard name for lock-on", "pose_rows": 321, "segmenter": "dir's own", "lockon": {"video": "331", "window": 30, "channels": {"pose": {"opening_detected": 30, "clip_detected": 321, "frames": 321, "expected_opening": 30.0, "drop_frames": 0.0, "verdict": "PASS"}, "face": {"opening_detected": 9, "clip_detected": 300, "frames": 321, "expected_opening": 28.04, "drop_frames": 19.04, "verdict": "FLAG"}}, "flagged": true, "action": "RETRACK_OPENING with warm start (retrack_opening.py)"}, "retrack_error": "video 331: method=backward-video first_stable=0 seed=60 re-tracking frames 0..29\nENSIONS or use PROJECTION_MATRIX.\nTraceback (most recent call last):\n  File \"/home/hatch/workspace/body-mocap/retrack_opening.py\", line 298, in <module>\n    main()\n  File \"/home/hatch/workspace/body-mocap/retrack_opening.py\", line 291, in main\n    report[\"hands_after\"], report[\"still_not_visible_hands\"] = count_det(\n                                                               ^^^^^^^^^^\n  File \"/home/hatch/workspace/body-mocap/retrack_opening.py\", line 282, in count_det\n    rr, _ = load_csv(path)\n            ^^^^^^^^^^^^^^\n  File \"/home/hatch/workspace/body-mocap/retrack_opening.py\", line 43, in load_csv\n    with open(path, newline=\"\") as f:\n         ^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/video-mocap/video331/v331_hands.csv'\n", "lockon_after_retrack": {"video": "331", "window": 30, "channels": {"pose": {"opening_detected": 30, "clip_detected": 321, "frames": 321, "expected_opening": 30.0, "drop_frames": 0.0, "verdict": "PASS"}, "face": {"opening_detected": 30, "clip_detected": 321, "frames": 321, "expected_opening": 30.0, "drop_frames": 0.0, "verdict": "PASS"}}, "flagged": false, "action": "none"}, "retracked": false, "body_regions": "ran --overlay", "frames": 321, "status": "ERROR", "error": "NameError(\"name 'summarize' is not defined\")"}
+rank 8 video341: already in index entries, skip
+rank 9 video29: already in index entries, skip
+[av1 @ 0x2081b200] Your platform doesn't support hardware accelerated AV1 decoding.
+[av1 @ 0x2081b200] Failed to get pixel format.
+[av1 @ 0x2081b200] Get current frame error

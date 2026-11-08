@@ -1,1 +1,147 @@
-{"body_params_medians_px":{"calf_width_mask_px":494.0,"chest_width_mask_px":355.0,"hip_width_mask_px":563.0,"shoulder_width_mask_px":253.0,"thigh_gap_px_pose_driven_only":112.0,"thigh_width_mask_px":542.5,"waist_width_mask_px":420.5},"caption":"Strong Fit Curvy — hip/groin/back/pelvis mobility and strength coaching post (summarised; no separate caption returned)","content":"Single woman in a gym kneeling on a mat, hip-mobility/kneeling stretch: hips back toward heels, arms extended forward, head down or glancing to the side. Lead subject only.","duration_s":15.068,"face_note":"Face 0/452: subject small in a wide gym shot, face turned away/down; nothing filled in. No tongue column in tracker output.","file":"v169.mp4","fps":30,"frames":452,"h264_copy":"v169-h264.mp4","lesson":"Kneeling hip-mobility stretch reference; NOT a walk/dance/face/poke reference; no poke/contact appears.","owner":"Tahilah Carroll Carroll","reel":"https://www.facebook.com/reel/1756870512278251","sha256":"279b4c6268307c339666424e7edbc93dcc98cd50b028b1f4fbd12c6269de11","share":"https://www.facebook.com/share/r/1CFAHgsMgr/","size_bytes":2758362,"status":"TRACKED","thigh_gap_note":"112 px median on 266 mask rows is pose-driven (knees spread in kneeling stretch), NOT a standing anatomical thigh gap.","track_counts":{"blendshapes":0,"body_params_rows":452,"eyes_lips":0,"face_mesh":0,"hands_frames":182,"pose":452},"video":169}
+{
+ "body_params_medians_px": {
+  "calf_width_mask_px": 494.0,
+  "chest_width_mask_px": 355.0,
+  "hip_width_mask_px": 563.0,
+  "shoulder_width_mask_px": 253.0,
+  "thigh_gap_px_pose_driven_only": 112.0,
+  "thigh_width_mask_px": 542.5,
+  "waist_width_mask_px": 420.5
+ },
+ "caption": "Strong Fit Curvy \u2014 hip/groin/back/pelvis mobility and strength coaching post (summarised; no separate caption returned)",
+ "content": "Single woman in a gym kneeling on a mat, hip-mobility/kneeling stretch: hips back toward heels, arms extended forward, head down or glancing to the side. Lead subject only.",
+ "duration_s": 15.068,
+ "face_note": "Face 0/452: subject small in a wide gym shot, face turned away/down; nothing filled in. No tongue column in tracker output.",
+ "file": "v169.mp4",
+ "fps": 30,
+ "frames": 452,
+ "h264_copy": "v169-h264.mp4",
+ "lesson": "Kneeling hip-mobility stretch reference; NOT a walk/dance/face/poke reference; no poke/contact appears.",
+ "owner": "Tahilah Carroll Carroll",
+ "reel": "https://www.facebook.com/reel/1756870512278251",
+ "sha256": "279b4c6268307c339666424e7edbc93dcc98cd50b028b1f4fbd12c6269de11",
+ "share": "https://www.facebook.com/share/r/1CFAHgsMgr/",
+ "size_bytes": 2758362,
+ "status": "TRACKED",
+ "thigh_gap_note": "112 px median on 266 mask rows is pose-driven (knees spread in kneeling stretch), NOT a standing anatomical thigh gap.",
+ "track_counts": {
+  "blendshapes": 0,
+  "body_params_rows": 452,
+  "eyes_lips": 0,
+  "face_mesh": 0,
+  "hands_frames": 182,
+  "pose": 452
+ },
+ "video": 169,
+ "body_regions": {
+  "video": "169",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 452,
+  "segments": {
+   "0": {
+    "n_frames": 452,
+    "breast_L_cy": {
+     "n_visible": 452,
+     "amp_norm": 0.0013,
+     "freq_hz": 2.4557522123893807,
+     "bursts": [],
+     "peak_disp_frame": 278,
+     "peak_disp_norm": 0.009,
+     "coverage": 1.0,
+     "mean_norm": 0.6488
+    },
+    "breast_R_cy": {
+     "n_visible": 452,
+     "amp_norm": 0.0018,
+     "freq_hz": 0.5973451327433629,
+     "bursts": [],
+     "peak_disp_frame": 278,
+     "peak_disp_norm": 0.0112,
+     "coverage": 1.0,
+     "mean_norm": 0.6477
+    },
+    "breast_L_cx": {
+     "n_visible": 452,
+     "amp_norm": 0.0059,
+     "freq_hz": 0.6637168141592921,
+     "bursts": [],
+     "peak_disp_frame": 276,
+     "peak_disp_norm": 0.0349,
+     "coverage": 1.0,
+     "mean_norm": 0.4141
+    },
+    "breast_R_cx": {
+     "n_visible": 452,
+     "amp_norm": 0.0087,
+     "freq_hz": 0.6637168141592921,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.046,
+     "coverage": 1.0,
+     "mean_norm": 0.5875
+    },
+    "hip_L_cy": {
+     "n_visible": 452,
+     "amp_norm": 0.0018,
+     "freq_hz": 0.5973451327433629,
+     "bursts": [],
+     "peak_disp_frame": 85,
+     "peak_disp_norm": 0.011,
+     "coverage": 1.0,
+     "mean_norm": 0.7012
+    },
+    "hip_R_cy": {
+     "n_visible": 435,
+     "amp_norm": 0.0022,
+     "freq_hz": 3.658536585365854,
+     "bursts": [],
+     "peak_disp_frame": 205,
+     "peak_disp_norm": 0.011,
+     "coverage": 0.962,
+     "mean_norm": 0.7017
+    },
+    "mons_cy": {
+     "n_visible": 422,
+     "amp_norm": 0.0032,
+     "freq_hz": 2.5806451612903225,
+     "bursts": [],
+     "peak_disp_frame": 109,
+     "peak_disp_norm": 0.0107,
+     "coverage": 0.934,
+     "mean_norm": 0.708
+    },
+    "hip_cy": {
+     "n_visible": 452,
+     "amp_norm": 0.0019,
+     "freq_hz": 0.5973451327433629,
+     "bursts": [],
+     "peak_disp_frame": 100,
+     "peak_disp_norm": 0.0112,
+     "coverage": 1.0,
+     "mean_norm": 0.702
+    },
+    "chest_cy": {
+     "n_visible": 452,
+     "amp_norm": 0.0014,
+     "freq_hz": 2.4557522123893807,
+     "bursts": [],
+     "peak_disp_frame": 278,
+     "peak_disp_norm": 0.0102,
+     "coverage": 1.0,
+     "mean_norm": 0.6482
+    },
+    "hip_cx": {
+     "n_visible": 452,
+     "amp_norm": 0.0065,
+     "freq_hz": 0.6637168141592921,
+     "bursts": [],
+     "peak_disp_frame": 276,
+     "peak_disp_norm": 0.0562,
+     "coverage": 1.0,
+     "mean_norm": 0.652
+    }
+   }
+  }
+ }
+}

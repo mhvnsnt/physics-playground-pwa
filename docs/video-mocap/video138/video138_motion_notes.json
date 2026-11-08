@@ -1,25 +1,136 @@
 {
-  "video": 138,
-  "share_url": "https://www.facebook.com/share/r/1KWJrVpZKU/",
-  "canonical_url": "https://www.facebook.com/reel/1763472528203376",
-  "owner": "IamSugar",
-  "caption": "Stomach Vacuum for Core Control & Strength.",
-  "file": "v138.mp4",
-  "bytes": 5701393,
-  "sha256": "d8f043f203290323ef6278d4882b86913b529911bd0c240d78674d961e855890",
-  "codec": "AV1",
-  "width": 1080,
-  "height": 1920,
-  "fps": 30,
-  "duration_s": 26.112,
+ "video": 138,
+ "share_url": "https://www.facebook.com/share/r/1KWJrVpZKU/",
+ "canonical_url": "https://www.facebook.com/reel/1763472528203376",
+ "owner": "IamSugar",
+ "caption": "Stomach Vacuum for Core Control & Strength.",
+ "file": "v138.mp4",
+ "bytes": 5701393,
+ "sha256": "d8f043f203290323ef6278d4882b86913b529911bd0c240d78674d961e855890",
+ "codec": "AV1",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration_s": 26.112,
+ "frames": 783,
+ "pose_frames": 783,
+ "face_frames": 0,
+ "blendshape_frames": 0,
+ "eyes_lips_frames": 0,
+ "hand_frames": 783,
+ "body_params_frames": 783,
+ "filter": "horizontal-adapted: shoulder+hip visibility >= 0.5, shoulder-hip centre distance >= 0.15; 783/783 pass",
+ "notes": "Single subject, side profile, hands-and-knees core exercise. Pose widths collapse in side profile (shoulder median 0.0385, hip median 0.0037 normalised) and are NOT anatomical widths. Mask row widths are side-view spans, not widths. Thigh/calf/thigh-gap NOT MEASURABLE (right knee visible 0/783). Face 0/783. Buttock separation NOT VISIBLE in side profile. No poke/contact; not a belly-poke reference.",
+ "status": "tracked",
+ "body_regions": {
+  "video": "138",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
   "frames": 783,
-  "pose_frames": 783,
-  "face_frames": 0,
-  "blendshape_frames": 0,
-  "eyes_lips_frames": 0,
-  "hand_frames": 783,
-  "body_params_frames": 783,
-  "filter": "horizontal-adapted: shoulder+hip visibility >= 0.5, shoulder-hip centre distance >= 0.15; 783/783 pass",
-  "notes": "Single subject, side profile, hands-and-knees core exercise. Pose widths collapse in side profile (shoulder median 0.0385, hip median 0.0037 normalised) and are NOT anatomical widths. Mask row widths are side-view spans, not widths. Thigh/calf/thigh-gap NOT MEASURABLE (right knee visible 0/783). Face 0/783. Buttock separation NOT VISIBLE in side profile. No poke/contact; not a belly-poke reference.",
-  "status": "tracked"
+  "segments": {
+   "0": {
+    "n_frames": 783,
+    "breast_L_cy": {
+     "n_visible": 783,
+     "amp_norm": 0.0002,
+     "freq_hz": 1.7241379310344829,
+     "bursts": [],
+     "peak_disp_frame": 189,
+     "peak_disp_norm": 0.001,
+     "coverage": 1.0,
+     "mean_norm": 0.5088
+    },
+    "breast_R_cy": {
+     "n_visible": 783,
+     "amp_norm": 0.0002,
+     "freq_hz": 1.7241379310344829,
+     "bursts": [],
+     "peak_disp_frame": 189,
+     "peak_disp_norm": 0.001,
+     "coverage": 1.0,
+     "mean_norm": 0.5084
+    },
+    "breast_L_cx": {
+     "n_visible": 783,
+     "amp_norm": 0.0006,
+     "freq_hz": 3.1034482758620694,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.003,
+     "coverage": 1.0,
+     "mean_norm": 0.2826
+    },
+    "breast_R_cx": {
+     "n_visible": 783,
+     "amp_norm": 0.0006,
+     "freq_hz": 3.1034482758620694,
+     "bursts": [],
+     "peak_disp_frame": 2,
+     "peak_disp_norm": 0.0037,
+     "coverage": 1.0,
+     "mean_norm": 0.5718
+    },
+    "hip_L_cy": {
+     "n_visible": 783,
+     "amp_norm": 0.0003,
+     "freq_hz": 1.9157088122605366,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0033,
+     "coverage": 1.0,
+     "mean_norm": 0.5236
+    },
+    "hip_R_cy": {
+     "n_visible": 783,
+     "amp_norm": 0.0002,
+     "freq_hz": 1.7241379310344829,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0033,
+     "coverage": 1.0,
+     "mean_norm": 0.5234
+    },
+    "mons_cy": {
+     "n_visible": 783,
+     "amp_norm": 0.0002,
+     "freq_hz": 1.7624521072796937,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0028,
+     "coverage": 1.0,
+     "mean_norm": 0.5391
+    },
+    "hip_cy": {
+     "n_visible": 783,
+     "amp_norm": 0.0002,
+     "freq_hz": 2.10727969348659,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0031,
+     "coverage": 1.0,
+     "mean_norm": 0.5241
+    },
+    "chest_cy": {
+     "n_visible": 783,
+     "amp_norm": 0.0002,
+     "freq_hz": 1.7241379310344829,
+     "bursts": [],
+     "peak_disp_frame": 189,
+     "peak_disp_norm": 0.0011,
+     "coverage": 1.0,
+     "mean_norm": 0.5086
+    },
+    "hip_cx": {
+     "n_visible": 783,
+     "amp_norm": 0.0002,
+     "freq_hz": 2.145593869731801,
+     "bursts": [],
+     "peak_disp_frame": 3,
+     "peak_disp_norm": 0.0011,
+     "coverage": 1.0,
+     "mean_norm": 0.6099
+    }
+   }
+  }
+ }
 }

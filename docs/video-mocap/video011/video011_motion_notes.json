@@ -56,5 +56,36 @@
   "No poke/press/contact appears \u2014 teaches no dent or press timing.",
   "Pose widths are 2D projection spans in a bent-over posture, NOT anatomical widths."
  ],
- "recovery": "yt-dlp failed first (see RECOVERED.md); recovered 2026-11-04 via FDown browser public link box, no login, no private-video tool. No re-download by this job; source file verified by byte size before copying."
+ "recovery": "yt-dlp failed first (see RECOVERED.md); recovered 2026-11-04 via FDown browser public link box, no login, no private-video tool. No re-download by this job; source file verified by byte size before copying.",
+ "body_regions": {
+  "video": "011",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 275,
+  "segments": {
+   "0": {
+    "n_frames": 275,
+    "hip_cy": {
+     "n_visible": 275,
+     "amp_norm": 0.007,
+     "freq_hz": 2.4000000000000004,
+     "bursts": [],
+     "peak_disp_frame": 98,
+     "peak_disp_norm": 0.0367,
+     "coverage": 1.0,
+     "mean_norm": 0.5026
+    },
+    "hip_cx": {
+     "n_visible": 275,
+     "amp_norm": 0.0113,
+     "freq_hz": 2.4000000000000004,
+     "bursts": [],
+     "peak_disp_frame": 98,
+     "peak_disp_norm": 0.0511,
+     "coverage": 1.0,
+     "mean_norm": 0.4318
+    }
+   }
+  }
+ }
 }

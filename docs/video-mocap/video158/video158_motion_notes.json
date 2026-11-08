@@ -1,1 +1,88 @@
-{"body_parameters":"NOT MEASURABLE - tilted head-and-shoulders close-up only; no cm, no hip/waist/thigh values quoted","canonical_url":"https://www.facebook.com/reel/1622075515956941/","caption":null,"download":{"codec":"av1","duration_s":9.963,"file":"v158.mp4","fps":30,"frames":298,"h264_copy":"v158-h264.mp4","h264_size_bytes":4310780,"height":2048,"sha256":"28b5879c9bd4ff478681bac31aab54c2542e945a831569199b915043f18902c5","size_bytes":3838561,"width":1152},"face_medians":{"blend_jawOpen":0.5097,"blend_mouthPucker":0.0199,"blend_mouthSmileLeft":0.8639,"blend_mouthSmileRight":0.9106,"eye_open_l":0.1024,"eye_open_r":0.1341,"jaw_open_norm":0.123,"mouth_open_ratio":0.3785,"mouth_width_norm":0.3517},"fdown_needed":false,"framing":"tilted head-and-shoulders close-up, single subject, tongue out, mouth open with tongue curled, then pout/kiss; hand/fingers at top-right edge touching hair","lesson_plain":"Close-up face-expression reference: tongue-out, open-mouth tongue-curl, and pout/kiss shapes with head tilt and eyes on camera. Face/eyes/mouth only - not a body, walk, dance, or physics reference, not a tongue track, and not a poke/contact reference.","owner":"cristongue22","share_url":"https://www.facebook.com/share/r/1CF6ZoGFTU/","status":"TRACKED","tongue_note":"Tongue VISIBLE in frame checks but NOT TRACKED - no tongue column in blendshape CSV","tracks":{"body_params":"298 rows, seg 298/298; hip/waist/chest/thigh/calf NOT MEASURABLE","eyes_lips":"298/298","face_blendshapes_52":"298/298, no tongue column","face_mesh_478":"298/298","hands_2x21":"0/298 (tracker miss: fingers at top-right edge visible in frame checks)","pose_33":"275/298 flagged, but hips/knees 0/298 visible >=0.5 and extrapolated outside frame - NOT usable below shoulders"},"video":158,"warnings":["Pose landmarks below shoulders are extrapolated outside the frame and must not be quoted.","Tongue motion is visible in video but absent from all CSVs.","No retarget claimed. No cm. No ARKit/Rokoko. Nothing pushed."]}
+{
+ "body_parameters": "NOT MEASURABLE - tilted head-and-shoulders close-up only; no cm, no hip/waist/thigh values quoted",
+ "canonical_url": "https://www.facebook.com/reel/1622075515956941/",
+ "caption": null,
+ "download": {
+  "codec": "av1",
+  "duration_s": 9.963,
+  "file": "v158.mp4",
+  "fps": 30,
+  "frames": 298,
+  "h264_copy": "v158-h264.mp4",
+  "h264_size_bytes": 4310780,
+  "height": 2048,
+  "sha256": "28b5879c9bd4ff478681bac31aab54c2542e945a831569199b915043f18902c5",
+  "size_bytes": 3838561,
+  "width": 1152
+ },
+ "face_medians": {
+  "blend_jawOpen": 0.5097,
+  "blend_mouthPucker": 0.0199,
+  "blend_mouthSmileLeft": 0.8639,
+  "blend_mouthSmileRight": 0.9106,
+  "eye_open_l": 0.1024,
+  "eye_open_r": 0.1341,
+  "jaw_open_norm": 0.123,
+  "mouth_open_ratio": 0.3785,
+  "mouth_width_norm": 0.3517
+ },
+ "fdown_needed": false,
+ "framing": "tilted head-and-shoulders close-up, single subject, tongue out, mouth open with tongue curled, then pout/kiss; hand/fingers at top-right edge touching hair",
+ "lesson_plain": "Close-up face-expression reference: tongue-out, open-mouth tongue-curl, and pout/kiss shapes with head tilt and eyes on camera. Face/eyes/mouth only - not a body, walk, dance, or physics reference, not a tongue track, and not a poke/contact reference.",
+ "owner": "cristongue22",
+ "share_url": "https://www.facebook.com/share/r/1CF6ZoGFTU/",
+ "status": "TRACKED",
+ "tongue_note": "Tongue VISIBLE in frame checks but NOT TRACKED - no tongue column in blendshape CSV",
+ "tracks": {
+  "body_params": "298 rows, seg 298/298; hip/waist/chest/thigh/calf NOT MEASURABLE",
+  "eyes_lips": "298/298",
+  "face_blendshapes_52": "298/298, no tongue column",
+  "face_mesh_478": "298/298",
+  "hands_2x21": "0/298 (tracker miss: fingers at top-right edge visible in frame checks)",
+  "pose_33": "275/298 flagged, but hips/knees 0/298 visible >=0.5 and extrapolated outside frame - NOT usable below shoulders"
+ },
+ "video": 158,
+ "warnings": [
+  "Pose landmarks below shoulders are extrapolated outside the frame and must not be quoted.",
+  "Tongue motion is visible in video but absent from all CSVs.",
+  "No retarget claimed. No cm. No ARKit/Rokoko. Nothing pushed."
+ ],
+ "body_regions": {
+  "video": "158",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 298,
+  "segments": {
+   "0": {
+    "n_frames": 298,
+    "hip_cy": {
+     "n_visible": 298,
+     "amp_norm": 0.0143,
+     "freq_hz": 1.9127516778523488,
+     "bursts": [
+      {
+       "start_frame": 103,
+       "peak_frame": 104,
+       "amp_norm": 0.0436,
+       "len_frames": 9
+      }
+     ],
+     "peak_disp_frame": 25,
+     "peak_disp_norm": 0.0437,
+     "coverage": 1.0,
+     "mean_norm": 1.7992
+    },
+    "hip_cx": {
+     "n_visible": 298,
+     "amp_norm": 0.0466,
+     "freq_hz": 1.5100671140939597,
+     "bursts": [],
+     "peak_disp_frame": 23,
+     "peak_disp_norm": 0.2221,
+     "coverage": 1.0,
+     "mean_norm": 0.274
+    }
+   }
+  }
+ }
+}

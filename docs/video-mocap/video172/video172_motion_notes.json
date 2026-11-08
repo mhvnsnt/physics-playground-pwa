@@ -1,35 +1,146 @@
 {
-  "video": 172,
-  "share": "https://www.facebook.com/share/r/1MqbiP4cbd/",
-  "canonical": "https://www.facebook.com/reel/986196760739060/",
-  "file": "v172.mp4",
-  "bytes": 2303579,
-  "sha256": "e7ad2abead2d61358b80128ef1771b5459d6dc0fde540cc377d575f9e64bea74",
-  "duration_s": 17.633,
-  "fps": 30,
+ "video": 172,
+ "share": "https://www.facebook.com/share/r/1MqbiP4cbd/",
+ "canonical": "https://www.facebook.com/reel/986196760739060/",
+ "file": "v172.mp4",
+ "bytes": 2303579,
+ "sha256": "e7ad2abead2d61358b80128ef1771b5459d6dc0fde540cc377d575f9e64bea74",
+ "duration_s": 17.633,
+ "fps": 30,
+ "frames": 529,
+ "codec": "H.264",
+ "size_px": [
+  720,
+  1280
+ ],
+ "recovery": "FDown.vn public link box, 720P HD direct; yt-dlp failed 'Cannot parse data' on all forms",
+ "content": "single woman, mirror selfie indoors, tilted camera, close-crop torso/thigh posing; two spliced segments (grey sleeveless top early, blue short-sleeve top from ~frame 264)",
+ "tracks": {
+  "pose_33": "278/529",
+  "face_mesh_478": "53/529",
+  "face_blendshapes_52": "53/529",
+  "eyes_lips": "53/529",
+  "hands_2x21": "149/529",
+  "body_params": "529 rows"
+ },
+ "face_notes": "thin partial layer, frames 440-491 + 500 only; jaw essentially closed; no tongue column in tracker output",
+ "body_notes": "pixel/normalised units only, NOT cm; torso_lean median 131.8deg is camera-tilt artefact; mask widths frame-filling (max 719px); thigh gap NOT MEASURABLE; calf NOT MEASURABLE; buttocks NOT VISIBLE rear-view; jiggle NOT MEASURED",
+ "lesson": "close-crop mirror-selfie posing reference only; NOT walk/dance/stretch/face/hand/poke; split at outfit change before any clipping",
+ "limits": [
+  "no retarget claimed",
+  "no cm measurements",
+  "no ARKit/Rokoko claims",
+  "nothing pushed"
+ ],
+ "body_regions": {
+  "video": "172",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
   "frames": 529,
-  "codec": "H.264",
-  "size_px": [
-    720,
-    1280
-  ],
-  "recovery": "FDown.vn public link box, 720P HD direct; yt-dlp failed 'Cannot parse data' on all forms",
-  "content": "single woman, mirror selfie indoors, tilted camera, close-crop torso/thigh posing; two spliced segments (grey sleeveless top early, blue short-sleeve top from ~frame 264)",
-  "tracks": {
-    "pose_33": "278/529",
-    "face_mesh_478": "53/529",
-    "face_blendshapes_52": "53/529",
-    "eyes_lips": "53/529",
-    "hands_2x21": "149/529",
-    "body_params": "529 rows"
-  },
-  "face_notes": "thin partial layer, frames 440-491 + 500 only; jaw essentially closed; no tongue column in tracker output",
-  "body_notes": "pixel/normalised units only, NOT cm; torso_lean median 131.8deg is camera-tilt artefact; mask widths frame-filling (max 719px); thigh gap NOT MEASURABLE; calf NOT MEASURABLE; buttocks NOT VISIBLE rear-view; jiggle NOT MEASURED",
-  "lesson": "close-crop mirror-selfie posing reference only; NOT walk/dance/stretch/face/hand/poke; split at outfit change before any clipping",
-  "limits": [
-    "no retarget claimed",
-    "no cm measurements",
-    "no ARKit/Rokoko claims",
-    "nothing pushed"
-  ]
+  "segments": {
+   "0": {
+    "n_frames": 529,
+    "breast_L_cy": {
+     "n_visible": 265,
+     "amp_norm": 0.0018,
+     "freq_hz": 0.8982035928143712,
+     "bursts": [],
+     "peak_disp_frame": 456,
+     "peak_disp_norm": 0.0077,
+     "coverage": 0.501,
+     "mean_norm": 0.3699
+    },
+    "breast_R_cy": {
+     "n_visible": 265,
+     "amp_norm": 0.002,
+     "freq_hz": 0.8982035928143712,
+     "bursts": [],
+     "peak_disp_frame": 457,
+     "peak_disp_norm": 0.0079,
+     "coverage": 0.501,
+     "mean_norm": 0.3731
+    },
+    "breast_L_cx": {
+     "n_visible": 265,
+     "amp_norm": 0.0165,
+     "freq_hz": 2.5149700598802394,
+     "bursts": [],
+     "peak_disp_frame": 434,
+     "peak_disp_norm": 0.0613,
+     "coverage": 0.501,
+     "mean_norm": 0.354
+    },
+    "breast_R_cx": {
+     "n_visible": 265,
+     "amp_norm": 0.0096,
+     "freq_hz": 1.2574850299401197,
+     "bursts": [],
+     "peak_disp_frame": 367,
+     "peak_disp_norm": 0.0569,
+     "coverage": 0.501,
+     "mean_norm": 0.7892
+    },
+    "hip_L_cy": {
+     "n_visible": 265,
+     "amp_norm": 0.0043,
+     "freq_hz": 1.2574850299401197,
+     "bursts": [],
+     "peak_disp_frame": 409,
+     "peak_disp_norm": 0.0163,
+     "coverage": 0.501,
+     "mean_norm": 0.5575
+    },
+    "hip_R_cy": {
+     "n_visible": 265,
+     "amp_norm": 0.0046,
+     "freq_hz": 1.2574850299401197,
+     "bursts": [],
+     "peak_disp_frame": 409,
+     "peak_disp_norm": 0.0181,
+     "coverage": 0.501,
+     "mean_norm": 0.5586
+    },
+    "mons_cy": {
+     "n_visible": 265,
+     "amp_norm": 0.0049,
+     "freq_hz": 1.2574850299401197,
+     "bursts": [],
+     "peak_disp_frame": 409,
+     "peak_disp_norm": 0.0192,
+     "coverage": 0.501,
+     "mean_norm": 0.5939
+    },
+    "hip_cy": {
+     "n_visible": 280,
+     "amp_norm": 0.0044,
+     "freq_hz": 1.2574850299401197,
+     "bursts": [],
+     "peak_disp_frame": 409,
+     "peak_disp_norm": 0.0166,
+     "coverage": 0.529,
+     "mean_norm": 0.539
+    },
+    "chest_cy": {
+     "n_visible": 265,
+     "amp_norm": 0.0018,
+     "freq_hz": 0.8982035928143712,
+     "bursts": [],
+     "peak_disp_frame": 456,
+     "peak_disp_norm": 0.0074,
+     "coverage": 0.501,
+     "mean_norm": 0.3715
+    },
+    "hip_cx": {
+     "n_visible": 280,
+     "amp_norm": 0.0041,
+     "freq_hz": 1.437125748502994,
+     "bursts": [],
+     "peak_disp_frame": 362,
+     "peak_disp_norm": 0.0256,
+     "coverage": 0.529,
+     "mean_norm": 0.4317
+    }
+   }
+  }
+ }
 }

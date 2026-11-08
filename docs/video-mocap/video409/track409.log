@@ -1,0 +1,49 @@
+frame 60 pose=True face=True hands=0
+frame 120 pose=True face=True hands=0
+frame 180 pose=True face=False hands=0
+frame 240 pose=True face=False hands=0
+frame 300 pose=True face=False hands=0
+frame 360 pose=True face=True hands=1
+frame 420 pose=True face=True hands=1
+frame 480 pose=True face=True hands=0
+frame 540 pose=True face=True hands=1
+frame 600 pose=True face=True hands=0
+frame 660 pose=True face=False hands=1
+frame 720 pose=True face=True hands=1
+frame 780 pose=True face=True hands=0
+frame 840 pose=True face=False hands=0
+frame 900 pose=True face=False hands=0
+frame 960 pose=True face=True hands=0
+frame 1020 pose=True face=False hands=0
+frame 1080 pose=True face=False hands=1
+frame 1140 pose=True face=True hands=0
+frame 1200 pose=True face=True hands=0
+frame 1260 pose=True face=True hands=0
+frame 1320 pose=True face=True hands=0
+frame 1380 pose=True face=True hands=0
+frame 1440 pose=True face=True hands=0
+frame 1500 pose=True face=True hands=0
+frame 1560 pose=True face=True hands=0
+frame 1620 pose=True face=True hands=0
+frame 1680 pose=True face=True hands=0
+frame 1740 pose=True face=True hands=0
+frame 1800 pose=True face=True hands=0
+vpose.csv 1802 rows
+vface_mesh.csv 1802 rows
+vface_blendshapes.csv 1802 rows
+veyes_lips.csv 1802 rows
+vhands.csv 1802 rows
+vbody_params.csv 1802 rows
+{"frames": 1802, "fps": 30.0, "pose_det": 1679, "face_det": 1304, "hand_frames": 353}
+
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793861757.932155    3094 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793861758.837123    3094 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793861758.940439    3101 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1793861759.044673    3103 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793861759.262455    3103 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793861759.536616    3108 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793861759.574050    3108 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793861759.672152    3112 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793861760.747822    3094 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.

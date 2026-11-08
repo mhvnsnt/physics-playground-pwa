@@ -1,0 +1,129 @@
+{
+ "blender_gameplay_lesson": "Negative lesson: an extreme masked close-up yields NO usable face track and NO body track \u2014 cannot feed an expression retarget or body reference. Visual reference only for eye/lip motion that would have to be hand-authored. NOT a body/walk/dance/face/poke reference. No poke/press/dent \u2014 do not use for belly-poke parameters.",
+ "body_params": {
+  "buttocks": "NOT VISIBLE",
+  "jiggle": "NOT MEASURED",
+  "note": "No body in frame; mask rows are a face-crop span.",
+  "thigh_gap": "NOT MEASURABLE"
+ },
+ "content": "Single woman, EXTREME face close-up filling the frame, pink chin/jaw mask covering the lower face: visible eye opens/closes, lips move slightly (talking/lip-sync or breathing). Only part of the face is ever in frame. No body in frame.",
+ "download_route": "pinned yt-dlp route by the 9-link batch job (file already on disk); resume job ran the existing tracker only, no re-download",
+ "face_medians_detected_frames": null,
+ "face_note": "Face 0/334 \u2014 REAL result, not a tracker failure: partial-face extreme crop + chin/jaw mask means the landmarker finds no complete face on any frame (same pattern as video 150). Face CSVs written with empty values, nothing filled in.",
+ "file": {
+  "bytes": 2126079,
+  "codec": "AV1",
+  "duration_s": 11.133,
+  "fps": 30,
+  "frames": 334,
+  "height": 1920,
+  "mp4": "v214.mp4",
+  "sha256": "675c71fab31110dd28b65018588eedc95ab1187b22c8d088c4645c46d3d7e0fd",
+  "width": 1080,
+  "working_copy": "v214-h264.mp4 (H.264, 1080x1920, 4010168 B, tracking source)"
+ },
+ "limits": [
+  "Tracking CSVs are not playable clips; no retarget claimed.",
+  "Face CSVs carry no detections at all \u2014 no face numbers quoted.",
+  "No cm measurements.",
+  "No ARKit/Rokoko claims.",
+  "No tongue column invented.",
+  "Nothing pushed."
+ ],
+ "segments": [
+  {
+   "frames": "0-333",
+   "label": "FEMALE single-subject, extreme close-up with chin/jaw mask, eye open/close + lip movement visible but NOT tracked"
+  }
+ ],
+ "share": "https://www.facebook.com/share/r/1d8A2mf3z1/",
+ "tracks": {
+  "eyes_lips": "0/334 (no face found)",
+  "face_blendshapes": "0/334 (no face found; no tongue column)",
+  "face_mesh": "0/334 (no face found)",
+  "hands": "0/334 (out of frame, real result)",
+  "pose": "332/334 (head/shoulders only in frame \u2014 NOT a usable body track)",
+  "silhouette_body_params": "334 rows (face-crop span only)"
+ },
+ "body_regions": {
+  "video": "214",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 334,
+  "segments": {
+   "0": {
+    "n_frames": 334,
+    "breast_L_cy": {
+     "n_visible": 332,
+     "amp_norm": 0.009,
+     "freq_hz": 1.813953488372093,
+     "bursts": [],
+     "peak_disp_frame": 292,
+     "peak_disp_norm": 0.0305,
+     "coverage": 0.994,
+     "mean_norm": 0.9295
+    },
+    "breast_R_cy": {
+     "n_visible": 332,
+     "amp_norm": 0.0089,
+     "freq_hz": 1.813953488372093,
+     "bursts": [],
+     "peak_disp_frame": 292,
+     "peak_disp_norm": 0.0302,
+     "coverage": 0.994,
+     "mean_norm": 0.9303
+    },
+    "breast_L_cx": {
+     "n_visible": 332,
+     "amp_norm": 0.0261,
+     "freq_hz": 2.0930232558139537,
+     "bursts": [],
+     "peak_disp_frame": 330,
+     "peak_disp_norm": 0.0939,
+     "coverage": 0.994,
+     "mean_norm": 0.1454
+    },
+    "breast_R_cx": {
+     "n_visible": 332,
+     "amp_norm": 0.0265,
+     "freq_hz": 2.0930232558139537,
+     "bursts": [],
+     "peak_disp_frame": 330,
+     "peak_disp_norm": 0.0961,
+     "coverage": 0.994,
+     "mean_norm": 0.6465
+    },
+    "hip_cy": {
+     "n_visible": 332,
+     "amp_norm": 0.0307,
+     "freq_hz": 1.813953488372093,
+     "bursts": [],
+     "peak_disp_frame": 292,
+     "peak_disp_norm": 0.1033,
+     "coverage": 0.994,
+     "mean_norm": 1.441
+    },
+    "chest_cy": {
+     "n_visible": 332,
+     "amp_norm": 0.0089,
+     "freq_hz": 1.813953488372093,
+     "bursts": [],
+     "peak_disp_frame": 292,
+     "peak_disp_norm": 0.0303,
+     "coverage": 0.994,
+     "mean_norm": 0.9299
+    },
+    "hip_cx": {
+     "n_visible": 332,
+     "amp_norm": 0.0605,
+     "freq_hz": 2.0930232558139537,
+     "bursts": [],
+     "peak_disp_frame": 330,
+     "peak_disp_norm": 0.253,
+     "coverage": 0.994,
+     "mean_norm": 0.2373
+    }
+   }
+  }
+ }
+}

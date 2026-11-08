@@ -1,0 +1,174 @@
+{
+ "video": 369,
+ "share_url": "https://www.facebook.com/share/r/1DtpbERPqZ/",
+ "canonical_url": "https://www.facebook.com/reel/1983113892608936/",
+ "download": {
+  "file": "v369.mp4",
+  "sha256": "45e45432536796b3f7b2f8f20e52e71835cd6e8768d9fefd5d3845b4752c7732",
+  "codec": "h264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "duration_s": 6.133,
+  "nominal_frames": 184
+ },
+ "track_counts": {
+  "frames": 184,
+  "pose": 184,
+  "face_mesh": 0,
+  "blendshapes": 0,
+  "eyes_lips": 0,
+  "hands": 0,
+  "hands_one": 0,
+  "hands_two": 0,
+  "body_rows": 184,
+  "seg_detected": 184
+ },
+ "blendshape_maxima": {},
+ "jiggle_proxy": {
+  "hip_width_mask_norm": {
+   "n": 184,
+   "median": 0.5361,
+   "iqr": 0.1861,
+   "std": 0.0984,
+   "iqr_pct_of_median": 34.71
+  },
+  "shoulder_width_mask_norm": {
+   "n": 184,
+   "median": 0.4431,
+   "iqr": 0.0222,
+   "std": 0.0158,
+   "iqr_pct_of_median": 5.01
+  },
+  "waist_width_mask_norm": {
+   "n": 184,
+   "median": 0.2875,
+   "iqr": 0.0375,
+   "std": 0.0631,
+   "iqr_pct_of_median": 13.04
+  },
+  "chest_width_mask_norm": {
+   "n": 184,
+   "median": 0.2306,
+   "iqr": 0.0417,
+   "std": 0.0292,
+   "iqr_pct_of_median": 18.08
+  }
+ },
+ "scene_cuts_frames": [],
+ "segments": "0-183: one continuous take, no scene cuts. Body pose only; no face or hand numbers are quoted.",
+ "tongue": "No tongue column in tracker output. Any visible tongue is reference only, never tracked.",
+ "status": "TRACKED",
+ "motion_label": "FEMALE single-subject, back-to-camera squat hold indoors, on-screen text about training 30 minutes 3-5x a week. Face NOT VISIBLE, hands NOT DETECTED.",
+ "body_regions": {
+  "video": "369",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 184,
+  "segments": {
+   "0": {
+    "n_frames": 184,
+    "breast_L_cy": {
+     "n_visible": 184,
+     "amp_norm": 0.0067,
+     "freq_hz": 1.4673913043478262,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0404,
+     "coverage": 1.0,
+     "mean_norm": 0.5986
+    },
+    "breast_R_cy": {
+     "n_visible": 184,
+     "amp_norm": 0.0073,
+     "freq_hz": 1.4673913043478262,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0441,
+     "coverage": 1.0,
+     "mean_norm": 0.6008
+    },
+    "breast_L_cx": {
+     "n_visible": 184,
+     "amp_norm": 0.007,
+     "freq_hz": 0.6521739130434783,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0311,
+     "coverage": 1.0,
+     "mean_norm": 0.3782
+    },
+    "breast_R_cx": {
+     "n_visible": 184,
+     "amp_norm": 0.0088,
+     "freq_hz": 0.6521739130434783,
+     "bursts": [],
+     "peak_disp_frame": 178,
+     "peak_disp_norm": 0.0363,
+     "coverage": 1.0,
+     "mean_norm": 0.5062
+    },
+    "hip_L_cy": {
+     "n_visible": 184,
+     "amp_norm": 0.0081,
+     "freq_hz": 1.4673913043478262,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0657,
+     "coverage": 1.0,
+     "mean_norm": 0.7204
+    },
+    "hip_R_cy": {
+     "n_visible": 184,
+     "amp_norm": 0.0079,
+     "freq_hz": 1.4673913043478262,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0647,
+     "coverage": 1.0,
+     "mean_norm": 0.7208
+    },
+    "mons_cy": {
+     "n_visible": 100,
+     "amp_norm": 0.0061,
+     "freq_hz": 1.2244897959183674,
+     "bursts": [],
+     "peak_disp_frame": 146,
+     "peak_disp_norm": 0.0172,
+     "coverage": 0.543,
+     "mean_norm": 0.7226
+    },
+    "hip_cy": {
+     "n_visible": 184,
+     "amp_norm": 0.008,
+     "freq_hz": 1.4673913043478262,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0661,
+     "coverage": 1.0,
+     "mean_norm": 0.7212
+    },
+    "chest_cy": {
+     "n_visible": 184,
+     "amp_norm": 0.0069,
+     "freq_hz": 1.4673913043478262,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0423,
+     "coverage": 1.0,
+     "mean_norm": 0.5997
+    },
+    "hip_cx": {
+     "n_visible": 184,
+     "amp_norm": 0.0071,
+     "freq_hz": 0.6521739130434783,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0385,
+     "coverage": 1.0,
+     "mean_norm": 0.4231
+    }
+   }
+  }
+ }
+}

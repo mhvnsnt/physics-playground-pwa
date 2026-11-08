@@ -1,64 +1,75 @@
 {
-  "video": 120,
-  "share_url": "https://www.facebook.com/share/r/1F1NCvnYxm/",
-  "canonical_url": "https://www.facebook.com/reel/28754778424150337",
-  "owner": "unknown (FDown thumbnail matched; no caption returned \u2014 not invented)",
-  "caption": "TikTok watermark '@daphaneytheestallion' visible (watermark text only, not confirmed owner)",
-  "bytes": 593479,
-  "sha256": "88064a6081634d4adb64f940c3f47c776e2a2924f8aa3a7da12d204116a090ba",
-  "codec": "H.264",
-  "resolution": "720x1280",
-  "fps": 29.997,
-  "duration_s": 7.034,
-  "frames": 211,
-  "tracks": {
-    "pose": 0,
-    "face_mesh": 0,
-    "blendshapes": 0,
-    "eyes_lips": 0,
-    "hands_frames": 0,
-    "body_params_rows": 211
-  },
-  "body_params_pose_norm_median": {
-    "shoulder_width": null,
-    "hip_width": null,
-    "hip_cx": null,
-    "hip_cy": null,
-    "hip_cx_range": [
-      null,
-      null
-    ],
-    "hip_cy_range": [
-      null,
-      null
-    ]
-  },
-  "body_params_pose_norm_median_upright": {
-    "shoulder_width": null,
-    "hip_width": null,
-    "hip_cx": null,
-    "hip_cy": null
-  },
-  "silhouette_row_width_px_median": {
-    "shoulder": null,
-    "hip": null,
-    "waist": null,
-    "chest": null,
-    "thigh": null,
-    "calf": null
-  },
-  "jiggle_proxies_detrend_sd": {
-    "hip_width_sd": null,
-    "shoulder_width_sd": null,
-    "hip_cy_sd": null
-  },
-  "buttocks": "Visible in rear view with body paint over them; paint pattern, not anatomy \u2014 no anatomical separation measured from 2D video; no 3D depth claimed.",
-  "blender_lessons": [
-    "No pose reference at all \u2014 pose, face, and hands all read 0/211, so this clip teaches no motion timing; do NOT use it for any pose, walk, or poke parameter.",
-    "Tracking-failure note: back view plus pumpkin head covering defeats pose detection entirely in this clip, where the same subject in v119 still read 150/300 pose frames \u2014 head/face visibility matters to the pose tracker here.",
-    "Segmentation still fires (211/211 rows) but with no pose landmarks there are no anchor rows, so every silhouette width is null \u2014 segmentation alone is not a measurement.",
-    "Face layer must come from another source (0 face frames \u2014 head is covered by the pumpkin)."
+ "video": 120,
+ "share_url": "https://www.facebook.com/share/r/1F1NCvnYxm/",
+ "canonical_url": "https://www.facebook.com/reel/28754778424150337",
+ "owner": "unknown (FDown thumbnail matched; no caption returned \u2014 not invented)",
+ "caption": "TikTok watermark '@daphaneytheestallion' visible (watermark text only, not confirmed owner)",
+ "bytes": 593479,
+ "sha256": "88064a6081634d4adb64f940c3f47c776e2a2924f8aa3a7da12d204116a090ba",
+ "codec": "H.264",
+ "resolution": "720x1280",
+ "fps": 29.997,
+ "duration_s": 7.034,
+ "frames": 211,
+ "tracks": {
+  "pose": 0,
+  "face_mesh": 0,
+  "blendshapes": 0,
+  "eyes_lips": 0,
+  "hands_frames": 0,
+  "body_params_rows": 211
+ },
+ "body_params_pose_norm_median": {
+  "shoulder_width": null,
+  "hip_width": null,
+  "hip_cx": null,
+  "hip_cy": null,
+  "hip_cx_range": [
+   null,
+   null
   ],
-  "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
-  "notes": "Thigh gap NOT MEASURABLE (rear view, no pose detections at all \u2014 0 mask thigh-gap rows in 211 frames, so no gap figure is reported). Knee visibility: left knee >=0.5 on 0/211 frames, right knee 0/211. Segmentation frames 211/211. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape."
+  "hip_cy_range": [
+   null,
+   null
+  ]
+ },
+ "body_params_pose_norm_median_upright": {
+  "shoulder_width": null,
+  "hip_width": null,
+  "hip_cx": null,
+  "hip_cy": null
+ },
+ "silhouette_row_width_px_median": {
+  "shoulder": null,
+  "hip": null,
+  "waist": null,
+  "chest": null,
+  "thigh": null,
+  "calf": null
+ },
+ "jiggle_proxies_detrend_sd": {
+  "hip_width_sd": null,
+  "shoulder_width_sd": null,
+  "hip_cy_sd": null
+ },
+ "buttocks": "Visible in rear view with body paint over them; paint pattern, not anatomy \u2014 no anatomical separation measured from 2D video; no 3D depth claimed.",
+ "blender_lessons": [
+  "No pose reference at all \u2014 pose, face, and hands all read 0/211, so this clip teaches no motion timing; do NOT use it for any pose, walk, or poke parameter.",
+  "Tracking-failure note: back view plus pumpkin head covering defeats pose detection entirely in this clip, where the same subject in v119 still read 150/300 pose frames \u2014 head/face visibility matters to the pose tracker here.",
+  "Segmentation still fires (211/211 rows) but with no pose landmarks there are no anchor rows, so every silhouette width is null \u2014 segmentation alone is not a measurement.",
+  "Face layer must come from another source (0 face frames \u2014 head is covered by the pumpkin)."
+ ],
+ "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
+ "notes": "Thigh gap NOT MEASURABLE (rear view, no pose detections at all \u2014 0 mask thigh-gap rows in 211 frames, so no gap figure is reported). Knee visibility: left knee >=0.5 on 0/211 frames, right knee 0/211. Segmentation frames 211/211. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape.",
+ "body_regions": {
+  "video": "120",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 29.997,
+  "frames": 211,
+  "segments": {
+   "0": {
+    "n_frames": 211
+   }
+  }
+ }
 }

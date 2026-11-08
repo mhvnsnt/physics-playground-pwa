@@ -1,1 +1,137 @@
-{"body_parameters":"NOT MEASURABLE - head-and-shoulders close-up only; no cm, no hip/waist/thigh values quoted","canonical_url":"https://www.facebook.com/reel/1417427847193020/","caption":"Me And This Mask Had A Good Run 😭😂\n\n#BarliBanks #SkincareRoutine #BeautyContent #SelfCare #SkincareReels","download":{"codec":"av1","duration_s":15.045,"file":"v157.mp4","fps":30,"frames":451,"h264_copy":"v157-h264.mp4","h264_size_bytes":6166580,"height":1920,"sha256":"66f4882b383600696d94f5210f2d7956d2193bf20463f3fc55b6723d10a0153e","size_bytes":3087775,"width":1080},"face_medians":{"blend_jawOpen":0.0003,"blend_mouthPucker":0.4636,"blend_mouthSmileLeft":0.0588,"blend_mouthSmileRight":0.0802,"eye_open_l":0.1401,"eye_open_r":0.1488,"jaw_open_norm":0.0274,"mouth_open_ratio":0.1147,"mouth_width_norm":0.25},"fdown_needed":false,"framing":"head-and-shoulders close-up, single subject, talking to camera, pink skincare/chin mask, on-screen text 'The face mask is here to stay', slow push-in to lips","lesson_plain":"Close-up talking-head face reference (woman in a skincare mask chatting to camera, camera pushing in to her lips). Face/eyes/mouth only - not a body, walk, dance, or physics reference, and not a poke/contact reference.","owner":"Barli Banks","share_url":"https://www.facebook.com/share/r/1RMLbLfyfg/","status":"TRACKED","tracks":{"body_params":"451 rows, seg 451/451; hip/waist/chest/thigh/calf NOT MEASURABLE","eyes_lips":"445/451","face_blendshapes_52":"445/451, no tongue column","face_mesh_478":"445/451","hands_2x21":"0/451 (tracker miss: hand/cloth at right edge visible in frame checks)","pose_33":"451/451 flagged, but hips/knees/ankles 0/451 visible >=0.5 and extrapolated outside frame - NOT usable below shoulders"},"video":157,"warnings":["Pose landmarks below shoulders are extrapolated outside the frame and must not be quoted.","Lower-face blendshapes are estimates over a mask-covered jaw.","No retarget claimed. No cm. No ARKit/Rokoko. Nothing pushed."]}
+{
+ "body_parameters": "NOT MEASURABLE - head-and-shoulders close-up only; no cm, no hip/waist/thigh values quoted",
+ "canonical_url": "https://www.facebook.com/reel/1417427847193020/",
+ "caption": "Me And This Mask Had A Good Run \ud83d\ude2d\ud83d\ude02\n\n#BarliBanks #SkincareRoutine #BeautyContent #SelfCare #SkincareReels",
+ "download": {
+  "codec": "av1",
+  "duration_s": 15.045,
+  "file": "v157.mp4",
+  "fps": 30,
+  "frames": 451,
+  "h264_copy": "v157-h264.mp4",
+  "h264_size_bytes": 6166580,
+  "height": 1920,
+  "sha256": "66f4882b383600696d94f5210f2d7956d2193bf20463f3fc55b6723d10a0153e",
+  "size_bytes": 3087775,
+  "width": 1080
+ },
+ "face_medians": {
+  "blend_jawOpen": 0.0003,
+  "blend_mouthPucker": 0.4636,
+  "blend_mouthSmileLeft": 0.0588,
+  "blend_mouthSmileRight": 0.0802,
+  "eye_open_l": 0.1401,
+  "eye_open_r": 0.1488,
+  "jaw_open_norm": 0.0274,
+  "mouth_open_ratio": 0.1147,
+  "mouth_width_norm": 0.25
+ },
+ "fdown_needed": false,
+ "framing": "head-and-shoulders close-up, single subject, talking to camera, pink skincare/chin mask, on-screen text 'The face mask is here to stay', slow push-in to lips",
+ "lesson_plain": "Close-up talking-head face reference (woman in a skincare mask chatting to camera, camera pushing in to her lips). Face/eyes/mouth only - not a body, walk, dance, or physics reference, and not a poke/contact reference.",
+ "owner": "Barli Banks",
+ "share_url": "https://www.facebook.com/share/r/1RMLbLfyfg/",
+ "status": "TRACKED",
+ "tracks": {
+  "body_params": "451 rows, seg 451/451; hip/waist/chest/thigh/calf NOT MEASURABLE",
+  "eyes_lips": "445/451",
+  "face_blendshapes_52": "445/451, no tongue column",
+  "face_mesh_478": "445/451",
+  "hands_2x21": "0/451 (tracker miss: hand/cloth at right edge visible in frame checks)",
+  "pose_33": "451/451 flagged, but hips/knees/ankles 0/451 visible >=0.5 and extrapolated outside frame - NOT usable below shoulders"
+ },
+ "video": 157,
+ "warnings": [
+  "Pose landmarks below shoulders are extrapolated outside the frame and must not be quoted.",
+  "Lower-face blendshapes are estimates over a mask-covered jaw.",
+  "No retarget claimed. No cm. No ARKit/Rokoko. Nothing pushed."
+ ],
+ "body_regions": {
+  "video": "157",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 451,
+  "segments": {
+   "0": {
+    "n_frames": 451,
+    "breast_L_cy": {
+     "n_visible": 434,
+     "amp_norm": 0.0067,
+     "freq_hz": 2.453531598513011,
+     "bursts": [],
+     "peak_disp_frame": 28,
+     "peak_disp_norm": 0.0427,
+     "coverage": 0.962,
+     "mean_norm": 0.9453
+    },
+    "breast_R_cy": {
+     "n_visible": 433,
+     "amp_norm": 0.0063,
+     "freq_hz": 2.453531598513011,
+     "bursts": [],
+     "peak_disp_frame": 28,
+     "peak_disp_norm": 0.0392,
+     "coverage": 0.96,
+     "mean_norm": 0.9462
+    },
+    "breast_L_cx": {
+     "n_visible": 434,
+     "amp_norm": 0.0082,
+     "freq_hz": 3.1226765799256504,
+     "bursts": [],
+     "peak_disp_frame": 180,
+     "peak_disp_norm": 0.0375,
+     "coverage": 0.962,
+     "mean_norm": 0.1629
+    },
+    "breast_R_cx": {
+     "n_visible": 433,
+     "amp_norm": 0.0088,
+     "freq_hz": 3.1226765799256504,
+     "bursts": [],
+     "peak_disp_frame": 180,
+     "peak_disp_norm": 0.0372,
+     "coverage": 0.96,
+     "mean_norm": 0.6592
+    },
+    "hip_cy": {
+     "n_visible": 451,
+     "amp_norm": 0.022,
+     "freq_hz": 2.0620842572062084,
+     "bursts": [],
+     "peak_disp_frame": 430,
+     "peak_disp_norm": 0.0973,
+     "coverage": 1.0,
+     "mean_norm": 1.4232
+    },
+    "chest_cy": {
+     "n_visible": 434,
+     "amp_norm": 0.0065,
+     "freq_hz": 2.453531598513011,
+     "bursts": [],
+     "peak_disp_frame": 28,
+     "peak_disp_norm": 0.041,
+     "coverage": 0.962,
+     "mean_norm": 0.9457
+    },
+    "hip_cx": {
+     "n_visible": 451,
+     "amp_norm": 0.0353,
+     "freq_hz": 1.3968957871396894,
+     "bursts": [
+      {
+       "start_frame": 415,
+       "peak_frame": 422,
+       "amp_norm": 0.1482,
+       "len_frames": 9
+      }
+     ],
+     "peak_disp_frame": 405,
+     "peak_disp_norm": 0.1599,
+     "coverage": 1.0,
+     "mean_norm": 0.2926
+    }
+   }
+  }
+ }
+}

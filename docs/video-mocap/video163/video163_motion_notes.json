@@ -1,0 +1,148 @@
+{
+ "body_notes": "Pixel/normalised units only, NOT cm. Face NOT usable (3/837). Thigh gap effectively not measurable (bent-over pose, median 0 px). Jiggle NOT MEASURED. No poke/contact \u2014 not a belly-poke reference.",
+ "bytes": 2767590,
+ "canonical_reel": "https://www.facebook.com/reel/1478702627455120/",
+ "codec": "H.264",
+ "duration_s": 33.55,
+ "face_medians": null,
+ "face_note": "Face detected on only 3/837 frames; no face medians quoted.",
+ "file": "v163.mp4",
+ "fps": 25,
+ "frames": 837,
+ "height_px": 1280,
+ "lesson": "Bent-over held-pose / sway reference with front-to-side turn. NOT walk/dance/frontal-face/hand/poke.",
+ "owner": null,
+ "segments": [
+  {
+   "description": "garage bent-over posing/movement on bars, front-to-side turn",
+   "frames": "0-836",
+   "label": "female",
+   "subjects": "single"
+  }
+ ],
+ "sha256": "a44ef72623c80ba0f9784c3864e41448cfaf82dc195a1a335be79c66af4212fe",
+ "share_url": "https://www.facebook.com/share/r/1ADYhF21ZP/",
+ "status": "TRACKED",
+ "tongue_column": false,
+ "tracks": {
+  "body_params": "837 rows",
+  "eyes_lips": "3/837",
+  "face_blendshapes_52": "3/837",
+  "face_mesh_478": "3/837",
+  "hands_2x21": "21/837",
+  "pose_33": "757/837"
+ },
+ "video": 163,
+ "width_px": 720,
+ "body_regions": {
+  "video": "163",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 25.0,
+  "frames": 837,
+  "segments": {
+   "0": {
+    "n_frames": 837,
+    "breast_L_cy": {
+     "n_visible": 173,
+     "amp_norm": 0.0059,
+     "freq_hz": 1.1904761904761905,
+     "bursts": [],
+     "peak_disp_frame": 747,
+     "peak_disp_norm": 0.0237,
+     "coverage": 0.207,
+     "mean_norm": 0.7034
+    },
+    "breast_R_cy": {
+     "n_visible": 183,
+     "amp_norm": 0.0045,
+     "freq_hz": 1.0563380281690142,
+     "bursts": [],
+     "peak_disp_frame": 698,
+     "peak_disp_norm": 0.0124,
+     "coverage": 0.219,
+     "mean_norm": 0.7009
+    },
+    "breast_L_cx": {
+     "n_visible": 173,
+     "amp_norm": 0.0408,
+     "freq_hz": 1.5873015873015872,
+     "bursts": [],
+     "peak_disp_frame": 804,
+     "peak_disp_norm": 0.2261,
+     "coverage": 0.207,
+     "mean_norm": 0.3279
+    },
+    "breast_R_cx": {
+     "n_visible": 183,
+     "amp_norm": 0.0191,
+     "freq_hz": 3.1690140845070425,
+     "bursts": [],
+     "peak_disp_frame": 732,
+     "peak_disp_norm": 0.0778,
+     "coverage": 0.219,
+     "mean_norm": 0.6992
+    },
+    "hip_L_cy": {
+     "n_visible": 181,
+     "amp_norm": 0.0053,
+     "freq_hz": 1.0563380281690142,
+     "bursts": [],
+     "peak_disp_frame": 698,
+     "peak_disp_norm": 0.016,
+     "coverage": 0.216,
+     "mean_norm": 0.7284
+    },
+    "hip_R_cy": {
+     "n_visible": 163,
+     "amp_norm": 0.0075,
+     "freq_hz": 0.7936507936507936,
+     "bursts": [],
+     "peak_disp_frame": 785,
+     "peak_disp_norm": 0.0214,
+     "coverage": 0.195,
+     "mean_norm": 0.7289
+    },
+    "mons_cy": {
+     "n_visible": 172,
+     "amp_norm": 0.0059,
+     "freq_hz": 1.0563380281690142,
+     "bursts": [],
+     "peak_disp_frame": 678,
+     "peak_disp_norm": 0.0152,
+     "coverage": 0.205,
+     "mean_norm": 0.7498
+    },
+    "hip_cy": {
+     "n_visible": 757,
+     "amp_norm": 0.0062,
+     "freq_hz": 3.643724696356275,
+     "bursts": [],
+     "peak_disp_frame": 234,
+     "peak_disp_norm": 0.0265,
+     "coverage": 0.904,
+     "mean_norm": 0.6752
+    },
+    "chest_cy": {
+     "n_visible": 185,
+     "amp_norm": 0.0045,
+     "freq_hz": 1.0563380281690142,
+     "bursts": [],
+     "peak_disp_frame": 698,
+     "peak_disp_norm": 0.0126,
+     "coverage": 0.221,
+     "mean_norm": 0.7014
+    },
+    "hip_cx": {
+     "n_visible": 757,
+     "amp_norm": 0.0064,
+     "freq_hz": 0.9109311740890688,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0383,
+     "coverage": 0.904,
+     "mean_norm": 0.5797
+    }
+   }
+  }
+ }
+}

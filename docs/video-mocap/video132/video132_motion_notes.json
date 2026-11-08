@@ -1,1 +1,121 @@
-{"body_parameters_filtered_n503":{"buttock_lobes_crack_line":"NOT VISIBLE as a separation line in the silhouette; no 3D crack depth claimed or inferred","buttocks_region":"Visible, clothed (purple shorts), rear/side view","calf_width":"NOT MEASURABLE (same reason)","chest_row_mask_px_median":815,"circumference_estimate_px_median":{"chest":2560,"hip":2114,"shoulder":2482,"waist":2391},"circumference_label":"ESTIMATE FROM 2D SILHOUETTE, pixels only, NOT a tape measurement, NOT centimetres","hip_centre":{"cx_median":0.373,"cx_range":[0.264,0.411],"cy_median":0.636,"cy_range":[0.551,0.651]},"hip_row_mask_px_median":673,"hip_width_pose_norm_median":0.1395,"shoulder_row_mask_px_median":790,"shoulder_width_pose_norm_median":0.2216,"thigh_gap":"NOT MEASURABLE per frame from silhouette rows (0 thigh-gap rows); knee separation L-R median 0.2571 normalised is a different, labelled observable, NOT a thigh gap","thigh_width_L_R":"NOT MEASURABLE (left knee visibility fails tracker threshold on all frames; 0 thigh rows)","waist_row_mask_px_median":761},"canonical_reel":"https://www.facebook.com/reel/1115542341072794","caption":"Full body mobility and flexibility stretch","codec":"AV1","duration_s":17.067,"face_eyes_lips":"NOT VISIBLE on all 512 frames: back of head to camera throughout, face never frontal, FaceLandmarker detects 0 faces. No blink, gaze, brow, jaw or mouth values exist for this video.","file":"v132.mp4","file_bytes":5111051,"fps":30,"frames":512,"height_px":2560,"jiggle_proxies":{"hip_centre_y_norm_SD":[0.004,0.0021,0.003,0.0017],"mask_row_widths_note":"Silhouette row-width jiggle SDs are large (hip-row 37-166 px) and motion-dominated by stretch transitions; do not use as tissue jiggle amplitude.","pose_hip_width_norm_SD":[0.0084,0.0104,0.0095,0.0075],"pose_shoulder_width_norm_SD":[0.007,0.0215,0.0204,0.0094]},"jiggle_proxies_label":"JIGGLE PROXIES only: 15-frame rolling-median detrend, residual SD + dominant FFT 2-12 Hz, runs >=30 frames. NOT measured tissue displacement, NOT a physics result.","motion_notes":"Kneeling child's-pose-style stretch frames 0-~250, arms extended, back of head to camera; then supine hip/leg stretches frames ~250-511, legs raised and pulled, legs apart at times, hands gripping legs/feet. Slow stretch transitions, not oscillation.","not_claimed":["No retarget to any character; CSVs are tracking data, not playable clips.","No centimetre measurements, no true circumferences, no 3D geometry, no tissue displacement in mm.","No face/eye/lip values for this video.","No per-frame thigh/calf width or thigh gap."],"owner":"Charity Jacob Fitness","pushed_to_repo":false,"reliability_filter":"Adapted for horizontal body: visibility >=0.5 shoulders+hips, coords in 0-1, shoulder-hip centre distance >=0.15 normalised, pose shoulder width >=0.08, hip width >=0.05. 503/512 frames pass; excluded 116-118, 126, 197, 199-200, 247, 255. The v131 upright filter (hip 0.1 below shoulder) was NOT used: median hip_y-shoulder_y is -0.184.","sample_rate":"every frame at 30 fps","share_link":"https://www.facebook.com/share/r/17q6ivRhgx/","shared_elsewhere":false,"status":"downloaded_tracked","tracks":{"blendshape_frames":0,"eyes_lips_frames":0,"face_frames":0,"hand_frames":407,"pose_frames":512,"segmentation_frames":512},"video":132,"width_px":1440}
+{
+ "body_parameters_filtered_n503": {
+  "buttock_lobes_crack_line": "NOT VISIBLE as a separation line in the silhouette; no 3D crack depth claimed or inferred",
+  "buttocks_region": "Visible, clothed (purple shorts), rear/side view",
+  "calf_width": "NOT MEASURABLE (same reason)",
+  "chest_row_mask_px_median": 815,
+  "circumference_estimate_px_median": {
+   "chest": 2560,
+   "hip": 2114,
+   "shoulder": 2482,
+   "waist": 2391
+  },
+  "circumference_label": "ESTIMATE FROM 2D SILHOUETTE, pixels only, NOT a tape measurement, NOT centimetres",
+  "hip_centre": {
+   "cx_median": 0.373,
+   "cx_range": [
+    0.264,
+    0.411
+   ],
+   "cy_median": 0.636,
+   "cy_range": [
+    0.551,
+    0.651
+   ]
+  },
+  "hip_row_mask_px_median": 673,
+  "hip_width_pose_norm_median": 0.1395,
+  "shoulder_row_mask_px_median": 790,
+  "shoulder_width_pose_norm_median": 0.2216,
+  "thigh_gap": "NOT MEASURABLE per frame from silhouette rows (0 thigh-gap rows); knee separation L-R median 0.2571 normalised is a different, labelled observable, NOT a thigh gap",
+  "thigh_width_L_R": "NOT MEASURABLE (left knee visibility fails tracker threshold on all frames; 0 thigh rows)",
+  "waist_row_mask_px_median": 761
+ },
+ "canonical_reel": "https://www.facebook.com/reel/1115542341072794",
+ "caption": "Full body mobility and flexibility stretch",
+ "codec": "AV1",
+ "duration_s": 17.067,
+ "face_eyes_lips": "NOT VISIBLE on all 512 frames: back of head to camera throughout, face never frontal, FaceLandmarker detects 0 faces. No blink, gaze, brow, jaw or mouth values exist for this video.",
+ "file": "v132.mp4",
+ "file_bytes": 5111051,
+ "fps": 30,
+ "frames": 512,
+ "height_px": 2560,
+ "jiggle_proxies": {
+  "hip_centre_y_norm_SD": [
+   0.004,
+   0.0021,
+   0.003,
+   0.0017
+  ],
+  "mask_row_widths_note": "Silhouette row-width jiggle SDs are large (hip-row 37-166 px) and motion-dominated by stretch transitions; do not use as tissue jiggle amplitude.",
+  "pose_hip_width_norm_SD": [
+   0.0084,
+   0.0104,
+   0.0095,
+   0.0075
+  ],
+  "pose_shoulder_width_norm_SD": [
+   0.007,
+   0.0215,
+   0.0204,
+   0.0094
+  ]
+ },
+ "jiggle_proxies_label": "JIGGLE PROXIES only: 15-frame rolling-median detrend, residual SD + dominant FFT 2-12 Hz, runs >=30 frames. NOT measured tissue displacement, NOT a physics result.",
+ "motion_notes": "Kneeling child's-pose-style stretch frames 0-~250, arms extended, back of head to camera; then supine hip/leg stretches frames ~250-511, legs raised and pulled, legs apart at times, hands gripping legs/feet. Slow stretch transitions, not oscillation.",
+ "not_claimed": [
+  "No retarget to any character; CSVs are tracking data, not playable clips.",
+  "No centimetre measurements, no true circumferences, no 3D geometry, no tissue displacement in mm.",
+  "No face/eye/lip values for this video.",
+  "No per-frame thigh/calf width or thigh gap."
+ ],
+ "owner": "Charity Jacob Fitness",
+ "pushed_to_repo": false,
+ "reliability_filter": "Adapted for horizontal body: visibility >=0.5 shoulders+hips, coords in 0-1, shoulder-hip centre distance >=0.15 normalised, pose shoulder width >=0.08, hip width >=0.05. 503/512 frames pass; excluded 116-118, 126, 197, 199-200, 247, 255. The v131 upright filter (hip 0.1 below shoulder) was NOT used: median hip_y-shoulder_y is -0.184.",
+ "sample_rate": "every frame at 30 fps",
+ "share_link": "https://www.facebook.com/share/r/17q6ivRhgx/",
+ "shared_elsewhere": false,
+ "status": "downloaded_tracked",
+ "tracks": {
+  "blendshape_frames": 0,
+  "eyes_lips_frames": 0,
+  "face_frames": 0,
+  "hand_frames": 407,
+  "pose_frames": 512,
+  "segmentation_frames": 512
+ },
+ "video": 132,
+ "width_px": 1440,
+ "body_regions": {
+  "video": "132",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 512,
+  "segments": {
+   "0": {
+    "n_frames": 512,
+    "hip_cy": {
+     "n_visible": 512,
+     "amp_norm": 0.0025,
+     "freq_hz": 2.63671875,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0219,
+     "coverage": 1.0,
+     "mean_norm": 0.6156
+    },
+    "hip_cx": {
+     "n_visible": 512,
+     "amp_norm": 0.0052,
+     "freq_hz": 1.81640625,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0679,
+     "coverage": 1.0,
+     "mean_norm": 0.3563
+    }
+   }
+  }
+ }
+}

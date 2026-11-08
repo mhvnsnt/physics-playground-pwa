@@ -1,0 +1,72 @@
+{
+ "video": 83,
+ "owner": "The Mafiaa Edge",
+ "share_url": "https://www.facebook.com/share/r/18a1fuFoGL/",
+ "canonical_url": "https://www.facebook.com/reel/1426433096136836",
+ "label": "Video Physics Motion Study (09:12/09:14/09:18 batches)",
+ "caption": "",
+ "motion": "hip centre x 0.3393-0.6097 (sd 0.0765) \u2014 lateral travel hip centre y 0.6626-0.7737 (sd 0.029) \u2014 vertical bounce shoulder-minus-hip vertical -0.48 to -0.3532 (sd 0.0294) \u2014 torso length in frame changes as the torso bends/leans hip width 0.0079-0.2876 (sd 0.0396) \u2014 stance width in frame Jiggle note: hip-centre oscillation only \u2014 skeleton joints do NOT measure soft-tissue jiggle in mm; drive butt/thigh jiggle chains from hip-centre oscillation with lag/settle on retarget. Retarget: 2D-proxy, rotations for spine/chest/neck/head and leg bones, location only for hips/root, baked, labelled RETARGETED; arm bones are NOT driven in these clips because the pose CSVs have no elbow/wrist columns (see track.py keys) \u2014 arms stay near rest pose unless a later full-landmark re-track is done.",
+ "duration_s": 10.935011,
+ "fps": 30,
+ "file": "v83.mp4",
+ "pose_rows_sampled": 164,
+ "face_sampled": {
+  "sampled_frames": 110,
+  "source_fps": 30.0,
+  "sampled_fps": 10.0,
+  "face_detect_rate": 0.882,
+  "hands_any_rate": 0.609,
+  "pose_detect_rate": 0.964,
+  "seg_detect_rate": 1.0,
+  "mean_shoulder_w_norm": 0.1755,
+  "mean_chest_w_norm": 0.5254,
+  "mean_waist_w_norm": 0.4441,
+  "mean_hip_w_norm": 0.5663,
+  "mean_butt_w_norm": 0.5663,
+  "mean_thigh_w_L": 0.4712,
+  "mean_thigh_w_R": 0.4611,
+  "mean_calf_w_L": 0.0235,
+  "mean_calf_w_R": 0.0209,
+  "mean_thigh_gap_norm": 0.0138,
+  "butt_lobes_visible_frames": 15,
+  "mean_blink_L": 0.3806,
+  "mean_blink_R": 0.161,
+  "mean_jaw_open": 0.0188,
+  "mean_mouth_width_norm": 0.3193,
+  "jiggle_proxies": {
+   "buttocks": {
+    "rms": 0.0728,
+    "dom_freq_hz": 0.7547169811320754,
+    "peak": 0.2575,
+    "n": 106
+   },
+   "thighs": {
+    "rms": 0.0575,
+    "dom_freq_hz": 0.9523809523809523,
+    "peak": 0.337,
+    "n": 105
+   },
+   "chest": {
+    "rms": 0.0787,
+    "dom_freq_hz": 0.8490566037735848,
+    "peak": 0.2488,
+    "n": 106
+   },
+   "belly_waist": {
+    "rms": 0.0964,
+    "dom_freq_hz": 0.8490566037735848,
+    "peak": 0.3091,
+    "n": 106
+   },
+   "hip_centre_y": {
+    "rms": 0.0168,
+    "dom_freq_hz": 0.9433962264150942,
+    "peak": 0.1257,
+    "n": 106
+   }
+  }
+ },
+ "face_class": "FULL face (>=50% sampled frames)",
+ "index_link_mismatch": false,
+ "backfill": "compiled report 2026-11-04 from original motion-notes record matched by video number; full-frame face mesh+blendshapes added only if face-rich (>=50%)"
+}

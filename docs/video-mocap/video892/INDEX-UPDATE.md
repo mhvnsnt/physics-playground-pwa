@@ -1,0 +1,22 @@
+# Video 892 — INDEX UPDATE
+
+- Share link: https://www.facebook.com/share/r/1E3Uhut1YF/
+- Canonical reel: https://www.facebook.com/reel/1838329830632042/
+- Reel ID: 1838329830632042
+- Uploader: Xixiyu Sakana (uploader_id 61581153853682)
+- Title: "Wait, What?! Robots Can Do Motion Capture Now?! #mocap #motioncapture #dance #robots #strangerthings #funny #dancechallenge"
+- Hashtags: #mocap #motioncapture #dance #robots #strangerthings #funny #dancechallenge
+- Views: 6K (3530 at fetch) · 107 reactions
+- File: v892.mp4 — 4,536,880 B
+- SHA256: 2e1e930549327a9d9efaea02dd62f7b1319d9a863919ada4aed2c676515b3718
+- Codec: AV1, 720×1280, 30 fps, 1173 frames, 39.127 s
+- Duplicate check: clean (share code 1E3Uhut1YF + reel ID 1838329830632042, 0 hits in MASTER-INDEX.json and all INDEX-UPDATE/FAILED files)
+- Downloaded: 2026-11-07, yt-dlp pinned route, first try (share link → canonical reel, merged video+audio)
+- Numbering: video892 folder did not exist; 890 and 891 folders already present (other agents working them in parallel).
+- Mocap: v3 pipeline — DONE 2026-11-07. Gate PASS + viewer PASS (see v892_gate_v2.json).
+  - Gate PASS, no fail reasons. ok-rate 0.734; worst body median 1.8 px/frame (nose); teleports 0 (raw 550); flicker worst 0.048 (l_thumb, a finger tip); pose 1147/1173; face 312/1173; hands 44 frames; first second 30/30 pose + face; arms alive (both above 60 deg longest 0.07 s); body ranges head 228.9 / arms 224.0 / torso 107.8 / legs 166.8 px. Regions: breast 46, hip 144, mons 125, cleavage 0, buttock 0. 98 folded/occluded unusable frames. One segment [0, 1172].
+  - Viewer PASS, no fail reasons. 1173/1173 decoded; worst median 1.84 (nose) = gate; teleports 0; bone cv max 0.461 (l_heel-l_foot, under the 0.5 bar); chest line 0 frames; face zigzag 0 frames; flicker 651 total toggles, worst 56 (l_thumb).
+  - Watched 6x15 consecutive sheets (f0, f150, f300, f600, f900, f1170): skeleton stays on the woman in every window; the robot NEVER gets a skeleton; no chest line, no zigzag, no flicker/jumps. Split-screen change (~f600) does not break the lock.
+  - Overlay: v892_overlay_v2.mp4 — 21,736,151 B, SHA256 45d8626486d4b15852fb94f0a098392f2619b02047cf588bf2ae5d760a7da578, MPEG-4 720x1280, 30 fps, 1173 frames, 39.1 s.
+  - Content: a woman in a black optical mocap suit dances next to a humanoid robot in a hoodie/shorts that mirrors her; second half is split-screen (woman left, bare robot right in front of a green screen). Bright studio, no dark gaps to zoom.
+  - Honest limits: (1) single-person pipeline — the ROBOT's motion is NOT tracked, only the woman's; a robot track needs a per-person re-track. (2) Segment detection reports one segment [0, 1172] — the split-screen layout change (~f600) is not labelled as a segment. (3) Arms thin in the dance part (arm bones drawn 211-340 of 1173 frames; bent-over/fast windows are mostly red dots on torso/arms); legs are the strong part. Face only 312/1173 (turns away / hair covers / back view). (4) l_thumb flicker 0.048 sits just under the 0.05 bar — finger tip only, never a drawn body bone.

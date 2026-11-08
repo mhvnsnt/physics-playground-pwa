@@ -1,0 +1,18 @@
+{
+ "video": "v2112_overlay_v2.mp4",
+ "frames": 278,
+ "fps": 28.575,
+ "decoded": 278,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "flicker: l_heel toggles ok 17 times (limit 13, 278 frames)",
+  "flicker: r_pinky toggles ok 14 times (limit 13, 278 frames)",
+  "bone stability: l_heel-l_foot length cv 0.63 (mean 63.7 px, min 6.2, max 135.4)",
+  "bone stability: r_heel-r_foot length cv 0.679 (mean 61.2 px, min 14.3, max 117.2)"
+ ]
+}
+{
+ "contact_sheets": 19,
+ "first": "viewer/sheets/sheet_000_f0000.png",
+ "last": "viewer/sheets/sheet_018_f0270.png"
+}

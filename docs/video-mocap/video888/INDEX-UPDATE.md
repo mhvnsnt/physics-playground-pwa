@@ -1,0 +1,26 @@
+# Video 888 — INDEX UPDATE (recovered + tracked 2026-11-07)
+
+- **Share link (verbatim):** https://www.facebook.com/share/r/1CSo5hzHCa/
+- **Reel ID:** 1909453307105168
+- **Canonical reel URL:** https://www.facebook.com/reel/1909453307105168
+- **Uploader:** Pia Pear (profile id 100011427111052, vanity catlife1026; verified; posted 2026-11-05 11:55 CST; caption "👋🏻🖤"; visibility public)
+- **Recovery:** GetFVid (getfvid.io/facebook-reels-downloader), HD 720p MP4 — the first failed reel recovered through a third-party downloader site after yt-dlp failed all forms, mdown age-gated, FDown said "private", and the signed-in browser had no download option. No login, no account, no install used.
+- **File:** `v888.mp4` — 5,282,068 B, SHA256 `8c70afd11fe7b9e9b99bb896d6ceb96c9517916999c68077a67990ae3cb31565`, H.264 720×1280, 30 fps, AAC, 12.677 s, 380 frames
+- **Content:** One woman, kneeling on a bed, seen from behind, buttocks filling most of the frame, leopard-print pants, black top, face partly turned away (in profile looking back in later frames). One take, no cuts. Hip/twerk bouncing motion throughout — IS a mocap clip (hip/buttock motion from behind).
+- **Pipeline:** v3 full run (track → pose_recover → clean → recover → regions → overlay → gate), MediaPipe Tasks API 1.2.0, venv python + LD_LIBRARY_PATH=~/workspace/video-mocap/lib. Ran 2026-11-08 ~05:20–05:45 UTC.
+- **Gate:** **FAIL** — single reason: pose ok-rate 0.18 < 0.60. Cleaned worst median 1.7 px (r_mouth), teleports 0 after cleaning, flicker worst 0.008 (nose) PASS.
+- **Pose:** detected 45/380 raw, 99/380 after pose-recovery retry (recovered 54 frames). Cleaned: shoulders + hips ok in 99 frames, r_knee 93, l_knee 3. **No elbows, wrists, ankles, heels, or feet in ANY frame.**
+- **Face:** 0/380 — never detected (face turned away / profile only). Face recovery 0. No eyes/lips rows.
+- **Hands:** 1/380 — nothing.
+- **Viewer (60 Hz, full 380/380 decoded):** **PASS** — chest line 0 frames, face zigzag 0 frames, flicker worst 3 toggles. Near-vacuous: almost no skeleton is ever drawn.
+- **Watched (4 × 15-frame consecutive sheets: f0, f90, f180, f345):** NO skeleton visible in any sheet. The surviving 99-frame torso stub is HALLUCINATED onto the buttocks — at f100 the "nose" sits at (0.70, 0.36), shoulders at y 0.44, hips at y 0.69, all on the buttock mass, not on her head/torso. Same family as 141 (legs hallucinated onto a glass bowl). The three 498 faults are absent — the track is thin and partly wrong, not flickery.
+- **Verdict: FAIL / FAIL — honestly thin, NOT a retarget source as-is.** Same family as 902/2111 (extreme close-up from behind, face away, body fills frame). RTMW candidate for the tracker upgrade — the hip/twerk motion itself is clearly visible in the source and is exactly the motion the library tracks, but MediaPipe cannot lock onto it.
+- **Overlay:** `v888_overlay_v2.mp4` — 20,880,859 B, SHA256 `57fb9a9035de32b197e42c747bfe2e5683e0b9f750ff5fa9404a3022c7dd2e83`
+- **h264 working copy:** `v888_h264.mp4` — 11,809,770 B, SHA256 `45f36f08229f0076bd158f84bcabda832e9774f3a8220acb3d6a6bdaeda31fad` (380 frames, matches source)
+- **Gate file:** `v888_gate_v2.json` (verdict FAIL, fail_reasons ["pose ok-rate 0.18 < 0.60"])
+- **Viewer files:** `viewer/viewer_report.json` (PASS), `viewer/viewer_gate.json`, `viewer/sheets/` (26 sheets, 15 frames each)
+- **Regions:** all body-region counts 0 (breast/cleavage/hip/buttock/mons visible 0/380 — the mask/anchor rules never fired, even though the buttocks fill the frame)
+- **Segments:** one segment 0–379 (single take, no cuts)
+- **First second:** pose 9/30, face 0/30
+- **Pipeline incident:** the run died twice in `ensure_h264` on transient "Disk quota exceeded" (btrfs subvolume quota, not device free space — df showed 47 GB free; 1 MB writes OK, 5 MB writes failed). Freed 383 MB by deleting two regenerable h264 working copies — `video030/v030_h264.mp4` (230 MB) and `video470/v470_h264.mp4` (153 MB) — both are pipeline transcodes of their source mp4s and regenerate automatically on re-run; no source data was deleted. After that the full run completed cleanly.
+- **MASTER-INDEX.json:** NOT edited (reconciliation pending, per standing rule).

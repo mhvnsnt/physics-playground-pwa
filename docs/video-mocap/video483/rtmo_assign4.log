@@ -1,0 +1,31 @@
+RTMO fragment ids: 145 total, 92 in-ring, dropped audience [15, 16, 19, 21, 23, 24, 27, 28, 29, 32, 36, 38, 40, 43, 45, 47, 50, 55, 56, 58, 68, 69, 76, 77, 78, 80, 81, 83, 84, 88, 92, 93, 94, 96, 102, 104, 105, 106, 108, 109, 113, 114, 116, 119, 121, 122, 124, 125, 127, 128, 135, 137, 140]
+dedup removed 292 duplicate boxes
+stable tracks created: 65
+merges: 3
+saved v483_rtmo_assignments.json
+anchors at f40: {5: 'S3', 7: 'S7', 1: 'S5', 4: 'S4', 10: 'S2', 3: 'S1', 'REF': 'S6'}
+cluster override loaded: 22 sids, 40 orphans
+REF: 5 fragments, sids=['S10', 'S36', 'S39', 'S56', 'S6']
+W1: 2 fragments, sids=['S30', 'S7']
+W2: 1 fragments, sids=['S5']
+W3: 2 fragments, sids=['S13', 'S2']
+W4: 5 fragments, sids=['S34', 'S4', 'S53', 'S59', 'S64']
+W5: 4 fragments, sids=['S1', 'S46', 'S57', 'S58']
+W6: 3 fragments, sids=['S16', 'S3', 'S44']
+W1: cov=0.274 n=259 jump med=15.1 p95=54.9 max=129.7 tele(>120.8px)=2 bone_maxflag=0.263 GATE=FAIL
+W2: cov=0.112 n=106 jump med=7.2 p95=42.0 max=133.5 tele(>57.6px)=3 bone_maxflag=0.708 GATE=FAIL
+W3: cov=0.43 n=406 jump med=14.6 p95=50.6 max=148.2 tele(>116.8px)=2 bone_maxflag=0.336 GATE=FAIL
+W4: cov=0.574 n=542 jump med=14.1 p95=51.6 max=142.3 tele(>112.8px)=4 bone_maxflag=0.440 GATE=PASS
+W5: cov=0.269 n=254 jump med=16.0 p95=61.3 max=145.8 tele(>128.0px)=1 bone_maxflag=0.303 GATE=FAIL
+W6: cov=0.604 n=571 jump med=14.1 p95=99.7 max=239.9 tele(>112.8px)=20 bone_maxflag=0.205 GATE=FAIL
+REF: cov=0.763 n=721 jump med=9.1 p95=26.8 max=70.4 tele(>72.8px)=0 bone_maxflag=0.035 GATE=PASS
+v483_pose_multi_v2.csv: 5670 rows
+v483_pose_multi_v2_REF.csv: 945 rows
+v483_pose_multi_v2_W1.csv: 945 rows
+v483_pose_multi_v2_W2.csv: 945 rows
+v483_pose_multi_v2_W3.csv: 945 rows
+v483_pose_multi_v2_W4.csv: 945 rows
+v483_pose_multi_v2_W5.csv: 945 rows
+v483_pose_multi_v2_W6.csv: 945 rows
+v483_body_regions_multi_v2.csv: 2859 rows
+Stage B v2 DONE

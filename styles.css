@@ -207,6 +207,13 @@ body {
 @media (orientation: landscape) {
   .demo-layout { flex-direction: row; }
   .canvas-wrap { flex: 1 1 auto; }
+  /* LANDSCAPE FIX 2026-11-08: #labWrap / #viewerWrap carry a portrait
+   * flex-basis (flex: 0 0 38vh) that beats this block's .canvas-wrap
+   * flex:1 on ID specificity, so at 1920x998 the canvas was only
+   * 379 px wide and the whole Lab layout sat in a 619 px strip on
+   * the left with ~1300 px of empty white to its right. In landscape
+   * the canvas takes the free width beside the 240 px sidebar. */
+  #labWrap, #viewerWrap { flex: 1 1 auto; min-height: 0; }
   .demo-side {
     flex: 0 0 240px;
     border-top: none;
@@ -216,6 +223,12 @@ body {
   }
   .scene-dots { flex-direction: column; }
 }
+
+/* OVERLAP FIX 2026-11-08: the Live World v6 glass panels are an
+ * overlay over the whole Lab tab (their root is position:absolute,
+ * inset:0 — see GLASS_CSS in lab/lab-menus-v6-world.js), so this
+ * tab must be their positioning context, not the page. */
+#tab-lab { position: relative; }
 
 /* ---------- tab bar ---------- */
 .tab-bar {

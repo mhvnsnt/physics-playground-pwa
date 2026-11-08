@@ -1,0 +1,276 @@
+{
+ "method": "silhouette arc-length FRACTION re-map (see remap_jaw.py header)",
+ "remapped_landmarks": [
+  361,
+  288,
+  397,
+  365,
+  379,
+  378,
+  400,
+  377,
+  152,
+  148,
+  176,
+  149,
+  150,
+  136,
+  172,
+  58,
+  132
+ ],
+ "unchanged_reason": {
+  "forehead_arc": "interior forehead, no silhouette; current pixel_dist 0.9-3.8px",
+  "cheek_arc": "already 0.2-3.9px; outer contour at cheek height is the EAR"
+ },
+ "chain_points": 153,
+ "chain_arc_px": 367.8,
+ "chain_trimmed_to_template_endpoints": {
+  "start_landmark": 361,
+  "end_landmark": 132
+ },
+ "midline_anchor": [
+  239.5,
+  426.8
+ ],
+ "identity_arc_px": 349.7,
+ "identity_right_subarc_px": 202.8,
+ "identity_left_subarc_px": 147.0,
+ "changed": 15,
+ "clamped": [],
+ "pixel_dist_remapped": {
+  "old": {
+   "median": 21.4,
+   "p90": 45.36,
+   "max": 47.46
+  },
+  "new": {
+   "median": 19.96,
+   "p90": 41.1,
+   "max": 42.69
+  }
+ },
+ "changes": [
+  {
+   "landmark": 361,
+   "old_vertex": 1111,
+   "new_vertex": 1111,
+   "pixel_dist_old": 7.39,
+   "pixel_dist_new": 7.39,
+   "arc_fraction_identity": 0.0,
+   "chain_xy": [
+    369.8,
+    347.0
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 288,
+   "old_vertex": 12143,
+   "new_vertex": 13426,
+   "pixel_dist_old": 13.58,
+   "pixel_dist_new": 16.68,
+   "arc_fraction_identity": 0.1213,
+   "chain_xy": [
+    359.2,
+    366.2
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 397,
+   "old_vertex": 552,
+   "new_vertex": 5442,
+   "pixel_dist_old": 14.46,
+   "pixel_dist_new": 19.87,
+   "arc_fraction_identity": 0.2489,
+   "chain_xy": [
+    348.2,
+    387.0
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 365,
+   "old_vertex": 9421,
+   "new_vertex": 19138,
+   "pixel_dist_old": 12.76,
+   "pixel_dist_new": 17.5,
+   "arc_fraction_identity": 0.3718,
+   "chain_xy": [
+    336.8,
+    406.5
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 379,
+   "old_vertex": 16441,
+   "new_vertex": 9579,
+   "pixel_dist_old": 22.3,
+   "pixel_dist_new": 19.96,
+   "arc_fraction_identity": 0.508,
+   "chain_xy": [
+    325.2,
+    422.8
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 378,
+   "old_vertex": 467,
+   "new_vertex": 19102,
+   "pixel_dist_old": 31.05,
+   "pixel_dist_new": 25.97,
+   "arc_fraction_identity": 0.6186,
+   "chain_xy": [
+    307.5,
+    423.5
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 400,
+   "old_vertex": 1170,
+   "new_vertex": 1755,
+   "pixel_dist_old": 38.09,
+   "pixel_dist_new": 35.21,
+   "arc_fraction_identity": 0.7337,
+   "chain_xy": [
+    288.0,
+    422.8
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 377,
+   "old_vertex": 1660,
+   "new_vertex": 1757,
+   "pixel_dist_old": 45.2,
+   "pixel_dist_new": 41.04,
+   "arc_fraction_identity": 0.8582,
+   "chain_xy": [
+    265.0,
+    426.0
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 152,
+   "old_vertex": 1662,
+   "new_vertex": 1020,
+   "pixel_dist_old": 47.46,
+   "pixel_dist_new": 42.69,
+   "arc_fraction_identity": 1.0,
+   "chain_xy": [
+    239.5,
+    426.8
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 148,
+   "old_vertex": 3329,
+   "new_vertex": 3415,
+   "pixel_dist_old": 45.61,
+   "pixel_dist_new": 41.2,
+   "arc_fraction_identity": 0.1666,
+   "chain_xy": [
+    206.5,
+    428.0
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 176,
+   "old_vertex": 2887,
+   "new_vertex": 15521,
+   "pixel_dist_old": 39.92,
+   "pixel_dist_new": 38.33,
+   "arc_fraction_identity": 0.2868,
+   "chain_xy": [
+    190.0,
+    424.5
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 149,
+   "old_vertex": 14862,
+   "new_vertex": 6265,
+   "pixel_dist_old": 33.26,
+   "pixel_dist_new": 28.91,
+   "arc_fraction_identity": 0.3869,
+   "chain_xy": [
+    171.5,
+    425.2
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 150,
+   "old_vertex": 2331,
+   "new_vertex": 19258,
+   "pixel_dist_old": 21.4,
+   "pixel_dist_new": 25.15,
+   "arc_fraction_identity": 0.4817,
+   "chain_xy": [
+    157.2,
+    419.8
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 136,
+   "old_vertex": 2331,
+   "new_vertex": 15518,
+   "pixel_dist_old": 5.47,
+   "pixel_dist_new": 7.91,
+   "arc_fraction_identity": 0.6056,
+   "chain_xy": [
+    148.5,
+    422.2
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 172,
+   "old_vertex": 16751,
+   "new_vertex": 16767,
+   "pixel_dist_old": 13.52,
+   "pixel_dist_new": 12.84,
+   "arc_fraction_identity": 0.7189,
+   "chain_xy": [
+    139.2,
+    401.2
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 58,
+   "old_vertex": 5610,
+   "new_vertex": 2056,
+   "pixel_dist_old": 12.92,
+   "pixel_dist_new": 11.03,
+   "arc_fraction_identity": 0.8524,
+   "chain_xy": [
+    127.8,
+    381.2
+   ],
+   "clamped_to_chain_end": false
+  },
+  {
+   "landmark": 132,
+   "old_vertex": 10932,
+   "new_vertex": 10932,
+   "pixel_dist_old": 4.98,
+   "pixel_dist_new": 4.98,
+   "arc_fraction_identity": 1.0,
+   "chain_xy": [
+    115.5,
+    357.2
+   ],
+   "clamped_to_chain_end": false
+  }
+ ]
+}

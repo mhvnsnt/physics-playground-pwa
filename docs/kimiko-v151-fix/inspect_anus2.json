@@ -1,0 +1,2707 @@
+{
+ "bbox": {
+  "x": [
+   -0.7256,
+   0.3801
+  ],
+  "y": [
+   -0.3572,
+   0.2773
+  ],
+  "z": [
+   -0.0065,
+   1.7906
+  ],
+  "height_m": 1.7971
+ },
+ "materials": [
+  "Torso-5",
+  "Face-3",
+  "Lips-3",
+  "Teeth-3",
+  "Ears-3",
+  "Legs-3",
+  "EyeSocket-3",
+  "Mouth-3",
+  "Arms-4",
+  "Pupils-3",
+  "EyeMoisture-4",
+  "Fingernails-3",
+  "Cornea-3",
+  "Irises-3",
+  "Sclera-3",
+  "Toenails-3",
+  "Torso-6",
+  "Gen-1",
+  "AP_Anus-1",
+  "Torso-8",
+  "Arms-6",
+  "Torso-6_WET"
+ ],
+ "n_verts": 20516,
+ "vertex_groups": [
+  "BelowJaw",
+  "CenterBrow",
+  "Chin",
+  "Graft",
+  "LipBelow",
+  "LipLowerMiddle",
+  "LipUpperMiddle",
+  "MidNoseBridge",
+  "Nose",
+  "Rigidity",
+  "abdomenLower",
+  "abdomenUpper",
+  "belly",
+  "breast_L",
+  "breast_R",
+  "chestLower",
+  "chestUpper",
+  "head",
+  "lAreola",
+  "lBigToe",
+  "lBigToe_2",
+  "lBreast",
+  "lBrowInner",
+  "lBrowMid",
+  "lBrowOuter",
+  "lCarpal1",
+  "lCarpal2",
+  "lCarpal3",
+  "lCarpal4",
+  "lCheekLower",
+  "lCheekUpper",
+  "lCollar",
+  "lEar",
+  "lEye",
+  "lEyelidInner",
+  "lEyelidLower",
+  "lEyelidLowerInner",
+  "lEyelidLowerOuter",
+  "lEyelidOuter",
+  "lEyelidUpper",
+  "lEyelidUpperInner",
+  "lEyelidUpperOuter",
+  "lFoot",
+  "lForearmBend",
+  "lForearmTwist",
+  "lHand",
+  "lIndex1",
+  "lIndex2",
+  "lIndex3",
+  "lJawClench",
+  "lLipBelowNose",
+  "lLipCorner",
+  "lLipLowerInner",
+  "lLipLowerOuter",
+  "lLipNasolabialCrease",
+  "lLipUpperInner",
+  "lLipUpperOuter",
+  "lMetatarsals",
+  "lMid1",
+  "lMid2",
+  "lMid3",
+  "lNasolabialLower",
+  "lNasolabialMiddle",
+  "lNasolabialMouthCorner",
+  "lNasolabialUpper",
+  "lNipple",
+  "lNostril",
+  "lPectoral",
+  "lPinky1",
+  "lPinky2",
+  "lPinky3",
+  "lRing1",
+  "lRing2",
+  "lRing3",
+  "lShin",
+  "lShldrBend",
+  "lShldrTwist",
+  "lSmallToe1",
+  "lSmallToe1_2",
+  "lSmallToe2",
+  "lSmallToe2_2",
+  "lSmallToe3",
+  "lSmallToe3_2",
+  "lSmallToe4",
+  "lSmallToe4_2",
+  "lSquintInner",
+  "lSquintOuter",
+  "lThighBend",
+  "lThighTwist",
+  "lThumb1",
+  "lThumb2",
+  "lThumb3",
+  "lToe",
+  "lowerJaw",
+  "lowerTeeth",
+  "neckLower",
+  "neckUpper",
+  "pelvis",
+  "pelvis_rear",
+  "rAreola",
+  "rBigToe",
+  "rBigToe_2",
+  "rBreast",
+  "rBrowInner",
+  "rBrowMid",
+  "rBrowOuter",
+  "rCarpal1",
+  "rCarpal2",
+  "rCarpal3",
+  "rCarpal4",
+  "rCheekLower",
+  "rCheekUpper",
+  "rCollar",
+  "rEar",
+  "rEye",
+  "rEyelidInner",
+  "rEyelidLower",
+  "rEyelidLowerInner",
+  "rEyelidLowerOuter",
+  "rEyelidOuter",
+  "rEyelidUpper",
+  "rEyelidUpperInner",
+  "rEyelidUpperOuter",
+  "rFoot",
+  "rForearmBend",
+  "rForearmTwist",
+  "rHand",
+  "rIndex1",
+  "rIndex2",
+  "rIndex3",
+  "rJawClench",
+  "rLipBelowNose",
+  "rLipCorner",
+  "rLipLowerInner",
+  "rLipLowerOuter",
+  "rLipNasolabialCrease",
+  "rLipUpperInner",
+  "rLipUpperOuter",
+  "rMetatarsals",
+  "rMid1",
+  "rMid2",
+  "rMid3",
+  "rNasolabialLower",
+  "rNasolabialMiddle",
+  "rNasolabialMouthCorner",
+  "rNasolabialUpper",
+  "rNipple",
+  "rNostril",
+  "rPectoral",
+  "rPinky1",
+  "rPinky2",
+  "rPinky3",
+  "rRing1",
+  "rRing2",
+  "rRing3",
+  "rShin",
+  "rShldrBend",
+  "rShldrTwist",
+  "rSmallToe1",
+  "rSmallToe1_2",
+  "rSmallToe2",
+  "rSmallToe2_2",
+  "rSmallToe3",
+  "rSmallToe3_2",
+  "rSmallToe4",
+  "rSmallToe4_2",
+  "rSquintInner",
+  "rSquintOuter",
+  "rThighBend",
+  "rThighTwist",
+  "rThumb1",
+  "rThumb2",
+  "rThumb3",
+  "rToe",
+  "thigh_L",
+  "thigh_R",
+  "tongue01",
+  "tongue02",
+  "tongue03",
+  "tongue04",
+  "upperTeeth"
+ ],
+ "shape_keys": [
+  {
+   "name": "Basis",
+   "value": 1.0,
+   "driver": null
+  },
+  {
+   "name": "PHMBrowCompression_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "ePHMCheekCreaseL",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "ePHMCheekCreaseR",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "PHMCheeksDimpleCreaseL_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "PHMCheeksDimpleCreaseR_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "PHMNoseCompression_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "eJCMAfraid_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "eJCMAngry_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "eJCMFlirting_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "eJCMFrown_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "eJCMShock_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "eJCMSmileFullFace_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "eJCMSmileOpenFullFace_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "eJCMSurprise_HD_div2",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexBiceps_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexBiceps_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexCalf_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexCalf_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexCollarUpperBack_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexCollarUpperBack_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexGluteClench_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexGluteClench_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexHamstring_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexHamstring_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexQuad_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexQuad_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexTriceps_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFlexTriceps_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMAbdomen2Fwd_40",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMAbdomen2Side_24_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMAbdomen2Side_24_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMAbdomenFwd_35",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMAbdomenLowerFwd_Navel",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMAbdomenUpperFwd_Navel",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMChestFwd_35",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMChestSide_24_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMChestSide_24_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMCollarTwist_n30_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMCollarTwist_n30_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMCollarTwist_p30_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMCollarTwist_p30_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMCollarUp_55_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMCollarUp_55_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFootDwn_75_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMFootDwn_75_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMHDFootUp_40_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMHDFootUp_40_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMForeArmFwdL",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMForeArmFwdR",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMForeArmFwd_75_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMForeArmFwd_75_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMHandDwn_70_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMHandDwn_70_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMHandUp_80_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMHandUp_80_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMHeadBack_27",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMHeadFwd_25",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMNeckBack_27",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMNeckFwd_35",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMNeckLowerSide_40_L",
+   "value": 0.204,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMNeckLowerSide_40_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMNeckTwist_22_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMNeckTwist_22_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMPelvisFwd_25",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShinBend_155_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShinBend_155_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShinBend_90_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShinBend_90_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrDown_40_L",
+   "value": 0.3152,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrDown_40_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrFront_n110_Bend_n40_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrFront_n110_Bend_p90_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrFront_p110_Bend_n90_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrFront_p110_Bend_p40_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrFwd_110_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrFwd_110_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrUp_90_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMShldrUp_90_R",
+   "value": 0.0538,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMThighBack_35_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMThighBack_35_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMThighFwd_115_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMThighFwd_115_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMThighFwd_57_L",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMThighFwd_57_R",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMThighSide_85_L",
+   "value": 0.0594,
+   "driver": "x"
+  },
+  {
+   "name": "pJCMThighSide_85_R",
+   "value": 0.0265,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AnusSpread01_Left",
+   "value": 0.8422,
+   "driver": null
+  },
+  {
+   "name": "APR_AnusSpread01_Right",
+   "value": 0.8422,
+   "driver": null
+  },
+  {
+   "name": "APR_AnusSpread02_Left",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AnusSpread02_Right",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AnusSpread03_Left",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AnusSpread03_Right",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AnusSpread04_Left",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AnusSpread04_Right",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AnusSpread05",
+   "value": 0.8422,
+   "driver": null
+  },
+  {
+   "name": "APR_AP_Average_Default",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Average_DH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Average_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Average_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Average_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Average_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Big_DE",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Big_DH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Big_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Big_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Big_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Big_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Huge_DE",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Huge_DH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Huge_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Huge_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Huge_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Huge_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Insane_DE",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Small_Default",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Small_DH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Small_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Small_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Small_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Small_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Tiny_DH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Tiny_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Tiny_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Tiny_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_AP_Tiny_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_ButtSpread01_Left",
+   "value": 0.9567,
+   "driver": null
+  },
+  {
+   "name": "APR_ButtSpread01_Right",
+   "value": 0.9567,
+   "driver": null
+  },
+  {
+   "name": "APR_P_Average_Default",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_P_Small_Default",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread01_Left",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread01_Right",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread02_Left",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread02_Right",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread03_Left",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread03_Right",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread04_Left",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread04_Right",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread05_Left",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread05_Right",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_PussySpread06",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Average_DH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Average_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Average_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Average_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Average_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Big_Default",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Big_DH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Big_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Big_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Big_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Big_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Huge_Default",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Huge_DH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Huge_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Huge_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Huge_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Huge_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Insane_Default",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Small_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Small_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Small_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Small_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Tiny_DH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Tiny_DV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Tiny_Q",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Tiny_TI",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "APR_VP_Tiny_TP",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "Onlyasss 1-0xa6982ef",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "SDM_Pregnant02_NavelFIX",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "SDM_PregnantShape01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "Anus Gape",
+   "value": 0.7422,
+   "driver": null
+  },
+  {
+   "name": "ZExpansion Vag Gape Assist",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "ZExpansion Gape Width",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AC_Ripples01_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AC_Ripples02_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AC_Ripples03_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AC_Ripples04_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AC_Style01_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AC_Style02_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny01D",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP01_Tiny06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP02_Small06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP03_Average06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP04_Big06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP05_Huge06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP06_Insane01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_AP06_Insane01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_PussySnatch01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_PussySnatch02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_PussySnatch03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_PussySnatch04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_PussySnatch05",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_PussySnatch06",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny01D",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP01_Tiny06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP02_Small06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP03_Average06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP04_Big06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge02DHpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge02DHpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge03DVpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge03DVpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge04TPpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge04TPpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge05TIpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge05TIpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge06Qpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP05_Huge06Qpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP06_Insane01Dpi",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Ctrl_VP06_Insane01Dpo",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnalCanalDeep01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnalCanalDeep02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnalCanalIrregular01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnalCanalIrregular02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnalCanalShut01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnalCanalShut02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnalCanalShut03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnalCanalShut04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnalCanalSize",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnusBulge_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnusShut01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnusShut02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnusShut03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnusShut04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnusWiden",
+   "value": 0.6067,
+   "driver": null
+  },
+  {
+   "name": "AP_Shape_AnusWidenH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_AnusWidenV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixBendDown",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixBendUp",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixBulge",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixGape01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixGape02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixShut01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixShut02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixShut03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixShut04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixShut05",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixSmoothBorder",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixStyle01_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixStyle02_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixStyle03_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_CervixStyle04_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisBig",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisCovered01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisCovered02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisCovered03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisCovered04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisErect",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisExposed01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisExposed02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisExposed03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisExposed04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisGone",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisSmall01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisSmall02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisSmall03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_ClitorisSmall04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HoodStyle01_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HoodStyle02_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HoodStyle03_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HoodStyle04_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HoodThick",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HoodThin",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HymenOpen01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HymenShut01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HymenShut02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HymenShut03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HymenShut04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HymenShut05",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_HymenShut06",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_LabiaMajoraAlt",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_LabiaMajoraBulge",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_LabiaMajoraFlatten",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_LabiaMajoraInflate",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_LabiaMajoraThin",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_LabiaMinoraButterfly",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_LabiaMinoraThick",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_LabiaMinoraThin",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_MinoraStyle01_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_MinoraStyle02_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_MinoraStyle03_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_MinoraStyle04_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_UrethraBulge01_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_UrethraBulge02_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_UrethraGape01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_UrethraGape02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_UrethraShut01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_UrethraShut02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_UrethraShut03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_UrethraWidenH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_UrethraWidenV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VC_Ripples01_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VC_Ripples02_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VC_Ripples03_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VC_Ripples04_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VC_Ripples05_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VC_Ripples06_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginaClose01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginaClose02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginaClose03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginaClose04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginaWidenH",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginaWidenV",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginalCanalIrregular01",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginalCanalIrregular02",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginalCanalIrregular03",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginalCanalIrregular04",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginalCanalIrregular05",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VaginalCanalSize",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VestibuleStyle01_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VestibuleStyle02_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VestibuleStyle03_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  },
+  {
+   "name": "AP_Shape_VestibuleStyle04_Lv4",
+   "value": 0.0,
+   "driver": "x"
+  }
+ ],
+ "n_shape_keys": 415,
+ "n_key_drivers": 407,
+ "anus_candidates": [
+  {
+   "i": 1607,
+   "x": 0.0408,
+   "y": 0.3058,
+   "z": 0.9358
+  },
+  {
+   "i": 7802,
+   "x": -0.0405,
+   "y": 0.3029,
+   "z": 0.9364
+  },
+  {
+   "i": 3082,
+   "x": 0.0326,
+   "y": 0.2956,
+   "z": 1.0057
+  },
+  {
+   "i": 9267,
+   "x": -0.0323,
+   "y": 0.2926,
+   "z": 1.0059
+  },
+  {
+   "i": 3313,
+   "x": 0.033,
+   "y": 0.2712,
+   "z": 1.0566
+  },
+  {
+   "i": 9493,
+   "x": -0.0328,
+   "y": 0.268,
+   "z": 1.0568
+  },
+  {
+   "i": 3077,
+   "x": 0.0006,
+   "y": 0.2542,
+   "z": 0.9958
+  },
+  {
+   "i": 9262,
+   "x": -0.0015,
+   "y": 0.251,
+   "z": 0.996
+  },
+  {
+   "i": 1604,
+   "x": 0.0004,
+   "y": 0.2506,
+   "z": 0.9367
+  },
+  {
+   "i": 7799,
+   "x": -0.0013,
+   "y": 0.2478,
+   "z": 0.9375
+  },
+  {
+   "i": 3307,
+   "x": 0.0054,
+   "y": 0.2424,
+   "z": 1.0451
+  },
+  {
+   "i": 9488,
+   "x": -0.0061,
+   "y": 0.2392,
+   "z": 1.0449
+  }
+ ],
+ "anus_landmark": {
+  "i": 1607,
+  "x": 0.0408,
+  "y": 0.3058,
+  "z": 0.9358
+ },
+ "verts_within_10mm": 1,
+ "verts_within_20mm": 1,
+ "verts_within_30mm": 1,
+ "boundary_edges_within_2cm": 0,
+ "hole_present": false,
+ "materials_near_anus": {
+  "Torso-6_WET": 3,
+  "Torso-5": 1
+ },
+ "keys_moving_anus_region": [
+  {
+   "key": "APR_AP_Huge_TI",
+   "total_move_m": 0.07075
+  },
+  {
+   "key": "APR_AP_Huge_Q",
+   "total_move_m": 0.07032
+  },
+  {
+   "key": "Onlyasss 1-0xa6982ef",
+   "total_move_m": 0.06956
+  },
+  {
+   "key": "APR_AP_Huge_TP",
+   "total_move_m": 0.05908
+  },
+  {
+   "key": "APR_AP_Huge_DV",
+   "total_move_m": 0.04981
+  },
+  {
+   "key": "APR_AP_Insane_DE",
+   "total_move_m": 0.04038
+  },
+  {
+   "key": "APR_AP_Big_Q",
+   "total_move_m": 0.03749
+  },
+  {
+   "key": "APR_AP_Big_TI",
+   "total_move_m": 0.03513
+  },
+  {
+   "key": "APR_AP_Huge_DH",
+   "total_move_m": 0.03421
+  },
+  {
+   "key": "pJCMPelvisFwd_25",
+   "total_move_m": 0.02224
+  },
+  {
+   "key": "APR_AP_Big_DV",
+   "total_move_m": 0.02112
+  },
+  {
+   "key": "pJCMThighSide_85_L",
+   "total_move_m": 0.02019
+  }
+ ],
+ "actions": {
+  "RETARGETED_TOP15_v151_kiriko_v2": {
+   "fcurves": 204,
+   "frame_range": [
+    1.0,
+    160.0
+   ],
+   "paths_sample": [
+    "pose.bones[\"CenterBrow\"].rotation_euler",
+    "pose.bones[\"LipLowerMiddle\"].rotation_euler",
+    "pose.bones[\"LipUpperMiddle\"].rotation_euler",
+    "pose.bones[\"abdomenLower\"].rotation_euler",
+    "pose.bones[\"chestUpper\"].rotation_euler",
+    "pose.bones[\"head\"].rotation_euler",
+    "pose.bones[\"hip\"].location",
+    "pose.bones[\"hip\"].rotation_euler",
+    "pose.bones[\"lBreast\"].rotation_euler",
+    "pose.bones[\"lBrowInner\"].rotation_euler"
+   ],
+   "hip_pelvis_paths": [
+    "pose.bones[\"hip\"].location",
+    "pose.bones[\"hip\"].rotation_euler"
+   ]
+  },
+  "RETARGETED_TOP15_v151_kiriko_v2_SPREAD": {
+   "fcurves": 7,
+   "frame_range": [
+    1.0,
+    160.0
+   ],
+   "paths_sample": [
+    "key_blocks[\"APR_AnusSpread01_Left\"].value",
+    "key_blocks[\"APR_AnusSpread01_Right\"].value",
+    "key_blocks[\"APR_AnusSpread05\"].value",
+    "key_blocks[\"APR_ButtSpread01_Left\"].value",
+    "key_blocks[\"APR_ButtSpread01_Right\"].value",
+    "key_blocks[\"AP_Shape_AnusWiden\"].value",
+    "key_blocks[\"Anus Gape\"].value"
+   ],
+   "hip_pelvis_paths": []
+  },
+  "Torso-6_WETAction": {
+   "fcurves": 2,
+   "frame_range": [
+    1.0,
+    160.0
+   ],
+   "paths_sample": [
+    "nodes[\"DAZ Top Coat\"].inputs[3].default_value",
+    "nodes[\"DAZ Top Coat\"].inputs[6].default_value"
+   ],
+   "hip_pelvis_paths": []
+  }
+ },
+ "pelvis_samples": [
+  {
+   "f": 1,
+   "pelvis_head_world": [
+    0.0405,
+    -0.0484,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 11,
+   "pelvis_head_world": [
+    0.0556,
+    -0.0544,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 21,
+   "pelvis_head_world": [
+    0.0397,
+    -0.0451,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 31,
+   "pelvis_head_world": [
+    0.0225,
+    0.005,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 41,
+   "pelvis_head_world": [
+    0.0224,
+    0.0406,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 51,
+   "pelvis_head_world": [
+    0.017,
+    0.0543,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 61,
+   "pelvis_head_world": [
+    0.0072,
+    0.0738,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 71,
+   "pelvis_head_world": [
+    -0.0016,
+    0.0612,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 81,
+   "pelvis_head_world": [
+    0.0005,
+    0.0541,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 91,
+   "pelvis_head_world": [
+    -0.0047,
+    0.0365,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 101,
+   "pelvis_head_world": [
+    -0.0202,
+    0.0151,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 111,
+   "pelvis_head_world": [
+    -0.0332,
+    -0.008,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 121,
+   "pelvis_head_world": [
+    -0.0417,
+    -0.0265,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 131,
+   "pelvis_head_world": [
+    -0.0469,
+    -0.0439,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 141,
+   "pelvis_head_world": [
+    -0.0531,
+    -0.0536,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "f": 151,
+   "pelvis_head_world": [
+    -0.0543,
+    -0.0575,
+    1.1158
+   ],
+   "pelvis_rot_euler": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ]
+}

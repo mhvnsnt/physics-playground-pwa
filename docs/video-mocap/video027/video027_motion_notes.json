@@ -1,0 +1,171 @@
+{
+ "video": 27,
+ "share_url": "https://www.facebook.com/share/r/1D9z6qB5dH/",
+ "canonical_url": "https://www.facebook.com/reel/1087746660515924",
+ "owner": "unknown (not in failed-list record; not invented)",
+ "caption": null,
+ "bytes": 2064778,
+ "sha256": "a01cfa3a43929679b80a97a9e08112323650a553dfd75860ea4227aca142505a",
+ "codec": "H.264",
+ "resolution": "720x1280",
+ "fps": 30,
+ "duration_s": 9.2,
+ "frames": 276,
+ "tracks": {
+  "pose": 276,
+  "face_mesh": 273,
+  "blendshapes": 273,
+  "eyes_lips": 273,
+  "hands_frames": 197,
+  "body_params_rows": 276
+ },
+ "body_params_pose_norm_median": {
+  "shoulder_width_pose_norm_median": 0.3008,
+  "hip_width_pose_norm_median": 0.2351,
+  "hip_cx_median": 0.4295,
+  "hip_cy_median": 0.7157,
+  "hip_cx_range": [
+   0.374,
+   0.5558
+  ],
+  "hip_cy_range": [
+   0.6407,
+   0.7348
+  ]
+ },
+ "silhouette_row_width_px_median": {
+  "shoulder_width_mask_px": 289.0,
+  "hip_width_mask_px": 411.0,
+  "waist_width_mask_px": 315.5,
+  "chest_width_mask_px": 313.5,
+  "thigh_width_mask_px": 374.5,
+  "calf_width_mask_px": null
+ },
+ "jiggle_proxies_detrend_sd": {
+  "hip_width_sd": 0.0074,
+  "shoulder_width_sd": 0.0138,
+  "hip_cy_sd": 0.008
+ },
+ "segmentation_frames": 276,
+ "upright_frames": 276,
+ "horizontal_frames": 0,
+ "buttocks": "Clothed, frontal view; rear profile NOT MEASURED; no 3D depth claimed.",
+ "blender_lessons": [
+  "Upright frontal dance with skirt flare \u2014 a reference for dance motion plus skirt secondary motion.",
+  "Face is near-full here (273/276 face frames \u2014 frontal throughout), so the face/eye/lip layer is well covered.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing.",
+  "Pose widths are 2D projection spans, NOT anatomical widths."
+ ],
+ "recovery": "yt-dlp failed first (see RECOVERED.md); recovered 2026-11-04 via FDown browser public link box, no login, no private-video tool. No re-download by this job; source file verified by byte size before copying.",
+ "body_regions": {
+  "video": "027",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 276,
+  "segments": {
+   "0": {
+    "n_frames": 276,
+    "breast_L_cy": {
+     "n_visible": 276,
+     "amp_norm": 0.004,
+     "freq_hz": 2.3913043478260874,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0207,
+     "coverage": 1.0,
+     "mean_norm": 0.5606
+    },
+    "breast_R_cy": {
+     "n_visible": 276,
+     "amp_norm": 0.0033,
+     "freq_hz": 2.3913043478260874,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0213,
+     "coverage": 1.0,
+     "mean_norm": 0.5602
+    },
+    "breast_L_cx": {
+     "n_visible": 276,
+     "amp_norm": 0.0095,
+     "freq_hz": 2.5000000000000004,
+     "bursts": [],
+     "peak_disp_frame": 23,
+     "peak_disp_norm": 0.0327,
+     "coverage": 1.0,
+     "mean_norm": 0.3038
+    },
+    "breast_R_cx": {
+     "n_visible": 276,
+     "amp_norm": 0.0103,
+     "freq_hz": 2.5000000000000004,
+     "bursts": [],
+     "peak_disp_frame": 255,
+     "peak_disp_norm": 0.0404,
+     "coverage": 1.0,
+     "mean_norm": 0.537
+    },
+    "hip_L_cy": {
+     "n_visible": 276,
+     "amp_norm": 0.0057,
+     "freq_hz": 2.3913043478260874,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0341,
+     "coverage": 1.0,
+     "mean_norm": 0.7126
+    },
+    "hip_R_cy": {
+     "n_visible": 276,
+     "amp_norm": 0.0058,
+     "freq_hz": 2.5000000000000004,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0351,
+     "coverage": 1.0,
+     "mean_norm": 0.7122
+    },
+    "mons_cy": {
+     "n_visible": 276,
+     "amp_norm": 0.0056,
+     "freq_hz": 2.5000000000000004,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0399,
+     "coverage": 1.0,
+     "mean_norm": 0.7449
+    },
+    "hip_cy": {
+     "n_visible": 276,
+     "amp_norm": 0.0058,
+     "freq_hz": 2.3913043478260874,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0353,
+     "coverage": 1.0,
+     "mean_norm": 0.7131
+    },
+    "chest_cy": {
+     "n_visible": 276,
+     "amp_norm": 0.0035,
+     "freq_hz": 2.3913043478260874,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0214,
+     "coverage": 1.0,
+     "mean_norm": 0.5604
+    },
+    "hip_cx": {
+     "n_visible": 276,
+     "amp_norm": 0.0137,
+     "freq_hz": 2.5000000000000004,
+     "bursts": [],
+     "peak_disp_frame": 43,
+     "peak_disp_norm": 0.042,
+     "coverage": 1.0,
+     "mean_norm": 0.4322
+    }
+   }
+  }
+ }
+}

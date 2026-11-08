@@ -1,1 +1,195 @@
-{"blender_lessons":["Pole-dance movement reference: standing hip sway and weight shift, steps and turns around a pole, one-hand pole grips, kneeling poses, and leg lifts/extensions - a reference for dance/idle motion and pole-grip hand poses, NOT a walk and NOT a poke reference.","Hip-centre travel is wide (hip_cx range 0.1176-0.9325 in upright frames) because she circles the pole - use as a guide for hip travel around a fixed prop, not as a straight-line walk path.","No poke/press/contact on the body appears - teaches no dent or press timing; do not use for belly-poke parameters. Only hand-to-pole grip timing is present.","Face layer must come from another source (0 face frames - dark blue light, side-profile turns)."],"body_params_pose_norm_median_upright":{"hip_cx_median_upright":0.5249,"hip_cx_range_upright":[0.1176,0.9325],"hip_cy_median_upright":0.5349,"hip_cy_range_upright":[0.3982,0.7863],"hip_width_pose_norm_median_upright":0.0885,"shoulder_width_pose_norm_median_upright":0.1048},"buttocks":"Visible in side/back views, clothed in shorts; lobe separation / crack line NOT VISIBLE as a separation line; no 3D depth claimed.","canonical_url":"https://www.facebook.com/reel/3747944782026953","caption":"Moving how the music makes me feel","duration_s":44.767,"filter":{"horizontal_adapted_pass":1288,"horizontal_adapted_rule":"same visibility/coordinate tests, shoulder-hip centre distance >= 0.15, no vertical test","horizontal_adapted_total":1343,"primary":"upright","reason":"subject is mostly standing/dancing upright; horizontal-adapted also keeps the kneeling/leaning-back end section","upright_pass":1068,"upright_rule":"shoulders and hips visibility >= 0.5, coordinates in 0-1, hip_cy - sh_cy >= 0.1","upright_total":1343},"fps":30,"frames":1343,"jiggle_proxies_detrend_sd_upright":{"hip_cy_sd":0.0036,"hip_width_sd":0.0155,"shoulder_width_sd":0.0204},"notes":"Single subject only, no second person in any frame check. Thigh gap NOT MEASURABLE as a frontal gap (side-profile turns, legs around the pole; thigh-gap rows present in 1186/1343 body-param rows, median 0 px, not reported as a frontal gap). Knee visibility (pose-detected frames): left knee >=0.5 on 1233/1323, right knee 1275/1323. Hands: 283/1343 frames, one hand at a time, mostly gripping the pole. Segmentation frames 1343/1343. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape. Pose widths are foreshortened by side-profile turns, NOT frontal widths. Jiggle proxies are motion-dominated, NOT tissue jiggle; tissue displacement NOT MEASURED. No retarget claimed. No cm. No ARKit/Rokoko. Private only, nothing pushed.","original_bytes":11523333,"original_codec":"AV1","original_sha256":"cd94bb5487bcd579f67d977e39b55ad23d9daa45106e589d7e53a7d0171476ea","owner":"Inari Kira","resolution":"1440x2560","share_url":"https://www.facebook.com/share/r/1EmCxgEBsV/","silhouette_row_width_px_median_upright":{"calf_px":542.0,"chest_px":419.0,"hip_px":487.0,"shoulder_px":385.0,"thigh_px":502.5,"waist_px":418.0},"tracking_input":"v144-h264.mp4","tracking_input_bytes":21281184,"tracking_input_codec":"H.264","tracking_input_sha256":"c5bb5a2f4063f9e4733a3008b1ab10d58f88f24a0611ca47b48d2fb25a516118","tracks":{"blendshapes":0,"body_params_rows":1343,"eyes_lips":0,"face_mesh":0,"hand0_labels":{"Left":78,"Right":205},"hands_frames":283,"hands_per_frame":"always exactly 1 hand in detected frames, never 2","pose":1323,"segmentation_frames":1343},"video":144}
+{
+ "blender_lessons": [
+  "Pole-dance movement reference: standing hip sway and weight shift, steps and turns around a pole, one-hand pole grips, kneeling poses, and leg lifts/extensions - a reference for dance/idle motion and pole-grip hand poses, NOT a walk and NOT a poke reference.",
+  "Hip-centre travel is wide (hip_cx range 0.1176-0.9325 in upright frames) because she circles the pole - use as a guide for hip travel around a fixed prop, not as a straight-line walk path.",
+  "No poke/press/contact on the body appears - teaches no dent or press timing; do not use for belly-poke parameters. Only hand-to-pole grip timing is present.",
+  "Face layer must come from another source (0 face frames - dark blue light, side-profile turns)."
+ ],
+ "body_params_pose_norm_median_upright": {
+  "hip_cx_median_upright": 0.5249,
+  "hip_cx_range_upright": [
+   0.1176,
+   0.9325
+  ],
+  "hip_cy_median_upright": 0.5349,
+  "hip_cy_range_upright": [
+   0.3982,
+   0.7863
+  ],
+  "hip_width_pose_norm_median_upright": 0.0885,
+  "shoulder_width_pose_norm_median_upright": 0.1048
+ },
+ "buttocks": "Visible in side/back views, clothed in shorts; lobe separation / crack line NOT VISIBLE as a separation line; no 3D depth claimed.",
+ "canonical_url": "https://www.facebook.com/reel/3747944782026953",
+ "caption": "Moving how the music makes me feel",
+ "duration_s": 44.767,
+ "filter": {
+  "horizontal_adapted_pass": 1288,
+  "horizontal_adapted_rule": "same visibility/coordinate tests, shoulder-hip centre distance >= 0.15, no vertical test",
+  "horizontal_adapted_total": 1343,
+  "primary": "upright",
+  "reason": "subject is mostly standing/dancing upright; horizontal-adapted also keeps the kneeling/leaning-back end section",
+  "upright_pass": 1068,
+  "upright_rule": "shoulders and hips visibility >= 0.5, coordinates in 0-1, hip_cy - sh_cy >= 0.1",
+  "upright_total": 1343
+ },
+ "fps": 30,
+ "frames": 1343,
+ "jiggle_proxies_detrend_sd_upright": {
+  "hip_cy_sd": 0.0036,
+  "hip_width_sd": 0.0155,
+  "shoulder_width_sd": 0.0204
+ },
+ "notes": "Single subject only, no second person in any frame check. Thigh gap NOT MEASURABLE as a frontal gap (side-profile turns, legs around the pole; thigh-gap rows present in 1186/1343 body-param rows, median 0 px, not reported as a frontal gap). Knee visibility (pose-detected frames): left knee >=0.5 on 1233/1323, right knee 1275/1323. Hands: 283/1343 frames, one hand at a time, mostly gripping the pole. Segmentation frames 1343/1343. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape. Pose widths are foreshortened by side-profile turns, NOT frontal widths. Jiggle proxies are motion-dominated, NOT tissue jiggle; tissue displacement NOT MEASURED. No retarget claimed. No cm. No ARKit/Rokoko. Private only, nothing pushed.",
+ "original_bytes": 11523333,
+ "original_codec": "AV1",
+ "original_sha256": "cd94bb5487bcd579f67d977e39b55ad23d9daa45106e589d7e53a7d0171476ea",
+ "owner": "Inari Kira",
+ "resolution": "1440x2560",
+ "share_url": "https://www.facebook.com/share/r/1EmCxgEBsV/",
+ "silhouette_row_width_px_median_upright": {
+  "calf_px": 542.0,
+  "chest_px": 419.0,
+  "hip_px": 487.0,
+  "shoulder_px": 385.0,
+  "thigh_px": 502.5,
+  "waist_px": 418.0
+ },
+ "tracking_input": "v144-h264.mp4",
+ "tracking_input_bytes": 21281184,
+ "tracking_input_codec": "H.264",
+ "tracking_input_sha256": "c5bb5a2f4063f9e4733a3008b1ab10d58f88f24a0611ca47b48d2fb25a516118",
+ "tracks": {
+  "blendshapes": 0,
+  "body_params_rows": 1343,
+  "eyes_lips": 0,
+  "face_mesh": 0,
+  "hand0_labels": {
+   "Left": 78,
+   "Right": 205
+  },
+  "hands_frames": 283,
+  "hands_per_frame": "always exactly 1 hand in detected frames, never 2",
+  "pose": 1323,
+  "segmentation_frames": 1343
+ },
+ "video": 144,
+ "body_regions": {
+  "video": "144",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 1343,
+  "segments": {
+   "0": {
+    "n_frames": 1343,
+    "breast_L_cy": {
+     "n_visible": 1280,
+     "amp_norm": 0.0048,
+     "freq_hz": 2.2616407982261637,
+     "bursts": [],
+     "peak_disp_frame": 468,
+     "peak_disp_norm": 0.0439,
+     "coverage": 0.953,
+     "mean_norm": 0.4718
+    },
+    "breast_R_cy": {
+     "n_visible": 1282,
+     "amp_norm": 0.0047,
+     "freq_hz": 2.2508792497069168,
+     "bursts": [],
+     "peak_disp_frame": 468,
+     "peak_disp_norm": 0.0477,
+     "coverage": 0.955,
+     "mean_norm": 0.4712
+    },
+    "breast_L_cx": {
+     "n_visible": 1280,
+     "amp_norm": 0.0167,
+     "freq_hz": 1.596452328159645,
+     "bursts": [
+      {
+       "start_frame": 457,
+       "peak_frame": 459,
+       "amp_norm": 0.0858,
+       "len_frames": 8
+      }
+     ],
+     "peak_disp_frame": 769,
+     "peak_disp_norm": 0.1042,
+     "coverage": 0.953,
+     "mean_norm": 0.4051
+    },
+    "breast_R_cx": {
+     "n_visible": 1282,
+     "amp_norm": 0.0098,
+     "freq_hz": 1.7936694021101993,
+     "bursts": [],
+     "peak_disp_frame": 469,
+     "peak_disp_norm": 0.0758,
+     "coverage": 0.955,
+     "mean_norm": 0.5847
+    },
+    "hip_L_cy": {
+     "n_visible": 1277,
+     "amp_norm": 0.0049,
+     "freq_hz": 2.3542600896860986,
+     "bursts": [],
+     "peak_disp_frame": 468,
+     "peak_disp_norm": 0.0382,
+     "coverage": 0.951,
+     "mean_norm": 0.5692
+    },
+    "hip_R_cy": {
+     "n_visible": 1280,
+     "amp_norm": 0.0045,
+     "freq_hz": 0.9333333333333333,
+     "bursts": [],
+     "peak_disp_frame": 468,
+     "peak_disp_norm": 0.0384,
+     "coverage": 0.953,
+     "mean_norm": 0.5691
+    },
+    "mons_cy": {
+     "n_visible": 934,
+     "amp_norm": 0.0022,
+     "freq_hz": 1.38328530259366,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0179,
+     "coverage": 0.695,
+     "mean_norm": 0.5859
+    },
+    "hip_cy": {
+     "n_visible": 1323,
+     "amp_norm": 0.0035,
+     "freq_hz": 1.3367609254498716,
+     "bursts": [],
+     "peak_disp_frame": 468,
+     "peak_disp_norm": 0.0384,
+     "coverage": 0.985,
+     "mean_norm": 0.5674
+    },
+    "chest_cy": {
+     "n_visible": 1282,
+     "amp_norm": 0.0046,
+     "freq_hz": 2.2508792497069168,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0461,
+     "coverage": 0.955,
+     "mean_norm": 0.4714
+    },
+    "hip_cx": {
+     "n_visible": 1323,
+     "amp_norm": 0.0077,
+     "freq_hz": 1.6709511568123394,
+     "bursts": [],
+     "peak_disp_frame": 453,
+     "peak_disp_norm": 0.1015,
+     "coverage": 0.985,
+     "mean_norm": 0.5057
+    }
+   }
+  }
+ }
+}

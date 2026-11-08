@@ -1,0 +1,229 @@
+{
+ "video": 361,
+ "share_url": "https://www.facebook.com/share/r/19z4ToNdUR/",
+ "canonical_url": "https://www.facebook.com/reel/1892207201939646/",
+ "download": {
+  "file": "v361.mp4",
+  "sha256": "6639a1a6ce9b5a60e622de57baeb4af01c13f56463133f2035edb4ab9d5cdad2",
+  "codec": "h264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "duration_s": 6.409,
+  "nominal_frames": 192
+ },
+ "track_counts": {
+  "frames": 188,
+  "pose": 188,
+  "face_mesh": 188,
+  "blendshapes": 188,
+  "eyes_lips": 188,
+  "hands": 5,
+  "hands_one": 5,
+  "hands_two": 0,
+  "body_rows": 188,
+  "seg_detected": 188
+ },
+ "blendshape_maxima": {
+  "mouthPucker": {
+   "max": 0.924,
+   "frame": 104,
+   "median": 0.2075
+  },
+  "mouthFunnel": {
+   "max": 0.5238,
+   "frame": 50,
+   "median": 0.0471
+  },
+  "jawOpen": {
+   "max": 0.5664,
+   "frame": 10,
+   "median": 0.0026
+  },
+  "browInnerUp": {
+   "max": 0.9947,
+   "frame": 133,
+   "median": 0.9664
+  },
+  "browDownLeft": {
+   "max": 0.0241,
+   "frame": 171,
+   "median": 0.0
+  },
+  "browDownRight": {
+   "max": 0.0275,
+   "frame": 171,
+   "median": 0.0
+  },
+  "eyeBlinkLeft": {
+   "max": 0.8652,
+   "frame": 51,
+   "median": 0.1889
+  },
+  "eyeBlinkRight": {
+   "max": 0.7721,
+   "frame": 75,
+   "median": 0.0886
+  },
+  "eyeLookUpLeft": {
+   "max": 0.0291,
+   "frame": 127,
+   "median": 0.0071
+  },
+  "eyeLookUpRight": {
+   "max": 0.0392,
+   "frame": 171,
+   "median": 0.008
+  },
+  "mouthSmileLeft": {
+   "max": 0.7174,
+   "frame": 40,
+   "median": 0.1288
+  },
+  "mouthSmileRight": {
+   "max": 0.8595,
+   "frame": 175,
+   "median": 0.1129
+  },
+  "mouthFrownLeft": {
+   "max": 0.1025,
+   "frame": 111,
+   "median": 0.0029
+  },
+  "mouthFrownRight": {
+   "max": 0.1105,
+   "frame": 111,
+   "median": 0.0025
+  },
+  "cheekPuff": {
+   "max": 0.001,
+   "frame": 18,
+   "median": 0.0
+  },
+  "noseSneerLeft": {
+   "max": 0.0001,
+   "frame": 56,
+   "median": 0.0
+  },
+  "noseSneerRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  }
+ },
+ "jiggle_proxy": {
+  "shoulder_width_mask_norm": {
+   "n": 188,
+   "median": 0.9611,
+   "iqr": 0.1555,
+   "std": 0.1105,
+   "iqr_pct_of_median": 16.18
+  }
+ },
+ "scene_cuts_frames": [],
+ "segments": "0-187: one continuous take, no scene cuts. Face performance only; body numbers are crop spans, never anatomy.",
+ "tongue": "No tongue column in tracker output. Any visible tongue is reference only, never tracked.",
+ "status": "TRACKED",
+ "motion_label": "FEMALE single-subject, head-and-shoulders selfie indoors, talking / pout / smile, camera tilts sideways late. Body below chest NOT in frame.",
+ "body_regions": {
+  "video": "361",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 188,
+  "segments": {
+   "0": {
+    "n_frames": 188,
+    "breast_L_cy": {
+     "n_visible": 112,
+     "amp_norm": 0.018,
+     "freq_hz": 2.7906976744186047,
+     "bursts": [],
+     "peak_disp_frame": 145,
+     "peak_disp_norm": 0.1054,
+     "coverage": 0.596,
+     "mean_norm": 0.967
+    },
+    "breast_R_cy": {
+     "n_visible": 154,
+     "amp_norm": 0.0053,
+     "freq_hz": 1.875,
+     "bursts": [],
+     "peak_disp_frame": 162,
+     "peak_disp_norm": 0.0213,
+     "coverage": 0.819,
+     "mean_norm": 0.8881
+    },
+    "breast_L_cx": {
+     "n_visible": 112,
+     "amp_norm": 0.0105,
+     "freq_hz": 1.0465116279069768,
+     "bursts": [],
+     "peak_disp_frame": 144,
+     "peak_disp_norm": 0.0504,
+     "coverage": 0.596,
+     "mean_norm": 0.2118
+    },
+    "breast_R_cx": {
+     "n_visible": 154,
+     "amp_norm": 0.0134,
+     "freq_hz": 0.703125,
+     "bursts": [],
+     "peak_disp_frame": 111,
+     "peak_disp_norm": 0.0479,
+     "coverage": 0.819,
+     "mean_norm": 0.6057
+    },
+    "hip_R_cy": {
+     "n_visible": 36,
+     "amp_norm": 0.0472,
+     "freq_hz": 0.8333333333333334,
+     "bursts": [],
+     "peak_disp_frame": 152,
+     "peak_disp_norm": 0.16,
+     "coverage": 0.191,
+     "mean_norm": 0.7096
+    },
+    "mons_cy": {
+     "n_visible": 35,
+     "amp_norm": 0.0516,
+     "freq_hz": 0.8571428571428571,
+     "bursts": [],
+     "peak_disp_frame": 153,
+     "peak_disp_norm": 0.1862,
+     "coverage": 0.186,
+     "mean_norm": 0.713
+    },
+    "hip_cy": {
+     "n_visible": 188,
+     "amp_norm": 0.01,
+     "freq_hz": 1.9148936170212767,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.055,
+     "coverage": 1.0,
+     "mean_norm": 1.184
+    },
+    "chest_cy": {
+     "n_visible": 154,
+     "amp_norm": 0.0055,
+     "freq_hz": 1.875,
+     "bursts": [],
+     "peak_disp_frame": 162,
+     "peak_disp_norm": 0.0213,
+     "coverage": 0.819,
+     "mean_norm": 0.8875
+    },
+    "hip_cx": {
+     "n_visible": 188,
+     "amp_norm": 0.0132,
+     "freq_hz": 3.5106382978723407,
+     "bursts": [],
+     "peak_disp_frame": 176,
+     "peak_disp_norm": 0.0528,
+     "coverage": 1.0,
+     "mean_norm": 0.1
+    }
+   }
+  }
+ }
+}

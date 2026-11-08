@@ -1,1 +1,169 @@
-{"body_params_honesty":{"buttocks":"visible clothed, angled view; no 3D depth, no separation measurement","hip_width_pose_norm_median":0.1454,"jiggle":"NOT MEASURED as tissue jiggle; variation is stance sway and camera tilt","note":"Camera tilted, subject angled to mirror; widths are angled-view, NOT frontal anatomical widths.","shoulder_width_pose_norm_median":0.2465,"thigh_gap_px":"0 on all 160 mask rows (thighs touch/overlap in stance)","units":"normalised / pixels only, NOT cm"},"canonical_reel":"https://www.facebook.com/reel/905729965203817","caption":null,"caveats":["Phone occludes part of the right side of the face in every frame check; right-side face values are less reliable than left-side values despite 160/160 detection.","No tongue track channel; a retarget from these tracks alone would leave the tongue still.","No retarget claimed; no cm measurements; no ARKit/Rokoko claims."],"codec":"VP9","content":"Single woman mirror selfie in a clothing store/dressing room: black zip romper, phone in one hand covering part of the right side of her face, legs-apart stance, weight shift, slight hip sway, free-arm swing, sustained lip pout late in clip. No second person, no walk, no dance, no stretch.","download_route":"pinned yt-dlp route, first try, no login/cookie/browser","duration_s":5.333,"face_highlights":{"browInnerUp_max":0.7846,"browInnerUp_median":0.2711,"eye_open_median_L":0.3084,"eye_open_median_R":0.2874,"jawOpen_max":0.0494,"jawOpen_median":0.0058,"mouthPucker_frames_over_0.5":29,"mouthPucker_max":0.9445,"mouthPucker_max_frame":130,"mouthPucker_median":0.0238,"tongue_channel":"NONE - no tongue column in tracker blendshape output"},"file":"v151.mp4","fps":30,"frames":160,"h264_copy":false,"h264_copy_note":"VP9 reads all 160 frames in OpenCV; tracking ran on v151.mp4 directly.","height":1440,"lesson":"Mirror-posing / idle-stance reference and pout-family face reference (pairs with 143 and 147). NOT a walk, dance, stretch, or poke reference. No poke/press/dent appears.","needs_fdown":false,"owner":"Mercedes Demon","sha256":"3017f1eff6ad5f6b87b376a12282173ece59e419e3326f74d426d27d390114c5","share_url":"https://www.facebook.com/share/r/1E9gLuXzMR/","size_bytes":1345348,"status":"TRACKED","tracks":{"body_params":"160 rows","eyes_lips":"160/160","face_blendshapes_52":"160/160","face_mesh_478":"160/160","hands_2x21":"160/160 (150 two-hand, 10 one-hand)","pose_33":"160/160"},"video":151,"width":1080}
+{
+ "body_params_honesty": {
+  "buttocks": "visible clothed, angled view; no 3D depth, no separation measurement",
+  "hip_width_pose_norm_median": 0.1454,
+  "jiggle": "NOT MEASURED as tissue jiggle; variation is stance sway and camera tilt",
+  "note": "Camera tilted, subject angled to mirror; widths are angled-view, NOT frontal anatomical widths.",
+  "shoulder_width_pose_norm_median": 0.2465,
+  "thigh_gap_px": "0 on all 160 mask rows (thighs touch/overlap in stance)",
+  "units": "normalised / pixels only, NOT cm"
+ },
+ "canonical_reel": "https://www.facebook.com/reel/905729965203817",
+ "caption": null,
+ "caveats": [
+  "Phone occludes part of the right side of the face in every frame check; right-side face values are less reliable than left-side values despite 160/160 detection.",
+  "No tongue track channel; a retarget from these tracks alone would leave the tongue still.",
+  "No retarget claimed; no cm measurements; no ARKit/Rokoko claims."
+ ],
+ "codec": "VP9",
+ "content": "Single woman mirror selfie in a clothing store/dressing room: black zip romper, phone in one hand covering part of the right side of her face, legs-apart stance, weight shift, slight hip sway, free-arm swing, sustained lip pout late in clip. No second person, no walk, no dance, no stretch.",
+ "download_route": "pinned yt-dlp route, first try, no login/cookie/browser",
+ "duration_s": 5.333,
+ "face_highlights": {
+  "browInnerUp_max": 0.7846,
+  "browInnerUp_median": 0.2711,
+  "eye_open_median_L": 0.3084,
+  "eye_open_median_R": 0.2874,
+  "jawOpen_max": 0.0494,
+  "jawOpen_median": 0.0058,
+  "mouthPucker_frames_over_0.5": 29,
+  "mouthPucker_max": 0.9445,
+  "mouthPucker_max_frame": 130,
+  "mouthPucker_median": 0.0238,
+  "tongue_channel": "NONE - no tongue column in tracker blendshape output"
+ },
+ "file": "v151.mp4",
+ "fps": 30,
+ "frames": 160,
+ "h264_copy": false,
+ "h264_copy_note": "VP9 reads all 160 frames in OpenCV; tracking ran on v151.mp4 directly.",
+ "height": 1440,
+ "lesson": "Mirror-posing / idle-stance reference and pout-family face reference (pairs with 143 and 147). NOT a walk, dance, stretch, or poke reference. No poke/press/dent appears.",
+ "needs_fdown": false,
+ "owner": "Mercedes Demon",
+ "sha256": "3017f1eff6ad5f6b87b376a12282173ece59e419e3326f74d426d27d390114c5",
+ "share_url": "https://www.facebook.com/share/r/1E9gLuXzMR/",
+ "size_bytes": 1345348,
+ "status": "TRACKED",
+ "tracks": {
+  "body_params": "160 rows",
+  "eyes_lips": "160/160",
+  "face_blendshapes_52": "160/160",
+  "face_mesh_478": "160/160",
+  "hands_2x21": "160/160 (150 two-hand, 10 one-hand)",
+  "pose_33": "160/160"
+ },
+ "video": 151,
+ "width": 1080,
+ "body_regions": {
+  "video": "151",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 160,
+  "segments": {
+   "0": {
+    "n_frames": 160,
+    "breast_L_cy": {
+     "n_visible": 160,
+     "amp_norm": 0.0007,
+     "freq_hz": 0.5625,
+     "bursts": [],
+     "peak_disp_frame": 61,
+     "peak_disp_norm": 0.0042,
+     "coverage": 1.0,
+     "mean_norm": 0.4595
+    },
+    "breast_R_cy": {
+     "n_visible": 160,
+     "amp_norm": 0.0009,
+     "freq_hz": 0.5625,
+     "bursts": [],
+     "peak_disp_frame": 62,
+     "peak_disp_norm": 0.0059,
+     "coverage": 1.0,
+     "mean_norm": 0.4594
+    },
+    "breast_L_cx": {
+     "n_visible": 160,
+     "amp_norm": 0.0021,
+     "freq_hz": 1.6875,
+     "bursts": [],
+     "peak_disp_frame": 83,
+     "peak_disp_norm": 0.0083,
+     "coverage": 1.0,
+     "mean_norm": 0.3827
+    },
+    "breast_R_cx": {
+     "n_visible": 160,
+     "amp_norm": 0.0014,
+     "freq_hz": 3.0,
+     "bursts": [],
+     "peak_disp_frame": 62,
+     "peak_disp_norm": 0.0103,
+     "coverage": 1.0,
+     "mean_norm": 0.6175
+    },
+    "hip_L_cy": {
+     "n_visible": 160,
+     "amp_norm": 0.0006,
+     "freq_hz": 1.5,
+     "bursts": [],
+     "peak_disp_frame": 60,
+     "peak_disp_norm": 0.0029,
+     "coverage": 1.0,
+     "mean_norm": 0.6
+    },
+    "hip_R_cy": {
+     "n_visible": 160,
+     "amp_norm": 0.0006,
+     "freq_hz": 0.9375,
+     "bursts": [],
+     "peak_disp_frame": 60,
+     "peak_disp_norm": 0.0031,
+     "coverage": 1.0,
+     "mean_norm": 0.6006
+    },
+    "mons_cy": {
+     "n_visible": 160,
+     "amp_norm": 0.0006,
+     "freq_hz": 0.9375,
+     "bursts": [],
+     "peak_disp_frame": 60,
+     "peak_disp_norm": 0.0032,
+     "coverage": 1.0,
+     "mean_norm": 0.6222
+    },
+    "hip_cy": {
+     "n_visible": 160,
+     "amp_norm": 0.0005,
+     "freq_hz": 0.5625,
+     "bursts": [],
+     "peak_disp_frame": 60,
+     "peak_disp_norm": 0.0032,
+     "coverage": 1.0,
+     "mean_norm": 0.6008
+    },
+    "chest_cy": {
+     "n_visible": 160,
+     "amp_norm": 0.0008,
+     "freq_hz": 0.5625,
+     "bursts": [],
+     "peak_disp_frame": 62,
+     "peak_disp_norm": 0.0049,
+     "coverage": 1.0,
+     "mean_norm": 0.4595
+    },
+    "hip_cx": {
+     "n_visible": 160,
+     "amp_norm": 0.0011,
+     "freq_hz": 2.4375,
+     "bursts": [],
+     "peak_disp_frame": 12,
+     "peak_disp_norm": 0.0045,
+     "coverage": 1.0,
+     "mean_norm": 0.4526
+    }
+   }
+  }
+ }
+}

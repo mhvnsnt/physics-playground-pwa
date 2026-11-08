@@ -1,0 +1,292 @@
+3 NO-SOURCE
+9 NO-SOURCE
+14 START /home/hatch/workspace/video-mocap/v14-tatiana-h264.mp4
+14 EXIT 0 v014_face_mesh.csv 181 rows
+v014_face_blendshapes.csv 181 rows
+v014_eyes_lips.csv 181 rows
+{"frames": 181, "fps": 26.049, "face_det": 147}
+
+18 START /home/hatch/workspace/video-mocap/v18-h264.mp4
+3 START /home/hatch/workspace/video-mocap/mocap-jiggle-calypso-h264.mp4
+3 EXIT 0 v003_face_mesh.csv 259 rows
+v003_face_blendshapes.csv 259 rows
+v003_eyes_lips.csv 259 rows
+{"frames": 259, "fps": 30.0, "face_det": 232}
+
+9 START /home/hatch/workspace/video-mocap/v09-calypso-hampton-h264.mp4
+9 EXIT 0 frame 300 face=False
+v009_face_mesh.csv 542 rows
+v009_face_blendshapes.csv 542 rows
+v009_eyes_lips.csv 542 rows
+{"frames": 542, "fps": 30.0, "face_det": 279}
+
+14 SKIP already done
+18 START /home/hatch/workspace/video-mocap/v18-h264.mp4
+3 SKIP already done
+9 SKIP already done
+14 SKIP already done
+18 SKIP already done
+22 START /home/hatch/workspace/video-mocap/v22-h264.mp4
+22 EXIT 0 =True
+frame 1800 face=True
+frame 2100 face=True
+frame 2400 face=True
+frame 2700 face=True
+frame 3000 face=True
+frame 3300 face=True
+frame 3600 face=True
+frame 3900 face=True
+frame 4200 face=True
+frame 4500 face=True
+frame 4800 face=True
+frame 5100 face=True
+v022_face_mesh.csv 5106 rows
+v022_face_blendshapes.csv 5106 rows
+v022_eyes_lips.csv 5106 rows
+{"frames": 5106, "fps": 30.0, "face_det": 4865}
+
+39 START /home/hatch/workspace/video-mocap/v39-h264.mp4
+39 EXIT 0 v039_face_mesh.csv 209 rows
+v039_face_blendshapes.csv 209 rows
+v039_eyes_lips.csv 209 rows
+{"frames": 209, "fps": 30.0, "face_det": 183}
+
+43 START /home/hatch/workspace/video-mocap/v43-h264.mp4
+43 EXIT 0 frame 300 face=False
+v043_face_mesh.csv 450 rows
+v043_face_blendshapes.csv 450 rows
+v043_eyes_lips.csv 450 rows
+{"frames": 450, "fps": 29.933, "face_det": 240}
+
+50 START /home/hatch/workspace/video-mocap/v50.mp4
+50 EXIT 0 frame 300 face=False
+frame 600 face=False
+frame 900 face=True
+frame 1200 face=True
+frame 1500 face=True
+frame 1800 face=True
+frame 2100 face=True
+v050_face_mesh.csv 2384 rows
+v050_face_blendshapes.csv 2384 rows
+v050_eyes_lips.csv 2384 rows
+{"frames": 2384, "fps": 30.0, "face_det": 1598}
+
+53 START /home/hatch/workspace/video-mocap/v53-h264.mp4
+53 EXIT 0 frame 300 face=True
+v053_face_mesh.csv 349 rows
+v053_face_blendshapes.csv 349 rows
+v053_eyes_lips.csv 349 rows
+{"frames": 349, "fps": 30.0, "face_det": 347}
+
+55 START /home/hatch/workspace/video-mocap/v55-h264.mp4
+55 EXIT 0 frame 300 face=True
+v055_face_mesh.csv 400 rows
+v055_face_blendshapes.csv 400 rows
+v055_eyes_lips.csv 400 rows
+{"frames": 400, "fps": 30.0, "face_det": 303}
+
+56 START /home/hatch/workspace/video-mocap/v56-h264.mp4
+56 EXIT 0 frame 300 face=True
+frame 600 face=True
+frame 900 face=True
+frame 1200 face=False
+frame 1500 face=True
+v056_face_mesh.csv 1777 rows
+v056_face_blendshapes.csv 1777 rows
+v056_eyes_lips.csv 1777 rows
+{"frames": 1777, "fps": 30.0, "face_det": 1250}
+
+62 START /home/hatch/workspace/video-mocap/v62-h264.mp4
+62 EXIT 0 frame 300 face=True
+v062_face_mesh.csv 455 rows
+v062_face_blendshapes.csv 455 rows
+v062_eyes_lips.csv 455 rows
+{"frames": 455, "fps": 29.97, "face_det": 319}
+
+65 START /home/hatch/workspace/video-mocap/v65-h264.mp4
+65 EXIT 0 v065_face_mesh.csv 275 rows
+v065_face_blendshapes.csv 275 rows
+v065_eyes_lips.csv 275 rows
+{"frames": 275, "fps": 30.0, "face_det": 273}
+
+66 START /home/hatch/workspace/video-mocap/v66-h264.mp4
+66 EXIT -5 frame 300 face=True
+v066_face_mesh.csv 358 rows
+v066_face_blendshapes.csv 358 rows
+v066_eyes_lips.csv 358 rows
+{"frames": 358, "fps": 30.0, "face_det": 316}
+
+66 STDERR WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793835058.666480   26914 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1793835058.857190   26918 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793835059.252133   26918 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+exit() hanging: killing process with SIGTRAP
+
+73 START /home/hatch/workspace/video-mocap/v73-h264.mp4
+73 EXIT 0 v073_face_mesh.csv 264 rows
+v073_face_blendshapes.csv 264 rows
+v073_eyes_lips.csv 264 rows
+{"frames": 264, "fps": 30.0, "face_det": 220}
+
+74 START /home/hatch/workspace/video-mocap/v74-h264.mp4
+74 EXIT -5 v074_face_mesh.csv 150 rows
+v074_face_blendshapes.csv 150 rows
+v074_eyes_lips.csv 150 rows
+{"frames": 150, "fps": 30.0, "face_det": 115}
+
+74 STDERR WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793835546.285459   29383 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1793835551.090329   29417 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793835552.387693   29418 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+exit() hanging: killing process with SIGTRAP
+
+75 START /home/hatch/workspace/video-mocap/v75-h264.mp4
+75 EXIT 0 frame 300 face=True
+v075_face_mesh.csv 405 rows
+v075_face_blendshapes.csv 405 rows
+v075_eyes_lips.csv 405 rows
+{"frames": 405, "fps": 30.0, "face_det": 289}
+
+83 START /home/hatch/workspace/video-mocap/v83-h264.mp4
+83 EXIT 0 frame 300 face=True
+v083_face_mesh.csv 328 rows
+v083_face_blendshapes.csv 328 rows
+v083_eyes_lips.csv 328 rows
+{"frames": 328, "fps": 30.0, "face_det": 288}
+
+87 START /home/hatch/workspace/video-mocap/v87-h264.mp4
+87 EXIT 0 v087_face_mesh.csv 279 rows
+v087_face_blendshapes.csv 279 rows
+v087_eyes_lips.csv 279 rows
+{"frames": 279, "fps": 30.0, "face_det": 277}
+
+91 START /home/hatch/workspace/video-mocap/v91-h264.mp4
+91 EXIT 0 frame 300 face=True
+v091_face_mesh.csv 308 rows
+v091_face_blendshapes.csv 308 rows
+v091_eyes_lips.csv 308 rows
+{"frames": 308, "fps": 30.0, "face_det": 306}
+
+92 START /home/hatch/workspace/video-mocap/v92-h264.mp4
+92 EXIT 0 v092_face_mesh.csv 150 rows
+v092_face_blendshapes.csv 150 rows
+v092_eyes_lips.csv 150 rows
+{"frames": 150, "fps": 29.96, "face_det": 98}
+
+100 START /home/hatch/workspace/video-mocap/v100-h264.mp4
+100 EXIT 0 frame 300 face=True
+v100_face_mesh.csv 401 rows
+v100_face_blendshapes.csv 401 rows
+v100_eyes_lips.csv 401 rows
+{"frames": 401, "fps": 30.0, "face_det": 401}
+
+105 START /home/hatch/workspace/video-mocap/v105-h264.mp4
+105 EXIT 0 v105_face_mesh.csv 293 rows
+v105_face_blendshapes.csv 293 rows
+v105_eyes_lips.csv 293 rows
+{"frames": 293, "fps": 30.0, "face_det": 293}
+
+108 START /home/hatch/workspace/video-mocap/v108-h264.mp4
+108 EXIT 0 v108_face_mesh.csv 217 rows
+v108_face_blendshapes.csv 217 rows
+v108_eyes_lips.csv 217 rows
+{"frames": 217, "fps": 30.0, "face_det": 217}
+
+110 START /home/hatch/workspace/video-mocap/v110-h264.mp4
+110 EXIT 0 v110_face_mesh.csv 291 rows
+v110_face_blendshapes.csv 291 rows
+v110_eyes_lips.csv 291 rows
+{"frames": 291, "fps": 30.0, "face_det": 210}
+
+117 START /home/hatch/workspace/video-mocap/v117-h264.mp4
+117 EXIT 0 v117_face_mesh.csv 269 rows
+v117_face_blendshapes.csv 269 rows
+v117_eyes_lips.csv 269 rows
+{"frames": 269, "fps": 30.0, "face_det": 268}
+
+122 START /home/hatch/workspace/video-mocap/v122-h264.mp4
+122 EXIT 0 frame 300 face=True
+v122_face_mesh.csv 398 rows
+v122_face_blendshapes.csv 398 rows
+v122_eyes_lips.csv 398 rows
+{"frames": 398, "fps": 30.0, "face_det": 381}
+
+125 START /home/hatch/workspace/video-mocap/v125-h264.mp4
+3 SKIP already done
+9 SKIP already done
+14 SKIP already done
+18 SKIP already done
+22 SKIP already done
+39 SKIP already done
+43 SKIP already done
+50 SKIP already done
+53 SKIP already done
+55 SKIP already done
+56 SKIP already done
+62 SKIP already done
+65 SKIP already done
+66 SKIP already done
+73 SKIP already done
+74 SKIP already done
+75 SKIP already done
+83 SKIP already done
+87 SKIP already done
+91 SKIP already done
+92 SKIP already done
+100 SKIP already done
+105 SKIP already done
+108 SKIP already done
+110 SKIP already done
+117 SKIP already done
+122 SKIP already done
+125 START /home/hatch/workspace/video-mocap/v125-h264.mp4
+3 SKIP already done
+9 SKIP already done
+14 SKIP already done
+18 SKIP already done
+22 SKIP already done
+39 SKIP already done
+43 SKIP already done
+50 SKIP already done
+53 SKIP already done
+55 SKIP already done
+56 SKIP already done
+62 SKIP already done
+65 SKIP already done
+66 SKIP already done
+73 SKIP already done
+74 SKIP already done
+75 SKIP already done
+83 SKIP already done
+87 SKIP already done
+91 SKIP already done
+92 SKIP already done
+100 SKIP already done
+105 SKIP already done
+108 SKIP already done
+110 SKIP already done
+117 SKIP already done
+122 SKIP already done
+125 START /home/hatch/workspace/video-mocap/v125-h264.mp4
+125 EXIT 0 frame 300 face=True
+frame 600 face=True
+frame 900 face=True
+frame 1200 face=True
+frame 1500 face=True
+frame 1800 face=True
+frame 2100 face=False
+v125_face_mesh.csv 2240 rows
+v125_face_blendshapes.csv 2240 rows
+v125_eyes_lips.csv 2240 rows
+{"frames": 2240, "fps": 30.0, "face_det": 1890}
+
+127 START /home/hatch/workspace/video-mocap/v127-h264.mp4
+127 EXIT 0 frame 300 face=False
+v127_face_mesh.csv 396 rows
+v127_face_blendshapes.csv 396 rows
+v127_eyes_lips.csv 396 rows
+{"frames": 396, "fps": 30.0, "face_det": 245}
+
+ALL-DONE

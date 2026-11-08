@@ -1,0 +1,204 @@
+[
+  {
+    "video": 461,
+    "share_url": "https://www.facebook.com/reel/1709689324159984?mibextid=9drbnH&s=yWDuG2&fs=e",
+    "owner": "",
+    "reel_id": "1709689324159984",
+    "status": "FAILED",
+    "kind": "fb",
+    "download_error": [
+      {
+        "form": "share",
+        "url": "https://www.facebook.com/reel/1709689324159984?mibextid=9drbnH&s=yWDuG2&fs=e",
+        "error": "[facebook:reel] Extracting URL: https://www.facebook.com/reel/1709689324159984?mibextid=9drbnH&s=yWDuG2&fs=e\n[facebook] Extracting URL: https://m.facebook.com/watch/?v=1709689324159984&_rdr\n[facebook] 1709689324159984: Downloading webpage\n[facebook] 1709689324159984: Downloading webpage\nERROR: [facebook] 1709689324159984: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      },
+      {
+        "form": "reel",
+        "url": "https://www.facebook.com/reel/1709689324159984/",
+        "error": "[facebook:reel] Extracting URL: https://www.facebook.com/reel/1709689324159984/\n[facebook] Extracting URL: https://m.facebook.com/watch/?v=1709689324159984&_rdr\n[facebook] 1709689324159984: Downloading webpage\n[facebook] 1709689324159984: Downloading webpage\nERROR: [facebook] 1709689324159984: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      },
+      {
+        "form": "mfacebook",
+        "url": "https://m.facebook.com/watch?v=1709689324159984",
+        "error": "[facebook] Extracting URL: https://m.facebook.com/watch?v=1709689324159984\n[facebook] 1709689324159984: Downloading webpage\n[facebook] 1709689324159984: Downloading webpage\nERROR: [facebook] 1709689324159984: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+      }
+    ]
+  },
+  {
+    "video": 462,
+    "share_url": "https://www.facebook.com/share/r/17pz8iVjN9/",
+    "owner": "Neenahbtch",
+    "reel_id": "1110514021801528",
+    "status": "TRACKED",
+    "kind": "fb",
+    "canonical_url": "https://www.facebook.com/reel/1110514021801528/",
+    "mp4": "v462.mp4",
+    "size_bytes": 1820747,
+    "sha256": "07dc9cba0159d2f1f1181196715e793a35da5b62bb021cd97637823257a71439",
+    "codec": "h264",
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "duration_s": 10.285,
+    "nominal_frames": 309,
+    "h264_copy": null,
+    "track_counts": {
+      "frames": 298,
+      "pose": 297,
+      "face_mesh": 298,
+      "blendshapes": 298,
+      "eyes_lips": 298,
+      "hands": 114,
+      "hands_one": 84,
+      "hands_two": 30,
+      "body_rows": 298,
+      "seg_detected": 298
+    },
+    "blendshape_maxima": {
+      "mouthPucker": {
+        "max": 0.9762,
+        "frame": 137,
+        "median": 0.2951
+      },
+      "mouthFunnel": {
+        "max": 0.0802,
+        "frame": 165,
+        "median": 0.0113
+      },
+      "jawOpen": {
+        "max": 0.0761,
+        "frame": 136,
+        "median": 0.0006
+      },
+      "browInnerUp": {
+        "max": 0.9905,
+        "frame": 0,
+        "median": 0.8967
+      },
+      "browDownLeft": {
+        "max": 0.2276,
+        "frame": 218,
+        "median": 0.0
+      },
+      "browDownRight": {
+        "max": 0.0003,
+        "frame": 219,
+        "median": 0.0
+      },
+      "eyeBlinkLeft": {
+        "max": 0.6122,
+        "frame": 235,
+        "median": 0.141
+      },
+      "eyeBlinkRight": {
+        "max": 0.6643,
+        "frame": 130,
+        "median": 0.0411
+      },
+      "eyeLookUpLeft": {
+        "max": 0.1216,
+        "frame": 167,
+        "median": 0.0124
+      },
+      "eyeLookUpRight": {
+        "max": 0.1401,
+        "frame": 167,
+        "median": 0.0124
+      },
+      "mouthSmileLeft": {
+        "max": 0.275,
+        "frame": 263,
+        "median": 0.0049
+      },
+      "mouthSmileRight": {
+        "max": 0.3146,
+        "frame": 263,
+        "median": 0.0051
+      },
+      "mouthFrownLeft": {
+        "max": 0.46,
+        "frame": 229,
+        "median": 0.0105
+      },
+      "mouthFrownRight": {
+        "max": 0.4687,
+        "frame": 229,
+        "median": 0.0106
+      },
+      "cheekPuff": {
+        "max": 0.0,
+        "frame": 0,
+        "median": 0.0
+      },
+      "noseSneerLeft": {
+        "max": 0.0001,
+        "frame": 111,
+        "median": 0.0
+      },
+      "noseSneerRight": {
+        "max": 0.0,
+        "frame": 0,
+        "median": 0.0
+      }
+    },
+    "jiggle_proxy": {
+      "hip_width_mask_norm": {
+        "n": 297,
+        "median": 0.7319,
+        "iqr": 0.1194,
+        "std": 0.1064,
+        "iqr_pct_of_median": 16.31
+      },
+      "shoulder_width_mask_norm": {
+        "n": 297,
+        "median": 0.6958,
+        "iqr": 0.1417,
+        "std": 0.0948,
+        "iqr_pct_of_median": 20.37
+      },
+      "waist_width_mask_norm": {
+        "n": 297,
+        "median": 0.7389,
+        "iqr": 0.1903,
+        "std": 0.1412,
+        "iqr_pct_of_median": 25.75
+      },
+      "chest_width_mask_norm": {
+        "n": 297,
+        "median": 0.775,
+        "iqr": 0.1583,
+        "std": 0.1204,
+        "iqr_pct_of_median": 20.43
+      }
+    },
+    "scene_cuts_frames": [],
+    "check_frames": [
+      0,
+      74,
+      148,
+      222,
+      294
+    ],
+    "tracking_source": "v462.mp4"
+  },
+  {
+    "video": 463,
+    "share_url": "https://x.com/bedras/status/2118032735096787387",
+    "owner": "bedras",
+    "reel_id": "2118032735096787387",
+    "status": "FAILED",
+    "kind": "x",
+    "download_error": [
+      {
+        "form": "ytdlp-status",
+        "url": "https://x.com/bedras/status/2118032735096787387",
+        "error": "[twitter] Extracting URL: https://x.com/bedras/status/2118032735096787387\n[twitter] 2118032735096787387: Downloading guest token\nERROR: [twitter] 2118032735096787387: Unable to download JSON metadata: The read operation timed out (caused by TransportError('The read operation timed out'))"
+      },
+      {
+        "form": "gallerydl-status",
+        "url": "https://x.com/bedras/status/2118032735096787387",
+        "error": "[twitter][info] Requesting guest token\n/usr/lib/python3/dist-packages/urllib3/connectionpool.py:1112: InsecureRequestWarning: Unverified HTTPS request is being made to host 'hatch-egress-proxy'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings\n  warnings.warn(\n[twitter][warning] HTTPSConnectionPool(host='api.x.com', port=443): Read timed out. (read timeout=30)\n[twitter][error] An unexpected error occurred: KeyError - 'guest_token'. Please run gallery-dl again with the --verbose flag, copy its output and report this issue on https://codeberg.org/mikf/gallery-dl/issues ."
+      }
+    ]
+  }
+]

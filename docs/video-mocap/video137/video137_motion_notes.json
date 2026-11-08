@@ -1,1 +1,182 @@
-{"blender_lessons":["Small controlled hip sway (hip centre range ~0.06 normalised in x) with fairly still upper body and hands held near chest — reference for an idle/dance sway layer, not a big weight-shift walk","No poke/press/contact appears — teaches no dent or press timing; do not use for belly-poke parameters","Any clip from this video must be labelled LEAD-SUBJECT-ONLY / GROUP; face layer must come from another source (0 face frames here)"],"body_params_pose_norm_median":{"hip_cx":0.267,"hip_cy":0.405,"hip_width":0.1094,"shoulder_width":0.1508},"buttocks":"visible in side profile, clothed; lobe separation / crack line NOT VISIBLE as a separation line in side profile; no 3D depth claimed","bytes":1359349,"canonical_url":"https://www.facebook.com/reel/988760227643747","caption":null,"codec":"VP9","content":"Two women facing each other in a hallway, dancing with hip motion, side profile to camera; blue romper left, red romper right; clothed; standing throughout","download_route":"Physique Lab Video Downloader: share link -> canonical reel -> python3 -m yt_dlp + ffmpeg, first try, no login, no cookie, no browser, no external downloader site","duration_s":6.084,"face_note":"0/182 face frames (side profile, turned toward each other); no blink/gaze/mouth values; none filled in","file":"v137.mp4","filter":"upright: shoulders+hips visibility >=0.5, coords 0-1, shoulder-hip centre distance >=0.15, shoulder width >=0.08, hip width >=0.05; 182/182 pass","fps":30,"frames":182,"group_video":true,"h264_bytes":1484897,"h264_copy":"v137-h264.mp4","height":1280,"jiggle_proxies_only":{"hip_cy_dom_hz":2.47,"hip_cy_sd_norm":0.0008,"hip_width_dom_hz":2.64,"hip_width_sd_norm":0.0023,"note":"detrended-motion proxies, NOT measured tissue displacement, NOT a physics result","shoulder_width_dom_hz":2.97,"shoulder_width_sd_norm":0.0049},"not_claimed":["no retarget to any character (tracking CSVs are not playable clips)","no centimetre measurements, no true circumferences, no 3D geometry, no tissue displacement in mm","no ARKit/Rokoko/face-suit capture"],"owner":"jaylapage","pose_tracker":"single-pose (num_poses=1) = lead subject only; no second-subject track","sha256":"e7e7ad385ed7827afdefad90b175d65539bdcf7b47e981eaa125dd01cf20800c","share_url":"https://www.facebook.com/share/r/1CYeoNyqAe/","silhouette_row_widths_px_median":{"calf":531.5,"chest":562.5,"hip":595,"shoulder":555,"thigh":599.5,"waist":560.5},"silhouette_row_widths_px_median_warning":"combined-projection spans of both subjects where they overlap in x-projection, NOT single-body widths","status":"tracked","thigh_gap":"NOT MEASURABLE for a single subject in this two-person side-view video (mask intervals are combined legs)","title_field":"27 reactions | jaylapage on Reels","torso_lean_note":"NOT INTERPRETABLE for side profile (formula returns ~-173 deg); do not use as lean","tracks":{"eyes_lips":"0/182","face_blendshapes":"0/182","face_mesh":"0/182","hands":"117/182","pose":"182/182","silhouette":"182/182"},"video":137,"width":720}
+{
+ "blender_lessons": [
+  "Small controlled hip sway (hip centre range ~0.06 normalised in x) with fairly still upper body and hands held near chest \u2014 reference for an idle/dance sway layer, not a big weight-shift walk",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters",
+  "Any clip from this video must be labelled LEAD-SUBJECT-ONLY / GROUP; face layer must come from another source (0 face frames here)"
+ ],
+ "body_params_pose_norm_median": {
+  "hip_cx": 0.267,
+  "hip_cy": 0.405,
+  "hip_width": 0.1094,
+  "shoulder_width": 0.1508
+ },
+ "buttocks": "visible in side profile, clothed; lobe separation / crack line NOT VISIBLE as a separation line in side profile; no 3D depth claimed",
+ "bytes": 1359349,
+ "canonical_url": "https://www.facebook.com/reel/988760227643747",
+ "caption": null,
+ "codec": "VP9",
+ "content": "Two women facing each other in a hallway, dancing with hip motion, side profile to camera; blue romper left, red romper right; clothed; standing throughout",
+ "download_route": "Physique Lab Video Downloader: share link -> canonical reel -> python3 -m yt_dlp + ffmpeg, first try, no login, no cookie, no browser, no external downloader site",
+ "duration_s": 6.084,
+ "face_note": "0/182 face frames (side profile, turned toward each other); no blink/gaze/mouth values; none filled in",
+ "file": "v137.mp4",
+ "filter": "upright: shoulders+hips visibility >=0.5, coords 0-1, shoulder-hip centre distance >=0.15, shoulder width >=0.08, hip width >=0.05; 182/182 pass",
+ "fps": 30,
+ "frames": 182,
+ "group_video": true,
+ "h264_bytes": 1484897,
+ "h264_copy": "v137-h264.mp4",
+ "height": 1280,
+ "jiggle_proxies_only": {
+  "hip_cy_dom_hz": 2.47,
+  "hip_cy_sd_norm": 0.0008,
+  "hip_width_dom_hz": 2.64,
+  "hip_width_sd_norm": 0.0023,
+  "note": "detrended-motion proxies, NOT measured tissue displacement, NOT a physics result",
+  "shoulder_width_dom_hz": 2.97,
+  "shoulder_width_sd_norm": 0.0049
+ },
+ "not_claimed": [
+  "no retarget to any character (tracking CSVs are not playable clips)",
+  "no centimetre measurements, no true circumferences, no 3D geometry, no tissue displacement in mm",
+  "no ARKit/Rokoko/face-suit capture"
+ ],
+ "owner": "jaylapage",
+ "pose_tracker": "single-pose (num_poses=1) = lead subject only; no second-subject track",
+ "sha256": "e7e7ad385ed7827afdefad90b175d65539bdcf7b47e981eaa125dd01cf20800c",
+ "share_url": "https://www.facebook.com/share/r/1CYeoNyqAe/",
+ "silhouette_row_widths_px_median": {
+  "calf": 531.5,
+  "chest": 562.5,
+  "hip": 595,
+  "shoulder": 555,
+  "thigh": 599.5,
+  "waist": 560.5
+ },
+ "silhouette_row_widths_px_median_warning": "combined-projection spans of both subjects where they overlap in x-projection, NOT single-body widths",
+ "status": "tracked",
+ "thigh_gap": "NOT MEASURABLE for a single subject in this two-person side-view video (mask intervals are combined legs)",
+ "title_field": "27 reactions | jaylapage on Reels",
+ "torso_lean_note": "NOT INTERPRETABLE for side profile (formula returns ~-173 deg); do not use as lean",
+ "tracks": {
+  "eyes_lips": "0/182",
+  "face_blendshapes": "0/182",
+  "face_mesh": "0/182",
+  "hands": "117/182",
+  "pose": "182/182",
+  "silhouette": "182/182"
+ },
+ "video": 137,
+ "width": 720,
+ "body_regions": {
+  "video": "137",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 182,
+  "segments": {
+   "0": {
+    "n_frames": 182,
+    "breast_L_cy": {
+     "n_visible": 182,
+     "amp_norm": 0.0009,
+     "freq_hz": 4.450549450549451,
+     "bursts": [],
+     "peak_disp_frame": 8,
+     "peak_disp_norm": 0.0036,
+     "coverage": 1.0,
+     "mean_norm": 0.2952
+    },
+    "breast_R_cy": {
+     "n_visible": 182,
+     "amp_norm": 0.0009,
+     "freq_hz": 4.615384615384615,
+     "bursts": [],
+     "peak_disp_frame": 18,
+     "peak_disp_norm": 0.0039,
+     "coverage": 1.0,
+     "mean_norm": 0.2966
+    },
+    "breast_L_cx": {
+     "n_visible": 182,
+     "amp_norm": 0.0032,
+     "freq_hz": 2.142857142857143,
+     "bursts": [],
+     "peak_disp_frame": 181,
+     "peak_disp_norm": 0.0234,
+     "coverage": 1.0,
+     "mean_norm": 0.1904
+    },
+    "breast_R_cx": {
+     "n_visible": 182,
+     "amp_norm": 0.005,
+     "freq_hz": 1.6483516483516483,
+     "bursts": [],
+     "peak_disp_frame": 181,
+     "peak_disp_norm": 0.0381,
+     "coverage": 1.0,
+     "mean_norm": 0.6123
+    },
+    "hip_L_cy": {
+     "n_visible": 182,
+     "amp_norm": 0.0008,
+     "freq_hz": 2.4725274725274726,
+     "bursts": [],
+     "peak_disp_frame": 10,
+     "peak_disp_norm": 0.0035,
+     "coverage": 1.0,
+     "mean_norm": 0.4021
+    },
+    "hip_R_cy": {
+     "n_visible": 182,
+     "amp_norm": 0.0008,
+     "freq_hz": 2.4725274725274726,
+     "bursts": [],
+     "peak_disp_frame": 10,
+     "peak_disp_norm": 0.0036,
+     "coverage": 1.0,
+     "mean_norm": 0.4024
+    },
+    "mons_cy": {
+     "n_visible": 182,
+     "amp_norm": 0.0007,
+     "freq_hz": 2.4725274725274726,
+     "bursts": [],
+     "peak_disp_frame": 10,
+     "peak_disp_norm": 0.0032,
+     "coverage": 1.0,
+     "mean_norm": 0.4229
+    },
+    "hip_cy": {
+     "n_visible": 182,
+     "amp_norm": 0.0008,
+     "freq_hz": 2.4725274725274726,
+     "bursts": [],
+     "peak_disp_frame": 10,
+     "peak_disp_norm": 0.0033,
+     "coverage": 1.0,
+     "mean_norm": 0.4029
+    },
+    "chest_cy": {
+     "n_visible": 182,
+     "amp_norm": 0.0009,
+     "freq_hz": 0.989010989010989,
+     "bursts": [],
+     "peak_disp_frame": 8,
+     "peak_disp_norm": 0.0035,
+     "coverage": 1.0,
+     "mean_norm": 0.2959
+    },
+    "hip_cx": {
+     "n_visible": 182,
+     "amp_norm": 0.0025,
+     "freq_hz": 2.142857142857143,
+     "bursts": [],
+     "peak_disp_frame": 181,
+     "peak_disp_norm": 0.0196,
+     "coverage": 1.0,
+     "mean_norm": 0.2644
+    }
+   }
+  }
+ }
+}

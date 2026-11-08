@@ -1,1 +1,164 @@
-{"body_parameters_dance_only_frames_0_402":{"hip_width_pose_norm_med":0.1158,"mask_px_med":{"calf":396,"chest":495,"hip":448,"shoulder":350,"thigh":420,"waist":542},"shoulder_width_pose_norm_med":0.1641,"thigh_gap_px_med":0,"thigh_gap_px_nonzero_rows":125,"thigh_gap_px_rows":400},"canonical_url":"https://www.facebook.com/reel/3411759922317796/","caption":"Get up and play with me","download":{"codec":"av1","duration_s":18.519,"file":"v159.mp4","fps":29.97,"frames":555,"h264_copy":"v159-h264.mp4","h264_size_bytes":8360070,"height":1920,"sha256":"c717a5986fca036bb8d245bdb06c69cfbc62c40f56fcc9c80e7439d39f43a9f7","size_bytes":6318805,"width":1080},"fdown_needed":false,"framing":"full-body, single lead dancer in pink loungewear in a living room, head down/turned away; camera falls in later part (frame 416 ceiling, 554 blurred tail); frame 510 pickup, blurred/sideways","lesson_plain":"Standing dance / hip-sway idle reference: woman dancing in place in pink loungewear, hip sway, weight shifts, loose arm swings, head down. Use dance frames 0-402 only - cut the camera-fall tail. Not a walk, not a face reference, not a poke/contact reference.","owner":"Calypsodreamsss","share_url":"https://www.facebook.com/share/r/1EBFc22hqJ/","status":"TRACKED","tracks":{"body_params":"555 rows, seg 523/555; dance-only medians in REPORT.md","eyes_lips":"8/555 (frames 507-514 pickup only)","face_blendshapes_52":"8/555, no tongue column","face_mesh_478":"8/555 (frames 507-514 pickup only)","hands_2x21":"26/555 frames (partial track)","pose_33":"447/555; continuous 0-402 dance, sporadic tail only after fall"},"video":159,"warnings":["Full-file medians are contaminated by fallen-camera tail outliers - use dance-only 0-402 medians.","Torso-lean median is a formula artefact, not a lean angle.","Mask widths are silhouette row spans, not anatomical widths.","No retarget claimed. No cm. No ARKit/Rokoko. Nothing pushed."]}
+{
+ "body_parameters_dance_only_frames_0_402": {
+  "hip_width_pose_norm_med": 0.1158,
+  "mask_px_med": {
+   "calf": 396,
+   "chest": 495,
+   "hip": 448,
+   "shoulder": 350,
+   "thigh": 420,
+   "waist": 542
+  },
+  "shoulder_width_pose_norm_med": 0.1641,
+  "thigh_gap_px_med": 0,
+  "thigh_gap_px_nonzero_rows": 125,
+  "thigh_gap_px_rows": 400
+ },
+ "canonical_url": "https://www.facebook.com/reel/3411759922317796/",
+ "caption": "Get up and play with me",
+ "download": {
+  "codec": "av1",
+  "duration_s": 18.519,
+  "file": "v159.mp4",
+  "fps": 29.97,
+  "frames": 555,
+  "h264_copy": "v159-h264.mp4",
+  "h264_size_bytes": 8360070,
+  "height": 1920,
+  "sha256": "c717a5986fca036bb8d245bdb06c69cfbc62c40f56fcc9c80e7439d39f43a9f7",
+  "size_bytes": 6318805,
+  "width": 1080
+ },
+ "fdown_needed": false,
+ "framing": "full-body, single lead dancer in pink loungewear in a living room, head down/turned away; camera falls in later part (frame 416 ceiling, 554 blurred tail); frame 510 pickup, blurred/sideways",
+ "lesson_plain": "Standing dance / hip-sway idle reference: woman dancing in place in pink loungewear, hip sway, weight shifts, loose arm swings, head down. Use dance frames 0-402 only - cut the camera-fall tail. Not a walk, not a face reference, not a poke/contact reference.",
+ "owner": "Calypsodreamsss",
+ "share_url": "https://www.facebook.com/share/r/1EBFc22hqJ/",
+ "status": "TRACKED",
+ "tracks": {
+  "body_params": "555 rows, seg 523/555; dance-only medians in REPORT.md",
+  "eyes_lips": "8/555 (frames 507-514 pickup only)",
+  "face_blendshapes_52": "8/555, no tongue column",
+  "face_mesh_478": "8/555 (frames 507-514 pickup only)",
+  "hands_2x21": "26/555 frames (partial track)",
+  "pose_33": "447/555; continuous 0-402 dance, sporadic tail only after fall"
+ },
+ "video": 159,
+ "warnings": [
+  "Full-file medians are contaminated by fallen-camera tail outliers - use dance-only 0-402 medians.",
+  "Torso-lean median is a formula artefact, not a lean angle.",
+  "Mask widths are silhouette row spans, not anatomical widths.",
+  "No retarget claimed. No cm. No ARKit/Rokoko. Nothing pushed."
+ ],
+ "body_regions": {
+  "video": "159",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 29.97,
+  "frames": 555,
+  "segments": {
+   "0": {
+    "n_frames": 555,
+    "breast_L_cy": {
+     "n_visible": 410,
+     "amp_norm": 0.0214,
+     "freq_hz": 2.6973,
+     "bursts": [],
+     "peak_disp_frame": 399,
+     "peak_disp_norm": 0.1056,
+     "coverage": 0.739,
+     "mean_norm": 0.3913
+    },
+    "breast_R_cy": {
+     "n_visible": 405,
+     "amp_norm": 0.0208,
+     "freq_hz": 2.7040601503759394,
+     "bursts": [],
+     "peak_disp_frame": 398,
+     "peak_disp_norm": 0.0991,
+     "coverage": 0.73,
+     "mean_norm": 0.3827
+    },
+    "breast_L_cx": {
+     "n_visible": 410,
+     "amp_norm": 0.0081,
+     "freq_hz": 2.6973,
+     "bursts": [],
+     "peak_disp_frame": 398,
+     "peak_disp_norm": 0.0337,
+     "coverage": 0.739,
+     "mean_norm": 0.4651
+    },
+    "breast_R_cx": {
+     "n_visible": 405,
+     "amp_norm": 0.0165,
+     "freq_hz": 2.7040601503759394,
+     "bursts": [],
+     "peak_disp_frame": 101,
+     "peak_disp_norm": 0.0798,
+     "coverage": 0.73,
+     "mean_norm": 0.6757
+    },
+    "hip_L_cy": {
+     "n_visible": 402,
+     "amp_norm": 0.0213,
+     "freq_hz": 2.7040601503759394,
+     "bursts": [],
+     "peak_disp_frame": 398,
+     "peak_disp_norm": 0.1073,
+     "coverage": 0.724,
+     "mean_norm": 0.4729
+    },
+    "hip_R_cy": {
+     "n_visible": 402,
+     "amp_norm": 0.0213,
+     "freq_hz": 2.628947368421052,
+     "bursts": [],
+     "peak_disp_frame": 398,
+     "peak_disp_norm": 0.1072,
+     "coverage": 0.724,
+     "mean_norm": 0.4727
+    },
+    "mons_cy": {
+     "n_visible": 388,
+     "amp_norm": 0.0144,
+     "freq_hz": 2.675892857142857,
+     "bursts": [],
+     "peak_disp_frame": 325,
+     "peak_disp_norm": 0.0419,
+     "coverage": 0.699,
+     "mean_norm": 0.4997
+    },
+    "hip_cy": {
+     "n_visible": 447,
+     "amp_norm": 0.032,
+     "freq_hz": 2.6772208436724565,
+     "bursts": [],
+     "peak_disp_frame": 402,
+     "peak_disp_norm": 0.3617,
+     "coverage": 0.805,
+     "mean_norm": 0.5322
+    },
+    "chest_cy": {
+     "n_visible": 410,
+     "amp_norm": 0.0212,
+     "freq_hz": 2.6973,
+     "bursts": [],
+     "peak_disp_frame": 399,
+     "peak_disp_norm": 0.1046,
+     "coverage": 0.739,
+     "mean_norm": 0.3904
+    },
+    "hip_cx": {
+     "n_visible": 447,
+     "amp_norm": 0.0052,
+     "freq_hz": 1.933548387096774,
+     "bursts": [],
+     "peak_disp_frame": 402,
+     "peak_disp_norm": 0.0553,
+     "coverage": 0.805,
+     "mean_norm": 0.5749
+    }
+   }
+  }
+ }
+}

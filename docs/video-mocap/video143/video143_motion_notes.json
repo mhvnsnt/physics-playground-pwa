@@ -1,1 +1,155 @@
-{"blender_lessons":["Exaggerated face-expression reference: wide jaw open (106 frames above 0.6), lip pucker to near-maximum, lip stretch, brow raise, eye side-glance/roll.","NOT a body, walk, or pose reference: no body below the shoulders, no hips/legs/feet to retarget.","No poke/press/contact appears — teaches no dent or press timing; do not use for belly-poke parameters.","Tongue is visible in the video but has no MediaPipe blendshape channel — tongue motion is NOT in the CSVs and must be authored separately, never claimed as tracked.","Face layer only; any body layer must come from another source."],"body_params_note":"NOT MEASURABLE: body below shoulders cropped out of frame. No hip/waist/chest/thigh/calf median reported; pose hip width median 0.8427 is an off-frame extrapolation artefact and must not be used. Shoulder-row mask width median 1151 px on a 1152 px frame is frame fill, not a shoulder width.","body_params_pose_norm_median":null,"buttocks":"NOT VISIBLE (body below shoulders cropped out of frame); no 3D depth claimed","canonical_url":"https://www.facebook.com/reel/4480599305526589","caption":"No separate caption returned (title field: '60K views · 1.6K reactions | cristongue22 on Reels') — none invented","duration_s":15.257,"eyes_lips_median":{"eye_open_l":0.1777,"eye_open_r":0.1655,"jaw_open":0.1583,"mouth_open_ratio":0.3706,"mouth_open_ratio_max":0.6375},"face_blendshape_median":{"browInnerUp":0.9561,"eyeLookDownLeft":0.7731,"eyeLookDownRight":0.7776,"jawOpen":0.3979,"jawOpen_frames_above_0.6":106,"jawOpen_max":0.8706,"mouthPucker":0.1049,"mouthPucker_frames_above_0.6":38,"mouthPucker_max":0.9842,"mouthSmileLeft":0.4971,"mouthSmileRight":0.5038,"mouthStretchRight":0.2449},"filter_pass_counts":{"horizontal_adapted":0,"total_frames":457,"upright":0},"filter_used":"upright filter first (subject upright, frontal), horizontal-adapted filter also tried; both pass 0/457 because hips are never reliably visible (hip visibility median ~0.05, 0/457 frames >= 0.5; hip centre median y 1.7414, off-frame)","fps":30,"frames":457,"jiggle_proxies_detrend_sd":{"jaw_open_sd":0.0086,"mouth_open_ratio_sd":0.0219,"note":"Body jiggle proxies NOT reported (hips off-frame; would be tracker noise). Face-expression-change proxies only, NOT tissue jiggle."},"notes":"Single subject, extreme close-up head-and-shoulders, upright frontal, head tilting side to side. Pose flagged detected on 455/457 frames but only head/shoulder landmarks are reliable (shoulder visibility median 0.964/0.978, nose 0.996; hips 0.051/0.054, knees <0.04, ankles <0.01). Hands on 6 frames only (248, 331, 332, 345, 346, 347). Segmentation rows 457/457. All units normalised or pixels only, never cm. No retarget, no ARKit/Rokoko. Private only, nothing pushed.","original_bytes":4943684,"original_codec":"AV1","original_sha256":"fc7dddc68e2b89f1647c8974b2b74ce50dad35aa055890c2e7a1c536bdd78d77","owner":"cristongue22","resolution":"1152x2048","share_url":"https://www.facebook.com/share/r/1A8Fy7XG3Y/","silhouette_row_width_px_median":{"shoulder_px":1151.0,"shoulder_px_note":"Frame-filling close-up crop, NOT a shoulder width"},"thigh_gap":"NOT MEASURABLE (0 mask thigh-gap rows; legs not in frame)","tracking_input":"v143-h264.mp4","tracking_input_bytes":10365727,"tracking_input_codec":"H.264","tracking_input_sha256":"cd424aeb52b747e89aa8c3b1bae540de1f2c3c82a50b084717e638f90ec2a3a5","tracks":{"blendshapes":457,"body_params_rows":457,"eyes_lips":457,"face_mesh":457,"hands_frames":6,"pose_flagged_detected":455},"video":143}
+{
+ "blender_lessons": [
+  "Exaggerated face-expression reference: wide jaw open (106 frames above 0.6), lip pucker to near-maximum, lip stretch, brow raise, eye side-glance/roll.",
+  "NOT a body, walk, or pose reference: no body below the shoulders, no hips/legs/feet to retarget.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+  "Tongue is visible in the video but has no MediaPipe blendshape channel \u2014 tongue motion is NOT in the CSVs and must be authored separately, never claimed as tracked.",
+  "Face layer only; any body layer must come from another source."
+ ],
+ "body_params_note": "NOT MEASURABLE: body below shoulders cropped out of frame. No hip/waist/chest/thigh/calf median reported; pose hip width median 0.8427 is an off-frame extrapolation artefact and must not be used. Shoulder-row mask width median 1151 px on a 1152 px frame is frame fill, not a shoulder width.",
+ "body_params_pose_norm_median": null,
+ "buttocks": "NOT VISIBLE (body below shoulders cropped out of frame); no 3D depth claimed",
+ "canonical_url": "https://www.facebook.com/reel/4480599305526589",
+ "caption": "No separate caption returned (title field: '60K views \u00b7 1.6K reactions | cristongue22 on Reels') \u2014 none invented",
+ "duration_s": 15.257,
+ "eyes_lips_median": {
+  "eye_open_l": 0.1777,
+  "eye_open_r": 0.1655,
+  "jaw_open": 0.1583,
+  "mouth_open_ratio": 0.3706,
+  "mouth_open_ratio_max": 0.6375
+ },
+ "face_blendshape_median": {
+  "browInnerUp": 0.9561,
+  "eyeLookDownLeft": 0.7731,
+  "eyeLookDownRight": 0.7776,
+  "jawOpen": 0.3979,
+  "jawOpen_frames_above_0.6": 106,
+  "jawOpen_max": 0.8706,
+  "mouthPucker": 0.1049,
+  "mouthPucker_frames_above_0.6": 38,
+  "mouthPucker_max": 0.9842,
+  "mouthSmileLeft": 0.4971,
+  "mouthSmileRight": 0.5038,
+  "mouthStretchRight": 0.2449
+ },
+ "filter_pass_counts": {
+  "horizontal_adapted": 0,
+  "total_frames": 457,
+  "upright": 0
+ },
+ "filter_used": "upright filter first (subject upright, frontal), horizontal-adapted filter also tried; both pass 0/457 because hips are never reliably visible (hip visibility median ~0.05, 0/457 frames >= 0.5; hip centre median y 1.7414, off-frame)",
+ "fps": 30,
+ "frames": 457,
+ "jiggle_proxies_detrend_sd": {
+  "jaw_open_sd": 0.0086,
+  "mouth_open_ratio_sd": 0.0219,
+  "note": "Body jiggle proxies NOT reported (hips off-frame; would be tracker noise). Face-expression-change proxies only, NOT tissue jiggle."
+ },
+ "notes": "Single subject, extreme close-up head-and-shoulders, upright frontal, head tilting side to side. Pose flagged detected on 455/457 frames but only head/shoulder landmarks are reliable (shoulder visibility median 0.964/0.978, nose 0.996; hips 0.051/0.054, knees <0.04, ankles <0.01). Hands on 6 frames only (248, 331, 332, 345, 346, 347). Segmentation rows 457/457. All units normalised or pixels only, never cm. No retarget, no ARKit/Rokoko. Private only, nothing pushed.",
+ "original_bytes": 4943684,
+ "original_codec": "AV1",
+ "original_sha256": "fc7dddc68e2b89f1647c8974b2b74ce50dad35aa055890c2e7a1c536bdd78d77",
+ "owner": "cristongue22",
+ "resolution": "1152x2048",
+ "share_url": "https://www.facebook.com/share/r/1A8Fy7XG3Y/",
+ "silhouette_row_width_px_median": {
+  "shoulder_px": 1151.0,
+  "shoulder_px_note": "Frame-filling close-up crop, NOT a shoulder width"
+ },
+ "thigh_gap": "NOT MEASURABLE (0 mask thigh-gap rows; legs not in frame)",
+ "tracking_input": "v143-h264.mp4",
+ "tracking_input_bytes": 10365727,
+ "tracking_input_codec": "H.264",
+ "tracking_input_sha256": "cd424aeb52b747e89aa8c3b1bae540de1f2c3c82a50b084717e638f90ec2a3a5",
+ "tracks": {
+  "blendshapes": 457,
+  "body_params_rows": 457,
+  "eyes_lips": 457,
+  "face_mesh": 457,
+  "hands_frames": 6,
+  "pose_flagged_detected": 455
+ },
+ "video": 143,
+ "body_regions": {
+  "video": "143",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 457,
+  "segments": {
+   "0": {
+    "n_frames": 457,
+    "breast_L_cy": {
+     "n_visible": 169,
+     "amp_norm": 0.0244,
+     "freq_hz": 1.9047619047619047,
+     "bursts": [],
+     "peak_disp_frame": 210,
+     "peak_disp_norm": 0.0902,
+     "coverage": 0.37,
+     "mean_norm": 0.9432
+    },
+    "breast_R_cy": {
+     "n_visible": 169,
+     "amp_norm": 0.0234,
+     "freq_hz": 1.9047619047619047,
+     "bursts": [],
+     "peak_disp_frame": 210,
+     "peak_disp_norm": 0.0871,
+     "coverage": 0.37,
+     "mean_norm": 0.9438
+    },
+    "breast_L_cx": {
+     "n_visible": 169,
+     "amp_norm": 0.0202,
+     "freq_hz": 1.9047619047619047,
+     "bursts": [],
+     "peak_disp_frame": 224,
+     "peak_disp_norm": 0.0542,
+     "coverage": 0.37,
+     "mean_norm": 0.2308
+    },
+    "breast_R_cx": {
+     "n_visible": 169,
+     "amp_norm": 0.0203,
+     "freq_hz": 1.9047619047619047,
+     "bursts": [],
+     "peak_disp_frame": 224,
+     "peak_disp_norm": 0.0542,
+     "coverage": 0.37,
+     "mean_norm": 0.7307
+    },
+    "hip_cy": {
+     "n_visible": 455,
+     "amp_norm": 0.0444,
+     "freq_hz": 2.2222222222222223,
+     "bursts": [],
+     "peak_disp_frame": 55,
+     "peak_disp_norm": 0.2068,
+     "coverage": 0.996,
+     "mean_norm": 1.687
+    },
+    "chest_cy": {
+     "n_visible": 169,
+     "amp_norm": 0.0239,
+     "freq_hz": 1.9047619047619047,
+     "bursts": [],
+     "peak_disp_frame": 210,
+     "peak_disp_norm": 0.0884,
+     "coverage": 0.37,
+     "mean_norm": 0.9435
+    },
+    "hip_cx": {
+     "n_visible": 455,
+     "amp_norm": 0.0655,
+     "freq_hz": 3.6111111111111107,
+     "bursts": [],
+     "peak_disp_frame": 104,
+     "peak_disp_norm": 0.2244,
+     "coverage": 0.996,
+     "mean_norm": 0.4973
+    }
+   }
+  }
+ }
+}

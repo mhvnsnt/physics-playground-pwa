@@ -1,1 +1,180 @@
-{"blender_gameplay_lesson":"Two-person posing/sway reference for a standing idle/posing layer (lead subject only). Not a walk, dance, stretch, or locomotion reference. Not a poke/contact reference. Any clip must be labelled LEAD-SUBJECT-ONLY / GROUP; face layer limited to 25 frames.","body_parameters":{"buttocks":"visible in rear view, clothed; no 3D depth claimed, no separation measurement","face_sample_25_frames":{"blink_events_l":3,"blink_events_r":2,"eye_open_median_l":0.3128,"eye_open_median_r":0.2029,"jaw_open_max":0.3993,"jaw_open_median":0.0041,"mouth_pucker_max":0.738,"mouth_pucker_median":0.1875,"note":"sample only; not a blink rate for the clip"},"hip_centre_cx_median":0.5412,"hip_centre_cy_median":0.8141,"hip_width_pose_norm_median":0.2629,"horizontal_adapted_filter_pass":"440/1223","jiggle_proxies_detrended_sd":{"hip_centre_y":0.0352,"hip_width":0.0388,"note":"motion/cut-dominated — do NOT use as tissue jiggle; tissue displacement NOT MEASURED","shoulder_width":0.0469},"shoulder_width_pose_norm_median":0.5468,"silhouette_row_width_px_median":{"calf":440.5,"chest":592.0,"hip":524.0,"shoulder":664.5,"thigh":577.0,"waist":514.5},"thigh_gap":"NOT MEASURABLE as a single-person frontal gap (109 mask rows carry a gap value, median 141 px, from mixed group segments — do not quote as a thigh gap)","torso_lean_deg_median":"NOT INTERPRETABLE (formula artefact on rear-view frames)","units":"normalised (pose) or pixels (silhouette); NOT cm; circumferences are pi x row width, pixels only, 2D silhouette estimates","upright_filter_pass":"363/1223"},"canonical_url":"https://www.facebook.com/reel/1071891122560675","caption":null,"content":"Group video, lead-subject-only tracking. Two women posing/swaying against a red wall (frontal full-body, then a rear-view segment), followed by extreme eye/skin close-ups. Clothed throughout. No poke/press/contact.","file":{"bytes":4719430,"codec":"h264","duration_s":40.767,"fps":30,"frames":1223,"height":1280,"name":"v146.mp4","sha256":"73927c9b93b8dfec2cb4abd2b7f25ea47a9e4168de798917149c2c44b9a4a2ef","width":720},"owner":null,"recovered_via":"FDown.vn public link box, live browser, 2026-11-04 (yt-dlp failed: Cannot parse data)","retarget":null,"share_url":"https://www.facebook.com/share/r/1CdChVfCMq/","status":"TRACKED","tracker":"track146.py (MediaPipe Tasks API, adapted from track142.py)","tracks":{"body_params":"1223 rows","eyes_lips":"25/1223","face_blendshapes_52":"25/1223","face_mesh_478":"25/1223","hands_2x21":"274/1223 (209 two-hand, 65 one-hand)","pose_33":"667/1223"},"video":146}
+{
+ "blender_gameplay_lesson": "Two-person posing/sway reference for a standing idle/posing layer (lead subject only). Not a walk, dance, stretch, or locomotion reference. Not a poke/contact reference. Any clip must be labelled LEAD-SUBJECT-ONLY / GROUP; face layer limited to 25 frames.",
+ "body_parameters": {
+  "buttocks": "visible in rear view, clothed; no 3D depth claimed, no separation measurement",
+  "face_sample_25_frames": {
+   "blink_events_l": 3,
+   "blink_events_r": 2,
+   "eye_open_median_l": 0.3128,
+   "eye_open_median_r": 0.2029,
+   "jaw_open_max": 0.3993,
+   "jaw_open_median": 0.0041,
+   "mouth_pucker_max": 0.738,
+   "mouth_pucker_median": 0.1875,
+   "note": "sample only; not a blink rate for the clip"
+  },
+  "hip_centre_cx_median": 0.5412,
+  "hip_centre_cy_median": 0.8141,
+  "hip_width_pose_norm_median": 0.2629,
+  "horizontal_adapted_filter_pass": "440/1223",
+  "jiggle_proxies_detrended_sd": {
+   "hip_centre_y": 0.0352,
+   "hip_width": 0.0388,
+   "note": "motion/cut-dominated \u2014 do NOT use as tissue jiggle; tissue displacement NOT MEASURED",
+   "shoulder_width": 0.0469
+  },
+  "shoulder_width_pose_norm_median": 0.5468,
+  "silhouette_row_width_px_median": {
+   "calf": 440.5,
+   "chest": 592.0,
+   "hip": 524.0,
+   "shoulder": 664.5,
+   "thigh": 577.0,
+   "waist": 514.5
+  },
+  "thigh_gap": "NOT MEASURABLE as a single-person frontal gap (109 mask rows carry a gap value, median 141 px, from mixed group segments \u2014 do not quote as a thigh gap)",
+  "torso_lean_deg_median": "NOT INTERPRETABLE (formula artefact on rear-view frames)",
+  "units": "normalised (pose) or pixels (silhouette); NOT cm; circumferences are pi x row width, pixels only, 2D silhouette estimates",
+  "upright_filter_pass": "363/1223"
+ },
+ "canonical_url": "https://www.facebook.com/reel/1071891122560675",
+ "caption": null,
+ "content": "Group video, lead-subject-only tracking. Two women posing/swaying against a red wall (frontal full-body, then a rear-view segment), followed by extreme eye/skin close-ups. Clothed throughout. No poke/press/contact.",
+ "file": {
+  "bytes": 4719430,
+  "codec": "h264",
+  "duration_s": 40.767,
+  "fps": 30,
+  "frames": 1223,
+  "height": 1280,
+  "name": "v146.mp4",
+  "sha256": "73927c9b93b8dfec2cb4abd2b7f25ea47a9e4168de798917149c2c44b9a4a2ef",
+  "width": 720
+ },
+ "owner": null,
+ "recovered_via": "FDown.vn public link box, live browser, 2026-11-04 (yt-dlp failed: Cannot parse data)",
+ "retarget": null,
+ "share_url": "https://www.facebook.com/share/r/1CdChVfCMq/",
+ "status": "TRACKED",
+ "tracker": "track146.py (MediaPipe Tasks API, adapted from track142.py)",
+ "tracks": {
+  "body_params": "1223 rows",
+  "eyes_lips": "25/1223",
+  "face_blendshapes_52": "25/1223",
+  "face_mesh_478": "25/1223",
+  "hands_2x21": "274/1223 (209 two-hand, 65 one-hand)",
+  "pose_33": "667/1223"
+ },
+ "video": 146,
+ "body_regions": {
+  "video": "146",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 1223,
+  "segments": {
+   "0": {
+    "n_frames": 1223,
+    "breast_L_cy": {
+     "n_visible": 356,
+     "amp_norm": 0.005,
+     "freq_hz": 1.308139534883721,
+     "bursts": [],
+     "peak_disp_frame": 167,
+     "peak_disp_norm": 0.028,
+     "coverage": 0.291,
+     "mean_norm": 0.5475
+    },
+    "breast_R_cy": {
+     "n_visible": 348,
+     "amp_norm": 0.0078,
+     "freq_hz": 1.308139534883721,
+     "bursts": [],
+     "peak_disp_frame": 297,
+     "peak_disp_norm": 0.0725,
+     "coverage": 0.285,
+     "mean_norm": 0.548
+    },
+    "breast_L_cx": {
+     "n_visible": 356,
+     "amp_norm": 0.0116,
+     "freq_hz": 2.616279069767442,
+     "bursts": [],
+     "peak_disp_frame": 108,
+     "peak_disp_norm": 0.0503,
+     "coverage": 0.291,
+     "mean_norm": 0.3024
+    },
+    "breast_R_cx": {
+     "n_visible": 348,
+     "amp_norm": 0.0194,
+     "freq_hz": 2.005813953488372,
+     "bursts": [],
+     "peak_disp_frame": 282,
+     "peak_disp_norm": 0.0953,
+     "coverage": 0.285,
+     "mean_norm": 0.6856
+    },
+    "hip_L_cy": {
+     "n_visible": 354,
+     "amp_norm": 0.0058,
+     "freq_hz": 1.308139534883721,
+     "bursts": [],
+     "peak_disp_frame": 181,
+     "peak_disp_norm": 0.0379,
+     "coverage": 0.289,
+     "mean_norm": 0.7511
+    },
+    "hip_R_cy": {
+     "n_visible": 347,
+     "amp_norm": 0.0057,
+     "freq_hz": 1.308139534883721,
+     "bursts": [],
+     "peak_disp_frame": 180,
+     "peak_disp_norm": 0.0351,
+     "coverage": 0.284,
+     "mean_norm": 0.7547
+    },
+    "mons_cy": {
+     "n_visible": 323,
+     "amp_norm": 0.0048,
+     "freq_hz": 1.4482758620689657,
+     "bursts": [],
+     "peak_disp_frame": 199,
+     "peak_disp_norm": 0.0235,
+     "coverage": 0.264,
+     "mean_norm": 0.7645
+    },
+    "hip_cy": {
+     "n_visible": 667,
+     "amp_norm": 0.0098,
+     "freq_hz": 1.300578034682081,
+     "bursts": [],
+     "peak_disp_frame": 345,
+     "peak_disp_norm": 0.1038,
+     "coverage": 0.545,
+     "mean_norm": 0.5167
+    },
+    "chest_cy": {
+     "n_visible": 356,
+     "amp_norm": 0.0053,
+     "freq_hz": 2.441860465116279,
+     "bursts": [],
+     "peak_disp_frame": 167,
+     "peak_disp_norm": 0.0302,
+     "coverage": 0.291,
+     "mean_norm": 0.5467
+    },
+    "hip_cx": {
+     "n_visible": 667,
+     "amp_norm": 0.0146,
+     "freq_hz": 2.3410404624277454,
+     "bursts": [],
+     "peak_disp_frame": 345,
+     "peak_disp_norm": 0.163,
+     "coverage": 0.545,
+     "mean_norm": 0.6738
+    }
+   }
+  }
+ }
+}

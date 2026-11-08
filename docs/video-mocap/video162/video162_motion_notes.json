@@ -1,1 +1,172 @@
-{"body_params_medians":null,"body_params_note":"NOT MEASURABLE - face-only close-up, body not in frame; mask widths saturate at full frame width (1151/1152 px) and pose widths are crop artefacts, not body widths","canonical_url":"https://www.facebook.com/reel/28739839949008686/","caption":null,"content":"Extreme face-only close-up, black head covering with mouth opening, pink background; exaggerated expressions: wide eyes with puckered lips, half-closed eyes with lips pushed forward, eyes closed with mouth open and tongue out, lip pout. Hand at side of head in early frames. No poke/contact.","face_frames_detected":457,"face_frames_missing":28,"face_frames_missing_note":"includes frames 320, 323, 327 around the most extreme tongue-out moment (check frame 323 has no face row)","face_medians":{"browInnerUp":0.7032,"eye_open_l":0.1562,"eye_open_r":0.1776,"jaw_open":0.0828,"jaw_open_max":0.1532,"mouthPucker":0.1183,"mouthPucker_max":0.956,"mouthSmileLeft":0.5966,"mouthSmileRight":0.6337,"mouth_open_ratio":0.2276,"mouth_open_ratio_max":0.442},"file":{"codec":"AV1","duration_s":16.167,"fps":30,"frames":485,"height":2048,"name":"v162.mp4","sha256":"c4930b8db4c5801d76890ed04560dadc02f9eae11b9e21152a19e08422f9e73f","size_bytes":2834391,"width":1152,"working_copy":"v162-h264.mp4"},"honesty":{"buttocks":"NOT VISIBLE - face-only close-up, body not in frame","face":"457/485 frames; detector drops out at the most extreme tongue-out moment (frame 323 missing)","hands":"33/485 frames with >=1 hand, 2 with two; hand mostly cropped out of frame","jiggle":"NOT MEASURED - no body in frame","poke_contact":"none appears; do not use for belly-poke parameters","pose":"473/485 flagged detected BUT NOT USABLE as a body pose - body not in frame, rows are inference from the head crop","thigh_gap":"NOT MEASURABLE - no thigh rows, legs not in frame","tongue":"NOT TRACKED - no tongue column in tracker blendshape output; tongue-out visible in video must be keyed by hand, not taken from CSV","units":"normalised/pixels only, NOT cm; no 3D depth","view":"face-only close-up - no body measurement of any kind is valid from this video"},"lesson":"Exaggerated face-expression reference only: wide/half-closed/closed eyes, puckered lips, wide open mouth. Face track drops at the peak tongue-out frame and tongue itself is untracked, so that pose must be keyed by hand. NOT a body, walk, hand, pose, or poke reference. Label any clip FACE-ONLY and LEAD-SUBJECT-ONLY.","owner":"cristongue22","retarget_claimed":false,"share_url":"https://www.facebook.com/share/r/1JEGV2cBPy/","status":"TRACKED","track_counts":{"blendshapes":457,"body_params_rows":485,"eyes_lips":457,"face_mesh":457,"hands_frames":33,"pose":473},"video":162}
+{
+ "body_params_medians": null,
+ "body_params_note": "NOT MEASURABLE - face-only close-up, body not in frame; mask widths saturate at full frame width (1151/1152 px) and pose widths are crop artefacts, not body widths",
+ "canonical_url": "https://www.facebook.com/reel/28739839949008686/",
+ "caption": null,
+ "content": "Extreme face-only close-up, black head covering with mouth opening, pink background; exaggerated expressions: wide eyes with puckered lips, half-closed eyes with lips pushed forward, eyes closed with mouth open and tongue out, lip pout. Hand at side of head in early frames. No poke/contact.",
+ "face_frames_detected": 457,
+ "face_frames_missing": 28,
+ "face_frames_missing_note": "includes frames 320, 323, 327 around the most extreme tongue-out moment (check frame 323 has no face row)",
+ "face_medians": {
+  "browInnerUp": 0.7032,
+  "eye_open_l": 0.1562,
+  "eye_open_r": 0.1776,
+  "jaw_open": 0.0828,
+  "jaw_open_max": 0.1532,
+  "mouthPucker": 0.1183,
+  "mouthPucker_max": 0.956,
+  "mouthSmileLeft": 0.5966,
+  "mouthSmileRight": 0.6337,
+  "mouth_open_ratio": 0.2276,
+  "mouth_open_ratio_max": 0.442
+ },
+ "file": {
+  "codec": "AV1",
+  "duration_s": 16.167,
+  "fps": 30,
+  "frames": 485,
+  "height": 2048,
+  "name": "v162.mp4",
+  "sha256": "c4930b8db4c5801d76890ed04560dadc02f9eae11b9e21152a19e08422f9e73f",
+  "size_bytes": 2834391,
+  "width": 1152,
+  "working_copy": "v162-h264.mp4"
+ },
+ "honesty": {
+  "buttocks": "NOT VISIBLE - face-only close-up, body not in frame",
+  "face": "457/485 frames; detector drops out at the most extreme tongue-out moment (frame 323 missing)",
+  "hands": "33/485 frames with >=1 hand, 2 with two; hand mostly cropped out of frame",
+  "jiggle": "NOT MEASURED - no body in frame",
+  "poke_contact": "none appears; do not use for belly-poke parameters",
+  "pose": "473/485 flagged detected BUT NOT USABLE as a body pose - body not in frame, rows are inference from the head crop",
+  "thigh_gap": "NOT MEASURABLE - no thigh rows, legs not in frame",
+  "tongue": "NOT TRACKED - no tongue column in tracker blendshape output; tongue-out visible in video must be keyed by hand, not taken from CSV",
+  "units": "normalised/pixels only, NOT cm; no 3D depth",
+  "view": "face-only close-up - no body measurement of any kind is valid from this video"
+ },
+ "lesson": "Exaggerated face-expression reference only: wide/half-closed/closed eyes, puckered lips, wide open mouth. Face track drops at the peak tongue-out frame and tongue itself is untracked, so that pose must be keyed by hand. NOT a body, walk, hand, pose, or poke reference. Label any clip FACE-ONLY and LEAD-SUBJECT-ONLY.",
+ "owner": "cristongue22",
+ "retarget_claimed": false,
+ "share_url": "https://www.facebook.com/share/r/1JEGV2cBPy/",
+ "status": "TRACKED",
+ "track_counts": {
+  "blendshapes": 457,
+  "body_params_rows": 485,
+  "eyes_lips": 457,
+  "face_mesh": 457,
+  "hands_frames": 33,
+  "pose": 473
+ },
+ "video": 162,
+ "body_regions": {
+  "video": "162",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 485,
+  "segments": {
+   "0": {
+    "n_frames": 485,
+    "breast_L_cy": {
+     "n_visible": 479,
+     "amp_norm": 0.0069,
+     "freq_hz": 1.0,
+     "bursts": [],
+     "peak_disp_frame": 245,
+     "peak_disp_norm": 0.0367,
+     "coverage": 0.988,
+     "mean_norm": 0.8425
+    },
+    "breast_R_cy": {
+     "n_visible": 479,
+     "amp_norm": 0.0068,
+     "freq_hz": 1.0,
+     "bursts": [],
+     "peak_disp_frame": 245,
+     "peak_disp_norm": 0.0363,
+     "coverage": 0.988,
+     "mean_norm": 0.8432
+    },
+    "breast_L_cx": {
+     "n_visible": 479,
+     "amp_norm": 0.0043,
+     "freq_hz": 1.625,
+     "bursts": [],
+     "peak_disp_frame": 379,
+     "peak_disp_norm": 0.0167,
+     "coverage": 0.988,
+     "mean_norm": 0.1977
+    },
+    "breast_R_cx": {
+     "n_visible": 479,
+     "amp_norm": 0.005,
+     "freq_hz": 2.375,
+     "bursts": [],
+     "peak_disp_frame": 379,
+     "peak_disp_norm": 0.0179,
+     "coverage": 0.988,
+     "mean_norm": 0.6967
+    },
+    "hip_L_cy": {
+     "n_visible": 176,
+     "amp_norm": 0.0135,
+     "freq_hz": 2.608695652173913,
+     "bursts": [],
+     "peak_disp_frame": 44,
+     "peak_disp_norm": 0.0627,
+     "coverage": 0.363,
+     "mean_norm": 0.8966
+    },
+    "hip_R_cy": {
+     "n_visible": 176,
+     "amp_norm": 0.0135,
+     "freq_hz": 2.608695652173913,
+     "bursts": [],
+     "peak_disp_frame": 44,
+     "peak_disp_norm": 0.0624,
+     "coverage": 0.363,
+     "mean_norm": 0.8969
+    },
+    "mons_cy": {
+     "n_visible": 151,
+     "amp_norm": 0.0106,
+     "freq_hz": 2.763157894736842,
+     "bursts": [],
+     "peak_disp_frame": 139,
+     "peak_disp_norm": 0.0396,
+     "coverage": 0.311,
+     "mean_norm": 0.8946
+    },
+    "hip_cy": {
+     "n_visible": 485,
+     "amp_norm": 0.02,
+     "freq_hz": 2.474226804123711,
+     "bursts": [],
+     "peak_disp_frame": 12,
+     "peak_disp_norm": 0.209,
+     "coverage": 1.0,
+     "mean_norm": 1.1406
+    },
+    "chest_cy": {
+     "n_visible": 479,
+     "amp_norm": 0.0068,
+     "freq_hz": 1.0,
+     "bursts": [],
+     "peak_disp_frame": 245,
+     "peak_disp_norm": 0.0366,
+     "coverage": 0.988,
+     "mean_norm": 0.8428
+    },
+    "hip_cx": {
+     "n_visible": 485,
+     "amp_norm": 0.0162,
+     "freq_hz": 1.5463917525773194,
+     "bursts": [],
+     "peak_disp_frame": 12,
+     "peak_disp_norm": 0.1152,
+     "coverage": 1.0,
+     "mean_norm": 0.3677
+    }
+   }
+  }
+ }
+}

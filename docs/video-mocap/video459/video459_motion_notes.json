@@ -1,0 +1,286 @@
+{
+ "video": 459,
+ "share_url": "https://www.facebook.com/share/v/1FiW4LRNm5/",
+ "canonical_url": "https://www.facebook.com/watch/?v=1395426556005690",
+ "owner": "Twinadime",
+ "download": {
+  "file": "v459.mp4",
+  "sha256": "6909431f0c33fc1cd72a089350a9327964d036a70da2f81131a090fedf8dc9d3",
+  "codec": "h264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "duration_s": 191.864,
+  "nominal_frames": 5756
+ },
+ "track_counts": {
+  "frames": 5754,
+  "pose": 5442,
+  "face_mesh": 223,
+  "blendshapes": 223,
+  "eyes_lips": 223,
+  "hands": 2041,
+  "hands_one": 1245,
+  "hands_two": 796,
+  "body_rows": 5754,
+  "seg_detected": 5754
+ },
+ "blendshape_maxima": {
+  "mouthPucker": {
+   "max": 0.7668,
+   "frame": 132,
+   "median": 0.017
+  },
+  "mouthFunnel": {
+   "max": 0.3503,
+   "frame": 180,
+   "median": 0.028
+  },
+  "jawOpen": {
+   "max": 0.7784,
+   "frame": 26,
+   "median": 0.0344
+  },
+  "browInnerUp": {
+   "max": 0.8178,
+   "frame": 175,
+   "median": 0.0018
+  },
+  "browDownLeft": {
+   "max": 0.9299,
+   "frame": 161,
+   "median": 0.1998
+  },
+  "browDownRight": {
+   "max": 0.9294,
+   "frame": 161,
+   "median": 0.4362
+  },
+  "eyeBlinkLeft": {
+   "max": 0.9372,
+   "frame": 164,
+   "median": 0.44
+  },
+  "eyeBlinkRight": {
+   "max": 0.9479,
+   "frame": 160,
+   "median": 0.5967
+  },
+  "eyeLookUpLeft": {
+   "max": 0.972,
+   "frame": 162,
+   "median": 0.0236
+  },
+  "eyeLookUpRight": {
+   "max": 0.9933,
+   "frame": 160,
+   "median": 0.007
+  },
+  "mouthSmileLeft": {
+   "max": 0.9142,
+   "frame": 165,
+   "median": 0.0584
+  },
+  "mouthSmileRight": {
+   "max": 0.9583,
+   "frame": 64,
+   "median": 0.077
+  },
+  "mouthFrownLeft": {
+   "max": 0.2902,
+   "frame": 5,
+   "median": 0.0001
+  },
+  "mouthFrownRight": {
+   "max": 0.2247,
+   "frame": 166,
+   "median": 0.0001
+  },
+  "cheekPuff": {
+   "max": 0.0025,
+   "frame": 34,
+   "median": 0.0001
+  },
+  "noseSneerLeft": {
+   "max": 0.0003,
+   "frame": 164,
+   "median": 0.0
+  },
+  "noseSneerRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  }
+ },
+ "jiggle_proxy": {
+  "hip_width_mask_norm": {
+   "n": 5433,
+   "median": 0.3181,
+   "iqr": 0.2513,
+   "std": 0.1882,
+   "iqr_pct_of_median": 79.0
+  },
+  "shoulder_width_mask_norm": {
+   "n": 5431,
+   "median": 0.2264,
+   "iqr": 0.2083,
+   "std": 0.1553,
+   "iqr_pct_of_median": 92.01
+  },
+  "waist_width_mask_norm": {
+   "n": 5435,
+   "median": 0.3292,
+   "iqr": 0.2556,
+   "std": 0.184,
+   "iqr_pct_of_median": 77.64
+  },
+  "chest_width_mask_norm": {
+   "n": 5435,
+   "median": 0.3194,
+   "iqr": 0.2555,
+   "std": 0.1808,
+   "iqr_pct_of_median": 79.99
+  }
+ },
+ "scene_cuts_frames": [
+  1
+ ],
+ "segments": [
+  {
+   "start_frame": 0,
+   "end_frame": 5753,
+   "label": "FEMALE-led, outdoors in a suburban front yard, lead subject (floral sports bra, tan shorts) pushing a lawn mower, pausing to talk/gesture at the camera (hands on hips), walking the mower across the lawn; a second woman in a white tie-dye shirt stands in the background near the house watching/filming \u2014 she is NOT tracked (tracker is lead-subject-only).",
+   "start_s": 0.0,
+   "end_s": 191.767
+  }
+ ],
+ "tongue": "No tongue column in tracker output. Any visible tongue is reference only, never tracked.",
+ "status": "TRACKED",
+ "motion_label": "FEMALE-led, outdoors in a suburban front yard, lead subject (floral sports bra, tan shorts) pushing a lawn mower, pausing to talk/gesture at the camera (hands on hips), walking the mower across the lawn; a second woman in a white tie-dye shirt stands in the background near the house watching/filming \u2014 she is NOT tracked (tracker is lead-subject-only).",
+ "motion_type_derived": "outdoor_chore",
+ "body_regions": {
+  "video": "459",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 5754,
+  "segments": {
+   "0": {
+    "n_frames": 5754,
+    "breast_L_cy": {
+     "n_visible": 5322,
+     "amp_norm": 0.0018,
+     "freq_hz": 1.7473684210526315,
+     "bursts": [],
+     "peak_disp_frame": 3002,
+     "peak_disp_norm": 0.0216,
+     "coverage": 0.925,
+     "mean_norm": 0.3457
+    },
+    "breast_R_cy": {
+     "n_visible": 5340,
+     "amp_norm": 0.0018,
+     "freq_hz": 1.7473684210526315,
+     "bursts": [],
+     "peak_disp_frame": 3002,
+     "peak_disp_norm": 0.0216,
+     "coverage": 0.928,
+     "mean_norm": 0.3456
+    },
+    "breast_L_cx": {
+     "n_visible": 5322,
+     "amp_norm": 0.0147,
+     "freq_hz": 2.926315789473684,
+     "bursts": [
+      {
+       "start_frame": 3290,
+       "peak_frame": 3295,
+       "amp_norm": 0.1486,
+       "len_frames": 8
+      }
+     ],
+     "peak_disp_frame": 3295,
+     "peak_disp_norm": 0.1486,
+     "coverage": 0.925,
+     "mean_norm": 0.3937
+    },
+    "breast_R_cx": {
+     "n_visible": 5340,
+     "amp_norm": 0.007,
+     "freq_hz": 1.8736842105263158,
+     "bursts": [
+      {
+       "start_frame": 2057,
+       "peak_frame": 2057,
+       "amp_norm": 0.0449,
+       "len_frames": 8
+      }
+     ],
+     "peak_disp_frame": 3001,
+     "peak_disp_norm": 0.0693,
+     "coverage": 0.928,
+     "mean_norm": 0.5745
+    },
+    "hip_L_cy": {
+     "n_visible": 5297,
+     "amp_norm": 0.0025,
+     "freq_hz": 1.5789473684210527,
+     "bursts": [],
+     "peak_disp_frame": 3005,
+     "peak_disp_norm": 0.0211,
+     "coverage": 0.921,
+     "mean_norm": 0.4262
+    },
+    "hip_R_cy": {
+     "n_visible": 5338,
+     "amp_norm": 0.0026,
+     "freq_hz": 1.7473684210526315,
+     "bursts": [],
+     "peak_disp_frame": 3005,
+     "peak_disp_norm": 0.0211,
+     "coverage": 0.928,
+     "mean_norm": 0.4258
+    },
+    "mons_cy": {
+     "n_visible": 5192,
+     "amp_norm": 0.0027,
+     "freq_hz": 1.6065192083818394,
+     "bursts": [],
+     "peak_disp_frame": 2631,
+     "peak_disp_norm": 0.0164,
+     "coverage": 0.902,
+     "mean_norm": 0.4371
+    },
+    "hip_cy": {
+     "n_visible": 5442,
+     "amp_norm": 0.0025,
+     "freq_hz": 1.5789473684210527,
+     "bursts": [],
+     "peak_disp_frame": 3005,
+     "peak_disp_norm": 0.0212,
+     "coverage": 0.946,
+     "mean_norm": 0.427
+    },
+    "chest_cy": {
+     "n_visible": 5362,
+     "amp_norm": 0.0018,
+     "freq_hz": 1.7473684210526315,
+     "bursts": [],
+     "peak_disp_frame": 3002,
+     "peak_disp_norm": 0.0216,
+     "coverage": 0.932,
+     "mean_norm": 0.346
+    },
+    "hip_cx": {
+     "n_visible": 5442,
+     "amp_norm": 0.0049,
+     "freq_hz": 2.7578947368421054,
+     "bursts": [],
+     "peak_disp_frame": 3001,
+     "peak_disp_norm": 0.0667,
+     "coverage": 0.946,
+     "mean_norm": 0.4843
+    }
+   }
+  }
+ }
+}

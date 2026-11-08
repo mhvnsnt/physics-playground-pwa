@@ -1,0 +1,231 @@
+{
+ "coverage": {
+  "body_params_rows": 2101,
+  "eyes_lips": "0/2100",
+  "face_blendshapes_52": "0/2100",
+  "face_mesh_478": "0/2100",
+  "face_note": "FACE OCCLUDED IN SOURCE: the partner's tattooed hand covers the lead's forehead/eyes/nose throughout the tracked window (verified visually at local frames 300, 900, 1500, 2000). Her face is also in strict profile. The face landmarker ran correctly and detected a face in 0 of 2100 frames. This is occlusion in the source, not a tracker failure. Face mesh / blendshapes / eyes-lips are therefore absent for this clip; nothing was invented to fill them. Pose, hands and body parameters are complete.",
+  "hands_2x21": "1872/2100 frames with at least one hand (1 two-hand, 1871 one-hand)",
+  "pose_33": "2037/2100"
+ },
+ "jiggle_proxies_normalised_units_never_cm": {
+  "chest": {
+   "iqr": 0.149,
+   "median": 0.3187,
+   "n": 2037
+  },
+  "hip": {
+   "iqr": 0.0672,
+   "median": 0.376,
+   "n": 1996
+  },
+  "note": "mask-width oscillation proxies only, never true tissue movement",
+  "shoulder": {
+   "iqr": 0.1776,
+   "median": 0.275,
+   "n": 2029
+  },
+  "waist": {
+   "iqr": 0.0666,
+   "median": 0.3656,
+   "n": 2037
+  }
+ },
+ "lane": "acts-25 lane 2 (sucking/oral, O-series), clip O-4",
+ "limits": [
+  "Face mesh / blendshapes / eyes-lips absent (0/2100) because the partner's hand covers the lead's face in the source; recorded, never invented.",
+  "No retarget claimed (CSVs are not playable clips).",
+  "No cm measurements. No ARKit/Rokoko claims. No tongue column invented.",
+  "Occlusion never filled in; not-visible recorded, never invented.",
+  "Nothing pushed, nothing landed, no live file touched."
+ ],
+ "peaks_detected_frames_only": {
+  "note": "NO face peaks exist for this clip (face 0/2100). All peak values are null. The usable rhythm channels are pose-based: head-bob (nose_y) and hands.",
+  "single_detected_frame": null
+ },
+ "rhythm": {
+  "blink_rises_over_0.5": {
+   "left": 0,
+   "right": 0
+  },
+  "head_bob_median_period_s": 0.37,
+  "head_bob_nose_y_rises": 30,
+  "head_bob_note": "short-period cluster (0.07-0.2 s) reads as nose-landmark jitter in this framing, not a real bob rhythm; reported as measured",
+  "jawOpen_rhythm": null,
+  "torso_lean_deg_median": -175.1
+ },
+ "segment_map": {
+  "cuts_s": [
+   7.099333,
+   12.799333,
+   14.999333,
+   28.099333,
+   36.132667,
+   47.899333,
+   50.932667,
+   59.566,
+   61.532667,
+   175.066,
+   214.932667,
+   336.366,
+   517.766,
+   658.666
+  ],
+  "method": "ffmpeg scene detection gt(scene,0.35) on full source",
+  "note": "S10 (175.1-214.9 s), S11 (214.9-336.4 s), S13 (517.8-658.7 s) and S14 (658.7-701.8 s) are other acts and are excluded; S9 (61.5-175.1 s) is kitchen-table setup/teasing.",
+  "segments": {
+   "S0": "0-7.1 s intro",
+   "S1-S8": "7.1-61.5 s short intro/montage cuts",
+   "S10": "175.1-214.9 s other act",
+   "S11": "214.9-336.4 s other act",
+   "S12": "336.4-517.8 s ORAL - lead kneeling, partner standing, partner's hand on her head",
+   "S13": "517.8-658.7 s other act",
+   "S14": "658.7-701.8 s other act",
+   "S9": "61.5-175.1 s kitchen-table setup/teasing"
+  }
+ },
+ "source": {
+  "full_source": {
+   "bytes": 264358130,
+   "codec": "H.264 1920x1080",
+   "duration_s": 701.79,
+   "file": "v400_source_1080p.mp4",
+   "fps": 30,
+   "sha256": "c7a630d597ee3402b5a46be98ebfeed7e6be66d7239f2325e0ee2f0b321745df"
+  },
+  "page": "https://www.pornhub.com/view_video.php?viewkey=68ad11a28c968",
+  "title": "CRAZY NIGHT: SQUIRT, DEEP BLOWJOB AND HOT CREAMPIE IN HER PUSSY STANDING | REAL COUPLE",
+  "uploader": "MilaMuse",
+  "watermarks": "baked-in top-right promo graphics ('1GO' / 'MUSE'); English subtitle line in some frames; noted, not removed"
+ },
+ "tracked_clip": {
+  "bytes": 23566386,
+  "choice": "inside S12, sustained oral close-up (frames at 365/395/425/455/485 s)",
+  "duration_s": 70.03,
+  "file": "v400.mp4",
+  "fps": 30,
+  "frames": 2100,
+  "sha256": "86faede0b81aaddb8b86d854a39672cd3e4d5f3db4950e9a7c0e9297121fd8bf",
+  "source_range_s": [
+   360.0,
+   430.0
+  ]
+ },
+ "tracker_interruptions": [
+  "SIGTERM kill at frame 1680/2100 (queue script killed, no CSVs)",
+  "ffmpeg stream timeout at frame 256 on restart (partial 257-row CSVs)",
+  "restart 2 completed the full 2100-frame run"
+ ],
+ "video": 400,
+ "body_regions": {
+  "video": "400",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 2101,
+  "segments": {
+   "0": {
+    "n_frames": 2101,
+    "breast_L_cy": {
+     "n_visible": 2037,
+     "amp_norm": 0.015,
+     "freq_hz": 2.0575221238938055,
+     "bursts": [],
+     "peak_disp_frame": 1652,
+     "peak_disp_norm": 0.2037,
+     "coverage": 0.97,
+     "mean_norm": 0.7448
+    },
+    "breast_R_cy": {
+     "n_visible": 2037,
+     "amp_norm": 0.0152,
+     "freq_hz": 2.0575221238938055,
+     "bursts": [],
+     "peak_disp_frame": 1652,
+     "peak_disp_norm": 0.2118,
+     "coverage": 0.97,
+     "mean_norm": 0.7426
+    },
+    "breast_L_cx": {
+     "n_visible": 2037,
+     "amp_norm": 0.0141,
+     "freq_hz": 2.52212389380531,
+     "bursts": [],
+     "peak_disp_frame": 1650,
+     "peak_disp_norm": 0.0942,
+     "coverage": 0.97,
+     "mean_norm": 0.4553
+    },
+    "breast_R_cx": {
+     "n_visible": 2037,
+     "amp_norm": 0.0013,
+     "freq_hz": 3.3185840707964607,
+     "bursts": [],
+     "peak_disp_frame": 1652,
+     "peak_disp_norm": 0.0176,
+     "coverage": 0.97,
+     "mean_norm": 0.6018
+    },
+    "hip_L_cy": {
+     "n_visible": 2034,
+     "amp_norm": 0.02,
+     "freq_hz": 2.9867256637168142,
+     "bursts": [],
+     "peak_disp_frame": 1652,
+     "peak_disp_norm": 0.2846,
+     "coverage": 0.968,
+     "mean_norm": 0.924
+    },
+    "hip_R_cy": {
+     "n_visible": 2034,
+     "amp_norm": 0.0201,
+     "freq_hz": 2.9867256637168142,
+     "bursts": [],
+     "peak_disp_frame": 1652,
+     "peak_disp_norm": 0.2861,
+     "coverage": 0.968,
+     "mean_norm": 0.9245
+    },
+    "mons_cy": {
+     "n_visible": 1953,
+     "amp_norm": 0.0044,
+     "freq_hz": 3.0201342281879193,
+     "bursts": [],
+     "peak_disp_frame": 1654,
+     "peak_disp_norm": 0.0454,
+     "coverage": 0.93,
+     "mean_norm": 0.9466
+    },
+    "hip_cy": {
+     "n_visible": 2037,
+     "amp_norm": 0.0203,
+     "freq_hz": 2.9867256637168142,
+     "bursts": [],
+     "peak_disp_frame": 1652,
+     "peak_disp_norm": 0.2853,
+     "coverage": 0.97,
+     "mean_norm": 0.9284
+    },
+    "chest_cy": {
+     "n_visible": 2037,
+     "amp_norm": 0.015,
+     "freq_hz": 2.0575221238938055,
+     "bursts": [],
+     "peak_disp_frame": 1652,
+     "peak_disp_norm": 0.2078,
+     "coverage": 0.97,
+     "mean_norm": 0.7437
+    },
+    "hip_cx": {
+     "n_visible": 2037,
+     "amp_norm": 0.0014,
+     "freq_hz": 3.0530973451327434,
+     "bursts": [],
+     "peak_disp_frame": 1652,
+     "peak_disp_norm": 0.0137,
+     "coverage": 0.97,
+     "mean_norm": 0.578
+    }
+   }
+  }
+ }
+}

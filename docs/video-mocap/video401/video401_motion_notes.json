@@ -1,0 +1,315 @@
+{
+ "coverage": {
+  "body_params_rows": 1351,
+  "eyes_lips": "742/1350",
+  "face_blendshapes_52": "742/1350",
+  "face_mesh_478": "742/1350",
+  "face_note": "face coverage 55.0% is lower than video 397's 83.3%: the lead's face is downcast/profile for much of this window. Gaps are occlusion, never filled.",
+  "hands_2x21": "1092/1350 frames with at least one hand (259 two-hand, 833 one-hand)",
+  "pose_33": "1334/1350"
+ },
+ "jiggle_proxies_normalised_units_never_cm": {
+  "chest": {
+   "iqr": 0.0776,
+   "median": 0.312,
+   "n": 1333
+  },
+  "hip": {
+   "iqr": 0.1651,
+   "median": 0.3271,
+   "n": 1331
+  },
+  "note": "mask-width oscillation proxies only, never true tissue movement",
+  "shoulder": {
+   "iqr": 0.0542,
+   "median": 0.2948,
+   "n": 1333
+  },
+  "waist": {
+   "iqr": 0.0777,
+   "median": 0.3125,
+   "n": 1334
+  }
+ },
+ "lane": "acts-25 lane 2 (sucking/oral, O-series), clip O-5",
+ "limits": [
+  "No retarget claimed (CSVs are not playable clips).",
+  "No cm measurements. No ARKit/Rokoko claims. No tongue column invented.",
+  "Occlusion never filled in; not-visible recorded, never invented.",
+  "Nothing pushed, nothing landed, no live file touched."
+ ],
+ "peaks_detected_frames_only": {
+  "browInnerUp": {
+   "frame": 618,
+   "max": 0.947
+  },
+  "cheekPuff": {
+   "frame": 1268,
+   "max": 0.0027,
+   "note": "dead channel, not a real reading"
+  },
+  "eyeBlinkLeft": {
+   "frame": 981,
+   "max": 0.8607
+  },
+  "eyeBlinkRight": {
+   "frame": 223,
+   "max": 0.8871
+  },
+  "eye_open_l": {
+   "frame": 1129,
+   "max": 0.8081
+  },
+  "eye_open_r": {
+   "frame": 215,
+   "max": 0.9712
+  },
+  "jawOpen": {
+   "frame": 1220,
+   "max": 0.8519
+  },
+  "jaw_open": {
+   "frame": 1229,
+   "max": 0.0589
+  },
+  "lip_pucker_ratio": {
+   "frame": 530,
+   "max": 2282.393,
+   "note": "degenerate divide-by-near-zero artefact, NOT quoted as a peak"
+  },
+  "mouthPucker": {
+   "frame": 697,
+   "max": 0.9979
+  },
+  "mouthSmileLeft": {
+   "frame": 1267,
+   "max": 0.9257
+  },
+  "mouthSmileRight": {
+   "frame": 1267,
+   "max": 0.9105
+  },
+  "mouth_open_ratio": {
+   "frame": 1229,
+   "max": 1.0545
+  }
+ },
+ "rhythm": {
+  "blink_rises_over_0.5": {
+   "left": 33,
+   "right": 21
+  },
+  "head_bob_median_period_s": 0.33,
+  "head_bob_nose_y_rises": 39,
+  "head_bob_note": "short-period cluster (0.07-0.1 s) reads as nose-landmark jitter in this close-up framing, not a real bob rhythm; reported as measured",
+  "jawOpen_median_period_s": 1.57,
+  "jawOpen_periods_s": [
+   0.57,
+   0.57,
+   0.6,
+   0.67,
+   0.67,
+   1.37,
+   1.57,
+   1.9,
+   3.53,
+   3.57,
+   3.9,
+   7.57
+  ],
+  "jawOpen_rises": 13,
+  "note": "slower and more spread than video 397 (40 rises, median 1.23 s)",
+  "torso_lean_deg_median": -175.1
+ },
+ "segment_map": {
+  "cuts_s": [
+   3.166,
+   103.832667
+  ],
+  "method": "ffmpeg scene detection gt(scene,0.35) on full source",
+  "note": "a framing/posture change inside S1 near ~60 s is a camera/posture change, not a detector cut above 0.35; recorded, not tracked",
+  "segments": {
+   "S0": "0-3.2 s intro",
+   "S1": "3.2-103.8 s kneeling close-up",
+   "S2": "103.8-185.0 s wide side shot"
+  }
+ },
+ "source": {
+  "full_source": {
+   "bytes": 181610792,
+   "codec": "H.264 1920x1080",
+   "duration_s": 185.0,
+   "file": "v401_source_1080p.mp4",
+   "fps": 30,
+   "sha256": "96d5b4be5de0772f76ff6019dc7f066bb69727d7dbf6d30dc6264c67bc47471f"
+  },
+  "page": "https://www.pornhub.com/view_video.php?viewkey=6ad860c54f0dd",
+  "title": "Candi Luciani Sloppy POV Blowjob Kneeling for a Big White Cock with Kris Baumer",
+  "uploader": "Kris Baumer",
+  "watermarks": "baked-in top watermark 'ASIAXXXTOUR | EUROXXXTOUR' and bottom-left 'AX' logo; noted, not removed"
+ },
+ "tracked_clip": {
+  "bytes": 37409763,
+  "choice": "inside S1, kneeling close-up, sustained face + hand visibility (frames at 20/35/50 s)",
+  "duration_s": 45.03,
+  "file": "v401.mp4",
+  "fps": 30,
+  "frames": 1350,
+  "sha256": "17a6a84587ccf9096a220214a29d886714fbb6888360b7a3ddd9c8a830fca327",
+  "source_range_s": [
+   10.0,
+   55.0
+  ]
+ },
+ "video": 401,
+ "body_regions": {
+  "video": "401",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 1351,
+  "segments": {
+   "0": {
+    "n_frames": 1351,
+    "breast_L_cy": {
+     "n_visible": 1350,
+     "amp_norm": 0.0125,
+     "freq_hz": 1.7214996174445296,
+     "bursts": [],
+     "peak_disp_frame": 712,
+     "peak_disp_norm": 0.0566,
+     "coverage": 0.999,
+     "mean_norm": 0.5871
+    },
+    "breast_R_cy": {
+     "n_visible": 1350,
+     "amp_norm": 0.0126,
+     "freq_hz": 1.7214996174445296,
+     "bursts": [],
+     "peak_disp_frame": 712,
+     "peak_disp_norm": 0.0601,
+     "coverage": 0.999,
+     "mean_norm": 0.5874
+    },
+    "breast_L_cx": {
+     "n_visible": 1350,
+     "amp_norm": 0.0035,
+     "freq_hz": 1.7903596021423107,
+     "bursts": [],
+     "peak_disp_frame": 67,
+     "peak_disp_norm": 0.0642,
+     "coverage": 0.999,
+     "mean_norm": 0.3932
+    },
+    "breast_R_cx": {
+     "n_visible": 1350,
+     "amp_norm": 0.0193,
+     "freq_hz": 3.902065799540934,
+     "bursts": [],
+     "peak_disp_frame": 378,
+     "peak_disp_norm": 0.136,
+     "coverage": 0.999,
+     "mean_norm": 0.5706
+    },
+    "hip_L_cy": {
+     "n_visible": 1350,
+     "amp_norm": 0.0223,
+     "freq_hz": 1.7214996174445296,
+     "bursts": [
+      {
+       "start_frame": 51,
+       "peak_frame": 54,
+       "amp_norm": 0.0774,
+       "len_frames": 9
+      },
+      {
+       "start_frame": 61,
+       "peak_frame": 65,
+       "amp_norm": 0.1281,
+       "len_frames": 11
+      }
+     ],
+     "peak_disp_frame": 65,
+     "peak_disp_norm": 0.1281,
+     "coverage": 0.999,
+     "mean_norm": 0.7157
+    },
+    "hip_R_cy": {
+     "n_visible": 1350,
+     "amp_norm": 0.0225,
+     "freq_hz": 1.7214996174445296,
+     "bursts": [
+      {
+       "start_frame": 51,
+       "peak_frame": 54,
+       "amp_norm": 0.0772,
+       "len_frames": 9
+      },
+      {
+       "start_frame": 61,
+       "peak_frame": 65,
+       "amp_norm": 0.1305,
+       "len_frames": 11
+      }
+     ],
+     "peak_disp_frame": 65,
+     "peak_disp_norm": 0.1305,
+     "coverage": 0.999,
+     "mean_norm": 0.7159
+    },
+    "mons_cy": {
+     "n_visible": 1331,
+     "amp_norm": 0.0158,
+     "freq_hz": 2.384737678855326,
+     "bursts": [],
+     "peak_disp_frame": 1309,
+     "peak_disp_norm": 0.0886,
+     "coverage": 0.985,
+     "mean_norm": 0.732
+    },
+    "hip_cy": {
+     "n_visible": 1350,
+     "amp_norm": 0.0225,
+     "freq_hz": 1.7214996174445296,
+     "bursts": [
+      {
+       "start_frame": 51,
+       "peak_frame": 54,
+       "amp_norm": 0.0775,
+       "len_frames": 9
+      },
+      {
+       "start_frame": 61,
+       "peak_frame": 65,
+       "amp_norm": 0.1318,
+       "len_frames": 11
+      }
+     ],
+     "peak_disp_frame": 65,
+     "peak_disp_norm": 0.1318,
+     "coverage": 0.999,
+     "mean_norm": 0.7167
+    },
+    "chest_cy": {
+     "n_visible": 1350,
+     "amp_norm": 0.0125,
+     "freq_hz": 1.7214996174445296,
+     "bursts": [],
+     "peak_disp_frame": 712,
+     "peak_disp_norm": 0.0587,
+     "coverage": 0.999,
+     "mean_norm": 0.5872
+    },
+    "hip_cx": {
+     "n_visible": 1350,
+     "amp_norm": 0.0048,
+     "freq_hz": 1.767406273909717,
+     "bursts": [],
+     "peak_disp_frame": 380,
+     "peak_disp_norm": 0.0285,
+     "coverage": 0.999,
+     "mean_norm": 0.4803
+    }
+   }
+  }
+ }
+}

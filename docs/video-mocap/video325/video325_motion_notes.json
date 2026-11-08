@@ -1,0 +1,205 @@
+{
+ "video": 325,
+ "tile": 144,
+ "reel": "2332635360805528",
+ "canonical_reel": "https://www.facebook.com/reel/2332635360805528/",
+ "file": "v325.mp4",
+ "bytes": 8507679,
+ "codec": "vp9",
+ "pixels": "720x1280",
+ "fps": 30.0,
+ "duration_s": 42.067,
+ "frames": 1262,
+ "sha256": "cf622d35d9bbdef6bd4c03b9f32d987ad42a8018a6bed7691a171f4f05fb52b6",
+ "counts": {
+  "pose": {
+   "rows": 1262,
+   "detected": 815
+  },
+  "face_mesh": {
+   "rows": 1262,
+   "detected": 141
+  },
+  "face_blendshapes": {
+   "rows": 1262,
+   "detected": 141
+  },
+  "eyes_lips": {
+   "rows": 1262,
+   "detected": 141
+  },
+  "hands": {
+   "rows": 1262,
+   "detected": 513
+  },
+  "body_params": {
+   "rows": 1262,
+   "detected": 0
+  }
+ },
+ "body_params": {
+  "rows": 1262,
+  "pose_detected": 815,
+  "seg_detected": 1262
+ },
+ "segments": [
+  {
+   "frames": [
+    0,
+    1261
+   ],
+   "label": "FEMALE single subject"
+  }
+ ],
+ "scene_cut_frames_gt0.4": [],
+ "blendshape_columns": 54,
+ "has_tongue_column": false,
+ "top_blendshape_medians": [
+  [
+   "t",
+   21.0165
+  ],
+  [
+   "eyeLookDownRight",
+   0.6753
+  ],
+  [
+   "eyeLookDownLeft",
+   0.6584
+  ],
+  [
+   "eyeBlinkLeft",
+   0.281
+  ],
+  [
+   "mouthPucker",
+   0.2806
+  ],
+  [
+   "eyeBlinkRight",
+   0.2119
+  ],
+  [
+   "browOuterUpLeft",
+   0.1841
+  ],
+  [
+   "eyeLookOutLeft",
+   0.1783
+  ]
+ ],
+ "content": "Single woman indoors, close-up torso selfie, black sleeveless top, beaded waist chain, braids, tattoos. Swaying/posing close to the camera, with on-screen promo text about the beads.",
+ "lesson": "CLOSE-CROP posing only (torso up, camera very close). NOT full-body, NOT a walk, NOT a face reference (face 141/1262, mostly out of frame), NOT a poke reference.",
+ "notes": "Pixel/normalised units only, NOT cm. No tongue column. No retarget. No poke/contact.",
+ "body_regions": {
+  "video": "325",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 1262,
+  "segments": {
+   "0": {
+    "n_frames": 1262,
+    "breast_L_cy": {
+     "n_visible": 759,
+     "amp_norm": 0.0045,
+     "freq_hz": 1.6981132075471697,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.0324,
+     "coverage": 0.601,
+     "mean_norm": 0.4009
+    },
+    "breast_R_cy": {
+     "n_visible": 755,
+     "amp_norm": 0.0043,
+     "freq_hz": 1.6981132075471697,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.0318,
+     "coverage": 0.598,
+     "mean_norm": 0.4016
+    },
+    "breast_L_cx": {
+     "n_visible": 759,
+     "amp_norm": 0.0048,
+     "freq_hz": 2.2641509433962264,
+     "bursts": [],
+     "peak_disp_frame": 278,
+     "peak_disp_norm": 0.0298,
+     "coverage": 0.601,
+     "mean_norm": 0.2418
+    },
+    "breast_R_cx": {
+     "n_visible": 755,
+     "amp_norm": 0.0069,
+     "freq_hz": 2.0377358490566038,
+     "bursts": [],
+     "peak_disp_frame": 243,
+     "peak_disp_norm": 0.0613,
+     "coverage": 0.598,
+     "mean_norm": 0.628
+    },
+    "hip_L_cy": {
+     "n_visible": 755,
+     "amp_norm": 0.0101,
+     "freq_hz": 1.811320754716981,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.0923,
+     "coverage": 0.598,
+     "mean_norm": 0.6164
+    },
+    "hip_R_cy": {
+     "n_visible": 756,
+     "amp_norm": 0.01,
+     "freq_hz": 1.811320754716981,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.0905,
+     "coverage": 0.599,
+     "mean_norm": 0.6157
+    },
+    "mons_cy": {
+     "n_visible": 720,
+     "amp_norm": 0.011,
+     "freq_hz": 2.7169811320754715,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.103,
+     "coverage": 0.571,
+     "mean_norm": 0.6665
+    },
+    "hip_cy": {
+     "n_visible": 822,
+     "amp_norm": 0.0101,
+     "freq_hz": 2.0377358490566038,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.09,
+     "coverage": 0.651,
+     "mean_norm": 0.6018
+    },
+    "chest_cy": {
+     "n_visible": 759,
+     "amp_norm": 0.0044,
+     "freq_hz": 1.6981132075471697,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.0321,
+     "coverage": 0.601,
+     "mean_norm": 0.4014
+    },
+    "hip_cx": {
+     "n_visible": 822,
+     "amp_norm": 0.008,
+     "freq_hz": 1.6981132075471697,
+     "bursts": [],
+     "peak_disp_frame": 18,
+     "peak_disp_norm": 0.0623,
+     "coverage": 0.651,
+     "mean_norm": 0.4234
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "blender_gameplay_lesson": "Spine-arch / back-bend posing reference: held arched-back couch pose with over-shoulder look, eyes closing, hand to hip, one strong pout beat. Pairs with 135 (arching ROM) as a second, clothed, couch-based arch example with a face layer. NOT a walk/dance/locomotion reference. No poke/press/dent \u2014 do not use for belly-poke parameters.",
+ "body_params": {
+  "buttocks": "visible clothed in side profile; no 3D depth, no separation measurement",
+  "jiggle": "NOT MEASURED",
+  "note": "Pose widths are side-view projections, never anatomical widths. torso_lean_deg (-155.7 to -114.6) is a formula artefact of the arched side pose, NOT INTERPRETABLE, never quoted.",
+  "thigh_gap": "NOT MEASURABLE (side view, legs together/foreshortened)"
+ },
+ "content": "Single woman indoors on an orange couch, white tank top, side/front-side view: arched-back posed back-bend (clip's own caption jokes about arching more), over-shoulder look to camera, eyes closing, hand moving to hip/waist.",
+ "download_route": "pinned yt-dlp route by the 9-link batch job (file already on disk); resume job ran the existing tracker only, no re-download",
+ "face_medians_detected_frames": {
+  "browInnerUp": 0.3113,
+  "jawOpen": 0.0011,
+  "jawOpen_max": 0.523,
+  "jawOpen_max_frame": 44,
+  "mouthPucker": 0.0264,
+  "mouthPucker_max": 0.9706,
+  "mouthPucker_max_frame": 73,
+  "mouthSmileLeft_max": 0.785,
+  "mouthSmileRight_max": 0.852
+ },
+ "file": {
+  "bytes": 1501685,
+  "codec": "AV1",
+  "duration_s": 5.989,
+  "fps": 30,
+  "frames": 180,
+  "height": 2560,
+  "mp4": "v217.mp4",
+  "sha256": "4456048c040d5ef1e445fbe6d21ca7b9c09be70bc2d3e83ab40681bc0dde79ed",
+  "width": 1440,
+  "working_copy": "v217-h264.mp4 (H.264, 1440x2560, 3577217 B, tracking source; tracker read 178 frames, nominal 180)"
+ },
+ "limits": [
+  "Tracking CSVs are not playable clips; no retarget claimed.",
+  "No cm measurements.",
+  "No ARKit/Rokoko claims.",
+  "No tongue column invented.",
+  "torso_lean_deg is an artefact on this pose, never quoted.",
+  "Nothing pushed."
+ ],
+ "segments": [
+  {
+   "frames": "0-177",
+   "label": "FEMALE single-subject, side/front-side arched-back couch pose, over-shoulder look, eyes closing, hand to hip"
+  }
+ ],
+ "share": "https://www.facebook.com/share/r/1BXRv8d1VN/",
+ "tracks": {
+  "eyes_lips": "172/178",
+  "face_blendshapes": "172/178 (no tongue column)",
+  "face_mesh": "172/178",
+  "hands": "118/178 (112 one-hand, 6 two-hand)",
+  "pose": "169/178 (9 missing rows on the most foreshortened arched frames)",
+  "silhouette_body_params": "178 rows"
+ },
+ "body_regions": {
+  "video": "217",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 178,
+  "segments": {
+   "0": {
+    "n_frames": 178,
+    "breast_L_cy": {
+     "n_visible": 172,
+     "amp_norm": 0.0023,
+     "freq_hz": 1.75,
+     "bursts": [],
+     "peak_disp_frame": 58,
+     "peak_disp_norm": 0.0113,
+     "coverage": 0.966,
+     "mean_norm": 0.7118
+    },
+    "breast_R_cy": {
+     "n_visible": 172,
+     "amp_norm": 0.0022,
+     "freq_hz": 1.75,
+     "bursts": [],
+     "peak_disp_frame": 126,
+     "peak_disp_norm": 0.011,
+     "coverage": 0.966,
+     "mean_norm": 0.7074
+    },
+    "breast_L_cx": {
+     "n_visible": 172,
+     "amp_norm": 0.0044,
+     "freq_hz": 1.5,
+     "bursts": [],
+     "peak_disp_frame": 126,
+     "peak_disp_norm": 0.0216,
+     "coverage": 0.966,
+     "mean_norm": 0.2521
+    },
+    "breast_R_cx": {
+     "n_visible": 172,
+     "amp_norm": 0.0084,
+     "freq_hz": 1.5,
+     "bursts": [],
+     "peak_disp_frame": 126,
+     "peak_disp_norm": 0.0469,
+     "coverage": 0.966,
+     "mean_norm": 0.736
+    },
+    "hip_L_cy": {
+     "n_visible": 172,
+     "amp_norm": 0.0035,
+     "freq_hz": 1.75,
+     "bursts": [],
+     "peak_disp_frame": 58,
+     "peak_disp_norm": 0.0159,
+     "coverage": 0.966,
+     "mean_norm": 0.8585
+    },
+    "hip_R_cy": {
+     "n_visible": 172,
+     "amp_norm": 0.0044,
+     "freq_hz": 1.75,
+     "bursts": [],
+     "peak_disp_frame": 126,
+     "peak_disp_norm": 0.0255,
+     "coverage": 0.966,
+     "mean_norm": 0.8564
+    },
+    "mons_cy": {
+     "n_visible": 157,
+     "amp_norm": 0.0039,
+     "freq_hz": 2.2727272727272725,
+     "bursts": [],
+     "peak_disp_frame": 58,
+     "peak_disp_norm": 0.0192,
+     "coverage": 0.882,
+     "mean_norm": 0.87
+    },
+    "hip_cy": {
+     "n_visible": 172,
+     "amp_norm": 0.0039,
+     "freq_hz": 1.75,
+     "bursts": [],
+     "peak_disp_frame": 58,
+     "peak_disp_norm": 0.0177,
+     "coverage": 0.966,
+     "mean_norm": 0.8594
+    },
+    "chest_cy": {
+     "n_visible": 172,
+     "amp_norm": 0.0022,
+     "freq_hz": 1.75,
+     "bursts": [],
+     "peak_disp_frame": 126,
+     "peak_disp_norm": 0.0109,
+     "coverage": 0.966,
+     "mean_norm": 0.7096
+    },
+    "hip_cx": {
+     "n_visible": 172,
+     "amp_norm": 0.0115,
+     "freq_hz": 1.5,
+     "bursts": [],
+     "peak_disp_frame": 139,
+     "peak_disp_norm": 0.0513,
+     "coverage": 0.966,
+     "mean_norm": 0.7365
+    }
+   }
+  }
+ }
+}

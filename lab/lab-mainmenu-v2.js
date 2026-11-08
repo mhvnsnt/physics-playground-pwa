@@ -72,13 +72,21 @@
   var FAVORITES = [
     { name: 'Adri', entryName: 'Adri', slug: 'adri', servedName: 'Adri', status: 'In the app · 1 clip (frozen — new motion coming)' },
     { name: 'Kiriko (original)', entryName: 'Kiriko', slug: 'kiriko', servedName: 'Kiriko', status: 'In the app · still pose (0 anims)' },
+    /* PLAY FIX 2026-11-07: Pond was served (Pond.glb in models.json)
+     * but missing from this list, so menu Play could never play
+     * her — the pick fell back to a stale favorite. */
+    { name: 'Pond', entryName: 'Pond', slug: 'pond', servedName: 'Pond', status: 'In the app' },
     { name: 'Qhala', entryName: 'Qhala', slug: 'qhala', servedName: 'Qhala', status: 'In the app · 0 real clips (T-pose only)' },
     { name: 'Daldri', entryName: 'Daldri', slug: 'daldri', servedName: 'Daldri', status: 'In the app · still pose (0 anims)' },
     { name: 'Conduit', entryName: 'Conduit', slug: 'conduit', servedName: 'Conduit', status: 'In the app · 0 anims' },
     { name: 'Melanie Hazelton', entryName: 'Melanie Hazelton', slug: 'melanie', servedName: 'Melanie Hazelton', status: 'In the app · 1 real clip (4.25 s)' },
     { name: 'Jessy 2.0', entryName: 'Jessy 2.0', slug: 'jessy', servedName: 'Jessy 2.0', status: 'In the app · 0-frame actions only' },
     { name: 'Kasumi', entryName: 'Kasumi', slug: 'kasumi', servedName: 'Kasumi', status: 'In the app · 0 anims' },
-    { name: 'Chun-li Summer', entryName: 'Chun-li Summer', slug: 'chunli-summer', servedName: 'Chun-li Summer', status: 'In the app · 0 anims' }
+    { name: 'Chun-li Summer', entryName: 'Chun-li Summer', slug: 'chunli-summer', servedName: 'Chun-li Summer', status: 'In the app · 0 anims' },
+    /* PLAY FIX 2026-11-07: Lae'zel was served with a real 5.0 s
+     * clip and is the boot fallback (BEST_ALIVE_NAMES) but missing
+     * from this list, so she could never be picked here. */
+    { name: "Lae'zel", entryName: "Lae'zel", slug: 'laezel', servedName: "Lae'zel", status: 'In the app · 1 real clip (5.0 s)' }
   ];
   /* Motion note per served entry name, appended to "In the app".
    * Keyed by models.json entry name, not favorite display name. */
@@ -214,9 +222,45 @@
    * chips, all under the same key) wins over the default. */
   try {
     var stored = window.localStorage.getItem('physiqueLabSelectedCharacter');
-    if (stored) { for (var si = 0; si < FAVORITES.length; si++) if (FAVORITES[si].name === stored) state.selected = FAVORITES[si]; }
+    if (stored) { var bootFav = favoriteForName(stored); if (bootFav) state.selected = bootFav; }
   } catch (e) {}
   function remember(name) { try { window.localStorage.setItem('physiqueLabSelectedCharacter', name); } catch (e) {} }
+  /* PLAY FIX 2026-11-07: resolve ANY stored pick to a playable
+   * favorite — not just the static list. The Models screen and
+   * the Lab chips write the shared key whenever Jay picks a
+   * character, and the menu only read it at page load, so Play
+   * could play a stale pick (Daldri, 2026-11-07) or refuse a
+   * served character who is not a favorite (Pond). A served name
+   * resolves to a real favorite object; anything else becomes a
+   * device-only stub, so Play shows the honest device card
+   * instead of playing the wrong character. */
+  function favoriteForName(name) {
+    if (!name) return null;
+    for (var i = 0; i < FAVORITES.length; i++) {
+      var f = FAVORITES[i];
+      if (f.name === name || f.entryName === name || f.servedName === name) return f;
+    }
+    var entries = modelsEntries();
+    var e = findEntry(entries, name);
+    if (e && entryIsServed(e)) {
+      return { name: e.name, entryName: e.name, slug: String(e.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), servedName: e.name, status: 'In the app' + (MOTION_NOTE[e.name] || '') };
+    }
+    if (window.PhysiqueLabChain && window.PhysiqueLabChain.fileFor && window.PhysiqueLabChain.fileFor(name)) {
+      return { name: name, entryName: name, slug: String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), servedName: name, status: 'In the app' };
+    }
+    return { name: name, entryName: name, slug: String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), servedName: null, status: 'Load from this device' };
+  }
+  /* Re-read the shared pick right now (Play time). The menu's
+   * in-memory copy goes stale the moment another screen picks a
+   * character after page load. */
+  function refreshSelectedFromStored() {
+    try {
+      var storedNow = window.localStorage.getItem('physiqueLabSelectedCharacter');
+      if (!storedNow) return;
+      var fav = favoriteForName(storedNow);
+      if (fav) state.selected = fav;
+    } catch (e) {}
+  }
   function worldSave() { return window.PhysiqueLabWorldSave || null; }
   function fmtClock(mins) { var h = Math.floor(mins / 60), m = Math.floor(mins % 60); return h + ':' + (m < 10 ? '0' + m : m); }
   /* Snapshot for a menu save: the live world wins when it
@@ -418,7 +462,10 @@
    * bridge into the world. Device-only at runtime = honest status
    * card with "Open files" AND "Play with <best served alive model>
    * instead", so Play never dead-ends at a file picker. */
-  function loadSelected() { loadFavorite(state.selected); }
+  /* PLAY FIX 2026-11-07: re-read the shared pick at Play time so
+   * Play uses the character Jay actually picked, not the copy the
+   * menu cached at page load. */
+  function loadSelected() { refreshSelectedFromStored(); loadFavorite(state.selected); }
   function playBestAliveInstead() {
     var b = bestAliveFavorite();
     var s = document.getElementById('pl2-status'); if (s) s.remove();
@@ -549,6 +596,17 @@
   function openLabWorldForPlay(f) {
     dismissToApp(); goTab('tab-lab');
     var expected = f.servedName || f.name;
+    /* PLAY FIX 2026-11-07: the Lab scene loads the new body
+     * asynchronously — the world can go active while it still
+     * holds the body Play started with. Judge a mismatch only
+     * after the body has actually changed and settled: a body
+     * that is still the Play-start body is a load in progress,
+     * never a wrong body. A load failure surfaces at once through
+     * __labTest.modelError instead of waiting out the 30 s clock.
+     * The 30 s timeout stays as the failure path. */
+    var playStartedAt = Date.now();
+    var startModel = window.__labTest && window.__labTest.model ? window.__labTest.model() : null;
+    var lastSeen = startModel, stableCount = 0;
     function failPlay(reason) {
       var acts = [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); loadFavorite(f); } },
          { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } },
@@ -561,10 +619,30 @@
       if (window.__labTest && window.__labTest.active && window.__labTest.active() === 'menusv6') {
         var modelName = window.__labTest.model ? window.__labTest.model() : null;
         if (modelName === expected) return;
-        failPlay(f.name + ' loaded in the Models view, but did not load into the Lab world. The world opened with a different body, so Play stopped here instead of pretending she was in it.');
-        return;
+        if (window.__labTest.modelError) {
+          var err = window.__labTest.modelError();
+          if (err && err.name === expected && err.at > playStartedAt) {
+            failPlay(f.name + ' failed to load into the Lab world (her file could not be fetched). Check your connection and tap Retry.');
+            return;
+          }
+        }
+        if (modelName === startModel) {
+          /* Still the body Play started with — the new file is
+           * still downloading. Keep waiting; never judge yet. */
+          stableCount = 0;
+        } else if (modelName === lastSeen) {
+          stableCount++;
+          if (stableCount >= 2) {
+            /* A different body actually loaded and stayed put
+             * across two 500 ms polls — now it is a real mismatch. */
+            failPlay(f.name + ' loaded in the Models view, but did not load into the Lab world. The world opened with a different body, so Play stopped here instead of pretending she was in it.');
+            return;
+          }
+        } else {
+          lastSeen = modelName; stableCount = 1;
+        }
       }
-      if (tries < 120) setTimeout(function () { check(tries + 1); }, 250);
+      if (tries < 60) setTimeout(function () { check(tries + 1); }, 500);
       else failPlay('The Lab world files did not finish loading. Check your connection and try again.');
     }
     function enter() {

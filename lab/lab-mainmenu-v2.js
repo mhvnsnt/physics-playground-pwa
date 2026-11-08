@@ -355,8 +355,10 @@
       return;
     }
     var save = loaded.save;
-    var fav = null;
-    for (var fi = 0; fi < FAVORITES.length; fi++) if (FAVORITES[fi].name === save.character.name) fav = FAVORITES[fi];
+    /* SAVE FIX 2026-11-07: resolve ANY served character, not just
+     * the static favorites — a save for a served non-favorite
+     * never set the menu pick (Pond, before she joined the list). */
+    var fav = favoriteForName(save.character.name);
     if (fav) { state.selected = fav; }
     remember(save.character.name);
     window.PhysiqueLabPendingWorldSave = save;
@@ -364,25 +366,55 @@
   }
   function openLabWorldForSave(save, slotIndex) {
     dismissToApp(); goTab('tab-lab');
+    /* SAVE GUARD 2026-11-07: the old check failed on the FIRST
+     * poll — even when no body had loaded yet — so a save whose
+     * character was still downloading failed instantly. It now
+     * uses the same wait-for-readiness rule as the Play guard:
+     * the body the save started with (or no body yet) is a load
+     * in progress, never a wrong body; only a DIFFERENT body
+     * that stays put across two polls is a real mismatch; a load
+     * failure recorded after the save started fails fast. */
+    var saveStartedAt = Date.now();
+    var startModelSave = (window.__labTest && window.__labTest.model) ? window.__labTest.model() : null;
+    var lastSeenSave = startModelSave, stableCountSave = 0;
     function entered() { return window.__labTest && window.__labTest.active && window.__labTest.active() === 'menusv6'; }
+    function failSave() {
+      window.PhysiqueLabPendingWorldSave = null;
+      statusCard('Could not load ' + save.character.name + ' into the world',
+        save.character.name + ' did not load into the Lab world (the file may be missing or too large for this device). The world opened with a different body, so the save was not applied.',
+        [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); loadSaveSlot(slotIndex); } },
+         { label: 'Pick another character', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
+         { label: 'Load from this device', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); dismissToApp(); goTab('tab-models'); } },
+         { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
+    }
     function check(tries) {
       if (entered()) {
         var modelName = window.__labTest.model ? window.__labTest.model() : null;
-        if (save.character.name && modelName !== save.character.name) {
+        if (!save.character.name || modelName === save.character.name) {
+          /* Right body (or a save with no character name): apply it. */
+          if (window.PhysiqueLabMenusV6 && window.PhysiqueLabMenusV6.applySave) {
+            window.PhysiqueLabMenusV6.applySave(save);
+          }
           window.PhysiqueLabPendingWorldSave = null;
-          statusCard('Could not load ' + save.character.name + ' into the world',
-            save.character.name + ' did not load into the Lab world (the file may be missing or too large for this device). The world opened with a different body, so the save was not applied.',
-            [{ label: 'Retry', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); loadSaveSlot(slotIndex); } },
-             { label: 'Pick another character', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
-             { label: 'Load from this device', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); dismissToApp(); goTab('tab-models'); } },
-             { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
           return;
         }
-        if (window.PhysiqueLabMenusV6 && window.PhysiqueLabMenusV6.applySave) {
-          window.PhysiqueLabMenusV6.applySave(save);
+        if (window.__labTest.modelError) {
+          var err = window.__labTest.modelError();
+          if (err && err.name === save.character.name && err.at > saveStartedAt) {
+            failSave();
+            return;
+          }
         }
-        window.PhysiqueLabPendingWorldSave = null;
-        return;
+        if (modelName === startModelSave || !modelName) {
+          /* Still the body the save started with, or no body yet —
+           * the save's character may still be downloading. */
+          stableCountSave = 0;
+        } else if (modelName === lastSeenSave) {
+          stableCountSave++;
+          if (stableCountSave >= 2) { failSave(); return; }
+        } else {
+          lastSeenSave = modelName; stableCountSave = 1;
+        }
       }
       if (tries < 120) setTimeout(function () { check(tries + 1); }, 250);
       else {
@@ -465,7 +497,24 @@
   /* PLAY FIX 2026-11-07: re-read the shared pick at Play time so
    * Play uses the character Jay actually picked, not the copy the
    * menu cached at page load. */
-  function loadSelected() { refreshSelectedFromStored(); loadFavorite(state.selected); }
+  function loadSelected() {
+    refreshSelectedFromStored();
+    /* PLAY RECEIPT (playthrough fix v2): record exactly what Play
+     * started with, so a re-test can READ it from the tab instead
+     * of guessing whether the pick reached Play. expected = the
+     * favorite Play is about to load; keyAtPlay = what the shared
+     * key said the moment refresh() ran. Stored on window (the
+     * menu owns it, so the Lab script never overwrites it) and
+     * mirrored onto __labTest when it exists. */
+    try {
+      var receipt = { expected: state.selected ? state.selected.name : null,
+        keyAtPlay: window.localStorage ? window.localStorage.getItem('physiqueLabSelectedCharacter') : null,
+        at: new Date().toISOString() };
+      window.PhysiqueLabLastPlay = receipt;
+      if (window.__labTest) window.__labTest.lastPlay = receipt;
+    } catch (e) {}
+    loadFavorite(state.selected);
+  }
   function playBestAliveInstead() {
     var b = bestAliveFavorite();
     var s = document.getElementById('pl2-status'); if (s) s.remove();
@@ -626,9 +675,12 @@
             return;
           }
         }
-        if (modelName === startModel) {
-          /* Still the body Play started with — the new file is
-           * still downloading. Keep waiting; never judge yet. */
+        if (modelName === startModel || !modelName) {
+          /* Still the body Play started with — or no body yet.
+           * Either way the new file may still be downloading.
+           * Keep waiting; never judge a missing body as a wrong
+           * body. (A null body on two polls used to count toward
+           * a mismatch; it no longer does.) */
           stableCount = 0;
         } else if (modelName === lastSeen) {
           stableCount++;

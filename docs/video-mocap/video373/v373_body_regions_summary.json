@@ -1,0 +1,31 @@
+{
+ "video": "373",
+ "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+ "fps": 26.605,
+ "frames": 538,
+ "segments": {
+  "0": {
+   "n_frames": 538,
+   "hip_cy": {
+    "n_visible": 536,
+    "amp_norm": 0.0185,
+    "freq_hz": 1.8861753731343285,
+    "bursts": [],
+    "peak_disp_frame": 318,
+    "peak_disp_norm": 0.0738,
+    "coverage": 0.996,
+    "mean_norm": 2.139
+   },
+   "hip_cx": {
+    "n_visible": 536,
+    "amp_norm": 0.0506,
+    "freq_hz": 1.5387220149253733,
+    "bursts": [],
+    "peak_disp_frame": 131,
+    "peak_disp_norm": 0.2382,
+    "coverage": 0.996,
+    "mean_norm": 0.3707
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "file": "/home/hatch/workspace/video-mocap/video459/v459.mp4",
+  "fps": 30.0,
+  "frames": 5754,
+  "threshold": 0.35,
+  "cuts_frames": [],
+  "segments": [
+    {
+      "start_frame": 0,
+      "end_frame": 5753,
+      "label": "FEMALE-led, outdoors in a suburban front yard, lead subject (floral sports bra, tan shorts) pushing a lawn mower, pausing to talk/gesture at the camera (hands on hips), walking the mower across the lawn; a second woman in a white tie-dye shirt stands in the background near the house watching/filming \u2014 she is NOT tracked (tracker is lead-subject-only).",
+      "start_s": 0.0,
+      "end_s": 191.767
+    }
+  ],
+  "method": "ffmpeg scene detection, select='gt(scene,0.35)'; only frame 1 flagged (startup artifact, not a cut \u2014 all check frames show one continuous yard/mower take); label from contact-sheet + extra-frame review"
+}

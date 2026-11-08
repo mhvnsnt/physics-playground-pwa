@@ -1,0 +1,17 @@
+{
+  "file": "/home/hatch/workspace/video-mocap/video166/v166.mp4",
+  "fps": 30.0,
+  "frames": 574,
+  "threshold": 0.4,
+  "cuts_frames": [],
+  "segments": [
+    {
+      "start_frame": 0,
+      "end_frame": 573,
+      "label": "FEMALE single-subject, bent-over bars posing with hip movement, pink room",
+      "start_s": 0.0,
+      "end_s": 19.1
+    }
+  ],
+  "method": "ffmpeg scene detection, select='gt(scene,0.4)', cut frame = round(pts_time*fps) from showinfo; labels from frame checks / folder REPORT (171 seg boundary corrected: see note)"
+}

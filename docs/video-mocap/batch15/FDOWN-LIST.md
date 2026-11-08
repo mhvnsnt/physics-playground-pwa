@@ -1,0 +1,7 @@
+# FB 15-link batch — FDown recovery list (clean, verified 2026-11-05)
+- Video 376 — share https://www.facebook.com/share/r/14sn4whtRVP/ — reel https://www.facebook.com/reel/1633995028468906/ — Cannot parse data (share+reel+mobile)
+- Video 377 — share https://www.facebook.com/share/r/1JCPbsn782/ — reel https://www.facebook.com/reel/915484651531130/ — Cannot parse data (share+reel+mobile)
+- Video 379 — share https://www.facebook.com/share/v/14vnLatrUf2/ — video https://www.facebook.com/steve.yell.1/videos/127354398202548/ — Cannot parse data (share+mobile)
+- Video 381 — share https://www.facebook.com/share/r/1ETRcTJCHA/ — reel https://www.facebook.com/reel/1605145504690598/ — Cannot parse data (share+reel+mobile)
+- Video 385 — share https://www.facebook.com/share/r/1EjGa16P4Q/ — reel https://www.facebook.com/reel/961645320106160/ — Cannot parse data (share+reel+mobile)
+- Video 389 — reel https://www.facebook.com/reel/1800611914686298/ — Cannot parse data (reel+mobile)

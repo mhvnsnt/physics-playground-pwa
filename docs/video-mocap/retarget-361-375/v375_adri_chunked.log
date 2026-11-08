@@ -1,0 +1,11 @@
+v375_part1_pose.csv rows 940 det 938
+v375_part2_pose.csv rows 939 det 939
+=== part1 adri ===
+part1 rc=0
+{"action": "RETARGETED_v375_part1_adri", "model": "adri", "frames_keyed": 938, "frame_start": 1, "frame_end": 938, "armature": "Adri Rig", "out": "/home/hatch/workspace/video-mocap/retarget-361-375/v375_part1-adri-retarget.glb", "video": 375, "segment": "part1", "src_frames": 940, "src_detected": 938, "size_bytes": 106959568, "rc": 0, "pipeline": "retarget.py 2D-plane proxy RETARGETED_2D_PROXY, Bl
+=== part2 adri ===
+part2 rc=0
+{"action": "RETARGETED_v375_part2_adri", "model": "adri", "frames_keyed": 939, "frame_start": 1, "frame_end": 939, "armature": "Adri Rig", "out": "/home/hatch/workspace/video-mocap/retarget-361-375/v375_part2-adri-retarget.glb", "video": 375, "segment": "part2", "src_frames": 939, "src_detected": 939, "size_bytes": 106980752, "rc": 0, "pipeline": "retarget.py 2D-plane proxy RETARGETED_2D_PROXY, Bl
+CHUNKED DONE
+-rw-rw---- 1 root nogroup 103M Nov  5 09:40 /home/hatch/workspace/video-mocap/retarget-361-375/v375_part1-adri-retarget.glb
+-rw-rw---- 1 root nogroup 103M Nov  5 09:41 /home/hatch/workspace/video-mocap/retarget-361-375/v375_part2-adri-retarget.glb

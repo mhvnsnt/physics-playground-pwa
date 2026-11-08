@@ -1,0 +1,54 @@
+{
+ "video": 17,
+ "share_link": "https://www.facebook.com/share/r/18pz6pA87D/",
+ "reel_id": "1782113012955625",
+ "file_bytes": 5279345,
+ "sha256": "9f1fa5d93aae7dfc5687b250175b9f1a9f660ff1a0430ee9d6ae61c2aeb",
+ "codec": "H.264",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "duration_s": 57.967,
+ "frames": 1739,
+ "owner": "unknown (not in failed-list record; not invented)",
+ "caption": null,
+ "content": "One woman on the floor indoors (tiled floor, window with curtains) in a hands-and-knees / crouched stretch, head down, back to the camera, wearing a tan top. She holds and shifts a low crouched position. Clothed throughout, single subject.",
+ "tracks": {
+  "pose": 1730,
+  "face_mesh": 184,
+  "blendshapes": 184,
+  "eyes_lips": 184,
+  "hands_frames": 1035,
+  "body_params_rows": 1739
+ },
+ "body_parameter_medians": {
+  "shoulder_width_pose_norm_median": 0.3217,
+  "hip_width_pose_norm_median": 0.1889,
+  "hip_cx_median": 0.5314,
+  "hip_cy_median": 0.4369,
+  "hip_cx_range": [
+   0.2438,
+   0.6921
+  ],
+  "hip_cy_range": [
+   0.1537,
+   0.6762
+  ]
+ },
+ "silhouette_px_medians": {
+  "shoulder_width_mask_px": 401.0,
+  "hip_width_mask_px": 376.0,
+  "waist_width_mask_px": 388.0,
+  "chest_width_mask_px": 392.0,
+  "thigh_width_mask_px": 439.0,
+  "calf_width_mask_px": 515.0
+ },
+ "honesty_notes": "Normalised/pixel units only, NOT cm. Jiggle figures are motion-dominated detrend proxies, NOT tissue jiggle. No retarget, no ARKit/Rokoko.",
+ "blender_gameplay_lesson": [
+  "Hands-and-knees / crouched floor range of motion \u2014 a reference for quadruped and floor poses, NOT a walk or a poke reference.",
+  "Horizontal/crouched posture: the upright filter does not apply; widths are projection spans.",
+  "Face is thin here (184/1739 face frames \u2014 head mostly down, with occasional turns); expression data mostly needs another source.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing."
+ ],
+ "buttocks": "Clothed, rear view in a crouched position; lobe separation / crack line NOT MEASURED as 3D depth from 2D video; no depth claimed."
+}

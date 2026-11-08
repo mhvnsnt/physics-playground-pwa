@@ -1,0 +1,72 @@
+{
+ "video": 4,
+ "owner": "Step From Anywhere",
+ "share_url": "https://www.facebook.com/share/r/1EwxRRGK57/",
+ "canonical_url": "https://www.facebook.com/reel/1488115353190514",
+ "label": "Group dance jiggle and glute, step routines",
+ "caption": "Our BEGINNER step routines are here! Comment 'Beginner' to start our BEGINNER virtual ONLINE Step Subscription you can be a PRO from your home!",
+ "motion": "Group step class, many dancers on step platforms, camera tracks the front row. Single-pose tracker follows the nearest/front dancer only \u2014 group members are NOT separately tracked, so this is a lead-dancer track, not a group mocap set. Hip centre y 0.337-0.492 (sd 0.029, step up/down), hip centre x 0.521-0.974 (camera pan + step travel, not just body sway), shoulder-hip vertical -0.146 to -0.095 (sd 0.009, torso stable). Retarget: step up/down, knee lift, hip bounce on beat; contact = feet on step platform, alternating.",
+ "duration_s": 20.0,
+ "fps": 30,
+ "file": "group-dance-step.mp4",
+ "pose_rows_sampled": "present (descriptive filename, see face-mocap-index.md)",
+ "face_sampled": {
+  "sampled_frames": 200,
+  "source_fps": 30.0,
+  "sampled_fps": 10.0,
+  "face_detect_rate": 0.0,
+  "hands_any_rate": 0.075,
+  "pose_detect_rate": 0.985,
+  "seg_detect_rate": 1.0,
+  "mean_shoulder_w_norm": 0.0986,
+  "mean_chest_w_norm": 0.4345,
+  "mean_waist_w_norm": 0.4592,
+  "mean_hip_w_norm": 0.4875,
+  "mean_butt_w_norm": 0.4875,
+  "mean_thigh_w_L": 0.3582,
+  "mean_thigh_w_R": 0.3723,
+  "mean_calf_w_L": 0.1332,
+  "mean_calf_w_R": 0.1491,
+  "mean_thigh_gap_norm": 0.0369,
+  "butt_lobes_visible_frames": 102,
+  "mean_blink_L": null,
+  "mean_blink_R": null,
+  "mean_jaw_open": null,
+  "mean_mouth_width_norm": null,
+  "jiggle_proxies": {
+   "buttocks": {
+    "rms": 0.1232,
+    "dom_freq_hz": 1.3705583756345177,
+    "peak": 0.5042,
+    "n": 197
+   },
+   "thighs": {
+    "rms": 0.1306,
+    "dom_freq_hz": 2.5274725274725274,
+    "peak": 0.4867,
+    "n": 182
+   },
+   "chest": {
+    "rms": 0.1036,
+    "dom_freq_hz": 1.3705583756345177,
+    "peak": 0.4349,
+    "n": 197
+   },
+   "belly_waist": {
+    "rms": 0.1149,
+    "dom_freq_hz": 1.3705583756345177,
+    "peak": 0.488,
+    "n": 197
+   },
+   "hip_centre_y": {
+    "rms": 0.0131,
+    "dom_freq_hz": 0.7106598984771573,
+    "peak": 0.0632,
+    "n": 197
+   }
+  }
+ },
+ "face_class": "NO face frames (face not visible in sampled frames \u2014 not a missing file)",
+ "index_link_mismatch": true,
+ "backfill": "compiled report 2026-11-04 from original motion-notes record matched by video number; full-frame face mesh+blendshapes added only if face-rich (>=50%)"
+}

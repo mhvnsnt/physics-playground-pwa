@@ -1,0 +1,22 @@
+frame 60 pose=True face=False hands=0
+frame 120 pose=True face=False hands=0
+frame 180 pose=True face=False hands=0
+vpose.csv 233 rows
+vface_mesh.csv 233 rows
+vface_blendshapes.csv 233 rows
+veyes_lips.csv 233 rows
+vhands.csv 233 rows
+vbody_params.csv 233 rows
+{"frames": 233, "fps": 30.0, "pose_det": 226, "face_det": 5, "hand_frames": 2}
+
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793853245.824527   21544 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793853246.320593   21544 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793853246.433967   21584 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1793853246.635730   21587 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793853246.941449   21587 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793853247.226713   21610 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793853247.326133   21610 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793853247.438594   21618 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793853247.848053   21544 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.

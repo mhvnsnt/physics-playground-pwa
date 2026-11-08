@@ -1,0 +1,31 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793831356.962008    2116 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793831357.082181    2116 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793831357.160737    2124 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1793831357.190771    2128 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793831357.256609    2128 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793831357.380347    2134 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793831357.402598    2135 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793831357.581606    2139 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793831358.554446    2123 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 60 pose=True face=False hands=0
+frame 120 pose=True face=False hands=1
+frame 180 pose=True face=False hands=0
+frame 240 pose=True face=False hands=0
+frame 300 pose=True face=False hands=0
+frame 360 pose=True face=False hands=0
+frame 420 pose=True face=False hands=0
+frame 480 pose=True face=False hands=0
+frame 540 pose=True face=False hands=0
+frame 600 pose=True face=False hands=0
+frame 660 pose=True face=False hands=0
+frame 720 pose=True face=False hands=0
+frame 780 pose=True face=False hands=0
+v008_pose.csv 781 rows
+v008_face_mesh.csv 781 rows
+v008_face_blendshapes.csv 781 rows
+v008_eyes_lips.csv 781 rows
+v008_hands.csv 781 rows
+v008_body_params.csv 781 rows
+{"frames": 781, "fps": 30.0, "pose_det": 781, "face_det": 0, "hand_frames": 62}

@@ -1,0 +1,72 @@
+{
+ "video": 2,
+ "owner": "makyia00",
+ "share_url": "https://www.facebook.com/share/r/1HiqJAyKfH/",
+ "canonical_url": "https://www.facebook.com/reel/28873707832282597",
+ "label": "Hip/glute jiggle, front view",
+ "caption": "",
+ "motion": "Mirror selfie, front view, standing. Hip sway side-to-side with bounce: hip centre x 0.348-0.798 (sd 0.109, widest lateral travel in set), hip centre y 0.499-0.630 (sd 0.027, vertical bounce), hip width 0.011-0.164 (perspective/stance change, not a body measurement). Retarget: pelvis + thigh chains, butt jiggle chains driven by hip-centre oscillation with lag/settle after each sway peak; torso stays near-upright (shoulder-hip vertical -0.235 to -0.133, sd 0.016).",
+ "duration_s": 12.61,
+ "fps": 30,
+ "file": "hip-glute-front-makyia.mp4",
+ "pose_rows_sampled": "present (descriptive filename, see face-mocap-index.md)",
+ "face_sampled": {
+  "sampled_frames": 126,
+  "source_fps": 30.0,
+  "sampled_fps": 10.0,
+  "face_detect_rate": 0.0,
+  "hands_any_rate": 0.0,
+  "pose_detect_rate": 1.0,
+  "seg_detect_rate": 1.0,
+  "mean_shoulder_w_norm": 0.1781,
+  "mean_chest_w_norm": 0.4079,
+  "mean_waist_w_norm": 0.4473,
+  "mean_hip_w_norm": 0.3463,
+  "mean_butt_w_norm": 0.3463,
+  "mean_thigh_w_L": 0.3307,
+  "mean_thigh_w_R": 0.335,
+  "mean_calf_w_L": 0.1199,
+  "mean_calf_w_R": 0.1176,
+  "mean_thigh_gap_norm": 0.0003,
+  "butt_lobes_visible_frames": 2,
+  "mean_blink_L": null,
+  "mean_blink_R": null,
+  "mean_jaw_open": null,
+  "mean_mouth_width_norm": null,
+  "jiggle_proxies": {
+   "buttocks": {
+    "rms": 0.0115,
+    "dom_freq_hz": 0.7936507936507936,
+    "peak": 0.0435,
+    "n": 126
+   },
+   "thighs": {
+    "rms": 0.0098,
+    "dom_freq_hz": 3.1746031746031744,
+    "peak": 0.0406,
+    "n": 126
+   },
+   "chest": {
+    "rms": 0.0392,
+    "dom_freq_hz": 0.9523809523809523,
+    "peak": 0.1866,
+    "n": 126
+   },
+   "belly_waist": {
+    "rms": 0.0556,
+    "dom_freq_hz": 0.7142857142857142,
+    "peak": 0.1675,
+    "n": 126
+   },
+   "hip_centre_y": {
+    "rms": 0.0056,
+    "dom_freq_hz": 0.6349206349206349,
+    "peak": 0.0148,
+    "n": 126
+   }
+  }
+ },
+ "face_class": "NO face frames (face not visible in sampled frames \u2014 not a missing file)",
+ "index_link_mismatch": true,
+ "backfill": "compiled report 2026-11-04 from original motion-notes record matched by video number; full-frame face mesh+blendshapes added only if face-rich (>=50%)"
+}

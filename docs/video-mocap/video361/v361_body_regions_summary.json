@@ -1,0 +1,101 @@
+{
+ "video": "361",
+ "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+ "fps": 30.0,
+ "frames": 188,
+ "segments": {
+  "0": {
+   "n_frames": 188,
+   "breast_L_cy": {
+    "n_visible": 112,
+    "amp_norm": 0.018,
+    "freq_hz": 2.7906976744186047,
+    "bursts": [],
+    "peak_disp_frame": 145,
+    "peak_disp_norm": 0.1054,
+    "coverage": 0.596,
+    "mean_norm": 0.967
+   },
+   "breast_R_cy": {
+    "n_visible": 154,
+    "amp_norm": 0.0053,
+    "freq_hz": 1.875,
+    "bursts": [],
+    "peak_disp_frame": 162,
+    "peak_disp_norm": 0.0213,
+    "coverage": 0.819,
+    "mean_norm": 0.8881
+   },
+   "breast_L_cx": {
+    "n_visible": 112,
+    "amp_norm": 0.0105,
+    "freq_hz": 1.0465116279069768,
+    "bursts": [],
+    "peak_disp_frame": 144,
+    "peak_disp_norm": 0.0504,
+    "coverage": 0.596,
+    "mean_norm": 0.2118
+   },
+   "breast_R_cx": {
+    "n_visible": 154,
+    "amp_norm": 0.0134,
+    "freq_hz": 0.703125,
+    "bursts": [],
+    "peak_disp_frame": 111,
+    "peak_disp_norm": 0.0479,
+    "coverage": 0.819,
+    "mean_norm": 0.6057
+   },
+   "hip_R_cy": {
+    "n_visible": 36,
+    "amp_norm": 0.0472,
+    "freq_hz": 0.8333333333333334,
+    "bursts": [],
+    "peak_disp_frame": 152,
+    "peak_disp_norm": 0.16,
+    "coverage": 0.191,
+    "mean_norm": 0.7096
+   },
+   "mons_cy": {
+    "n_visible": 35,
+    "amp_norm": 0.0516,
+    "freq_hz": 0.8571428571428571,
+    "bursts": [],
+    "peak_disp_frame": 153,
+    "peak_disp_norm": 0.1862,
+    "coverage": 0.186,
+    "mean_norm": 0.713
+   },
+   "hip_cy": {
+    "n_visible": 188,
+    "amp_norm": 0.01,
+    "freq_hz": 1.9148936170212767,
+    "bursts": [],
+    "peak_disp_frame": 0,
+    "peak_disp_norm": 0.055,
+    "coverage": 1.0,
+    "mean_norm": 1.184
+   },
+   "chest_cy": {
+    "n_visible": 154,
+    "amp_norm": 0.0055,
+    "freq_hz": 1.875,
+    "bursts": [],
+    "peak_disp_frame": 162,
+    "peak_disp_norm": 0.0213,
+    "coverage": 0.819,
+    "mean_norm": 0.8875
+   },
+   "hip_cx": {
+    "n_visible": 188,
+    "amp_norm": 0.0132,
+    "freq_hz": 3.5106382978723407,
+    "bursts": [],
+    "peak_disp_frame": 176,
+    "peak_disp_norm": 0.0528,
+    "coverage": 1.0,
+    "mean_norm": 0.1
+   }
+  }
+ }
+}

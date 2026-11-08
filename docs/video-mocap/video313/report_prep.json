@@ -1,0 +1,99 @@
+{
+ "video": 313,
+ "facts": {
+  "codec": "vp9",
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "duration": 12.833,
+  "bytes": 3031128
+ },
+ "sha256": "aa68c5ddb9e67fe0ea80fed8321388829d04f16877cf72e02cf53945822b6c06",
+ "counts_rows_detected": {
+  "pose": [
+   385,
+   385
+  ],
+  "face_mesh": [
+   385,
+   14
+  ],
+  "face_blendshapes": [
+   385,
+   14
+  ],
+  "eyes_lips": [
+   385,
+   14
+  ],
+  "hands": [
+   385,
+   20
+  ],
+  "body_params": [
+   385,
+   0
+  ]
+ },
+ "blend": {
+  "columns": 54,
+  "top_medians": [
+   [
+    "t",
+    6.4
+   ],
+   [
+    "eyeLookOutLeft",
+    0.9652
+   ],
+   [
+    "eyeLookInRight",
+    0.9603
+   ],
+   [
+    "browInnerUp",
+    0.704
+   ],
+   [
+    "browOuterUpRight",
+    0.5967
+   ],
+   [
+    "browOuterUpLeft",
+    0.3348
+   ],
+   [
+    "eyeWideRight",
+    0.2891
+   ],
+   [
+    "eyeLookDownLeft",
+    0.2002
+   ]
+  ],
+  "has_tongue": false
+ },
+ "scene_cut_frames_gt0.4": [],
+ "frame_checks": [
+  [
+   0,
+   "/home/hatch/workspace/video-mocap/video313/frames/check_f0000.jpg"
+  ],
+  [
+   96,
+   "/home/hatch/workspace/video-mocap/video313/frames/check_f0096.jpg"
+  ],
+  [
+   192,
+   "/home/hatch/workspace/video-mocap/video313/frames/check_f0192.jpg"
+  ],
+  [
+   288,
+   "/home/hatch/workspace/video-mocap/video313/frames/check_f0288.jpg"
+  ],
+  [
+   384,
+   "/home/hatch/workspace/video-mocap/video313/frames/check_f0384.jpg"
+  ]
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "video": 32,
+  "share_url": "https://www.facebook.com/share/r/1Db6nao268/",
+  "reel_id": "1577149444079318",
+  "file_bytes": 5933007,
+  "sha256": "688508023a159a8860eea4cdaf44c926b27af991f79694d42ef264501d559c53",
+  "codec": "H.264",
+  "width": 720,
+  "height": 1280,
+  "fps": 24,
+  "duration_s": 25.59,
+  "frames": 614,
+  "owner": null,
+  "caption": "On-screen text throughout: 'It's Monday!'",
+  "content": "One woman in a navy short-sleeve top and teal shorts, across two scenes with on-screen text 'It's Monday!' throughout. First, back to camera in a bedroom (mirror, stacked shoe boxes), hands on hips. Then in a gym: standing in side/back profile beside a loaded barbell, then seated on the floor leaning back against a glute bench with the barbell beside her. Other gym-goers appear in the background; the tracker follows the lead subject only. Face is back/side-on or distant, which matches the 0 face frames.",
+  "tracks": {
+    "pose": 609,
+    "face_mesh": 0,
+    "blendshapes": 0,
+    "eyes_lips": 0,
+    "hands_frames": 76,
+    "body_params_rows": 614
+  },
+  "body_params_median": {
+    "shoulder_width_pose_norm_median_upright": 0.2321,
+    "hip_width_pose_norm_median_upright": 0.1577,
+    "hip_cx_median_horiz": 0.4917,
+    "hip_cy_median_horiz": 0.6164,
+    "hip_cx_range_horiz": [
+      0.3123,
+      0.8363
+    ],
+    "hip_cy_range_horiz": [
+      0.4883,
+      0.957
+    ]
+  },
+  "silhouette_px_median": {
+    "shoulder_px": 279.0,
+    "hip_px": 303.0,
+    "waist_px": 308.0,
+    "chest_px": 324.0,
+    "thigh_px": 275.0,
+    "calf_px": 323.0
+  },
+  "honesty_notes": "Thigh-gap rows 243/614, median 0 px (thighs together where measurable); not a standing-only figure, since scenes mix standing and seated floor poses. Visible from behind in the bedroom scene and in side/back gym profile (clothed); no 3D depth claimed.",
+  "blender_lesson": "Multi-scene continuity: the same lead-subject track spans a bedroom cut and gym cuts \u2014 a reference for how pose re-acquires across cuts, and a warning that medians mix scenes (do not read them as one pose). Gym floor sequence: standing barbell-side profile and a seated floor lean against a glute bench \u2014 setup/rest poses around a lift, not a completed lift rep in the checked frames. Face layer must come from another source (0 face frames \u2014 back/side/distant throughout). No poke/press/contact appears \u2014 teaches no dent or press timing.",
+  "recovery": "yt-dlp remote_end_closed, recovered via FDown browser download 2026-11-04, public link box only"
+}

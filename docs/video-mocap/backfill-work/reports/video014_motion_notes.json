@@ -1,0 +1,72 @@
+{
+ "video": 14,
+ "owner": "Tatiana Isa",
+ "share_url": "https://www.facebook.com/share/r/1CPphNAHgJ/",
+ "canonical_url": "https://www.facebook.com/reel/2398885673980970",
+ "label": "Tatiana Isa clip",
+ "caption": "Doliooo",
+ "motion": "Short 6.9s front-view bounce/dance. Hip centre y 0.535-0.707 (sd 0.034), hip centre x 0.450-0.698 (sd 0.055), hip width 0.013-0.189, shoulder-hip vertical -0.334 to -0.244 (sd 0.024, torso stable). Retarget: short pelvis bounce loop; too short to split, use as one loop.",
+ "duration_s": 6.95,
+ "fps": 26.05,
+ "file": "v14-tatiana.mp4",
+ "pose_rows_sampled": 91,
+ "face_sampled": {
+  "sampled_frames": 61,
+  "source_fps": 26.049,
+  "sampled_fps": 8.683,
+  "face_detect_rate": 0.557,
+  "hands_any_rate": 0.557,
+  "pose_detect_rate": 1.0,
+  "seg_detect_rate": 1.0,
+  "mean_shoulder_w_norm": 0.1496,
+  "mean_chest_w_norm": 0.4337,
+  "mean_waist_w_norm": 0.4672,
+  "mean_hip_w_norm": 0.6436,
+  "mean_butt_w_norm": 0.6436,
+  "mean_thigh_w_L": 0.6256,
+  "mean_thigh_w_R": 0.6087,
+  "mean_calf_w_L": 0.4327,
+  "mean_calf_w_R": 0.3768,
+  "mean_thigh_gap_norm": 0.0099,
+  "butt_lobes_visible_frames": 10,
+  "mean_blink_L": 0.612,
+  "mean_blink_R": 0.3061,
+  "mean_jaw_open": 0.0711,
+  "mean_mouth_width_norm": 0.4143,
+  "jiggle_proxies": {
+   "buttocks": {
+    "rms": 0.0424,
+    "dom_freq_hz": 0.7117213114754097,
+    "peak": 0.1955,
+    "n": 61
+   },
+   "thighs": {
+    "rms": 0.0608,
+    "dom_freq_hz": 0.8540655737704917,
+    "peak": 0.1683,
+    "n": 61
+   },
+   "chest": {
+    "rms": 0.0433,
+    "dom_freq_hz": 0.7117213114754097,
+    "peak": 0.1577,
+    "n": 61
+   },
+   "belly_waist": {
+    "rms": 0.0498,
+    "dom_freq_hz": 0.5693770491803278,
+    "peak": 0.252,
+    "n": 61
+   },
+   "hip_centre_y": {
+    "rms": 0.0222,
+    "dom_freq_hz": 0.8540655737704917,
+    "peak": 0.0511,
+    "n": 61
+   }
+  }
+ },
+ "face_class": "FULL face (>=50% sampled frames)",
+ "index_link_mismatch": false,
+ "backfill": "compiled report 2026-11-04 from original motion-notes record matched by video number; full-frame face mesh+blendshapes added only if face-rich (>=50%)"
+}

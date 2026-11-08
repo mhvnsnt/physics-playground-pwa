@@ -1,0 +1,72 @@
+{
+ "video": 9,
+ "owner": "Calypso Hampton",
+ "share_url": "https://www.facebook.com/share/r/19aZbZB4Uc/",
+ "canonical_url": "https://www.facebook.com/reel/1882834913126504",
+ "label": "Calypso Hampton clip",
+ "caption": "",
+ "motion": "Front view, standing dance/bounce. Hip centre y 0.672-0.813 (sd 0.022), hip centre x 0.539-0.630 (sd 0.015, narrow lateral travel \u2014 bounce is mostly vertical), hip width 0.197-0.309 (sd 0.027, wide stance), shoulder-hip vertical -0.448 to -0.289 (sd 0.024). Retarget: pelvis vertical bounce + thigh jiggle lag; cleanest vertical-bounce reference after video 2.",
+ "duration_s": 18.07,
+ "fps": 30,
+ "file": "v09-calypso-hampton.mp4",
+ "pose_rows_sampled": 271,
+ "face_sampled": {
+  "sampled_frames": 181,
+  "source_fps": 30.0,
+  "sampled_fps": 10.0,
+  "face_detect_rate": 0.58,
+  "hands_any_rate": 0.972,
+  "pose_detect_rate": 1.0,
+  "seg_detect_rate": 1.0,
+  "mean_shoulder_w_norm": 0.3871,
+  "mean_chest_w_norm": 0.6419,
+  "mean_waist_w_norm": 0.6202,
+  "mean_hip_w_norm": 0.6079,
+  "mean_butt_w_norm": 0.6079,
+  "mean_thigh_w_L": 0.5729,
+  "mean_thigh_w_R": 0.5971,
+  "mean_calf_w_L": 0.0029,
+  "mean_calf_w_R": 0.006,
+  "mean_thigh_gap_norm": 0.0036,
+  "butt_lobes_visible_frames": 13,
+  "mean_blink_L": 0.5407,
+  "mean_blink_R": 0.5849,
+  "mean_jaw_open": 0.0361,
+  "mean_mouth_width_norm": 0.3797,
+  "jiggle_proxies": {
+   "buttocks": {
+    "rms": 0.0419,
+    "dom_freq_hz": 1.3812154696132597,
+    "peak": 0.1954,
+    "n": 181
+   },
+   "thighs": {
+    "rms": 0.0044,
+    "dom_freq_hz": 1.0062893081761006,
+    "peak": 0.0247,
+    "n": 159
+   },
+   "chest": {
+    "rms": 0.0182,
+    "dom_freq_hz": 1.1049723756906076,
+    "peak": 0.0654,
+    "n": 181
+   },
+   "belly_waist": {
+    "rms": 0.0236,
+    "dom_freq_hz": 0.718232044198895,
+    "peak": 0.0931,
+    "n": 181
+   },
+   "hip_centre_y": {
+    "rms": 0.0081,
+    "dom_freq_hz": 0.9944751381215469,
+    "peak": 0.0403,
+    "n": 181
+   }
+  }
+ },
+ "face_class": "FULL face (>=50% sampled frames)",
+ "index_link_mismatch": false,
+ "backfill": "compiled report 2026-11-04 from original motion-notes record matched by video number; full-frame face mesh+blendshapes added only if face-rich (>=50%)"
+}

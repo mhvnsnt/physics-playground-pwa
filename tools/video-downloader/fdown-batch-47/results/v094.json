@@ -1,0 +1,57 @@
+{
+  "video": 94,
+  "share_url": "https://www.facebook.com/share/r/1FHisv1PVp/",
+  "reel_id": "4504925726392306",
+  "bytes": 1113814,
+  "sha256": "5e75cadd7e920181d51fba55d21e782de350ce6a003e3243bc6cef722824a292",
+  "codec": "H.264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "duration_s": 7.801905,
+  "frames": 230,
+  "owner": null,
+  "caption": null,
+  "content": "One woman with a long braid, cow-ear headband and cow face paint/filter, in a black tank top and white pants, dancing in a living room near stairs \u2014 arms out, head movements, stepping. Clothed throughout; no other person.",
+  "tracks": {
+    "pose": 229,
+    "face_mesh": 44,
+    "blendshapes": 44,
+    "eyes_lips": 44,
+    "hands_frames": 188,
+    "body_params_rows": 230
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width_pose_norm_median": 0.2077,
+    "hip_width_pose_norm_median": 0.1393,
+    "hip_cx_median": 0.6052,
+    "hip_cy_median": 0.7458,
+    "hip_cx_range": [
+      0.4577,
+      0.7905
+    ],
+    "hip_cy_range": [
+      0.7296,
+      1.0101
+    ]
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder_px": 191.0,
+    "hip_px": 272.0,
+    "waist_px": 246.0,
+    "chest_px": 237.0,
+    "thigh_px": 242.0,
+    "calf_px": null
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0056,
+    "shoulder_width_sd": 0.0115,
+    "hip_cy_sd": 0.0024
+  },
+  "honesty_notes": "Upright filter: 229/229 pose-detected frames have shoulders above hips in image coords; medians below are over all pose-detected frames, not upright-only, so they include back-view/turning frames \u2014 projection, NOT anatomical widths. Thigh gap: no numeric figure (2D projection only). No cm, no retarget, no ARKit/Rokoko.",
+  "blender_lessons": [
+    "Playful costume dance with wide arm poses and head movement \u2014 a reference for wide-arm dance posing, NOT a walk or a poke reference.",
+    "Face paint/filter may reduce face-track reliability \u2014 check the face frame count before using this clip as a face reference.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters."
+  ]
+}

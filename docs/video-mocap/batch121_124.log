@@ -1,0 +1,28 @@
+
+=== VIDEO 121 https://www.facebook.com/share/r/1bkBhne9tU/ ===
+  info failed: ERROR: [facebook] 4276275436017171: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the late
+
+=== VIDEO 122 https://www.facebook.com/share/r/19XiuK5YvE/ ===
+  canonical=https://www.facebook.com/reel/1141531531613570 owner=Thealmondxmilk dur=13.266
+  downloaded v122.mp4 2065778B 720x1280 codec=av1
+  track: lib_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: libEGL.so.1: cannot open shared object file: No such file or directory
+
+  DONE 122: track_failed None
+
+=== VIDEO 123 https://www.facebook.com/share/r/19JH8d7MH3/ ===
+  canonical=https://www.facebook.com/reel/980785555071872 owner=Kikicheea dur=17.366
+  downloaded v123.mp4 9837302B 1440x2560 codec=av1
+
+=== VIDEO 124 https://www.facebook.com/share/r/1EEtJuWxiY/ ===
+  info failed: ERROR: [facebook] 2288308415238571: Cannot parse data; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the late
+
+SUMMARY: 0 tracked / 4
+121 download_failed None None None
+122 track_failed Thealmondxmilk 13.266667 2065778
+123 transcode_failed Kikicheea 17.366667 9837302
+124 download_failed None None None

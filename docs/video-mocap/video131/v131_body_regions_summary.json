@@ -1,0 +1,88 @@
+{
+ "video": "131",
+ "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+ "fps": 30.0,
+ "frames": 366,
+ "segments": {
+  "0": {
+   "n_frames": 366,
+   "breast_L_cy": {
+    "n_visible": 137,
+    "amp_norm": 0.0091,
+    "freq_hz": 2.0338983050847457,
+    "bursts": [],
+    "peak_disp_frame": 0,
+    "peak_disp_norm": 0.0372,
+    "coverage": 0.374,
+    "mean_norm": 0.8743
+   },
+   "breast_R_cy": {
+    "n_visible": 130,
+    "amp_norm": 0.0084,
+    "freq_hz": 2.0338983050847457,
+    "bursts": [],
+    "peak_disp_frame": 0,
+    "peak_disp_norm": 0.0366,
+    "coverage": 0.355,
+    "mean_norm": 0.8932
+   },
+   "breast_L_cx": {
+    "n_visible": 137,
+    "amp_norm": 0.0109,
+    "freq_hz": 2.796610169491525,
+    "bursts": [],
+    "peak_disp_frame": 116,
+    "peak_disp_norm": 0.033,
+    "coverage": 0.374,
+    "mean_norm": 0.3899
+   },
+   "breast_R_cx": {
+    "n_visible": 130,
+    "amp_norm": 0.0089,
+    "freq_hz": 6.3559322033898304,
+    "bursts": [],
+    "peak_disp_frame": 19,
+    "peak_disp_norm": 0.0316,
+    "coverage": 0.355,
+    "mean_norm": 0.8043
+   },
+   "hip_cy": {
+    "n_visible": 277,
+    "amp_norm": 0.0244,
+    "freq_hz": 3.116883116883117,
+    "bursts": [
+     {
+      "start_frame": 139,
+      "peak_frame": 140,
+      "amp_norm": 0.0922,
+      "len_frames": 9
+     }
+    ],
+    "peak_disp_frame": 140,
+    "peak_disp_norm": 0.0922,
+    "coverage": 0.757,
+    "mean_norm": 0.6817
+   },
+   "chest_cy": {
+    "n_visible": 137,
+    "amp_norm": 0.0088,
+    "freq_hz": 2.0338983050847457,
+    "bursts": [],
+    "peak_disp_frame": 0,
+    "peak_disp_norm": 0.0369,
+    "coverage": 0.374,
+    "mean_norm": 0.8744
+   },
+   "hip_cx": {
+    "n_visible": 277,
+    "amp_norm": 0.1844,
+    "freq_hz": 2.7272727272727275,
+    "bursts": [],
+    "peak_disp_frame": 153,
+    "peak_disp_norm": 1.7133,
+    "coverage": 0.757,
+    "mean_norm": 0.6322
+   }
+  }
+ }
+}

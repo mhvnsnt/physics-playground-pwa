@@ -1957,10 +1957,31 @@
     return { width: Math.floor(viewW * WINDOW_RULE.maxWidthPct / 100), height: Math.floor(viewH * WINDOW_RULE.maxHeightPct / 100) };
   }
   var GLASS_CSS = [
-    '.v6-root{position:relative;width:100%;height:100%;box-sizing:border-box;pointer-events:none}',
+    /* OVERLAP FIX 2026-11-08: the root used to be position:relative
+     * with width/height 100% of #labControls — a zero-height flex
+     * column inside the 240 px sidebar — so its absolute children
+     * (260–320 px glass panels) painted OVER the sidebar's model
+     * list and picker, and their buttons were unclickable. The root
+     * is now an absolute overlay over the whole Lab tab (its
+     * positioning context is #tab-lab, position:relative in
+     * styles.css), so the panels sit over the world canvas as
+     * designed and the sidebar stays clear. The root stays a child
+     * of #labControls, so exitLab() still removes it by clearing
+     * that container — no lifecycle change. */
+    '.v6-root{position:absolute;inset:0;box-sizing:border-box;pointer-events:none}',
     '.v6-root > *{pointer-events:auto}',
     '.v6-hud{position:absolute;top:8px;left:calc(min(28vw,320px) + 20px);right:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:48px;padding:8px 12px;box-sizing:border-box;z-index:3}',
-    '.v6-dock{position:absolute;left:12px;bottom:8px;width:min(28vw,320px);max-width:320px;min-width:260px;display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding:8px;min-height:48px;box-sizing:border-box;z-index:4}',
+    '.v6-dock{position:absolute;left:12px;bottom:8px;width:min(28vw,320px);max-width:320px;min-width:260px;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;padding:8px;min-height:48px;max-height:64px;box-sizing:border-box;z-index:4}',
+    /* OVERLAP FIX 2026-11-08: the dock holds one button per window
+     * (~30) and is designed as a single 64 px row (GLASS
+     * dockHeightPx) that scrolls sideways — but flex-wrap:wrap plus
+     * the full-width .v6-btn made it a 1578 px tower that ran off
+     * the top of the screen and covered the window. One row, auto
+     * width buttons, sideways scroll. The same full-width-button
+     * fault stacked the switch bar (278 px), HUD and minimap into
+     * full-width rows that covered each other, so the bar buttons
+     * below get auto-width too. */
+    '.v6-dock .v6-btn,.v6-switchbar .v6-btn,.v6-hud .v6-btn,.v6-minimap .v6-btn,.v6-godhand .v6-btn{width:auto;flex:0 0 auto}',
     '.v6-glass{background:rgba(10,16,28,0.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.28);border-radius:20px;box-shadow:0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.25);color:#ffffff}',
     '@supports not (backdrop-filter:blur(1px)){.v6-glass{background:rgba(10,16,28,0.88)}}',
     '@media (prefers-reduced-transparency:reduce){.v6-glass{background:#141a26;backdrop-filter:none;-webkit-backdrop-filter:none}}',
@@ -1973,7 +1994,11 @@
     '.v6-icon{width:24px;height:24px;flex:none}',
     '.v6-textbox{background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:8px 10px;color:#ffffff;font-size:13px;line-height:1.4;overflow-wrap:break-word;white-space:normal}',
     '.v6-debug{margin-top:8px}.v6-debug summary{min-height:48px;display:flex;align-items:center}',
-    '.v6-minimap{position:absolute;right:12px;bottom:12px;left:auto;max-width:42%;display:flex;flex-wrap:wrap;gap:8px;padding:8px;box-sizing:border-box;z-index:3}',
+    /* OVERLAP FIX 2026-11-08: the minimap sat at bottom:12 in the
+     * same band as the switch bar, so its lot buttons covered the
+     * bar's Switch / People buttons. It now sits above the bar
+     * (bottom:88, the same offset as the digest card). */
+    '.v6-minimap{position:absolute;right:12px;bottom:88px;left:auto;max-width:42%;display:flex;flex-wrap:wrap;gap:8px;padding:8px;box-sizing:border-box;z-index:3}',
     '.v6-switchbar{position:absolute;left:calc(min(28vw,320px) + 20px);right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;box-sizing:border-box;z-index:3}',
     '.v6-bar{height:12px;background:rgba(255,255,255,0.18);border-radius:6px;overflow:hidden}.v6-bar-fill{height:100%;background:#58d68d}',
     '.v6-loading{position:absolute;left:calc(min(28vw,320px) + 20px);top:72px;max-width:360px;background:#eef3f8;color:#101828;border-radius:12px;padding:12px;font-size:14px;line-height:1.45;z-index:2}',
@@ -2004,7 +2029,14 @@
     '.v6-digest-row{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;margin-bottom:8px}',
     '.v6-digest-row img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,0.22)}',
     '.v6-digest-row span{font-size:12px;line-height:1.35}',
-    '.v6-godhand{position:absolute;left:calc(min(28vw,320px) + 20px);bottom:72px;display:flex;flex-wrap:wrap;gap:8px;padding:8px;box-sizing:border-box;z-index:4;max-width:min(52vw,420px)}'
+    '.v6-godhand{position:absolute;left:calc(min(28vw,320px) + 20px);bottom:72px;display:flex;flex-wrap:wrap;gap:8px;padding:8px;box-sizing:border-box;z-index:4;max-width:min(52vw,420px)}',
+    /* OVERLAP FIX 2026-11-08 (landscape): the right-anchored panels
+     * (HUD, switch bar, minimap, digest) end 12 px from the tab's
+     * right edge — which is the 240 px sidebar in landscape, not the
+     * world. Keep them over the canvas: right edge 252 px out
+     * (240 px sidebar + 12 px gap). In portrait there is no side
+     * sidebar, so the base right:12px stands. */
+    '@media (orientation: landscape){.v6-hud,.v6-switchbar{right:252px}.v6-minimap,.v6-digest{right:252px}}'
   ].join('\n');
 
   /* Window content, as plain data the DOM builder and the tests

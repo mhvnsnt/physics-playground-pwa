@@ -86,7 +86,7 @@
        Adult Studio loads Madelyn with breathing-only life, which the source-first
        pin forbids. Restore this line only after Jay decides #49. */
     'face': ['lab/core/face.js', 'lab/core/face-landmarker.js',
-      'lab/lab-face.js', 'lab/lab-faceparams.js', 'lab/lab-mocap.js'],
+      'lab/lab-face.js', 'lab/lab-faceparams.js', 'lab/lab-buildabitch.js', 'lab/lab-mocap.js'],
     'anatomy': ['lab/lab-anatomy.js', 'lab/lab-anatomy-layers.js'],
     'scaling': ['lab/lab-scaling-life.js', 'lab/lab-scaling-world.js',
       'lab/lab-scaling-adult.js', 'lab/lab-scaling-studio.js',

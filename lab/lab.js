@@ -18,7 +18,7 @@ if (!window.THREE) return;
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
 /* RESTORE-GLASS 2026-11-03 (staged, not pushed): Live World v6 first in the picker, so a phone opening Lab lands on the glass world, not on a long list ending in it. menusv3scaling is removed from the picker: its script lives only in the never-loaded menus-legacy group, and menusv4's file 404s on the live site, so both were dead picker rows. v3 itself is handled in lab-menus-v3.js (launch button removed, stub scene labelled NOT WIRED). */
-Lab.order = ['menusv6', 'menusv5', 'inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers', 'top5', 'liveminis', 'allmenus', 'livemenu', 'animlib', 'expansion', 'gamestart', 'laezelmodes', 'scalinglife', 'scalingworld', 'scalingadult', 'scalingstudio', 'scalingphysics', 'scalingface', 'scalingsave', 'scalingplatform', 'menusorganized'];
+Lab.order = ['menusv6', 'menusv5', 'inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'buildabitch', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers', 'top5', 'liveminis', 'allmenus', 'livemenu', 'animlib', 'expansion', 'gamestart', 'laezelmodes', 'scalinglife', 'scalingworld', 'scalingadult', 'scalingstudio', 'scalingphysics', 'scalingface', 'scalingsave', 'scalingplatform', 'menusorganized'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
@@ -26,6 +26,7 @@ Lab.titles = {
   ragdoll: 'Ragdoll',
   face: 'Face / Visemes',
   faceparams: 'Face Parameters',
+  buildabitch: 'Build-A-Bitch — Identity',
   morph: 'Morph Studio',
   rig: 'Rig & IK',
   mocap: 'Mocap Lab',
@@ -270,7 +271,7 @@ Lab.models = MODELS;
   Lab.servedFileFor = function (name) { return window.PhysiqueLabChain.fileFor(name); };
 })();
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
-var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, rig: 1, inspect: 1, morph: 1, mocap: 1, menusv6: 1 };
+var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, buildabitch: 1, rig: 1, inspect: 1, morph: 1, mocap: 1, menusv6: 1 };
 
 var ctx = {
   THREE: THREE,

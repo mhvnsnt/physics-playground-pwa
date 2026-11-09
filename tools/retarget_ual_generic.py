@@ -53,13 +53,19 @@ IDENT_Q = Quaternion((1, 0, 0, 0))
 Y_AXIS = Vector((0, 1, 0))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=DONOR)
+bpy.ops.import_scene.gltf(filepath=DONOR, guess_original_bind_pose=False)
 donor = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE'
              and o.name == CFG.get('donor_armature', o.name))
 donor_actions = {a.name: a for a in bpy.data.actions}
 donor_rest = {b.name: b.matrix_local.copy() for b in donor.data.bones}
 donor_rest_q = {n: m.to_quaternion() for n, m in donor_rest.items()}
-bpy.ops.import_scene.gltf(filepath=TARGET)
+# guess_original_bind_pose=False: the importer's IBM-based bind guessing
+# mangles files whose IBMs sit in a different skeleton space than their
+# node transforms (measured on Qhala: pelvis reconstructed 15.5 units
+# from its node world, skin destroyed; with guessing off, bone heads
+# match the file exactly). Neutral for well-formed files, where the
+# guessed and authored bind poses agree.
+bpy.ops.import_scene.gltf(filepath=TARGET, guess_original_bind_pose=False)
 _want = CFG.get('armature')
 target = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE' and o != donor
               and (_want is None or o.name == _want))

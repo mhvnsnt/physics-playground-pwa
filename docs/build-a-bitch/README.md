@@ -35,6 +35,19 @@ The old FLAME/SMPL/BFM ban stands, verified against primary licence
 texts. Genuine gaps (photo→GNM regressor, detail stage, albedo solver,
 identity embedding) are logged in the survey §6 — open, not fabricated shut.
 
+## Phase 3 UI — WIRED (2026-11-08)
+
+- `lab/lab-buildabitch.js` — the identity panel, registered in the Lab
+  picker as **"Build-A-Bitch — Identity"** (after Face Parameters) and
+  lazy-loaded with the PerfLoad `face` group. WHAT IT'S FOR: reshape
+  WHO a character is (face + body proportions, named sliders, grouped
+  and labelled) or load a measured face-params/v1 file. Sliders drive
+  matching morph targets; leg/torso length drives bones (height rides
+  the legs — principle #4). Unmatched sliders are disabled and named in
+  the panel note — no dead controls.
+- `WAVE2-STACKS.md` — the owner-named wave-2 stacks/games/software,
+  each labelled with what it adds and its status.
+
 ## Later phases (owned by the "Build A Bitch" side conversation)
 
 Phase 2 pull-in + wiring per `ARCHITECTURE.md` §5 · Phase 3 the mechanic

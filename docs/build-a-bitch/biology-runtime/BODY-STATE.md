@@ -79,6 +79,26 @@ tallied in `state().organ_clock_counts` instead of flooding the log. Organ
 snapshots are exposed at `state().organs` and the live instances at
 `body.organs` for scenes/renderers.
 
+## Extreme-tail policy (owner direction 2026-11-08 23:52 CST)
+
+"Take our models in game to extremes biologically with real extreme
+biological results and reactions." Per-character limits **accept
+extreme-tail profile values**: no engine code clamps a profile value
+to a population median or a typical range. `deriveLimits` validates
+only against the absolute measured human envelope (`HUMAN_ENVELOPE`)
+and **flags, never rejects**: `limits.flags` carries
+`beyond-typical` entries (inside the envelope, outside the typical
+band) and `beyond-envelope` entries (outside the measured envelope —
+accepted as data, flagged for review). Rectal limits derive from her
+tone × transit with no output clamp; the fatigue ceiling is her tone,
+unclamped; consequence behaviour at her limit (pressure curves,
+reflex events, fatigue dynamics) reads from profile / organ-layer
+parameters, so measured extreme-expansion envelopes land as profile
+data with no engine changes. Test section (m) asserts the behaviour:
+a 1100 mL-bladder / 2600 mL-gastric / 180 mmHg-tone profile runs
+unclamped and flagged, and never reflex-voids at a typical girl's
+overflow point.
+
 ## Provenance
 
 The engine logic was salvaged from the previous runtime lane's

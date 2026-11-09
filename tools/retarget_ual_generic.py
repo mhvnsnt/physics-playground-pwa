@@ -40,6 +40,11 @@ MAP = {t: (d, float(f)) for t, (d, f) in CFG['map'].items()}
 RIDE = set(CFG.get('ride', []))
 for r in RIDE:
     MAP.pop(r, None)
+TWIST_BONES = set(CFG.get('twist_bones', []))
+SWING_ONLY = set(CFG.get('swing_only', []))
+FOLLOW = dict(CFG.get('follow', {}))
+for _fb in FOLLOW:
+    MAP.pop(_fb, None)
 HIPS_T = CFG['hips_target']
 CLIPS = [tuple(c) for c in CFG['clips']]
 KEEP = CFG.get('keep', [])
@@ -49,12 +54,15 @@ Y_AXIS = Vector((0, 1, 0))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=DONOR)
-donor = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE')
+donor = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE'
+             and o.name == CFG.get('donor_armature', o.name))
 donor_actions = {a.name: a for a in bpy.data.actions}
 donor_rest = {b.name: b.matrix_local.copy() for b in donor.data.bones}
 donor_rest_q = {n: m.to_quaternion() for n, m in donor_rest.items()}
 bpy.ops.import_scene.gltf(filepath=TARGET)
-target = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE' and o != donor)
+_want = CFG.get('armature')
+target = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE' and o != donor
+              and (_want is None or o.name == _want))
 tgt_rest = {b.name: b.matrix_local.copy() for b in target.data.bones}
 topo = sorted(target.data.bones, key=lambda b: len(b.parent_recursive))
 dh = donor_rest['DEF-hips'].translation.length
@@ -81,10 +89,10 @@ for t, (d, f) in MAP.items():
     dd = (donor_rest[d].to_3x3() @ Y_AXIS).normalized()
     td = (tgt_rest[t].to_3x3() @ Y_AXIS).normalized()
     ang = math.degrees(dd.angle(td))
-    MODE[t] = 'delta' if ang > 100.0 else 'swing'
+    MODE[t] = 'delta' if ang > 100.0 or t in set(CFG.get('delta_bones', [])) else 'swing'
     if ang > 100.0:
         print('DELTA-MODE (rest dir angle %.1f): %s <- %s' % (ang, t, d))
-core = [t for t in MODE if MODE[t] == 'delta' and
+core = [t for t in MODE if MODE[t] == 'delta' and t not in set(CFG.get('delta_bones', [])) and
         (t == HIPS_T or 'spine' in t.lower() or 'hips' in t.lower())]
 assert not core, 'core bone axis flip, no honest transfer: %r' % (core,)
 
@@ -102,6 +110,60 @@ else:
         LOC_BONES.add(HIPS_T)
 print('LOC bones:', sorted(LOC_BONES))
 print('kept actions present:', [a.name for a in bpy.data.actions if a.name in KEEP or KEEP == '*'])
+
+# FK-position pass for flat rigs: a mapped bone whose node-ancestors
+# contain no other mapped bone (ARP-style: every deform bone hangs off
+# static control bones) can never be carried to its posed position by
+# parent rotations — its head stays at the rest position while the
+# limb's skinned bones move (measured on Madelyn: hand left at the
+# T-pose wrist, forearm skin stretched into a ribbon between the two).
+# For those bones the head position is solved FK-style from the donor
+# chain: pos(b) = pos(chain_parent) + donor posed dir of the chain
+# parent * the target's own rest head distance. Serial rigs (mapped
+# node-ancestors) are untouched.
+_donor_parent = {b.name: (b.parent.name if b.parent else None) for b in donor.data.bones}
+_d2t = {d: t for t, (d, f) in MAP.items() if f >= 1.0}
+_d2t['DEF-hips'] = HIPS_T
+_tparent = {b.name: (b.parent.name if b.parent else None) for b in target.data.bones}
+
+def _chain_parent(tname):
+    d = MAP[tname][0]
+    a = _donor_parent.get(d)
+    while a is not None and a not in _d2t:
+        a = _donor_parent.get(a)
+    return _d2t.get(a) if a else None
+
+FK_BONES = {}
+for t, (d, f) in MAP.items():
+    if f < 1.0 or t == HIPS_T:
+        continue
+    anc = _tparent.get(t)
+    flat = True
+    while anc is not None:
+        if anc in MAP and anc != HIPS_T:
+            flat = False
+            break
+        anc = _tparent.get(anc)
+    if flat:
+        cp = _chain_parent(t)
+        if cp is not None:
+            FK_BONES[t] = cp
+FK_DIST = {t: (tgt_rest[t].translation - tgt_rest[cp].translation).length
+           for t, cp in FK_BONES.items()}
+FK_ORDER = sorted(FK_BONES, key=lambda t: list(FK_BONES).index(t) if False else 0)
+# order by chain depth (parents first)
+def _fk_depth(t, seen=()):
+    if t not in FK_BONES or FK_BONES[t] not in FK_BONES:
+        return 0
+    return 1 + _fk_depth(FK_BONES[t], seen + (t,))
+FK_ORDER = sorted(FK_BONES, key=_fk_depth)
+print('FK-position bones:', {t: FK_BONES[t] for t in FK_ORDER})
+_fk_allow = CFG.get('fk_bones')
+if _fk_allow is not None:
+    FK_BONES = {t: cp for t, cp in FK_BONES.items() if t in set(_fk_allow)}
+    FK_DIST = {t: FK_DIST[t] for t in FK_BONES}
+    FK_ORDER = sorted(FK_BONES, key=_fk_depth)
+    print('FK restricted by config to:', sorted(FK_BONES))
 
 scene = bpy.context.scene
 baked = []
@@ -121,20 +183,41 @@ for donor_clip, out_name in CLIPS:
         for tname, (dname, frac) in MAP.items():
             pb_d = donor.pose.bones[dname]
             q_full = pb_d.matrix.to_quaternion() @ donor_rest_q[dname].inverted()
+            dir_t_rest = (tgt_rest[tname].to_3x3() @ Y_AXIS).normalized()
             if MODE[tname] == 'delta':
                 q = q_full
             else:
                 dir_d_rest = (donor_rest[dname].to_3x3() @ Y_AXIS).normalized()
                 dir_pose = (pb_d.matrix.to_3x3() @ Y_AXIS).normalized()
-                dir_t_rest = (tgt_rest[tname].to_3x3() @ Y_AXIS).normalized()
                 swing_d = dir_d_rest.rotation_difference(dir_pose)
                 twist = swing_d.inverted() @ q_full
                 phi = 2.0 * math.atan2(Vector((twist.x, twist.y, twist.z)) @ dir_pose, twist.w)
-                q = Quaternion(dir_pose, phi) @ dir_t_rest.rotation_difference(dir_pose)
+                if tname in TWIST_BONES:
+                    # Parallel roll-distributor (e.g. ARP arm_twist, sibling
+                    # of the primary bone): takes only the donor's twist
+                    # about the bone's own rest axis; its direction is
+                    # carried by the primary bone's swing through the skin.
+                    q = Quaternion(dir_t_rest, phi)
+                elif tname in SWING_ONLY:
+                    # Long stretch bones whose skin spans the whole limb
+                    # (ARP *_stretch): the donor's absolute twist corkscrews
+                    # their skin (measured on Madelyn). Pure re-aim only;
+                    # direction stays exact, roll is not transferred.
+                    q = dir_t_rest.rotation_difference(dir_pose)
+                else:
+                    q = Quaternion(dir_pose, phi) @ dir_t_rest.rotation_difference(dir_pose)
             q.normalize()
             if frac < 1.0:
                 q = IDENT_Q.slerp(q, frac)
             dq[tname] = q
+        # FOLLOW bones: co-located weighted siblings (e.g. ARP
+        # forearm_twist, whose verts blend with forearm_stretch along
+        # the limb) must receive the primary's exact delta — any
+        # relative rotation between blended co-located bones twists
+        # the skin progressively along the limb (measured ribbon).
+        for fb, prim in FOLLOW.items():
+            if prim in dq:
+                dq[fb] = dq[prim]
         hips_dt = (donor.pose.bones['DEF-hips'].matrix.translation - rest_hips_t) * loc_scale
         PT = {}
         for b in topo:
@@ -150,6 +233,20 @@ for donor_clip, out_name in CLIPS:
                 PT[b.name] = RT.copy()
             if b.name in LOC_BONES:
                 PT[b.name].translation = RT.translation + hips_dt
+        if FK_BONES:
+            fk_pos = {HIPS_T: PT[HIPS_T].translation.copy()}
+            for t in FK_ORDER:
+                cp = FK_BONES[t]
+                if cp in FK_BONES:
+                    base = fk_pos[cp]
+                elif cp == HIPS_T:
+                    base = fk_pos[HIPS_T]
+                else:
+                    base = PT[cp].translation
+                dname = MAP[cp][0] if cp in MAP else 'DEF-hips'
+                seg_dir = (donor.pose.bones[dname].matrix.to_3x3() @ Y_AXIS).normalized()
+                fk_pos[t] = base + seg_dir * FK_DIST[t]
+                PT[t].translation = fk_pos[t]
         for b in topo:
             if b.name not in MAP and b.name not in LOC_BONES:
                 continue
@@ -162,7 +259,7 @@ for donor_clip, out_name in CLIPS:
             pb.rotation_mode = 'QUATERNION'
             pb.rotation_quaternion = q
             pb.keyframe_insert('rotation_quaternion', frame=out_i)
-            if b.name in LOC_BONES:
+            if b.name in LOC_BONES or b.name in FK_BONES:
                 pb.location = loc
                 pb.keyframe_insert('location', frame=out_i)
     new.use_fake_user = True

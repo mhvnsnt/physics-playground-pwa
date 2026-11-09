@@ -14,18 +14,31 @@ and carried by a labelled schematic or not at all. Nothing of unclear licence is
 used. Per-domain `SOURCES.md` files in each folder carry the same log at file
 level.
 
+**Amendment (owner law, 2026-11-09 — LICENCE-NOT-A-GATE):** *"We don't need any
+usable license u can wire up anything that help license or not."* Licence status
+no longer gates annexing or wiring anything missing or needed — in this annex
+or anywhere else. Source + licence are still logged for every figure, honestly
+(NC/ND terms included); unfindable-after-real-search is a fact, licence is
+never again the reason a gap stays open. Figures previously withheld under the
+old bar were annexed the same day (per-domain SOURCES.md addenda, 2026-11-09).
+
 **Licence summary:** CC BY 4.0 — palatal petechiae case photo, cine-MRI
 peristalsis figure, breast–torso coordination figures ×2, skin-mechanics figures
 ×several, haematoma progression series, periorbital ecchymosis pair, bruise
 detection skin-tone figure, CT bowel-distension figure, cupping mark photos,
-suction-blister figure. CC BY-SA 3.0 — Bristol stool chart, menstrual cycle
+suction-blister figure, urine-colour chart photograph, chromhidrosis case photo,
+haematemesis/melena case photos, cervix-chip fern-test figure. CC BY-NC /
+CC BY-NC-ND (logged, wired per the 2026-11-09 law below) — six-skin-colour
+bruise grid (ND), cupping photoacoustic dose–response pair + cupping-mark
+stimuli figure. CC BY-SA 3.0 — Bristol stool chart, menstrual cycle
 chart. CC0 — bruise ring-resolution series. Public domain — Gray's Anatomy
 female pelvis plate, heme catabolism structure. Owner's own provided media —
 the two studied reels' frames/chart. Everything else is an in-house diagram
 drawn from published data, with its sources cited on the figure itself.
-Four further figures were located and licence-verified but **withheld** under
-CC BY-NC / CC BY-NC-ND terms (annex bar is BY/BY-SA/PD/CC0 only) — they are
-logged in the deformation and bruising SOURCES.md files, files not in repo.
+Four further figures were located and licence-verified and initially **withheld**
+under CC BY-NC / CC BY-NC-ND terms (the old annex bar); under the 2026-11-09
+law they are **annexed** — files in repo, logged in the deformation and
+bruising SOURCES.md files.
 
 ---
 
@@ -67,6 +80,8 @@ logged in the deformation and bruising SOURCES.md files, files not in repo.
 | `def_ct_small_bowel_obstruction.jpg` (Cureus 2024 case report, CC BY 4.0) | CT axial + coronal: dilated fluid-filled bowel loops filling the cavity, transition point arrowed | Distension is *cavity competition* — radius grows at the expense of everything else in a fixed volume; the internal picture behind the external anchors | Cavity-competition / radius-first distension presentation |
 | `def_cupping_large_area_back.jpg` (Frontiers in Medicine 2026, CC BY 4.0) | Human back, two sessions: cups in place, then circular marks — pale-pink rings after session 1, deeper red-purple near-confluent discs after session 2 | Suction marks are *sharply demarcated discs with rim emphasis*, deepening with repeat dosing — geometry and dose-response in one frame | Mark renderer: disc geometry, rim emphasis, repeat-dose darkening |
 | `def_suction_blister_microdomes.jpg` (Cureus 2016, CC BY 4.0) | Negative-pressure harvesting head on skin with epidermal microdomes (suction blisters) forming | Blistering is a real photographed dose endpoint — the top rung of the negative-pressure ladder (flush → ecchymosis → blister) | Blister threshold stage |
+| `def_cupping_minus20kPa.jpg` + `def_cupping_minus30kPa_rupture.jpg` (Photoacoustics 2024, CC BY-NC 4.0 — annexed 2026-11-09 under LICENCE-NOT-A-GATE) | Photoacoustic dose pair: at −20 kPa vessels engorge but stay intact; at −30 kPa vessels rupture and the haemoglobin leak keeps evolving over 24 h (blood-area ratio 0.09→0.18) | The rupture threshold sits between −20 and −30 kPa, and a mark is a *time-course*, not an instant state — the leak grows for a day after a minutes-long dose | Suction→ecchymosis threshold + post-dose evolution window in the tissue-response model |
+| `def_cupping_marks_human_stimuli.jpg` (J Pain Research 2020, CC BY-NC 3.0 — annexed 2026-11-09 under LICENCE-NOT-A-GATE) | Human back photographed with vs without cupping marks (eye-tracking stimulus set); marks read as a regular grid of dark discs even at thumbnail scale | Independent whole-back-scale confirmation of mark salience/pattern; the with/without pairing is the visual control the mark system should be judged against | Mark-renderer salience control |
 
 ## 5. bruising — visual/bruising/
 
@@ -78,6 +93,7 @@ logged in the deformation and bruising SOURCES.md files, files not in repo.
 | `bru_detection_outcomes_skin_tones.jpg` (Sensors 2026, CC BY 4.0) | Forensic bruise photos across skin tones under ALS vs white light, incl. false negatives where contrast is lowest | Even a trained detector misses real bruises on low-contrast skin — visibility is a probability, not a binary | Skin-tone visibility function (detection probability) |
 | `bru_periorbital_ecchymosis_day0.jpg` + `..._week2.jpg` (Cureus 2025, CC BY 4.0) | Bilateral periorbital ecchymosis from coughing alone (no trauma), and the same child ~2 weeks later, near-clear | Pressure spikes alone produce full ecchymosis in thin skin — and a dated ~2-week resolution endpoint for the same lesion | Thin-skin saturation; pressure-driven (non-impact) triggers; fast end of resolution window |
 | `bru_scraping_ho1_biliverdin_pathway.jpg` (Cureus 2026, CC BY 4.0) + `bru_heme_catabolism.png` (Commons, public domain) | Published pathway diagram: haem → HO-1 → biliverdin → bilirubin; biliverdin's chemical structure | The green and yellow stages are *named chemical steps* — a citable published spine for the in-house pathway diagram | Pathway provenance for the colour machine |
+| `bru_skin_colors_30min_4weeks.jpg` (J Forensic Sciences 2020, CC BY-NC-ND 4.0 — annexed 2026-11-09 under LICENCE-NOT-A-GATE) | Six-skin-colour grid, same induced bruise over 30 min–4 weeks, white light vs 415 nm alternating light | The identical bruise is effectively *invisible* on Brown/Dark skin in white light yet visible at 415 nm — white-light visibility is a skin-tone function, not a property of the bruise | Skin-tone visibility function (white-light vs ALS reads) |
 
 ## 6. fluids — visual/fluids/
 
@@ -86,6 +102,10 @@ logged in the deformation and bruising SOURCES.md files, files not in repo.
 | `bristol-stool-chart.png` (Wikimedia Commons, CC BY-SA 3.0) | Bristol types 1–7 | Output consistency is a *type* her transit clock lands on, and the type drives release presentation | Bowel-output presentation in the runtime |
 | `menstrual-cycle-chart.png` (Wikimedia Commons, CC BY-SA 3.0) | 28-day wheel: hormones, ovarian phases, lining, fertile window in one read | One clock, many dials — the same day sets mucus, peristalsis direction, fluids and water weight simultaneously | Runtime cycle clock + couplings |
 | `capacity-anchors-diagram.png` (chart from fluids-inventory values) | Stomach ~50 mL → 1–2 L; bladder sensation 150–200 / void 300–500 / max 400–600 mL | Urge lives far below the wall — pacing comes from sensation thresholds, not max capacity | Fill curves + urge thresholds |
+| `armstrong-urine-colour-chart-photo.jpg` (Wardenaar 2021, CC BY 4.0) | Photograph of the physical Armstrong 8-colour chart remake (grades 1–8) + the photo-derived 7-colour chart, scoring box, a real amber sample in a tube | Grades 1–3 bunch near-indistinguishable; real urine is a depth-of-colour read through liquid against white (Beer–Lambert), so a grade is a band, not a point colour | Urine appearance grade banding (FLUID-VARIANCE-SPEC §2) |
+| `chromhidrosis-clinical-photo.jpg` (Alhudaif 2024, Cureus, CC BY 4.0) | Clinical photo: dark blue discharges speckled across a patient's left cheek — typical apocrine chromhidrosis | Coloured sweat beads as discrete specks at gland openings, desaturated in skin context — droplet speckle with oxidation darkening, never a uniform tint | Sweat appearance class (FLUID-VARIANCE-SPEC §6) |
+| `hematemesis-melena-case-photos.jpg` (Reihani 2022, BMC Gastroenterology, CC BY 4.0) | Case photos: dark reddish-brown haematemesis pools (A, B) + black tarry melena (C) | The blood end of the vomit range is dark, granular, coffee-ground-adjacent — not bright red; melena's black is a glossy tar | Haematemesis/coffee-ground + melena anchors (FLUID-VARIANCE-SPEC §§3–4) |
+| `cervical-mucus-fern-test-chip-fig3.jpg` (Izadifar 2024, Nature Communications, CC BY 4.0) | Human cervical mucus under controlled hormones; panel (f) fern test: follicular ferning vs luteal amorphous | Ferning is a structural switch thrown by the oestrogen/progesterone balance, not a gradient — mucus state flips at ovulation | Runtime cycle-clock mucus state switch |
 
 ## 7. practice — visual/practice/
 
@@ -110,6 +130,13 @@ logged in the deformation and bruising SOURCES.md files, files not in repo.
 
 ## Visual gaps (logged, never filled with unclear-licence imagery)
 
+*2026-11-09 note (LICENCE-NOT-A-GATE law): the entries below that were open
+purely because a located figure sat behind NC/ND or non-OA terms have been
+annexed and are struck from this list in their domain lines (fluids,
+deformation, bruising). What remains is what could not be retrieved as a
+file at all after real search — paywalled originals with no accessible copy —
+which is a retrieval fact, not a licence hold.*
+
 - **involuntary:** Fernández-Dols orgasm-face study photographs (not OA). Pupil
   response to *erotic* stimuli as a data figure (not OA; the one OA pupillometry
   paper retrieved covers general emotional arousal and its verified figures are
@@ -129,18 +156,24 @@ logged in the deformation and bruising SOURCES.md files, files not in repo.
   bowel distension is annexed; the anchor study's frames were not retrieved).
   A human cupping series at the exact research dose (−300 mmHg × 5 min) —
   human marks at clinical dosing are annexed (CC BY); the controlled
-  photoacoustic dose–response series (−20/−30 kPa) was located but is CC BY-NC
-  and is withheld (logged in deformation SOURCES.md). A direct human-skin
+  photoacoustic dose–response series (−20/−30 kPa, CC BY-NC) was initially
+  withheld under the old licence bar and is **annexed as of 2026-11-09**
+  under the LICENCE-NOT-A-GATE law (logged in deformation SOURCES.md). A direct human-skin
   *creep* curve figure (the relaxation dual is annexed; creep is carried by the
   in-house fitted chart).
 - **bruising:** standalone petechiae close-up plate (ecchymosis is covered;
   petechial components are visible inside the cupping-mark photos). The
   haemosiderin step inside a *published* pathway diagram (published pathways
   stop at bilirubin; haemosiderin rides the in-house diagram). The six-tone
-  white-light/415 nm grid (J Forensic Sciences 2020) was located but is
-  CC BY-NC-ND — withheld, logged in bruising SOURCES.md; dark-skin
-  presentation is carried in-repo by the CC BY detection figure.
-- **fluids:** cervical-mucus progression photo series (none verified OA).
-  Arousal lubrication flow curve — no validated published curve exists at all;
-  stays a flagged design parameter, no visual invented.
+  white-light/415 nm grid (J Forensic Sciences 2020, CC BY-NC-ND) was
+  initially withheld under the old licence bar and is **annexed as of
+  2026-11-09** under the LICENCE-NOT-A-GATE law, alongside the CC BY
+  detection figure (logged in bruising SOURCES.md).
+- **fluids:** cervical-mucus progression — the fern-test figure (Izadifar
+  2024, CC BY 4.0) is **annexed as of 2026-11-09**, carrying the progression's
+  two poles (ferning follicular vs amorphous luteal); a literal day-by-day
+  in-vivo photo series remains unpublished anywhere found — a publication
+  gap, not a licence hold. Arousal lubrication flow curve — no validated
+  published curve exists at all; stays a flagged design parameter, no visual
+  invented.
 - **practice / mass-physics:** none outstanding for the scoped set.

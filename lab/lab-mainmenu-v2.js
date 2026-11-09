@@ -472,6 +472,10 @@
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function show(screen) {
+    /* PanelManager (owner front-end law 2026-11-08): when the menu
+     * opens, every in-world panel closes — one panel at a time,
+     * never the stacked pile from the rejected build. */
+    if (window.PanelManager) window.PanelManager.closeAll();
     state.screen = screen;
     ['boot', 'menu', 'select', 'hud', 'settings', 'saves', 'pause'].forEach(function (s) {
       var el = document.getElementById('pl2-screen-' + s);
@@ -786,25 +790,17 @@
          { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
       return;
     }
-    /* Swap the stored pick so the world entry takes the fallback
-     * body too, then re-enter the world: enterLab loads the new
-     * chain character into the Lab scene when it differs from the
-     * body already there. The menu rail is put back if it was open. */
-    setChainCharacter(b.name);
-    var tries = 0;
-    (function tick() {
-      if (clickModelChip(b.servedName)) {
-        var root = document.getElementById('pl2-root');
-        var menuWasOpen = !!root && root.style.display !== 'none';
-        try { openLabWorld(); } catch (e) {}
-        if (menuWasOpen) show('menu');
-        return;
-      }
-      if (++tries < 40) setTimeout(tick, 250);
-    })();
-    statusCard(def.name + ' did not load — playing with ' + b.name + ' instead',
-      reason + ' ' + b.name + ' is served and has a real moving clip, so the world opens with her instead. ' + def.name + ' stays first in Character Select — tap Play there once her new file lands.',
+    /* NO SUBSTITUTION (owner law, source-first method PRs #49/#50;
+     * re-ordered 2026-11-08 after his playtest screenshot "Adri did
+     * not load — playing with Lae'zel instead"): a failed load NEVER
+     * swaps in a different character. The failure is named for THIS
+     * character, with a working Retry for THIS character. The old
+     * code silently re-picked a fallback body and opened the world
+     * with her — that behaviour is removed, not hidden. */
+    statusCard('Could not load ' + def.name,
+      reason + ' No other character has been substituted. ' + def.name + ' stays the pick — retry her load, or choose a character yourself in Character Select.',
       [{ label: 'Retry ' + def.name, fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); autoLoadDefaultIntoViewer(def); } },
+       { label: 'Character Select', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); renderSelect(); show('select'); } },
        { label: 'Back to menu', fn: function () { var el = document.getElementById('pl2-status'); if (el) el.remove(); show('menu'); } }]);
   }
   function cardHTML(f) {

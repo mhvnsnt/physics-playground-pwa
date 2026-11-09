@@ -11,7 +11,9 @@ VISUAL GAP: bruise presentation on dark skin (clinical/forensic photo) — speci
 
 ## Addendum — second sourcing pass (2026-11-09, Europe PMC / PMC / Commons, licence verified from each article's own <license> element or the Commons file page)
 
-GAP UPDATE: BOTH gaps above are now FILLED by this pass — a published OA colour-progression series (two, in fact) and a published OA bruise-by-skin-colour figure set including Brown and Dark skin. The earlier gap entries are kept above as the record of the first pass.
+GAP UPDATE: BOTH gaps above are now FILLED by this pass — published OA colour-progression series (two, below) and a published OA multi-skin-tone bruise figure set. The earlier gap entries are kept above as the record of the first pass.
+
+**LICENCE WITHHOLD (binding):** `bru_skin_colors_30min_4weeks.jpg` (the six-skin-colour white-light vs 415 nm grid, J Forensic Sciences 2020) is **CC BY-NC-ND 4.0** and is therefore **NOT annexed** — logged here for reference only; the file is not in the repo. Its finding (identical bruise effectively invisible on Brown/Dark skin in white light, visible at 415 nm) stands as research input; the in-repo dark-skin visual is `bru_detection_outcomes_skin_tones.jpg` (CC BY 4.0) below.
 
 | File | Source | Licence | What it shows | Design read / system grounded |
 |---|---|---|---|---|

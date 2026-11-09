@@ -13,7 +13,9 @@ VISUAL GAP: cupping-dose skin-response photo series at the research doses (−30
 
 ## Addendum — second sourcing pass (2026-11-09, Europe PMC / PMC / Commons, licence verified from each article's own <license> element or the Commons file page)
 
-GAP UPDATE on the two gaps above: the CT gap is now PARTIALLY FILLED (a published OA CT of bowel distension, below — not the anchor study's own frames) and the cupping gap is now PARTIALLY FILLED (human post-cupping mark photos + a controlled pressure dose–response imaging series, below — at −20/−30 kPa, not the exact −300 mmHg × 5 min human series).
+GAP UPDATE on the two gaps above: the CT gap is now PARTIALLY FILLED (a published OA CT of bowel distension, below — not the anchor study's own frames) and the cupping gap is now PARTIALLY FILLED (human post-cupping mark photos at clinical dosing, below).
+
+**LICENCE WITHHOLD (binding):** three figures in the table below are logged for reference but are **NOT annexed** — `def_cupping_minus20kPa.jpg` and `def_cupping_minus30kPa_rupture.jpg` (CC BY-NC 4.0) and `def_cupping_marks_human_stimuli.jpg` (CC BY-NC 3.0). The annex bar is BY / BY-SA / PD / CC0 only; NC terms are incompatible with a repo feeding commercial game builds. Their design content is summarised in their rows; the files are not in the repo. The controlled dose–response they document (rupture threshold between −20 and −30 kPa; leak evolving over 24 h) remains valid research input to the tissue-response model — it is the *images* that are withheld, not the findings.
 
 | File | Source | Licence | What it shows | Design read / system grounded |
 |---|---|---|---|---|

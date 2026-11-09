@@ -37,6 +37,9 @@ OUT = _args[2]
 CFG = json.load(open(_args[3]))
 
 MAP = {t: (d, float(f)) for t, (d, f) in CFG['map'].items()}
+RIDE = set(CFG.get('ride', []))
+for r in RIDE:
+    MAP.pop(r, None)
 HIPS_T = CFG['hips_target']
 CLIPS = [tuple(c) for c in CFG['clips']]
 KEEP = CFG.get('keep', [])
@@ -61,6 +64,29 @@ print('hips loc scale', round(loc_scale, 3))
 missing = [(t, d) for t, (d, f) in MAP.items() if t not in tgt_rest or d not in donor_rest]
 print('UNMAPPED:', missing)
 assert not missing, 'map references missing bones: %r' % (missing,)
+print('RIDE (unkeyed, inherit parent):', sorted(RIDE & set(tgt_rest)))
+# Axis-convention handling: if a mapped bone's rest direction is
+# near-opposite in the two rigs (>100 deg), the bone is built on a
+# flipped axis convention (measured: Rigify DEF-foot rest points
+# backward toward the heel [0,-0.86,-0.51] while Mixamo Foot rest
+# points forward toward the toes [0,0.87,-0.50], 119.5 deg apart).
+# Direction-exact swing transfer would flip the target bone through
+# its own mesh. Those bones use DELTA mode instead: the donor's
+# armature-space delta rotation applied about the target bone's head
+# — articulation transfers faithfully, the target's rest orientation
+# is preserved. Hinge end-bones (foot/toe) are the measured cases.
+# A flip on the spine/hips core aborts the bake (no honest transfer).
+MODE = {}
+for t, (d, f) in MAP.items():
+    dd = (donor_rest[d].to_3x3() @ Y_AXIS).normalized()
+    td = (tgt_rest[t].to_3x3() @ Y_AXIS).normalized()
+    ang = math.degrees(dd.angle(td))
+    MODE[t] = 'delta' if ang > 100.0 else 'swing'
+    if ang > 100.0:
+        print('DELTA-MODE (rest dir angle %.1f): %s <- %s' % (ang, t, d))
+core = [t for t in MODE if MODE[t] == 'delta' and
+        (t == HIPS_T or 'spine' in t.lower() or 'hips' in t.lower())]
+assert not core, 'core bone axis flip, no honest transfer: %r' % (core,)
 
 if 'loc_bones' in CFG:
     LOC_BONES = set(CFG['loc_bones'])
@@ -95,13 +121,16 @@ for donor_clip, out_name in CLIPS:
         for tname, (dname, frac) in MAP.items():
             pb_d = donor.pose.bones[dname]
             q_full = pb_d.matrix.to_quaternion() @ donor_rest_q[dname].inverted()
-            dir_d_rest = (donor_rest[dname].to_3x3() @ Y_AXIS).normalized()
-            dir_pose = (pb_d.matrix.to_3x3() @ Y_AXIS).normalized()
-            dir_t_rest = (tgt_rest[tname].to_3x3() @ Y_AXIS).normalized()
-            swing_d = dir_d_rest.rotation_difference(dir_pose)
-            twist = swing_d.inverted() @ q_full
-            phi = 2.0 * math.atan2(Vector((twist.x, twist.y, twist.z)) @ dir_pose, twist.w)
-            q = Quaternion(dir_pose, phi) @ dir_t_rest.rotation_difference(dir_pose)
+            if MODE[tname] == 'delta':
+                q = q_full
+            else:
+                dir_d_rest = (donor_rest[dname].to_3x3() @ Y_AXIS).normalized()
+                dir_pose = (pb_d.matrix.to_3x3() @ Y_AXIS).normalized()
+                dir_t_rest = (tgt_rest[tname].to_3x3() @ Y_AXIS).normalized()
+                swing_d = dir_d_rest.rotation_difference(dir_pose)
+                twist = swing_d.inverted() @ q_full
+                phi = 2.0 * math.atan2(Vector((twist.x, twist.y, twist.z)) @ dir_pose, twist.w)
+                q = Quaternion(dir_pose, phi) @ dir_t_rest.rotation_difference(dir_pose)
             q.normalize()
             if frac < 1.0:
                 q = IDENT_Q.slerp(q, frac)

@@ -9,8 +9,12 @@ colours, wild pinks, greens, purples, yellows, oranges. Cute/fun/imaginative
 is welcome; **every colour and consistency below traces to a real researched
 mechanism.** A colour with no mechanism is excluded, not invented.
 
-This doc is also the parameter spec for the appearance layer (it serves as
-the FLUID-VARIANCE-SPEC referenced by `fluid-appearance.mjs`).
+This doc is the parameter spec for the appearance layer — the single
+spec for the materials system. (An earlier parallel draft,
+FLUID-VARIANCE-SPEC.md, was merged into this doc and dropped at landing:
+its pigment-vocabulary and meal-anchor tables live in Appendix A/B
+below, and its body-state wiring contract was NOT carried over — see
+§11.)
 
 | File | Role |
 |---|---|
@@ -18,6 +22,8 @@ the FLUID-VARIANCE-SPEC referenced by `fluid-appearance.mjs`).
 | `biology-runtime/materials-data.mjs` | The data: per-material palettes, the horizontal driver table, medication colour routes — every entry mechanism-bound and labelled |
 | `biology-runtime/materials.mjs` | The API: `describeMaterials(profile, snapshot, inputs)` → per-material descriptors `{colour_hex, colour_label, consistency_class, viscosity, chunkiness, opacity, mechanism, confidence_label}` |
 | `tests/materials.test.mjs` | 12 anchor checks (`node docs/build-a-bitch/tests/materials.test.mjs`) |
+| `biology-runtime/sweep-fluid-appearance.mjs` | Standalone proof sweep over the materials layer (hydration ramp, dyed-meal vomit series, beeturia gate, surface set, per-character divergence); writes the swatch sheet |
+| `biology-runtime/sweep-fluid-appearance-swatches.html` + `sweep-fluid-appearance-output.txt` | The sweep's visual proof: swatches rendered from the layer's own hex outputs + captured run output |
 
 **Labels (binding):** MEASURED = published measurement / validated scale /
 clinical anchor · DERIVED = computed from measured anchors by a stated rule ·
@@ -265,3 +271,61 @@ UAB MLS physical-testing reference (stool colour/consistency) ·
 Salama et al. 2015 (squirting = bladder fluid) · Pastor 2017 (Skene
 review) · Project-internal: FLUIDS-INVENTORY.md, GAG-VOMIT-SCIENCE.md,
 character-biology-variation-science report (profile distributions).
+
+---
+
+## Appendix A · Pigment vocabulary (the variance engine's inputs)
+
+A meal or drink declares `pigments: [{id, dose 0..1, atMin}]`; the clock
+ages each load on a trapezoid window (ramp in over `onsetH`, hold, decay
+to `clearH`); while active, the load tints the fluids in its target set.
+(Folded in from the dropped FLUID-VARIANCE-SPEC draft, §1.1.)
+
+| id | source foods | urine anchor | stool anchor | onset→clear (h) | gate |
+|---|---|---|---|---|---|
+| betacyanin | beetroot, red dragon fruit | #CE3366 pink-red | #A4133C | 2 → 36 | urine: beeturia hook only |
+| riboflavin | B2 / B-complex / energy drinks | #DDE82A fluorescent yellow-green | — | 0.5 → 6 | none |
+| anthocyanin | blackberry, blueberry, rhubarb, ube | #B04A6E | #45304E blue-purple | 3 → 30 | none (urine tint is pH-dependent) |
+| chlorophyll | leafy greens, matcha, spirulina | — | #3E6B2F | 6 → 48 | none |
+| curcumin | turmeric / curry | #E3C93B | #C9A227 | 2 → 24 | none |
+| carotene | carrot, sweet potato, squash | #E8A33D | #C77B3A | 6 → 48 | none (chronic loads) |
+| dye_blue | FD&C Blue 1 class colourants | #2E6E8E blue-green | #2F5D50 | 1 → 24 | none |
+| dye_red | Red 40 class colourants | #C23B4E | #B03030 | 2 → 36 | none |
+| charcoal | activated charcoal | — | #191919 uniform black | 6 → 48 | none |
+| iron_bismuth | iron supplements, bismuth | — | #232323 black-green | 8 → 60 | none |
+| senna | senna-class laxatives | #A67C2E yellow-brown | — | 4 → 24 | none |
+
+Per-character variance hooks (`deriveVarianceHooks` in
+`fluid-appearance.mjs`): read from `biology-profile/v1` fields when
+present, else sampled ONCE from the population figure, seeded by
+subject, and frozen — a DESIGN seed, flagged in `beeturiaBasis`.
+Beeturia susceptibility: population anchor 10–14% (66–80% in untreated
+iron deficiency), seeded at 12%. Chromhidrosis class: case-report rare,
+default `'none'` — never seeded on. Lipofuscin oxidation: default 0.5.
+For real-person-based characters these are fictional game attributes
+sampled from population distributions — never claims about the person.
+
+**Mixing is linear in RGB — a documented approximation.** Pigment mixing
+in a real fluid column is not linear; the anchors and the drivers are
+the researched part, the blend arithmetic is presentation.
+
+## Appendix B · Meal colour anchors + visual proof
+
+Meals carry `dominant_colour` as a name; the appearance layer gives the
+names physical anchors (`MEAL_COLOUR_HEX` in `fluid-appearance.mjs`):
+oat-brown #9A7B4F, garden-green #4E7A2E, tomato-red #B33A26, bile-green
+#5A7A1E, beet-red #A4133C, turmeric-gold #D9A41B, berry-purple #5B2A6E,
+charcoal-black #1E1E1E, blue-dye #2456C8, curry-orange #C97A24,
+spinach-green #3E6B2F, berry-pink #C23B6E, clear #E6E1CE, mixed #8A6D4B.
+A meal may carry `colour_hex` directly, which wins — that is the dye
+route: dyed food comes back out dyed.
+
+**Visual proof.** The sweep (`biology-runtime/sweep-fluid-appearance.mjs`)
+renders its swatch sheet from the layer's own hex outputs — the working
+visual proof of the palettes. VISUAL-INDEX.md already holds the Bristol
+stool chart (Wikimedia Commons, CC BY-SA 3.0). **Gaps (logged, not
+filled):** no Armstrong urine-colour chart figure in the index (the
+scale exists as verified Hahn RGB data — a chart can be rendered from
+the numbers without a licence question); no clinical chromhidrosis
+photograph (case-report figures are journal-licensed); no vomit-colour
+plate.

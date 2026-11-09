@@ -1,17 +1,21 @@
 /* Physics Playground — LAB: Biology Runtime (fluid appearance layer).
  *
- * WHAT THIS IS: the colour + consistency layer for the body-state
- * engine (body-state.mjs). The FLUIDS-INVENTORY.md inventory says WHAT
- * each fluid is, how fast it is made and what fires it; this module
- * says WHAT IT LOOKS LIKE when it comes out — computed from the same
- * inputs the physiology runs on: her state (hydration, transit,
- * cycle phase), her profile (susceptibilities, classes) and her
- * recent INPUTS (meals and drinks carry pigment loads — beetroot,
+ * WHAT THIS IS: the low-level colour + consistency engine of the
+ * materials layer. The FLUIDS-INVENTORY.md inventory says WHAT each
+ * fluid is, how fast it is made and what fires it; this module says
+ * WHAT IT LOOKS LIKE when it comes out — computed from the same inputs
+ * the physiology runs on: her state (hydration, transit, cycle
+ * phase), her profile (susceptibilities, classes) and her recent
+ * INPUTS (meals and drinks carry pigment loads — beetroot,
  * B-vitamins, dyes — exactly as they carry fat and fibre).
+ * STANDALONE by design: materials.mjs composes this module into the
+ * public descriptor API; nothing here imports or decorates
+ * body-state.mjs (a follow-up wire pass can decorate engine events
+ * with these outputs — see BIOLOGICAL-MATERIALS.md §11).
  *
  * Full parameter tables, sources and the design reads live in
- * docs/build-a-bitch/FLUID-VARIANCE-SPEC.md. Every colour below is an
- * anchor from that spec; mixing is linear in RGB (a documented
+ * docs/build-a-bitch/BIOLOGICAL-MATERIALS.md. Every colour below is an
+ * anchor from that doc; mixing is linear in RGB (a documented
  * approximation — pigment mixing in a fluid column is not linear in
  * reality, but the anchors and the DRIVERS are the researched part).
  *
@@ -91,7 +95,7 @@ function mealHex(name, explicitHex) {
  * pigments: [{id, dose 0..1}]; the body clock ages them; each
  * pigment tints the fluids in its `targets` while its window runs.
  * onset_h = time to visible effect, clear_h = fully cleared by.
- * Sources per entry: FLUID-VARIANCE-SPEC.md §2. */
+ * Sources per entry: BIOLOGICAL-MATERIALS.md §2 + Appendix A. */
 var PIGMENTS = {
   betacyanin: { /* beetroot / red dragon fruit — betanin */
     label: 'betacyanin (beetroot / red dragon fruit)',

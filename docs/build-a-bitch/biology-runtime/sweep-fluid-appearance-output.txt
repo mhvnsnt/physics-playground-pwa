@@ -8,41 +8,41 @@
   hydration 0.25  Armstrong ~8  #AD9449  brown-amber
   hydration 0.20  Armstrong ~8  #938C4A  brown-amber
 
-== 2. VOMIT: three meals in, three colours out (Adri, engine-driven) ==
- beetroot meal (beet-red + betacyanin): 3 expulsions
-    event 0 (710 mL)                             #AA5654  vomitus — mixed solids in fluid  [bile 0.12]
-      drivers: meal colour (beet-red) at solid fraction 0.45
-    event 1 (128 mL)                             #7D6B31  vomitus — mixed solids in fluid  [bile 0.7]
-      drivers: meal colour (beet-red) at solid fraction 0.45; bile fraction 0.7 (biliverdin green)
-    event 2 (42 mL)                              #6E7225  vomitus — mixed solids in fluid  [bile 0.9]
-      drivers: meal colour (beet-red) at solid fraction 0.45; bile fraction 0.9 (biliverdin green)
- blue velvet cake meal (dye): 3 expulsions
-    event 0 (710 mL)                             #627CA3  vomitus — mixed solids in fluid  [bile 0.12]
-      drivers: meal colour (blue-dye) at solid fraction 0.45
-    event 1 (128 mL)                             #65774C  vomitus — mixed solids in fluid  [bile 0.7]
-      drivers: meal colour (blue-dye) at solid fraction 0.45; bile fraction 0.7 (biliverdin green)
-    event 2 (42 mL)                              #66762E  vomitus — mixed solids in fluid  [bile 0.9]
-      drivers: meal colour (blue-dye) at solid fraction 0.45; bile fraction 0.9 (biliverdin green)
- spinach meal (spinach-green): 3 expulsions
-    event 0 (710 mL)                             #70884D  vomitus — mixed solids in fluid  [bile 0.12]
-      drivers: meal colour (spinach-green) at solid fraction 0.45
-    event 1 (128 mL)                             #6A7C2F  vomitus — mixed solids in fluid  [bile 0.7]
-      drivers: meal colour (spinach-green) at solid fraction 0.45; bile fraction 0.7 (biliverdin green)
-    event 2 (42 mL)                              #677724  vomitus — mixed solids in fluid  [bile 0.9]
-      drivers: meal colour (spinach-green) at solid fraction 0.45; bile fraction 0.9 (biliverdin green)
+== 2. VOMIT: three dyed meals, expulsion series (Adri, materials layer) ==
+ beetroot meal (beet-red):
+    event 0 (solids 0.5)                         #A95151  vomitus — mixed solids in fluid  [bile 0.12]
+      mechanism: meal colour (beet-red) at solid fraction 0.5
+    event 1 (solids 0.25)                        #7F7134  vomitus — mixed solids in fluid  [bile 0.7]
+      mechanism: meal colour (beet-red) at solid fraction 0.25; bile fraction 0.7 (biliverdin green)
+    event 2 (solids 0.08)                        #6F7627  vomitus — watery fluid  [bile 0.9]
+      mechanism: meal colour (beet-red) at solid fraction 0.08; bile fraction 0.9 (biliverdin green)
+ blue velvet cake meal (dye):
+    event 0 (solids 0.5)                         #5D79A5  vomitus — mixed solids in fluid  [bile 0.12]
+      mechanism: meal colour (blue-dye) at solid fraction 0.5
+    event 1 (solids 0.25)                        #6B7C4A  vomitus — mixed solids in fluid  [bile 0.7]
+      mechanism: meal colour (blue-dye) at solid fraction 0.25; bile fraction 0.7 (biliverdin green)
+    event 2 (solids 0.08)                        #6A782D  vomitus — watery fluid  [bile 0.9]
+      mechanism: meal colour (blue-dye) at solid fraction 0.08; bile fraction 0.9 (biliverdin green)
+ spinach meal (spinach-green):
+    event 0 (solids 0.5)                         #6C864A  vomitus — mixed solids in fluid  [bile 0.12]
+      mechanism: meal colour (spinach-green) at solid fraction 0.5
+    event 1 (solids 0.25)                        #6F7F32  vomitus — mixed solids in fluid  [bile 0.7]
+      mechanism: meal colour (spinach-green) at solid fraction 0.25; bile fraction 0.7 (biliverdin green)
+    event 2 (solids 0.08)                        #6B7927  vomitus — watery fluid  [bile 0.9]
+      mechanism: meal colour (spinach-green) at solid fraction 0.08; bile fraction 0.9 (biliverdin green)
   read: event 0 carries the meal colour; later events drain to biliverdin green as the bile fraction takes over.
 
-== 3. BEETURIA GATE: identical beet meal, Adri vs Megami (as-shipped profiles) ==
+== 3. BEETURIA GATE: identical beet intake, Adri vs Megami (as-shipped profiles) ==
  Adri: beeturiaSusceptible=false (DESIGN seed from population 10–14% beeturia prevalence (profile field absent))
-    urine @ +3 h                                 #E4C48A  amber
-      drivers: urochrome concentration — Armstrong level ~6; menstrual contamination tinge (documented urinalysis confounder)
+    urine @ +3 h                                 #E8CE8B  amber — watery; turbidity 0.05, foam white, transient
+      mechanism: urochrome concentration — Armstrong level ~6
     stool @ +3 h                                 #981C38  bristol-2 stool — sausage-shaped but lumpy
-      drivers: stercobilin from bilirubin reduction (transit 48 h); pigment: betacyanin @1
+      mechanism: stercobilin from bilirubin reduction (transit 48 h); pigment: betacyanin @1 | water fraction: DERIVED from Bristol form ↔ water/transit relation (Lewis & Heaton 1997)
  Megami: beeturiaSusceptible=true (DESIGN seed from population 10–14% beeturia prevalence (profile field absent))
-    urine @ +3 h                                 #D35967  betacyanin-tinted yellow
-      drivers: urochrome concentration — Armstrong level ~4; pigment: betacyanin @1; menstrual contamination tinge (documented urinalysis confounder)
+    urine @ +3 h                                 #D54E63  betacyanin-tinted yellow — watery; turbidity 0.05, foam white, transient
+      mechanism: urochrome concentration — Armstrong level ~4; pigment: betacyanin @1
     stool @ +3 h                                 #991F38  bristol-4 stool — smooth soft sausage
-      drivers: stercobilin from bilirubin reduction (transit 29 h); pigment: betacyanin @1
+      mechanism: stercobilin from bilirubin reduction (transit 29 h); pigment: betacyanin @1 | water fraction: DERIVED from Bristol form ↔ water/transit relation (Lewis & Heaton 1997)
   read: the urine gate is HERS (population 10–14%); the stool tint is NOT gated — both women show it.
 
 == 4. SURFACE: discharge by phase / semen variants / sebum / sweat ==
@@ -76,10 +76,16 @@
   sweat: chromhidrosis oxidation 1               #1C2733  chromhidrotic sweat
       drivers: apocrine chromhidrosis: oxidised lipofuscin at oxidation 1 (StatPearls NBK554395) — profile-gated, case-report rare
 
-== 5. ENGINE: chromhidrosis fires only when HER profile carries the class ==
-  sweat_onset appearance (gated profile)         #5F7A3A  chromhidrotic sweat
-      drivers: apocrine chromhidrosis: oxidised lipofuscin at oxidation 0.5 (StatPearls NBK554395) — profile-gated, case-report rare
-  sweat_onset appearance (Megami as-shipped)     #F2F5F4  colourless
-      drivers: eccrine/apocrine sweat is colourless; odour develops only via skin bacteria on apocrine secretion (INV §4)
+== 5. DIVERGENCE: Adri vs Megami, identical inputs, different materials ==
+  Adri stool                                     #684026  bristol-2 stool — sausage-shaped but lumpy  [Bristol 2, transit 47.5 h]
+      mechanism: stercobilin from bilirubin reduction (transit 48 h) | water fraction: DERIVED from Bristol form ↔ water/transit relation (Lewis & Heaton 1997)
+  Adri urine                                     #E8CE8B  amber — watery; turbidity 0.05, foam white, transient  [Armstrong 6]
+      mechanism: urochrome concentration — Armstrong level ~6
+  Adri sebum                                     sheen=0.2  pale-yellow lipid film
+  Megami stool                                   #6F4F28  bristol-4 stool — smooth soft sausage  [Bristol 4, transit 29 h]
+      mechanism: stercobilin from bilirubin reduction (transit 29 h) | water fraction: DERIVED from Bristol form ↔ water/transit relation (Lewis & Heaton 1997)
+  Megami urine                                   #FEE852  yellow — watery; turbidity 0.05, foam white, transient  [Armstrong 4]
+      mechanism: urochrome concentration — Armstrong level ~4
+  Megami sebum                                   sheen=0.5  pale-yellow lipid film
 
-swatches written: sweep-fluid-appearance-swatches.html (28 colours)
+swatches written: sweep-fluid-appearance-swatches.html (29 colours)

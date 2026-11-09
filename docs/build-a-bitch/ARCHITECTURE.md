@@ -61,6 +61,33 @@ from shipped base data; recipes are what Western Heart saves/loads.
 (−3…+3) are the canonical fit output; semantic sliders are a *view* over
 them via region masks / MPFB2-target mapping (Phase-2 mapping task).
 
+## Foundation rule — real measurements, every inch (owner 2026-11-08 ~20:51 CST)
+
+Owner's words: "real measurements and data of everything, every inch
+of their bodies."
+
+This system is MEASUREMENT-DRIVEN, never eyeball-driven:
+
+1. **A measurement sheet per person**, stored in the repo as data
+   (`body-measurements/v1`, the body sibling of the face-params/v1
+   sidecar — see MEASUREMENTS-SCHEMA.md): stature, leg segments
+   (thigh / shin / inseam), torso, bust / waist / hip widths AND
+   circumferences, shoulder width, arm segments, neck, head and face
+   dimensions. Every number carries its **method** and **confidence**
+   (measured / derived / claim-based).
+2. **Builds are driven FROM the sheet.** The parametric build reads
+   the data table; it does not start from a slider guess.
+3. **Comparison rules compute from sheets.** The MAX rule
+   (principles #3) and every other cross-character rule compare the
+   two measurement sheets — never an eyeballed estimate.
+4. **Unmeasured stays unmeasured.** A dimension the evidence cannot
+   support is logged in the sheet's `unmeasured` list with the reason
+   — never invented, never silently filled.
+
+First sheet: `proving-case/angel-fernandez-measurements-v1.json`,
+seeded from the held study's measured ratios (docs/work-archive/
+angel-fernandez-work/STUDY.md §4) with its limits carried over.
+
 ## 3. Fitting pipeline (photo/video → face)
 
 1. MediaPipe Face Landmarker per frame (478 pts + 52 blendshapes + matrix).

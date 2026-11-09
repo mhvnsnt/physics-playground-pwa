@@ -15,7 +15,7 @@ VISUAL GAP: cupping-dose skin-response photo series at the research doses (−30
 
 GAP UPDATE on the two gaps above: the CT gap is now PARTIALLY FILLED (a published OA CT of bowel distension, below — not the anchor study's own frames) and the cupping gap is now PARTIALLY FILLED (human post-cupping mark photos at clinical dosing, below).
 
-**LICENCE WITHHOLD (binding):** three figures in the table below are logged for reference but are **NOT annexed** — `def_cupping_minus20kPa.jpg` and `def_cupping_minus30kPa_rupture.jpg` (CC BY-NC 4.0) and `def_cupping_marks_human_stimuli.jpg` (CC BY-NC 3.0). The annex bar is BY / BY-SA / PD / CC0 only; NC terms are incompatible with a repo feeding commercial game builds. Their design content is summarised in their rows; the files are not in the repo. The controlled dose–response they document (rupture threshold between −20 and −30 kPa; leak evolving over 24 h) remains valid research input to the tissue-response model — it is the *images* that are withheld, not the findings.
+**ANNEXED (2026-11-09, owner LICENCE-NOT-A-GATE law):** the three figures below were previously withheld under the annex licence bar — `def_cupping_minus20kPa.jpg` and `def_cupping_minus30kPa_rupture.jpg` (CC BY-NC 4.0) and `def_cupping_marks_human_stimuli.jpg` (CC BY-NC 3.0). That bar is lifted: licence status is logged honestly in each row and never gates wiring. **All three files are now in the repo** (this folder). The controlled dose–response they document (rupture threshold between −20 and −30 kPa; leak evolving over 24 h) remains research input to the tissue-response model — now with the images annexed beside the findings.
 
 | File | Source | Licence | What it shows | Design read / system grounded |
 |---|---|---|---|---|

@@ -94,6 +94,15 @@ same case (height/legs/build shaping) is specified by the owner's
 body-parameter schema (Anny phenotypes + MPFB2 targets) must be able to
 express it as a recipe.
 
+**Target (owner-confirmed 2026-11-08 ~20:51 CST):** "she should look
+and remind us of angel exactly but with only the exceptions made."
+Exact Angel likeness + manner is the goal across face, body and the
+expression set (§6). The ONLY exceptions: (1) skin — Megami's own base
+tones win, the reference-ward shift is a light touch, natural
+variation preserved (principles #1–2); (2) bust/hips/ass — the MAX
+rule (principle #3). Every candidate this system produces for the
+proving case is judged and reported against exactly that standard.
+
 ## 5. Phase-2 checklist for the wiring lane
 
 1. Verify WH's existing GNM pull (PR #125) against `google/gnm-v3`

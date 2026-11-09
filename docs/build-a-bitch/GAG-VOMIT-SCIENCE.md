@@ -470,9 +470,27 @@ values awaiting a nicer label:
    §5's 2–3 m/s is a labelled derivation from the single 1.2 m
    range case, not a measurement.
 2. **External throat-bulge magnitude** during any pharyngeal
-   distension — no imaging or surface-measurement study exists.
-   §6's decomposition is anatomy-bounded inference; **no
-   peer-reviewed quantification of the porn bulge exists**.
+   distension — **GAP BOUNDED (derived), 2026-11-09** (full hunt:
+   `THROAT-GAP-HUNT.md`). Still no study measures the external
+   surface directly; the quantity is now bounded by derivation
+   from measured inputs, not left unbounded. Empirical anchor:
+   an i-gel device filling the hypopharynx shifts
+   skin-to-cricoid depth by only **1.5 mm** (Br J Anaesth 2019)
+   (VERIFIED). Derived bounds: whole-neck mean radial
+   displacement ≈**1.5–2.6 mm** for a 30–40 mm distending
+   object; cricoid level ≈**0–2 mm** (rigid complete ring);
+   thyrohyoid window (the only cartilage-free anterior level)
+   likely **1–5 mm**, absolute derived ceiling ≈**10 mm** only
+   under stacked worst-case assumptions the anchor contradicts.
+   **No route supports cm-scale external displacement.** The
+   visible prominence in content is hyolaryngeal TRANSLATION,
+   not radial expansion: hyoid anterior excursion **7.6–18 mm**
+   plus laryngeal elevation ~**20–27 mm** during swallowing
+   (VERIFIED ranges) move the whole complex and change the
+   silhouette without the surface swelling. §6's decomposition
+   and §11's REALISTIC set stand as written; the staged 2–5 cm
+   protrusion remains CONVENTION, now measured against a
+   bounded realistic set.
 3. **Gag pressure/force threshold** — only depth-based thresholds
    exist (Park 2020). No mmHg/gram-force trigger value exists to
    simulate against.

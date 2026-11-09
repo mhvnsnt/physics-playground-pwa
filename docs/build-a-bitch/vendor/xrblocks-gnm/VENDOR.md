@@ -19,10 +19,16 @@
   step (ARCHITECTURE §5 item 4). No XR Blocks SDK / three.js
   dependency in the vendored set (scene/UI files were NOT vendored).
 - **Parse check:** all 7 modules pass `node --check` as ESM.
-- **Status: VENDORED, NOT YET WIRED.** Wiring still needs:
-  1. the GNMW web container (`gnm_head_web.bin` + UV sidecar +
-     sampler bin) generated from our verified `gnm_head.npz`
-     (Apache-2.0, sha256-gated — see GNM-VERIFICATION-2026-11-08.md);
-  2. MediaPipe Tasks Vision self-hosted (.task + WASM);
-  3. the proving-case fit run + matched-camera gate (ARCHITECTURE §5 item 7).
-  Nothing in the app loads these files yet; no behaviour changes.
+- **Status: WIRED (2026-11-09).** The wiring steps landed:
+  1. the GNMW web container (`gnm_head_web.bin` + UV sidecar) is generated
+     from our verified `gnm_head.npz` by `tools/gnm/export_gnm_web.py`
+     (sha256-gated; container not committed — see `tools/gnm/README.md`).
+     The sampler bin is NOT generated: its CVAE decoder weights are not in
+     the gnm-v3 release we hold, and the fitter does not use the sampler;
+  2. MediaPipe Tasks Vision self-hosted (.task + WASM) — PR #72;
+  3. the proving-case fit run + matched-camera gate (ARCHITECTURE §5
+     item 7) — `tools/gnm/fit_from_landmarks.mjs`,
+     `tools/gnm/matched_camera_gate.py`, results in
+     `proving-case/gnm-fit/` (front gate PASS 2.17%, 3/4 gate FAIL
+     4.04% — see GATE-REPORT.md; the report is deliberately unedited).
+  The fit core in this folder remains byte-identical to upstream.

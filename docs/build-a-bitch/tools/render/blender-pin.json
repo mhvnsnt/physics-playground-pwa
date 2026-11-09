@@ -1,0 +1,29 @@
+{
+  "name": "blender",
+  "version": "4.0.2",
+  "platform": "linux-x64",
+  "url": "https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz",
+  "archive_bytes": 277588768,
+  "sha256": "5583a5588736da8858c522ef17fff5d73be59c47a6fe91ad29c6f3263e22086a",
+  "md5": "9194f13836e9c43db8da86d935297df5",
+  "pinned_on": "2026-11-09",
+  "pin_source": "Downloaded from the official download.blender.org URL above on 2026-11-09; byte count matched the server's Content-Length exactly, and the MD5 computed from the download matches the value Blender itself publishes for this file in https://download.blender.org/release/Blender4.0/blender-4.0.2.md5 (9194f13836e9c43db8da86d935297df5). The SHA-256 in this file was computed from that same verified download. bootstrap.sh refuses any archive whose SHA-256 differs.",
+  "notes": "Blender is GPL software, redistributable under the GPLv3. The binary itself is NOT committed to this repo (industry pattern: pin + hash + fetch script). A second copy also exists in the owner's tools archive (GitHub release tools-archive-2026-10-31 on mhvnsnt/western-heart) if download.blender.org is ever unreachable.",
+  "egl_support": {
+    "why": "Blender 4.0's EEVEE needs libEGL.so.1 even headless. The owner's VM has Mesa GLX/DRI but no EGL packages and a broken apt, so bootstrap fetches the two Ubuntu 24.04 packages that match the installed Mesa (25.2.8) and extracts them into vendor/egl/ \u2014 no system install, nothing outside the stack is touched.",
+    "packages": [
+      {
+        "name": "libegl1",
+        "file": "libegl1_1.7.0-1build1_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/main/libg/libglvnd/libegl1_1.7.0-1build1_amd64.deb",
+        "sha256": "e549f7776216f7bd3b1c216729fb40a97a562e2eb7c563cde632b4931f9a4e57"
+      },
+      {
+        "name": "libegl-mesa0",
+        "file": "libegl-mesa0_25.2.8-0ubuntu0.24.04.4_amd64.deb",
+        "url": "http://archive.ubuntu.com/ubuntu/pool/main/m/mesa/libegl-mesa0_25.2.8-0ubuntu0.24.04.4_amd64.deb",
+        "sha256": "2b8363cb29868603c827cb569a19373a45bebb29bdca5cd34de42dce2f3c9419"
+      }
+    ]
+  }
+}

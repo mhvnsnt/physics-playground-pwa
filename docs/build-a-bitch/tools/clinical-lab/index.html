@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical Lab — Anorectal Physiology Instrument (Build-A-Bitch)</title>
+<style>
+  :root{
+    --bg:#101216; --panel:#171a20; --panel2:#1d212a; --ink:#e8eaf0; --dim:#9aa3b2;
+    --line:#2a2f3a; --accent:#ffb454; --accent2:#6fd3e7; --good:#8be08b; --warn:#ff8f8f;
+    --measured:#8be08b; --derived:#6fd3e7; --convention:#ffb454;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.45}
+  header{padding:14px 16px;border-bottom:1px solid var(--line)}
+  header h1{font-size:17px;margin:0 0 4px}
+  header p{margin:0;color:var(--dim);max-width:1000px}
+  main{padding:14px 16px;max-width:1180px;margin:0 auto}
+  .switcher{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+  .switcher button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+    padding:10px 18px;font:inherit;font-size:15px;border-radius:6px;cursor:pointer;min-height:44px}
+  .switcher button.active{border-color:var(--accent);color:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  section h2{font-size:15px;margin:0 0 2px;color:var(--accent)}
+  section h3{font-size:13px;margin:10px 0 4px;color:var(--accent2)}
+  section p.sub{margin:0 0 8px;color:var(--dim);font-size:12.5px}
+  canvas{width:100%;height:auto;display:block;background:#0c0e11;border:1px solid var(--line);border-radius:4px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+  th{color:var(--dim);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .chip{display:inline-block;padding:0 6px;border-radius:8px;font-size:10.5px;border:1px solid}
+  .chip.m{color:var(--measured);border-color:var(--measured)}
+  .chip.d{color:var(--derived);border-color:var(--derived)}
+  .chip.c{color:var(--convention);border-color:var(--convention)}
+  .verdict{border:1px solid var(--good);color:var(--good);border-radius:6px;padding:8px 10px;margin-top:8px}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+  .row>div{flex:1 1 260px}
+  svg text{font-family:inherit}
+  footer{padding:12px 16px;border-bottom:none;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;max-width:1180px;margin:0 auto}
+  .tl{display:flex;gap:0;margin-top:6px}
+  .tl div{flex:1;border-left:2px solid var(--accent2);padding:2px 8px;color:var(--dim);font-size:12px}
+  .tl b{color:var(--ink);display:block;font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Clinical Lab — Anorectal Physiology Instrument</h1>
+  <p>Schematic measurement instrument for the Build-A-Bitch biology systems. It runs the
+  <b>same pressure model and the same measured constants as the landed engine</b>
+  (<i>organ-reactivity.mjs</i>: compliance 11.5 mL/mmHg, RAIR threshold 20 mL, RAIR relaxation
+  ~95% of the IAS component, IAS ≈ 85% of resting tone, RAIR duration 22–26 s), driven by each
+  character's landed biology profile. Presentation standard: schematic + traces only —
+  no body display. Every number carries a provenance label.</p>
+</header>
+<main>
+  <div class="switcher" role="tablist" aria-label="Profile">
+    <button id="btn-adri" class="active" onclick="setProfile('adri')">ADRI — her profile</button>
+    <button id="btn-megami" onclick="setProfile('megami')">MEGAMI — her profile</button>
+  </div>
+
+  <section class="wide" style="margin-bottom:14px">
+    <h2 id="prof-title">Profile values driving this instrument</h2>
+    <p class="sub">Source: <span id="prof-src"></span> (landed on main, PR #87 rollout; seeds PR #79).
+    Population anchors: Chaliha 2007 n=286 — resting mean 59 mmHg, 95% range 29–90 (conventional manometry).</p>
+    <table id="prof-table"></table>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2>A · Balloon distension — pressure vs volume</h2>
+      <p class="sub">Intrarectal pressure model (engine form): P(V) = resting + V / compliance,
+      with a stiffening tail above 60% of her max-tolerated volume <span class="chip d">DERIVED tail shape</span>.
+      Curve slope = 1/compliance = 1/11.5 mmHg per mL (Rao, <span class="chip m">MEASURED</span> ±4.6).
+      Shaded bands are the measured population sensation ranges; ticks are her nominal markers
+      <span class="chip c">CONVENTION picks inside the measured bands</span>.</p>
+      <div class="row">
+        <div style="flex:0 1 190px">
+          <svg width="170" height="230" viewBox="0 0 170 230" aria-label="Schematic cross-section">
+            <rect x="62" y="14" width="46" height="86" rx="20" fill="#232833" stroke="#6fd3e7"/>
+            <ellipse id="svg-balloon" cx="85" cy="128" rx="30" ry="34" fill="#ffb454" opacity="0.75"/>
+            <rect x="70" y="160" width="30" height="40" fill="#232833" stroke="#6fd3e7"/>
+            <rect x="78" y="200" width="14" height="22" fill="#171a20" stroke="#9aa3b2"/>
+            <text x="112" y="60" fill="#9aa3b2" font-size="9">rectum</text>
+            <text x="120" y="128" fill="#ffb454" font-size="9">balloon</text>
+            <text x="112" y="182" fill="#9aa3b2" font-size="9">anal canal</text>
+            <text x="112" y="212" fill="#9aa3b2" font-size="9">IAS / EAS</text>
+            <text x="8" y="228" fill="#9aa3b2" font-size="8.5">schematic — not to scale</text>
+          </svg>
+        </div>
+        <div><canvas id="cv-dist" width="640" height="400"></canvas></div>
+      </div>
+      <h3>Recovery timeline (after deflation from max tolerated)</h3>
+      <div class="tl">
+        <div><b>t = 0</b>deflation; pressure falls along the same compliance curve <span class="chip d">DERIVED</span></div>
+        <div><b>~30 s</b>pressure back at resting tone (model) <span class="chip d">DERIVED</span></div>
+        <div><b>1–2 min</b>urge sensation fades if the stimulus is removed — the rectal urge-fade window <span class="chip m">MEASURED</span></div>
+        <div><b>after RAIR</b>sphincter tone fully recovered; no lasting change to baseline — the engine carries no permanent-loosening accumulator <span class="chip m">MEASURED rule</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>B · RAIR — anal pressure trace during inflation</h2>
+      <p class="sub">Balloon inflates at 2 mL/s. When volume crosses <b>20 mL</b> <span class="chip m">MEASURED</span>,
+      the rectoanal inhibitory reflex fires: the internal sphincter (~85% of resting tone
+      <span class="chip m">MEASURED</span>) relaxes by ~95% <span class="chip m">MEASURED</span> for
+      22–26 s <span class="chip m">MEASURED</span>, then tone returns. This is the engine's
+      <i>rair-start / rair-end</i> event pair, drawn.</p>
+      <canvas id="cv-rair" width="640" height="400"></canvas>
+      <table id="rair-table" style="margin-top:8px"></table>
+    </section>
+
+    <section class="wide">
+      <h2>C · Balloon expulsion test (BET) — coordination</h2>
+      <p class="sub">Standard clinical anorectal exam: a 50 mL balloon is expelled by coordinated
+      rectal push + sphincter relaxation. Normal pattern: expulsion within ~60 s
+      <span class="chip c">CONVENTION — clinical criterion</span> (failure beyond 1–3 min suggests
+      dyssynergia). Her traces below are modelled from her profile: push amplitude
+      <span class="chip c">CONVENTION display value</span>, relaxation depth from her resting tone,
+      expulsion time <span class="chip d">DERIVED from her tone ordering</span>. The dashed grey
+      trace is the dyssynergic reference pattern (paradoxical contraction) for contrast.</p>
+      <canvas id="cv-bet" width="1180" height="380"></canvas>
+      <div class="verdict" id="bet-verdict"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  Sources: profile JSONs on main (<i>docs/build-a-bitch/biology-profiles/</i>); engine constants from
+  <i>docs/build-a-bitch/biology-runtime/organ-reactivity.mjs</i> (Rao compliance; RAIR series);
+  sensation bands + practice values from <i>docs/build-a-bitch/PRACTICE-STUDY.md</i> and
+  <i>docs/build-a-bitch/ORGAN-REACTIVITY-SCIENCE.md</i>. Instrument README:
+  <i>docs/build-a-bitch/tools/clinical-lab/README.md</i>.
+</footer>
+
+<script>
+"use strict";
+/* ---- Measured constants — mirrored from organ-reactivity.mjs RECTAL_CONSTANTS ---- */
+var RECTAL = {
+  rairThresholdMl: 20,          // MEASURED
+  rairRelaxationFraction: 0.95, // MEASURED (~95% of IAS component)
+  rairDurationS: [22, 26],      // MEASURED
+  iasShareOfResting: 0.85,      // MEASURED (IAS carries ~85% of resting tone)
+  complianceMlPerMmHg: 11.5,    // MEASURED (Rao) ± 4.6
+  complianceSd: 4.6
+};
+/* Sensation bands, population (MEASURED ranges) */
+var BANDS = { first: [12, 60], urge: [35, 170], maxtol: [100, 320] };
+
+/* ---- Landed profile values (docs/build-a-bitch/biology-profiles/, main) ---- */
+var PROFILES = {
+  adri: {
+    label: "Adri", src: "docs/build-a-bitch/biology-profiles/adri-biology-profile-v1.json",
+    analRestingMmHg: 48, analClass: "low", analPercentile: 25,
+    bladderMl: 320, urgeFraction: 0.35, bowelPerWeek: 4, bristol: 2,
+    transit: "slow", transitH: "10–73 h range, slow draw (75th pct)",
+    /* nominal sensation markers: CONVENTION picks inside the MEASURED bands,
+       placed early for her low-tone / slow-transit / IBS-leaning draws */
+    firstMl: 20, urgeMl: 60, maxtolMl: 180,
+    expulsionS: 24  // DERIVED from resting-tone ordering (48 < 66 → faster)
+  },
+  megami: {
+    label: "Megami", src: "docs/build-a-bitch/biology-profiles/megami-biology-profile-v1.json",
+    analRestingMmHg: 66, analClass: "typical", analPercentile: 65,
+    bladderMl: 420, urgeFraction: 0.40, bowelPerWeek: 8, bristol: 4,
+    transit: "typical", transitH: "10–73 h range, median draw (50th pct)",
+    firstMl: 30, urgeMl: 100, maxtolMl: 260,
+    expulsionS: 41  // DERIVED from resting-tone ordering
+  }
+};
+var current = "adri";
+
+/* Pressure model — same form as organ-reactivity.mjs:
+   resting + volume/compliance, stiffening tail near capacity (tail shape DERIVED). */
+function pressureAt(p, v) {
+  var base = p.analRestingMmHg + v / RECTAL.complianceMlPerMmHg;
+  var knee = 0.6 * p.maxtolMl;
+  if (v > knee) {
+    var f = (v - knee) / (0.4 * p.maxtolMl);
+    base += 18 * f * f;
+  }
+  return base;
+}
+function rairDipDepth(p) { return RECTAL.rairRelaxationFraction * RECTAL.iasShareOfResting * p.analRestingMmHg; }
+/* Anal pressure during inflation at 2 mL/s, with the RAIR window applied. */
+function analTraceAt(p, t) {
+  var v = Math.min(2 * t, 160);
+  var base = p.analRestingMmHg + v / RECTAL.complianceMlPerMmHg;
+  var tFire = RECTAL.rairThresholdMl / 2; // t when V crosses 20 mL
+  var dur = (RECTAL.rairDurationS[0] + RECTAL.rairDurationS[1]) / 2;
+  if (t >= tFire && t <= tFire + dur) {
+    var x = (t - tFire) / dur;                    // 0..1 across the window
+    var win = Math.sin(Math.PI * Math.min(1, x * 1.15)); // fast drop, slower recovery
+    base -= rairDipDepth(p) * Math.max(0, win);
+  }
+  return base;
+}
+/* BET traces */
+function betPushAt(t) { // rectal push pressure above resting, mmHg — CONVENTION display amplitude
+  if (t < 4) return 0;
+  var cyc = Math.min(1, (t - 4) / 6);
+  return 52 * cyc * (0.85 + 0.15 * Math.sin(t * 0.9));
+}
+function betRelaxAt(p, t) { // anal relaxation 0..1 (1 = fully relaxed)
+  var target = 0.92;
+  var k = p.expulsionS / 3.2; // time constant scaled so expulsion lands at her time
+  return target * (1 - Math.exp(-Math.max(0, t - 3) / k));
+}
+
+/* ---------- drawing helpers ---------- */
+function axes(cv, x0, x1, y0, y1, xlabel, ylabel) {
+  var c = cv.getContext("2d"), W = cv.width, H = cv.height;
+  var L = 56, R = 14, T = 14, B = 40;
+  c.clearRect(0, 0, W, H);
+  c.strokeStyle = "#2a2f3a"; c.fillStyle = "#9aa3b2"; c.lineWidth = 1;
+  c.strokeRect(L, T, W - L - R, H - T - B);
+  c.font = "11px ui-monospace,monospace";
+  for (var i = 0; i <= 4; i++) {
+    var gx = L + (W - L - R) * i / 4, gy = T + (H - T - B) * i / 4;
+    c.fillText((x0 + (x1 - x0) * i / 4).toFixed(0), gx - 8, H - B + 16);
+    c.fillText((y1 - (y1 - y0) * i / 4).toFixed(0), 8, gy + 4);
+    c.strokeStyle = "#1c2027"; c.beginPath(); c.moveTo(gx, T); c.lineTo(gx, H - B); c.stroke();
+    c.beginPath(); c.moveTo(L, gy); c.lineTo(W - R, gy); c.stroke(); c.strokeStyle = "#2a2f3a";
+  }
+  c.fillText(xlabel, W - R - c.measureText(xlabel).width, H - 6);
+  c.fillText(ylabel, L, T - 3 + 10);
+  return { c: c, L: L, R: R, T: T, B: B, W: W, H: H,
+    X: function (v) { return L + (W - L - R) * (v - x0) / (x1 - x0); },
+    Y: function (v) { return T + (H - T - B) * (1 - (v - y0) / (y1 - y0)); } };
+}
+function trace(g, fn, n, color, width) {
+  var c = g.c; c.strokeStyle = color; c.lineWidth = width || 2; c.beginPath();
+  for (var i = 0; i <= n; i++) {
+    var x = fn.x(i / n), y = fn.y(i / n);
+    if (i === 0) c.moveTo(g.X(x), g.Y(y)); else c.lineTo(g.X(x), g.Y(y));
+  }
+  c.stroke();
+}
+
+/* ---------- panels ---------- */
+function drawDist(p) {
+  var cv = document.getElementById("cv-dist");
+  var xmax = 340, ymax = 160;
+  var g = axes(cv, 0, xmax, 0, ymax, "balloon volume (mL)", "mmHg");
+  var c = g.c;
+  // measured bands
+  var bands = [[BANDS.first, "#20351f", "first sensation 12–60"], [BANDS.urge, "#33301c", "urge 35–170"], [BANDS.maxtol, "#352020", "max tolerated 100–320"]];
+  bands.forEach(function (b, i) {
+    c.fillStyle = b[1]; c.fillRect(g.X(b[0][0]), g.T, g.X(b[0][1]) - g.X(b[0][0]), g.H - g.T - g.B);
+    c.fillStyle = "#c8cdd8"; c.fillText(b[2], g.X(b[0][0]) + 4, g.T + 13 + i * 15);
+  });
+  // her curve to her max tolerated
+  trace(g, { x: function (f) { return f * p.maxtolMl; }, y: function (f) { return pressureAt(p, f * p.maxtolMl); } }, 90, "#ffb454", 2.5);
+  // her nominal markers (labels staggered to avoid collisions)
+  [["first", p.firstMl, 8], ["urge", p.urgeMl, 24], ["max tol", p.maxtolMl, 8]].forEach(function (m) {
+    c.strokeStyle = "#6fd3e7"; c.setLineDash([4, 4]); c.beginPath();
+    c.moveTo(g.X(m[1]), g.T); c.lineTo(g.X(m[1]), g.H - g.B); c.stroke(); c.setLineDash([]);
+    c.fillStyle = "#6fd3e7"; c.fillText(m[0] + " " + m[1], g.X(m[1]) + 3, g.H - g.B - m[2]);
+    c.fillStyle = "#ffb454"; c.beginPath(); c.arc(g.X(m[1]), g.Y(pressureAt(p, m[1])), 3.5, 0, 7); c.fill();
+  });
+  document.getElementById("svg-balloon").setAttribute("rx", String(18 + p.maxtolMl / 14));
+  document.getElementById("svg-balloon").setAttribute("ry", String(22 + p.maxtolMl / 12));
+}
+function drawRair(p) {
+  var cv = document.getElementById("cv-rair");
+  var g = axes(cv, 0, 90, 0, 110, "time (s) — inflation 2 mL/s", "anal pressure (mmHg)");
+  var c = g.c;
+  // resting line
+  c.strokeStyle = "#9aa3b2"; c.setLineDash([5, 5]); c.beginPath();
+  c.moveTo(g.X(0), g.Y(p.analRestingMmHg)); c.lineTo(g.X(90), g.Y(p.analRestingMmHg)); c.stroke(); c.setLineDash([]);
+  c.fillStyle = "#9aa3b2"; c.fillText("her resting " + p.analRestingMmHg + " mmHg", g.X(55), g.Y(p.analRestingMmHg) - 5);
+  trace(g, { x: function (f) { return f * 90; }, y: function (f) { return analTraceAt(p, f * 90); } }, 220, "#6fd3e7", 2.5);
+  // annotate fire point + dip
+  var tF = RECTAL.rairThresholdMl / 2, dur = 24;
+  c.fillStyle = "#ffb454";
+  c.fillText("RAIR fires @ V=20 mL (t=" + tF + "s)", g.X(tF) + 4, g.Y(p.analRestingMmHg) + 16);
+  c.fillText("dip −" + rairDipDepth(p).toFixed(1) + " mmHg, " + RECTAL.rairDurationS[0] + "–" + RECTAL.rairDurationS[1] + " s", g.X(tF + dur / 2) - 30, g.Y(analTraceAt(p, tF + 6)) + 22);
+  var rows = [
+    ["IAS resting component", (RECTAL.iasShareOfResting * p.analRestingMmHg).toFixed(1) + " mmHg", "DERIVED (0.85 × her resting; share MEASURED)"],
+    ["RAIR dip depth", rairDipDepth(p).toFixed(1) + " mmHg", "DERIVED (0.95 × IAS component)"],
+    ["Pressure at 100 mL (panel A)", pressureAt(p, 100).toFixed(1) + " mmHg", "DERIVED (resting + 100/11.5)"],
+    ["Dip floor (mid-window)", analTraceAt(p, tF + 6).toFixed(1) + " mmHg", "DERIVED (model trace)"]
+  ];
+  document.getElementById("rair-table").innerHTML =
+    "<tr><th>check value</th><th style='text-align:right'>value</th><th>label</th></tr>" +
+    rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td class='num'>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("");
+}
+function drawBet(p) {
+  var cv = document.getElementById("cv-bet");
+  var g = axes(cv, 0, 70, 0, 100, "time (s)", "push (mmHg, orange) · relaxation (%, cyan)");
+  var c = g.c;
+  trace(g, { x: function (f) { return f * 70; }, y: function (f) { return betPushAt(f * 70); } }, 160, "#ffb454", 2.5);
+  trace(g, { x: function (f) { return f * 70; }, y: function (f) { return betRelaxAt(p, f * 70) * 100; } }, 160, "#6fd3e7", 2.5);
+  // dyssynergic reference: relaxation fails / rises paradoxically (plotted as negative-going dashed line on % scale)
+  c.strokeStyle = "#8a8f9a"; c.setLineDash([4, 5]); c.lineWidth = 1.5; c.beginPath();
+  for (var i = 0; i <= 60; i++) { var t = i; var y = 12 + 22 * (1 - Math.exp(-Math.max(0, t - 3) / 9)); if (i === 0) c.moveTo(g.X(t), g.Y(y)); else c.lineTo(g.X(t), g.Y(y)); }
+  c.stroke(); c.setLineDash([]);
+  c.fillStyle = "#8a8f9a"; c.fillText("dyssynergic reference: sphincter fails to relax (rises instead)", g.X(26), g.Y(38));
+  // expulsion marker
+  c.strokeStyle = "#8be08b"; c.lineWidth = 2; c.beginPath();
+  c.moveTo(g.X(p.expulsionS), g.T); c.lineTo(g.X(p.expulsionS), g.H - g.B); c.stroke();
+  c.fillStyle = "#8be08b"; c.fillText("EXPULSION @ " + p.expulsionS + " s", g.X(p.expulsionS) + 5, g.T + 14);
+  // 60 s criterion line
+  c.strokeStyle = "#ff8f8f"; c.setLineDash([3, 5]); c.beginPath();
+  c.moveTo(g.X(60), g.T); c.lineTo(g.X(60), g.H - g.B); c.stroke(); c.setLineDash([]);
+  c.fillStyle = "#ff8f8f"; c.fillText("60 s criterion", g.X(60) - 62, g.H - g.B - 6);
+  document.getElementById("bet-verdict").textContent =
+    p.label + ": balloon expelled at " + p.expulsionS + " s — within the ~60 s normal criterion. " +
+    "Push/relaxation coordination is the normal pattern (relaxation deepens as push rises); no paradoxical contraction. " +
+    "Modelled from her resting tone of " + p.analRestingMmHg + " mmHg (" + p.analClass + " class).";
+}
+function drawProfile(p) {
+  document.getElementById("prof-src").textContent = p.src;
+  document.getElementById("prof-title").textContent = "Profile values driving this instrument — " + p.label;
+  var rows = [
+    ["Anal resting pressure", p.analRestingMmHg + " mmHg", p.analClass + " class, " + p.analPercentile + "th percentile", "MEASURED scale, profile = design-seed draw"],
+    ["Rectal compliance (engine constant)", RECTAL.complianceMlPerMmHg + " mL/mmHg (±" + RECTAL.complianceSd + ")", "population — Rao", "MEASURED"],
+    ["RAIR threshold / relaxation / duration", RECTAL.rairThresholdMl + " mL / 95% / " + RECTAL.rairDurationS[0] + "–" + RECTAL.rairDurationS[1] + " s", "engine constants", "MEASURED"],
+    ["Her sensation markers (first / urge / max tolerated)", p.firstMl + " / " + p.urgeMl + " / " + p.maxtolMl + " mL", "inside measured bands " + BANDS.first[0] + "–" + BANDS.first[1] + " / " + BANDS.urge[0] + "–" + BANDS.urge[1] + " / " + BANDS.maxtol[0] + "–" + BANDS.maxtol[1], "CONVENTION picks in MEASURED bands"],
+    ["BET expulsion time (modelled)", p.expulsionS + " s", "tone-ordered vs the other profile", "DERIVED"],
+    ["Bladder capacity / urge fraction (context)", p.bladderMl + " mL / " + p.urgeFraction, "her profile", "design-seed draw on MEASURED scale"],
+    ["Bowel pattern (context)", p.bowelPerWeek + "/week, Bristol " + p.bristol + ", transit " + p.transit, p.transitH, "design-seed draw on MEASURED scale"]
+  ];
+  document.getElementById("prof-table").innerHTML =
+    "<tr><th>field</th><th style='text-align:right'>value</th><th>note</th><th>label</th></tr>" +
+    rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td class='num'>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"; }).join("");
+}
+function render() {
+  var p = PROFILES[current];
+  drawProfile(p); drawDist(p); drawRair(p); drawBet(p);
+}
+function setProfile(name) {
+  current = name;
+  document.getElementById("btn-adri").classList.toggle("active", name === "adri");
+  document.getElementById("btn-megami").classList.toggle("active", name === "megami");
+  render();
+}
+render();
+/* exposed for verification */
+window.__lab = { PROFILES: PROFILES, RECTAL: RECTAL, pressureAt: pressureAt, analTraceAt: analTraceAt, rairDipDepth: rairDipDepth };
+</script>
+</body>
+</html>

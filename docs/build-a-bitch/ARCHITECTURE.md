@@ -110,3 +110,31 @@ express it as a recipe.
    (grep-verify the Physique-Lab-only name never crosses).
 7. Proof on the proving case (§4) with matched-camera gate numbers and a
    UI customization video, per pipeline law.
+
+## 6. Expression & motion signature (owner addition 2026-11-08 ~20:49 CST)
+
+Owner's words: "Learning her expressions and faces and way she talks
+and moves her mouth and face and eyes and etc is good too."
+
+Likeness is not only the neutral face. The system learns the person's
+**expression and motion signature** from video and binds it to the
+character as a reusable capability:
+
+- **What is learned:** mouth shapes through speech (talk cycle), brow
+  and eye movement patterns, characteristic expressions (smiles,
+  laughs, looks), head motion while talking.
+- **Chain (licence-clean, same as identity):** tracked video
+  (MediaPipe Face Landmarker blendshapes + head matrix per frame) →
+  the parametric expression space (GNM's 383 expression parameters) →
+  a per-character **expression/talk animation set** stored as part of
+  the character's recipe.
+- **Separation rule:** identity fitting stays expression-separated
+  (§3) — the signature is captured as expression data, never baked
+  into the neutral identity, and expression channels are preserved
+  unflattened end to end.
+- **Held starting material (proving case):** video 457 (13.6 s seated
+  talk/laugh, face-tracked 407/408 frames) plus videos 482, 476, 898
+  from the tattoo-catalogue work — all already in this repo's evidence.
+- **Proof:** the proving-case deliverable includes a talking /
+  expressing clip judged alongside the stills — the owner watches
+  videos, so motion likeness is part of the verdict, not an extra.

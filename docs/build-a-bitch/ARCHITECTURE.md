@@ -143,9 +143,21 @@ proving case is judged and reported against exactly that standard.
    (17,821 verts / 253 identity / 383 expression; 383-morph proof
    GLB exported). Optional: refresh the code snapshot (27 upstream
    commits behind, still v3.0).
-2. Verify `google/xrblocks` sample licence; then vendor the fitter.
-3. Verify HRN's LICENSE + weight provenance (only open licence question
-   with a capability payoff — the detail stage).
+2. ✅ DONE 2026-11-08 — `google/xrblocks` verified: root LICENSE is
+   Apache-2.0 and the GNM sample (`samples/avatar_lab/gnm/`) carries
+   no separate licence. The sample IS the fitter: `FaceFit.js`
+   (similarity fit via Horn's method, identity via alternating ridge
+   solve, pre-factored retargeter) driven by MediaPipe FaceLandmarker
+   (478 landmarks) into GNM — our exact chain. Its binary assets are
+   generated from the Apache-2.0 GNM weights verified in item 1.
+   Verdict: CLEARED — vendoring the fitter is the next build step.
+   Detail: FITTER-VERIFICATION-2026-11-08.md.
+3. ✅ VERIFIED 2026-11-08 — HRN verdict: NOT CLEARED. Its code is
+   Apache-2.0 (younglbw/HRN), but HRN as published sits on a base
+   model from Deep3DFaceRecon_pytorch, which is BFM-based — and BFM
+   is banned anywhere in this chain. The detail-stage payoff stays a
+   logged gap: a GNM-based detail stage would be a new build, not a
+   pull. Detail: FITTER-VERIFICATION-2026-11-08.md.
 4. Pull: GNM, ICT-FaceKit Light (MIT tier only), MPFB2 (CC0 packs only,
    per-asset licence log), Anny (native topology only), MHR, MediaPipe
    Tasks Vision (self-hosted .task/WASM), CharacterStudio (code only).

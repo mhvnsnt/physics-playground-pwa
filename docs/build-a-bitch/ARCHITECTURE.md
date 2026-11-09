@@ -1,0 +1,112 @@
+# Build-A-Bitch — Architecture for the wiring phases
+
+**Status:** Phase-1 design, handed to the "Build A Bitch" side conversation
+(2026-11-08). Components and licence verdicts: `SURVEY-2026-11-08.md`,
+`TOP-20.md`. Nothing here is wired yet — this document is the contract the
+wiring phases build against.
+
+## 1. Shape of the system
+
+Two stages, one data contract — mirroring the MetaHuman reference shape
+(fit → parametric edit → solve) with the clean stack substituted in:
+
+```
+OFFLINE BAKE (Blender / Python — never shipped)
+  GNM (Apache) ──┐
+  MPFB2 (CC0 data) ──┼─► baked head/body deltas ─► GLB morph targets
+  Anny / MHR (Apache) ┘        + params sidecar JSON
+                                        │
+RUNTIME (Physique Lab PWA + Western Heart creation suite — shared formats)
+  three.js linear morph evaluator (UMA DNA/Slot/Overlay/Recipe in TS)
+  MediaPipe Tasks Vision (on-device): photo/video → landmarks/blendshapes
+  XR-Blocks-recipe fitter: landmarks → GNM identity solve (expression-separated)
+  Sliders: every face region + body phenotype, named, JSON in/out
+```
+
+Rules that follow from the licence audit:
+- GPL/AGPL tools (Blender, MPFB2 add-on) live **offline only**. What ships
+  is CC0/Apache/MIT data and our own code.
+- The PWA never runs the Python models live: GNM/Anny/MHR are **baked**
+  to GLB morph targets + a params sidecar; the browser evaluates linear
+  blends (the same math the community GNM browser demo proves exact for
+  the linear part).
+- Photos never leave the device (MediaPipe WASM on-device).
+
+## 2. Data contract (shared by both repos)
+
+One system, two homes: Physique Lab builds/proves it; Western Heart's
+creation suite consumes the **same** formats under its own in-universe
+naming. The string "Build-A-Bitch" exists only in this repo.
+
+**face-params/v1** (measurement sidecar; IOD-normalized):
+```json
+{ "format": "face-params/v1", "units": "inter-ocular distance",
+  "source": {"kind": "video|photo", "frames_used": 0, "gate": {}},
+  "params": { "global.*": 0.0, "brows.*": 0.0, "eyes.*": 0.0,
+              "nose.*": 0.0, "lips.*": 0.0, "jaw.*": 0.0, "cheeks.*": 0.0 },
+  "mean_shape": "landmark array ref" }
+```
+Region groups: global / brows / eyes / nose / lips / jaw / cheeks —
+every group is a named slider family in the UI and a named shape-key
+family on the model. Vertical measurements are pitch-corrected from the
+landmarker transformation matrix (the v1 pilot threw verticals away;
+the system does not).
+
+**Character recipe** (UMA-pattern): `{ dna: {param: value…},
+slots: {part: assetId…}, overlays: {layer: …}, faceParams: <face-params/v1
+or GNM coefficient block> }` — a recipe fully reconstructs a character
+from shipped base data; recipes are what Western Heart saves/loads.
+
+**GNM coefficient block**: identity 253 + expression 383 raw coefficients
+(−3…+3) are the canonical fit output; semantic sliders are a *view* over
+them via region masks / MPFB2-target mapping (Phase-2 mapping task).
+
+## 3. Fitting pipeline (photo/video → face)
+
+1. MediaPipe Face Landmarker per frame (478 pts + 52 blendshapes + matrix).
+2. Frame selection by expression/pose gates — **but** identity is solved
+   expression-separated (GNM identity inversion with expression solved
+   jointly per XR Blocks recipe), so expressive talking takes are usable;
+   the neutral-frame census from the survey (1/24 on the Angel 457 take)
+   is why single-frame proportion transfer is NOT the mechanism.
+3. Differential registration against landmarker-on-GNM-reference to cancel
+   the ~11 mm z-bias; ridge-regularized identity solve over rigid
+   landmarks; then per-region refinement.
+4. Output: GNM coefficients + face-params/v1 + fitted deltas baked to the
+   target character's topology via deformation transfer (ICT ARKit set
+   supplies the expression layer on non-GNM targets).
+5. **Gate (unchanged standard):** matched-camera render vs source,
+   mean landmark error ≤3%, no landmark >6%, plus the owner's
+   at-a-glance likeness verdict. Baselines to beat: Pilot 1 ICT pass
+   2.103% (frontal-neutral source); Pilot 2 v1 neutral 9.57/9.77%
+   (unmatched camera — the number a matched-camera system fit must
+   crush); 2509 ICT fail 4.466% (expressive source — the case the
+   expression-separated solve exists for).
+
+## 4. Proving case (first wiring target)
+
+Angel Fernandez → Megami, exactly as Phase 4 of the original brief:
+evidence = video-457/482 frames + owner's public-post screenshots;
+target = Megami (WH PR #1678 line). Judged on matched-camera
+side-by-sides + at-a-glance likeness vs the v1 baseline. Body side of the
+same case (height/legs/build shaping) is specified by the owner's
+2026-11-08 body amendment and executed in the v2 lane — the system's
+body-parameter schema (Anny phenotypes + MPFB2 targets) must be able to
+express it as a recipe.
+
+## 5. Phase-2 checklist for the wiring lane
+
+1. Verify WH's existing GNM pull (PR #125) against `google/gnm-v3`
+   upstream: version, weights hash, licence file. Reconcile or re-pull.
+2. Verify `google/xrblocks` sample licence; then vendor the fitter.
+3. Verify HRN's LICENSE + weight provenance (only open licence question
+   with a capability payoff — the detail stage).
+4. Pull: GNM, ICT-FaceKit Light (MIT tier only), MPFB2 (CC0 packs only,
+   per-asset licence log), Anny (native topology only), MHR, MediaPipe
+   Tasks Vision (self-hosted .task/WASM), CharacterStudio (code only).
+5. Build the MPFB2-target ↔ GNM-region-mask slider mapping.
+6. Stand up the bake → GLB + sidecar exporter; the TS recipe evaluator;
+   the Physique Lab UI page; then the WH twin under clean naming
+   (grep-verify the Physique-Lab-only name never crosses).
+7. Proof on the proving case (§4) with matched-camera gate numbers and a
+   UI customization video, per pipeline law.

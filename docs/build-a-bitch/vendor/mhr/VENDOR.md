@@ -1,0 +1,25 @@
+# Vendored: Meta MHR (Momentum Human Rig) — slim source pull
+
+- **Upstream:** github.com/facebookresearch/MHR
+- **Pinned commit:** `dd4340315901ba2e367133b86971e0caf8e91dd5` (main, fetched 2026-11-08)
+- **Licence:** Apache-2.0 — repo root `LICENSE` (vendored alongside; GitHub SPDX agrees), and the vendored sources carry the Apache header ("Copyright (c) Meta Platforms, Inc. and affiliates"). Re-confirmed at pull time per TOP-20 row 7, including the release-asset channel below.
+- **Files vendored byte-identical** (sha256):
+  - `LICENSE` — cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+  - `README.md` — 7d4891397f7e82c6ac1be05bc5248ab5bd3b992854a043a176c18f3435ab5e91
+  - `pyproject.toml` — d431a08efd5e041cea4eeee5f53bce053aa91e36dabd4c843df030847cf10669
+  - `demo.py` — fb248b7dd5bf640e63f6d168593e8fd97e9e4db5537b5c14236d951b1a60f95c
+  - `mhr/__init__.py` — c6fbb122be7124687bc039e1d8bb2dd279375bf268e6e160bdeed45ad00c8558
+  - `mhr/download_assets.py` — b673a0f8df31f1ecb4eba23dbbbd11b2666c79c246871c99a8f422dd5d55a48b
+  - `mhr/face_expression.py` — 3a6ae979e5cdf5a82842f71c2067ec48ed5a2393555f303d12324bf437316055
+  - `mhr/io.py` — 504281d489677f98709cc004f6452a24f046d468672433bc867cfb9cd8b3ba99
+  - `mhr/mhr.py` — 2935967891a479978061ffc6e41a645fe967fef1a9264260ef223a748112f5d4
+  - `mhr/utils.py` — 1a64eeb90d629628c3b789e4b453dfe863ba1213ba8f08f7cbc9bb12747147fd
+  - `docs/face-expressions.md` — 6ef9a93d617082057b5f595792390baade6ab76552bad6e38dbd17fddd4bacb9
+  - `scripts/download_assets.sh` — 391782c9b84db7f16afd857a1095f58c1f24b858c351bc8b9b9d43c3898e99d2
+- **Model assets — NOT vendored (large binary), fetch recorded:** the rig's model data ships as `assets.zip`, **198,943,157 B**, attached to release **v1.0.1** of facebookresearch/MHR: `https://github.com/facebookresearch/MHR/releases/download/v1.0.1/assets.zip` (the vendored `mhr/download_assets.py` fetches exactly this archive — `DEFAULT_REPO = "facebookresearch/MHR"`, `DEFAULT_ARCHIVE = "assets.zip"`, latest-release resolution — from the same Apache-2.0 repo). Fetch + hash it in the bake environment at wiring time; do not commit it.
+- **Deliberately NOT vendored:**
+  - `tools/mhr_smpl_conversion/` (code + mapping assets) — converts between MHR and SMPL/SMPL-X; SMPL family is banned in this chain (TOP-20 row 15), so the whole conversion tool stays out.
+  - `tools/mhr_LOD_conversion/*.npz` (LOD vertex-mapping binaries, ~2.99 MB total) — model-data binaries; fetch from the pinned commit if the LOD path is wired. Its README/example are likewise skipped in this slim pull.
+  - `tools/mhr_create_segmentation/`, `tests/`, `images/` (teaser renders ~1 MB), `pixi.lock` (306 KB lockfile) — not part of the source pull.
+- **Parse check:** all vendored Python modules pass `ast.parse`.
+- **Status: VENDORED, NOT YET WIRED.** MHR runs in the OFFLINE BAKE only (ARCHITECTURE §1): identity/pose/expression parameters (45 identity + 204 pose + 72 FACS) are baked to GLB morph targets + the params sidecar. Nothing in the app imports these files yet; no behaviour changes.

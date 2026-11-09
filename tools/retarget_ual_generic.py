@@ -68,7 +68,7 @@ donor_rest_q = {n: m.to_quaternion() for n, m in donor_rest.items()}
 bpy.ops.import_scene.gltf(filepath=TARGET, guess_original_bind_pose=False)
 _want = CFG.get('armature')
 target = next(o for o in bpy.context.scene.objects if o.type == 'ARMATURE' and o != donor
-              and (_want is None or o.name == _want))
+              and (_want is None or o.name == _want or o.name.startswith(_want + '.')))
 tgt_rest = {b.name: b.matrix_local.copy() for b in target.data.bones}
 topo = sorted(target.data.bones, key=lambda b: len(b.parent_recursive))
 dh = donor_rest['DEF-hips'].translation.length

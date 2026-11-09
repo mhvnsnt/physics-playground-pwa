@@ -132,8 +132,17 @@ proving case is judged and reported against exactly that standard.
 
 ## 5. Phase-2 checklist for the wiring lane
 
-1. Verify WH's existing GNM pull (PR #125) against `google/gnm-v3`
-   upstream: version, weights hash, licence file. Reconcile or re-pull.
+1. ~~Verify WH's existing GNM pull against upstream~~ **DONE
+   2026-11-08** — see GNM-VERIFICATION-2026-11-08.md. Correction: the
+   pull was PR **#592**, not #125. Code byte-identical to upstream at
+   the pinned commit; licence Apache-2.0 for code AND weights
+   (weights live at HF `google/gnm-v3`, public). The weights had never
+   been fetched and the fetch URL pointed at a nonexistent repo —
+   fixed in WH (wire-up now hard-verifies size + SHA-256), weights
+   downloaded and hash-verified, first real-weights run done
+   (17,821 verts / 253 identity / 383 expression; 383-morph proof
+   GLB exported). Optional: refresh the code snapshot (27 upstream
+   commits behind, still v3.0).
 2. Verify `google/xrblocks` sample licence; then vendor the fitter.
 3. Verify HRN's LICENSE + weight provenance (only open licence question
    with a capability payoff — the detail stage).

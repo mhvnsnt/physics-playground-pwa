@@ -206,6 +206,40 @@ Rate-known? = a defensible published number exists. Trigger-known? = at least on
 
 ---
 
+## Appearance addendum (2026-11-09) — what each fluid LOOKS LIKE
+
+This inventory says what each fluid is, how fast it is made and what fires
+it. **Colour and consistency are now a computed layer on top of it**:
+`biology-runtime/fluid-appearance.mjs`, wired into `body-state.mjs` so
+every excretory event carries an `appearance` payload (hex/RGB/HSL,
+consistency string, driver list). Full tables + sources:
+**FLUID-VARIANCE-SPEC.md**. The variance drivers, in brief:
+
+- **Urine** — Armstrong 8-point scale (urochrome concentration = her
+  hydration state; Hahn photographic RGB anchors verified 2026-11-09),
+  plus dietary pigment tints (beeturia pink-red gated at the population
+  10–14%, riboflavin fluorescent yellow-green, blue dyes → blue-green)
+  and bilirubin/blood input hooks.
+- **Faeces** — Bristol form (Lewis & Heaton 1997) with a DERIVED water
+  ladder; colour from the bile-pigment pathway (biliverdin green →
+  stercobilin brown by transit; acholic clay; charcoal/iron black and
+  beet red as benign blood mimics); steatorrhea and melena/hematochezia
+  as input hooks.
+- **Vomit** — the meal's colour at the event's solid fraction (meal
+  colour is data; dyed meals pass their dye through), bile fraction
+  rising across an episode, acid-hematin "coffee-ground" and fresh-blood
+  hooks.
+- **Skene / discharge / semen** — Skene clear-translucent vs dilute
+  bladder-origin squirting; discharge rendered by cycle phase; semen
+  ageing/hematospermia/leukocyte colour drivers (spec surface — the
+  engine is profiled on women).
+- **Sebum / sweat** — sebum stays a slow class descriptor (no acute
+  route, §5 rule); sweat is colourless except the three documented
+  chromhidrosis forms (apocrine lipofuscin ramp is profile-gated,
+  default off — case-report rare).
+
+---
+
 ## Could not verify
 - **Fear/stress involuntary urination & defecation prevalence:** sources conflict (Dollard primary survey: "comparatively rare"; a secondary citation of a 2008 study: ~25% each in combat; an unsourced popular article: ~15% bowel). No pooled, peer-reviewed rate was retrieved. Any single % would be fabricated precision.
 - **Nasal mucus daily volume:** 100 mL/day vs 500–1,000 mL/day vs 1–2 L/day across sources — likely different anatomical definitions (nasal-only vs nose+sinuses+airway). Unresolved.

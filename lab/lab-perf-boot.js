@@ -88,6 +88,7 @@
     'face': ['lab/core/face.js', 'lab/core/face-landmarker.js',
       'lab/lab-face.js', 'lab/lab-faceparams.js', 'lab/lab-buildabitch.js', 'lab/lab-mocap.js'],
     'anatomy': ['lab/lab-anatomy.js', 'lab/lab-anatomy-layers.js'],
+    'biology': ['lab/lab-biology.js'], /* BIOLOGY WIRING 2026-11-09: the body-state engine lab; it self-loads FaceCore/HumanoidCore via PerfLoad.loadScript on enter, so no group-order coupling */
     'scaling': ['lab/lab-scaling-life.js', 'lab/lab-scaling-world.js',
       'lab/lab-scaling-adult.js', 'lab/lab-scaling-studio.js',
       'lab/lab-scaling-physics.js', 'lab/lab-scaling-facevoice.js',
@@ -146,7 +147,7 @@
        * Lab picker was built once at boot, before any lab registered, and
        * was never rebuilt. Rebuild it once the groups finish loading, so
        * Lab buttons actually appear. A script load alone is not proof. */
-      Promise.all([loadGroup('lab-menus'), loadGroup('physics')]) /* studio group HELD, see above */.then(function () {
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('biology')]) /* studio group HELD, see above */.then(function () {
         refreshLabPicker();
       });
     }

@@ -108,3 +108,27 @@ organ-consumption wiring, the clock-tally treatment, tests, demo and this
 doc. Population anchors are cited inline as `INV §n` (bodily-fluids
 inventory) and `GAG-RESEARCH §n` (GAG-VOMIT-SCIENCE.md); anchors scale her
 profile fields — they are never per-character limits by themselves.
+
+## Live wiring (2026-11-09)
+
+The engine is wired into the live Physique Lab build as the
+**Biology — Body State** lab (`lab/lab-biology.js`, registered in the
+Lab picker + `MODEL_LABS`, loaded via the PerfLoad `biology` group,
+cache v67). The lab dynamically imports `body-state.mjs` and
+`deformation.mjs` from this folder — the modules stay the single
+source of truth; the lab holds no physiology of its own. In the live
+build: picking a roster model loads her profile by name; the engine
+ticks with pause/play and 1/10/60 min-per-second speeds; the docked
+panel shows her fills against her own limits, exertion, fatigue,
+sweat, heart rate, respiration, the emetic machine state, and an
+event log whose limit/reflex lines name their `source_field`. Model
+drives are limited to what the rig honestly carries: the deformation
+module's focal abdominal bulge drives a bulge/belly morph where one
+exists, the engine `face_stack` drives FaceCore-resolved ARKit morphs
+(jaw bone fallback), and the chest/spine bone breathes at the
+engine's respiration rate. Missing channels are named on screen as
+gaps — never faked, never silently substituted. A profile switcher
+runs any of the 46 profiles in explicitly labelled comparison mode,
+and a built-in runner executes the same 24 h schedule as
+`demo-body-state.mjs` on two profiles and prints the divergence.
+Wiring-level checks: `tests/biology-wiring.test.mjs`.

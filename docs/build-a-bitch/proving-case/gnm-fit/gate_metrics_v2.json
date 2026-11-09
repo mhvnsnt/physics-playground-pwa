@@ -1,0 +1,191 @@
+{
+ "cameras": {
+  "front": {
+   "on_v2": {
+    "mean_err_pct": 2.06,
+    "max_err_pct": 4.82,
+    "regions": {
+     "oval_jaw": 3.08,
+     "lips": 2.53,
+     "eye_L": 0.83,
+     "eye_R": 1.64,
+     "brow_L": 3.03,
+     "brow_R": 2.53,
+     "nose": 2.21
+    },
+    "tracked": true
+   },
+   "on_v1": {
+    "mean_err_pct": 1.93,
+    "max_err_pct": 5.41,
+    "regions": {
+     "oval_jaw": 2.72,
+     "lips": 2.32,
+     "eye_L": 0.81,
+     "eye_R": 1.62,
+     "brow_L": 3.19,
+     "brow_R": 2.23,
+     "nose": 2.26
+    },
+    "tracked": true
+   },
+   "off": {
+    "mean_err_pct": 2.14,
+    "max_err_pct": 6.31,
+    "regions": {
+     "oval_jaw": 3.21,
+     "lips": 2.43,
+     "eye_L": 0.87,
+     "eye_R": 1.73,
+     "brow_L": 3.07,
+     "brow_R": 2.99,
+     "nose": 2.35
+    },
+    "tracked": true
+   }
+  },
+  "q34_plus52": {
+   "on_v2": {
+    "mean_err_pct": 3.79,
+    "max_err_pct": 16.02,
+    "regions": {
+     "oval_jaw": 7.52,
+     "lips": 3.76,
+     "eye_L": 5.84,
+     "eye_R": 0.98,
+     "brow_L": 7.16,
+     "brow_R": 0.42,
+     "nose": 1.73
+    },
+    "tracked": true
+   },
+   "on_v1": {
+    "mean_err_pct": 4.09,
+    "max_err_pct": 17.08,
+    "regions": {
+     "oval_jaw": 8.2,
+     "lips": 4.16,
+     "eye_L": 6.14,
+     "eye_R": 1.11,
+     "brow_L": 7.21,
+     "brow_R": 0.87,
+     "nose": 1.86
+    },
+    "tracked": true
+   },
+   "off": {
+    "mean_err_pct": 3.72,
+    "max_err_pct": 15.98,
+    "regions": {
+     "oval_jaw": 8.17,
+     "lips": 3.18,
+     "eye_L": 5.12,
+     "eye_R": 1.12,
+     "brow_L": 7.6,
+     "brow_R": 0.48,
+     "nose": 2.17
+    },
+    "tracked": true
+   }
+  },
+  "q34_minus52": {
+   "on_v2": {
+    "mean_err_pct": 24.89,
+    "max_err_pct": 132.38,
+    "regions": {
+     "oval_jaw": 69.68,
+     "lips": 8.88,
+     "eye_L": 29.51,
+     "eye_R": 12.29,
+     "brow_L": 30.05,
+     "brow_R": 11.5,
+     "nose": 20.03
+    },
+    "tracked": true
+   },
+   "on_v1": {
+    "mean_err_pct": 24.88,
+    "max_err_pct": 133.05,
+    "regions": {
+     "oval_jaw": 71.14,
+     "lips": 8.79,
+     "eye_L": 27.96,
+     "eye_R": 12.3,
+     "brow_L": 30.38,
+     "brow_R": 11.82,
+     "nose": 20.13
+    },
+    "tracked": true
+   },
+   "off": {
+    "mean_err_pct": 25.84,
+    "max_err_pct": 136.74,
+    "regions": {
+     "oval_jaw": 71.74,
+     "lips": 9.16,
+     "eye_L": 30.39,
+     "eye_R": 12.5,
+     "brow_L": 31.49,
+     "brow_R": 11.98,
+     "nose": 21.28
+    },
+    "tracked": true
+   }
+  }
+ },
+ "pass_bar_pct": 3.0,
+ "iris_rgb": [
+  49.5,
+  27.8,
+  11.8
+ ],
+ "sclera_rgb": [
+  125.5,
+  91.0,
+  82.7
+ ],
+ "teeth_rgb": [
+  191.1,
+  156.9,
+  151.0
+ ],
+ "mixed_material_uv_triangles": 1116,
+ "eye_placement_offsets_mm": {
+  "on_v2": {
+   "left": [
+    0.429,
+    0.053,
+    -0.338
+   ],
+   "right": [
+    -0.32,
+    0.025,
+    -0.239
+   ]
+  },
+  "on_v1": {
+   "left": [
+    0.669,
+    0.095,
+    -0.468
+   ],
+   "right": [
+    -0.533,
+    0.083,
+    -0.367
+   ]
+  },
+  "off": {
+   "left": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "right": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

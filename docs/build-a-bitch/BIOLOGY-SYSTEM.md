@@ -503,3 +503,140 @@ profile fields and produces an output range:
   measured anchors.
 - **Pending:** the body-state runtime module is a later wiring
   phase, built against §3 as written.
+
+---
+
+## 7. Vomit-pathway event model — GAG-VOMIT wiring
+
+Added 2026-11-09. This section wires the §3.2 **Vomit pathway**
+process and the §4 **Oral** reaction row to the measured event
+parameters in GAG-VOMIT-SCIENCE.md (cited below as **GAG-RESEARCH**
+with that document's section numbers). It extends the landed
+design; nothing above is changed. Inputs are the §2.4 profile
+fields (`gag_reflex_class`, `gag_threshold`,
+`gag_adaptation_rate`, `vomit_threshold`) and the §3.1 state
+(`stomach_fill_ml`, `stomach_contents`). Everything emitted here
+is event state, not new profile fields. Labels follow
+GAG-VOMIT-SCIENCE.md: VERIFIED / DERIVED / CONVENTION — never
+upgraded.
+
+### 7.1 Event phases
+
+When the §3.2 trigger load crosses `vomit_threshold`, the pathway
+runs the measured three-phase programme (GAG-RESEARCH §1),
+exposed as `emetic_phase`:
+
+| Phase | Body state | Emitter / face state |
+|---|---|---|
+| `prodrome` | Stomach relaxes, oesophagus shortens; the retrograde giant contraction propagates at 8–10 cm/s — it sets the delay between trigger and first retch. Pallor + cold sweat + hypersalivation (§7.5) | Emitter off. Face: closed stack rising (§7.4) |
+| `retch` | Rhythmic pressure bursts, glottis closed (§7.2 curve) | **Emitter activation = 0 — retching expels nothing (the phase rule, GAG-RESEARCH §1).** Abdomen-compress morph and secondary jiggle follow the pressure curve |
+| `expulsion` | One discrete expulsion event (§7.2, §7.3) | Emitter on for the event pulse only; face opens (§7.4) |
+| `clearance` | Antegrade peristalsis clears residue; stomach drops back into the abdomen | Emitter off; face collapses to the residual stack |
+| `refractory` | The §3.2 refractory period; trigger load must re-accumulate | — |
+
+**Airway rule (GAG-RESEARCH §1, §6, §9):** during `retch` and
+`expulsion` the throat system is in its closed/protected state
+(glottis closed, soft palate raised) and the throat-fill morphs
+are suppressed — the reflex programme assumes a clear, closable
+airway, and expulsion against a non-yielding throat is the
+dangerous configuration in the injury data. The realistic
+parameter set enforces this; relaxing it is a STAGED choice,
+recorded per §7.6.
+
+### 7.2 Pressure curve — `emetic_pressure_mmhg`
+
+One curve drives abdomen compression, secondary jiggle, skin
+colour (§7.5) and emitter velocity (§7.3):
+
+- Retch pulses at **mean 69 mmHg**, spikes to 281 rare; expulsion
+  at **mean 82 mmHg**, with 290 the dataset maximum (Iqbal 2008 —
+  GAG-RESEARCH §2, VERIFIED).
+- Animation-weight normalisation: 82 mmHg ≈ 0.3, 290 mmHg ≈ 1.0 —
+  peaks are *rare*, not the baseline (GAG-RESEARCH §10).
+- **Gag stimulus is depth/site-mapped, never pressure-mapped:**
+  no pressure/force gag threshold exists in the literature
+  (GAG-RESEARCH §3). `gag_threshold` is read against stimulus
+  depth class and trigger zone (posterior pharynx > posterior
+  tongue), scaled by `gag_reflex_class` — an `absent` draw
+  contributes ~no gag load at any depth; a `hypersensitive` draw
+  can enter `prodrome` on gag load alone at low stomach fill (the
+  §3.2 behaviour, now with its event model).
+  `gag_adaptation_rate` raises the effective threshold across
+  repeated stimuli, within its class cap (§4 honesty flags).
+
+### 7.3 Expulsion event — emitter behaviour
+
+| Output | Rule | Source |
+|---|---|---|
+| `expelled_volume_ml`, event 1 | Bounded by `stomach_fill_ml`; the measured induced-episode band is **0.4–1.35 L** — fill below the band expels what is there; fill above it cannot exceed gastric capacity (~1–1.5 L comfortable, §2.1) | GAG-RESEARCH §4 (VERIFIED) |
+| Subsequent events | **Steeply declining series** — each event a fraction of the previous, trending to gastric juice / saliva / mucus / bile only, **unless an EAT process refills the stomach** (§3.2). Equal full volumes on repeat events are the STAGED set (§7.6) | GAG-RESEARCH §4 (binding rule) |
+| Colour | Inherited from the `stomach_contents` dominant colour per the §3.2 EAT rule; later events shift toward bile tones as RGC-delivered duodenal content dominates the remaining fill | §3.2 + GAG-RESEARCH §1 |
+| Emitter velocity | **2–3 m/s** initial. Exit velocity has **never been measured**; this is derived from the single 1.2 m bulk-range case | GAG-RESEARCH §5 (DERIVED) |
+| Event duration | **~0.6–2.0 s** decaying pulse (continuity: a ~2 cm stream at 2.2 m/s ≈ 0.69 L/s against the §4 volumes) | GAG-RESEARCH §5 (DERIVED) |
+| Stream character | Viscous/chunky, solid fraction from the meal records in `stomach_contents`; stream breaks up within ~0.5 m; the in-mouth segment is a morph/mesh, never particles | GAG-RESEARCH §10 |
+
+### 7.4 Face sequence — FACS stack over the event
+
+Driven from the same pressure curve (§7.2), in the ARCHITECTURE
+§6 expression space (ARKit-52 channel names; GAG-RESEARCH §8,
+§10):
+
+| Event moment | FACS (VERIFIED) | Rig channels |
+|---|---|---|
+| Gag contact / `prodrome` | Closed stack: AU9 + AU10 (+AU17, AU4), mouth shut | `noseSneer` strong, `mouthUpperUp` strong, `mouthShrugLower` moderate, `browDown` moderate; `jawOpen` ~0 |
+| `retch` peaks | Closed stack held; AU6+AU7 squeeze, AU43 closure at the peak frame | + `eyeSquint`; brief eye closure slaved to curve peaks |
+| `expulsion` onset | Transition AU25 → AU26; AU19 tongue protrusion | `jawOpen` mid, `tongueOut` rising |
+| Expulsion peak | AU27 mouth stretch — **peak frames only** | `jawOpen` max, `tongueOut` full |
+| `clearance` / pause | Collapse to AU9/AU10 residual + AU6/7 squeeze | Stack decays with the pressure curve |
+
+A face that changes state reads as physiology; a face frozen in
+the open stack reads as a pose. Sustained AU27 + tongue-out +
+forced-wide eyes is the STAGED face (§7.6) — it fights the
+verified AU set (GAG-RESEARCH §8).
+
+### 7.5 Mess budgets — session caps
+
+Scene state tracks spilled/pooled fluids against measured
+production caps (GAG-RESEARCH §7). **Visibility is pooling, not
+production:**
+
+- **Saliva:** production follows `saliva_rate_class`, stimulated
+  cap **1.5–2.0 mL/min** (~20 mL per 10 min, VERIFIED rates).
+  Unswallowed saliva accumulates as a mouth pool and spills at
+  head-tilt thresholds; drool renders as strands, not volume
+  fluid.
+- **Tears:** reflex tearing up to ~100× basal (~120 µL/min); the
+  ocular surface holds ~8 µL, so cheek overflow begins within
+  seconds of `prodrome`; session total ~1 mL per 10 min (DERIVED)
+  — streaks and wet lashes, not sheets.
+- **Skin colour:** **pallor is the prodrome baseline** (shader
+  desaturation / pale subsurface shift). Congestion flush exists
+  only transiently, locked to `retch`/`expulsion` pressure
+  spikes, decaying between. Sustained redness is STAGED (§7.6).
+- **Eye redness:** diffuse and transient with strain. A demarcated
+  subconjunctival-haemorrhage patch, if a scene author invokes
+  one, persists **1–2 weeks of story time** in long-horizon state
+  — it never clears between shots (GAG-RESEARCH §7).
+- **Nasal mucus:** background rate + tear drainage only — **no
+  gag-specific rate exists** (NO DATA, GAG-RESEARCH §7). A minor,
+  late element.
+
+### 7.6 The STAGED parameter set — labelled, never silent
+
+A production may select, per element, the STAGED column of
+GAG-VOMIT-SCIENCE.md §11: bulge 2–5 cm moulded protrusion with a
+travelling wave; constant weight-1.0 heaving with retch and
+expulsion simultaneous; stream 6–10 m/s at 1–4 L per event with
+no decline and a coherent laminar rod; tap-rate mess production;
+the sustained open face. Rules:
+
+- Selection is recorded in scene/recipe data as
+  `parameter_set: "realistic" | "staged"` **per element** (bulge /
+  retch / stream / mess / face may mix, and the mix is visible in
+  the data).
+- STAGED values are **CONVENTION** (GAG-RESEARCH §11) wherever
+  they are stored or displayed — the label travels with the value,
+  exactly as DESIGN-PARAMETER does in §2.
+- The §7.1 airway rule and the §1 phase rule (retching expels
+  nothing) are the two realistic-set rules a staged build most
+  often relaxes; relaxing either is recorded the same way.

@@ -2515,8 +2515,23 @@
       actGiftState.name = name; actGiftState.kind = kind; actGiftState.giftPage = 0; actGiftState.showAllActs = false;
       renderActGiftPanel();
       actGiftEl.style.display = 'block';
+      /* PanelManager (owner front-end law 2026-11-08; live-proof fix
+       * 2026-11-09): the Act/Gift panel is an in-world panel like the
+       * others, so it joins the one-panel rule — opening it closes
+       * the People window / world window it was launched from, and it
+       * gains the same dismissals (its Close button, tapping the
+       * world, device Back). Before this it stacked on top of the
+       * People window (two panels at once, 46vh tall, hanging below
+       * the sheet line). The People open-flag is cleared through its
+       * own close path first so the HUD refresh cannot resurrect the
+       * People panel over this one. */
+      if (peopleWindowOpen) { closePeopleWindow(); if (api._renderPeopleWindow) api._renderPeopleWindow(); }
+      if (window.PanelManager) window.PanelManager.open(actGiftEl);
     }
-    function closeActGiftPanel() { actGiftEl.style.display = 'none'; actGiftState.name = null; }
+    function closeActGiftPanel() {
+      actGiftEl.style.display = 'none'; actGiftState.name = null;
+      if (window.PanelManager) window.PanelManager.close(actGiftEl);
+    }
     function renderActGiftPanel() {
       var st = actGiftState;
       if (!st.name) return;

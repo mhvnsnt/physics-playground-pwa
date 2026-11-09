@@ -10,8 +10,10 @@ import sys
 probe = json.load(open(sys.argv[1]))
 NAME = sys.argv[2]
 OUT = sys.argv[3]
-KEEP = sys.argv[4].split(',') if len(sys.argv) > 4 and sys.argv[4] else []
-arm = probe['armatures'][0]
+KEEP = sys.argv[5].split(',') if len(sys.argv) > 5 and sys.argv[5] else []
+_armwant = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] else None
+arm = next((a for a in probe['armatures'] if a['name'] == _armwant), probe['armatures'][0]) \
+    if _armwant else probe['armatures'][0]
 bones = {b['name']: b for b in arm['bones']}
 names = set(bones)
 

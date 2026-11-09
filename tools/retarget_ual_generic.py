@@ -275,12 +275,32 @@ for a in list(bpy.data.actions):
     else:
         a.use_fake_user = True
 print('actions kept:', [a.name for a in bpy.data.actions])
-bpy.ops.object.select_all(action='DESELECT'); donor.select_set(True); bpy.ops.object.delete()
+# Stash baked actions into NLA tracks: with multi-armature files the
+# exporter in ACTIONS mode dropped a baked action that was only
+# fake-user-held (measured on Jessy: JessyIdle vanished, JessyWalk
+# survived). NLA-stashed actions always export.
+_ad = target.animation_data
+if _ad is None:
+    _ad = target.animation_data_create()
+_have = {s.action.name for t in _ad.nla_tracks for s in t.strips if s.action}
+for _nm in baked:
+    if _nm not in _have:
+        _tr = _ad.nla_tracks.new()
+        _tr.name = _nm
+        _st = _tr.strips.new(_nm, 1, bpy.data.actions[_nm])
+        _st.frame_end = max(2.0, bpy.data.actions[_nm].frame_range[1])
+# Remove ONLY the donor's own meshes (keyed on the donor object, BEFORE
+# deleting it). The previous version dropped every mesh not bound to the
+# target armature, which silently stripped second-armature meshes
+# (Essi hair-rig hat/baton/twintails, Poppy hair/dick-rig meshes) —
+# a bundled-extras violation caught by mesh-count comparison.
 for ob in list(bpy.context.scene.objects):
     if ob.type == 'MESH':
-        keep = any(m.type == 'ARMATURE' and m.object == target for m in ob.modifiers) or ob.parent == target
-        if not keep:
+        is_donor = any(m.type == 'ARMATURE' and m.object == donor for m in ob.modifiers) \
+            or ob.parent == donor
+        if is_donor:
             bpy.data.objects.remove(ob, do_unlink=True)
+bpy.ops.object.select_all(action='DESELECT'); donor.select_set(True); bpy.ops.object.delete()
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_animations=True,
                           export_animation_mode='ACTIONS', export_skins=True,

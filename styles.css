@@ -678,3 +678,36 @@ body {
 .fight-sel .clip-select { min-height: 40px; }
 .fight-log { list-style: none; margin: 6px 0 0; padding: 0; font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--ink-dim); min-height: 3em; }
 .fight-log li.hit { color: #ff7b72; } .fight-log li.blocked { color: var(--accent); }
+
+/* ---------- game front-end repair (owner playtest rejection 2026-11-08) ----------
+ * Real-game panel rule (PanelManager, lab/lab-panel-manager.js): in
+ * portrait, every in-world panel is a DOCKED BOTTOM SHEET — at most
+ * 45% of the screen tall, full width minus margins, sitting above the
+ * tab bar. The 3D view and the character stay visible and tappable
+ * above it. No panel may cover the whole screen or the preview
+ * (owner's standing layout law, stated again 2026-11-08: "menus cover
+ * up the whole screen and u can't see anything past them"). */
+@media (orientation: portrait) and (max-width: 760px) {
+  .v6-window, .v6-people, .v6-digest {
+    left: 8px !important;
+    right: 8px !important;
+    top: auto !important;
+    bottom: calc(var(--tabbar-h) + var(--sab) + 8px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: 45vh !important;
+    overflow-y: auto !important;
+  }
+}
+/* D-pad: arrow glyph + label stacked INSIDE the 48px button — nothing
+ * spills or clips (the old build put a right-arrow icon and a wide
+ * label side by side in a 48px cell, for every direction). */
+.v6-dpad .v6-btn { flex-direction: column; justify-content: center; align-items: center; gap: 0; padding: 4px 2px; }
+.v6-dpad .v6-arrow { font-size: 20px; line-height: 1; }
+.v6-dpad .v6-dpad-label { font-size: 9px; line-height: 1.2; letter-spacing: .04em; }
+/* Bottom nav reads as game tabs, not file-folder tabs: rounded top
+ * corners, a filled pill behind the active tab's icon, accent glow. */
+.tab-bar { border-top: 1px solid #3a4560; }
+.tab-btn { border-radius: 14px 14px 0 0; margin: 4px 3px 0; }
+.tab-btn.is-active { color: var(--accent); background: rgba(88, 166, 255, .12); box-shadow: inset 0 2px 0 var(--accent); }

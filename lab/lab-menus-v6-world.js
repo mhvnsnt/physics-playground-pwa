@@ -2323,6 +2323,7 @@
       var panel = doc.getElementById('v6Digest');
       if (panel) {
         panel.classList.add('is-open');
+        if (window.PanelManager) window.PanelManager.open(panel);
         var body = doc.getElementById('v6DigestBody');
         if (body) {
           var rows = (dig.entries && dig.entries.length) ? dig.entries : dig.lines.map(function (ln) { return { line: ln, portrait: null, name: null }; });
@@ -2348,7 +2349,7 @@
       '<div id="v6DigestBody"></div>';
     digestWin.appendChild(btn('Close', 'close', function () {
       world.digestOpen = false;
-      var p = doc.getElementById('v6Digest'); if (p) p.classList.remove('is-open');
+      var p = doc.getElementById('v6Digest'); if (p) { p.classList.remove('is-open'); if (window.PanelManager) window.PanelManager.close(p); }
     }));
     rootEl.appendChild(digestWin);
     var godBar = el('div', 'v6-godhand v6-glass'); godBar.id = 'v6GodHand';
@@ -2397,6 +2398,7 @@
       if (peopleWindowOpen) {
         panel.classList.add('is-open');
         if (mainWin) mainWin.style.visibility = 'hidden';
+        if (window.PanelManager) window.PanelManager.open(panel);
       } else {
         panel.classList.remove('is-open');
         if (mainWin) mainWin.style.visibility = '';
@@ -2739,9 +2741,17 @@
            * every 150 ms until release; click is the keyboard /
            * fallback path and is ignored just after a pointer
            * move so one press never counts twice. */
-          function holdBtn(label, dx, dz) {
+          function holdBtn(label, glyph, dx, dz, col, row) {
             var b = el('button', 'v6-btn'); b.type = 'button';
-            b.innerHTML = icon('arrow') + '<span>' + label + '</span>';
+            /* OWNER FIX 2026-11-08: every direction used to render the
+             * same right-arrow icon with its label spilling out of the
+             * 48px cell (owner screenshot: four right arrows, labels
+             * clipped). Each direction now carries its OWN arrow glyph
+             * with the label stacked inside the button, laid out as a
+             * real D-pad cross. */
+            b.innerHTML = '<span class="v6-arrow" aria-hidden="true">' + glyph + '</span><span class="v6-dpad-label">' + label + '</span>';
+            b.setAttribute('aria-label', 'Move ' + label);
+            b.style.gridColumn = String(col); b.style.gridRow = String(row);
             var timer = null, lastPointer = 0;
             function step() { movePlayer(dx, dz); renderHud(); }
             function clear() { if (timer) { clearInterval(timer); timer = null; } }
@@ -2750,10 +2760,10 @@
             b.addEventListener('click', function () { if (Date.now() - lastPointer > 300) step(); });
             return b;
           }
-          pad.appendChild(holdBtn('Up', 0, -1));
-          pad.appendChild(holdBtn('Left', -1, 0));
-          pad.appendChild(holdBtn('Right', 1, 0));
-          pad.appendChild(holdBtn('Down', 0, 1));
+          pad.appendChild(holdBtn('Up', '\u25B2', 0, -1, 2, 1));
+          pad.appendChild(holdBtn('Left', '\u25C0', -1, 0, 1, 2));
+          pad.appendChild(holdBtn('Right', '\u25B6', 1, 0, 3, 2));
+          pad.appendChild(holdBtn('Down', '\u25BC', 0, 1, 2, 3));
           card.appendChild(pad);
         } else if (ctl.type === 'consent-bar') {
           card.className = 'v6-consent'; card.innerHTML = '<b>' + ctl.text + '</b>';
@@ -2928,10 +2938,18 @@
       var title = doc.getElementById('v6WindowTitle'); if (title) title.textContent = content.title;
       renderBody(content);
       world.activeWindow = id; renderHud();
+      /* PanelManager (owner front-end law 2026-11-08): the world
+       * window is ONE docked panel — opening it closes the People /
+       * Digest panels, and it is dismissible (its Close button,
+       * tapping the world, device Back). */
+      var winEl = doc.getElementById('menusV6Window');
+      if (winEl) { winEl.style.display = ''; if (window.PanelManager) window.PanelManager.open(winEl); }
       return { ok: true, id: id, singleActiveWindow: true, openWindowCount: 1, controlCount: content.controls.length };
     };
     api.closeWindow = function () {
       world.activeWindow = null; renderHud();
+      var winEl2 = doc.getElementById('menusV6Window');
+      if (winEl2) { winEl2.style.display = 'none'; if (window.PanelManager) window.PanelManager.close(winEl2); }
       return { ok: true, worldStillPlaying: world.running, openWindowCount: 0 };
     };
     renderHud();

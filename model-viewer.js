@@ -232,6 +232,10 @@ function playClip(idx) {
   actions.forEach(function (a) { a.stop(); });
   var a = actions[idx] || actions[0];
   if (a) { a.reset().play(); }
+  /* Apply the first posed frame NOW, in this same tick: a model is
+   * never rendered sitting in bind pose between a clip switch and
+   * the next animation frame (NO-FLAT-T-POSE LAW, 2026-11-08). */
+  if (mixer) mixer.update(0);
   clipSel.selectedIndex = actions.indexOf(a);
 }
 
@@ -250,31 +254,62 @@ function onModelLoaded(obj, entry) {
   scene.add(obj);
   frameObject(obj);
   var clips = window.ModelPrep ? ModelPrep.realClips(obj) : (obj.animations || []);
-  if (!clips.length && window.ModelPrep) {
-    idle = new ModelPrep.IdlePose(obj);
+  /* OWNER LAWS 2026-11-08 (NO-FLAT-T-POSE, FULL-BODY COVERAGE +
+   * LAYERING, REAL-SOURCE-ONLY — repo AGENTS.md): a boned character
+   * is presented only when a REAL clip moves its arm chain, played
+   * through AnimStack's layered composition (real full-body base
+   * layer + the picked clip's moving tracks masked over it, so no
+   * bone is left dead at bind by a partial clip). The procedural
+   * IdlePose is no longer presented as a model's life. The model
+   * stays invisible until the first posed frame has been applied —
+   * it never renders in bind/T-pose, not even for one frame. A
+   * character with no real arm-moving clip gets the honest named
+   * gap state below (docs/anim-audit-2026-11-08.md), never a statue. */
+  var gapNoAnim = false;
+  if (clips.length && window.THREE.AnimationMixer && window.AnimStack) {
+    var stack = AnimStack.build(clips);
+    if (bones > 0 && !stack.armMotion) {
+      gapNoAnim = true;
+    } else {
+      obj.visible = false;
+      mixer = new THREE.AnimationMixer(obj);
+      actions = stack.clips.map(function (c) { return mixer.clipAction(c); });
+      clips.forEach(function (c, i) {
+        var opt = document.createElement('option');
+        opt.value = i; opt.textContent = c.name.replace(/^.*\|/, '');
+        clipSel.appendChild(opt);
+      });
+      clipSel.disabled = false;
+      var idleIdx = clips.findIndex(function (c) { return /idle/i.test(c.name); });
+      playClip(idleIdx >= 0 ? idleIdx : stack.baseIndex);
+      mixer.update(0.01);
+      obj.visible = true;
+    }
+  } else if (!clips.length && bones > 0) {
+    gapNoAnim = true;
+  } else if (!clips.length) {
+    /* Boneless object/prop: a static display IS its real state. */
     var opt0 = document.createElement('option');
-    opt0.value = 0; opt0.textContent = idle.ok ? 'Idle (procedural)' : 'Rest pose';
+    opt0.value = 0; opt0.textContent = 'Rest pose';
     clipSel.appendChild(opt0);
-    if (!idle.ok) idle = null;
   }
-  if (clips.length && window.THREE.AnimationMixer) {
-    mixer = new THREE.AnimationMixer(obj);
-    actions = clips.map(function (c) { return mixer.clipAction(c); });
-    clips.forEach(function (c, i) {
-      var opt = document.createElement('option');
-      opt.value = i; opt.textContent = c.name.replace(/^.*\|/, '');
-      clipSel.appendChild(opt);
-    });
-    clipSel.disabled = false;
-    var idleIdx = clips.findIndex(function (c) { return /idle/i.test(c.name); });
-    playClip(idleIdx >= 0 ? idleIdx : 0);
+  if (gapNoAnim) {
+    obj.visible = false;
+    if (viewerHead) viewerHead.textContent = entry.name + ' — no real full-body animation yet (named gap: docs/anim-audit-2026-11-08.md)';
+    btnPlay.disabled = true;
+    btnPlay.setAttribute('aria-disabled', 'true');
+    btnPlay.textContent = 'No clip';
+    btnPlay.setAttribute('aria-pressed', 'false');
+    loadEl.classList.add('is-hidden');
+    mtoast(entry.name + ': no real animation yet — logged as a gap, not faked');
+    return;
   }
   /* P2-2: a model with no real clips and no working procedural idle has
    * nothing to pause. Show an honest disabled "No clip" button instead
    * of a dead "Pause" that looks pressed. (idle is null here exactly
    * when there is no working idle: the "Rest pose" case, or no
    * ModelPrep at all. mixer is set only when real clips exist.) */
-  var hasMotion = (mixer && actions.length > 0) || !!idle;
+  var hasMotion = !!(mixer && actions.length > 0);
   playing = true;
   if (hasMotion) {
     btnPlay.disabled = false;

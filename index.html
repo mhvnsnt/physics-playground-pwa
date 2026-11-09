@@ -91,21 +91,12 @@ html,body{background:#e8eef6;color:#16202e}
       <div class="demo-side">
         <div class="hint-bar"><b>1 finger</b> rotate &middot; <b>2 fingers</b> pinch zoom + pan</div>
         <div class="viewer-name" id="viewerName">Models</div>
-        <div class="local-load" id="localLoad">
-          <div class="ll-head"><b>Load from this device</b><span class="ll-priv">Stays on your device · never uploaded</span></div>
-          <div class="ll-actions">
-            <button class="btn btn-primary" id="llFiles" type="button">Open files…</button>
-            <button class="btn" id="llFolder" type="button">Open folder…</button>
-          </div>
-          <div class="ll-drop" id="llDrop">or drop .glb / .gltf / .fbx (+ textures) here</div>
-          <input type="file" id="llInput" multiple accept=".glb,.gltf,.fbx,.bin,.png,.jpg,.jpeg,.webp,.ktx2,.tga" hidden>
-          <input type="file" id="llDirInput" webkitdirectory multiple hidden>
-          <div class="ll-current is-hidden" id="llCurrent">
-            <span id="llCurName"></span>
-            <button class="btn" id="llToLab" type="button">Test in Lab ›</button>
-            <button class="btn btn-danger" id="llForget" type="button">Remove</button>
-          </div>
-        </div>
+        <!-- MODELS SHIP IN THE GAME LAW (owner 2026-11-08): real games
+             don't ask the player for model files — the roster below IS the
+             game's models, served by the game. The device file loader that
+             used to sit here is an intake tool, not a game screen: it is
+             unwired from every player path (local-models.js stays in the
+             repo for intake work, it is simply not part of the game). -->
         <div class="model-list" id="modelList" role="listbox" aria-label="Models"></div>
         <div class="control-row">
           <select class="clip-select" id="clipSelect" aria-label="Animation clip" disabled></select>
@@ -274,8 +265,9 @@ html,body{background:#e8eef6;color:#16202e}
 <script defer src="lab/core/rig.js"></script>
 <script defer src="lab/core/model-prep.js"></script>
 <script defer src="lab/core/model-restore.js"></script>
+<script defer src="lab/core/anim-stack.js"></script>
 <script defer src="model-viewer.js"></script>
-<script defer src="local-models.js"></script>
+<!-- local-models.js unwired from the player path 2026-11-08 (MODELS SHIP IN THE GAME LAW) — file kept in repo as an intake tool. -->
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/xpbd.js -->
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/moveset.js -->
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/capture.js -->
@@ -315,6 +307,7 @@ html,body{background:#e8eef6;color:#16202e}
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-videodownloader.js -->
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-anatomy.js -->
 <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-anatomy-layers.js -->
+<script defer src="lab/lab-panel-manager.js"></script>
 <script defer src="lab/lab-boot.js"></script>
 <script defer src="lab/lab-mainmenu-v2.js"></script>
 <script defer src="lab/lab-glass-entry.js"></script>

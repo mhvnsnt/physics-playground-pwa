@@ -9,6 +9,26 @@ means the clip carries keys for the bone whose values never change
 (baked at bind pose). This replaces the older channel-count claims:
 tracks existing is not the same as motion existing.
 
+## CORRECTION (same day, 2026-11-08 — read this first)
+
+The first version of this audit (PR #66) contained a wrong claim, made by
+this lane's own tool: Ryusan's and Tobi's CMU clip was reported as having a
+**corrupt time track** (durations of 3.3e+35 s / 1.3e+29 s, "effectively frozen").
+**That was false.** Both files are EXT_meshopt_compression GLBs: their binary
+chunks hold compressed buffers, and the first parser read the raw compressed
+bytes as floats — garbage that mimics motion. Decoded properly (MeshoptDecoder),
+the clip is a healthy **2.958 s** boxing clip: 24 moving nodes, arms 10/50 moving,
+and it plays normally in the app (three.js decodes meshopt via the wired
+MeshoptDecoder). The same raw-byte error inflated the moving counts of every
+meshopt file in the first run (Essi, Poppy, KirillVolkov, Baigo, O'rn, Lestya).
+All meshopt entries in this version were re-measured from decoded files; the
+tool now REFUSES raw-byte measurement of meshopt GLBs instead of guessing.
+Conclusions that did NOT change: Essi / Poppy / KirillVolkov / Baigo / O'rn
+still measure 0 moving nodes after decode (their gap entries stand), and every
+no-clip and not-served finding stands (clip lists and served checks are in the
+JSON header / HTTP layer, which compression cannot fake). Lestya's true state:
+six 0.417 s partial rig clips (face/parts), arms 0/77 — no full-body base clip.
+
 ## The headline finding (why every model stood in T-pose)
 
 Pond's only clip, PondStep (1.29 s, 674 channels, 226 tracked nodes), moves
@@ -31,8 +51,8 @@ is over Cloudflare Pages' 25 MiB per-file cap (repo size in the table).
 | Scarlett | examples/scarlett/Scarlett.glb | yes | 20732212 | NO CLIPS |
 | Madelyn | examples/madelyn/Madelyn.glb | yes | 6826020 | Control RigAction (0.00s · 0 mov / 522 flat · arms 0/80) |
 | Pond | examples/pond/Pond.glb | yes | 11763020 | PondStep (1.29s · 6 mov / 220 flat · arms 0/22) |
-| Ryusan | examples/ryusan/Ryusan.glb | yes | 2121260 | CMU135_04_boxing (3.32e+35s CORRUPT · 73 mov / 0 flat · arms 50/50) |
-| Tobi | examples/tobi/Tobi.glb | yes | 4119856 | CMU135_04_boxing (1.27e+29s CORRUPT · 65 mov / 8 flat · arms 42/50) |
+| Ryusan | examples/ryusan/Ryusan.glb | yes | 2121260 | CMU135_04_boxing (2.96s · 24 mov / 49 flat · arms 10/50) |
+| Tobi | examples/tobi/Tobi.glb | yes | 4119856 | CMU135_04_boxing (2.96s · 24 mov / 49 flat · arms 10/50) |
 | Menajerii | examples/menajerii/Menajerii.glb | yes | 13896480 | NO CLIPS |
 | Megami | examples/megami/Megami.glb | yes | 19511148 | NO CLIPS |
 | Chatur | examples/chatur/Chatur.glb | yes | 2361776 | NO CLIPS |
@@ -54,9 +74,9 @@ is over Cloudflare Pages' 25 MiB per-file cap (repo size in the table).
 | Qhala | examples/qhala/Qhala.glb | yes | 3531852 | NO CLIPS |
 | O'rn | examples/orn/Orn.glb | yes | 20017256 | 000_HorsemannAction (0.00s · 0 mov / 171 flat · arms 0/75) |
 | MrSmith | examples/mrsmith/MrSmith.glb | yes | 10661612 | NO CLIPS |
-| KirillVolkov | examples/kirillvolkov/KirillVolkov.glb | yes | 7741220 | rigAction (12690.33s · 0 mov / 742 flat · arms 0/74) |
+| KirillVolkov | examples/kirillvolkov/KirillVolkov.glb | yes | 7741220 | rigAction (0.04s · 0 mov / 742 flat · arms 0/74) |
 | Baigo | examples/baigo/Baigo.glb | yes | 6794744 | rigAction (0.00s · 0 mov / 652 flat · arms 0/74) |
-| Lestya | examples/lestya/Lestya.glb | yes | 3785300 | rig_anus (12690.33s · 780 mov / 0 flat · arms 77/77); rig_blink_bot (3.68e+27s CORRUPT · 779 mov / 1 flat · arms 77/77); rig_blink_top (1.79e+28s CORRUPT · 779 mov / 1 flat · arms 77/77); rig_fist (2.31e+38s CORRUPT · 779 mov / 1 flat · arms 77/77); rig_vag (2.57e+19s CORRUPT · 780 mov / 0 flat · arms 77/77); shoes (1.8e+38s CORRUPT · 779 mov / 1 flat · arms 77/77) |
+| Lestya | examples/lestya/Lestya.glb | yes | 3785300 | rig_anus (0.42s · 13 mov / 767 flat · arms 0/77); rig_blink_bot (0.42s · 8 mov / 772 flat · arms 0/77); rig_blink_top (0.42s · 8 mov / 772 flat · arms 0/77); rig_fist (0.42s · 76 mov / 704 flat · arms 0/77); rig_vag (0.42s · 30 mov / 750 flat · arms 0/77); shoes (0.42s · 48 mov / 732 flat · arms 0/77) |
 | BioFemale | examples/biofemale/BioFemale.glb | yes | 10248792 | NO CLIPS |
 | Succubus | examples/succubus/Succubus.glb | yes | 12078648 | NO CLIPS |
 | Piranha Plant | examples/piranha-plant/PiranhaPlant.glb | yes | 20382992 | FlipMocap (21.38s · 21 mov / 97 flat · arms 8/16); UAL_Idle (2.50s · 16 mov / 102 flat · arms 8/16); UAL_Walk (1.33s · 23 mov / 95 flat · arms 10/16) |
@@ -98,7 +118,7 @@ is over Cloudflare Pages' 25 MiB per-file cap (repo size in the table).
 ## Named animation gaps (served, but no real arm-moving full-body clip)
 
 - **Pond** — FIXED in this lane: `PondIdle` + `PondWalk` retargeted from the held UAL clip set onto her own rig (Blender, armature-space delta transfer; see tools/retarget notes in the Step-1 PR). PondStep kept as her own clip; the runtime layering (AnimStack) plays her clips over the widest-coverage real base, so PondStep no longer leaves her arms at bind.
-- **Ryusan / Tobi** — their CMU135_04_boxing clip moves arms (73 / 65 moving nodes) but its TIME track is corrupt in the file (durations measure 3.3e+35 s / 1.3e+29 s), so at runtime the clip is effectively frozen. Re-export of the clip timing owed; until then AnimStack layering cannot rescue them and the viewer gate names them as gaps rather than presenting a frozen statue as alive.
+- **Ryusan / Tobi** — CORRECTED (see top): CMU135_04_boxing is a real 2.958 s clip, 24 moving nodes, arms 10/50 moving, meshopt-compressed in the file and decoded by the app at load. NOT a gap: AnimStack picks it as their base layer and they pass the arm gate.
 - **Madelyn** — only clip is a 0.0 s control-rig action, 522 tracked nodes, 0 moving. No real clip exists in the served file. Gap.
 - **Scarlett, Menajerii, Megami, Chatur, Spooki, Qhala, MrSmith, BioFemale, Succubus, Chun-li Summer** — served GLBs contain NO animation clips at all. Their source .blends / banks are the fix path (SmutBase-six bank clips are held in the western-heart repo banks); until real clips land on their own rigs, the viewer presents the named-gap state, not a bind-pose statue.
 - **Essi, Poppy, KirillVolkov, Baigo** — each carries a single rig action with 0 moving nodes (506 / 431 / 742 / 652 tracked-but-flat). Same class as Madelyn: no real clip in the served file. Gap.

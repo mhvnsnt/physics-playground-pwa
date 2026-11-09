@@ -35,6 +35,13 @@
  *    female ejaculate is a separate small Skene secretion.
  *  - Vomit exit velocity was never measured: 2–3 m/s is DERIVED
  *    (GAG-RESEARCH §5) and labelled in every expulsion payload.
+ *  - FLUID APPEARANCE (2026-11-09): colour + consistency are computed
+ *    by fluid-appearance.mjs from state + profile + recent inputs.
+ *    Every excretory event (void, bowel_release, expulsion, leaks,
+ *    squirt, female_ejaculate, sweat_onset, fear_evacuation) carries
+ *    an `appearance` payload; meals may declare pigments[] (beetroot,
+ *    B2, dyes…) which age on the pigment clock and tint later outputs.
+ *    Tables + sources: FLUID-VARIANCE-SPEC.md.
  *  - Physical reactions are never coded as desire/consent
  *    (concordance r≈0.26, BIOLOGY-SYSTEM §4).
  */
@@ -47,6 +54,7 @@
  * through the documented interface (tick(dtSeconds, stimuli),
  * getState()) — see organEmit / the organ block in tick(). */
 import { VaginalCanal, RectalCanal, Uterus } from './organ-reactivity.mjs';
+import * as FA from './fluid-appearance.mjs';
 
 'use strict';
 
@@ -268,6 +276,10 @@ function createBodyState(profileJson, opts) {
   var rng = mulberry32(hashSeed(subject));
   var L = deriveLimits(P);
   var R = deriveRates(P);
+  /* Fluid-appearance variance hooks (fluid-appearance.mjs): read from
+   * her profile fields when present, else population-sampled ONCE and
+   * frozen — a DESIGN seed, flagged in hooks.beeturiaBasis. */
+  var FA_HOOKS = FA.deriveVarianceHooks(P, subject);
 
   /* Living-organ layer (PR #84) consumed via its documented
    * interface: same profile in, named stimuli per tick, organ events
@@ -318,6 +330,7 @@ function createBodyState(profileJson, opts) {
     skinBlush: 0, blushAtMin: -10, skinPallor: 0, skinFlush: 0,
     cycleDay: opts.cycleDay || 1,
     mensesMl: 0,
+    pigmentClock: [],           /* dietary pigment loads {id, dose, atMin} — aged by tick, tint fluids via fluid-appearance.mjs */
     sebumClass: pc(P, 'sebum_level_class', 'typical'), /* slow endocrine only */
     squirtEnabled: !!opts.squirtEnabled,
     lactating: !!opts.lactating,
@@ -346,14 +359,28 @@ function createBodyState(profileJson, opts) {
     return e;
   }
   function stomachColour() {
-    var tot = 0, best = null, bestW = -1, solidW = 0;
+    var tot = 0, best = null, bestHex = null, bestW = -1, solidW = 0;
     for (var i = 0; i < S.stomachContents.length; i++) {
       var m = S.stomachContents[i];
       tot += m.volume_ml;
-      if (m.volume_ml > bestW) { bestW = m.volume_ml; best = m.dominant_colour; }
+      if (m.volume_ml > bestW) { bestW = m.volume_ml; best = m.dominant_colour; bestHex = m.colour_hex || null; }
       solidW += m.volume_ml * (1 - (m.liquid_fraction || 0));
     }
-    return { colour: best || 'bile-green', solidFraction: tot > 0 ? solidW / tot : 0 };
+    return { colour: best || 'bile-green', hex: bestHex, solidFraction: tot > 0 ? solidW / tot : 0 };
+  }
+
+  /* ----- fluid appearance (fluid-appearance.mjs) ------------------
+   * Every excretory event is decorated with an `appearance` payload
+   * computed from live state (hydration, transit, cycle), HER
+   * variance hooks and the pigment clock. See FLUID-VARIANCE-SPEC.md. */
+  function activeFor(target) { return FA.activePigments(S.pigmentClock, S.tMin, target, FA_HOOKS); }
+  function urineApp(extra) {
+    return FA.urineAppearance(Object.assign(
+      { hydration: S.hydration, active: activeFor('urine'), menses: S.cycleDay <= 5 }, extra || {}));
+  }
+  function bowelForm() { return clamp(Math.round(R.stoolFormTypical + (R.transitMidH > 35 ? -0.5 : 0.3)), 1, 7); }
+  function stoolApp(bristol) {
+    return FA.stoolAppearance({ bristol: bristol || bowelForm(), transitH: R.transitMidH, active: activeFor('stool') });
   }
 
   /* ----- inputs ----- */
@@ -364,10 +391,15 @@ function createBodyState(profileJson, opts) {
       fermentable_g: meal.fermentable_g || 0,
       liquid_fraction: meal.liquid_fraction !== undefined ? meal.liquid_fraction : 0.55,
       dominant_colour: meal.dominant_colour || 'mixed',
+      colour_hex: meal.colour_hex || null,   /* explicit dye colour wins over the name table (fluid-appearance) */
       coffee: !!meal.coffee,
       remaining_ml: meal.volume_ml || 0,
       eatenAtMin: S.tMin
     };
+    /* dietary pigment loads start their clock at the meal: beetroot
+     * betacyanin, B2 riboflavin, food dyes… (fluid-appearance PIGMENTS) */
+    if (Array.isArray(meal.pigments)) for (var pg = 0; pg < meal.pigments.length; pg++)
+      S.pigmentClock.push({ id: meal.pigments[pg].id, dose: meal.pigments[pg].dose, atMin: S.tMin });
     S.stomachContents.push(rec);
     S.stomachFillMl += rec.volume_ml;
     if (S.stomachFillMl > L.gastricHardMl) {
@@ -394,11 +426,11 @@ function createBodyState(profileJson, opts) {
     /* a glass of water does not drive the reflex — meals do */
     if (rec.volume_ml >= 300)
       S.gastrocolicWindows.push({ fromMin: S.tMin + 15, toMin: S.tMin + 90, strength: strength, urgeFired: false });
-    emit('eat', { volume_ml: rec.volume_ml, colour: rec.dominant_colour });
+    emit('eat', { volume_ml: rec.volume_ml, colour: rec.dominant_colour, pigment_ids: Array.isArray(meal.pigments) ? meal.pigments.map(function (p) { return p.id; }) : [] });
     return rec;
   }
-  function drink(ml, colour) {
-    return eat({ volume_ml: ml, liquid_fraction: 0.95, dominant_colour: colour || 'clear' });
+  function drink(ml, colour, pigments) {
+    return eat({ volume_ml: ml, liquid_fraction: 0.95, dominant_colour: colour || 'clear', pigments: pigments });
   }
   function setInputs(inp) {
     if (!inp) return;
@@ -420,15 +452,15 @@ function createBodyState(profileJson, opts) {
     var v = S.bladderMl * 0.92;
     S.bladderMl -= v;
     S.bladderUrgeFired = false;
-    return emit('void', { volume_ml: Math.round(v), voluntary: true });
+    return emit('void', { volume_ml: Math.round(v), voluntary: true, appearance: urineApp() });
   }
   function releaseBowel() {
     if (S.rectalG < L.rectalPerceptionMl) return null;
     var v = S.rectalG * 0.9;
     S.rectalG -= v;
     S.bowelUrgeLevel = 0; S.bowelUrgeSinceMin = -1;
-    var form = clamp(Math.round(R.stoolFormTypical + (R.transitMidH > 35 ? -0.5 : 0.3)), 1, 7);
-    return emit('bowel_release', { volume_g: Math.round(v), bristol: form, voluntary: true });
+    var form = bowelForm();
+    return emit('bowel_release', { volume_g: Math.round(v), bristol: form, voluntary: true, appearance: stoolApp(form) });
   }
   function deferBowel() { S.bowelDeferredUntilMin = S.tMin + 25; }
 
@@ -440,7 +472,7 @@ function createBodyState(profileJson, opts) {
     var leak = clamp((frac - 0.4) * 60 * (40 / Math.max(15, L.pelvicToneCmH2O)), 0, 50);
     if (leak < 1) return null;
     S.bladderMl -= leak;
-    return emit('stress_leak', { trigger: kind, volume_ml: Math.round(leak * 10) / 10, source_field: 'pelvic_floor_tone_class' });
+    return emit('stress_leak', { trigger: kind, volume_ml: Math.round(leak * 10) / 10, source_field: 'pelvic_floor_tone_class', appearance: urineApp() });
   }
   function applyLaughter() {
     /* giggle incontinence: case-literature only, low probability,
@@ -449,7 +481,7 @@ function createBodyState(profileJson, opts) {
     if (frac >= 0.75 && rng() < 0.05) {
       var v = S.bladderMl * 0.95;
       S.bladderMl -= v;
-      return emit('giggle_void', { volume_ml: Math.round(v), note: 'case-literature route, low probability (INV §10)' });
+      return emit('giggle_void', { volume_ml: Math.round(v), note: 'case-literature route, low probability (INV §10)', appearance: urineApp() });
     }
     return applyAbdominalSpike('laugh');
   }
@@ -462,7 +494,7 @@ function createBodyState(profileJson, opts) {
       S.bladderMl -= v;
       var b = S.rectalG * 0.85;
       S.rectalG -= b;
-      return emit('fear_evacuation', { urine_ml: Math.round(v), stool_g: Math.round(b), note: 'low-probability/high-threshold model — no defensible pooled rate (INV §10/§11)' });
+      return emit('fear_evacuation', { urine_ml: Math.round(v), stool_g: Math.round(b), note: 'low-probability/high-threshold model — no defensible pooled rate (INV §10/§11)', appearance: { urine: urineApp(), stool: stoolApp() } });
     }
     S.gsrSpikeAtMin = S.tMin;
     return null;
@@ -502,13 +534,13 @@ function createBodyState(profileJson, opts) {
     var uev = organs.uterus.tick(0.1, { arousal01: S.arousal, orgasmActive: true });
     for (var ui = 0; ui < uev.length; ui++) out.push(organEmit(uev[ui]));
     if (S.arousal >= 0.6)
-      out.push(emit('female_ejaculate', { volume_ml: Math.round((1 + rng() * 3) * 10) / 10, source: 'Skene glands — distinct from squirting (INV §8)' }));
+      out.push(emit('female_ejaculate', { volume_ml: Math.round((1 + rng() * 3) * 10) / 10, source: 'Skene glands — distinct from squirting (INV §8)', appearance: FA.skeneAppearance() }));
     if (S.squirtEnabled && S.bladderMl >= 30) {
       /* squirting = bladder-state event (Salama 2015): the bladder
        * that filled during arousal empties at the event */
       var v = S.bladderMl * 0.8;
       S.bladderMl -= v;
-      out.push(emit('squirt', { volume_ml: Math.round(v), source: 'bladder-origin transurethral (Salama 2015, INV §8)' }));
+      out.push(emit('squirt', { volume_ml: Math.round(v), source: 'bladder-origin transurethral (Salama 2015, INV §8)', appearance: urineApp({ dilute: true }) }));
     } else if (S.bladderMl / L.bladderCapacityMl >= 0.9) {
       out.push(emit('coital_leak', { note: 'event type only — prevalence data unusable, no rate modelled (INV §10)' }));
     }
@@ -573,7 +605,8 @@ function createBodyState(profileJson, opts) {
           event_index: idx, volume_ml: Math.round(vol),
           colour: colour, velocity_m_s: ANCHOR.expulsionVelocityMs, velocity_basis: 'DERIVED 2–3 m/s — exit velocity never measured (GAG-RESEARCH §5)',
           duration_s: Math.round(durS * 10) / 10,
-          pressure_mmhg: Math.round(emeticPressure('expulsion'))
+          pressure_mmhg: Math.round(emeticPressure('expulsion')),
+          appearance: FA.vomitAppearance({ mealName: colour, mealHex: sc.hex, solidFraction: sc.solidFraction, eventIndex: idx })
         });
         /* remove expelled volume across records, oldest first */
         var rem = vol;
@@ -651,7 +684,7 @@ function createBodyState(profileJson, opts) {
       /* HER capacity is the limit: the reflex fires, she voids */
       var v = S.bladderMl * 0.92;
       S.bladderMl -= v; S.bladderUrgeFired = false; S._fullFired = false;
-      emit('void_involuntary', { volume_ml: Math.round(v), cause: 'capacity reflex — cortical inhibition overridden (INV §10)', limit_ml: Math.round(L.bladderCapacityMl), source_field: 'bladder_capacity_class' });
+      emit('void_involuntary', { volume_ml: Math.round(v), cause: 'capacity reflex — cortical inhibition overridden (INV §10)', limit_ml: Math.round(L.bladderCapacityMl), source_field: 'bladder_capacity_class', appearance: urineApp() });
     }
     if (S.bladderMl < L.bladderUrgeMl * 0.7) { S.bladderUrgeFired = false; S._fullFired = false; }
 
@@ -697,7 +730,7 @@ function createBodyState(profileJson, opts) {
     if (S.rectalG >= L.rectalMaxMl) {
       var bv = S.rectalG * 0.9;
       S.rectalG -= bv; S.bowelUrgeLevel = 0; S.bowelUrgeSinceMin = -1;
-      emit('bowel_release', { volume_g: Math.round(bv), voluntary: false, cause: 'max tolerated volume — her rectal limit (INV §11)', limit_g: Math.round(L.rectalMaxMl) });
+      emit('bowel_release', { volume_g: Math.round(bv), voluntary: false, cause: 'max tolerated volume — her rectal limit (INV §11)', limit_g: Math.round(L.rectalMaxMl), appearance: stoolApp() });
     }
 
     /* flatus: fermentation peaks hours after the meal (INV §16) */
@@ -728,7 +761,7 @@ function createBodyState(profileJson, opts) {
       S.sweatLatencyTimerMin += dtMin;
       if (S.sweatLatencyTimerMin >= mods.sweatLatencyMin) {
         S.sweatThermalActive = true;
-        emit('sweat_onset', { latency_min: Math.round(mods.sweatLatencyMin * 10) / 10, exertion: S.exertion });
+        emit('sweat_onset', { latency_min: Math.round(mods.sweatLatencyMin * 10) / 10, exertion: S.exertion, appearance: FA.sweatAppearance({ chromhidrosisClass: FA_HOOKS.chromhidrosisClass, lipofuscinOxidation: FA_HOOKS.lipofuscinOxidation }) });
       }
     } else if (S.exertion < 0.2 && !S.heat) { S.sweatThermalActive = false; S.sweatLatencyTimerMin = 0; }
     if (S.sweatThermalActive) S.sweatThermalMl += mods.sweatThermalMlH * dtMin / 60; /* rate already carries her sweatFactor via exertionMods */
@@ -764,10 +797,10 @@ function createBodyState(profileJson, opts) {
       emit('sphincter_fatigue_limit', { ceiling: Math.round(L.fatigueCeiling), source_field: 'anal_sphincter_tone_class' });
       if (S.rectalG >= L.rectalUrgencyMl * 0.8) {
         var fv = S.rectalG * 0.85; S.rectalG -= fv; S.bowelUrgeLevel = 0;
-        emit('bowel_release', { volume_g: Math.round(fv), voluntary: false, cause: 'sphincter fatigue at her ceiling' });
+        emit('bowel_release', { volume_g: Math.round(fv), voluntary: false, cause: 'sphincter fatigue at her ceiling', appearance: stoolApp() });
       } else if (S.bladderMl >= L.bladderCapacityMl * 0.8) {
         var lv = Math.min(50, S.bladderMl * 0.1); S.bladderMl -= lv;
-        emit('stress_leak', { trigger: 'fatigue', volume_ml: Math.round(lv) });
+        emit('stress_leak', { trigger: 'fatigue', volume_ml: Math.round(lv), appearance: urineApp() });
       }
     }
 
@@ -775,6 +808,11 @@ function createBodyState(profileJson, opts) {
     var em = S.emetic;
     em.gagLoad = Math.max(0, em.gagLoad - 0.03 * dtMin);
     em.adaptBonus = Math.max(0, em.adaptBonus - 0.002 * dtMin);
+    /* pigment clock housekeeping: drop loads past their clear window */
+    if (S.pigmentClock.length) S.pigmentClock = S.pigmentClock.filter(function (pe) {
+      var pd = FA.pigmentDef(pe.id);
+      return pd && (S.tMin - pe.atMin) / 60 <= pd.clearH + 1;
+    });
     var totalLoad = em.load + em.gagLoad;
     if (em.phase === 'idle' && S.tMin >= em.refractoryUntilMin && totalLoad >= L.vomitThreshold)
       startProdrome();
@@ -843,6 +881,14 @@ function createBodyState(profileJson, opts) {
       gas_ml: Math.round(S.gasMl),
       cycle: { day: S.cycleDay, phase: phase, water_retention_kg: waterKg, menses_ml: Math.round(S.mensesMl * 10) / 10 },
       sebum_class: S.sebumClass, /* slow endocrine variable — no acute route exists (INV §5) */
+      fluid_appearance: {
+        hooks: FA_HOOKS,
+        urine_now: urineApp(),
+        discharge_now: FA.dischargeAppearance({ phase: phase, baselineMlDay: R.dischargeBaselineMlDay }),
+        sebum_surface: FA.sebumSurface({ sebumClass: S.sebumClass }),
+        sweat_now: FA.sweatAppearance({ chromhidrosisClass: FA_HOOKS.chromhidrosisClass, lipofuscinOxidation: FA_HOOKS.lipofuscinOxidation }),
+        active_pigments: { urine: activeFor('urine'), stool: activeFor('stool') }
+      },
       emetic: { phase: S.emetic.phase, load: Math.round((S.emetic.load + S.emetic.gagLoad) * 100) / 100, threshold: L.vomitThreshold },
       face_stack: faceStack(),
       stretch_limits: { vaginal: Math.round(stretchLimitFor(P, L, 'vaginal', S.arousal) * 100) / 100, anal: Math.round(stretchLimitFor(P, L, 'anal', S.arousal) * 100) / 100 },
@@ -852,7 +898,7 @@ function createBodyState(profileJson, opts) {
   }
 
   return {
-    subject: subject, limits: L, rates: R, organs: organs,
+    subject: subject, limits: L, rates: R, organs: organs, varianceHooks: FA_HOOKS,
     eat: eat, drink: drink, setInputs: setInputs, tick: tick,
     voidBladder: voidBladder, releaseBowel: releaseBowel, deferBowel: deferBowel,
     applyAbdominalSpike: applyAbdominalSpike, applyLaughter: applyLaughter,

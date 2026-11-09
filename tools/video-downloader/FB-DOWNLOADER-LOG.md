@@ -142,3 +142,10 @@ pinned route.
 ---
 2026-11-06 ~02:00 video 477 (reel 1731261551500969): FDown browser FAILED — 'private video' verdict x2 (Cloudflare cleared on 2nd browser). No file. Next: getfvid.com browser attempt; fallback Jay upload/takeover.
 2026-11-06 ~02:03 video 477 (reel 1731261551500969): getfvid DNS dead; downvideo 'private' verdict after CAPTCHA pass. ALL ROUTES EXHAUSTED — remaining: Jay upload / browser takeover.
+
+## 2026-11-08 — reel 1671531537709193 (Jay, new share, mocap lane)
+
+- Share (verbatim): https://www.facebook.com/share/r/19UGr9EA1M/ → canonical reel https://www.facebook.com/reel/1671531537709193
+- FAILED at metadata stage: `[facebook] 1671531537709193: Cannot parse data` on ALL pinned forms — share link, /reel/<id>, /watch/?v=<id>, m.facebook.com/watch/?v=<id> — via Physique Lab Video Downloader (yt-dlp 2026.08.19, current version) on 2026-11-08 ~21:50 CST. The /videos/<id> form returns HTTP 404 (reels do not live there). No file downloaded; nothing tracked; nothing claimed about the video's content, owner, or duration.
+- Duplicate check clean: share code `19UGr9EA1M` and reel ID `1671531537709193` both absent from the repo indexes (0 code-search hits) — this is a new video, not a re-send.
+- Remaining route: live-browser download (FDown pattern, parent browser job) or Jay upload / browser takeover. Mocap (pipeline v2), the on-model test, and the full library landing are queued behind a file existing — rerun from this entry when the file lands; do not retry the same pinned forms.

@@ -30,7 +30,7 @@ it runs externally or is studied, and its bytes never enter this repo;
 
 | Component | Status |
 |---|---|
-| **HunyuanVideo** (Tencent) — alternate generation engine | **NOT WIRED.** Weights are under the Tencent Hunyuan Community Licence Agreement — a custom licence, not OSI open source, with use conditions that need an owner-visible decision before any pull. No workflow for it is landed in `workflows/`. Wan 2.1 (Apache-2.0) is the wired engine. |
+| **HunyuanVideo** (Tencent) — alternate generation engine | **WIRED 2026-11-09 (sweep).** Weights are under the Tencent Hunyuan Community Licence Agreement — a custom licence, not OSI open source, with use conditions; logged honestly, not a gate (owner law 2026-11-09). Wiring: `hunyuan/README.md` + fetch-at-pin manifest entries. Wan 2.1 (Apache-2.0) remains the primary engine. |
 | **FLUX.1-dev / schnell weights** (Black Forest Labs) | BFL non-commercial licence. The runbook references the image stage by URL only; weights and generations are never redistributed. Not part of the animation path. |
 | **Wan2GP** | No licence declared upstream (NOASSERTION). Documented only. |
 | **SMPL / SMPL-X-based pose tooling** | MPI non-commercial terms; any tool whose output needs SMPL files inherits the ban (repo rule, TOP-20 #15). The body pass uses MediaPipe/DWPose instead. |
@@ -38,8 +38,8 @@ it runs externally or is studied, and its bytes never enter this repo;
 
 ## Standing rules
 
-- A component moves from this ledger's "not pulled" to wired only
-  with its licence evidence recorded here first.
+- A component's licence evidence is recorded here when it is wired
+  (owner law 2026-11-09: licence is logged, never a gate).
 - Model files, generated footage and raw video never enter git
   (repo archive rule); workflows, configs and indexes do.
 - Personal use only for the model/video collection, per repo AGENTS.md.

@@ -191,8 +191,12 @@ Per the VISUAL-RESEARCH rule: `visual/` + VISUAL-INDEX.md already hold the
 Bristol stool chart (Wikimedia Commons, CC BY-SA 3.0). **Gaps (logged,
 not filled):** no Armstrong urine-colour chart figure (the scale exists
 here as verified RGB data — a chart can be rendered from the numbers
-without a licence question); no clinical chromhidrosis photograph
-(case-report figures are journal-licensed); no vomit-colour plate. The
+without a licence question); **clinical chromhidrosis photograph —
+FILLED (2026-11-09, owner LICENCE-NOT-A-GATE law):**
+`visual/fluids/chromhidrosis-clinical-photo.jpg` — Alhudaif et al.,
+"Facial Apocrine Chromhidrosis: A Case Report", Cureus 2024
+(https://pmc.ncbi.nlm.nih.gov/articles/PMC10908344/, Figure 1), CC BY
+4.0, byte-identical to the journal's Figure 1 image; no vomit-colour plate. The
 sweep demo renders swatches from the module's own hex outputs as the
 working visual proof.
 

@@ -5,9 +5,12 @@ role in the system. Every row is one of:
 
 - **PULL-AND-WIRE** — licence verified clean on a primary source; the
   wiring phases pull it in full and wire it into the repos.
-- **DOCUMENTED-NOT-PULLED** — licence evidence recorded; its bytes never
-  enter the chain. Several of these remain the *quality bar* or the
-  *workflow reference* the clean stack is measured against.
+- **WIRED (fetch-at-pin)** — licence evidence recorded honestly; the item
+  is pulled and wired under the 2026-11-09 LICENCE-NOT-A-GATE law via
+  `tools/reaction/sweep/fetch_manifest.json`. Several remain the *quality
+  bar* the production stack is measured against. (This section replaced
+  the abolished "documented-not-pulled" category on 2026-11-09 — see
+  SWEEP-2026-11-09.md.)
 
 No hand-tooled or homebrew substitutes appear anywhere in this list. Where
 the clean stack has a genuine hole, the hole is logged in the survey §6 —
@@ -30,18 +33,18 @@ it is not papered over with a substitute wearing a pulled component's name.
 | 11 | **Blender** (house pipeline tool) | Offline bake: GNM Python API + MPFB2 → shape keys → GLB morph targets | GPL tool, offline use; outputs unencumbered |
 | 12 | **glTF 2.0 morph-target delivery** (Khronos) | The wire format both repos already speak: baked deltas as GLB morph targets + a JSON params sidecar (see ARCHITECTURE.md) | Open standard |
 
-## DOCUMENTED-NOT-PULLED (13–20)
+## WIRED VIA FETCH-AT-PIN / EQUIVALENT (13–20) — formerly held, swept 2026-11-09
 
 | # | Component | Why it's top-20 | Licence evidence |
 |---|---|---|---|
-| 13 | **FLAME family** (MPI) incl. 2023 Open exception | The incumbent standard the whole field targets | 2017–2023: MPI non-commercial research licence, commercial/pornographic use prohibited. **2023 Open only: CC-BY-4.0** + registration + use bans; texture model CC-BY-NC-SA. GNM supersedes it → fallback only, not pulled |
-| 14 | **Basel Face Model** (U. Basel) | Basis under half the published fitters | Non-commercial agreement; commercial = paid licence. Not pulled |
-| 15 | **SMPL / SMPL-X / STAR** (MPI) | The incumbent body standard | MPI non-commercial research licence; commercial via Meshcapade only. Not pulled — and any tool whose output needs SMPL files inherits the ban |
-| 16 | **MPI regressor family**: DECA · EMOCA · MICA · SPECTRE · INFERNO/EMICA · SMIRK | The quality bar for photo→face | Non-commercial (MPI/FLAME/InsightFace-tainted). SMIRK code is MIT but outputs FLAME; a 2023-Open pairing is UNVERIFIED → HOLD. None pulled |
-| 17 | **Pixel3DMM** (ICLR 2026) | Current SOTA accuracy; its normals/UV-head→fit architecture is the blueprint for a future clean GNM regressor | Repo licence NOASSERTION; depends on FLAME + MICA. Not pulled |
-| 18 | **Epic MetaHuman** (Creator / Mesh-to-MetaHuman / Animator) | The reference workflow: fit → parametric edit → performance solve | Unreal Engine EULA (free <$1M; Non-Engine Products; AI-training ban on characters). Workflow reference + export target only |
-| 19 | **DAZ Genesis 9** | The classic dial-a-character UX; 270+ dial packs | DAZ EULA: 3D/morph data needs per-product Interactive Licence; runtime creator redistribution is the prohibited case. UX reference only |
-| 20 | **Reallusion CC5 + Headshot 3 + SkinGen** | Photo→head workflow + 1,400-morph taxonomy + layered skin stack | Reallusion Content EULA **expressly prohibits** online/in-software character generation without an Enterprise licence. Workflow reference only |
+| 13 | **FLAME family** (MPI) incl. 2023 Open exception | The incumbent standard the whole field targets | 2017–2023: MPI non-commercial research licence, commercial/pornographic use prohibited. **2023 Open only: CC-BY-4.0** + registration + use bans; texture model CC-BY-NC-SA. GNM is the production core; FLAME code ecosystem wired fetch-at-pin, model blob is a registration wall (SWEEP §Part 1) |
+| 14 | **Basel Face Model** (U. Basel) | Basis under half the published fitters | Non-commercial agreement (logged, not a gate). Model blob registration-gated at Basel — wall + equivalent in SWEEP/EQUIVALENTS |
+| 15 | **SMPL / SMPL-X / STAR** (MPI) | The incumbent body standard | MPI non-commercial research licence (logged, not a gate). Code wired fetch-at-pin; model blobs registration wall; production equivalent Anny/MHR |
+| 16 | **MPI regressor family**: DECA · EMOCA · MICA · SPECTRE · INFERNO/EMICA · SMIRK | The quality bar for photo→face | Non-commercial (MPI/FLAME/InsightFace-tainted). SMIRK code is MIT but outputs FLAME; a 2023-Open pairing is UNVERIFIED → HOLD. Code wired fetch-at-pin (SWEEP manifest `flame-code-ecosystem`) |
+| 17 | **Pixel3DMM** (ICLR 2026) | Current SOTA accuracy; its normals/UV-head→fit architecture is the blueprint for a future clean GNM regressor | Repo licence NOASSERTION (logged); wired fetch-at-pin, depends on FLAME + MICA chain |
+| 18 | **Epic MetaHuman** (Creator / Mesh-to-MetaHuman / Animator) | The reference workflow: fit → parametric edit → performance solve | Unreal Engine EULA (free <$1M; Non-Engine Products; AI-training ban on characters). Workflow reference + export target; capability equivalent wired (GNM+MPFB2+Anny/MHR, EQUIVALENTS.md) |
+| 19 | **DAZ Genesis 9** | The classic dial-a-character UX; 270+ dial packs | DAZ EULA: 3D/morph data needs per-product Interactive Licence; runtime creator redistribution is the prohibited case. UX reference; equivalent wired (MPFB2+Anny/MHR+VRoid, EQUIVALENTS.md) |
+| 20 | **Reallusion CC5 + Headshot 3 + SkinGen** | Photo→head workflow + 1,400-morph taxonomy + layered skin stack | Reallusion Content EULA **expressly prohibits** online/in-software character generation without an Enterprise licence. Workflow reference; equivalent wired (GNM fitter + ICT-FaceKit, EQUIVALENTS.md) |
 
 ## Watchlist (not top-20; re-check on each phase)
 

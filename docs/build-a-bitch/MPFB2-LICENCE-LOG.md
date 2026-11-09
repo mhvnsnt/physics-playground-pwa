@@ -141,3 +141,17 @@ here, in the same PR that lands the asset:
 Log established 2026-11-09. **No packs bulk-vendored** (per scope);
 the first logged pulls land here when the bake wiring (ARCHITECTURE
 §5 items 4–6) reaches MPFB2 data.
+
+## CC-BY packs — swept 2026-11-09 (LICENCE-NOT-A-GATE)
+
+The 25 packs previously listed as "NOT CC0, excluded" are now catalogued
+for pull under the same per-asset logging procedure as the CC0 set, with
+attribution recorded per asset at pull time (procedure steps 1–5 above
+apply unchanged; step 5's attribution string is mandatory for these).
+Licence per pack section on the official index: CC-BY (attribution).
+Packs: Animal 02, Animal 03, Animal 04, Bodyparts 02, Bodyparts 03,
+Bodyparts 06, Dress 02, Dress 03, Equipment 02, Equipment 03, Glasses 02,
+Hats 03, Hats 04, Hair 02, Hair 03, Masks 02, Pants 02, Pants 03,
+Shirts 02, Shirts 03, Shoes 02, Shoes 03, Skirts 02, Suits 03,
+Underwear 02, Underwear 03. No bulk vendoring — pulls are logged
+per-asset at bake time, exactly as for CC0.

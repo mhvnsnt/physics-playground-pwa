@@ -54,8 +54,7 @@ the clip — nothing is faked, borrowed, or silently filled.
 4. **No ControlNet-conditioned workflow landed.** The body pass
    defines the DWPose control sequence; the workflow JSON that
    conditions Wan generation on it is not in `workflows/` yet.
-5. **HunyuanVideo not wired.** Named alternate generation engine;
-   blocked on its community-licence decision (see `LICENSES.md`).
+5. ~~HunyuanVideo not wired~~ **Wired 2026-11-09** as alternate engine via fetch-at-pin (see `hunyuan/README.md`); a GPU run of it is still unexecuted — same status as the Wan workflow's first run.
 
 ## Neighbours
 

@@ -174,4 +174,26 @@ console.log('(l) 24 h divergence');
   ok(a.state().sweat_thermal_ml !== m.state().sweat_thermal_ml, `same exercise block, different sweat (her sweat_rate_class): A${a.state().sweat_thermal_ml} vs M${m.state().sweat_thermal_ml} mL`);
 }
 
+console.log('(m) extreme-tail profiles: flagged, never clamped (owner direction 2026-11-08 23:52 CST)');
+{
+  ok(deriveLimits(adri).flags.length === 0 && deriveLimits(megami).flags.length === 0, 'landed roster profiles flag nothing — their values sit inside the typical bands');
+  const extreme = JSON.parse(JSON.stringify(megami));
+  const set = (k, v) => { extreme.profile[k] = { ...extreme.profile[k], value: v }; };
+  set('bladder_capacity_class', 1100); set('gastric_capacity_class', 2600);
+  set('anal_sphincter_tone_class', 180); set('whole_gut_transit_h', [60, 120]);
+  const L = deriveLimits(extreme);
+  ok(L.bladderCapacityMl === 1100 && L.gastricComfortMl === 2600, 'extreme capacities pass through unclamped (1100 mL bladder, 2600 mL gastric)');
+  ok(L.rectalUrgencyMl > 280, `rectal urgency ${Math.round(L.rectalUrgencyMl)} exceeds the old typical cap 280 — derived from her tone × transit, not pulled back`);
+  ok(L.fatigueCeiling === 180, 'fatigue ceiling = her extreme tone (180), not clamped to the old 90');
+  ok(L.flags.some(f => f.field === 'bladderCapacityMl' && f.status === 'beyond-typical'), 'extreme values are FLAGGED beyond-typical in limits.flags');
+  ok(L.flags.every(f => f.status === 'beyond-typical' || f.status === 'beyond-envelope'), 'validation flags only — nothing is ever rejected');
+  const b = createBodyState(extreme, { initialBladderMl: 1000 });
+  for (let m = 0; m < 30; m++) b.tick(1, {});
+  ok(count(b, 'void_involuntary') === 0 && b.state().bladder_ml >= 1000, "engine honours her extreme capacity — no reflex void at a typical girl's overflow point");
+  const beyond = JSON.parse(JSON.stringify(megami));
+  beyond.profile.bladder_capacity_class = { ...beyond.profile.bladder_capacity_class, value: 2600 };
+  const Lb = deriveLimits(beyond);
+  ok(Lb.bladderCapacityMl === 2600 && Lb.flags.some(f => f.field === 'bladderCapacityMl' && f.status === 'beyond-envelope'), 'beyond-envelope values are accepted as data and flagged beyond-envelope — still not clamped');
+}
+
 console.log(`\nbiology-runtime: ${checks} checks passed`);

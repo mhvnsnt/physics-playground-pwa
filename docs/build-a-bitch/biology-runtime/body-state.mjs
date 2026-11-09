@@ -103,6 +103,40 @@ var ANCHOR = {
 /* Every limit the engine enforces, computed from HER profile.
  * Direct fields are used verbatim; derived ones name their profile
  * inputs and their population anchor. */
+/* ---------- extreme-tail policy (owner direction 2026-11-08 23:52 CST) ----------
+ * "Take our models in game to extremes biologically with real extreme
+ * biological results and reactions." Per-character limits ACCEPT
+ * extreme-tail profile values: nothing in this engine clamps a profile
+ * value to a population median or a typical range. Validation runs
+ * ONLY against the absolute measured human envelope below, and it
+ * FLAGS — never rejects, never clamps. A trained character whose
+ * capacities sit far out on the measured distribution runs at those
+ * capacities; consequence behaviour at her limit (pressure behaviour,
+ * reflex events, fatigue) reads from her profile / organ-layer
+ * parameters, so measured extreme-expansion envelopes drop in as
+ * profile data with no engine changes. */
+var TYPICAL_RANGE = {   /* population-typical bands — flagging only */
+  gastricComfortMl: [800, 1500], bladderCapacityMl: [200, 700],
+  rectalUrgencyMl: [150, 280], rectalMaxMl: [250, 520],
+  analToneMmHg: [40, 120], gagEffectiveThreshold: [0.05, 0.8], vomitThreshold: [0.2, 1.0]
+};
+var HUMAN_ENVELOPE = {  /* absolute measured human bounds — flagging only */
+  gastricComfortMl: [200, 4000], bladderCapacityMl: [50, 2000],
+  rectalUrgencyMl: [30, 800], rectalMaxMl: [50, 1500],
+  analToneMmHg: [5, 260], gagEffectiveThreshold: [0, 3], vomitThreshold: [0, 3]
+};
+function envelopeFlags(limits) {
+  var flags = [];
+  for (var k in TYPICAL_RANGE) {
+    var v = limits[k];
+    if (typeof v !== 'number' || !isFinite(v)) continue;
+    var t = TYPICAL_RANGE[k], e = HUMAN_ENVELOPE[k];
+    if (v < e[0] || v > e[1]) flags.push({ field: k, value: Math.round(v * 100) / 100, status: 'beyond-envelope', typical: t, envelope: e, note: 'outside the absolute measured human envelope — accepted as profile data, flagged for review' });
+    else if (v < t[0] || v > t[1]) flags.push({ field: k, value: Math.round(v * 100) / 100, status: 'beyond-typical', typical: t, envelope: e, note: 'extreme-tail value inside the measured envelope — accepted, not clamped' });
+  }
+  return flags;
+}
+
 function deriveLimits(P) {
   var gastricCap = pv(P, 'gastric_capacity_class', 1000);
   var bladderCap = pv(P, 'bladder_capacity_class', 420);
@@ -118,14 +152,17 @@ function deriveLimits(P) {
    * rectum accommodates and tolerates more before urgency (the
    * constipation-pattern tail), a fast one less. */
   var transitMidForRectal = (pv(P, 'whole_gut_transit_h', [18, 40])[0] + pv(P, 'whole_gut_transit_h', [18, 40])[1]) / 2;
-  var rectalUrgency = clamp(ANCHOR.rectalUrgencyMl * (0.6 + 0.4 * transitMidForRectal / 28) * Math.pow(analTone / 60, 0.3), 150, 280);
-  var rectalMax = clamp(rectalUrgency * (ANCHOR.rectalMaxMl / ANCHOR.rectalUrgencyMl), 300, 520);
-  var rectalPerception = clamp(rectalUrgency * 0.2, ANCHOR.rectalPerceptionRangeMl[0], ANCHOR.rectalPerceptionRangeMl[1]);
-  return {
+  /* NO typical-range clamps (extreme-tail policy above): her tone and
+   * transit derive her rectal limits wherever they land; the envelope
+   * pass below flags outliers, it does not pull them back. */
+  var rectalUrgency = ANCHOR.rectalUrgencyMl * (0.6 + 0.4 * transitMidForRectal / 28) * Math.pow(analTone / 60, 0.3);
+  var rectalMax = rectalUrgency * (ANCHOR.rectalMaxMl / ANCHOR.rectalUrgencyMl);
+  var rectalPerception = rectalUrgency * 0.2;
+  var limits = {
     gastricComfortMl: gastricCap,
     gastricHardMl: gastricCap * ANCHOR.gastricHardCeilingFactor,
     bladderCapacityMl: bladderCap,
-    bladderUrgeMl: Math.max(140, urgeFrac * bladderCap),
+    bladderUrgeMl: Math.max(25, urgeFrac * bladderCap),
     rectalPerceptionMl: rectalPerception,
     rectalUrgencyMl: rectalUrgency,
     rectalMaxMl: rectalMax,
@@ -133,11 +170,13 @@ function deriveLimits(P) {
     gagEffectiveThreshold: pv(P, 'gag_threshold', 0.3) * gagClassFactor,
     vomitThreshold: pv(P, 'vomit_threshold', 0.6),
     /* Sphincter fatigue ceiling from her anal tone (fatigue units
-     * are abstract; the CEILING is hers). */
-    fatigueCeiling: clamp(analTone, 30, 90),
+     * are abstract; the CEILING is hers — unclamped, per policy). */
+    fatigueCeiling: (typeof analTone === 'number' && isFinite(analTone) && analTone > 0) ? analTone : 60,
     pelvicToneCmH2O: pelvicTone,
     analToneMmHg: analTone
   };
+  limits.flags = envelopeFlags(limits);
+  return limits;
 }
 
 /* Stretch limit per orifice at current arousal (BIOLOGY-SYSTEM §4:
@@ -149,8 +188,11 @@ function stretchLimitFor(P, limits, orifice, arousal) {
   if (orifice === 'vaginal') {
     base = { low: 0.7, typical: 1.0, high: 1.3 }[pc(P, 'vaginal_compliance_class', 'typical')];
     if (base === undefined) base = 1.0;
-  } else { /* anal: inverse of her sphincter tone */
-    base = clamp(1.15 - limits.analToneMmHg / 250, 0.8, 1.3);
+  } else { /* anal: inverse of her sphincter tone — unclamped per the
+            * extreme-tail policy; the 0.15 floor is numeric sanity
+            * only (tone beyond the measured envelope would otherwise
+            * drive the factor non-positive). */
+    base = Math.max(0.15, 1.15 - limits.analToneMmHg / 250);
   }
   return base * (1 + delta * (arousal || 0));
 }
@@ -823,5 +865,5 @@ function createBodyState(profileJson, opts) {
   };
 }
 
-export { ANCHOR, deriveLimits, deriveRates, exertionMods, stretchLimitFor, createBodyState };
-export default { ANCHOR, deriveLimits, deriveRates, exertionMods, stretchLimitFor, createBodyState };
+export { ANCHOR, deriveLimits, deriveRates, exertionMods, stretchLimitFor, createBodyState, TYPICAL_RANGE, HUMAN_ENVELOPE, envelopeFlags };
+export default { ANCHOR, deriveLimits, deriveRates, exertionMods, stretchLimitFor, createBodyState, TYPICAL_RANGE, HUMAN_ENVELOPE, envelopeFlags };

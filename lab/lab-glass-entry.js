@@ -34,8 +34,20 @@
   }
 
   function tryEnterV6() {
+    /* ENTRY GATE (live-proof fix 2026-11-09): an enter call only
+     * counts once menusv6 is actually REGISTERED. enterLab() no-ops
+     * silently on an unregistered lab, so calling it before the lazy
+     * lab-menus group lands proved nothing — yet this function used
+     * to report success anyway, which stopped the retry loop and the
+     * loadGroup chain in attempt() and stranded the player on the
+     * Lab picker instead of the glass world (verified live: labs
+     * registered, entered flag set, world never opened). With the
+     * gate, a cold first Lab click keeps the load + retry chain
+     * alive until the registration is really there. */
     try {
-      if (window.PhysicsLab && typeof window.PhysicsLab.enter === 'function') {
+      var labs = window.PhysicsLab && window.PhysicsLab.labs;
+      if (!labs || !labs.menusv6) return false;
+      if (typeof window.PhysicsLab.enter === 'function') {
         window.PhysicsLab.enter('menusv6'); return true;
       }
     } catch (e) {}

@@ -243,9 +243,25 @@ for donor_clip, out_name in CLIPS:
                     base = fk_pos[HIPS_T]
                 else:
                     base = PT[cp].translation
-                dname = MAP[cp][0] if cp in MAP else 'DEF-hips'
-                seg_dir = (donor.pose.bones[dname].matrix.to_3x3() @ Y_AXIS).normalized()
-                fk_pos[t] = base + seg_dir * FK_DIST[t]
+                # FK head placement: take the bone's REST offset from its
+                # chain parent and rotate it by the chain parent's applied
+                # delta. This is exactly what bone-parent composition does
+                # for serial rigs, extended to flat rigs whose deform bones
+                # hang off static controls. Two earlier formulas were
+                # measured wrong on ARP rigs (2026-11-09): the chain
+                # parent's Y axis (DEF-hips Y points UP -> thighs placed
+                # above the pelvis, model floated +0.49..+0.78) and the
+                # donor's posed head-to-head direction (donor hips->thigh
+                # geometry does not match the target's root->thigh
+                # geometry -> still floated +0.35).
+                _q = dq.get(cp)
+                if _q is None and cp == HIPS_T:
+                    _hb = next((k for k, (d, _f) in MAP.items() if d == 'DEF-hips'), None)
+                    _q = dq.get(_hb) if _hb else IDENT_Q
+                if _q is None:
+                    _q = IDENT_Q
+                _off = tgt_rest[t].translation - tgt_rest[cp].translation
+                fk_pos[t] = base + (_q @ _off)
                 PT[t].translation = fk_pos[t]
         for b in topo:
             if b.name not in MAP and b.name not in LOC_BONES:

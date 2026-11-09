@@ -17,11 +17,20 @@ M = {}
 TW = []
 spine = sorted([n for n in names if re.fullmatch(r'spine_\d+\.x', n)],
                key=lambda n: int(re.search(r'(\d+)', n).group(1)))
-assert len(spine) >= 4, spine
+assert len(spine) >= 2, spine
 DONOR_SPINE = ['DEF-hips', 'DEF-spine.001', 'DEF-spine.002', 'DEF-spine.003']
 n = len(spine)
-idx = [0, round((n - 1) * 0.4), round((n - 1) * 0.72), n - 1]
-assert len(set(idx)) == 4, (spine, idx)
+if n == 2:
+    # shortest chain (Lestya): pelvis sway + top chest segment
+    idx = [0, 1]
+    DONOR_SPINE = ['DEF-hips', 'DEF-spine.003']
+elif n == 3:
+    # short chain (Baigo): skip the lowest donor segment
+    idx = [0, 1, 2]
+    DONOR_SPINE = ['DEF-hips', 'DEF-spine.002', 'DEF-spine.003']
+else:
+    idx = [0, round((n - 1) * 0.4), round((n - 1) * 0.72), n - 1]
+    assert len(set(idx)) == 4, (spine, idx)
 for tgt_i, don in zip(idx, DONOR_SPINE):
     M[spine[tgt_i]] = [don, 1.0]
 M['neck.x'] = ['DEF-neck', 1.0]

@@ -148,6 +148,17 @@ for t, (d, f) in MAP.items():
         cp = _chain_parent(t)
         if cp is not None:
             FK_BONES[t] = cp
+# Config may force-add FK bones the flat test misses: a mapped bone whose
+# head is carried by composition only through an UNKEYED sibling chain
+# (e.g. Spooki's control-hand.*, parented to the shoulder control while
+# the forearm deform bone swings the elbow — without FK the wrist stays
+# at its rest position and the hand skin ribbons off the forearm end).
+for _t in CFG.get('fk_add', []):
+    if _t in MAP and _t not in FK_BONES:
+        _cp = _chain_parent(_t)
+        if _cp is not None:
+            FK_BONES[_t] = _cp
+            print('FK added by config:', _t, '->', _cp)
 FK_DIST = {t: (tgt_rest[t].translation - tgt_rest[cp].translation).length
            for t, cp in FK_BONES.items()}
 FK_ORDER = sorted(FK_BONES, key=lambda t: list(FK_BONES).index(t) if False else 0)

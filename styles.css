@@ -688,7 +688,7 @@ body {
  * (owner's standing layout law, stated again 2026-11-08: "menus cover
  * up the whole screen and u can't see anything past them"). */
 @media (orientation: portrait) and (max-width: 760px) {
-  .v6-window, .v6-people, .v6-digest {
+  .v6-window, .v6-people, .v6-digest, #v6ActGift {
     left: 8px !important;
     right: 8px !important;
     top: auto !important;

@@ -38,7 +38,9 @@ export const PALETTES = {
     { hex: '#6C4AB0', label: 'purple (PUBS)', mechanism: 'bacterial indoxyl sulfatase/phosphatase → indigo (blue) + indirubin (red) on catheter plastic — purple urine bag syndrome', confidence_label: 'MEASURED' },
     { hex: '#6E243E', label: 'port-wine red-brown', mechanism: 'porphyrin intermediates in porphyria (input hook)', confidence_label: 'MEASURED' },
     { hex: '#7A4A16', label: 'dark tea', mechanism: 'bilirubinuria — conjugated bilirubin spill (input hook)', confidence_label: 'CONVENTION' },
-    { hex: '#9E2B25', label: 'red', mechanism: 'hematuria (input hook — the engine has no injury model)', confidence_label: 'CONVENTION' }
+    { hex: '#9E2B25', label: 'red', mechanism: 'hematuria (input hook — the engine has no injury model)', confidence_label: 'CONVENTION' },
+    { hex: '#E8E6DA', label: 'cloudy white', mechanism: 'turbidity routes: phosphate crystals in alkaline urine, pyuria (white-cell load), or lipiduria — input hook, the engine has no infection model', confidence_label: 'CONVENTION' },
+    { hex: '#FBFBF8', label: 'persistent foam cap', mechanism: 'proteinuria: albumin lowers surface tension so shake-foam persists instead of collapsing — the classic bedside sign (bilirubin also foams, yellow)', confidence_label: 'MEASURED' }
   ],
   stool: [
     { hex: '#6B4226', label: 'mid brown', mechanism: 'stercobilin — complete bacterial reduction of bilirubin in transit', confidence_label: 'MEASURED' },
@@ -66,7 +68,10 @@ export const PALETTES = {
     { hex: '#5B2A6E', label: 'purple', mechanism: 'meal pigment (berry/ube drinks and dyes) — the meal-colour rule', confidence_label: 'CONVENTION' }
   ],
   sebum: [
-    { hex: '#E8D9A0', label: 'pale-yellow lipid film', mechanism: 'sebum is a pale-yellow oil; the render variable is sheen + film rebuild, not hue', confidence_label: 'CONVENTION' }
+    { hex: '#E8D9A0', label: 'pale-yellow lipid film', mechanism: 'sebum is a pale-yellow oil; the render variable is sheen + film rebuild, not hue', confidence_label: 'CONVENTION' },
+    { hex: '#F2E7BC', label: 'fresh sebum, translucent pale', mechanism: 'newly secreted sebum at the gland mouth: triglycerides ~41% + wax esters ~26% + squalene ~12% + free fatty acids (synthetic-sebum reference formulation, Stefaniak & Harvey 2006)', confidence_label: 'MEASURED' },
+    { hex: '#D9B96A', label: 'oxidised surface sebum', mechanism: 'squalene is highly unsaturated and peroxidises on air/UV exposure; surface film darkens and turns more viscous as it ages (squalene peroxidation literature)', confidence_label: 'DERIVED' },
+    { hex: '#4A3B28', label: 'comedone plug, oxidised tip', mechanism: 'the exposed tip of a comedone (keratin + sebum plug) darkens by lipid oxidation + melanin — the "blackhead" is oxidation, not dirt (clinical teaching anchor)', confidence_label: 'MEASURED' }
   ],
   sweat: [
     { hex: '#F2F5F4', label: 'colourless', mechanism: 'eccrine/apocrine sweat is colourless; odour is bacterial, later', confidence_label: 'MEASURED' },
@@ -86,8 +91,58 @@ export const PALETTES = {
     { hex: '#F2EFE6', label: 'thick white', mechanism: 'luteal progesterone-dominant mucus plug', confidence_label: 'MEASURED' },
     { hex: '#7A2E22', label: 'menstrual flow', mechanism: 'menses — blood + shed endometrium', confidence_label: 'MEASURED' }
   ],
+  discharge_clinical: [
+    { hex: '#D8D5CC', label: 'thin grey, homogeneous', mechanism: 'bacterial vaginosis presentation: thin grey discharge coating the walls (Amsel criteria teaching anchor) — CLINICAL presentation, input hook', confidence_label: 'MEASURED' },
+    { hex: '#F5F2E8', label: 'white curd-like plaques', mechanism: 'vulvovaginal candidiasis presentation: thick white curd-like discharge (clinical teaching anchor) — input hook', confidence_label: 'MEASURED' },
+    { hex: '#C9C25E', label: 'yellow-green, frothy', mechanism: 'trichomoniasis presentation: frothy yellow-green discharge (clinical teaching anchor) — input hook', confidence_label: 'MEASURED' }
+  ],
+  bartholin: [
+    { hex: '#F4F5F0', label: 'clear mucus', mechanism: "Bartholin's glands secrete a clear mucus on arousal (1–3 drops class, INV §6); the render variable is presence + stringiness, not hue", confidence_label: 'CONVENTION' }
+  ],
+  tears: [
+    { hex: '#F5F7F6', label: 'clear (basal)', mechanism: 'basal tear film is colourless; lysozyme ~20–30% of tear protein (tear-film biochemistry, Chang & Purt 2022)', confidence_label: 'MEASURED' },
+    { hex: '#F6F8F7', label: 'clear (reflex)', mechanism: 'reflex tearing is the same fluid at ~100× basal rate (lacrimal flush response) — rate changes, colour does not', confidence_label: 'MEASURED' },
+    { hex: '#F5F7F6', label: 'clear (emotional)', mechanism: 'emotional tears are ALSO colourless — the claimed differences are composition (protein/hormones), never colour; composition claims CONTESTED, see BIOLOGICAL-MATERIALS §15', confidence_label: 'MEASURED' }
+  ],
+  sputum: [
+    { hex: '#D9DCD6', label: 'mucoid, clear-grey', mechanism: 'EMBARC bronchiectasis colour chart grade 1 (mucoid): mucus without neutrophil load', confidence_label: 'MEASURED' },
+    { hex: '#E4D06B', label: 'mucopurulent, creamy yellow', mechanism: 'EMBARC grade 2: neutrophils arriving — verdoperioxidase tint begins', confidence_label: 'MEASURED' },
+    { hex: '#7A8B3D', label: 'purulent green', mechanism: 'neutrophil myeloperoxidase (a green haem enzyme) at high neutrophil load — the green IS the enzyme (Stockley/EMBARC chart tradition)', confidence_label: 'MEASURED' },
+    { hex: '#5E6636', label: 'severe purulent, dark green-brown', mechanism: 'EMBARC grade 4: maximal purulence, thickest texture, sometimes blood streaks', confidence_label: 'MEASURED' },
+    { hex: '#9C5A30', label: 'rusty', mechanism: 'degraded blood in alveolar exudate — classic pneumococcal pneumonia presentation (haemoglobin breakdown products)', confidence_label: 'MEASURED' },
+    { hex: '#E8B7B0', label: 'pink, frothy', mechanism: 'serous alveolar fluid + trace blood whipped with air — pulmonary oedema presentation (input hook)', confidence_label: 'CONVENTION' },
+    { hex: '#3A3A38', label: 'black', mechanism: 'inhaled carbon load (smoke/coal dust — melanoptysis) staining mucus (input hook)', confidence_label: 'CONVENTION' }
+  ],
+  nasal_mucus: [
+    { hex: '#EFF2EE', label: 'clear, watery', mechanism: 'serous nasal secretion at baseline hydration', confidence_label: 'MEASURED' },
+    { hex: '#E3E6DF', label: 'white, cloudy', mechanism: 'mucin concentration rises as water fraction falls (dehydration / early viral phase)', confidence_label: 'DERIVED' },
+    { hex: '#DEC964', label: 'yellow', mechanism: 'neutrophils arriving in mucus (same verdoperioxidase pathway as sputum, lower load)', confidence_label: 'DERIVED' },
+    { hex: '#8A9A48', label: 'green', mechanism: 'high neutrophil myeloperoxidase load — colour tracks cell load, NOT bacterial-vs-viral identity (clinical teaching anchor)', confidence_label: 'DERIVED' },
+    { hex: '#C9A08E', label: 'blood-streaked', mechanism: 'capillary fragility in inflamed/dry mucosa (input hook)', confidence_label: 'CONVENTION' }
+  ],
+  cerumen: [
+    { hex: '#C89B4E', label: 'wet type, fresh honey-brown', mechanism: 'ABCC11 G-allele (wet, dominant): ceruminous apocrine secretion — brownish and sticky (Yoshiura et al., Nat Genet 2006)', confidence_label: 'MEASURED' },
+    { hex: '#6E4F26', label: 'wet type, aged dark brown', mechanism: 'retained cerumen oxidises and dries in the canal over months — colour deepens with age of the plug', confidence_label: 'DERIVED' },
+    { hex: '#CFC9BC', label: 'dry type, pale grey flakes', mechanism: 'ABCC11 AA genotype (dry, recessive): scant, dry, flaky grey cerumen (Yoshiura 2006)', confidence_label: 'MEASURED' }
+  ],
+  breast_milk: [
+    { hex: '#E9B93C', label: 'colostrum, golden yellow-orange', mechanism: 'high β-carotene + protein density, low volume, days ~1–5 postpartum (milk-stage literature)', confidence_label: 'MEASURED' },
+    { hex: '#F0DFAE', label: 'transitional milk, pale yellow', mechanism: 'colostrum→mature transition (~days 5–14): fat and lactose rising, carotene diluting', confidence_label: 'DERIVED' },
+    { hex: '#EDF1EE', label: 'mature foremilk, thin bluish-white', mechanism: 'low-fat fraction at feed start reads thin and slightly blue (fat-globule scattering physics)', confidence_label: 'MEASURED' },
+    { hex: '#F5EFDC', label: 'mature hindmilk, creamy white', mechanism: 'fat fraction climbs through a feed — creamier, whiter, more opaque (within-feed fat gradient)', confidence_label: 'MEASURED' },
+    { hex: '#F2EFE6', label: 'galactorrhea, milky', mechanism: 'milk-like secretion outside lactation (prolactin-driven) — appearance class only, input hook', confidence_label: 'CONVENTION' },
+    { hex: '#D9A08C', label: 'blood-tinged (rusty-pipe)', mechanism: 'rusty pipe syndrome: vascular engorgement of early lactation leaks blood into colostrum — pink-brown, self-limiting (clinical case literature)', confidence_label: 'CONVENTION' }
+  ],
+  menstrual_fluid: [
+    { hex: '#A31F22', label: 'fresh bright red', mechanism: 'fresh arterial-dominant flow at peak days before oxidation', confidence_label: 'MEASURED' },
+    { hex: '#7E1F1E', label: 'dark red', mechanism: 'slower flow — longer uterine/vaginal dwell, partial deoxygenation', confidence_label: 'MEASURED' },
+    { hex: '#5E3428', label: 'brown, oxidised', mechanism: 'old blood at flow edges (first/last day spotting): haemoglobin fully oxidised to brown', confidence_label: 'MEASURED' },
+    { hex: '#4A1414', label: 'clot, dark maroon', mechanism: 'fibrin clot that outran endometrial fibrinolysis — flags flow heavy enough to overwhelm plasmin (heavy-flow hook)', confidence_label: 'DERIVED' }
+  ],
   skene: [
-    { hex: '#EFEDE6', label: 'clear-translucent', mechanism: 'Skene gland secretion — distinct from bladder-origin squirting', confidence_label: 'MEASURED' }
+    { hex: '#EFEDE6', label: 'clear-translucent', mechanism: 'Skene gland secretion — distinct from bladder-origin squirting', confidence_label: 'MEASURED' },
+    { hex: '#F2EFE9', label: 'milky white', mechanism: 'the classic description of true female ejaculate: a small volume of thicker milky-like fluid from the paraurethral (Skene) glands (Pastor & Chmel 2018/2022 narrative review)', confidence_label: 'MEASURED' },
+    { hex: '#EDEAE2', label: 'pearly opalescent grey', mechanism: 'measured urethral-fluid series (n=78): colour reported pearly to opalescent grey, PSA + fructose + citric acid present (Espitia De La Hoz 2019) — population differs from the small-n chemistry studies, see BIOLOGICAL-MATERIALS §12 evidence note', confidence_label: 'MEASURED' }
   ],
   semen: [
     { hex: '#ECEAE4', label: 'whitish-grey, opalescent', mechanism: 'seminal plasma baseline; gel on emission, PSA liquefaction in 15–30 min', confidence_label: 'MEASURED' },
@@ -135,6 +190,26 @@ export const DRIVERS = [
     id: 'exertion', affects: ['sweat'],
     mechanism: 'exertion and heat drive sweat RATE and latency (body-state exertion axis); sweat colour does not change with exertion — colour needs a pigment/chromhidrosis route',
     confidence_label: 'MEASURED'
+  },
+  {
+    id: 'apocrine_axis', affects: ['sweat_apocrine', 'cerumen', 'sebum'],
+    mechanism: 'ONE genetic axis drives three materials: ABCC11 function sets cerumen wet/dry, gates apocrine secretion (and its odour precursors), and apocrine glands switch ON at puberty under androgens — dry-type profiles also run lower apocrine output (Yoshiura 2006; Toyoda 2009). Apocrine secretion itself is milky and viscous where eccrine is watery and clear',
+    confidence_label: 'MEASURED'
+  },
+  {
+    id: 'airway_inflammation', affects: ['sputum', 'nasal_mucus'],
+    mechanism: 'neutrophil load is one dial read by two materials: myeloperoxidase (green haem enzyme) tints sputum and nasal mucus yellow→green as load rises, and mucin concentration + cellular debris thicken both — colour tracks CELL LOAD, not pathogen identity',
+    confidence_label: 'MEASURED'
+  },
+  {
+    id: 'lactation_stage', affects: ['breast_milk'],
+    mechanism: 'milk is a staged material: colostrum (β-carotene gold, protein-dense, low volume) → transitional → mature; WITHIN a feed, fat fraction climbs (foremilk thin/bluish → hindmilk creamy); let-down is an oxytocin reflex (30 s–2 min, INV §9) that gates flow, not composition',
+    confidence_label: 'MEASURED'
+  },
+  {
+    id: 'emotion_tears', affects: ['tears'],
+    mechanism: 'emotion changes tear PRODUCTION RATE and (contested) composition — never colour: Frey (1985) reported ~25% more protein + prolactin/ACTH/leu-enkephalin in emotional vs irritant tears; the detox reading of that is disputed and the layer carries it as CONTESTED, not mechanism',
+    confidence_label: 'DERIVED'
   },
   {
     id: 'time_ageing', affects: ['vomit', 'semen', 'stool'],

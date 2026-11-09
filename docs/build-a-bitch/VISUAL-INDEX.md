@@ -15,11 +15,17 @@ used. Per-domain `SOURCES.md` files in each folder carry the same log at file
 level.
 
 **Licence summary:** CC BY 4.0 — palatal petechiae case photo, cine-MRI
-peristalsis figure, breast–torso coordination figures ×2, skin-mechanics review
-figure. CC BY-SA 3.0 — Bristol stool chart, menstrual cycle chart. Public domain
-— Gray's Anatomy female pelvis plate. Owner's own provided media — the two
-studied reels' frames/chart. Everything else is an in-house diagram drawn from
-published data, with its sources cited on the figure itself.
+peristalsis figure, breast–torso coordination figures ×2, skin-mechanics figures
+×several, haematoma progression series, periorbital ecchymosis pair, bruise
+detection skin-tone figure, CT bowel-distension figure, cupping mark photos,
+suction-blister figure. CC BY-SA 3.0 — Bristol stool chart, menstrual cycle
+chart. CC0 — bruise ring-resolution series. Public domain — Gray's Anatomy
+female pelvis plate, heme catabolism structure. Owner's own provided media —
+the two studied reels' frames/chart. Everything else is an in-house diagram
+drawn from published data, with its sources cited on the figure itself.
+Four further figures were located and licence-verified but **withheld** under
+CC BY-NC / CC BY-NC-ND terms (annex bar is BY/BY-SA/PD/CC0 only) — they are
+logged in the deformation and bruising SOURCES.md files, files not in repo.
 
 ---
 
@@ -56,12 +62,22 @@ published data, with its sources cited on the figure itself.
 | `skin-creep-relaxation-curves.png` (chart fitted to measured in-vivo anchors) | Relaxation −44% @300 s, −65% @1800 s (τ≈270 s); creep +30% @5 min, +42% @30 min | Time is a material input — a held size at minute 1 ≠ minute 10 | deformation.mjs creep/relaxation |
 | `laplace-tissue-stack-diagram.png` (diagram from research values) | Laplace tension (cylinder T = ΔP·R/h) + abdominal stack: fat 1–39 mm (mean 15.7), focal +14 ± 2 mm protrusion @ +0.3 L | Bigger radius = *more* tension; the bulge is a local hill, and her fat thickness low-passes what reaches the surface | Bulge presentation + fat damping (DERIVED rule) |
 | `skin-layers-assessment-fig.jpg` (Shen et al. 2026, Frontiers, CC BY 4.0) | Skin layers, pinch test, tensile test — the three interrogation methods | Reported skin stiffness spans 1.09 kPa–25 MPa *because method is part of the measurement* — keep method attached to every tissue value | Tissue-parameter provenance rules |
+| `def_skin_stress_relaxation.jpg` + `def_skin_relaxation_model.jpg` (Biomechanics of Human Plantar Skin 2026, CC BY 4.0) | Measured normalised stress–time relaxation curves 0–600 s (tension decays to ~0.35–0.45 of peak, compression to ~0.05–0.25) + constitutive-model fits | Real skin's relaxation *shape*: fast early decay, long tail, and compression relaxes far more completely than tension — the asymmetry is in the curves, not a footnote | Relaxation side of the τ≈270 s model; tension/compression asymmetry |
+| `def_skin_viscoelastic_biaxial.jpg` + `def_skin_stress_stretch_curves.jpg` (Skin Mechanics review 2025, Biomimetics, CC BY 4.0) | Langer-line hysteresis (perpendicular stretches to ~1.65 vs parallel ~1.3) and the J-curve with real axis values (to ~30 MPa at λ≈1.37) | Direction changes available stretch by ~25% — anisotropy is visible geometry, and stiffening is a phase change (uncrimp → align → straighten), not a steeper spring | Directional stretch limits; phased deformation response |
+| `def_ct_small_bowel_obstruction.jpg` (Cureus 2024 case report, CC BY 4.0) | CT axial + coronal: dilated fluid-filled bowel loops filling the cavity, transition point arrowed | Distension is *cavity competition* — radius grows at the expense of everything else in a fixed volume; the internal picture behind the external anchors | Cavity-competition / radius-first distension presentation |
+| `def_cupping_large_area_back.jpg` (Frontiers in Medicine 2026, CC BY 4.0) | Human back, two sessions: cups in place, then circular marks — pale-pink rings after session 1, deeper red-purple near-confluent discs after session 2 | Suction marks are *sharply demarcated discs with rim emphasis*, deepening with repeat dosing — geometry and dose-response in one frame | Mark renderer: disc geometry, rim emphasis, repeat-dose darkening |
+| `def_suction_blister_microdomes.jpg` (Cureus 2016, CC BY 4.0) | Negative-pressure harvesting head on skin with epidermal microdomes (suction blisters) forming | Blistering is a real photographed dose endpoint — the top rung of the negative-pressure ladder (flush → ecchymosis → blister) | Blister threshold stage |
 
 ## 5. bruising — visual/bruising/
 
 | Figure | Shows | Design read | Grounds |
 |---|---|---|---|
 | `bruise-pathway-diagram.png` (diagram from forensic literature) | Haemoglobin → biliverdin → bilirubin, haemosiderin as a parallel branch; only hard rule: yellow ⇒ >18 h (Langlois & Gresham); ±50% stochastic timing | Colour is a *state with jitter*, never a clock — a deterministic colour-by-day chart would be pseudoscience | Tissue-response bruise state machine |
+| `bru_hematoma_day1_day6_day17.jpg` (J Imaging 2026, CC BY 4.0) | Same forearm haematoma at Day 1 (faint), Day 6 (dark purple-black, peak), Day 17 (yellow-brown remnants) | Intensity *peaks mid-course* — a bruise is darkest days after impact, not at impact | Non-monotonic intensity curve in the bruise machine |
+| `bru_ring_resolution_days1_9_13_15.jpg` (Wikimedia Commons, CC0) | Thigh bruise at 1/9/13/15 days: solid purple → clearing centre with purple ring → orange-brown ring → faint arc | Resolution is *margin-led*: the centre clears first, the rim lasts longest — fade patterning is spatial, not uniform | Spatial fade pattern in the mark renderer |
+| `bru_detection_outcomes_skin_tones.jpg` (Sensors 2026, CC BY 4.0) | Forensic bruise photos across skin tones under ALS vs white light, incl. false negatives where contrast is lowest | Even a trained detector misses real bruises on low-contrast skin — visibility is a probability, not a binary | Skin-tone visibility function (detection probability) |
+| `bru_periorbital_ecchymosis_day0.jpg` + `..._week2.jpg` (Cureus 2025, CC BY 4.0) | Bilateral periorbital ecchymosis from coughing alone (no trauma), and the same child ~2 weeks later, near-clear | Pressure spikes alone produce full ecchymosis in thin skin — and a dated ~2-week resolution endpoint for the same lesion | Thin-skin saturation; pressure-driven (non-impact) triggers; fast end of resolution window |
+| `bru_scraping_ho1_biliverdin_pathway.jpg` (Cureus 2026, CC BY 4.0) + `bru_heme_catabolism.png` (Commons, public domain) | Published pathway diagram: haem → HO-1 → biliverdin → bilirubin; biliverdin's chemical structure | The green and yellow stages are *named chemical steps* — a citable published spine for the in-house pathway diagram | Pathway provenance for the colour machine |
 
 ## 6. fluids — visual/fluids/
 
@@ -109,14 +125,21 @@ published data, with its sources cited on the figure itself.
   waveform tracings (not OA — schematic drawn from its measurements). Classic
   HR-ARM RAIR topography plate (OA manometry papers retrieved carry
   flowcharts/sonography instead).
-- **deformation:** CT frames of the abdominal-distension anchor study (values
-  published, frames not retrieved OA). Cupping-dose mark photo series at the
-  research doses (OA cupping papers document dose + apparatus, e.g. Jia et al.
-  2024 −300 mmHg × 5 min, but figure the device/site, not the mark series).
-- **bruising:** forensic bruise colour-progression photo series (canonical
-  series not OA). Bruise presentation on dark skin (specifically searched, none
-  verified OA — the rule stands in the bruise machine's visibility function:
-  early phases often invisible, tenderness precedes visibility).
+- **deformation:** the anchor distension study's *own* CT frames (an OA CT of
+  bowel distension is annexed; the anchor study's frames were not retrieved).
+  A human cupping series at the exact research dose (−300 mmHg × 5 min) —
+  human marks at clinical dosing are annexed (CC BY); the controlled
+  photoacoustic dose–response series (−20/−30 kPa) was located but is CC BY-NC
+  and is withheld (logged in deformation SOURCES.md). A direct human-skin
+  *creep* curve figure (the relaxation dual is annexed; creep is carried by the
+  in-house fitted chart).
+- **bruising:** standalone petechiae close-up plate (ecchymosis is covered;
+  petechial components are visible inside the cupping-mark photos). The
+  haemosiderin step inside a *published* pathway diagram (published pathways
+  stop at bilirubin; haemosiderin rides the in-house diagram). The six-tone
+  white-light/415 nm grid (J Forensic Sciences 2020) was located but is
+  CC BY-NC-ND — withheld, logged in bruising SOURCES.md; dark-skin
+  presentation is carried in-repo by the CC BY detection figure.
 - **fluids:** cervical-mucus progression photo series (none verified OA).
   Arousal lubrication flow curve — no validated published curve exists at all;
   stays a flagged design parameter, no visual invented.

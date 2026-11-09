@@ -92,6 +92,29 @@ def audit(src):
     except Exception as e:
         out['error'] = str(e)
         return out
+    ext = gltf.get('extensionsUsed') or []
+    if 'EXT_meshopt_compression' in ext:
+        # The binary chunk holds meshopt-COMPRESSED buffers; the plain
+        # offsets in bufferViews point into the DECODED fallback buffer.
+        # Reading the raw chunk as floats yields garbage that mimics
+        # motion (this bug shipped a wrong 'corrupt time track' claim
+        # for Ryusan/Tobi on 2026-11-08 — their clips are fine).
+        # Refuse to guess: decode first (gltf-transform + MeshoptDecoder)
+        # or read the accessor min/max, never the raw bytes.
+        out['error'] = 'EXT_meshopt_compression: raw-byte audit invalid for this file — decode with meshopt first'
+        out['meshopt'] = True
+        out['clips'] = []
+        for anim in gltf.get('animations', []):
+            mx = 0.0
+            for smp in anim.get('samplers', []):
+                acc = gltf['accessors'][smp['input']]
+                if acc.get('max'):
+                    mx = max(mx, acc['max'][0])
+            out['clips'].append({'name': anim.get('name', '(unnamed)'),
+                                 'channel_count': len(anim.get('channels', [])),
+                                 'duration_s_from_accessor_minmax': mx,
+                                 'summary': {'note': 'meshopt — variance not measured from raw bytes'}})
+        return out
     nodes = gltf.get('nodes', [])
     names = [n.get('name', 'node%d' % i) for i, n in enumerate(nodes)]
     out['node_count'] = len(nodes)

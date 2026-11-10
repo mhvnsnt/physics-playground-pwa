@@ -9,9 +9,10 @@
  * INPUTS (meals and drinks carry pigment loads — beetroot,
  * B-vitamins, dyes — exactly as they carry fat and fibre).
  * STANDALONE by design: materials.mjs composes this module into the
- * public descriptor API; nothing here imports or decorates
- * body-state.mjs (a follow-up wire pass can decorate engine events
- * with these outputs — see BIOLOGICAL-MATERIALS.md §11).
+ * public descriptor API, and this module imports nothing from the
+ * engine — the wiring runs the other way: body-state.mjs imports
+ * this module and decorates its events with these outputs at
+ * emission (landed in PR #133 — see BIOLOGICAL-MATERIALS.md §11).
  *
  * Full parameter tables, sources and the design reads live in
  * docs/build-a-bitch/BIOLOGICAL-MATERIALS.md. Every colour below is an

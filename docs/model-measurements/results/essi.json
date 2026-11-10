@@ -1,0 +1,600 @@
+{
+ "label": "Essi",
+ "source": "glbs/essi-plain.glb",
+ "scale_note": "Units treated as metres. Remeasure 2026-11-09: GLB skinning applied (joint matrices x inverse bind matrices), triangle-plane slice intersections, torso = non-arm/non-leg vertex-group tris (roster measure10/measure_vol2 method ported from Blender to pygltflib).",
+ "axis_diagnosis": {
+  "extents_xyz": [
+   1.145,
+   1.701,
+   0.3949
+  ],
+  "vertical_axis": "Y",
+  "height_trimmed_0.1pct_m": 1.6634650929842851
+ },
+ "mesh_objects_used": [
+  "03_Essi_Teeth",
+  "03_Essi_Tongue",
+  "11_Jester_Bra",
+  "11_Jester_Collar",
+  "11_Jester_Horseshoe",
+  "11_Jester_Shoes",
+  "Plane.068",
+  "Plane.084",
+  "Plane.098",
+  "Plane.102",
+  "Plane.103",
+  "11_Jester_Hair_Bangles",
+  "11_Jester_Hat",
+  "11_Jester_Hat"
+ ],
+ "all_mesh": [
+  [
+   "03_Essi_Eyes",
+   1220,
+   true
+  ],
+  [
+   "03_Essi_Eyes",
+   1028,
+   true
+  ],
+  [
+   "03_Essi_Eyes",
+   1028,
+   true
+  ],
+  [
+   "03_Essi_Teeth",
+   835,
+   true
+  ],
+  [
+   "03_Essi_Tongue",
+   389,
+   true
+  ],
+  [
+   "11_Jester_Bra",
+   3204,
+   true
+  ],
+  [
+   "11_Jester_Collar",
+   1558,
+   true
+  ],
+  [
+   "11_Jester_Horseshoe",
+   30868,
+   true
+  ],
+  [
+   "11_Jester_Shoes",
+   3307,
+   true
+  ],
+  [
+   "Plane.068",
+   27676,
+   true
+  ],
+  [
+   "Plane.084",
+   480,
+   true
+  ],
+  [
+   "Plane.098",
+   8148,
+   true
+  ],
+  [
+   "Plane.102",
+   8970,
+   true
+  ],
+  [
+   "Plane.103",
+   3053,
+   true
+  ],
+  [
+   "11_Jester_Baton",
+   260,
+   false
+  ],
+  [
+   "11_Jester_Hair_Bangles",
+   1119,
+   true
+  ],
+  [
+   "11_Jester_Hat",
+   5086,
+   true
+  ],
+  [
+   "11_Jester_Hat",
+   496,
+   true
+  ],
+  [
+   "Hair_TwinTails.001",
+   12132,
+   true
+  ]
+ ],
+ "mesh_stats": [
+  {
+   "node": "03_Essi_Eyes",
+   "mesh": "Sphere.003",
+   "verts": 1220,
+   "tris": 2304,
+   "skin": true,
+   "bbox_min": [
+    -0.0642,
+    1.5323,
+    0.0196
+   ],
+   "bbox_max": [
+    0.0642,
+    1.5909,
+    0.0771
+   ],
+   "extent": [
+    0.1283,
+    0.0586,
+    0.0575
+   ]
+  },
+  {
+   "node": "03_Essi_Eyes",
+   "mesh": "Sphere.003",
+   "verts": 1028,
+   "tris": 1920,
+   "skin": true,
+   "bbox_min": [
+    -0.0647,
+    1.5318,
+    0.0189
+   ],
+   "bbox_max": [
+    0.0647,
+    1.5915,
+    0.0778
+   ],
+   "extent": [
+    0.1294,
+    0.0597,
+    0.0589
+   ]
+  },
+  {
+   "node": "03_Essi_Eyes",
+   "mesh": "Sphere.003",
+   "verts": 1028,
+   "tris": 1920,
+   "skin": true,
+   "bbox_min": [
+    -0.0654,
+    1.5311,
+    0.0183
+   ],
+   "bbox_max": [
+    0.0654,
+    1.5921,
+    0.0784
+   ],
+   "extent": [
+    0.1307,
+    0.061,
+    0.0601
+   ]
+  },
+  {
+   "node": "03_Essi_Teeth",
+   "mesh": "Plane.071",
+   "verts": 835,
+   "tris": 1574,
+   "skin": true,
+   "bbox_min": [
+    -0.0239,
+    1.4867,
+    0.0476
+   ],
+   "bbox_max": [
+    0.0238,
+    1.5133,
+    0.0911
+   ],
+   "extent": [
+    0.0477,
+    0.0266,
+    0.0436
+   ]
+  },
+  {
+   "node": "03_Essi_Tongue",
+   "mesh": "Plane.026",
+   "verts": 389,
+   "tris": 688,
+   "skin": true,
+   "bbox_min": [
+    -0.0149,
+    1.4732,
+    0.0054
+   ],
+   "bbox_max": [
+    0.0149,
+    1.4947,
+    0.0833
+   ],
+   "extent": [
+    0.0298,
+    0.0216,
+    0.078
+   ]
+  },
+  {
+   "node": "11_Jester_Bra",
+   "mesh": "Plane.099",
+   "verts": 3204,
+   "tris": 5812,
+   "skin": true,
+   "bbox_min": [
+    -0.1132,
+    1.2579,
+    -0.1154
+   ],
+   "bbox_max": [
+    0.1132,
+    1.433,
+    0.0858
+   ],
+   "extent": [
+    0.2264,
+    0.1751,
+    0.2012
+   ]
+  },
+  {
+   "node": "11_Jester_Collar",
+   "mesh": "Plane.101",
+   "verts": 1558,
+   "tris": 2720,
+   "skin": true,
+   "bbox_min": [
+    -0.1177,
+    1.3703,
+    -0.1549
+   ],
+   "bbox_max": [
+    0.1266,
+    1.4447,
+    0.0777
+   ],
+   "extent": [
+    0.2443,
+    0.0744,
+    0.2326
+   ]
+  },
+  {
+   "node": "11_Jester_Horseshoe",
+   "mesh": "Plane.100",
+   "verts": 30868,
+   "tris": 19896,
+   "skin": true,
+   "bbox_min": [
+    -0.016,
+    1.3425,
+    0.0194
+   ],
+   "bbox_max": [
+    0.016,
+    1.3846,
+    0.0399
+   ],
+   "extent": [
+    0.0319,
+    0.0421,
+    0.0205
+   ]
+  },
+  {
+   "node": "11_Jester_Shoes",
+   "mesh": "Plane.072",
+   "verts": 3307,
+   "tris": 4831,
+   "skin": true,
+   "bbox_min": [
+    -0.3754,
+    0.0109,
+    -0.1036
+   ],
+   "bbox_max": [
+    0.3838,
+    0.2978,
+    0.1432
+   ],
+   "extent": [
+    0.7592,
+    0.2868,
+    0.2467
+   ]
+  },
+  {
+   "node": "Plane.068",
+   "mesh": "Plane.068",
+   "verts": 27676,
+   "tris": 51144,
+   "skin": true,
+   "bbox_min": [
+    -0.5725,
+    0.039,
+    -0.1522
+   ],
+   "bbox_max": [
+    0.5725,
+    1.7119,
+    0.1331
+   ],
+   "extent": [
+    1.145,
+    1.6729,
+    0.2853
+   ]
+  },
+  {
+   "node": "Plane.084",
+   "mesh": "Plane.084",
+   "verts": 480,
+   "tris": 720,
+   "skin": true,
+   "bbox_min": [
+    -0.0845,
+    1.5431,
+    0.0702
+   ],
+   "bbox_max": [
+    0.0845,
+    1.5863,
+    0.0969
+   ],
+   "extent": [
+    0.1691,
+    0.0432,
+    0.0267
+   ]
+  },
+  {
+   "node": "Plane.098",
+   "mesh": "Plane.098",
+   "verts": 8148,
+   "tris": 14012,
+   "skin": true,
+   "bbox_min": [
+    -0.51,
+    0.9409,
+    -0.1412
+   ],
+   "bbox_max": [
+    0.5099,
+    1.4401,
+    0.1159
+   ],
+   "extent": [
+    1.0199,
+    0.4992,
+    0.2571
+   ]
+  },
+  {
+   "node": "Plane.102",
+   "mesh": "Plane.102",
+   "verts": 8970,
+   "tris": 16966,
+   "skin": true,
+   "bbox_min": [
+    -0.1417,
+    0.8649,
+    -0.1506
+   ],
+   "bbox_max": [
+    0.1417,
+    1.0392,
+    0.08
+   ],
+   "extent": [
+    0.2834,
+    0.1743,
+    0.2307
+   ]
+  },
+  {
+   "node": "Plane.103",
+   "mesh": "Plane.103",
+   "verts": 3053,
+   "tris": 5480,
+   "skin": true,
+   "bbox_min": [
+    -0.3609,
+    0.0403,
+    -0.1125
+   ],
+   "bbox_max": [
+    0.3609,
+    0.7408,
+    0.1191
+   ],
+   "extent": [
+    0.7218,
+    0.7005,
+    0.2315
+   ]
+  },
+  {
+   "node": "11_Jester_Baton",
+   "mesh": "Plane.097",
+   "verts": 260,
+   "tris": 380,
+   "skin": false,
+   "bbox_min": [
+    0.3352,
+    0.7806,
+    -0.6567
+   ],
+   "bbox_max": [
+    0.6676,
+    1.1391,
+    0.7992
+   ],
+   "extent": [
+    0.3325,
+    0.3585,
+    1.456
+   ]
+  },
+  {
+   "node": "11_Jester_Hair_Bangles",
+   "mesh": "Plane.104",
+   "verts": 1119,
+   "tris": 1152,
+   "skin": true,
+   "bbox_min": [
+    -0.1112,
+    0.7192,
+    -0.0494
+   ],
+   "bbox_max": [
+    0.1112,
+    0.7715,
+    0.0023
+   ],
+   "extent": [
+    0.2224,
+    0.0523,
+    0.0517
+   ]
+  },
+  {
+   "node": "11_Jester_Hat",
+   "mesh": "Plane.096",
+   "verts": 5086,
+   "tris": 9606,
+   "skin": true,
+   "bbox_min": [
+    -0.3306,
+    0.7339,
+    -0.1413
+   ],
+   "bbox_max": [
+    0.3123,
+    1.0891,
+    0.2358
+   ],
+   "extent": [
+    0.6429,
+    0.3553,
+    0.3771
+   ]
+  },
+  {
+   "node": "11_Jester_Hat",
+   "mesh": "Plane.096",
+   "verts": 496,
+   "tris": 960,
+   "skin": true,
+   "bbox_min": [
+    -0.1113,
+    0.7689,
+    -0.0508
+   ],
+   "bbox_max": [
+    0.1057,
+    0.8723,
+    0.24
+   ],
+   "extent": [
+    0.217,
+    0.1034,
+    0.2907
+   ]
+  },
+  {
+   "node": "Hair_TwinTails.001",
+   "mesh": "41_hair a 001_0.4_16_16.001",
+   "verts": 12132,
+   "tris": 15257,
+   "skin": true,
+   "bbox_min": [
+    -0.2434,
+    0.3838,
+    -0.2177
+   ],
+   "bbox_max": [
+    0.2434,
+    0.9626,
+    0.2353
+   ],
+   "extent": [
+    0.4867,
+    0.5788,
+    0.453
+   ]
+  }
+ ],
+ "height_m": 1.7009607702228613,
+ "raw_height_units": 1.7009607702228613,
+ "landmarks_z_raw": {
+  "bust_z": 1.3065015614427076,
+  "waist_z": 1.0993711382192177,
+  "hip_z": 1.008643207204799,
+  "neck_z": 1.3562279056457607,
+  "ankle_z": 0.09960389247232784,
+  "shoulder_z": 1.3875186736439282
+ },
+ "bust": {
+  "perimeter_m": 0.6995500652528822,
+  "area_m2": 0.03504774123576809,
+  "points": 688,
+  "width_m": 0.22479680038843147,
+  "slice_z_m": 1.3065015614427076
+ },
+ "waist": {
+  "perimeter_m": 0.5278378967930071,
+  "area_m2": 0.021614432303074884,
+  "points": 236,
+  "width_m": 0.17663275234239983,
+  "slice_z_m": 1.1607008534181706
+ },
+ "hip": {
+  "perimeter_m": 1.5849789444638251,
+  "area_m2": 0.1545415045046531,
+  "points": 1842,
+  "width_m": 0.642542330464803,
+  "slice_z_m": 0.9086432072047991
+ },
+ "neck": {
+  "perimeter_m": 0.7168431852793404,
+  "area_m2": 0.038043261738276594,
+  "points": 1256,
+  "width_m": 0.237765169020001,
+  "slice_z_m": 1.4162279056457607
+ },
+ "thigh_mid": {
+  "perimeter_m": 0.5780371199307115,
+  "legs": [
+   0.5780068282649208,
+   0.5780674115965022
+  ]
+ },
+ "shoulder_width_m": 0.04274610344758211,
+ "arm_length_m": null,
+ "leg_length_m": null,
+ "inseam_m": 0.8382659007878767,
+ "volume_slice_m3": 0.0610251490800442,
+ "weight_kg_slice": 60.10977184384354,
+ "tri_count_body": 135561,
+ "remeasure_engine": "tools/model-measurements/measure_glb.py (this lane)"
+}

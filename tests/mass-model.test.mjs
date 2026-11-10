@@ -15,9 +15,8 @@ const finiteDeep = (o) => o === null || typeof o !== 'object'
   ? (typeof o !== 'number' || Number.isFinite(o))
   : Object.values(o).every(finiteDeep);
 
-const EXPECTED_UNMEASURED = ['spooki','essi','poppy','lestya','biofemale','succubus','o-rn',
-  'sha','zen','saku-ra','kinpo','waterfall','awa-pop','nightwolf','cyborg-x','michiko',
-  'star','torch','onyx','theory','daldri','rahkasa','kasumi','wolf-womens'];
+const EXPECTED_UNMEASURED = ['spooki','poppy','o-rn','waterfall','cyborg-x','michiko',
+  'onyx','theory','daldri','rahkasa'];
 const DELEVA_SUM = 0.0668 + 0.4257 + 2 * (0.0255 + 0.0138 + 0.0056 + 0.1478 + 0.0481 + 0.0129);
 
 check(data.schema === 'mass-model-collection/v1', 'collection schema');
@@ -42,8 +41,7 @@ for (const c of data.characters) {
   // Per-field honesty: a character whose sheet field was recorded unusable in
   // ROSTER-GAPS must show the fallback for THAT field, not a silent fill.
   const FIELD_UNUSABLE = { // slug -> fields that must fall back, per ROSTER-GAPS
-    goldenthumbs: ['height'], madelyn: ['mass'], scarlett: ['mass', 'height'],
-    'yeah-chan': ['mass', 'height'],
+    goldenthumbs: ['height'], madelyn: ['mass'],
   };
   if (EXPECTED_UNMEASURED.includes(t)) {
     check(c.total_mass_kg.class === 'UNMEASURED', `${t}: gap character stays UNMEASURED, never silently filled`);

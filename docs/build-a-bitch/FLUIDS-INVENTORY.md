@@ -237,6 +237,13 @@ consistency string, driver list). Full tables + sources:
   route, §5 rule); sweat is colourless except the three documented
   chromhidrosis forms (apocrine lipofuscin ramp is profile-gated,
   default off — case-report rare).
+- **Second layer (descriptor API):** `biology-runtime/materials.mjs`
+  composes the same `fluid-appearance` engine + the mechanism-bound
+  palettes in `materials-data.mjs` into per-material descriptors
+  (`describeMaterials` — colour, consistency, mechanism, confidence
+  label). Spec: **BIOLOGICAL-MATERIALS.md**. It serves the sweep +
+  tests; engine events keep the `appearance` payloads described
+  above. (Added 2026-11-09, docs reconciliation.)
 
 ---
 

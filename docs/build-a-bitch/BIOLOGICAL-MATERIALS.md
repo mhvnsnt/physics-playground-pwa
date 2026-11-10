@@ -9,12 +9,18 @@ colours, wild pinks, greens, purples, yellows, oranges. Cute/fun/imaginative
 is welcome; **every colour and consistency below traces to a real researched
 mechanism.** A colour with no mechanism is excluded, not invented.
 
-This doc is the parameter spec for the appearance layer — the single
-spec for the materials system. (An earlier parallel draft,
-FLUID-VARIANCE-SPEC.md, was merged into this doc and dropped at landing:
-its pigment-vocabulary and meal-anchor tables live in Appendix A/B
-below, and its body-state wiring contract was NOT carried over — see
-§11.)
+This doc is the parameter spec for the materials layer — the spec for
+the `describeMaterials` descriptor system. It has a sibling:
+FLUID-VARIANCE-SPEC.md, the spec + wiring contract for the ENGINE path
+(body-state events). Both describe the SAME low-level engine
+(`fluid-appearance.mjs`) at two layers — see §11 for how they fit
+together. (History: an earlier draft of this doc said the variance
+spec "was merged into this doc and dropped at landing" — that was
+wrong. The variance spec landed in parallel (PR #133) and is live on
+main; its pigment-vocabulary and meal-anchor tables are ALSO folded
+into Appendix A/B below, and its body-state wiring contract WAS
+carried out — by PR #133, not by this doc's lane. Corrected
+2026-11-09, docs-reconciliation pass.)
 
 | File | Role |
 |---|---|
@@ -24,6 +30,7 @@ below, and its body-state wiring contract was NOT carried over — see
 | `tests/materials.test.mjs` | 12 anchor checks (`node docs/build-a-bitch/tests/materials.test.mjs`) |
 | `biology-runtime/sweep-fluid-appearance.mjs` | Standalone proof sweep over the materials layer (hydration ramp, dyed-meal vomit series, beeturia gate, surface set, per-character divergence); writes the swatch sheet |
 | `biology-runtime/sweep-fluid-appearance-swatches.html` + `sweep-fluid-appearance-output.txt` | The sweep's visual proof: swatches rendered from the layer's own hex outputs + captured run output |
+| `biology-runtime/sweep-fluid-appearance-swatches.png` | EARLIER GENERATION (PR #133): the first-generation 28-colour swatch sheet. Superseded by the HTML sheet above (29 colours, current). The current sweep writes HTML only and cannot regenerate this PNG; kept as history, not current proof |
 
 **Labels (binding):** MEASURED = published measurement / validated scale /
 clinical anchor · DERIVED = computed from measured anchors by a stated rule ·
@@ -136,9 +143,11 @@ vomit are all real: the pigment is expelled before digestion touches it.
 
 **Over a series.** As the stomach empties, solid fraction falls and the
 **bile fraction takes over** — biliverdin yellow-green deepening to bile
-green. The engine already flipped late events to 'bile-green'; the wired
-layer makes it a continuous mix (bile fraction ≈0.12 at full solids →
-0.9 late-series). **[MEASURED mechanism; mix DERIVED]**
+green. The engine's discrete flip to 'bile-green' is now a continuous
+mix in `fluid-appearance.mjs`'s `vomitAppearance` (bile fraction
+≈0.12 at full solids → 0.9 late-series) — the same function the
+engine's expulsion events call directly (see §11). **[MEASURED
+mechanism; mix DERIVED]**
 
 **Blood hooks.** *Coffee-ground* — blood held in the stomach is converted
 by gastric acid to **acid hematin**: dark, granular. **[MEASURED — hook]**
@@ -223,14 +232,27 @@ The full table is data: `DRIVERS` in `materials-data.mjs`.
 | Illness hooks | urine, stool, vomit, semen | bleeding, biliary obstruction (stool+urine together), malabsorption, infection, PUBS — all default-off inputs |
 | Exertion | sweat | rate + latency only; sweat colour never changes with exertion |
 | Time / ageing | vomit, semen, stool | bile fraction rises across a series; blood oxidises red → rust; semen yellows with abstinence |
+| Apocrine axis (ABCC11) | sweat, cerumen, sebum | one genetic axis: ABCC11 function sets cerumen wet/dry, gates apocrine secretion and its odour precursors; apocrine glands switch on at puberty under androgens (round-2 driver) |
+| Airway inflammation | sputum, nasal mucus | neutrophil myeloperoxidase tints both yellow→green as cell load rises; colour tracks cell load, not pathogen identity (round-2 driver) |
+| Lactation stage | breast milk | colostrum → transitional → mature; within a feed fat climbs foremilk → hindmilk; let-down gates flow, not composition (round-2 driver) |
+| Emotion / tears | tears | emotion changes tear production rate (and, contested, composition) — never colour (round-2 driver) |
 
 ## 10 · The imaginative palette — bounded by mechanism
 
-Palette sizes (every entry mechanism-bound, in `materials-data.mjs`):
-urine **14**, stool **13**, vomit **8**, sweat **6**, semen **6** (incl. the
-hex-less LORE entry), cervical mucus **4**, saliva **2**, sebum **1**,
-skene **1** — **55 entries**, plus **11** clocked dietary pigments,
-**10** medication routes, **8** horizontal drivers in the engine. The wild
+Palette sizes (every entry mechanism-bound, in `materials-data.mjs`;
+counts verified against the data file 2026-11-09, round-2 expansion
+included): urine **16**, stool **13**, vomit **8**, sputum **7**,
+sweat **6**, semen **6** (incl. the hex-less LORE entry), breast milk
+**6**, nasal mucus **5**, cervical mucus **4**, sebum **4**, menstrual
+fluid **4**, discharge (clinical) **3**, tears **3**, cerumen **3**,
+skene **3**, saliva **2**, Bartholin's **1** — **94 entries across 17
+palettes**, plus **11** clocked dietary pigments, **10** medication
+routes, **12** horizontal drivers in the data. (Round 1 of this doc
+reported 55 entries / 9 palettes / 8 drivers; the round-2 expansion —
+PR #141 — added the sputum, breast-milk, nasal-mucus, menstrual,
+clinical-discharge, tear, cerumen and Bartholin surfaces plus the
+apocrine-axis, airway-inflammation, lactation-stage and emotion-tears
+drivers.) The wild
 colours the owner asked for are all in there — neon B-vitamin yellow-green,
 beet pink, PUBS purple, bile green, melena black, dye red — and each one
 names the diet, drug, pigment or pathway that produces it. Nothing is in
@@ -243,11 +265,21 @@ the palette because it looks fun; several are in it *and* look fun.
   transit range, hydration/sebum/saliva/sweat classes, discharge baseline,
   mucus pattern) + seeded hooks (beeturia susceptibility 10–14%,
   chromhidrosis class default none).
-- This lane did **not** touch `body-state.mjs` / `organ-reactivity.mjs`
-  (owned by other lanes). A follow-up wire pass can decorate engine events
-  (`expulsion`, `bowel_release`, `void`) with these descriptors — the
+- How the two layers actually fit (verified against the code on main,
+  2026-11-09): this doc's lane did **not** touch `body-state.mjs` /
+  `organ-reactivity.mjs` — but the parallel PR #133 lane DID wire the
+  low-level engine into it. Engine events (`expulsion`,
+  `bowel_release`, `void`, …) carry `appearance` payloads computed by
+  `fluid-appearance.mjs` directly, and `state().fluid_appearance`
+  exposes the live read — that wiring contract is FLUID-VARIANCE-SPEC
+  §7, and it is the only appearance path in the live build (the lab
+  imports `body-state.mjs`, not this layer). `describeMaterials`
+  descriptors are NOT the engine's payload format: this layer's live
+  consumers are the sweep and `tests/materials.test.mjs`. The
   snapshot/inputs shape above is designed to accept the engine's event
-  payloads directly.
+  payloads directly, so a future pass COULD feed engine snapshots
+  through it — that pass has not happened; do not read this doc as
+  claiming it has.
 - Test anchors (12, all passing): bile-green after gastric emptying ·
   Adri lime-green reproducibility · melena flag · riboflavin neon urine ·
   defer/transit → Bristol · Adri↔Megami divergence · sebum no-acute rule ·
@@ -323,10 +355,12 @@ route: dyed food comes back out dyed.
 **Visual proof.** The sweep (`biology-runtime/sweep-fluid-appearance.mjs`)
 renders its swatch sheet from the layer's own hex outputs — the working
 visual proof of the palettes. VISUAL-INDEX.md already holds the Bristol
-stool chart (Wikimedia Commons, CC BY-SA 3.0). **Gaps (logged, not
-filled):** no Armstrong urine-colour chart figure in the index (the
-scale exists as verified Hahn RGB data — a chart can be rendered from
-the numbers without a licence question); **chromhidrosis
+stool chart (Wikimedia Commons, CC BY-SA 3.0). **Gaps (logged):** the
+Armstrong urine-colour chart figure gap is **FILLED (2026-11-09)** —
+`visual/fluids/armstrong-urine-colour-chart.jpg` +
+`armstrong-rgb-plate.png` (PR #141) and
+`armstrong-urine-colour-chart-photo.jpg`, the Wardenaar photograph of
+the physical chart (PR #143); **chromhidrosis
 photograph — FILLED (2026-11-09, owner LICENCE-NOT-A-GATE law):**
 `visual/fluids/chromhidrosis-clinical-photo.jpg` — Alhudaif et al.,
 "Facial Apocrine Chromhidrosis: A Case Report", Cureus 2024

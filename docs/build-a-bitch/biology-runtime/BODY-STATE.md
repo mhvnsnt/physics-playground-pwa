@@ -9,6 +9,7 @@ is now running code. One engine instance per character, instantiated from her
 | `biology-runtime/body-state.mjs` | The engine: `createBodyState(profile, opts)` |
 | `biology-runtime/demo-body-state.mjs` | 24 h Adri vs Megami timelines + gag probe (`node docs/build-a-bitch/biology-runtime/demo-body-state.mjs`) |
 | `tests/biology-runtime.test.mjs` | 36 checks: limits, gastrocolic, urge fade, exertion, emetic phase rule, organ consumption, 24 h divergence |
+| `biology-runtime/fluid-appearance.mjs` | Appearance layer the engine imports: excretory events carry an `appearance` payload; `state().fluid_appearance` exposes the live read (contract: FLUID-VARIANCE-SPEC.md §7) |
 
 ## Owner rule, structural (2026-11-08 23:31 CST)
 
@@ -59,6 +60,15 @@ caused it. Voluntary gates are explicit calls (`voidBladder`, `releaseBowel`,
 - **Sebum** — a slow endocrine variable. Stress and exertion never move it;
   the acute stress-sebum claim was checked and excluded in the fluids
   inventory.
+- **Fluid appearance** — excretory events carry computed `appearance`
+  payloads (colour/consistency from her state, profile and recent
+  pigment inputs) via `fluid-appearance.mjs`; meals may declare
+  `pigments[]`, which age on the engine's pigment clock and tint later
+  outputs. Spec + wiring contract: `docs/build-a-bitch/FLUID-VARIANCE-SPEC.md`
+  §7. The separate `materials.mjs` descriptor layer
+  (BIOLOGICAL-MATERIALS.md) is NOT part of the engine's payload path —
+  it serves the sweep and tests. (Added 2026-11-09, docs
+  reconciliation.)
 - **Lubrication** — onset delay is hers (10–30 s population window); the gain
   is a DESIGN parameter (no validated arousal flow curve exists) and is
   labelled as such on the `lubrication_onset` event. REM-sleep vasocongestion

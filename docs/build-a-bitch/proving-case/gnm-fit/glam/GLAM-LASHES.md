@@ -1,4 +1,4 @@
-# GLAM LASHES — registered swappable sets; FLAME EYELASHES 1 locked (2026-11-10)
+# GLAM LASHES — registered swappable sets; GLAM EYELASHES 1 locked (2026-11-10)
 
 > **UPPER CURL + FLUSH — `lashes_glam_v7.glb` (2026-11-10): the
 > current glam set.** Owner verdict on v6: lowers perfect (frozen,
@@ -21,12 +21,15 @@
 > `tools/build_lashes_glam_v4seat.py`, instrument in
 > `tools/measure_seat.py`, proof in `proof/proof_lashseat_*.png`.
 
-> **LOCK — "FLAME EYELASHES 1" = `lashes_glam_v7.glb`
+> **LOCK — "GLAM EYELASHES 1" = `lashes_glam_v7.glb`
 > (OWNER-APPROVED / LOCKED 2026-11-10 ~08:10 CST).** Owner verdict
 > on the v7 build (PR #167), verbatim: *"Way better lock that is
 > as the perfect flame eyelashes 1 for all models can use it swap
-> on and that it'll fit perfectly to their eye."* **Flame
-> Eyelashes 1 is the canonical glam lash part for ALL models** —
+> on and that it'll fit perfectly to their eye."* Name corrected
+> by the owner ~08:15 CST — he meant GLAM: **primary name "Glam
+> Eyelashes 1"; accepted alias "Glam Flame"** (his words: *"u can
+> say glam flame I guess"*). **Glam Eyelashes 1 is the canonical
+> glam lash part for ALL models** —
 > a registered swappable part (principle 7), fitted per model to
 > that model's OWN eye by the UNIVERSAL FIT PROCEDURE registered
 > in `docs/build-a-bitch/PARTS-REGISTRY.md`. Asset:

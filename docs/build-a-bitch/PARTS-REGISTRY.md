@@ -16,12 +16,15 @@ md5) · spec · fit · notes.
 
 ## Slot: eyelashes
 
-### Flame Eyelashes 1 — OWNER-APPROVED / LOCKED 2026-11-10
+### Glam Eyelashes 1 — OWNER-APPROVED / LOCKED 2026-11-10
 
 - **Status:** OWNER-APPROVED / **LOCKED** (2026-11-10 ~08:10 CST).
   Owner verdict, verbatim: *"Way better lock that is as the perfect
   flame eyelashes 1 for all models can use it swap on and that it'll
-  fit perfectly to their eye."* **The canonical glam lash part for
+  fit perfectly to their eye."* Name corrected by the owner
+  ~08:15 CST — he meant GLAM: **primary name "Glam Eyelashes 1";
+  accepted alias "Glam Flame"** (his words: *"u can say glam
+  flame I guess"*). **The canonical glam lash part for
   ALL models** — swap it onto any model and fit it to that model's
   own eye by the procedure below.
 - **Asset:** `docs/build-a-bitch/proving-case/gnm-fit/glam/lashes_glam_v7.glb`
@@ -46,19 +49,19 @@ md5) · spec · fit · notes.
 `lashes_glam_v5seat.glb` · `lashes_glam_v6.glb` — build history
 only, kept on main as record (see `glam/GLAM-LASHES.md`). The v1
 natural set's status as the **bare-face default** is a separate
-owner ruling (2026-11-09) and is unchanged by this lock; Flame
+owner ruling (2026-11-09) and is unchanged by this lock; Glam
 Eyelashes 1 is the locked **glam** standard for all models.
 
 ---
 
-## UNIVERSAL FIT PROCEDURE — fitted parts (Flame Eyelashes 1)
+## UNIVERSAL FIT PROCEDURE — fitted parts (Glam Eyelashes 1)
 
 **The geometry is authored once; the FIT is re-derived per model
 from that model's own margin — never a global transform from
 another head.** (The single-transform transfer from a different
 head was the v1–v4 failure class on this line: roots anchored on
 landmarks that ride the eyeball dome or on another head's margin
-never seat on the target eye.) Fitting Flame Eyelashes 1 to a
+never seat on the target eye.) Fitting Glam Eyelashes 1 to a
 model means:
 
 a. **Roots pinned flush, per-strand, on the target model's OWN
@@ -107,4 +110,4 @@ their own lanes' docs (eyes: the glam layer, `proving-case/gnm-fit/glam/GLAM.md`
 hair: the western-heart hair-fit lane) and are registered here by
 reference until their catalogues are consolidated into this file.
 Lashes are the first slot with a locked universal part:
-**Flame Eyelashes 1**, above.
+**Glam Eyelashes 1**, above.

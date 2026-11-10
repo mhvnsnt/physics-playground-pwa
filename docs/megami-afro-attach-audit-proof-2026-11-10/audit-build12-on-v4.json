@@ -1,0 +1,65 @@
+{
+ "body": "/workspace/megami-lane/angel/megami-angel-pilot2-v4.glb",
+ "hair": "/workspace/megami-lane/parts/megami-hair-angel-afro.glb",
+ "placement_delta_m": [
+  -0.0,
+  -0.1491,
+  0.0011
+ ],
+ "body_head_joint": [
+  0.0,
+  1.4802,
+  -0.0025
+ ],
+ "hair_head_joint_bind": [
+  0.0001,
+  1.6293,
+  -0.0035
+ ],
+ "skull_half_extents_mm": [
+  61.7,
+  62.7,
+  76.1
+ ],
+ "extent_mm": {
+  "front": {
+   "hair_mass": 191.6,
+   "skull": 76.1
+  },
+  "back": {
+   "hair_mass": 208.4,
+   "skull": 76.1
+  },
+  "left": {
+   "hair_mass": 212.9,
+   "skull": 61.7
+  },
+  "right": {
+   "hair_mass": 206.0,
+   "skull": 61.7
+  },
+  "crown": {
+   "hair_mass": 201.1,
+   "skull": 62.7
+  }
+ },
+ "cap_rim_gap_mm": {
+  "n": 127,
+  "p50": 35.4,
+  "max": 110.6
+ },
+ "inside_cap": {
+  "verts": 4680,
+  "inside": 32,
+  "head": 0,
+  "neck": 12,
+  "shoulder_chest": 20
+ },
+ "inside_mass": {
+  "verts": 1016713,
+  "inside": 6698,
+  "head": 0,
+  "neck": 1955,
+  "shoulder_chest": 4743
+ }
+}

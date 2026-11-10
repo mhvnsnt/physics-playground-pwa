@@ -1,0 +1,62 @@
+<!doctype html><html><body style="margin:0;background:#777">
+<canvas id="c" width="640" height="640"></canvas>
+<script src="../../vendor/three/three.min.js"></script>
+<script src="../../vendor/three/GLTFLoader.js"></script>
+<script type="module">
+// Hair-part attachment harness (2026-11-10). Loads a body GLB + a hair-part GLB, attaches the part
+// HEAD-ROOTED: the part's scene is re-parented under the body's Head bone with the bind-time offset
+// given by ?dx,dy,dz (the WH stage's measured head-joint delta), so it follows the head through the clip.
+// This is an inspection + measurement harness, NOT a fit: it never moves or resizes hair geometry.
+// Shoulder-contact proxy: sampled hair-mass verts inside capsules Neck->LeftArm / Neck->RightArm (r = ?cr m).
+import { MeshoptDecoder } from '../../vendor/three/meshopt_decoder.mjs';
+const P = new URLSearchParams(location.search);
+const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingBuffer: true });
+r.outputEncoding = THREE.sRGBEncoding;
+const s = new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.1));
+const dl = new THREE.DirectionalLight(0xffffff, 0.9); dl.position.set(1, 2, 3); s.add(dl);
+const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+const L = new THREE.GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
+const load = u => new Promise((res, rej) => L.load(u, res, null, rej));
+(async () => {
+  const gb = await load(P.get('body')); const body = gb.scene; s.add(body);
+  body.traverse(m => { if (m.isSkinnedMesh) m.frustumCulled = false; });
+  const hide = (P.get('hide') || '').split(',').filter(Boolean); const hidden = []; body.traverse(o => { if (hide.includes(o.name)) { o.visible = false; hidden.push(o.name + ':' + o.type); } }); window.__names = []; body.traverse(o => { if (o.isMesh && !o.isSkinnedMesh) window.__names.push(o.name + '<' + (o.parent && o.parent.name)); }); window.__hidden = hidden;
+  const bone = n => { let b = null; body.traverse(o => { if (!b && o.isBone && o.name === n) b = o; }); return b; };
+  const head = bone('Head'), neck = bone('Neck'), la = bone('LeftArm'), ra = bone('RightArm');
+  body.updateMatrixWorld(true);
+  let hair = null, samples = [];
+  if (P.get('hair')) {
+    const gh = await load(P.get('hair')); hair = gh.scene;
+    hair.traverse(m => { if (m.isSkinnedMesh) m.frustumCulled = false; });
+    // bind placement in world = translate(dx,dy,dz); express it in Head-bone space and parent it there.
+    const place = new THREE.Matrix4().makeTranslation(+P.get('dx') || 0, +P.get('dy') || 0, +P.get('dz') || 0);
+    const inv = head.matrixWorld.clone().invert();
+    head.add(hair); hair.matrix.copy(inv.multiply(place)); hair.matrix.decompose(hair.position, hair.quaternion, hair.scale);
+    body.updateMatrixWorld(true);
+    let mass = null; hair.traverse(m => { if (m.isSkinnedMesh && (!mass || m.geometry.attributes.position.count > mass.geometry.attributes.position.count)) mass = m; });
+    const pos = mass.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 20000));
+    for (let i = 0; i < pos.count; i += step) samples.push(i);
+    window.__mass = mass;
+  }
+  const clip = P.get('clip') ? gb.animations.find(a => a.name === P.get('clip')) : null;
+  const mixer = clip ? new THREE.AnimationMixer(body) : null; if (mixer) mixer.clipAction(clip).play();
+  const v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), cr = +(P.get('cr') || 0.055);
+  function segDist(p, a, b) { const ab = b.clone().sub(a), t = Math.max(0, Math.min(1, p.clone().sub(a).dot(ab) / ab.lengthSq())); return p.distanceTo(a.clone().addScaledVector(ab, t)); }
+  function shoulderHits() {
+    if (!hair) return null; const m = window.__mass; let hits = 0;
+    const na = neck.getWorldPosition(new THREE.Vector3()), l = la.getWorldPosition(new THREE.Vector3()), rr = ra.getWorldPosition(new THREE.Vector3());
+    for (const i of samples) { v.fromBufferAttribute(m.geometry.attributes.position, i); m.boneTransform(i, v); v.applyMatrix4(m.matrixWorld);
+      if (segDist(v, na, l) < cr || segDist(v, na, rr) < cr) hits++; }
+    return hits;
+  }
+  const sweep = [];
+  if (mixer && P.get('sweep')) { for (let k = 0; k <= 12; k++) { mixer.setTime(clip.duration * k / 12); body.updateMatrixWorld(true); sweep.push(shoulderHits()); } }
+  if (mixer) mixer.setTime(+(P.get('t') || 0)); body.updateMatrixWorld(true);
+  const hp = head.getWorldPosition(new THREE.Vector3());
+  const view = P.get('view') || 'front', D = +(P.get('d') || 0.75);
+  const off = { front: [0, 0.02, D], side: [D, 0.02, 0], back: [0, 0.02, -D], q34: [D * 0.7, -0.05, D * 0.7], shoulder: [D * 0.75, -0.12, D * 0.55] }[view];
+  const tgt = hp.clone().add(new THREE.Vector3(0, view === 'shoulder' ? -0.05 : 0.04, 0));
+  cam.position.copy(tgt).add(new THREE.Vector3(...off)); cam.lookAt(tgt); r.render(s, cam);
+  window.__done = { hidden: window.__hidden, unskinned: window.__names, head: hp.toArray().map(x => +x.toFixed(4)), samples: samples.length, shoulderHitsAtT: shoulderHits(), sweep, capsule_r: cr };
+})().catch(e => window.__done = { err: String(e) });
+</script></body></html>

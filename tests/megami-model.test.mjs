@@ -34,8 +34,9 @@ const THREE = req('../vendor/three/three.min.js');
 const MODELS = [
   { label: 'Megami (default, Angel body v4)', file: '../examples/megami/Megami_default_angel_v4.glb', morphs: 474 + 2,
     defaults: { AngelFace: 0, AngelBody: 1 },
+    // AngelAfro: no afro ships until a fitted build passes the WH hair-fit gate (docs/megami-afro-attach-audit-2026-11-10.md).
     // Bare default look: the outfit + rejected straight-hair pieces WH's own v4 stage hides are not shipped.
-    absentNodes: ['Goggles', 'Full', 'AngelHairScalpCap', 'AngelHairStraight', 'AngelHeadband', 'Bottom', 'Gaunlet', 'Shoes', 'Top'],
+    absentNodes: ['AngelAfro', 'Goggles', 'Full', 'AngelHairScalpCap', 'AngelHairStraight', 'AngelHeadband', 'Bottom', 'Gaunlet', 'Shoes', 'Top'],
     presentNodes: ['Parvati Mesh', 'Hair.001', 'Eyebrow', 'Eyelashes'] },
   { label: 'Megami (Parvati attire and face)', file: '../examples/megami/Megami.glb', morphs: 474, defaults: {}, absentNodes: [], presentNodes: [] },
 ];

@@ -410,3 +410,133 @@ detached marks in any crop.
   proof above (md5 035114f67839ed4920e18ef0ccab6057).
 - Eyebrows untouched; v1 natural set untouched; v3/v4 GLBs remain
   on main as history. The owner's eyes remain the final gate.
+
+## LOWER LASHES v6 — rebuild (lowers only; v5 uppers byte-preserved)
+
+**Supersedes the lowers inside v5seat; the v5 UPPER seat is carried
+byte-identical** (sliced from `lashes_glam_v5seat.npz`, verified
+array-equal — verts, shade, alpha — in the builder's report). The
+v5 pass froze the lowers as v1 geometry verbatim; on the v5 proof
+sheets they read as the worst thing on the face: a jagged black
+zigzag strip under every eye, plus two small sclera flecks in the
+angled crops. Asset: `glam/lashes_glam_v6.glb` (5,316 verts /
+4,232 tris, md5 4852924e4e4a18a9ba158ef92c899780). Builder:
+`glam/tools/build_lashes_glam_v6.py`; build report:
+`glam/lash_build_report_v6.json`; v1-lower diagnosis measurements:
+`glam/lower_v1_probe.json` (probe: `glam/tools/probe_lower_v1.py`).
+
+### What was wrong with the v1 lowers — named causes, measured
+
+Reproduced on the engine stage first (full + lowers-only renders),
+then measured on the v5 asset's lower slices (per eye R/L):
+
+1. **Sawtooth.** One continuous 3-ring ribbon, 50 stations ×
+   (base/mid/tip), strand length 0.95–1.26 mm, flat alpha 0.95.
+   Per-station direction = cross(curve tangent, NEAREST-VERTEX
+   normal) with a hard Y-sign flip: adjacent-station direction
+   change median 7.6°/13.0°, **p90 ≈ 93°, max 171°** — neighbouring
+   strands routinely point opposite ways. Tip scatter vs a smoothed
+   tip curve: median 0.44/0.51 mm, **max 2.5/2.6 mm** — on 1.1 mm
+   strands the tips zigzag by more than twice the strand length.
+   That is the zigzag, exactly.
+2. **Wrong anchor.** Roots sit on the GNM eyeball-outline bottom
+   arc (landmarks that wrap the eyeball), not on the fitted skin's
+   lower lid margin — so the strip hangs across the aperture, over
+   the iris and sclera, instead of under the eye.
+3. **No ball clearance.** The lowers never got the uppers'
+   clearance pass: **27/20 of 150 verts inside the eyeball**
+   (deepest −1.43 mm), 24/26 of 196 triangles straddling its
+   surface.
+4. **The two sclera flecks ARE the lowers.** Split renders
+   (uppers-only vs lowers-only GLBs, same cameras): the flecks
+   appear in the lowers-only 3/4-near crop at the same screen
+   position and are absent in uppers-only. Mechanism: the
+   straddling ribbon triangles of cause 3, clipped by the eyeball
+   surface, leave detached visible fragments on the sclera.
+
+### Reference verdict + lower spec (DERIVED)
+
+The held glam reference does **not** resolve her lower lashes: the
+`lash_measure.py` lower-reach walk saturates at its 0.80-aperture
+ceiling in nearly every group **including the bare controls**
+(BARE_RENDER 0.8, both eyes) — an instrument artifact on downcast
+frames, the same failure that invalidated its upper numbers in
+PR #149. The spec below is therefore **DERIVED**, from the v1
+lowers' placement intent (a short line under the eye) + standard
+strip-lash construction + real lower-lash anatomy (fewer, shorter,
+finer than uppers; graded longest just outer of centre, short at
+both corners; visible gaps between fine tufts — never a solid
+band):
+
+- Roots on the fitted SKIN lower lid-margin curve, corner to
+  corner (v5 projection method; margin projection distance median
+  0.15 mm).
+- 26 clump stations per eye (~1.15 mm pitch), one fine tapered
+  ribbon per clump (root half-width 0.28 mm → tip 0.06 mm).
+- Reach below the margin: peak **0.271 iris Ø (4.07 mm)** just
+  outer of centre, median 3.31 mm, tapering to 0.90 mm at the
+  corners.
+- COLOR_0: shade 0.06 (the v5 upper band's shade), alpha ramp
+  1.0 → 0.15 root→tip — the uppers' own rule (v1 lowers were a
+  flat 0.95).
+
+### The v6 construction
+
+- Per-station surface frame on the fitted lower margin; initial
+  heading = in-surface direction away from the aperture centre
+  (down the lower lid), **smoothed across stations** (the step
+  whose absence made the v1 zigzag), then a surface walk down the
+  cheek: parallel-transported heading, re-projected onto the skin
+  mesh each step, gentle outward bow (0.12 × reach at the tip).
+- Ball clearance (v5 rule): every non-root vert projected to
+  ≥ +0.10 mm outside the eyeball surface; roots pinned (ring 0
+  exempt, as v5).
+
+### Metrics (final build, per eye R/L)
+
+- Adjacent strand-direction change: median 13.4°/10.7°, p90 37°,
+  **max 65°** — the smooth radial fan around the eye; no reversals
+  (v1 max was 171°). Tip scatter: median 0.27 mm, max 1.36 mm —
+  on ~3.3 mm strands (v1: max 2.6 mm on 1.1 mm strands).
+- Root gap to the margin curve: median 0.557 mm = the +0.55 mm
+  root offset, by construction.
+- Ball: non-root minimum **+0.100 mm** both eyes (clearance
+  converged; 8/2 verts moved). Inside verts: 5/3, ALL pinned
+  ring-0 roots, worst −0.12 mm at the rim — occluded inside the
+  ball cap, the deliberate root exemption.
+- Uppers byte-preserved: verified array-equal in the build report.
+
+### Proof (engine stage only, own-eyes)
+
+`proof/proof_lashseat6_front.png`, `proof/proof_lashseat6_q34.png`,
+`proof/proof_lashseat6_eyes.png`, `proof/proof_lashseat6_profile.png`
+— engine stage only (three.js, double-sided, COLOR_0 alpha).
+Crop-by-crop verdicts, final build: front R/L close — a fine row
+of individual lower strands seated ON the lower lid line, gaps
+between strands, longest mid-eye, tapering at both corners; no
+strip across the eye, no flecks. 3/4 near — the row follows the
+lid; the sclera is clean (the two v1 flecks are gone in the same
+camera that isolated them). 3/4 far — fine small strands under
+the iris edge; no shards, no flecks. Profile — a short even fringe
+in silhouette on the lid line. Full front/3/4 at phone size — a
+subtle fine fringe under both eyes; the sawtooth is gone at every
+size.
+
+### Honest residuals
+
+- At extreme close crop the strands read straight and slightly
+  stiff — tapered ribbons, not hairs; they do not (yet) have the
+  uppers' per-strand curl variance. At phone/full-head size they
+  read as a natural lower lash line.
+- In pure profile the fringe reads regular, almost comb-like
+  edge-on — the strands seen side-on stack into an even row;
+  inherent to a profile read of a strand row at this zoom.
+- 5/3 pinned root verts sit ≤0.12 mm inside the eyeball surface
+  at the rim (above) — the root exemption, occluded in every
+  render; no non-root vert is inside.
+- The lower spec is DERIVED, not measured from her reference
+  (verdict above). If a future reference frame resolves her
+  lowers, re-measure and adjust the profile numbers.
+- Eyebrows untouched; v1 natural set untouched; v1/v3/v4/v5 GLBs
+  remain on main as history. The owner's eyes remain the final
+  gate.

@@ -466,5 +466,6 @@
   "cheekSquintRight",
   "noseSneerLeft",
   "noseSneerRight"
- ]
+ ],
+ "status_2026_11_10": "SUPERSEDED FILE: examples/megami/Megami.glb was replaced 2026-11-10 by Western Heart's in-game attire1 model (docs/megami-wh-update-2026-11-10.md). The 474 morph targetNames are identical, so every morph channel here still resolves; the Eye_L/Eye_R joints no longer exist (the new rig has eye.L/eye.R and a full Daz face rig incl. lowerJaw). The PR #104 build this mapping was written against had collapsed skins and never rendered correctly."
 }

@@ -1,0 +1,28 @@
+<!doctype html><html><body style="margin:0;background:#888">
+<canvas id="c" width="480" height="640"></canvas>
+<script src="../../vendor/three/three.min.js"></script>
+<script src="../../vendor/three/GLTFLoader.js"></script>
+<script type="module">
+import { MeshoptDecoder } from '../../vendor/three/meshopt_decoder.mjs';
+const P = new URLSearchParams(location.search);
+const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, preserveDrawingBuffer: true });
+const s = new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2)); const dl = new THREE.DirectionalLight(0xffffff, 0.8); dl.position.set(1,2,3); s.add(dl);
+const cam = new THREE.PerspectiveCamera(30, 480/640, 0.01, 100);
+const L = new THREE.GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder);
+L.load(P.get('f'), g => {
+  const o = g.scene; s.add(o);
+  let mixer = null;
+  const clip = P.get('clip') ? g.animations.find(a => a.name === P.get('clip')) : null;
+  if (clip) { mixer = new THREE.AnimationMixer(o); mixer.clipAction(clip).play(); mixer.setTime(parseFloat(P.get('t') || '0')); }
+  o.traverse(m => { if (m.isSkinnedMesh) m.frustumCulled = false; });
+  o.updateMatrixWorld(true);
+  const box = new THREE.Box3();
+  o.traverse(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); } });
+  const bp=[]; o.traverse(m=>{ if(m.isBone){ bp.push(m.getWorldPosition(new THREE.Vector3())); } }); box.setFromPoints(bp); const names={}; o.traverse(m=>{ if(m.isBone && /foot|toe|head$/i.test(m.name)) names[m.name]=m.getWorldPosition(new THREE.Vector3()).toArray().map(v=>+v.toFixed(3)); }); window.__bones=names;
+  const sz = box.getSize(new THREE.Vector3()), ct = box.getCenter(new THREE.Vector3());
+  const side = P.get('side') === '1';
+  const d = sz.y * 2.6; cam.position.set(ct.x + (side ? d : 0), ct.y, ct.z + (side ? 0 : d)); cam.lookAt(ct);
+  r.render(s, cam);
+  window.__done = { bones: window.__bones, box: [box.min.toArray(), box.max.toArray()], anims: g.animations.map(a => a.name) };
+}, null, e => window.__done = { err: String(e) });
+</script></body></html>

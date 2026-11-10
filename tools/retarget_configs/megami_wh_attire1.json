@@ -1,0 +1,128 @@
+{
+  "_doc": "Megami (Western Heart attire1, PR #1694 v4 base: roster/parvati/attires/attire1/model-rigged.glb, sha256 907d0079...) \u2014 Diffeomorphic/MHX 469-joint rig. Primary FK chain keeps the Mixamo names (Hips/Spine*/LeftArm/LeftUpLeg...). Weighted *.twk deform bones hang off bend/twist helpers; shin.bend.* and forearm.bend.* are children of the UPPER limb bone (not of LeftLeg/LeftForeArm), so they are keyed explicitly from the same donor bone as the lower limb, or knees/elbows would not bend in the skin. All other helpers ride their parent. Donor: content/animations/ual_standard.glb (Quaternius UAL, CC0). Hips is listed in delta_bones: the MHX Hips bone points DOWN (rest dir 165.5 deg from Rigify DEF-hips, which points up), so the donor's armature-space hips delta is applied about Hips' head instead of a direction swing (same mechanism the script uses for foot/toe axis flips). Feet/toes are delta_bones too: measured 2026-11-10, with swing mode the MHX LeftFoot (rest dir points to the toe, under the 100-deg auto-flip threshold vs Rigify DEF-foot which points to the heel) was re-aimed so the toe joint rose +4.0 cm off the floor in idle (0.017 -> 0.057 m) while the ankle dropped 0.7 cm; delta mode transfers the donor's ankle articulation about the MHX foot's own rest orientation.",
+  "map": {
+    "Hips": [
+      "DEF-hips",
+      1
+    ],
+    "Spine": [
+      "DEF-spine.001",
+      1
+    ],
+    "Spine1": [
+      "DEF-spine.002",
+      1
+    ],
+    "Spine2": [
+      "DEF-spine.003",
+      1
+    ],
+    "Neck": [
+      "DEF-neck",
+      1
+    ],
+    "Head": [
+      "DEF-head",
+      1
+    ],
+    "LeftShoulder": [
+      "DEF-shoulder.L",
+      1
+    ],
+    "LeftArm": [
+      "DEF-upper_arm.L",
+      1
+    ],
+    "LeftForeArm": [
+      "DEF-forearm.L",
+      1
+    ],
+    "LeftHand": [
+      "DEF-hand.L",
+      1
+    ],
+    "LeftUpLeg": [
+      "DEF-thigh.L",
+      1
+    ],
+    "LeftLeg": [
+      "DEF-shin.L",
+      1
+    ],
+    "LeftFoot": [
+      "DEF-foot.L",
+      1
+    ],
+    "LeftToeBase": [
+      "DEF-toe.L",
+      1
+    ],
+    "RightShoulder": [
+      "DEF-shoulder.R",
+      1
+    ],
+    "RightArm": [
+      "DEF-upper_arm.R",
+      1
+    ],
+    "RightForeArm": [
+      "DEF-forearm.R",
+      1
+    ],
+    "RightHand": [
+      "DEF-hand.R",
+      1
+    ],
+    "RightUpLeg": [
+      "DEF-thigh.R",
+      1
+    ],
+    "RightLeg": [
+      "DEF-shin.R",
+      1
+    ],
+    "RightFoot": [
+      "DEF-foot.R",
+      1
+    ],
+    "RightToeBase": [
+      "DEF-toe.R",
+      1
+    ],
+    "shin.bend.L": [
+      "DEF-shin.L",
+      1
+    ],
+    "shin.bend.R": [
+      "DEF-shin.R",
+      1
+    ],
+    "forearm.bend.L": [
+      "DEF-forearm.L",
+      1
+    ],
+    "forearm.bend.R": [
+      "DEF-forearm.R",
+      1
+    ]
+  },
+  "hips_target": "Hips",
+  "clips": [
+    [
+      "Idle_Loop",
+      "MegamiIdle"
+    ],
+    [
+      "Walk_Loop",
+      "MegamiWalk"
+    ]
+  ],
+  "keep": [],
+  "delta_bones": [
+    "Hips",
+    "LeftFoot",
+    "RightFoot",
+    "LeftToeBase",
+    "RightToeBase"
+  ]
+}

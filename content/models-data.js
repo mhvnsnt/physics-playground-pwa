@@ -70,10 +70,10 @@ window.MODELS_DATA = [
     "base": "examples/megami/",
     "file": "Megami.glb",
     "source": "local",
-    "license": "SmutBase intake via Western Heart (roster/parvati) — see western-heart intake records",
+    "license": "SmutBase intake via Western Heart (roster/parvati, attire1) — private personal use; see western-heart intake records",
     "profile": "megami",
     "tekkenBase": "Jun Kazama",
-    "notes": "Western Heart fighter Megami (source model: Parvati). 52-bone rig, 65 embedded textures, ~311K tris. Meshopt-packed 30.9MB -> 19.5MB (textures/skin preserved, verified parse). Owner flag: clothing textures incomplete in source — WH fix lane; refresh pending. Moves: content/movesets/megami.json (real WH data, Jun Kazama/TTT2)."
+    "notes": "Western Heart fighter Megami — the SAME model Western Heart's game loads today: roster/parvati/attires/attire1/model-rigged.glb (WH PR #1694, Parvati v4 base-fix + black gauntlets, 42,298,953 B, sha256 907d0079…), 469-joint Diffeomorphic/MHX Daz rig, 474 Daz morphs, 41 textures (1024 px source). Real clips MegamiIdle + MegamiWalk: Quaternius UAL Idle_Loop/Walk_Loop (CC0) retargeted with tools/retarget_ual_generic.py + tools/retarget_configs/megami_wh_attire1.json (Blender 5.2 LTS), then dedup/prune/WebP/meshopt (gltf-transform 4) to 18,599,820 B; tris identical to source (516,068). Replaces the PR #104 build, whose skins were corrupted (every mesh collapsed to a unit box). Record: docs/megami-wh-update-2026-11-10.md. Moves: content/movesets/megami.json (real WH data, Jun Kazama/TTT2)."
   },
   {
     "name": "Chatur",

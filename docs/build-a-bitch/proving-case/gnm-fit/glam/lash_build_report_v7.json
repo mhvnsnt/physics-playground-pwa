@@ -1,0 +1,277 @@
+{
+ "asset": "lashes_glam_v7.glb",
+ "build": "PP glam lash v7 \u2014 upper curl + flush rebuild; v6 lowers byte-preserved. Distinct from WH Megami lash v7 (WH PR #1717).",
+ "owner_spec": {
+  "emergence_forward_deg": 45,
+  "back_curve_deg": "25-30",
+  "lowers": "perfect \u2014 frozen",
+  "roots": "flush on the right spot, per-strand"
+ },
+ "lowers_byte_preserved": true,
+ "angle_convention": "world tilt of ring segment j = atan2(h.fwd, h.up), eye frame (fwd = lat x up, +forward; 0 = straight up). emergence = segment-0 tilt; back-curve = emergence - tip-segment tilt. Servo ring targets [45.0, 38.125, 31.25, 17.5].",
+ "angles": {
+  "R": {
+   "outer": {
+    "v6_world": {
+     "emergence_med": 15.22,
+     "tip_med": -8.26,
+     "backcurve_med": 25.02
+    },
+    "v7_world": {
+     "emergence_med": 45.01,
+     "emergence_p10": 45.0,
+     "emergence_p90": 45.03,
+     "tip_med": 17.09,
+     "backcurve_med": 27.92
+    },
+    "v6_local": {
+     "emergence_med": 92.87,
+     "backcurve_med": 37.4
+    },
+    "v7_local": {
+     "emergence_med": 112.92,
+     "backcurve_med": 21.34
+    }
+   },
+   "centre": {
+    "v6_world": {
+     "emergence_med": 10.65,
+     "tip_med": 2.02,
+     "backcurve_med": 5.91
+    },
+    "v7_world": {
+     "emergence_med": 45.02,
+     "emergence_p10": 45.0,
+     "emergence_p90": 45.03,
+     "tip_med": 17.7,
+     "backcurve_med": 27.32
+    },
+    "v6_local": {
+     "emergence_med": 86.03,
+     "backcurve_med": 4.15
+    },
+    "v7_local": {
+     "emergence_med": 118.38,
+     "backcurve_med": 25.85
+    }
+   },
+   "inner": {
+    "v6_world": {
+     "emergence_med": 9.89,
+     "tip_med": 13.63,
+     "backcurve_med": -2.55
+    },
+    "v7_world": {
+     "emergence_med": 45.0,
+     "emergence_p10": 45.0,
+     "emergence_p90": 45.01,
+     "tip_med": 16.99,
+     "backcurve_med": 28.01
+    },
+    "v6_local": {
+     "emergence_med": 6.02,
+     "backcurve_med": 16.74
+    },
+    "v7_local": {
+     "emergence_med": -16.51,
+     "backcurve_med": 21.33
+    }
+   }
+  },
+  "L": {
+   "outer": {
+    "v6_world": {
+     "emergence_med": 18.67,
+     "tip_med": -11.74,
+     "backcurve_med": 33.75
+    },
+    "v7_world": {
+     "emergence_med": 45.01,
+     "emergence_p10": 45.0,
+     "emergence_p90": 45.02,
+     "tip_med": 17.07,
+     "backcurve_med": 27.94
+    },
+    "v6_local": {
+     "emergence_med": 94.18,
+     "backcurve_med": 32.94
+    },
+    "v7_local": {
+     "emergence_med": 113.24,
+     "backcurve_med": 21.48
+    }
+   },
+   "centre": {
+    "v6_world": {
+     "emergence_med": 10.08,
+     "tip_med": 5.84,
+     "backcurve_med": 2.11
+    },
+    "v7_world": {
+     "emergence_med": 45.01,
+     "emergence_p10": 45.0,
+     "emergence_p90": 45.02,
+     "tip_med": 17.69,
+     "backcurve_med": 27.33
+    },
+    "v6_local": {
+     "emergence_med": 85.33,
+     "backcurve_med": 2.09
+    },
+    "v7_local": {
+     "emergence_med": 119.08,
+     "backcurve_med": 25.9
+    }
+   },
+   "inner": {
+    "v6_world": {
+     "emergence_med": 9.63,
+     "tip_med": 45.84,
+     "backcurve_med": -15.85
+    },
+    "v7_world": {
+     "emergence_med": 45.0,
+     "emergence_p10": 45.0,
+     "emergence_p90": 45.02,
+     "tip_med": 16.99,
+     "backcurve_med": 28.01
+    },
+    "v6_local": {
+     "emergence_med": 4.46,
+     "backcurve_med": 3.31
+    },
+    "v7_local": {
+     "emergence_med": -17.83,
+     "backcurve_med": 20.35
+    }
+   }
+  }
+ },
+ "flush_per_strand": {
+  "R_upper": {
+   "v6": {
+    "n": 189,
+    "n_flush_le_0.15mm": 0,
+    "n_le_0.30mm": 0,
+    "n_gt_0.60mm": 15,
+    "max_mm": 0.714,
+    "min_mm": 0.526
+   },
+   "v7": {
+    "n": 189,
+    "n_flush_le_0.15mm": 144,
+    "n_le_0.30mm": 183,
+    "n_gt_0.60mm": 0,
+    "max_mm": 0.443,
+    "min_mm": 0.0
+   }
+  },
+  "R_lower": {
+   "v6": {
+    "n": 26,
+    "n_flush_le_0.15mm": 0,
+    "n_le_0.30mm": 0,
+    "n_gt_0.60mm": 1,
+    "max_mm": 0.605,
+    "min_mm": 0.55
+   },
+   "v7": {
+    "n": 26,
+    "n_flush_le_0.15mm": 0,
+    "n_le_0.30mm": 0,
+    "n_gt_0.60mm": 1,
+    "max_mm": 0.605,
+    "min_mm": 0.55
+   }
+  },
+  "L_upper": {
+   "v6": {
+    "n": 189,
+    "n_flush_le_0.15mm": 0,
+    "n_le_0.30mm": 0,
+    "n_gt_0.60mm": 17,
+    "max_mm": 0.741,
+    "min_mm": 0.493
+   },
+   "v7": {
+    "n": 189,
+    "n_flush_le_0.15mm": 140,
+    "n_le_0.30mm": 183,
+    "n_gt_0.60mm": 0,
+    "max_mm": 0.442,
+    "min_mm": 0.0
+   }
+  },
+  "L_lower": {
+   "v6": {
+    "n": 26,
+    "n_flush_le_0.15mm": 0,
+    "n_le_0.30mm": 0,
+    "n_gt_0.60mm": 0,
+    "max_mm": 0.59,
+    "min_mm": 0.55
+   },
+   "v7": {
+    "n": 26,
+    "n_flush_le_0.15mm": 0,
+    "n_le_0.30mm": 0,
+    "n_gt_0.60mm": 0,
+    "max_mm": 0.59,
+    "min_mm": 0.55
+   }
+  }
+ },
+ "ball_clearance_mm": {
+  "R": {
+   "v6": {
+    "nonroot_min": 0.827,
+    "root_min": -0.026,
+    "roots_inside": 1,
+    "nonroot_inside": 0
+   },
+   "v7": {
+    "nonroot_min": 2.634,
+    "root_min": -0.143,
+    "roots_inside": 68,
+    "nonroot_inside": 0
+   }
+  },
+  "L": {
+   "v6": {
+    "nonroot_min": 0.1,
+    "root_min": 0.008,
+    "roots_inside": 0,
+    "nonroot_inside": 0
+   },
+   "v7": {
+    "nonroot_min": 2.82,
+    "root_min": -0.104,
+    "roots_inside": 32,
+    "nonroot_inside": 0
+   }
+  }
+ },
+ "wing_tip_extent_ew": {
+  "R": {
+   "v6": 0.612,
+   "v7": 0.615,
+   "spec": 0.6
+  },
+  "L": {
+   "v6": 0.632,
+   "v7": 0.596,
+   "spec": 0.6
+  }
+ },
+ "md5": {
+  "glb": "dbadbadb1918fb1c0c6c16cd3a839b51",
+  "npz": "2ee028f90aab8ddea468502d59b73f6f"
+ },
+ "notes": [
+  "Upper flush residuals: the 45 roots > 0.15 mm are PURE along-tangent offsets (off_b = 0, off_t = +-0.443/+-0.295 mm exactly) at corner stations 0, 2, 23, 25, 26 \u2014 roots sit ON the margin curve, offset ALONG it by the station sample quantisation; 0 roots off the curve.",
+  "Wing roots (56/eye) sit on the corner tangent extension by construction (their own line, 1.85-10.02 mm from the lid curve) \u2014 audited separately, unchanged from v5/v6.",
+  "Lowers: per-strand audit found zero scatter (d 0.550-0.605 mm, off_n med +0.550, off_b/off_t med 0.000) \u2014 the uniform +0.55 mm strip root offset, same convention as v1/v5. No per-strand defect exists to reseat; shipped byte-identical per the addendum rule. Moving them to d~0 would be a global seat change against \"lowers are perfect\"; the one-line offset change is available if the owner later wants it.",
+  "Root-in-ball: ring-0 roots worst -0.143 mm (R) / -0.104 mm (L) \u2014 marginally above the 0.12 mm rim class on R (by 0.023 mm); non-root minimum +2.63/+2.82 mm, zero non-root verts inside.",
+  "Local-frame emergence medians (~113-119 deg) are frame-dominated on this geometry (roots on the margin put the frame origin on the curve) and are reported for completeness; the owner numbers are world-frame (what renders show), where the servo certifies 45.0 / 27.3-27.9 in all bands."
+ ]
+}

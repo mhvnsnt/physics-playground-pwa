@@ -93,6 +93,6 @@ Western Heart twin under clean naming.
 - `prototype/` — the survey's MediaPipe measurement scripts and the Angel baseline they produced (evidence tooling, not the system).
 - `research/` — primary-source research annexes behind the survey, UNVERIFIED flags preserved.
 - `vendor/` — vendored licence-clean components, each with VENDOR.md + pinned commit: XR Blocks GNM fitter, MediaPipe Tasks Vision, NAVER Anny, Meta MHR, ICT-FaceKit.
-- `tools/` — build tooling for the system.
+- `tools/` — build tooling for the system. **Start at `tools/TOOLCHAIN.md`** — the toolchain manifest (Blender 5.2.4/4.2.3/4.0.2, gltf-transform, conversion + render stacks): versions, where each tool lives, what each opens/exports, and the known walls (5.x `.blend` files need 5.x Blender; `export_apply=False`; lossless-texture + pair-render gates). `tools/bootstrap-toolchain.sh` stands the Blenders up from this repo alone.
 - `visual/` + `VISUAL-INDEX.md` — the visual annex (owner's visual-research law): clinical/anatomical figures, FACS plates, imaging frames and render-vs-reference comparisons, each logged with source + licence + design read.
 - `../../lab/lab-buildabitch.js` — the wired identity lab ("Build-A-Bitch — Identity" in the Lab picker).

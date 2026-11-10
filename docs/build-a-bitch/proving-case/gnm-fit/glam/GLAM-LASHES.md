@@ -1,5 +1,17 @@
 # GLAM LASHES — two registered swappable sets (pass 2, 2026-11-09)
 
+> **UPPER CURL + FLUSH — `lashes_glam_v7.glb` (2026-11-10): the
+> current glam set.** Owner verdict on v6: lowers perfect (frozen,
+> byte-preserved in v7), uppers rebuilt — roots ON the margin
+> (0/189 → 144/140 flush per eye, per-strand audited) and the
+> owner's curl realised (world emergence 45.0°, back-curve
+> 27.3–28.0°). This is the PP curl build, distinct from WH's
+> Megami v7. Full section at the end of this document; numbers in
+> `lash_build_report_v7.json`, builder in
+> `tools/build_lashes_glam_v7.py`, instruments in
+> `tools/measure_upper_profile.py` + `tools/audit_perstrand.py`,
+> proof in `proof/proof_lashseat7_*.png`.
+
 > **PLACEMENT FIX — `lashes_glam_v4seat.glb` (2026-11-09, owner verdict
 > on PR #151's composite): SUPERSEDES `lashes_glam_v3seat.glb` for
 > placement.** The v3 style (rise, density, wing, alpha) was APPROVED
@@ -538,5 +550,123 @@ size.
   (verdict above). If a future reference frame resolves her
   lowers, re-measure and adjust the profile numbers.
 - Eyebrows untouched; v1 natural set untouched; v1/v3/v4/v5 GLBs
+  remain on main as history. The owner's eyes remain the final
+  gate.
+
+
+## UPPER CURL + FLUSH v7 — PP curl build (uppers only; v6 lowers byte-preserved)
+
+> **Not to be confused with western-heart's Megami lash v7** (WH PR
+> #1717, owner-approved there): that is a different head and asset.
+> This v7 is the physics-playground (Angel/GNM) build. The two v7s
+> share only the version number and the root-on-the-visible-line
+> method lesson.
+
+Owner verdict on v6 (2026-11-10 ~06:34 CST): lowers **perfect**
+(frozen); uppers must "roll forward about 45 degrees but curve back
+about 30 or 25 degrees"; roots "not even placing them flush on the
+right spot". Addendum (~06:37): per-strand placement is inconsistent
+at zoom — some strands perfect, majority off — so the flush evidence
+is per-root distributions, never medians.
+
+### Step 1 — v6 measured (before building)
+
+- **Angles** (instrument `tools/measure_upper_profile.py`; world
+  tilt = atan2(h·fwd, h·up) in the eye frame, 0 = straight up,
+  + = forward): v6 leaves the lid at world emergence ≈ **+10° in
+  every band** (R 15.2/10.7/9.9, L 18.7/10.1/9.6 outer/centre/inner)
+  with world back-curve **5.9/2.1°** at centre — in world terms the
+  band stands nearly upright with effectively no curl. (Local-frame
+  emergence read 86°/85° with back-curve 4.2/2.1° — same finding.)
+- **Flush, per-strand** (instrument `tools/audit_perstrand.py`,
+  every root, distance to the fitted margin curve): upper lid roots
+  **0/189 flush (≤0.15 mm) per eye** — 174/172 in 0.30–0.60 mm,
+  range 0.49–0.74 mm. The +0.55 mm strip root offset was uniform by
+  design but scattered around it at the corners (off_n to −0.55,
+  off_t to +0.63). Screen-space agreed: the root line rides above
+  the visible lash line with a pale skin sliver over the mid/outer
+  arc. The owner's eye and the meter said the same thing.
+- **Lowers, per-strand:** d range **0.550–0.605 mm, zero scatter**
+  (off_b/off_t medians 0.000) — the same uniform +0.55 mm strip
+  offset, applied perfectly evenly. No per-strand defect exists.
+
+### The v7 construction (builder `tools/build_lashes_glam_v7.py`)
+
+- **Roots ON the margin:** base offset 0.55 → **0.0**; the root is
+  the projected margin-curve sample itself. Across-station path
+  smoothing removed (it dragged strands off their own stations).
+- **Curl:** world-space path rebuild per ring span, then a
+  **post-emission tilt servo** on the shipped ring centrelines in
+  the audit's own eye frame: ring-segment tilts driven to
+  **[45.0, 38.1, 31.25, 17.5]°** — the owner's profile interpolated
+  at the ring-span midpoints (emergence 45°, tip segment 17.5°,
+  back-curve 27.5°, the middle of his 25–30). Each span rotates
+  about its own start ring; ring 0 (the root) never moves, so the
+  servo cannot disturb the seat. Lengths, clump counts, widths,
+  alphas, wing style: frozen.
+- **Lowers:** sliced from `lashes_glam_v6.glb` exactly, array-equal
+  verified in the build report. Per the addendum rule: no
+  per-strand defect → ship byte-identical. (Their uniform +0.55 mm
+  offset is the v1/v5 strip convention the owner approved as
+  "perfect"; moving it would be a global seat change, available as
+  a one-line change if he ever asks — not smuggled in here.)
+
+### Shipped numbers (`lash_build_report_v7.json`)
+
+- **World angles, all bands, both eyes:** emergence **45.0°**
+  (p10–p90 within 45.0–45.1), tip segment **17.0–17.7°**,
+  back-curve **27.3–28.0°** — inside the owner's 25–30.
+- **Flush, per-strand, lid roots:** flush ≤0.15 mm **144/189 (R),
+  140/189 (L)** — was 0/189. ≤0.30 mm: 183/189 both eyes. **Zero
+  roots > 0.60 mm** (v6: 15/17). The 45 roots above 0.15 mm are
+  pure along-tangent residuals (off_b = 0 exactly, off_t = ±0.443 /
+  ±0.295 mm) at corner stations 0, 2, 23, 25, 26: they sit ON the
+  curve, offset ALONG it by the station-sample quantisation at the
+  corners where the curve bends fastest. Worst root overall:
+  0.443 mm along-line, 0.000 mm off-line.
+- **Ball clearance:** non-root minimum **+2.63 mm (R) / +2.82 mm
+  (L)**, zero non-root verts inside. Ring-0 roots worst −0.143 mm
+  (R) / −0.104 mm (L): R exceeds the documented 0.12 mm rim class
+  by 0.023 mm — named, not hidden; roots are occluded at the rim in
+  every render.
+- **Wing:** tip extent **0.615 ew (R) / 0.596 ew (L)** vs 0.60 spec
+  and the v5/v6 record 0.612/0.632 — the rebuild did not pull the
+  wing in; L sits 0.004 under spec, inside the v5→v6 variance.
+
+### Proof (engine stage only, own-eyes)
+
+`proof/proof_lashseat7_front.png`, `..._q34.png`, `..._eyes.png`,
+`..._profile.png`, plus `..._extreme.png` — twelve 0.048 m frames
+(inner/centre/outer × upper/lower × both eyes) at the zoom the
+addendum defect shows at. Crop-by-crop verdicts: front close R/L —
+the root line now hugs the dark margin line with no skin sliver;
+strands separated, fanned. 3/4 near — the band follows the lid
+curve, lowers on the lower line, sclera clean. 3/4 far — strands
+sweep forward off the lid in silhouette. Profile close — THE curl
+check: strands leave the lid tilted forward, stand off the lid
+surface, tips swept back/up; the v6 vertical-comb silhouette is
+gone. Full front/3/4 — a full glam fan both eyes, wings at the
+corners, lowers a fine even fringe. Extreme crops — per-strand
+seating holds at zoom: roots land on the visible line station by
+station on both rows; no dangling fragments, no forward tuft
+(the v4 defects), no sclera flecks.
+
+### Honest residuals
+
+- **Comb-regularity persists at extreme crop:** the strands are
+  uniform ribbons at near-equal pitch; the curl and seat are right
+  now, but there is still no per-strand length/curl jitter beyond
+  the frozen v5 jitter — at phone/full-head size it reads as a
+  clean glam fan; at 0.048 m it reads machined. Named, not fixed
+  here (jitter was out of scope: lengths frozen).
+- The local-frame emergence medians (~113–119°) are frame-dominated
+  (roots on the curve move the frame origin onto it); the binding
+  numbers are the world-frame ones above — what the renders show.
+- The iris remains the low-poly mosaic placeholder (the owed
+  in-engine eye pass, unchanged by this build).
+- Inner-band world numbers are servo-exact like the others, but
+  the canthus frame caveat from v6 stands for any local-frame read
+  there.
+- Eyebrows, makeup bake, v1 natural set untouched; v1–v6 GLBs
   remain on main as history. The owner's eyes remain the final
   gate.

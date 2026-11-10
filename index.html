@@ -81,11 +81,6 @@ html,body{background:#e8eef6;color:#16202e}
           <div class="ml-bar"><div class="ml-fill" id="modelLoadBar"></div></div>
           <div class="ml-pct" id="modelLoadPct">0%</div>
         </div>
-        <div class="terabox-card is-hidden" id="teraboxCard">
-          <div class="tb-title" id="teraboxName"></div>
-          <p class="tb-notes" id="teraboxNotes"></p>
-          <button class="btn" id="btnTerabox" type="button">Open TeraBox</button>
-        </div>
         <div class="toast" id="modelToast" aria-live="polite"></div>
       </div>
       <div class="demo-side">
@@ -151,11 +146,8 @@ html,body{background:#e8eef6;color:#16202e}
         <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/scripts"><span class="t">scripts/ (separate Blender repo)</span><span class="d">Jiggle-bone setup, demo scene builders</span></a>
         <a class="lib-card" href="https://github.com/mhvnsnt/physics-playground-pwa/tree/main/docs"><span class="t">docs/ (this app)</span><span class="d">Grey-area source leads (labeled by pull purpose)</span></a>
       </div>
-      <h2>TeraBox</h2>
-      <div class="lib-list">
-        <a class="lib-card" href="https://www.terabox.com"><span class="t">/blend-physics-playground/grey-area/wrestling-moves/</span><span class="d">28 wrestling-move files (27 FBX + 1 GLB) — open in the TeraBox app/site, navigate to this folder</span></a>
-        <a class="lib-card" href="https://www.terabox.com"><span class="t">Scarlett_tqZQxXx.blend</span><span class="d">514 MB practice model — All Files root on TeraBox</span></a>
-      </div>
+      <h2>Move + practice files</h2>
+      <p class="fine">The 28 wrestling-move files (27 FBX + 1 GLB) and the 514 MB Scarlett practice .blend live in external storage and are pulled into the game by the intake pipeline — they are not player-loaded. Models in the Models tab all ship inside the game itself.</p>
       <h2>Sources &amp; licenses</h2>
       <p class="fine">three.js r147 + fflate (MIT), matter-js (MIT), hammer.js (MIT), marked (MIT) — vendored in <code>vendor/</code> with licenses. Quaternius models CC0. Addons GPL-3.0 (see their SOURCE.md files).</p>
     </div>

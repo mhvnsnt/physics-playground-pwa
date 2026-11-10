@@ -21,8 +21,6 @@ if (!window.THREE) { mtoast('3D engine failed to load.'); return; }
  * Repo (PWA at mobile/): change to '../examples/quaternius/'
  * ------------------------------------------------------------------------ */
 var MODELS_BASE = 'examples/quaternius/';
-var TERABOX_URL = 'https://www.terabox.com';
-var TERABOX_FOLDER = '/blend-physics-playground/grey-area/wrestling-moves/';
 
 /* MERGE FIX 2026-11-05: content/models-data.js is a bare ARRAY
  * (window.MODELS_DATA = [52 entries]), not {models:[...]} — the old
@@ -162,9 +160,6 @@ var btnPlay = document.getElementById('btnModelPlay');
 var loadEl = document.getElementById('modelLoading');
 var loadBar = document.getElementById('modelLoadBar');
 var loadPct = document.getElementById('modelLoadPct');
-var teraboxCard = document.getElementById('teraboxCard');
-var tbName = document.getElementById('teraboxName');
-var tbNotes = document.getElementById('teraboxNotes');
 var viewerHead = document.getElementById('viewerName');
 
 function renderModelList() {
@@ -178,11 +173,10 @@ function renderModelList() {
   MODELS.forEach(function (m, i) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'model-chip' + (m.source === 'terabox' ? ' is-remote' : '');
-    b.innerHTML = '<span class="mc-name"></span>' +
-      (m.source === 'terabox' ? '<span class="mc-badge">TeraBox</span>' : m.local ? '<span class="mc-badge is-device">Device</span>' : '<span class="mc-badge is-local">3D</span>');
+    b.className = 'model-chip';
+    b.innerHTML = '<span class="mc-name"></span><span class="mc-badge is-local">3D</span>';
     b.querySelector('.mc-name').textContent = m.name;
-    b.setAttribute('aria-label', m.name + (m.source === 'terabox' ? ' (in TeraBox)' : ' (3D model)'));
+    b.setAttribute('aria-label', m.name + ' (3D model)');
     b.addEventListener('click', function () { selectModel(i); });
     listEl.appendChild(b);
   });
@@ -444,23 +438,6 @@ function selectModel(i) {
   Array.prototype.forEach.call(listEl.children, function (c, j) {
     c.classList.toggle('is-active', j === i);
   });
-  if (entry.lazy) return; /* device model: local-models.js opens it from IndexedDB */
-  if (entry.deviceOnly) { /* on-disk collection: phone GLB is local only, not in the repo — never fetch a missing repo path */
-    if (viewerHead) viewerHead.textContent = entry.name + ' — load ' + entry.file + ' from this device';
-    mtoast(entry.name + ': load ' + entry.file + ' from this device (not in the repo)');
-    loadEl.classList.add('is-hidden');
-    return;
-  }
-  if (entry.source === 'terabox') {
-    clearScene();
-    if (viewerHead) viewerHead.textContent = entry.name;
-    tbName.textContent = entry.name + '.' + entry.kind;
-    tbNotes.textContent = entry.notes + ' Folder: ' + TERABOX_FOLDER;
-    teraboxCard.classList.remove('is-hidden');
-    loadEl.classList.add('is-hidden');
-    return;
-  }
-  teraboxCard.classList.add('is-hidden');
   loadEl.classList.remove('is-hidden');
   loadBar.style.width = '0%'; loadPct.textContent = '0%';
   if (viewerHead) viewerHead.textContent = 'Loading ' + entry.name + '…';
@@ -507,9 +484,6 @@ btnPlay.addEventListener('click', function () {
   btnPlay.setAttribute('aria-pressed', String(playing));
 });
 clipSel.addEventListener('change', function () { playClip(parseInt(clipSel.value, 10) || 0); });
-document.getElementById('btnTerabox').addEventListener('click', function () {
-  window.open(TERABOX_URL, '_blank', 'noopener');
-});
 
 /* headless test hook: parse an ArrayBuffer, report counts */
 window.__viewerTest = {
@@ -536,16 +510,6 @@ window.__viewerTest = {
     }
   },
   modelCount: function () { return MODELS.length; },
-  /* used by local-models.js: add a device-only entry and show it */
-  addLocal: function (entry, noSelect) {
-    var i = MODELS.findIndex(function (m) { return m.local && m.name === entry.name; });
-    if (i >= 0) MODELS[i] = entry; else { MODELS.push(entry); i = MODELS.length - 1; }
-    renderModelList(); if (!noSelect) selectModel(i); return i;
-  },
-  removeLocal: function (name) {
-    var i = MODELS.findIndex(function (m) { return m.local && m.name === name; });
-    if (i >= 0) { MODELS.splice(i, 1); renderModelList(); if (currentEntry && currentEntry.name === name && MODELS.length) selectModel(0); }
-  },
   current: function () { return currentGroup ? { entry: currentEntry, obj: currentGroup } : null; }
 };
 

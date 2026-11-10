@@ -41,6 +41,13 @@
 //             k = 658 N/m, c = 2.07 as a one-sided compression limit),
 //             with Adri's per-breast mass measured from her own GLB
 //             geometry (ellipsoid volume x 945 kg/m^3 breast density).
+// MASS-MODEL WIRING (follow-on to PR #158): pose5.js builds the
+// breast parameter sets by READING Adri's mass-model record via
+// tissue_mass_model.js (breast_L/R masses + the Cai springs the
+// record attaches); tissue5.json mirrors the record's values and
+// tissue5.massmodel.test.js asserts they stay equal. The cheek set
+// stays the frozen envelope fit — the mass model asserts no cheek
+// carrier for any character (see tissue_mass_model.cheekCarrierStatus).
 // One class for every fat anchor: FatPoint/FatPair. Cheeks and breasts
 // differ only in parameters, anchor frame and carrier mapping.
 'use strict';

@@ -19,9 +19,9 @@
  },
  "breast": {
   "per_side": true,
-  "L": { "m_kg": 2.597, "k_N_m": 73.5, "c_Ns_m": 1.83 },
-  "R": { "m_kg": 2.348, "k_N_m": 73.5, "c_Ns_m": 1.83 },
-  "fn_hz": { "L": 0.847, "R": 0.891 },
+  "L": { "m_kg": 2.6, "k_N_m": 73.5, "c_Ns_m": 1.83 },
+  "R": { "m_kg": 2.35, "k_N_m": 73.5, "c_Ns_m": 1.83 },
+  "fn_hz": { "L": 0.846, "R": 0.890 },
   "zeta": { "L": 0.066, "R": 0.070 },
   "contactK_N_m": 658.0,
   "contactC_Ns_m": 2.07,
@@ -32,13 +32,13 @@
   "maxOffset_m": 0.16,
   "sagCap_m": 0.5,
   "source_classes": {
-   "m_kg per side": "MEASURED — full-ellipsoid volume from her GLB geometry (measure_breast.js: L 2.749 L, R 2.485 L) x 945 kg/m3 (PUBLISHED breast density, Scurr-group literature)",
+   "m_kg per side": "MEASURED — full-ellipsoid volume from her GLB geometry (measure_breast.js: L 2.749 L, R 2.485 L) x 945 kg/m3 (PUBLISHED breast density, Scurr-group literature). Values as recorded in her mass-model record (biology-runtime/mass-models.json: L 2.6 / R 2.35 kg — the record rounds the full-precision 2.597/2.348); since the PR #158 consumer wiring the fitter READS the record at runtime (tissue_mass_model.js) and this file mirrors it — tissue5.massmodel.test.js asserts they stay equal.",
    "k_N_m 73.5 / c_Ns_m 1.83": "PUBLISHED — Cai 2018, the only published breast spring/damper constants (suspensory direction)",
    "contactK 658 / contactC 2.07": "PUBLISHED — Cai 2018 chest-support (compression) direction, one-sided as in tissue3",
    "carrierShare 0.663": "MEASURED — skin-weight share of the breast bones in her GLB (breast_measure.json carrierShares)",
    "sagCap_m 0.5": "ASSUMPTION — runaway guard only; full static sag at her mass on Cai stiffness is 0.347 m (L), so the cap must exceed it for the rest shape to settle exactly",
    "maxOffset_m 0.16": "ASSUMPTION — runaway guard (tissue3 design)"
   },
-  "provenance": "V4 REPLACED Cai with a grid fit (fn 1.92, zeta 0.55, k 359.8) chosen because Cai at her measured mass missed a target band — that is tuning, and DELTA-REPORT-V5 S0 names it. V5 restores the published constants at the measured masses and reports the response physics gives (near-resonant at the 0.94 Hz gait: fn 0.85-0.89 Hz, zeta ~0.07 — large, late motion is what these constants predict for a 2.5 kg breast; the reel's garment-covered breast motion is below the optical-flow measurement floor, so no measured target exists to tune to even in principle)."
+  "provenance": "V4 REPLACED Cai with a grid fit (fn 1.92, zeta 0.55, k 359.8) chosen because Cai at her measured mass missed a target band — that is tuning, and DELTA-REPORT-V5 S0 names it. V5 restores the published constants at the measured masses and reports the response physics gives (near-resonant at the 0.94 Hz gait: fn 0.85-0.89 Hz, zeta ~0.07 — large, late motion is what these constants predict for a 2.5 kg breast; the reel's garment-covered breast motion is below the optical-flow measurement floor, so no measured target exists to tune to even in principle). MASS-MODEL WIRING (follow-on to PR #158): pose5.js builds the breast FatPair parameters by READING Adri's mass-model record via tissue_mass_model.js (breast_L/R masses + the record's attached Cai springs; guards/carrierShare above remain fitter-side fields); the masses here are the record's values, so behaviour is unchanged — the only delta from the pre-wiring literals is the record's own 2-decimal rounding of the same measurement."
  }
 }

@@ -1,7 +1,26 @@
-# GLAM LASHES — registered swappable sets; GLAM EYELASHES 1 locked (2026-11-10)
+# GLAM LASHES — registered swappable sets; GLAM EYELASHES 1 locked (2026-11-10; locked build v8)
 
-> **UPPER CURL + FLUSH — `lashes_glam_v7.glb` (2026-11-10): the
-> current glam set.** Owner verdict on v6: lowers perfect (frozen,
+> **DENSITY FIX — `lashes_glam_v8.glb` (2026-11-10): the LOCKED
+> Glam Eyelashes 1 build (supersedes v7).** Owner verdict on v7:
+> the inner third of the band read thinned out / half-empty.
+> Measured cause: strand count was equal per third (63/63/63)
+> but inner total strand length was 49% of outer — the canthus
+> taper + prof_inner ramp collapsed stations 20–26 to x0.246
+> RISE. v8 changes ONLY the distribution (taper 0.72 → 0.38,
+> ramp start u 0.60 → 0.62, prof_inner 0.88 → 0.95): inner total
+> length 49% → 64% (R) / 68% (L) of outer, outer/centre
+> unchanged; curl (45.0° / 27.3–28.0°), flush counts (144/140
+> ≤0.15 mm) and wing (0.615/0.596 ew) identical to v7; lowers
+> byte-preserved. **The LOCK transfers to v8; v7 is
+> superseded-by-v8, reason named in the v8 section at the end of
+> this document.** Numbers in `lash_build_report_v8.json` +
+> `coverage_v7.json` / `coverage_v8.json`, builder in
+> `tools/build_lashes_glam_v8.py`, coverage instrument in
+> `tools/measure_coverage.py`, proof in
+> `proof/proof_lashseat8_*.png`.
+
+> **UPPER CURL + FLUSH — `lashes_glam_v7.glb` (2026-11-10):
+> superseded by v8 (above) — build history.** Owner verdict on v6: lowers perfect (frozen,
 > byte-preserved in v7), uppers rebuilt — roots ON the margin
 > (0/189 → 144/140 flush per eye, per-strand audited) and the
 > owner's curl realised (world emergence 45.0°, back-curve
@@ -21,8 +40,10 @@
 > `tools/build_lashes_glam_v4seat.py`, instrument in
 > `tools/measure_seat.py`, proof in `proof/proof_lashseat_*.png`.
 
-> **LOCK — "GLAM EYELASHES 1" = `lashes_glam_v7.glb`
-> (OWNER-APPROVED / LOCKED 2026-11-10 ~08:10 CST).** Owner verdict
+> **LOCK — "GLAM EYELASHES 1" = `lashes_glam_v8.glb`
+> (OWNER-APPROVED / LOCKED 2026-11-10 ~08:10 CST; locked build
+> updated v7 → v8 the same day on the owner's density verdict —
+> v7 superseded-by-v8, see the v8 section).** Owner verdict
 > on the v7 build (PR #167), verbatim: *"Way better lock that is
 > as the perfect flame eyelashes 1 for all models can use it swap
 > on and that it'll fit perfectly to their eye."* Name corrected
@@ -32,12 +53,14 @@
 > glam lash part for ALL models** —
 > a registered swappable part (principle 7), fitted per model to
 > that model's OWN eye by the UNIVERSAL FIT PROCEDURE registered
-> in `docs/build-a-bitch/PARTS-REGISTRY.md`. Asset:
-> `lashes_glam_v7.glb`, md5 `dbadbadb1918fb1c0c6c16cd3a839b51`.
-> Audited spec (shipped geometry, `lash_build_report_v7.json`):
+> in `docs/build-a-bitch/PARTS-REGISTRY.md`. Locked asset:
+> `lashes_glam_v8.glb`, md5 `49b06ba9de7b2fa6da8fffae0ed57032`.
+> Audited spec (shipped geometry, `lash_build_report_v8.json`):
 > emergence **45.0°**, back-curve **27.3–28.0°**, wing tip extent
-> **0.615 ew (R) / 0.596 ew (L)**, lowers **byte-identical to
-> v6** (owner-ruled perfect). **v1–v6 (incl. v3seat / v4seat /
+> **0.615 ew (R) / 0.596 ew (L)**, per-third coverage audited
+> (inner total strand length 64% (R) / 68% (L) of outer),
+> lowers **byte-identical to
+> v6** (owner-ruled perfect). **v1–v7 (incl. v3seat / v4seat /
 > v5seat) are superseded history — do NOT fit them to any model
 > going forward.** The geometry is authored ONCE (this asset);
 > the fit is re-derived per model from that model's own margin —
@@ -692,3 +715,153 @@ station on both rows; no dangling fragments, no forward tuft
 - Eyebrows, makeup bake, v1 natural set untouched; v1–v6 GLBs
   remain on main as history. The owner's eyes remain the final
   gate.
+
+## DENSITY FIX v8 — inner-third distribution (Glam Eyelashes 1, LOCK transfers to v8)
+
+Owner verdict on v7 (2026-11-10 ~08:18 CST), in substance: *"it
+looks like you only have half of each eye filled with lashes on
+that outer edge of each eye and on inner edge it is looking
+thinned out or like the lashes are thin or like not as many
+there."* The parent's read of the v7 sheets agreed: dense band
+mass sits centre-to-outer; the inner third carried fewer/shorter
+strands and read thin. **The LOCK on Glam Eyelashes 1 transfers
+to this build:** `lashes_glam_v8.glb` supersedes
+`lashes_glam_v7.glb` as the locked asset (v7 stays on main as
+history, superseded-by-v8 for the reason named here). Everything
+owner-approved in v7 is frozen here — curl profile, flush seat,
+wing, lowers; ONLY the strand distribution changed. This is the
+PP density build on the GNM head (distinct from WH's Megami
+line). Builder `tools/build_lashes_glam_v8.py`; numbers in
+`lash_build_report_v8.json`, `coverage_v7.json` +
+`coverage_v8.json` (new instrument `tools/measure_coverage.py`).
+
+### Step 1 — v7 measured: the audits counted roots, never coverage
+
+New instrument (per-third strand count / total centreline
+length / frontal projected coverage, 0.1 mm raster). Two coverage
+reads: plain column coverage saturates ~1.0 everywhere (useless —
+reported, not headline), and own-tip-reach coverage at +6 mm over
+the margin (a column counts only if that third's OWN ribbons rise
+>= 6 mm over the lid line there). The defect table (per eye,
+outer/centre/inner):
+
+- **Strand count: 63/63/63 — EQUAL.** Count was never the deficit.
+- **Total strand length:** R 1480.3 / 1369.6 / **729.1 mm** —
+  inner = **49% of outer**; L 1320.6 / 1299.5 / **649.9** (49%).
+- **Mean strand length:** R 23.50 / 21.74 / **11.57**; L 20.96 /
+  20.63 / **10.32** (inner = 50% of centre).
+- **Station cliff** (mean length, stations 18..26, R): 23.9, 25.3,
+  then **10.0, 8.7, 7.5, 5.9, 11.2, 7.8, 3.9** — stations 20–26
+  collapse.
+
+**Cause (verified in the v7 builder, `glam_upper_v5`):** the
+canthus taper — `cn = smoothstep((u-0.60)/0.40)`, reach x
+(1 - 0.72*cn), u = station/26 from the OUTER corner — multiplies
+station reach by 1.00 (u <= 0.60) down to **0.28** at the inner
+corner, stacked on the `prof_inner` ramp (x0.88 at u = 1): formula
+reach at the inner corner = **x0.246 RISE**. Plus the canthus
+bend blend turning the surviving inner strands vertical, so what
+length remained hugged the corner instead of fanning over the
+inner eye. The v7 audits counted ROOTS (189/eye, uniform) and
+angles — band coverage was never instrumented. That blind spot
+shipped this defect; the coverage audit now exists and is part of
+the registered fit procedure (see PARTS-REGISTRY.md).
+
+### The v8 construction — distribution ONLY
+
+`build_lashes_glam_v8.py` is the v7 builder with exactly three
+constants changed (verified by diff — everything else is renames
+and output names):
+
+- canthus taper factor **0.72 -> 0.38**;
+- taper ramp start **u 0.60 -> 0.62** (ramp (u-0.62)/0.38, still
+  reaching full taper at the corner);
+- `prof_inner` **0.88 -> 0.95**.
+
+Formula reach at the inner corner: **x0.246 -> x0.59 RISE**. The
+tilt servo, flush-root machinery, wing construction and the v6
+lowers path are byte-for-byte the v7 code.
+
+### Shipped numbers (`lash_build_report_v8.json`, audits on the shipped npz)
+
+- **Asset:** `lashes_glam_v8.glb`, md5
+  `49b06ba9de7b2fa6da8fffae0ed57032`. Lowers **byte-preserved**
+  (build report: `lowers_byte_preserved` R/L = true).
+- **Coverage (the fix):** inner total strand length R 729.1 ->
+  **943.9 mm (49% -> 64% of outer)**, L 649.9 -> **896.7 (49% ->
+  68%)**; outer totals unchanged (R 1480.3 -> 1480.25, L 1320.6
+  identical), centre ~unchanged (R 1369.6 -> 1378.3). Inner mean
+  length R 11.57 -> **14.98**, L 10.32 -> **14.23**. Station cliff
+  softened: R stations 20–26 now 12.5 / 11.9 / 11.5 / 12.5 / 12.7
+  / 10.8 / 9.3 (was 10.0 / 8.7 / 7.5 / 5.9 / 11.2 / 7.8 / 3.9).
+  Strand count still 63/63/63.
+- **Angles (frozen spec holds):** world emergence median **45.01°**
+  (p10–p90 45.00–45.03) in ALL bands, both eyes; back-curve
+  median **27.3–28.0°** per band; tip segment 17.0–17.7° —
+  identical class to v7.
+- **Flush, per-strand, lid roots:** <= 0.15 mm **144/189 (R),
+  140/189 (L)** — IDENTICAL to the v7 final counts; <= 0.30 mm
+  183/189 both eyes; the only > 0.60 mm entries are the 56 wing
+  roots, which live on the corner-tangent wing spine by
+  construction and are audited separately, as in v7.
+- **Ball clearance:** non-root minimum **+3.03 mm (R) / +3.05 mm
+  (L)**, zero non-root verts inside. Worst root -0.143 mm (R) /
+  -0.104 mm (L) — the same rim class as v7 (R 0.023 mm over the
+  documented 0.12 mm class), named, occluded at the rim in every
+  render.
+- **Wing:** tip extent **0.615 ew (R) / 0.596 ew (L)** — identical
+  to v7, vs the 0.60 spec.
+
+### Proof (engine stage only, own-eyes)
+
+`proof/proof_lashseat8_front.png`, `..._q34.png`, `..._eyes.png`,
+`..._profile.png`, `..._extreme.png` (twelve 0.048 m frames,
+inner/centre/outer x upper/lower x both eyes — same cameras as
+the v7 set). Crop-by-crop verdicts: front close R — the band now
+runs full-mass into the inner corner; the solid clump fan reaches
+the canthus instead of dissolving into hairlines short of it,
+and the lower fringe stays fine and seated. Front close L — same
+full fan corner to corner, heavy outer wing intact. Full front —
+symmetric glam fans both eyes, wings at the corners, lowers a
+fine even fringe. 3/4 near L — the band follows the lid curve
+into the inner corner with real strand mass; sclera clean. 3/4
+far R — the forward-rolled fan stands off the lid in silhouette;
+the short dark bars toward the nose are the inner-third strands
+seen edge-on at this angle, seated on the lid line, not floating.
+Profile close + full — the v7 curl silhouette unchanged: strands
+leave the lid tilted forward, tips swept back. Extreme UPPER
+INNER (the defect crop, same zoom as v7): the v7 frame showed a
+dark corner wedge with only two or three short clipped strands
+beyond it; the v8 frame shows a graded fan of separated full
+strands rooted on the margin, tips falling at graded heights
+down toward the corner — the inner third visibly carries the
+band. Extreme centre/outer — dense seated fans, unchanged class.
+Extreme lowers (byte-identical geometry) — unchanged fine
+fringe, roots on the lower line, sclera clean.
+
+### Honest residuals
+
+- **Inner third is still the lightest third — by design, not by
+  collapse.** Inner total length is now 64% (R) / 68% (L) of
+  outer (was 49%), and the innermost station still tapers
+  (station 26 mean 9.3 mm R): real and glam strip lashes grade
+  down toward the canthus. The owner's complaint was the
+  half-empty read; the graded fan now reaches the corner with
+  visible mass in every crop. If he wants the inner third at full
+  outer weight, that is a further distribution change, named
+  here, not smuggled in.
+- **Own-tip-reach coverage at +6 mm barely moved** (R inner 0.750
+  -> 0.739, L 0.703 -> 0.670) even though inner strand length
+  rose ~30–38%: the added length fans along the lid and rises
+  less steeply at the corner stations, so fewer inner columns
+  clear the +6 mm rise bar. Reported because the instrument
+  says so; the visible mass gain is in strand length and the
+  close/extreme crops, not in that one derived read.
+- **Comb-regularity persists at extreme crop** (uniform ribbons,
+  near-equal pitch) — same named residual as v7; lengths remain
+  frozen by scope.
+- The iris remains the low-poly mosaic placeholder (the owed
+  in-engine eye pass, unchanged by this build).
+- Eyebrows, makeup bake, v1 natural set untouched. v7 remains on
+  main as history, superseded-by-v8. The owner's eyes remain the
+  final gate.

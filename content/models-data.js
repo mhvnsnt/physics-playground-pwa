@@ -68,12 +68,23 @@ window.MODELS_DATA = [
     "name": "Megami",
     "kind": "glb",
     "base": "examples/megami/",
+    "file": "Megami_default_angel_v4.glb",
+    "source": "local",
+    "license": "SmutBase intake via Western Heart (roster/parvati) + WH Megami Pilot 2 / Angel rebuild lanes — private personal use; see western-heart customization/profiles/megami-angel.json and release megami-pilot2-20261108",
+    "profile": "megami",
+    "tekkenBase": "Jun Kazama",
+    "notes": "DEFAULT LOOK (owner 2026-11-10 t71: 'this game she will have a new default look'). Source = Western Heart's REGISTERED Angel default body: customization/profiles/megami-angel.json -> megami-angel-pilot2-v4.glb on release megami-pilot2-20261108 (59,095,940 B, sha256 c82aa47a...bf216; WH PR #1706, owner ruling 2026-11-09 ~13:00 CST 'Save this body as angel default'). Body v5 (PR #1712) is a candidate awaiting the owner's ruling, NOT the registered default, so it is not used. Shipped bare, matching WH's own v4 proof stage (docs/proof/2026-11-09/megami-rebuild-v4/stage.html HIDE list): the outfit pieces (Top, Bottom, Gaunlet, Shoes, Goggles), the strand geometry 'Full' and the owner-REJECTED straight hair set (AngelHairStraight, AngelHairScalpCap, AngelHeadband) are dropped from the served file; tattoos (texture) kept. HAIR SLOT: her own source hair node Hair.001 is kept as a placeholder — WH's Flora hair is 'still default until the owner rules', the afro is accepted/preferred but 'whether afro becomes default' is still owed, and both are separate spring-rigged parts (not on her skeleton), so neither is attached here. Angel-brown eyes are a runtime texture in WH's stage, not in the file; not applied. FACE HOLD: the AngelFace morph target is kept in the file but ships at default weight 0, so she shows Megami's own Parvati face (WH canon: the Angel face line is ON HOLD, nothing presented as the Angel face; GNM face PRs #1701/#1702 are unmerged proof only). AngelBody stays at 1 (the registered body). Same 470-joint Parvati MHX/Daz rig, 476 morphs (474 Daz + AngelFace + AngelBody), tris of every kept mesh identical to source (body 40,674 / hair 40,570 / brows 24,552 / lashes 704). Real clips MegamiIdle + MegamiWalk: Quaternius UAL Idle_Loop/Walk_Loop (CC0) retargeted with tools/retarget_ual_generic.py + tools/retarget_configs/megami_wh_attire1.json (same rig, hierarchy verified identical), then grafted onto the ORIGINAL source bytes by node name with tools/glb_graft_animations.mjs (rest TRS match 1.0e-5), then dedup/prune/WebP/meshopt to 8,513,316 B (sha256 d569588f...a0ac). Motion is a generic stand-in walk, not a feminine gait. Record: docs/megami-default-look-2026-11-10.md."
+  },
+  {
+    "name": "Megami (Parvati attire and face)",
+    "kind": "glb",
+    "base": "examples/megami/",
     "file": "Megami.glb",
     "source": "local",
     "license": "SmutBase intake via Western Heart (roster/parvati, attire1) — private personal use; see western-heart intake records",
     "profile": "megami",
     "tekkenBase": "Jun Kazama",
-    "notes": "Western Heart fighter Megami — the SAME model Western Heart's game loads today: roster/parvati/attires/attire1/model-rigged.glb (WH PR #1694, Parvati v4 base-fix + black gauntlets, 42,298,953 B, sha256 907d0079…), 469-joint Diffeomorphic/MHX Daz rig, 474 Daz morphs, 41 textures (1024 px source). Real clips MegamiIdle + MegamiWalk: Quaternius UAL Idle_Loop/Walk_Loop (CC0) retargeted with tools/retarget_ual_generic.py + tools/retarget_configs/megami_wh_attire1.json (Blender 5.2 LTS), then dedup/prune/WebP/meshopt (gltf-transform 4) to 18,599,820 B; tris identical to source (516,068). Replaces the PR #104 build, whose skins were corrupted (every mesh collapsed to a unit box). Record: docs/megami-wh-update-2026-11-10.md. Moves: content/movesets/megami.json (real WH data, Jun Kazama/TTT2)."
+    "notes": "VARIANT (owner 2026-11-10 t71: \"save that as megami (Parvati attire and face)\"). Western Heart fighter Megami — the SAME model Western Heart's game loads today: roster/parvati/attires/attire1/model-rigged.glb (WH PR #1694, Parvati v4 base-fix + black gauntlets, 42,298,953 B, sha256 907d0079…), 469-joint Diffeomorphic/MHX Daz rig, 474 Daz morphs, 41 textures (1024 px source). Real clips MegamiIdle + MegamiWalk: Quaternius UAL Idle_Loop/Walk_Loop (CC0) retargeted with tools/retarget_ual_generic.py + tools/retarget_configs/megami_wh_attire1.json (Blender 5.2 LTS), then dedup/prune/WebP/meshopt (gltf-transform 4) to 18,599,820 B; tris identical to source (516,068). Replaces the PR #104 build, whose skins were corrupted (every mesh collapsed to a unit box). Record: docs/megami-wh-update-2026-11-10.md. Moves: content/movesets/megami.json (real WH data, Jun Kazama/TTT2)."
   },
   {
     "name": "Chatur",

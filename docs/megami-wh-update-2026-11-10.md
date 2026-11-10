@@ -125,3 +125,7 @@ Blender 5.2) — they were tried only in 4.2/3.6. Blender 5.2.0 LTS is on this b
 - Read back: the served `examples/megami/Megami.glb` sha256 is `bd406970…2d34fd9` (matches the repo), and `sw.js` reports cache v71.
 - Runtime proof against the live preview (`tools/runtime-census/viewer-ui-proof.mjs`, headless Chromium): the header reads "Megami — 30 meshes, 2 clips", the clips are [MegamiIdle, MegamiWalk], there were 0 console errors, and the frames are `preview-megami-idle-a.png` and `preview-megami-walk-b.png`.
 - Desktop check: open the alias, tap "Go to the app (no menu)", go to the Models tab, tap Megami, then set the clip menu to MegamiWalk. On first load, hard-refresh so the v71 service worker takes over.
+
+## Superseded as the default (2026-11-10 ~08:30 CST)
+
+This build is kept, unchanged, as the registry variant **"Megami (Parvati attire and face)"** (owner t71). The entry named "Megami" is now the default look; see docs/megami-default-look-2026-11-10.md.

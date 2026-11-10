@@ -26,7 +26,19 @@ import { MeshoptDecoder } from '../vendor/three/meshopt_decoder.mjs';
 const req = createRequire(import.meta.url);
 const THREE = req('../vendor/three/three.min.js');
 
-const FILE = new URL('../examples/megami/Megami.glb', import.meta.url);
+// Two registry entries share this contract (2026-11-10, owner t71):
+//  - "Megami" = the new default look: WH Angel default body v4 (customization/profiles/megami-angel.json),
+//    476 morphs = the 474 Daz morphs + AngelFace + AngelBody; AngelFace ships at default weight 0
+//    (WH face hold), AngelBody at 1 (the registered body).
+//  - "Megami (Parvati attire and face)" = WH attire1 (PR #1694), 474 morphs.
+const MODELS = [
+  { label: 'Megami (default, Angel body v4)', file: '../examples/megami/Megami_default_angel_v4.glb', morphs: 474 + 2,
+    defaults: { AngelFace: 0, AngelBody: 1 },
+    // Bare default look: the outfit + rejected straight-hair pieces WH's own v4 stage hides are not shipped.
+    absentNodes: ['Goggles', 'Full', 'AngelHairScalpCap', 'AngelHairStraight', 'AngelHeadband', 'Bottom', 'Gaunlet', 'Shoes', 'Top'],
+    presentNodes: ['Parvati Mesh', 'Hair.001', 'Eyebrow', 'Eyelashes'] },
+  { label: 'Megami (Parvati attire and face)', file: '../examples/megami/Megami.glb', morphs: 474, defaults: {}, absentNodes: [], presentNodes: [] },
+];
 const PAGES_CAP = 25 * 1024 * 1024;
 
 function parseGlb(buf) {
@@ -63,7 +75,17 @@ function makeReader(json, bin) {
   return function accessor(ai) {
     const a = json.accessors[ai], n = NCOMP[a.type], C = COMP[a.componentType];
     const out = new Float64Array(a.count * n);
-    if (a.bufferView === undefined) return out;
+    if (a.bufferView !== undefined) readInto(a, out, n, C);
+    if (a.sparse) { // glTF sparse accessor: base (or zeros) + listed overrides
+      const sp = a.sparse, ic = COMP[sp.indices.componentType];
+      const idx = readRaw({ bufferView: sp.indices.bufferView, byteOffset: sp.indices.byteOffset, componentType: sp.indices.componentType, count: sp.count, type: 'SCALAR' }, 1, ic);
+      const val = readRaw({ bufferView: sp.values.bufferView, byteOffset: sp.values.byteOffset, componentType: a.componentType, normalized: a.normalized, count: sp.count, type: a.type }, n, C);
+      for (let i = 0; i < sp.count; i++) for (let k = 0; k < n; k++) out[idx[i] * n + k] = val[i * n + k];
+    }
+    return out;
+  };
+  function readRaw(a, n, C) { const o = new Float64Array(a.count * n); readInto(a, o, n, C); return o; }
+  function readInto(a, out, n, C) {
     const v = view(a.bufferView), es = C.BYTES_PER_ELEMENT;
     const stride = v.stride || n * es;
     const dv = new DataView(v.u8.buffer, v.u8.byteOffset, v.u8.byteLength);
@@ -74,11 +96,12 @@ function makeReader(json, bin) {
       if (a.normalized) x = Math.max(x / NORM[a.componentType], -1);
       out[i * n + k] = x;
     }
-    return out;
-  };
+  }
 }
 
 await MeshoptDecoder.ready;
+for (const M of MODELS) {
+const FILE = new URL(M.file, import.meta.url);
 const buf = readFileSync(FILE);
 const { json, bin } = parseGlb(buf);
 const acc = makeReader(json, bin);
@@ -98,18 +121,18 @@ function nodeWorld(i) {
 const byName = {};
 json.nodes.forEach((n, i) => { byName[n.name] = i; });
 
-test('Megami.glb fits the Cloudflare Pages per-file cap', () => {
+test(M.label + ': fits the Cloudflare Pages per-file cap', () => {
   assert.ok(statSync(FILE).size < PAGES_CAP, 'size ' + statSync(FILE).size);
 });
 
-test('474 Daz morph targets survive (face/tongue mapping contract)', () => {
+test(M.label + ': Daz morph targets survive (face/tongue mapping contract)', () => {
   const names = new Set();
   json.meshes.forEach(m => ((m.extras && m.extras.targetNames) || []).forEach(t => names.add(t)));
-  assert.equal(names.size, 474);
+  assert.equal(names.size, M.morphs);
   for (const t of ['ZMouth Open Vertical', 'ZTongue Length']) assert.ok(names.has(t), t);
 });
 
-test('every skin is bind-consistent (K = JW x IBM constant across weighted joints)', () => {
+test(M.label + ': every skin is bind-consistent (K = JW x IBM constant across weighted joints)', () => {
   let skinsChecked = 0;
   json.skins.forEach((s, si) => {
     const ibm = acc(s.inverseBindMatrices);
@@ -125,7 +148,7 @@ test('every skin is bind-consistent (K = JW x IBM constant across weighted joint
   assert.ok(skinsChecked >= 1);
 });
 
-test('bind-pose body spans the skeleton (no unit-box collapse) and stands over its feet', () => {
+test(M.label + ': bind-pose body spans the skeleton (no unit-box collapse) and stands over its feet', () => {
   const hips = nodeWorld(byName.Hips).elements, head = nodeWorld(byName.Head).elements;
   const lf = nodeWorld(byName.LeftFoot).elements;
   const skelTop = head[13], skelFoot = lf[13];
@@ -135,8 +158,17 @@ test('bind-pose body spans the skeleton (no unit-box collapse) and stands over i
     const s = json.skins[n.skin], ibm = acc(s.inverseBindMatrices);
     const K = nodeWorld(s.joints[0]).clone().multiply(new THREE.Matrix4().fromArray(Array.from(ibm.subarray(0, 16))));
     const v = new THREE.Vector3(); let minY = Infinity, maxY = -Infinity, cnt = 0;
-    json.meshes[n.mesh].primitives.forEach(p => {
+    const mesh = json.meshes[n.mesh];
+    mesh.primitives.forEach(p => {
+      // Positions at the file's DEFAULT morph weights (what the viewer shows first):
+      // the Angel build's body/height lives in the AngelBody target (default weight 1).
       const P = acc(p.attributes.POSITION);
+      (p.targets || []).forEach((t, ti) => {
+        const w = (mesh.weights || [])[ti] || 0;
+        if (!w || t.POSITION === undefined) return;
+        const D = acc(t.POSITION);
+        for (let i = 0; i < P.length; i++) P[i] += w * D[i];
+      });
       for (let i = 0; i < P.length; i += 3) { v.set(P[i], P[i + 1], P[i + 2]).applyMatrix4(K); minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y); cnt++; }
     });
     if (!best) best = { name: 'all skinned meshes', cnt: 0, minY: Infinity, maxY: -Infinity };
@@ -147,6 +179,25 @@ test('bind-pose body spans the skeleton (no unit-box collapse) and stands over i
   assert.ok(best.minY < skelFoot + 0.05 && best.minY > -0.1, `${best.name} minY ${best.minY} vs foot ${skelFoot}`);
   assert.ok(best.maxY > skelTop && best.maxY < skelTop + 0.4, `${best.name} maxY ${best.maxY} vs head ${skelTop}`);
   assert.ok(hips[13] > best.minY && hips[13] < best.maxY);
+});
+
+test(M.label + ': default morph weights (face hold / registered body)', () => {
+  for (const [nm, want] of Object.entries(M.defaults)) {
+    let seen = 0;
+    json.meshes.forEach(m => {
+      const t = (m.extras && m.extras.targetNames) || [], i = t.indexOf(nm);
+      if (i < 0) return;
+      seen++;
+      assert.equal((m.weights || [])[i] || 0, want, `${m.name}:${nm}`);
+    });
+    assert.ok(seen > 0, nm + ' target missing');
+  }
+});
+
+test(M.label + ': shipped look (bare default drops outfit pieces; variant untouched)', () => {
+  const names = new Set(json.nodes.map(n => n.name));
+  for (const n of M.absentNodes) assert.ok(!names.has(n), n + ' should not ship');
+  for (const n of M.presentNodes) assert.ok(names.has(n), n + ' missing');
 });
 
 function trackMoves(chName, path, clip) {
@@ -162,7 +213,7 @@ function trackMoves(chName, path, clip) {
   return false;
 }
 
-test('MegamiIdle + MegamiWalk are real clips that move arms, knees and hips', () => {
+test(M.label + ': MegamiIdle + MegamiWalk are real clips that move arms, knees and hips', () => {
   const clips = Object.fromEntries((json.animations || []).map(a => [a.name, a]));
   for (const nm of ['MegamiIdle', 'MegamiWalk']) {
     const c = clips[nm];
@@ -201,7 +252,7 @@ function toClip(a) {
   });
   return new THREE.AnimationClip(a.name, -1, tracks);
 }
-test('clips keep the feet on the floor (deform foot/toe joints vs bind height)', () => {
+test(M.label + ': clips keep the feet on the floor (deform foot/toe joints vs bind height)', () => {
   const { root, objs } = buildRig();
   root.updateMatrixWorld(true);
   const pick = nm => objs.find(o => o.name === nm);
@@ -226,3 +277,4 @@ test('clips keep the feet on the floor (deform foot/toe joints vs bind height)',
     act.stop(); mixer.uncacheAction(clip);
   }
 });
+}

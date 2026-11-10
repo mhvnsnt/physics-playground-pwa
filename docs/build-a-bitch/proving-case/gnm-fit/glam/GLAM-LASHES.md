@@ -250,3 +250,163 @@ sclera stripe; front eye rooted with iris fully visible). Verdict at
 close crop: roots on the lid line at both angles, zero sclera gap
 under the band, eyes open. Known minor residuals as listed above.
 The owner's eyes remain the final gate.
+
+---
+
+## PLACEMENT v5 (v5seat) — surface-frame strand field, wing to spec
+
+**Supersedes v4seat for placement.** The owner rejected the v4seat
+proof on sight (2026-11-10). The v4 seat metric was real (roots on
+the margin), but the v4 STRAND FIELD was built in a frontal eye
+frame and its proof was rendered on the flat CPU diagnostic
+rasterizer. Both are replaced here. Asset:
+`glam/lashes_glam_v5seat.glb` (5,200 verts / 4,312 tris, same
+emission structure as v3/v4; style numbers frozen — rise 1.05 iris
+Ø, 7 clump rows, alpha 1.0→0.15, lowers = v1 geometry verbatim;
+eyebrows untouched). Builder: `glam/tools/build_lashes_glam_v5seat.py`;
+metrics: `glam/lash_placement_v5.json` (same instrument as
+`lash_placement_v4.json`); build report:
+`glam/lash_build_report_v5seat.json`.
+
+### What was wrong with v4 — named causes, measured
+
+Reproduced first on the engine stage (the composite lane's
+three.js renderer — double-sided, COLOR_0 alpha honoured; the CPU
+rasterizer is banned for proof: it culls back faces and fragments
+alpha strands into dots, which manufactured part of the v4 read):
+
+1. **Dotted spikes / bars over the iris (v4 front + 3/4 crops).**
+   v4's emergence direction was computed by rotating the mesh
+   normal +90° about the margin-tangent cross axis, which yields
+   MINUS the tangent: strands ran laterally along the lid instead
+   of up off it, with unstable sign per station (measured tip−root
+   vectors alternate +15/−12 mm along the lid). Lying at +0.1 mm
+   ball clearance they read as bars across the iris. Second cause:
+   v4 offset its 7 clump rows along the up-surface axis instead of
+   along the lid (v3/PR #149 offset along the corner axis), so
+   coverage collapsed to one ~0.22 mm ribbon per 1.15 mm pitch —
+   the measured solid-density spec (1.00 through 0.55 iris Ø) was
+   violated by construction.
+2. **Dangling dotted trail below the far eye.** The trail was the
+   WING: wing anchors extended along the margin tangent at the
+   outer corner, but that tangent points inner-and-UP (the margin
+   rises toward mid-lid), so outward extension marched diagonally
+   DOWN the cheek (root y 0.2969 → 0.2844 over stations 27–34),
+   one disconnected ribbon per station.
+3. **Forward-jutting tuft at 3/4.** Straight-line reach in a
+   frontal eye frame; nothing followed the skull's curvature, and
+   inner-station tips carried up to +10 mm forward components.
+
+### The v5 construction (all steps measured)
+
+- **Seat (unchanged from v4, re-verified):** roots on the fitted
+  lid-margin curve (Catmull-densified landmark polygon projected
+  onto the fitted skin mesh), offset +0.55 mm along the ORIENTED
+  surface normal. Roots are PINNED: no clearance pass may move a
+  ring-0 vertex (an early v5 build let clearance shift the seat —
+  root forward gap ballooned to +1.61 mm median; pinning restored
+  it, see metrics).
+- **Normal orientation:** the fitted GNM lid flap is wound
+  inward — its raw vertex normals point DOWN into the eyeball
+  (measured (0.14, −0.93, −0.34) at a mid-lid anchor). All normals
+  are oriented against the eyeball centre before use. v4 used the
+  raw normals.
+- **Strand field in the head's local surface frame:** each
+  strand's heading lives in its root's (surface-up, oriented
+  normal) plane — emerging normal-dominant, rotating toward
+  surface-up while blending toward the station's OWN brow-curve
+  point (per-station targets; bending every station at the brow
+  mean dragged inner stations forward). Rows are offset along the
+  margin tangent again (solid coverage restored). An anatomical
+  invariant is enforced on the heading field: upper-lash headings
+  never tilt downward (the local frame degenerates at the canthus
+  wrap — raw headings there plunged +12 mm forward / −11 mm down
+  across the eye, measured). Inner-limb stations taper in reach
+  (×0.28 at the canthus — inner lashes are the shortest) and their
+  bend target blends toward straight up (the inner brow sits
+  forward at the glabella; aiming there produced the forward
+  needle strands in early v5 crops).
+- **Clearance by construction, two-sided:** (a) a raycast shell
+  off the real eyeball mesh — the fitted ball PROTRUDES through
+  the lid shelf (skin points sit up to 2.5 mm inside it), so no
+  surface-hugging path can clear it; each path point is shelled
+  to the true directional surface radius + stand-off. The eye
+  component is not a sphere (radius 7–20 mm incl. the optic
+  stalk), so the shell raycasts the mesh itself. (b) a skin
+  clearance pass pushing path points out of the skin volume to
+  ≥ +0.4 mm along the strand's OWN transported normal — the
+  margin sits in a recess under the lid shelf, and un-pushed
+  paths pass behind the shelf (front-camera raycast audit: 147
+  of 245 ribbon centres skin-occluded in the surface-hugging
+  variant). The v4 mesh ball-clearance pass then only mops up:
+  final build needed 23 (R) / 28 (L) vertex moves of 2,450.
+  Across-station path smoothing (roots excluded) removes
+  single-station heading outliers.
+- Rejected constructions, measured: free surface walk (folds at
+  the lid crease), plane-profile chaining (dives into the
+  socket), straight spine (swallowed by the lid fold), median-
+  sphere shell (the component is not a sphere), pure
+  surface-hugging (invisible from the front — socket-valley
+  occlusion, above).
+- **Wing to spec:** corner path along the temple surface,
+  tangential-dominant headings, outer strands longest. Wing tip
+  extent by the instrument of record: **0.612 (R) / 0.632 (L)
+  eye-widths vs the 0.60 spec** (v4seat residual was 0.37/0.45).
+
+### Metrics (instrument of record, final build)
+
+| | R | L |
+|---|---|---|
+| root gap along lid, median / p90 / max (mm) | −0.54 / +0.49 / +2.92 | −0.54 / +0.49 / +2.86 |
+| root gap forward, median (mm) | +0.15 | +0.16 |
+| root distance 3D, median / max (mm) | 0.58 / 2.95 | 0.58 / 2.92 |
+| root span (eye-widths) | 1.030 | 1.038 |
+| wing tip extent (eye-widths, spec 0.60) | **0.612** | **0.632** |
+| ball clearance min (mm) / verts inside | −0.026 / 1 | +0.008 / 0 |
+
+Notes: the along-lid sign is the decomposition's (root offset
++0.55 mm along the ORIENTED normal — up/outward — where v4's raw
+inward normal read +0.48 "below"); the 3D seat distance, 0.58 mm
+median, matches v4's seat class. The max along-lid values sit at
+the canthus stations where the margin segment is shortest (same
+family as v3's profile). The single R vertex at −0.026 mm is a
+PINNED ring-0 root at the rim (26 µm — the root exemption is
+deliberate; it is not moved so the seat cannot drift).
+
+### Proof (engine stage only, own-eyes)
+
+`proof/proof_lashseat5_front.png`, `proof/proof_lashseat5_q34.png`,
+`proof/proof_lashseat5_eyes.png`, `proof/proof_lashseat5_profile.png`
+— all frames rendered on the composite lane's engine stage
+(three.js, double-sided, COLOR_0 alpha; harness
+`glam/tools/render_lashseat_engine.py` drives the stage page).
+Crop-by-crop verdicts, final build: front R/L — full-width band
+seated on the lid line, roots tight at the rim, eyes open with
+irises visible, wing extended along the corner; 3/4 near — band
+sweeps back with the skull, wing follows the temple surface;
+3/4 far — fringe reads clean, NO bars across the eye, NO dangling
+trail below it; profile — fringe stands off the lid, wing runs
+back along the temple as a tapered line; full front/3/4 — the
+band reads as glam lashes at phone size, distinct from v3/v4 at
+the same size. No tuft, fan-of-spikes, dotted fragments, or
+detached marks in any crop.
+
+### Honest residuals
+
+- Two small dark flecks visible on the sclera in the 3/4-near and
+  profile crops are fragments of the v1 LOWER lashes (frozen
+  verbatim geometry, present identically in the v1/v3/v4 assets
+  at the same views) — not v5 strays; the lowers' coarse zigzag
+  read at close crop is likewise the frozen v1 geometry.
+- One pinned R root vertex sits 0.026 mm inside the eyeball
+  surface at the rim (above).
+- Band strands still read as fine striations at extreme close
+  crop under the stage's flat diagnostic lighting — the ribbon
+  construction itself (0.19 mm ribbons, frozen from the approved
+  style); at phone/full-head size the band reads solid.
+- The builder has sub-0.1 mm run-to-run float jitter on the
+  L-eye clearance path (set-ordering in component extraction);
+  the shipped GLB is the exact build that was rendered for the
+  proof above (md5 035114f67839ed4920e18ef0ccab6057).
+- Eyebrows untouched; v1 natural set untouched; v3/v4 GLBs remain
+  on main as history. The owner's eyes remain the final gate.

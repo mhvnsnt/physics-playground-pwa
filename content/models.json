@@ -471,7 +471,7 @@
       "source": "local",
       "license": "Licence not recorded in repo records — see source record; do not assume a licence",
       "profile": null,
-      "notes": "Served build (3,371,816 B, 2026-11-09): texture-reduced Pages-fit export of the 51,012,464 B phone file (textures to 1024px WebP + meshopt; geometry, rig and all 294 morph targets preserved). 2 meshes, 6 images, 0 anims — no real clip yet, viewer shows the named-gap state."
+      "notes": "Served build (3,371,816 B, 2026-11-09): texture-reduced Pages-fit export of the 51,012,464 B phone file (textures to 1024px WebP + meshopt; geometry and rig preserved). 2 meshes, 6 images, 0 anims — no real clip yet, viewer shows the named-gap state."
     },
     {
       "name": "Milking machine v1.03",
@@ -481,7 +481,7 @@
       "source": "local",
       "license": "Licence not recorded in repo records — see source record; do not assume a licence",
       "profile": null,
-      "notes": "Served build (1,981,628 B, 2026-11-09): texture-reduced Pages-fit export of the 26,242,976 B phone file (textures to 1024px WebP + meshopt; geometry and all 57 morph targets preserved; one duplicate texture deduped, disclosed). 26 meshes, 6 images, 0 anims. A prop, not a character."
+      "notes": "Served build (1,981,628 B, 2026-11-09): texture-reduced Pages-fit export of the 26,242,976 B phone file (textures to 1024px WebP + meshopt; geometry preserved; one duplicate texture deduped, disclosed). 26 meshes, 6 images, 0 anims. A prop, not a character."
     },
     {
       "name": "Conduit",
@@ -522,6 +522,36 @@
       "license": "CC BY 4.0 (lacoux3d)",
       "profile": null,
       "notes": "Phone file landed 2026-11-04 (18,728,556 B). 13 meshes, 26 images, 0 anims. WORKING version: recovery-job export, morphs not baked; finished 100% version still owed. Summer version only, never Thick. Favorite."
+    },
+    {
+      "name": "Vielra",
+      "kind": "glb",
+      "base": "examples/vielra/",
+      "file": "Vielra.glb",
+      "source": "local",
+      "license": "CC0 1.0 (BBiyagi via SmutBase)",
+      "profile": null,
+      "notes": "Served build (5,032,260 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Vielra, dark elf OC) — Blender 4.2.3 export with morphs preserved (export_apply=False; the apply=True path strips all shape keys), then the standard texture-reduce + meshopt pipeline. 8 meshes, 1 skin, 1,965 morph targets, 0 anims — no real clip yet, viewer shows the named-gap state. Authoring set-dressing (backdrop plane + volumetrics cube) removed at export, disclosed. Textures are external-file links in the source .blend (0 packed), so the export carries geometry/rig/morphs with default material factors — texture relink still owed. Intake source: GitHub release model-intake-20261108."
+    },
+    {
+      "name": "Mae Okyra",
+      "kind": "glb",
+      "base": "examples/maeokyra/",
+      "file": "MaeOkyra.glb",
+      "source": "local",
+      "license": "CC BY-NC-ND 4.0 (baloonyboi via SmutBase)",
+      "profile": null,
+      "notes": "Served build (6,563,484 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Mae Okyra OC) — Blender 4.2.3 export with morphs preserved (export_apply=False), then the standard texture-reduce + meshopt pipeline. 26 meshes, 2 skins used, 8 images, 969 morph targets, 0 anims — no real clip yet, viewer shows the named-gap state. Source wart: 2 orphan shape keys (KEKey.006/.007, invalid 'from' pointers) are deleted by Blender on load — a source-file defect, disclosed. Intake source: GitHub release model-intake-20261108."
+    },
+    {
+      "name": "Da'ree",
+      "kind": "glb",
+      "base": "examples/daree/",
+      "file": "Daree.glb",
+      "source": "local",
+      "license": "CC BY-SA 4.0 (Samzan via SmutBase)",
+      "profile": null,
+      "notes": "Served build (14,466,516 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Da'ree) — Blender 4.2.3 export with morphs preserved (export_apply=False), then the standard texture-reduce + meshopt pipeline. 53 meshes, 1 skin, 28 images, 108 morph targets, 1 anim (rigAction, 4,201 channels). Only the rigAction of the source's 4 actions is the armature's active action and exported; ChockerAction, GoddessDressAction and SpeedoPose are pose actions on other objects, not exported — disclosed. Intake source: GitHub release model-intake-20261108."
     }
   ]
 }

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Adri — Biology in Action: LIFE CUT</title>
+<style>
+  html,body{margin:0;padding:0;background:#181818;overflow:hidden}
+  #c{display:block}
+  .ov{position:fixed;color:#fff;font-family:Arial,Helvetica,sans-serif;text-shadow:0 1px 3px #000,0 0 8px #000;pointer-events:none}
+  #seg{top:10px;left:12px;max-width:200px}
+  #seg .name{font-size:14.5px;font-weight:bold;letter-spacing:.2px;line-height:1.25}
+  #seg .clock{font-size:11.5px;opacity:.85;margin-top:2px;line-height:1.3}
+  #rows{top:10px;right:12px;background:rgba(8,8,12,.58);border-radius:8px;padding:8px 11px;min-width:196px;max-width:308px}
+  #rows .r{display:flex;justify-content:space-between;gap:14px;font-size:12.5px;line-height:1.5}
+  #rows .k{opacity:.72} #rows .v{font-weight:bold;text-align:right}
+  #callout{left:50%;transform:translateX(-50%);bottom:16px;width:548px;max-width:92%;
+    background:rgba(24,18,6,.78);border-left:4px solid #e8b33a;border-radius:4px;
+    padding:8px 12px;font-size:14.5px;line-height:1.35;display:none}
+  #card{inset:0;background:rgba(10,10,14,.55);display:none;align-items:center;justify-content:center;text-align:center}
+  #card .t{font-size:31px;font-weight:bold;letter-spacing:.5px;max-width:520px;margin:0 auto}
+  #card .s{font-size:16px;opacity:.94;max-width:500px;margin:10px auto 0;line-height:1.45}
+  #graphWrap{left:12px;bottom:14px;display:none}
+  #graphWrap .cap{font-size:11.5px;opacity:.85;margin-bottom:2px}
+  #stimWrap{left:12px;bottom:14px;width:290px;display:none;background:rgba(8,8,12,.58);border-radius:8px;padding:8px 11px}
+  #stimWrap .cap{font-size:11.5px;opacity:.85;margin-bottom:5px}
+  .bar{position:relative;height:13px;background:rgba(255,255,255,.14);border-radius:3px;margin-bottom:7px}
+  .bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#7fd0ff}
+  .bar.load .fill{background:#ffb35a}
+  .bar .tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:#ff5a4a}
+  .bar .lab{position:absolute;right:4px;top:0;font-size:10.5px;line-height:13px;color:#fff;text-shadow:0 1px 2px #000}
+  #foot{right:12px;bottom:10px;font-size:11.5px;opacity:.75;text-align:right}
+  #err{left:12px;bottom:10px;color:#ff8080;font-family:monospace;font-size:12px;max-width:520px}
+</style></head>
+<body>
+<canvas id="c" width="600" height="600"></canvas>
+<div id="panel" class="ov" style="left:12px;bottom:44px;width:520px;max-width:88%;background:rgba(8,10,14,.72);border-radius:8px;padding:7px 10px;display:none"><div class="pt" style="font-size:11px;font-weight:bold;margin-bottom:3px"></div><div class="pl" style="font-size:10.5px;line-height:1.45;opacity:.92"></div></div>
+<div id="lab" style="position:fixed;inset:0;background:#101216;display:none;align-items:center;justify-content:center"><canvas id="labCv" width="560" height="430"></canvas></div>
+<div id="seg" class="ov"><div class="name">loading…</div><div class="clock"></div></div>
+<div id="rows" class="ov"></div>
+<div id="graphWrap" class="ov"><div class="cap"></div><canvas id="graph" width="300" height="86"></canvas></div>
+<div id="stimWrap" class="ov"><div class="cap">STIMULUS vs HER THRESHOLDS</div>
+  <div class="bar" id="barI"><div class="fill"></div><div class="tick"></div><div class="lab"></div></div>
+  <div class="bar load" id="barL"><div class="fill"></div><div class="tick"></div><div class="lab"></div></div>
+</div>
+<div id="callout" class="ov"></div>
+<div id="card" class="ov"><div><div class="t"></div><div class="s"></div></div></div>
+<div id="foot" class="ov">BIOLOGY IN ACTION — LIFE CUT · engine-driven life-sim validation<br>body-state + deformation modules (Physique Lab) · non-sexual life layer</div>
+<div id="err" class="ov"></div>
+<script src="three.min.js"></script>
+<script src="fflate.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script>
+window.__ready=false; window.__err='';
+window.addEventListener('error',e=>{window.__err=String(e.message||e.error);document.getElementById('err').textContent=window.__err;});
+
+const san = n => n.replace(/\./g,'');
+let renderer, scene, camera, bones={}, rest={}, mapping=null, driven=new Set();
+let floorY=0, anchors={}, dispMeshes=[], skinMats=[], plugMesh=null, rectumBone=null, rectumRestScale=null;
+let shirtMesh=null, basinMesh=null, streamMesh=null, labHist=[], labSeg='';
+let TL=null, frameIdx=-1, lastCallout='', lastCalloutFrame=-999, graphHist=[], graphSeg='';
+
+function outX(name){ return name.endsWith('L') ? 1 : (name.endsWith('R') ? -1 : 0); }
+function buildDrivers(){
+  const D={};
+  D['jawOpen']=(a,w)=>a.RX('lowerJaw',0.38*w);
+  D['jawForward']=(a,w)=>{a.T('lowerJaw',0,0,0.012*w);a.RX('lowerJaw',0.05*w);};
+  D['jawLeft']=(a,w)=>a.RY('lowerJaw',0.16*w);
+  D['jawRight']=(a,w)=>a.RY('lowerJaw',-0.16*w);
+  D['mouthClose']=(a,w)=>{a.RX('lowerJaw',-0.06*w);a.T('lipUpperMiddle',0,-0.004*w,0);a.T('lipLowerMiddle',0,0.004*w,0);};
+  const pucker=(a,w)=>{ for(const n of ['lipCornerL','lipCornerR']){a.T(n,-outX(n)*0.008*w,0,0.006*w);} for(const n of ['nasolabialMouthCornerL','nasolabialMouthCornerR']){a.T(n,-outX(n)*0.005*w,0,0.004*w);} a.T('lipUpperMiddle',0,0,0.009*w); a.T('lipLowerMiddle',0,0,0.009*w); };
+  D['mouthFunnel']=pucker; D['mouthPucker']=pucker;
+  const sideShift=(sgn)=>(a,w)=>{ for(const n of mapping.mapping[sgn>0?'mouthLeft':'mouthRight'].targets) a.T(san(n),0.009*sgn*w,0,0); };
+  D['mouthLeft']=sideShift(1); D['mouthRight']=sideShift(-1);
+  const corner=(dy,dx,k)=> (a,w)=>{ for(const n of mapping.mapping[k].targets){ const s=outX(san(n)); const main=n.startsWith('lipCorner'); a.T(san(n), s*dx*(main?1:0.6)*w, dy*(main?1:0.7)*w, 0);} };
+  D['mouthSmileLeft']=corner(0.010,0.009,'mouthSmileLeft');
+  D['mouthSmileRight']=corner(0.010,0.009,'mouthSmileRight');
+  D['mouthFrownLeft']=corner(-0.007,0.003,'mouthFrownLeft');
+  D['mouthFrownRight']=corner(-0.007,0.003,'mouthFrownRight');
+  D['mouthDimpleLeft']=(a,w)=>a.T('nasolabialMouthCornerL',0.002*w,0,-0.005*w);
+  D['mouthDimpleRight']=(a,w)=>a.T('nasolabialMouthCornerR',-0.002*w,0,-0.005*w);
+  const stretch=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ const s=outX(san(n)); const f=n.startsWith('lipCorner')?0.011:(n.startsWith('nasolabial')?0.007:0.004); a.T(san(n),s*f*w,0.001*w,0);} };
+  D['mouthStretchLeft']=stretch('mouthStretchLeft'); D['mouthStretchRight']=stretch('mouthStretchRight');
+  D['mouthRollLower']=(a,w)=>{ for(const n of mapping.mapping['mouthRollLower'].targets) a.T(san(n),0,0.002*w,-0.006*w); };
+  D['mouthRollUpper']=(a,w)=>{ for(const n of mapping.mapping['mouthRollUpper'].targets) a.T(san(n),0,-0.002*w,-0.006*w); };
+  D['mouthShrugLower']=(a,w)=>{ for(const n of mapping.mapping['mouthShrugLower'].targets) a.T(san(n),0,0.007*w,0); };
+  D['mouthShrugUpper']=(a,w)=>{ for(const n of mapping.mapping['mouthShrugUpper'].targets) a.T(san(n),0,0.006*w,0.001*w); };
+  const press=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ const sn=san(n); if(n.startsWith('lipCorner')||n.startsWith('nasolabial')) a.T(sn,-outX(sn)*0.004*w,0,-0.002*w); else a.T(sn,0,0,-0.004*w);} };
+  D['mouthPressLeft']=press('mouthPressLeft'); D['mouthPressRight']=press('mouthPressRight');
+  D['mouthLowerDownLeft']=(a,w)=>{ for(const n of mapping.mapping['mouthLowerDownLeft'].targets) a.T(san(n),0,-0.008*w,0); };
+  D['mouthLowerDownRight']=(a,w)=>{ for(const n of mapping.mapping['mouthLowerDownRight'].targets) a.T(san(n),0,-0.008*w,0); };
+  D['mouthUpperUpLeft']=(a,w)=>{ for(const n of mapping.mapping['mouthUpperUpLeft'].targets) a.T(san(n),0,0.008*w,0); };
+  D['mouthUpperUpRight']=(a,w)=>{ for(const n of mapping.mapping['mouthUpperUpRight'].targets) a.T(san(n),0,0.008*w,0); };
+  D['browDownLeft']=(a,w)=>{ a.T('browInnerL',0,-0.007*w,0); a.T('browMidL',0,-0.006*w,0); };
+  D['browDownRight']=(a,w)=>{ a.T('browInnerR',0,-0.007*w,0); a.T('browMidR',0,-0.006*w,0); };
+  D['browInnerUp']=(a,w)=>{ a.T('browInnerL',0,0.008*w,0); a.T('browInnerR',0,0.008*w,0); a.T('centerBrow',0,0.006*w,0); };
+  D['browOuterUpLeft']=(a,w)=>a.T('browOuterL',0,0.007*w,0);
+  D['browOuterUpRight']=(a,w)=>a.T('browOuterR',0,0.007*w,0);
+  D['cheekPuff']=null;
+  const cheekSq=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets) a.T(san(n),0,(n.includes('Upper')?0.006:0.004)*w,0.002*w); };
+  D['cheekSquintLeft']=cheekSq('cheekSquintLeft'); D['cheekSquintRight']=cheekSq('cheekSquintRight');
+  const blink=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ const sn=san(n); a.T(sn,0,(n.includes('Upper')?-0.007:0.003)*w,0);} };
+  D['eyeBlinkLeft']=blink('eyeBlinkLeft'); D['eyeBlinkRight']=blink('eyeBlinkRight');
+  const squint=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ a.T(san(n),0,0.004*w,0);} };
+  D['eyeSquintLeft']=squint('eyeSquintLeft'); D['eyeSquintRight']=squint('eyeSquintRight');
+  const wide=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets) a.T(san(n),0,0.005*w,0); };
+  D['eyeWideLeft']=wide('eyeWideLeft'); D['eyeWideRight']=wide('eyeWideRight');
+  D['eyeLookDownLeft']=(a,w)=>a.RX('eyeL',0.30*w);
+  D['eyeLookDownRight']=(a,w)=>a.RX('eyeR',0.30*w);
+  D['eyeLookInLeft']=(a,w)=>a.RY('eyeL',-0.30*w);
+  D['eyeLookInRight']=(a,w)=>a.RY('eyeR',0.30*w);
+  D['eyeLookOutLeft']=(a,w)=>a.RY('eyeL',0.30*w);
+  D['eyeLookOutRight']=(a,w)=>a.RY('eyeR',-0.30*w);
+  D['eyeLookUpLeft']=(a,w)=>a.RX('eyeL',-0.30*w);
+  D['eyeLookUpRight']=(a,w)=>a.RX('eyeR',-0.30*w);
+  const sneer=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ const sn=san(n); if(n.startsWith('nostril')) a.T(sn,0,0.005*w,0.002*w); else a.T(sn,0,0.004*w,0);} };
+  D['noseSneerLeft']=sneer('noseSneerLeft'); D['noseSneerRight']=sneer('noseSneerRight');
+  D['tongueOut']=(a,w)=>{ const seg=[['tongue01',0.014],['tongue02',0.022],['tongue03',0.030],['tongue04',0.038],['ik_tongue01',0.014],['ik_tongue02',0.022],['ik_tongue03',0.030],['ik_tongue04',0.038]]; for(const [n,z] of seg) a.TW(n,0,-0.004*w,z*w); a.TW('tongue_root',0,0,0.008*w); };
+  return D;
+}
+let drivers=null;
+const apply={
+  T(n,x,y,z){ const b=bones[n]; if(!b) return; b.position.set(rest[n].p.x+x, rest[n].p.y+y, rest[n].p.z+z); },
+  TW(n,wx,wy,wz){ const b=bones[n]; if(!b||!rest[n].pq) return; const d=new THREE.Vector3(wx,wy,wz).applyQuaternion(rest[n].pq); b.position.set(rest[n].p.x+d.x, rest[n].p.y+d.y, rest[n].p.z+d.z); },
+  RX(n,ang){ const b=bones[n]; if(!b) return; const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),ang); b.quaternion.copy(rest[n].q).multiply(q); },
+  RY(n,ang){ const b=bones[n]; if(!b) return; const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),ang); b.quaternion.copy(rest[n].q).multiply(q); },
+  RZ(n,ang){ const b=bones[n]; if(!b) return; const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),ang); b.quaternion.copy(rest[n].q).multiply(q); }
+};
+function resetDriven(){
+  for(const n of driven){ const b=bones[n]; if(!b||!rest[n]) continue; b.position.copy(rest[n].p); b.quaternion.copy(rest[n].q); }
+  if(rectumBone && rectumRestScale) rectumBone.scale.copy(rectumRestScale);
+}
+function applyChannels(ch){ for(const k in ch){ if(ch[k]>0.001 && drivers && drivers[k]) drivers[k](apply, Math.min(ch[k],1.15)); } }
+function applyBody(bd){
+  if(!bd) return;
+  apply.RX('abdomenLower(drv)', bd.abd*0.45);
+  apply.RX('abdomenUpper(drv)', bd.abd*0.55);
+  apply.RX('chestLower(drv)', bd.chest);
+  apply.RX('chestUpper(drv)', bd.chest*0.6);
+  apply.RX('neckLower(drv)', bd.neck*0.5);
+  apply.RX('neckUpper(drv)', bd.neck*0.5);
+  apply.RX('head', bd.head);
+  if(bd.tilt) apply.RZ('head', bd.tilt);
+}
+
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// ---------- vertex-region deformation (bind space, skin-weight ROIs) ----------
+// Abdomen ROI: spine/abdomen bone weights x front-facing factor -> gastric bulge (mm from module).
+// Perineal ROI: pelvis/hips weights x rear/down factor -> wall-strain + gape displacement (mm).
+function buildDisp(){
+  const ABD=new Set(['DEF-spine','DEF-spine001','DEF-spine002','abdomenLower(drv)','abdomenUpper(drv)']);
+  const PER=new Set(['DEF-pelvisL','DEF-pelvisR','hips']);
+  scene.traverse(o=>{
+    if(!o.isSkinnedMesh||!o.skeleton) return;
+    const geo=o.geometry, si=geo.attributes.skinIndex, sw=geo.attributes.skinWeight, pos=geo.attributes.position, nor=geo.attributes.normal;
+    if(!si||!sw||!pos||!nor) return;
+    const aIdx=new Set(), pIdx=new Set();
+    o.skeleton.bones.forEach((b,k)=>{ const n=san(b.name||''); if(ABD.has(n)) aIdx.add(k); if(PER.has(n)) pIdx.add(k); });
+    if(!aIdx.size && !pIdx.size) return;
+    const n=pos.count, wA=new Float32Array(n), wP=new Float32Array(n); let mxA=0, mxP=0;
+    for(let v=0;v<n;v++){
+      const six=[si.getX(v),si.getY(v),si.getZ(v),si.getW(v)], sww=[sw.getX(v),sw.getY(v),sw.getZ(v),sw.getW(v)];
+      let a=0,p=0;
+      for(let c=0;c<4;c++){ if(aIdx.has(six[c])) a+=sww[c]; if(pIdx.has(six[c])) p+=sww[c]; }
+      const nz=nor.getZ(v), ny=nor.getY(v);
+      wA[v]=a*(0.25+0.75*clamp(nz,0,1));
+      wP[v]=p*(0.30+0.70*Math.max(clamp(-nz,0,1), clamp(-ny,0,1)));
+      if(wA[v]>mxA)mxA=wA[v]; if(wP[v]>mxP)mxP=wP[v];
+    }
+    if(mxA<0.05 && mxP<0.05) return;
+    dispMeshes.push({mesh:o, base:new Float32Array(pos.array), wA, wP});
+  });
+}
+function updateDisp(bulgeMm, periMm){
+  const dA=bulgeMm/1000, dP=periMm/1000;
+  for(const e of dispMeshes){
+    const pos=e.mesh.geometry.attributes.position, nor=e.mesh.geometry.attributes.normal;
+    const arr=pos.array, base=e.base, na=nor.array;
+    for(let v=0;v<e.wA.length;v++){
+      const d=dA*e.wA[v]+dP*e.wP[v]; if(d===0 && arr[v*3]===base[v*3]) continue;
+      const i=v*3;
+      arr[i]=base[i]+na[i]*d; arr[i+1]=base[i+1]+na[i+1]*d; arr[i+2]=base[i+2]+na[i+2]*d;
+    }
+    pos.needsUpdate=true;
+  }
+}
+// ---------- skin tint: pallor / flush / sweat sheen (state-driven) ----------
+const PALE=new THREE.Color(0xd9d0c9), FLUSH=new THREE.Color(0xcf5a48), _tc=new THREE.Color();
+function applyTint(t){
+  for(const m of skinMats){
+    _tc.copy(m.userData.base);
+    if(t.pal>0.01) _tc.lerp(PALE, 0.30*t.pal);
+    if(t.flu>0.01) _tc.lerp(FLUSH, 0.38*t.flu);
+    m.color.copy(_tc);
+    if(m.userData.baseRough!==undefined) m.roughness=m.userData.baseRough*(1-0.5*clamp(t.sheen,0,1));
+  }
+}
+// ---------- cameras (anchors from her own bones) ----------
+const CAMS={
+  face:      { a:'head',  off:[0.05,0.02,0.50],  look:[0,-0.005,0],   fov:32 },
+  side_torso:{ a:'belly', off:[1.30,0.20,0.98],  look:[0,-0.02,0],   fov:35 },
+  front_torso:{a:'pelvis', off:[0.15,0.55,1.45],  look:[0,0.30,0],   fov:38 },
+  rear_pelvis:{a:'pelvis',off:[-0.44,0.24,-0.80],look:[0,-0.04,-0.02],fov:37 },
+};
+function setCam(name, fi){
+  const C=CAMS[name]; if(!C) return;
+  const a=anchors[C.a]; if(!a) return;
+  const sway=0.004*Math.sin(fi*0.021);
+  camera.fov=C.fov; camera.updateProjectionMatrix();
+  camera.position.set(a.x+C.off[0]+sway, a.y+C.off[1], a.z+C.off[2]);
+  camera.lookAt(a.x+C.look[0], a.y+C.look[1], a.z+C.look[2]);
+}
+// ---------- telemetry DOM ----------
+const el=id=>document.getElementById(id);
+function drawGraph(fr){
+  const cv=el('graph'), ctx=cv.getContext('2d');
+  const W=cv.width, H=cv.height, maxP=140;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='rgba(8,8,12,.58)'; ctx.fillRect(0,0,W,H);
+  const yOf=p=>H-6-(clamp(p,0,maxP)/maxP)*(H-14);
+  ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.beginPath(); ctx.moveTo(0,yOf(100)); ctx.lineTo(W,yOf(100)); ctx.stroke();
+  if(fr.graphLine){ ctx.strokeStyle='#ffb35a'; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(0,yOf(fr.graphLine)); ctx.lineTo(W,yOf(fr.graphLine)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#ffb35a'; ctx.font='10px Arial'; ctx.fillText('her resting '+fr.graphLine, 6, yOf(fr.graphLine)-3); }
+  // Adri reference curve (grey) under the Megami swap segment
+  if(fr.seg.indexOf('PROFILE SWAP')>=0 && TL.meta && TL.meta.adriGraph){
+    const g=TL.meta.adriGraph; ctx.strokeStyle='rgba(200,200,210,.45)'; ctx.beginPath();
+    g.forEach((p,i)=>{ const x=i/(g.length-1)*W; i?ctx.lineTo(x,yOf(p)):ctx.moveTo(x,yOf(p)); }); ctx.stroke();
+    ctx.fillStyle='rgba(200,200,210,.8)'; ctx.font='10px Arial'; ctx.fillText('grey: Adri, seg 4', W-86, 12);
+  }
+  if(graphHist.length>1){
+    ctx.strokeStyle='#7fd0ff'; ctx.lineWidth=1.8; ctx.beginPath();
+    graphHist.forEach((p,i)=>{ const x=i/Math.max(1,graphHist.length-1)*W; i?ctx.lineTo(x,yOf(p)):ctx.moveTo(x,yOf(p)); }); ctx.stroke(); ctx.lineWidth=1;
+  }
+}
+function drawLab(fr){
+  const cv=document.getElementById('labCv'), ctx=cv.getContext('2d');
+  const W=560,H=430; ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#e8e8ec'; ctx.font='bold 15px Arial'; ctx.fillText('RECTAL DISTENSION — INSTRUMENT VIEW (schematic)', 18, 24);
+  ctx.font='11px Arial'; ctx.fillStyle='#9aa0aa';
+  ctx.fillText('pressure + volume: MODULE OUTPUT · compliance: DERIVED from trace · markers: HER PROFILE', 18, 42);
+  const M=(TL.meta&&TL.meta.labMarkers)||{rairMl:20,firstSensationMl:48,urgeMl:239,maxToleratedMl:478};
+  // top: IAS/rectal pressure trace
+  const x0=46,x1=540,y0=60,y1=205,pMax=140;
+  ctx.strokeStyle='#3a3f47'; ctx.strokeRect(x0,y0,x1-x0,y1-y0);
+  const yP=p=>y1-(Math.min(p,pMax)/pMax)*(y1-y0);
+  ctx.strokeStyle='#ffb35a'; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(x0,yP(fr.lab.resting)); ctx.lineTo(x1,yP(fr.lab.resting)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#ffb35a'; ctx.font='10px Arial'; ctx.fillText('her resting '+fr.lab.resting+' mmHg', x0+4, yP(fr.lab.resting)-4);
+  labHist.forEach((h,i)=>{ if(h.rair){ const x=x0+(i/299)*(x1-x0); ctx.fillStyle='rgba(255,90,74,.18)'; ctx.fillRect(x,y0,Math.max(2,(x1-x0)/299),y1-y0); } });
+  ctx.strokeStyle='#7fd0ff'; ctx.lineWidth=2; ctx.beginPath();
+  labHist.forEach((h,i)=>{ const x=x0+(i/299)*(x1-x0); i?ctx.lineTo(x,yP(h.press)):ctx.moveTo(x,yP(h.press)); }); ctx.stroke(); ctx.lineWidth=1;
+  if(labHist.some(h=>h.push!==null&&h.push!==undefined)){
+    ctx.strokeStyle='#ffb35a'; ctx.lineWidth=1.6; ctx.beginPath(); let started=false;
+    labHist.forEach((h,i)=>{ if(h.push===null||h.push===undefined) return; const x=x0+(i/299)*(x1-x0); started?ctx.lineTo(x,yP(h.push)):ctx.moveTo(x,yP(h.push)); started=true; }); ctx.stroke(); ctx.lineWidth=1;
+    ctx.fillStyle='#ffb35a'; ctx.font='10px Arial'; ctx.fillText('orange: abdominal push (BET)', x1-150, y0+12);
+  }
+  ctx.fillStyle='#e8e8ec'; ctx.font='11px Arial'; ctx.fillText('RECTAL PRESSURE — mmHg (red spans: RAIR active)', x0, y0-6);
+  // bottom: compliance curve pressure vs volume
+  const by0=248,by1=398,vMax=300;
+  ctx.strokeStyle='#3a3f47'; ctx.strokeRect(x0,by0,x1-x0,by1-by0);
+  const xV=v=>x0+(Math.min(v,vMax)/vMax)*(x1-x0), yP2=p=>by1-(Math.min(p,pMax)/pMax)*(by1-by0);
+  const marks=[[M.rairMl,'RAIR ~'+M.rairMl+' mL','#ff5a4a'],[M.firstSensationMl,'first sensation '+M.firstSensationMl,'#e8b33a'],[M.urgeMl,'urge '+M.urgeMl,'#7fd0ff']];
+  ctx.font='10px Arial';
+  for(const [v,lab,c] of marks){ ctx.strokeStyle=c; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(xV(v),by0); ctx.lineTo(xV(v),by1); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle=c; ctx.fillText(lab, xV(v)+3, by0+12); }
+  ctx.strokeStyle='#b7e07f'; ctx.lineWidth=2; ctx.beginPath();
+  labHist.forEach((h,i)=>{ i?ctx.lineTo(xV(h.vol),yP2(h.press)):ctx.moveTo(xV(h.vol),yP2(h.press)); }); ctx.stroke(); ctx.lineWidth=1;
+  const last=labHist[labHist.length-1];
+  ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(xV(last.vol),yP2(last.press),4,0,7); ctx.fill();
+  ctx.fillStyle='#e8e8ec'; ctx.font='11px Arial'; ctx.fillText('COMPLIANCE CURVE — pressure vs balloon volume (mL)', x0, by0-6);
+  ctx.fillText('now: '+last.vol+' mL · '+last.press+' mmHg · accommodation '+Math.round(last.accom*100)+'%', x0, by1+16);
+}
+function applyFrame(fr, fi){
+  resetDriven();
+  applyChannels(fr.face);
+  applyBody(fr.body);
+  scene.position.y=fr.rootY; scene.position.z=fr.rootZ;
+  updateDisp(fr.bulgeMm, fr.periMm);
+  if(rectumBone) rectumBone.scale.set(rectumRestScale.x*fr.rectumS, rectumRestScale.y, rectumRestScale.z*fr.rectumS);
+  applyTint(fr.tint);
+  const labEl=document.getElementById('lab');
+  if(fr.lab){
+    if(fr.seg!==labSeg){ labHist=[]; labSeg=fr.seg; }
+    labHist.push(fr.lab); labEl.style.display='flex'; drawLab(fr);
+  } else { labEl.style.display='none'; labHist=[]; labSeg=''; }
+  if(shirtMesh){ const bf=1+(fr.bulgeMm||0)*0.0043; shirtMesh.scale.x=bf; shirtMesh.scale.z=bf; }
+  if(basinMesh) basinMesh.visible=!!fr.basin;
+  if(streamMesh){
+    if(fr.vomit>0.01 && anchors.head){
+      const h=anchors.head, top=new THREE.Vector3(h.x,h.y-0.055,h.z+0.085), bot=new THREE.Vector3(h.x,h.y-0.44,h.z+0.30);
+      const dir=new THREE.Vector3().subVectors(bot,top), len=dir.length();
+      streamMesh.visible=true;
+      streamMesh.position.copy(top).addScaledVector(dir,0.5);
+      streamMesh.scale.set(0.5+0.9*fr.vomit, len, 0.5+0.9*fr.vomit);
+      streamMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir.normalize());
+      streamMesh.material.color.set(fr.vomitColor||'#8fa34a');
+      streamMesh.material.opacity=0.45+0.5*fr.vomit;
+    } else streamMesh.visible=false;
+  }
+  scene.updateMatrixWorld(true);
+  // plug prop follows the rig's own Rectum bone
+  if(plugMesh){
+    if(fr.plug && fr.plug.in01>0.02 && rectumBone){
+      const rp=new THREE.Vector3(); rectumBone.getWorldPosition(rp);
+      plugMesh.visible=true;
+      plugMesh.position.set(rp.x, rp.y-0.006, rp.z-0.062+fr.plug.in01*0.048);
+    } else plugMesh.visible=false;
+  }
+  setCam(fr.cam, fi);
+  // telemetry
+  el('seg').querySelector('.name').textContent=fr.seg;
+  el('seg').querySelector('.clock').textContent=fr.clock||'';
+  el('rows').innerHTML=fr.rows.map(r=>`<div class="r"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('');
+  if(fr.callout){ lastCallout=fr.callout; lastCalloutFrame=fi; }
+  const co=el('callout');
+  if(fi-lastCalloutFrame<=78 && lastCallout){ co.style.display='block'; co.textContent=lastCallout; } else co.style.display='none';
+  const card=el('card');
+  if(fr.card){ card.style.display='flex'; card.querySelector('.t').textContent=fr.cardTitle; card.querySelector('.s').textContent=fr.cardSub; }
+  else card.style.display='none';
+  if(fr.graphP!==null && fr.graphP!==undefined){
+    if(fr.seg!==graphSeg){ graphHist=[]; graphSeg=fr.seg; }
+    graphHist.push(fr.graphP); if(graphHist.length>340) graphHist.shift();
+    el('graphWrap').style.display='block';
+    el('graphWrap').querySelector('.cap').textContent='RECTAL PRESSURE — mmHg (module, live)';
+    drawGraph(fr);
+  } else el('graphWrap').style.display='none';
+  if(fr.stim){
+    el('stimWrap').style.display='block';
+    const bi=el('barI'), bl=el('barL');
+    bi.querySelector('.fill').style.width=(clamp(fr.stim.i,0,1)*100)+'%';
+    bi.querySelector('.tick').style.left=(clamp(fr.stim.thrG,0,1)*100)+'%';
+    bi.querySelector('.lab').textContent='stimulus '+fr.stim.i+' · gag thr '+fr.stim.thrG;
+    bl.querySelector('.fill').style.width=(clamp(fr.stim.load/fr.stim.loadMax,0,1)*100)+'%';
+    bl.querySelector('.tick').style.left=(clamp(fr.stim.thrV/fr.stim.loadMax,0,1)*100)+'%';
+    bl.querySelector('.lab').textContent='load '+fr.stim.load+' · vomit thr '+fr.stim.thrV;
+  } else el('stimWrap').style.display='none';
+  const pn=document.getElementById('panel');
+  if(fr.panel){ pn.style.display='block'; pn.querySelector('.pt').textContent=fr.panel.title; pn.querySelector('.pl').innerHTML=fr.panel.lines.join('<br>'); }
+  else pn.style.display='none';
+  renderer.render(scene,camera);
+}
+window.__begin=function(){
+  frameIdx=0;
+  applyFrame(TL.frames[0], 0);
+  return {frames: TL.frames.length};
+};
+window.__frame=function(){
+  if(frameIdx<0) return window.__begin();
+  frameIdx++;
+  if(frameIdx>=TL.frames.length) return {done:true};
+  applyFrame(TL.frames[frameIdx], frameIdx);
+  return {i:frameIdx, seg:TL.frames[frameIdx].seg};
+};
+window.__cur=function(){ return frameIdx; };
+window.__seek=function(i){
+  frameIdx=i;
+  graphHist=[];
+  for(let k=Math.max(0,i-200);k<i;k++){ const f=TL.frames[k]; if(f.graphP!==null&&f.graphP!==undefined) graphHist.push(f.graphP); }
+  applyFrame(TL.frames[i], i);
+  return {i};
+};
+// ---------- init ----------
+async function init(){
+  mapping = await (await fetch('mapping.json')).json();
+  TL = await (await fetch('timeline.json')).json();
+  drivers = buildDrivers();
+  renderer = new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+  renderer.setSize(600,600);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0x242428);
+  camera = new THREE.PerspectiveCamera(32,1,0.01,50);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x444455,0.95));
+  const key=new THREE.DirectionalLight(0xffffff,1.15); key.position.set(0.35,0.5,0.9); scene.add(key);
+  const fill=new THREE.DirectionalLight(0xdde4ff,0.45); fill.position.set(-0.6,0.1,0.7); scene.add(fill);
+  const loader = new THREE.GLTFLoader();
+  const gltf = await new Promise((res,rej)=>loader.load('Adri_small.glb',res,undefined,rej));
+  scene.add(gltf.scene);
+  gltf.scene.traverse(o=>{ if(o.isBone||o.isObject3D){ const sn=san(o.name||''); if(sn) bones[sn]=o; } });
+  { const seen=new Set(); gltf.scene.traverse(o=>{ if(o.isMesh&&o.material&&o.material.color&&!seen.has(o.material.uuid)){ seen.add(o.material.uuid); o.material.userData.base=o.material.color.clone(); if(o.material.roughness!==undefined) o.material.userData.baseRough=o.material.roughness; skinMats.push(o.material); } }); }
+  for(const ch in mapping.mapping) for(const t of mapping.mapping[ch].targets) driven.add(san(t));
+  driven.add('tongue_root');
+  for(const n of ['abdomenLower(drv)','abdomenUpper(drv)','chestLower(drv)','chestUpper(drv)','neckLower(drv)','neckUpper(drv)','head','neck']) driven.add(n);
+  for(const n of driven){ if(bones[n]) rest[n]={p:bones[n].position.clone(), q:bones[n].quaternion.clone()}; }
+  scene.updateMatrixWorld(true);
+  for(const n of driven){ const b=bones[n]; if(!b||!b.parent) continue; const pq=new THREE.Quaternion(); b.parent.getWorldQuaternion(pq); rest[n].pq=pq.invert(); }
+  const wp=n=>{ const v=new THREE.Vector3(); bones[n].getWorldPosition(v); return v; };
+  anchors={ head:wp('head'), belly:wp('abdomenUpper(drv)'), chest:wp('chestUpper(drv)'), pelvis:wp('hips') };
+  window.__anchors=anchors;
+  const box=new THREE.Box3().setFromObject(gltf.scene);
+  floorY=box.min.y; window.__floorY=floorY;
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(3.2,32), new THREE.MeshLambertMaterial({color:0x1d1d21}));
+  floor.rotation.x=-Math.PI/2; floor.position.y=floorY-0.001; scene.add(floor);
+  rectumBone=bones['Rectum']||null;
+  if(rectumBone) rectumRestScale=rectumBone.scale.clone();
+  window.__rectumFound=!!rectumBone;
+  plugMesh=null; // LIFE CUT: no props from the old cut
+  buildDisp();
+  { // everyday clothing + bathroom basin + vomit stream (set dressing; biology still module-driven)
+    const px=anchors.pelvis.x, pz=anchors.pelvis.z;
+    const shirtMat=new THREE.MeshStandardMaterial({color:0x2e6f73, roughness:0.92});
+    const topY=anchors.chest.y+0.14, botY=anchors.pelvis.y-0.04, hgt=topY-botY;
+    shirtMesh=new THREE.Mesh(new THREE.CylinderGeometry(0.228,0.268,hgt,20,1,true), shirtMat);
+    shirtMesh.position.set(px,(topY+botY)/2,pz); gltf.scene.add(shirtMesh);
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(0.228,20,12), shirtMat);
+    cap.scale.set(1,0.55,1); cap.position.set(px,topY,pz); gltf.scene.add(cap);
+    const pantsMat=new THREE.MeshStandardMaterial({color:0x33383f, roughness:0.95});
+    const hip=new THREE.Mesh(new THREE.CylinderGeometry(0.205,0.20,0.20,20), pantsMat);
+    hip.position.set(px,anchors.pelvis.y-0.07,pz); gltf.scene.add(hip);
+    for(const sgn of [-1,1]){
+      const lh=anchors.pelvis.y-0.14-(floorY+0.16);
+      const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.088,0.075,lh,14), pantsMat);
+      leg.position.set(px+sgn*0.096, floorY+0.16+lh/2, pz); gltf.scene.add(leg);
+    }
+    basinMesh=new THREE.Group();
+    const bowl=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.13,0.08,20), new THREE.MeshStandardMaterial({color:0xe8e8ea, roughness:0.4}));
+    bowl.position.set(anchors.head.x, anchors.head.y-0.50, anchors.head.z+0.32); basinMesh.add(bowl);
+    const ped=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.42,0.16), bowl.material);
+    ped.position.set(anchors.head.x, anchors.head.y-0.75, anchors.head.z+0.32); basinMesh.add(ped);
+    basinMesh.visible=false; gltf.scene.add(basinMesh);
+    streamMesh=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.010,1,10), new THREE.MeshStandardMaterial({color:0x8fa34a, roughness:0.25, transparent:true, opacity:0.8}));
+    streamMesh.visible=false; gltf.scene.add(streamMesh);
+  }
+  window.__dispMeshes=dispMeshes.length;
+  window.__bonesFound=Object.keys(rest).length;
+  window.__begin();
+  window.__ready=true;
+}
+init().catch(e=>{window.__err=String(e&&e.message||e);document.getElementById('err').textContent=window.__err;});
+</script>
+</body></html>

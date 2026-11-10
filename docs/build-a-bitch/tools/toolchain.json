@@ -135,6 +135,13 @@
       "version": "PR #147"
     },
     {
+      "id": "mocap-cleanup",
+      "name": "Mocap cleanup",
+      "repo_path": "docs/build-a-bitch/tools/mocap-cleanup/",
+      "role": "Mocap cleanup stack: jitter metrics, One Euro / SavGol / spline filters, foot lock, Hermite gapfill, cleanup pipeline, NLA mix plan generator, motion description protocol; adapters pinned (SmoothNet, GVHMR/WHAM, BAMDI, MoMask/MotionGPT). Proven on Adri waddle solve (188f @29.97): jerk down 48-84%.",
+      "version": "2026-11-09"
+    },
+    {
       "id": "cf-deploy",
       "name": "cf_deploy.py (Cloudflare connector)",
       "project": "physics-playground-pwa",

@@ -128,3 +128,9 @@ it spreads along the camera axis), clamped to anatomical neck limits
 inherited from the chest. Fingers: curl scalars from the tracker's
 wrist→tip distances (index / pinky / thumb channels, clip p10–p90),
 flexion axes found empirically per chain at build time.
+
+## Retraction — L/R anti-phase reading is DEAD (owner 2026-11-10)
+
+- RETRACTED (owner 2026-11-10): the re-study's 152-degree L/R anti-phase finding is DEAD. Both cheeks move at the same time, together, in phase, as one mass. Apparent alternation is perspective — one side comes into view as she rolls/turns, the other rolls out — not phase.
+- The 152-degree number must not be used in any fix. Any downstream drive/fit that consumed the anti-phase reading (per-side differential travel, anti-phase anchors) must be re-derived from the in-phase reading.
+- The L/R hip vertical differential ±14 mm/hip anti-phase numbers recorded above describe the pelvis-roll trace as measured, not cheek phase; do not read them as cheek anti-phase. Source: `~/MEMORY.md`, entry "GLUTE STUDY REDO — MEASURE, DON'T GUESS", RETRACTED note (owner 2026-11-10).

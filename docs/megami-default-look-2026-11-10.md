@@ -60,3 +60,25 @@ The variant tag "(...)" is stripped by `lab/lab-biology.js` slugging, so both na
 ## Runtime proof
 
 Captured with `tools/runtime-census/viewer-ui-proof.mjs` (headless Chromium, the real app path: index.html → "Go to the app (no menu)" → Models tab → row). The script now takes `SLUG` for file names, and a bare `NAME=Megami` never matches the variant row. The frames are listed in the "Branch preview" section below.
+
+## Branch preview (Cloudflare Pages branch alias, not production)
+
+- Deployed 2026-11-10 ~08:45 CST from commit a2f78142 with `wrangler pages deploy --branch megami-wh-update-20261110`.
+- Immutable: https://f57c5631.physics-playground-pwa.pages.dev · alias: https://megami-wh-update-20261110.physics-playground-pwa.pages.dev
+- Read back from the preview:
+  - `Megami_default_angel_v4.glb` sha256 `d569588f…a0ac` and `Megami.glb` `bd406970…34fd9`, both matching the repo.
+  - `sw.js` reports `physics-playground-v72`.
+- Runtime: the viewer header reads "Megami — 22 meshes, 2 clips" for the default and "Megami (Parvati attire and face) — 30 meshes, 2 clips" for the variant. Both show clips [MegamiIdle, MegamiWalk] with 0 console errors.
+- Frames (`docs/megami-default-look-proof-2026-11-10/`, SHA256SUMS included): `variant-comparison-sheet.png` (2×2: variant idle/walk vs default idle/walk), `Megami-idle-a.png`, `Megami-walk-b.png`, `Megami-Parvati-attire-and-face--idle-a.png`, `Megami-Parvati-attire-and-face--walk-b.png`. These are neutral full-body viewer framing at the viewer's default camera.
+- Desktop check: open the alias and hard-refresh once (v72 service worker). Tap "Go to the app (no menu)", open the Models tab, and tap **Megami** (default) or **Megami (Parvati attire and face)**. The clip menu has MegamiIdle and MegamiWalk.
+
+## Second piece (soft tissue / self-collision / cheek): investigated, NOT wired, because the data says no
+
+What was checked on 2026-11-10:
+
+- **Real tissue dynamics exist:** `docs/build-a-bitch/tools/performance-retarget/body-gait/src/tissue5.js` (PR #155). It is a true point-mass spring-damper using the Cai 2018 breast constants. Its mass input is `docs/build-a-bitch/biology-runtime/mass-models.json` (PR #158), read by `tissue_mass_model.js` (PR #159).
+- **Megami has no carrier data:** her mass-model record has `tissue_carriers.breast_L/R = null`, with the note "no breast geometry (volume) on file for this character — carrier not derivable from a bust perimeter alone". The mass model asserts no glute/cheek carrier for ANY character. Wiring tissue5 onto her would mean inventing masses, which the brief forbids.
+- **The world's JiggleEngine is the wrong tool here:** `lab/core/jiggle-engine.js` is a gravity Verlet rope with no restoring spring toward the animated pose. Its name regexes also match this rig's `thigh.*` deform/tweak bones and any `cheek` bone, so it would fight the retargeted walk. It was not attached to the Models viewer.
+- **Self-collision is unlanded:** WH PR #1703 (SDF/capsule collision core) and #1709 (strand hair collision) are OPEN, and physics-playground PR #150 is docs-only and OPEN. There is no merged runtime collision core to reuse.
+- **Cheek corrective is Adri-specific:** PR #138's pass-3 cheek corrective was authored for Adri's face. There is no Megami mapping.
+- **Next real step (owner-visible, not done):** measure Megami's breast volume from the v4 body geometry the way Adri's `breast_measure.json` was measured (ellipsoid volume × 945 kg/m³). Then re-derive her mass-model record (`derive_mass_models.py`), then port tissue5 to a browser UMD adapter driving the weighted `pectoral.L/R` bones in the Models viewer, with the existing massmodel test pattern.

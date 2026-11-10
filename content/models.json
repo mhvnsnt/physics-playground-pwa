@@ -411,8 +411,7 @@
       "source": "local",
       "license": "Licence not recorded in repo records — see source record; do not assume a licence",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (85,331,312 B). 1 mesh, 20 images, 1 anim. Favorite."
+      "notes": "Served build (4,199,500 B, measured in-repo 2026-11-09): 1 mesh, 1 skin, 20 images, real clips AdriIdle + AdriWalk (UAL retargets onto her own rig; AdriIdle 42 moving nodes incl. arm chain, AdriWalk 61 — tools/audit_glb_anim_variance.py) + AUTHORED_idle_60. Favorite. (Supersedes the retired 85,331,312 B phone master note.)"
     },
     {
       "name": "Kiriko",
@@ -422,8 +421,7 @@
       "source": "local",
       "license": "Licence not recorded in repo records — see source record; do not assume a licence",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (27,063,092 B, meshopt). 4 meshes, 14 images, 0 anims. Favorite, original (SultryRenders)."
+      "notes": "Served build (5,286,424 B, measured in-repo 2026-11-09): 4 meshes, 14 images, 2 real clips (KirikoIdle 2.5 s + KirikoWalk 1.33 s, UAL retargets onto her own rig, meshopt — same treatment as Adri). Favorite, original (SultryRenders). (Supersedes the 27,063,092 B phone-file note, which predates the clip retarget.)"
     },
     {
       "name": "Kiriko full",
@@ -433,8 +431,7 @@
       "source": "local",
       "license": "Licence not recorded in repo records — see source record; do not assume a licence",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (39,333,284 B, full textured alternate). 4 meshes, 14 images, 0 anims. Favorite, original."
+      "notes": "RECORD CORRECTION 2026-11-09: the file at this entry's path is byte-identical to Kiriko.glb (5,286,424 B, same git blob) — the 'full textured alternate' (39,333,284 B) was never what the repo holds at this path, and no distinct full-textured file was found in the repo or the live deploy. The entry now serves the same Kiriko model as the Kiriko entry rather than an HTML fallback; the distinct full-textured build remains an open gap until its real file is recovered. (Carries the same KirikoIdle/KirikoWalk clips as the file it duplicates.)"
     },
     {
       "name": "Qhala complete",
@@ -444,8 +441,7 @@
       "source": "local",
       "license": "CC BY-NC-SA 4.0 (OC by ratherdevious; geometry by petruz; Blender upgrade by AnnoAD; original rig by Sir Gynn — via SmutBase)",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (30,880,812 B). 8 meshes, 10 images, 3 anims. Complete version; distinct file from the already-served examples/qhala/Qhala.glb, which it does not overwrite. Favorite."
+      "notes": "Served build (3,393,316 B, 2026-11-09): texture-reduced Pages-fit export of the 30,880,812 B phone file (textures to 1024px WebP + meshopt; geometry, rig, morphs and all 3 anims preserved; one unreferenced skin dropped by dedup, disclosed). 8 meshes, 9 images, 3 anims, 143 morph targets. Complete version; distinct file from examples/qhala/Qhala.glb. Favorite."
     },
     {
       "name": "Daldri",
@@ -455,8 +451,7 @@
       "source": "local",
       "license": "CC BY-NC-ND 4.0",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (31,740,268 B, static). 31 meshes, 13 images, 0 anims. Favorite."
+      "notes": "Served build (3,863,112 B, 2026-11-09): texture-reduced Pages-fit export of the 31,740,268 B phone file (textures to 1024px WebP + meshopt; geometry, rig and all 117 morph targets preserved). 31 meshes, 13 images, 0 anims — no real clip yet, viewer shows the named-gap state. Favorite."
     },
     {
       "name": "Astra",
@@ -466,8 +461,7 @@
       "source": "local",
       "license": "Licence not recorded in repo records — see source record; do not assume a licence",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (29,632,116 B). 21 meshes, 1 image, 4 anims."
+      "notes": "Served build (7,319,652 B, 2026-11-09): texture-reduced Pages-fit export of the 29,632,116 B phone file (textures to 1024px WebP + meshopt; geometry, rig, all 4 anims and all 1,449 morph targets preserved). 21 meshes, 0 images (untextured model), 4 anims."
     },
     {
       "name": "Rahkasa",
@@ -477,8 +471,7 @@
       "source": "local",
       "license": "Licence not recorded in repo records — see source record; do not assume a licence",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (51,012,464 B). 2 meshes, 7 images, 0 anims."
+      "notes": "Served build (3,371,816 B, 2026-11-09): texture-reduced Pages-fit export of the 51,012,464 B phone file (textures to 1024px WebP + meshopt; geometry, rig and all 294 morph targets preserved). 2 meshes, 6 images, 0 anims — no real clip yet, viewer shows the named-gap state."
     },
     {
       "name": "Milking machine v1.03",
@@ -488,8 +481,7 @@
       "source": "local",
       "license": "Licence not recorded in repo records — see source record; do not assume a licence",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (26,242,976 B). 26 meshes, 7 images, 0 anims. A prop, not a character."
+      "notes": "Served build (1,981,628 B, 2026-11-09): texture-reduced Pages-fit export of the 26,242,976 B phone file (textures to 1024px WebP + meshopt; geometry and all 57 morph targets preserved; one duplicate texture deduped, disclosed). 26 meshes, 6 images, 0 anims. A prop, not a character."
     },
     {
       "name": "Conduit",
@@ -499,8 +491,7 @@
       "source": "local",
       "license": "CC BY 4.0 (lacoux3d)",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (44,804,972 B). 10 meshes, 44 images, 0 anims. WORKING version: recovery-job export, textures reduced to max 1024 px, source shape keys not baked; finished 100% version still owed. Favorite."
+      "notes": "Served build (6,180,488 B, 2026-11-09): texture-reduced Pages-fit export of the 44,804,972 B phone file (textures to 1024px WebP + meshopt; geometry and rig preserved). 10 meshes, 44 images, 0 anims — no real clip yet, viewer shows the named-gap state. WORKING version: source shape keys not baked; finished 100% version still owed. Favorite."
     },
     {
       "name": "Melanie Hazelton",
@@ -510,8 +501,7 @@
       "source": "local",
       "license": "CC BY-NC-ND 4.0",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (80,391,596 B). 41 meshes, 64 images, 1 anim. WORKING version: recovery-job export, textures scaled to 512 px, source shape keys not baked; finished 100% version still owed. Favorite."
+      "notes": "Served build (10,640,668 B, 2026-11-09): texture-reduced Pages-fit export of the 80,391,596 B phone file (textures to 1024px WebP + meshopt; geometry, rig and her 1 anim preserved; one unreferenced image pruned, disclosed). 41 meshes, 63 images, 1 anim. WORKING version: source shape keys not baked; finished 100% version still owed. Favorite."
     },
     {
       "name": "Kasumi",
@@ -521,8 +511,7 @@
       "source": "local",
       "license": "CC BY-NC 4.0",
       "profile": null,
-      "deviceOnly": false,
-      "notes": "Phone file landed 2026-11-04 (45,008,308 B). 68 meshes, 110 images, 0 anims. WORKING version: recovery-job export, morphs not baked; finished 100% version still owed. Favorite."
+      "notes": "Served build (9,288,188 B, 2026-11-09): texture-reduced Pages-fit export of the 45,008,308 B phone file (textures to 512px WebP + meshopt; geometry and rig preserved). 68 meshes, 110 images, 0 anims — no real clip yet, viewer shows the named-gap state. WORKING version: morphs not baked; finished 100% version still owed. Favorite."
     },
     {
       "name": "Chun-li Summer",
@@ -532,7 +521,6 @@
       "source": "local",
       "license": "CC BY 4.0 (lacoux3d)",
       "profile": null,
-      "deviceOnly": false,
       "notes": "Phone file landed 2026-11-04 (18,728,556 B). 13 meshes, 26 images, 0 anims. WORKING version: recovery-job export, morphs not baked; finished 100% version still owed. Summer version only, never Thick. Favorite."
     }
   ]

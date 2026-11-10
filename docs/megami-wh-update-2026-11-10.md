@@ -117,3 +117,11 @@ Batch-3 blocker: the 7 "nonstandard" blends (`BLENDER17-01v0502` header,
 `docs/models-ship-intake-2026-11-10.md`) carry the Blender 5.x file-header format (version 502 =
 Blender 5.2) — they were tried only in 4.2/3.6. Blender 5.2.0 LTS is on this box at
 `/workspace/dcc/blender-5.2.0-linux-x64/` (hypothesis, not yet tested on those files).
+
+## Branch preview (Cloudflare Pages, not production)
+
+- Deployed 2026-11-10 ~06:58 CST from commit 8ae036af with `wrangler pages deploy --branch megami-wh-update-20261110` (production `main` was not touched).
+- Alias: https://megami-wh-update-20261110.physics-playground-pwa.pages.dev (immutable: https://c44465f1.physics-playground-pwa.pages.dev)
+- Read back: the served `examples/megami/Megami.glb` sha256 is `bd406970…2d34fd9` (matches the repo), and `sw.js` reports cache v71.
+- Runtime proof against the live preview (`tools/runtime-census/viewer-ui-proof.mjs`, headless Chromium): the header reads "Megami — 30 meshes, 2 clips", the clips are [MegamiIdle, MegamiWalk], there were 0 console errors, and the frames are `preview-megami-idle-a.png` and `preview-megami-walk-b.png`.
+- Desktop check: open the alias, tap "Go to the app (no menu)", go to the Models tab, tap Megami, then set the clip menu to MegamiWalk. On first load, hard-refresh so the v71 service worker takes over.

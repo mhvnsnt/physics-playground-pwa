@@ -1,0 +1,26 @@
+{
+ "label": "Star",
+ "source": "star-plain.glb",
+ "height_m": 1.6105,
+ "raw_height_units": 2.0,
+ "volume_slice_m3": 0.0831,
+ "weight_kg_slice": 81.9,
+ "bust": {
+  "perimeter_m": 1.344
+ },
+ "waist": {
+  "perimeter_m": 0.745
+ },
+ "hip": {
+  "perimeter_m": 1.171
+ },
+ "neck": {
+  "perimeter_m": 0.418
+ },
+ "scale_note": "Unitless quantized (int16 normalized) export: raw geometry extent is exactly 2.0 units with no absolute scale in the geometry; absolute scale taken from the file's own skeleton anchor (HeadTop/Head-derived stature 1.6105 m, measured from this file's skeleton). Volume = closed-surface divergence integral over the raw geometry x scale^3. Circumferences = central body cluster only (the cluster whose slice span contains the body axis, width < 0.75 m) via roster landmark windows (hip = max perimeter in [0.42H,0.55H]; waist = min in [hip,bust]; bust = max in [waist,0.80H]); wide garment/hair shells spanning the full slice width are excluded from girth reads. Remeasure 2026-11-10 (measurement coverage repair lane).",
+ "landmark_fractions": {
+  "hip": 0.46,
+  "waist": 0.59,
+  "bust": 0.73
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "label": "torch",
+ "source": "glbs/torch.glb",
+ "scale_note": "Units treated as metres. Remeasure 2026-11-09: GLB skinning applied (joint matrices x inverse bind matrices), triangle-plane slice intersections, torso = non-arm/non-leg vertex-group tris (roster measure10/measure_vol2 method ported from Blender to pygltflib).",
+ "axis_diagnosis": {
+  "extents_xyz": [
+   1.6757,
+   1.863,
+   0.6798
+  ],
+  "vertical_axis": "Y",
+  "height_trimmed_0.1pct_m": 1.7828824429590604
+ },
+ "mesh_objects_used": [
+  "unnamed"
+ ],
+ "all_mesh": [
+  [
+   "unnamed",
+   26669,
+   true
+  ]
+ ],
+ "mesh_stats": [
+  {
+   "node": "unnamed",
+   "mesh": "unnamed",
+   "verts": 26669,
+   "tris": 37961,
+   "skin": true,
+   "bbox_min": [
+    -0.8384,
+    -1.0499,
+    -0.3799
+   ],
+   "bbox_max": [
+    0.8373,
+    0.8131,
+    0.3
+   ],
+   "extent": [
+    1.6757,
+    1.863,
+    0.6798
+   ]
+  }
+ ],
+ "height_m": 1.8629863834050484,
+ "raw_height_units": 1.8629863834050484,
+ "landmarks_z_raw": {
+  "bust_z": 0.36596038140693654,
+  "waist_z": 0.08651242389617919,
+  "hip_z": -0.07421877048909553,
+  "neck_z": 0.4618564397980425,
+  "ankle_z": -1.003098830937251,
+  "shoulder_z": 0.43208564262164995
+ },
+ "bust": {
+  "perimeter_m": 0.9114022530212249,
+  "area_m2": 0.05538392393023133,
+  "points": 264,
+  "width_m": 0.30539868455878366,
+  "slice_z_m": 0.36596038140693654
+ },
+ "waist": {
+  "perimeter_m": 0.7278020633321238,
+  "area_m2": 0.04089181225715133,
+  "points": 104,
+  "width_m": 0.23363514465499247,
+  "slice_z_m": 0.08756041251520738
+ },
+ "hip": {
+  "perimeter_m": 1.0119621420361489,
+  "area_m2": 0.07507195116616773,
+  "points": 346,
+  "width_m": 0.3328208273788173,
+  "slice_z_m": -0.02517985981669167
+ },
+ "neck": {
+  "perimeter_m": 0.6535498160602102,
+  "area_m2": 0.030731351393293343,
+  "points": 928,
+  "width_m": 0.1812325499136042,
+  "slice_z_m": 0.5218564397980425
+ },
+ "thigh_mid": {
+  "perimeter_m": 1.0300632487775154,
+  "legs": [
+   1.0195659531920187,
+   1.0405605443630122
+  ]
+ },
+ "shoulder_width_m": 0.2830993669348286,
+ "arm_length_m": null,
+ "leg_length_m": null,
+ "inseam_m": 0.9288800604481555,
+ "volume_slice_m3": 0.04666676950326657,
+ "weight_kg_slice": 45.966767960717576,
+ "tri_count_body": 37961,
+ "remeasure_engine": "tools/model-measurements/measure_glb.py (this lane)"
+}

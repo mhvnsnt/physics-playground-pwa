@@ -32,10 +32,8 @@ BREAST_DENSITY = 945.0        # kg/m^3
 G = 9.81
 
 # ROSTER-GAPS.md classification (2026-11-09, on PP main)
-NO_SHEET = ["spooki","essi","poppy","lestya","biofemale","succubus","o-rn",
-            "sha","zen","saku-ra","kinpo","waterfall","awa-pop","nightwolf",
-            "cyborg-x","michiko","star","torch","onyx","theory"]
-BROKEN_RUN = ["daldri","rahkasa","kasumi","wolf-womens"]
+NO_SHEET = ["spooki","poppy","o-rn","waterfall","cyborg-x","michiko","onyx","theory"]
+BROKEN_RUN = ["daldri","rahkasa"]
 PARTIAL_SHEET = ["scarlett","madelyn","yeah-chan","qhala","tobi",
                  "goldenthumbs","kiriko","conduit","ann","studio-female","astra"]
 # sheet-file basenames in docs/model-measurements/results/ per character slug
@@ -49,18 +47,17 @@ SHEET_FILE = {"adri":"adri","megami":"megami","pond":"pond","chatur":"chatur",
               "studio-female":"blender-studio-female",
               "build-a-bod-female":"build-a-bod-female",
               "daldri":"daldri","rahkasa":"rahkasa","kasumi":"kasumi",
-              "wolf-womens":"wolf-women-s"}
+              "wolf-womens":"wolf-women-s","essi":"essi","lestya":"lestya",
+              "biofemale":"biofemale","succubus":"succubus","zen":"zen",
+              "nightwolf":"nightwolf","torch":"torch","sha":"sha",
+              "awa-pop":"awa-pop","saku-ra":"saku-ra","star":"star",
+              "kinpo":"kinpo"}
 # Characters whose sheet weight estimate ROSTER-GAPS records as not usable.
-WEIGHT_UNUSABLE = {"madelyn": "sheet slice-weight 22.7 kg at 167.5 cm — ROSTER-GAPS records it implausible, not used. Root cause visible in the sheet itself: its slice volume (0.0231 m^3) is inconsistent with the roster's recorded bust/hip circumferences for her — the run under-captured her volume",
-                   "scarlett": "sheet slice-weight 123.0 kg derives from the same broken run as her flagged height (raw 240.2 cm, not_measurable) — not used (ROSTER-GAPS)",
-                   "yeah-chan": "sheet scale unnormalised (raw height 4.86 units; slice weight 0.003 kg) — no absolute figure usable until rescaled re-measure (ROSTER-GAPS)",
-                   "daldri": "weight null; raw height 2.93 m outside adult range (ROSTER-GAPS)",
-                   "kasumi": "weight null; raw height 0.31 m, file scale broken (ROSTER-GAPS)"}
-HEIGHT_UNUSABLE = {"scarlett": "raw height 240.2 cm flagged not_measurable (ROSTER-GAPS)",
-                   "yeah-chan": "sheet scale unnormalised (raw height 4.86 units) (ROSTER-GAPS)",
-                   "goldenthumbs": "height under-measured — base mesh has no head; sheet height_m 1.317 m is a partial-body figure, not her stature (ROSTER-GAPS)",
-                   "daldri": "raw height 2.93 m outside adult range (ROSTER-GAPS)",
-                   "kasumi": "raw height 0.31 m, file scale broken (ROSTER-GAPS)"}
+WEIGHT_UNUSABLE = {"madelyn": "remeasure 2026-11-10 confirms the original finding exactly: height 1.675 m reproduces, but the shipped GLB slice volume (0.0223 m^3 -> 22.0 kg) still contradicts the file's own bust/hip girths — the GLB body is a thin shell that under-represents her volume; mass not derivable from this file",
+                                                         "daldri": "weight null; raw height 2.93 m outside adult range (ROSTER-GAPS)"}
+HEIGHT_UNUSABLE = {
+                                      "goldenthumbs": "height under-measured — base mesh has no head; sheet height_m 1.317 m is a partial-body figure, not her stature (ROSTER-GAPS)",
+                   "daldri": "raw height 2.93 m outside adult range (ROSTER-GAPS)"}
 
 def gallagher_fat(bmi):
     """Gallagher bridge for women 20-39 (variation research S7.2 step 4):
@@ -168,7 +165,7 @@ def derive(slug, profile, sheet):
 
 def main():
     out = {"schema": "mass-model-collection/v1",
-           "generated": "2026-11-09",
+           "generated": "2026-11-10",
            "sources_doc": "docs/build-a-bitch/biology-runtime/MASS-MODEL.md",
            "characters": []}
     for pf in sorted(glob.glob(os.path.join(HERE, "profiles_all", "*.json"))):

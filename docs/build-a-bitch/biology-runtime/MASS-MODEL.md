@@ -10,7 +10,7 @@ one `mass-model/v1` record per character, all 46 biology profiles from
 PR #87). Generator: `derive_mass_models.py` in this folder (inputs: the
 profiles, `docs/model-measurements/results/` sheets, and the ROSTER-GAPS
 classification — re-run it to regenerate; never hand-edit the JSON).
-Tests: `tests/mass-model.test.mjs` (427 checks: segment sums, BMI
+Tests: `tests/mass-model.test.mjs` (395 checks: segment sums, BMI
 consistency, fallback exactness, per-field honesty).
 
 ## Honesty classes (every number carries one)
@@ -70,20 +70,26 @@ value being invented.
 
 ## Coverage — the gaps stay visible
 
-- **19 characters** derive mass from a measured sheet (11 clean sheets,
-  8 partial sheets whose usable fields survived).
-- **27 characters** carry the UNMEASURED population fallback for mass:
-  the 20 with no sheet at all (Spooki, Essi, Poppy, Lestya, BioFemale,
-  Succubus, O'rn + all 13 Western Heart fighters), the 4 broken runs
-  (Daldri — raw height 2.93 m; Rahkasa and Wolf Womens — "no body tris";
-  Kasumi — raw height 0.31 m), and 3 partial-sheet characters whose mass
-  field ROSTER-GAPS records as unusable (Madelyn — sheet under-captured
-  her volume; Scarlett — weight from the same broken run as her flagged
-  height; Yeah!-Chan — unnormalised scale). GoldenThumbs' height is
-  likewise the fallback (her sheet mesh has no head). Each record's
-  `notes` name the exact reason. Re-measurement owed per ROSTER-GAPS;
-  when a sheet lands, re-running the generator upgrades the class
-  automatically.
+- **35 characters** derive mass from a measured sheet. The 2026-11-10
+  coverage repair moved 16 characters off the fallback entirely
+  (Kasumi, Wolf Womens, Scarlett, Yeah!-Chan, Essi, Lestya, BioFemale,
+  Succubus + Sha, Zen, Saku Ra, Kinpo, Awa Pop, Nightwolf, Star, Torch
+  from Western Heart) by re-measuring their shipped models — see
+  ROSTER-GAPS for per-character method and flags.
+- **11 characters** still carry the UNMEASURED population fallback for
+  mass: 8 whose shipped geometry is not measurable as a body (Spooki,
+  O'rn — posed exports; Poppy — meshopt decode failure, geometry
+  unreachable; Waterfall — two near-duplicate upper-body shells in one
+  file, no canonical dedup; Cyborg X — unflagged uint16-quantized
+  spread-pose export; Michiko — two exports disagree fundamentally;
+  Onyx — non-manifold transfer mesh; Theory — only a posed Tripo
+  statue fragment exists), the 2 posed broken runs (Daldri — posed
+  extent 2.93 m, head-anchored 2.83 m; Rahkasa — exported lying down),
+  and Madelyn's mass field only (her height 1.675 m IS measured; the
+  GLB body is a thin shell whose slice volume contradicts her own
+  girths — remeasure 2026-11-10 confirmed the original finding).
+  GoldenThumbs' height is likewise the fallback (her sheet mesh has no
+  head). Each record's `notes` name the exact reason.
 
 Known divergences from ROSTER-GAPS' rounded inventory figures: the
 generator reads the raw sheet JSON, so e.g. Tobi's mass is 169.32 kg
@@ -113,5 +119,7 @@ thigh_R)), and `fat` from `body_fat_fraction` instead of a hand-set
 slider default. The CURVE laws (sag 1 + 0.45·fat + 0.15·muscle, couplings,
 GLUTE_STUDY_BAND) are unchanged — this model feeds them measured inputs.
 The STAR glute calibration point (gravity 1.48 at her authored fat) must
-be re-checked when Star's record is consumed: her mass/height here are
-the UNMEASURED fallback until her sheet exists.
+be re-checked against Star's record: her sheet landed in the 2026-11-10
+coverage repair (mass 81.90 kg, height 1.611 m, both measured from her
+WH attire-1 rigged export), so the calibration now runs on measured
+inputs.

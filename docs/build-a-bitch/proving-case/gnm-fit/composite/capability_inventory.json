@@ -1,0 +1,1648 @@
+{
+ "file_bytes": 59095872,
+ "nodes_count": 488,
+ "nodes_json_md5": "ffffe47e7856d0384f5ead6f3e3998b2",
+ "animations": [],
+ "joint_count": 470,
+ "ibm_md5": "a29688ae244bbcc6695d29290c437f15",
+ "skin_json_md5": "20a6fad2dbea4a75a9c7111344ff1910",
+ "face_neck_joints": {
+  "gaze1": {
+   "joint_index": 0,
+   "node": 3,
+   "bind_world_mm": [
+    0.1,
+    1523.8,
+    258.91
+   ]
+  },
+  "gaze": {
+   "joint_index": 1,
+   "node": 2,
+   "bind_world_mm": [
+    0.1,
+    1523.8,
+    258.91
+   ]
+  },
+  "gaze.L": {
+   "joint_index": 2,
+   "node": 0,
+   "bind_world_mm": [
+    22.43,
+    1523.79,
+    259.11
+   ]
+  },
+  "gaze.R": {
+   "joint_index": 3,
+   "node": 1,
+   "bind_world_mm": [
+    -22.23,
+    1523.82,
+    258.72
+   ]
+  },
+  "forearm.bend.L": {
+   "joint_index": 166,
+   "node": 159,
+   "bind_world_mm": [
+    250.02,
+    1209.42,
+    -27.75
+   ]
+  },
+  "forearm.bend.twk.L": {
+   "joint_index": 167,
+   "node": 156,
+   "bind_world_mm": [
+    250.02,
+    1209.42,
+    -27.75
+   ]
+  },
+  "forearm.twist.L": {
+   "joint_index": 168,
+   "node": 158,
+   "bind_world_mm": [
+    316.27,
+    1141.59,
+    18.2
+   ]
+  },
+  "forearm.twist.twk.L": {
+   "joint_index": 169,
+   "node": 157,
+   "bind_world_mm": [
+    316.27,
+    1141.59,
+    18.2
+   ]
+  },
+  "LeftForeArm": {
+   "joint_index": 170,
+   "node": 193,
+   "bind_world_mm": [
+    250.02,
+    1209.42,
+    -27.75
+   ]
+  },
+  "forearm.fk.L": {
+   "joint_index": 209,
+   "node": 200,
+   "bind_world_mm": [
+    250.02,
+    1209.42,
+    -27.75
+   ]
+  },
+  "forearm.ik.L": {
+   "joint_index": 213,
+   "node": 205,
+   "bind_world_mm": [
+    250.02,
+    1209.42,
+    -27.75
+   ]
+  },
+  "forearm.ik.twist.L": {
+   "joint_index": 214,
+   "node": 204,
+   "bind_world_mm": [
+    250.02,
+    1209.42,
+    -27.75
+   ]
+  },
+  "Neck": {
+   "joint_index": 218,
+   "node": 390,
+   "bind_world_mm": [
+    -0.89,
+    1422.23,
+    -18.3
+   ]
+  },
+  "neck-1": {
+   "joint_index": 219,
+   "node": 388,
+   "bind_world_mm": [
+    -0.11,
+    1445.78,
+    -5.12
+   ]
+  },
+  "Head": {
+   "joint_index": 220,
+   "node": 386,
+   "bind_world_mm": [
+    0.05,
+    1480.23,
+    -2.45
+   ]
+  },
+  "ear.L": {
+   "joint_index": 236,
+   "node": 227,
+   "bind_world_mm": [
+    49.85,
+    1509.08,
+    3.28
+   ]
+  },
+  "ear.R": {
+   "joint_index": 237,
+   "node": 228,
+   "bind_world_mm": [
+    -49.9,
+    1508.82,
+    2.91
+   ]
+  },
+  "eye.L": {
+   "joint_index": 238,
+   "node": 229,
+   "bind_world_mm": [
+    22.43,
+    1523.79,
+    50.96
+   ]
+  },
+  "eye.L(drv)": {
+   "joint_index": 239,
+   "node": 230,
+   "bind_world_mm": [
+    22.43,
+    1523.79,
+    50.96
+   ]
+  },
+  "eye.R": {
+   "joint_index": 240,
+   "node": 231,
+   "bind_world_mm": [
+    -22.23,
+    1523.82,
+    50.57
+   ]
+  },
+  "eye.R(drv)": {
+   "joint_index": 241,
+   "node": 232,
+   "bind_world_mm": [
+    -22.23,
+    1523.82,
+    50.57
+   ]
+  },
+  "gaze0": {
+   "joint_index": 242,
+   "node": 233,
+   "bind_world_mm": [
+    0.1,
+    1523.8,
+    258.91
+   ]
+  },
+  "lEye(drv)": {
+   "joint_index": 245,
+   "node": 236,
+   "bind_world_mm": [
+    22.43,
+    1523.79,
+    50.96
+   ]
+  },
+  "lowerJaw": {
+   "joint_index": 246,
+   "node": 285,
+   "bind_world_mm": [
+    0.13,
+    1491.45,
+    10.85
+   ]
+  },
+  "lowerFaceRig": {
+   "joint_index": 247,
+   "node": 270,
+   "bind_world_mm": [
+    0.13,
+    1491.45,
+    10.85
+   ]
+  },
+  "belowJaw": {
+   "joint_index": 248,
+   "node": 237,
+   "bind_world_mm": [
+    0.43,
+    1441.39,
+    41.64
+   ]
+  },
+  "cheekLower.L": {
+   "joint_index": 249,
+   "node": 238,
+   "bind_world_mm": [
+    39.08,
+    1476.24,
+    46.93
+   ]
+  },
+  "cheekLower.R": {
+   "joint_index": 250,
+   "node": 239,
+   "bind_world_mm": [
+    -37.87,
+    1476.51,
+    46.09
+   ]
+  },
+  "chin": {
+   "joint_index": 251,
+   "node": 240,
+   "bind_world_mm": [
+    0.4,
+    1448.36,
+    60.37
+   ]
+  },
+  "Chin(drv)": {
+   "joint_index": 252,
+   "node": 241,
+   "bind_world_mm": [
+    0.4,
+    1448.36,
+    60.37
+   ]
+  },
+  "jawClench.L": {
+   "joint_index": 253,
+   "node": 242,
+   "bind_world_mm": [
+    43.14,
+    1475.72,
+    17.63
+   ]
+  },
+  "jawClench.R": {
+   "joint_index": 254,
+   "node": 243,
+   "bind_world_mm": [
+    -42.36,
+    1475.84,
+    17.62
+   ]
+  },
+  "lCheekLower(drv)": {
+   "joint_index": 255,
+   "node": 244,
+   "bind_world_mm": [
+    39.08,
+    1476.24,
+    46.93
+   ]
+  },
+  "lipBelow": {
+   "joint_index": 256,
+   "node": 245,
+   "bind_world_mm": [
+    0.34,
+    1456.24,
+    67.4
+   ]
+  },
+  "LipBelow(drv)": {
+   "joint_index": 257,
+   "node": 246,
+   "bind_world_mm": [
+    0.34,
+    1456.24,
+    67.4
+   ]
+  },
+  "lipCorner.L": {
+   "joint_index": 258,
+   "node": 247,
+   "bind_world_mm": [
+    21.5,
+    1472.86,
+    61.51
+   ]
+  },
+  "lipCorner.R": {
+   "joint_index": 259,
+   "node": 248,
+   "bind_world_mm": [
+    -21.14,
+    1473.03,
+    61.03
+   ]
+  },
+  "lipLowerInner.L": {
+   "joint_index": 260,
+   "node": 249,
+   "bind_world_mm": [
+    7.38,
+    1465.69,
+    67.94
+   ]
+  },
+  "lipLowerInner.R": {
+   "joint_index": 261,
+   "node": 250,
+   "bind_world_mm": [
+    -6.98,
+    1465.57,
+    67.95
+   ]
+  },
+  "lipLowerMiddle": {
+   "joint_index": 262,
+   "node": 251,
+   "bind_world_mm": [
+    0.29,
+    1463.64,
+    69.68
+   ]
+  },
+  "LipLowerMiddle(drv)": {
+   "joint_index": 263,
+   "node": 252,
+   "bind_world_mm": [
+    0.29,
+    1463.64,
+    69.68
+   ]
+  },
+  "lipLowerOuter.L": {
+   "joint_index": 264,
+   "node": 253,
+   "bind_world_mm": [
+    13.86,
+    1467.59,
+    67.14
+   ]
+  },
+  "lipLowerOuter.R": {
+   "joint_index": 265,
+   "node": 254,
+   "bind_world_mm": [
+    -13.38,
+    1467.59,
+    66.93
+   ]
+  },
+  "lLipCorner(drv)": {
+   "joint_index": 266,
+   "node": 255,
+   "bind_world_mm": [
+    21.5,
+    1472.86,
+    61.51
+   ]
+  },
+  "lLipLowerInner(drv)": {
+   "joint_index": 267,
+   "node": 256,
+   "bind_world_mm": [
+    7.38,
+    1465.69,
+    67.94
+   ]
+  },
+  "lLipLowerOuter(drv)": {
+   "joint_index": 268,
+   "node": 257,
+   "bind_world_mm": [
+    13.86,
+    1467.59,
+    67.14
+   ]
+  },
+  "lNasolabialLower(drv)": {
+   "joint_index": 269,
+   "node": 258,
+   "bind_world_mm": [
+    21.91,
+    1457.7,
+    56.17
+   ]
+  },
+  "lNasolabialMouthCorner(drv)": {
+   "joint_index": 270,
+   "node": 259,
+   "bind_world_mm": [
+    29.36,
+    1474.32,
+    57.73
+   ]
+  },
+  "nasolabialLower.L": {
+   "joint_index": 271,
+   "node": 260,
+   "bind_world_mm": [
+    21.91,
+    1457.7,
+    56.17
+   ]
+  },
+  "nasolabialLower.R": {
+   "joint_index": 272,
+   "node": 261,
+   "bind_world_mm": [
+    -21.09,
+    1458.0,
+    55.6
+   ]
+  },
+  "nasolabialMouthCorner.L": {
+   "joint_index": 273,
+   "node": 262,
+   "bind_world_mm": [
+    29.36,
+    1474.32,
+    57.73
+   ]
+  },
+  "nasolabialMouthCorner.R": {
+   "joint_index": 274,
+   "node": 263,
+   "bind_world_mm": [
+    -28.68,
+    1474.5,
+    56.9
+   ]
+  },
+  "rCheekLower(drv)": {
+   "joint_index": 275,
+   "node": 264,
+   "bind_world_mm": [
+    -37.87,
+    1476.51,
+    46.09
+   ]
+  },
+  "rLipCorner(drv)": {
+   "joint_index": 276,
+   "node": 265,
+   "bind_world_mm": [
+    -21.14,
+    1473.03,
+    61.03
+   ]
+  },
+  "rLipLowerInner(drv)": {
+   "joint_index": 277,
+   "node": 266,
+   "bind_world_mm": [
+    -6.98,
+    1465.57,
+    67.95
+   ]
+  },
+  "rLipLowerOuter(drv)": {
+   "joint_index": 278,
+   "node": 267,
+   "bind_world_mm": [
+    -13.38,
+    1467.59,
+    66.93
+   ]
+  },
+  "rNasolabialLower(drv)": {
+   "joint_index": 279,
+   "node": 268,
+   "bind_world_mm": [
+    -21.09,
+    1458.0,
+    55.6
+   ]
+  },
+  "rNasolabialMouthCorner(drv)": {
+   "joint_index": 280,
+   "node": 269,
+   "bind_world_mm": [
+    -28.68,
+    1474.5,
+    56.9
+   ]
+  },
+  "ik_tongue01": {
+   "joint_index": 282,
+   "node": 271,
+   "bind_world_mm": [
+    0.35,
+    1469.62,
+    42.89
+   ]
+  },
+  "ik_tongue02": {
+   "joint_index": 283,
+   "node": 272,
+   "bind_world_mm": [
+    0.31,
+    1470.03,
+    51.75
+   ]
+  },
+  "ik_tongue03": {
+   "joint_index": 284,
+   "node": 273,
+   "bind_world_mm": [
+    0.3,
+    1469.23,
+    59.61
+   ]
+  },
+  "ik_tongue04": {
+   "joint_index": 285,
+   "node": 274,
+   "bind_world_mm": [
+    0.3,
+    1468.82,
+    66.52
+   ]
+  },
+  "tongue": {
+   "joint_index": 286,
+   "node": 275,
+   "bind_world_mm": [
+    0.35,
+    1463.46,
+    36.2
+   ]
+  },
+  "tongue01": {
+   "joint_index": 287,
+   "node": 282,
+   "bind_world_mm": [
+    0.35,
+    1463.46,
+    36.2
+   ]
+  },
+  "tongue02": {
+   "joint_index": 288,
+   "node": 280,
+   "bind_world_mm": [
+    0.31,
+    1468.46,
+    43.71
+   ]
+  },
+  "tongue03": {
+   "joint_index": 289,
+   "node": 278,
+   "bind_world_mm": [
+    0.3,
+    1469.4,
+    51.95
+   ]
+  },
+  "tongue04": {
+   "joint_index": 290,
+   "node": 276,
+   "bind_world_mm": [
+    0.3,
+    1467.93,
+    59.48
+   ]
+  },
+  "tongue04(drv)": {
+   "joint_index": 291,
+   "node": 277,
+   "bind_world_mm": [
+    0.3,
+    1467.93,
+    59.48
+   ]
+  },
+  "tongue03(drv)": {
+   "joint_index": 292,
+   "node": 279,
+   "bind_world_mm": [
+    0.3,
+    1469.4,
+    51.95
+   ]
+  },
+  "tongue02(drv)": {
+   "joint_index": 293,
+   "node": 281,
+   "bind_world_mm": [
+    0.31,
+    1468.46,
+    43.71
+   ]
+  },
+  "tongue01(drv)": {
+   "joint_index": 294,
+   "node": 283,
+   "bind_world_mm": [
+    0.35,
+    1463.46,
+    36.2
+   ]
+  },
+  "lowerJaw(drv)": {
+   "joint_index": 295,
+   "node": 286,
+   "bind_world_mm": [
+    0.13,
+    1491.45,
+    10.85
+   ]
+  },
+  "rEye(drv)": {
+   "joint_index": 296,
+   "node": 287,
+   "bind_world_mm": [
+    -22.23,
+    1523.82,
+    50.57
+   ]
+  },
+  "upperFaceRig": {
+   "joint_index": 299,
+   "node": 382,
+   "bind_world_mm": [
+    0.05,
+    1480.23,
+    -2.45
+   ]
+  },
+  "browInner.L": {
+   "joint_index": 300,
+   "node": 290,
+   "bind_world_mm": [
+    14.03,
+    1538.79,
+    69.52
+   ]
+  },
+  "browInner.R": {
+   "joint_index": 301,
+   "node": 291,
+   "bind_world_mm": [
+    -13.4,
+    1538.59,
+    68.8
+   ]
+  },
+  "browMid.L": {
+   "joint_index": 302,
+   "node": 292,
+   "bind_world_mm": [
+    27.17,
+    1540.53,
+    66.84
+   ]
+  },
+  "browMid.R": {
+   "joint_index": 303,
+   "node": 293,
+   "bind_world_mm": [
+    -26.62,
+    1540.53,
+    66.47
+   ]
+  },
+  "browOuter.L": {
+   "joint_index": 304,
+   "node": 294,
+   "bind_world_mm": [
+    37.86,
+    1535.45,
+    57.84
+   ]
+  },
+  "browOuter.R": {
+   "joint_index": 305,
+   "node": 295,
+   "bind_world_mm": [
+    -37.54,
+    1535.64,
+    57.83
+   ]
+  },
+  "centerBrow": {
+   "joint_index": 306,
+   "node": 296,
+   "bind_world_mm": [
+    0.13,
+    1538.92,
+    73.34
+   ]
+  },
+  "CenterBrow(drv)": {
+   "joint_index": 307,
+   "node": 297,
+   "bind_world_mm": [
+    0.13,
+    1538.92,
+    73.34
+   ]
+  },
+  "cheekUpper.L": {
+   "joint_index": 308,
+   "node": 298,
+   "bind_world_mm": [
+    37.74,
+    1503.61,
+    55.46
+   ]
+  },
+  "cheekUpper.R": {
+   "joint_index": 309,
+   "node": 299,
+   "bind_world_mm": [
+    -37.38,
+    1503.67,
+    54.97
+   ]
+  },
+  "eyelidInner.L": {
+   "joint_index": 310,
+   "node": 300,
+   "bind_world_mm": [
+    22.26,
+    1523.78,
+    51.18
+   ]
+  },
+  "eyelidInner.R": {
+   "joint_index": 311,
+   "node": 301,
+   "bind_world_mm": [
+    -22.06,
+    1523.79,
+    50.77
+   ]
+  },
+  "eyelidLower.L": {
+   "joint_index": 312,
+   "node": 302,
+   "bind_world_mm": [
+    22.43,
+    1523.64,
+    51.25
+   ]
+  },
+  "eyelidLower.R": {
+   "joint_index": 313,
+   "node": 303,
+   "bind_world_mm": [
+    -22.23,
+    1523.67,
+    50.86
+   ]
+  },
+  "eyelidLowerInner.L": {
+   "joint_index": 314,
+   "node": 304,
+   "bind_world_mm": [
+    22.23,
+    1523.65,
+    51.27
+   ]
+  },
+  "eyelidLowerInner.R": {
+   "joint_index": 315,
+   "node": 305,
+   "bind_world_mm": [
+    -22.03,
+    1523.67,
+    50.87
+   ]
+  },
+  "eyelidLowerOuter.L": {
+   "joint_index": 316,
+   "node": 306,
+   "bind_world_mm": [
+    22.63,
+    1523.64,
+    51.24
+   ]
+  },
+  "eyelidLowerOuter.R": {
+   "joint_index": 317,
+   "node": 307,
+   "bind_world_mm": [
+    -22.43,
+    1523.67,
+    50.85
+   ]
+  },
+  "eyelidOuter.L": {
+   "joint_index": 318,
+   "node": 308,
+   "bind_world_mm": [
+    22.58,
+    1523.77,
+    51.16
+   ]
+  },
+  "eyelidOuter.R": {
+   "joint_index": 319,
+   "node": 309,
+   "bind_world_mm": [
+    -22.38,
+    1523.8,
+    50.77
+   ]
+  },
+  "eyelidUpper.L": {
+   "joint_index": 320,
+   "node": 310,
+   "bind_world_mm": [
+    22.44,
+    1523.91,
+    51.26
+   ]
+  },
+  "eyelidUpper.R": {
+   "joint_index": 321,
+   "node": 311,
+   "bind_world_mm": [
+    -22.24,
+    1523.93,
+    50.87
+   ]
+  },
+  "eyelidUpperInner.L": {
+   "joint_index": 322,
+   "node": 312,
+   "bind_world_mm": [
+    22.24,
+    1523.91,
+    51.28
+   ]
+  },
+  "eyelidUpperInner.R": {
+   "joint_index": 323,
+   "node": 313,
+   "bind_world_mm": [
+    -22.03,
+    1523.92,
+    50.88
+   ]
+  },
+  "eyelidUpperOuter.L": {
+   "joint_index": 324,
+   "node": 314,
+   "bind_world_mm": [
+    22.64,
+    1523.9,
+    51.24
+   ]
+  },
+  "eyelidUpperOuter.R": {
+   "joint_index": 325,
+   "node": 315,
+   "bind_world_mm": [
+    -22.45,
+    1523.93,
+    50.86
+   ]
+  },
+  "lBrowInner(drv)": {
+   "joint_index": 326,
+   "node": 316,
+   "bind_world_mm": [
+    14.03,
+    1538.79,
+    69.52
+   ]
+  },
+  "lBrowMid(drv)": {
+   "joint_index": 327,
+   "node": 317,
+   "bind_world_mm": [
+    27.17,
+    1540.53,
+    66.84
+   ]
+  },
+  "lBrowOuter(drv)": {
+   "joint_index": 328,
+   "node": 318,
+   "bind_world_mm": [
+    37.86,
+    1535.45,
+    57.84
+   ]
+  },
+  "lCheekUpper(drv)": {
+   "joint_index": 329,
+   "node": 319,
+   "bind_world_mm": [
+    37.74,
+    1503.61,
+    55.46
+   ]
+  },
+  "lEyelidInner(drv)": {
+   "joint_index": 330,
+   "node": 320,
+   "bind_world_mm": [
+    22.26,
+    1523.78,
+    51.18
+   ]
+  },
+  "lEyelidLower(drv)": {
+   "joint_index": 331,
+   "node": 321,
+   "bind_world_mm": [
+    22.43,
+    1523.64,
+    51.25
+   ]
+  },
+  "lEyelidLowerInner(drv)": {
+   "joint_index": 332,
+   "node": 322,
+   "bind_world_mm": [
+    22.23,
+    1523.65,
+    51.27
+   ]
+  },
+  "lEyelidLowerOuter(drv)": {
+   "joint_index": 333,
+   "node": 323,
+   "bind_world_mm": [
+    22.63,
+    1523.64,
+    51.24
+   ]
+  },
+  "lEyelidOuter(drv)": {
+   "joint_index": 334,
+   "node": 324,
+   "bind_world_mm": [
+    22.58,
+    1523.77,
+    51.16
+   ]
+  },
+  "lEyelidUpper(drv)": {
+   "joint_index": 335,
+   "node": 325,
+   "bind_world_mm": [
+    22.44,
+    1523.91,
+    51.26
+   ]
+  },
+  "lEyelidUpperInner(drv)": {
+   "joint_index": 336,
+   "node": 326,
+   "bind_world_mm": [
+    22.24,
+    1523.91,
+    51.28
+   ]
+  },
+  "lEyelidUpperOuter(drv)": {
+   "joint_index": 337,
+   "node": 327,
+   "bind_world_mm": [
+    22.64,
+    1523.9,
+    51.24
+   ]
+  },
+  "lipBelowNose.L": {
+   "joint_index": 338,
+   "node": 328,
+   "bind_world_mm": [
+    8.52,
+    1485.92,
+    67.81
+   ]
+  },
+  "lipBelowNose.R": {
+   "joint_index": 339,
+   "node": 329,
+   "bind_world_mm": [
+    -8.64,
+    1485.93,
+    67.22
+   ]
+  },
+  "lipNasolabialCrease.L": {
+   "joint_index": 340,
+   "node": 330,
+   "bind_world_mm": [
+    16.69,
+    1481.54,
+    69.06
+   ]
+  },
+  "lipNasolabialCrease.R": {
+   "joint_index": 341,
+   "node": 331,
+   "bind_world_mm": [
+    -16.61,
+    1481.57,
+    68.3
+   ]
+  },
+  "lipUpperInner.L": {
+   "joint_index": 342,
+   "node": 332,
+   "bind_world_mm": [
+    7.25,
+    1478.24,
+    71.05
+   ]
+  },
+  "lipUpperInner.R": {
+   "joint_index": 343,
+   "node": 333,
+   "bind_world_mm": [
+    -7.35,
+    1478.27,
+    70.81
+   ]
+  },
+  "lipUpperMiddle": {
+   "joint_index": 344,
+   "node": 334,
+   "bind_world_mm": [
+    -0.11,
+    1480.47,
+    73.14
+   ]
+  },
+  "LipUpperMiddle(drv)": {
+   "joint_index": 345,
+   "node": 335,
+   "bind_world_mm": [
+    -0.11,
+    1480.47,
+    73.14
+   ]
+  },
+  "lipUpperOuter.L": {
+   "joint_index": 346,
+   "node": 336,
+   "bind_world_mm": [
+    13.45,
+    1476.05,
+    69.52
+   ]
+  },
+  "lipUpperOuter.R": {
+   "joint_index": 347,
+   "node": 337,
+   "bind_world_mm": [
+    -13.38,
+    1476.27,
+    69.27
+   ]
+  },
+  "lLipBelowNose(drv)": {
+   "joint_index": 348,
+   "node": 338,
+   "bind_world_mm": [
+    8.52,
+    1485.92,
+    67.81
+   ]
+  },
+  "lLipNasolabialCrease(drv)": {
+   "joint_index": 349,
+   "node": 339,
+   "bind_world_mm": [
+    16.69,
+    1481.54,
+    69.06
+   ]
+  },
+  "lLipUpperInner(drv)": {
+   "joint_index": 350,
+   "node": 340,
+   "bind_world_mm": [
+    7.25,
+    1478.24,
+    71.05
+   ]
+  },
+  "lLipUpperOuter(drv)": {
+   "joint_index": 351,
+   "node": 341,
+   "bind_world_mm": [
+    13.45,
+    1476.05,
+    69.52
+   ]
+  },
+  "lNasolabialMiddle(drv)": {
+   "joint_index": 352,
+   "node": 342,
+   "bind_world_mm": [
+    19.92,
+    1493.79,
+    66.34
+   ]
+  },
+  "lNasolabialUpper(drv)": {
+   "joint_index": 353,
+   "node": 343,
+   "bind_world_mm": [
+    11.25,
+    1507.72,
+    68.03
+   ]
+  },
+  "lNostril(drv)": {
+   "joint_index": 354,
+   "node": 344,
+   "bind_world_mm": [
+    8.62,
+    1494.7,
+    75.58
+   ]
+  },
+  "lSquintInner(drv)": {
+   "joint_index": 355,
+   "node": 345,
+   "bind_world_mm": [
+    18.13,
+    1516.22,
+    60.77
+   ]
+  },
+  "lSquintOuter(drv)": {
+   "joint_index": 356,
+   "node": 346,
+   "bind_world_mm": [
+    34.12,
+    1516.72,
+    55.6
+   ]
+  },
+  "midNoseBridge": {
+   "joint_index": 357,
+   "node": 347,
+   "bind_world_mm": [
+    0.64,
+    1523.19,
+    70.49
+   ]
+  },
+  "MidNoseBridge(drv)": {
+   "joint_index": 358,
+   "node": 348,
+   "bind_world_mm": [
+    0.64,
+    1523.19,
+    70.49
+   ]
+  },
+  "nasolabialMiddle.L": {
+   "joint_index": 359,
+   "node": 349,
+   "bind_world_mm": [
+    19.92,
+    1493.79,
+    66.34
+   ]
+  },
+  "nasolabialMiddle.R": {
+   "joint_index": 360,
+   "node": 350,
+   "bind_world_mm": [
+    -19.89,
+    1493.79,
+    65.22
+   ]
+  },
+  "nasolabialUpper.L": {
+   "joint_index": 361,
+   "node": 351,
+   "bind_world_mm": [
+    11.25,
+    1507.72,
+    68.03
+   ]
+  },
+  "nasolabialUpper.R": {
+   "joint_index": 362,
+   "node": 352,
+   "bind_world_mm": [
+    -10.91,
+    1507.72,
+    67.07
+   ]
+  },
+  "nose": {
+   "joint_index": 363,
+   "node": 353,
+   "bind_world_mm": [
+    0.16,
+    1497.5,
+    80.34
+   ]
+  },
+  "Nose(drv)": {
+   "joint_index": 364,
+   "node": 354,
+   "bind_world_mm": [
+    0.16,
+    1497.5,
+    80.34
+   ]
+  },
+  "nostril.L": {
+   "joint_index": 365,
+   "node": 355,
+   "bind_world_mm": [
+    8.62,
+    1494.7,
+    75.58
+   ]
+  },
+  "nostril.R": {
+   "joint_index": 366,
+   "node": 356,
+   "bind_world_mm": [
+    -8.64,
+    1494.72,
+    74.7
+   ]
+  },
+  "rBrowInner(drv)": {
+   "joint_index": 367,
+   "node": 357,
+   "bind_world_mm": [
+    -13.4,
+    1538.59,
+    68.8
+   ]
+  },
+  "rBrowMid(drv)": {
+   "joint_index": 368,
+   "node": 358,
+   "bind_world_mm": [
+    -26.62,
+    1540.53,
+    66.47
+   ]
+  },
+  "rBrowOuter(drv)": {
+   "joint_index": 369,
+   "node": 359,
+   "bind_world_mm": [
+    -37.54,
+    1535.64,
+    57.83
+   ]
+  },
+  "rCheekUpper(drv)": {
+   "joint_index": 370,
+   "node": 360,
+   "bind_world_mm": [
+    -37.38,
+    1503.67,
+    54.97
+   ]
+  },
+  "rEyelidInner(drv)": {
+   "joint_index": 371,
+   "node": 361,
+   "bind_world_mm": [
+    -22.06,
+    1523.79,
+    50.77
+   ]
+  },
+  "rEyelidLower(drv)": {
+   "joint_index": 372,
+   "node": 362,
+   "bind_world_mm": [
+    -22.23,
+    1523.67,
+    50.86
+   ]
+  },
+  "rEyelidLowerInner(drv)": {
+   "joint_index": 373,
+   "node": 363,
+   "bind_world_mm": [
+    -22.03,
+    1523.67,
+    50.87
+   ]
+  },
+  "rEyelidLowerOuter(drv)": {
+   "joint_index": 374,
+   "node": 364,
+   "bind_world_mm": [
+    -22.43,
+    1523.67,
+    50.85
+   ]
+  },
+  "rEyelidOuter(drv)": {
+   "joint_index": 375,
+   "node": 365,
+   "bind_world_mm": [
+    -22.38,
+    1523.8,
+    50.77
+   ]
+  },
+  "rEyelidUpper(drv)": {
+   "joint_index": 376,
+   "node": 366,
+   "bind_world_mm": [
+    -22.24,
+    1523.93,
+    50.87
+   ]
+  },
+  "rEyelidUpperInner(drv)": {
+   "joint_index": 377,
+   "node": 367,
+   "bind_world_mm": [
+    -22.03,
+    1523.92,
+    50.88
+   ]
+  },
+  "rEyelidUpperOuter(drv)": {
+   "joint_index": 378,
+   "node": 368,
+   "bind_world_mm": [
+    -22.45,
+    1523.93,
+    50.86
+   ]
+  },
+  "rLipBelowNose(drv)": {
+   "joint_index": 379,
+   "node": 369,
+   "bind_world_mm": [
+    -8.64,
+    1485.93,
+    67.22
+   ]
+  },
+  "rLipNasolabialCrease(drv)": {
+   "joint_index": 380,
+   "node": 370,
+   "bind_world_mm": [
+    -16.61,
+    1481.57,
+    68.3
+   ]
+  },
+  "rLipUpperInner(drv)": {
+   "joint_index": 381,
+   "node": 371,
+   "bind_world_mm": [
+    -7.35,
+    1478.27,
+    70.81
+   ]
+  },
+  "rLipUpperOuter(drv)": {
+   "joint_index": 382,
+   "node": 372,
+   "bind_world_mm": [
+    -13.38,
+    1476.27,
+    69.27
+   ]
+  },
+  "rNasolabialMiddle(drv)": {
+   "joint_index": 383,
+   "node": 373,
+   "bind_world_mm": [
+    -19.89,
+    1493.79,
+    65.22
+   ]
+  },
+  "rNasolabialUpper(drv)": {
+   "joint_index": 384,
+   "node": 374,
+   "bind_world_mm": [
+    -10.91,
+    1507.72,
+    67.07
+   ]
+  },
+  "rNostril(drv)": {
+   "joint_index": 385,
+   "node": 375,
+   "bind_world_mm": [
+    -8.64,
+    1494.72,
+    74.7
+   ]
+  },
+  "rSquintInner(drv)": {
+   "joint_index": 386,
+   "node": 376,
+   "bind_world_mm": [
+    -15.63,
+    1516.69,
+    58.46
+   ]
+  },
+  "rSquintOuter(drv)": {
+   "joint_index": 387,
+   "node": 377,
+   "bind_world_mm": [
+    -34.21,
+    1516.84,
+    55.7
+   ]
+  },
+  "squintInner.L": {
+   "joint_index": 388,
+   "node": 378,
+   "bind_world_mm": [
+    18.13,
+    1516.22,
+    60.77
+   ]
+  },
+  "squintInner.R": {
+   "joint_index": 389,
+   "node": 379,
+   "bind_world_mm": [
+    -15.63,
+    1516.69,
+    58.46
+   ]
+  },
+  "squintOuter.L": {
+   "joint_index": 390,
+   "node": 380,
+   "bind_world_mm": [
+    34.12,
+    1516.72,
+    55.6
+   ]
+  },
+  "squintOuter.R": {
+   "joint_index": 391,
+   "node": 381,
+   "bind_world_mm": [
+    -34.21,
+    1516.84,
+    55.7
+   ]
+  },
+  "neck-1.twk": {
+   "joint_index": 393,
+   "node": 387,
+   "bind_world_mm": [
+    -0.11,
+    1445.78,
+    -5.12
+   ]
+  },
+  "neck.twk": {
+   "joint_index": 394,
+   "node": 389,
+   "bind_world_mm": [
+    -0.89,
+    1422.23,
+    -18.3
+   ]
+  },
+  "neckhead": {
+   "joint_index": 395,
+   "node": 391,
+   "bind_world_mm": [
+    -0.89,
+    1422.23,
+    -18.3
+   ]
+  },
+  "forearm.bend.R": {
+   "joint_index": 402,
+   "node": 397,
+   "bind_world_mm": [
+    -250.0,
+    1209.34,
+    -27.79
+   ]
+  },
+  "forearm.bend.twk.R": {
+   "joint_index": 403,
+   "node": 394,
+   "bind_world_mm": [
+    -250.0,
+    1209.34,
+    -27.79
+   ]
+  },
+  "forearm.twist.R": {
+   "joint_index": 404,
+   "node": 396,
+   "bind_world_mm": [
+    -316.27,
+    1141.5,
+    18.17
+   ]
+  },
+  "forearm.twist.twk.R": {
+   "joint_index": 405,
+   "node": 395,
+   "bind_world_mm": [
+    -316.27,
+    1141.5,
+    18.17
+   ]
+  },
+  "RightForeArm": {
+   "joint_index": 406,
+   "node": 431,
+   "bind_world_mm": [
+    -250.0,
+    1209.34,
+    -27.79
+   ]
+  },
+  "forearm.fk.R": {
+   "joint_index": 445,
+   "node": 438,
+   "bind_world_mm": [
+    -250.0,
+    1209.34,
+    -27.79
+   ]
+  },
+  "forearm.ik.R": {
+   "joint_index": 449,
+   "node": 443,
+   "bind_world_mm": [
+    -250.0,
+    1209.34,
+    -27.79
+   ]
+  },
+  "forearm.ik.twist.R": {
+   "joint_index": 450,
+   "node": 442,
+   "bind_world_mm": [
+    -250.0,
+    1209.34,
+    -27.79
+   ]
+  }
+ },
+ "face_neck_joint_count": 177,
+ "target_count": 476,
+ "targets_per_prim": {
+  "0": 476,
+  "1": 476,
+  "2": 476,
+  "3": 476,
+  "4": 476,
+  "5": 476,
+  "6": 476,
+  "7": 476,
+  "8": 476,
+  "9": 476,
+  "10": 476,
+  "11": 476,
+  "12": 476,
+  "13": 476,
+  "14": 476,
+  "15": 476
+ },
+ "head_target_max_mm": {
+  "AN_LipsG8FV7_01": 1.57,
+  "AN_LipsG8FV7_02": 2.02,
+  "AN_LipsG8FV7_03": 2.92,
+  "AN_LipsG8FV7_04": 4.38,
+  "AN_LipsG8FV7_05": 4.49,
+  "AN_LipsG8FV7_06": 1.91,
+  "AN_LipsG8FV7_07": 1.8,
+  "AN_LipsG8FV7_08": 2.02,
+  "AN_LipsG8FV7_09": 1.8,
+  "AN_LipsG8FV7_10": 1.24,
+  "Lip Corner InOut": 5.84,
+  "open height 4": 43.04,
+  "Mouth Open Wide": 20.45,
+  "open wide 4": 8.65,
+  "Mouth Assist Open": 27.98,
+  "Width All": 8.43,
+  "ZMouth Open Horizontal": 6.74,
+  "ZMouth Open Vertical": 34.5,
+  "AngelFace": 10.12,
+  "AngelBody": 274.61
+ },
+ "head_targets_active": 20,
+ "head_targets_strong": 20
+}

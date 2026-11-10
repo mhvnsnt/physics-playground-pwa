@@ -49,6 +49,14 @@ const { v3, vadd, vsub, vscale, vdot, vcross, vlen, vnorm, vlerp, qmul, qinv, qa
 const { FatPair } = require('./tissue5.js');
 const fs = require('fs'), path = require('path');
 const T3 = JSON.parse(fs.readFileSync(path.join(__dirname, 'tissue5.json'), 'utf8'));
+// Mass-model wiring (PR #158 consumer note): the breast carrier
+// masses + Cai springs are READ from the character's mass-model
+// record (biology-runtime/mass-models.json) via tissue_mass_model.js
+// — the record is the single source; tissue5.json mirrors its values
+// for the guards + cheek set (asserted equal by
+// tissue5.massmodel.test.js). Throws loudly if the record is absent.
+const MM = require('./tissue_mass_model.js');
+const ADRI_MM = MM.loadMassModelRecord('adri');
 const BREAST_MEAS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'breast_measure.json'), 'utf8'));
 const AX = [1, 0, 0], AY = [0, 1, 0], AZ = [0, 0, 1];
 const clampN = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -200,13 +208,15 @@ function createPose5(G, anim) {
     m: T3.cheek.m_kg_per_side, k: T3.cheek.k_N_m, c: T3.cheek.c_Ns_m,
     gravityScale: T3.cheek.gravityScale, maxOffset: T3.cheek.maxOffset_m,
   }, M, liftLocal('DEF-spine'));
-  const breastParams = (s) => ({
-    m: T3.breast[s].m_kg, k: T3.breast[s].k_N_m, c: T3.breast[s].c_Ns_m,
-    gravityScale: T3.breast.gravityScale, maxOffset: T3.breast.maxOffset_m,
-    contactK: T3.breast.contactK_N_m, contactC: T3.breast.contactC_Ns_m,
-    contactGap: T3.breast.contactGap_m, contactAxisLocal: T3.breast.contactAxisLocal,
-    sagCap_m: T3.breast.sagCap_m,
-  });
+  const breastParams = (s) => {
+    const out = MM.breastPairParams(ADRI_MM, s, {
+      gravityScale: T3.breast.gravityScale, maxOffset_m: T3.breast.maxOffset_m,
+      contactGap_m: T3.breast.contactGap_m, contactAxisLocal: T3.breast.contactAxisLocal,
+      sagCap_m: T3.breast.sagCap_m,
+    });
+    if (out.carriers_absent) throw new Error(`pose5: Adri mass-model record lost its breast ${s} carrier (${out.note})`);
+    return out.params;
+  };
   const breastLocal = {
     L: BREAST_MEAS.L.centroidSpine003Local, R: BREAST_MEAS.R.centroidSpine003Local,
   };

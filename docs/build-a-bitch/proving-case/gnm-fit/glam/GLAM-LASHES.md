@@ -1,4 +1,4 @@
-# GLAM LASHES — two registered swappable sets (pass 2, 2026-11-09)
+# GLAM LASHES — registered swappable sets; FLAME EYELASHES 1 locked (2026-11-10)
 
 > **UPPER CURL + FLUSH — `lashes_glam_v7.glb` (2026-11-10): the
 > current glam set.** Owner verdict on v6: lowers perfect (frozen,
@@ -20,6 +20,25 @@
 > numbers in `lash_placement_v4.json`, builder in
 > `tools/build_lashes_glam_v4seat.py`, instrument in
 > `tools/measure_seat.py`, proof in `proof/proof_lashseat_*.png`.
+
+> **LOCK — "FLAME EYELASHES 1" = `lashes_glam_v7.glb`
+> (OWNER-APPROVED / LOCKED 2026-11-10 ~08:10 CST).** Owner verdict
+> on the v7 build (PR #167), verbatim: *"Way better lock that is
+> as the perfect flame eyelashes 1 for all models can use it swap
+> on and that it'll fit perfectly to their eye."* **Flame
+> Eyelashes 1 is the canonical glam lash part for ALL models** —
+> a registered swappable part (principle 7), fitted per model to
+> that model's OWN eye by the UNIVERSAL FIT PROCEDURE registered
+> in `docs/build-a-bitch/PARTS-REGISTRY.md`. Asset:
+> `lashes_glam_v7.glb`, md5 `dbadbadb1918fb1c0c6c16cd3a839b51`.
+> Audited spec (shipped geometry, `lash_build_report_v7.json`):
+> emergence **45.0°**, back-curve **27.3–28.0°**, wing tip extent
+> **0.615 ew (R) / 0.596 ew (L)**, lowers **byte-identical to
+> v6** (owner-ruled perfect). **v1–v6 (incl. v3seat / v4seat /
+> v5seat) are superseded history — do NOT fit them to any model
+> going forward.** The geometry is authored ONCE (this asset);
+> the fit is re-derived per model from that model's own margin —
+> never a global transform from another head. Eyebrows untouched.
 
 Owner verdict on PR #145 (~17:45 CST 2026-11-09): the v1 lashes are right
 for the **normal default bare face**, but they are *not long and thick and

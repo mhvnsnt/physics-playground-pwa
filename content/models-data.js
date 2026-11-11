@@ -501,7 +501,7 @@ window.MODELS_DATA = [
     "source": "local",
     "license": "CC BY-NC-ND 4.0",
     "profile": null,
-    "notes": "Served build (10,640,668 B, 2026-11-09): texture-reduced Pages-fit export of the 80,391,596 B phone file (textures to 1024px WebP + meshopt; geometry, rig and her 1 anim preserved; one unreferenced image pruned, disclosed). 41 meshes, 63 images, 1 anim. WORKING version: source shape keys not baked; finished 100% version still owed. Favorite."
+    "notes": "Served build (19,897,096 B, rebuilt 2026-11-10): REBUILD with the audit-fixed lossless pipeline — the 2026-11-09 reduction had deleted her in-use Fabric_Emissive texture in prune and destroyed her alpha-cutout maps (pink hair and glasses rendered as black smears); the identity audit caught it by pair render. This build carries all 64 source images including Fabric_Emissive, with lossless texture handling and no prune. Pair-verified against the original: hair, glasses, outfit and her animation clip match the source. Intake source unchanged."
   },
   {
     "name": "Kasumi",
@@ -511,7 +511,7 @@ window.MODELS_DATA = [
     "source": "local",
     "license": "CC BY-NC 4.0",
     "profile": null,
-    "notes": "Served build (9,288,188 B, 2026-11-09): texture-reduced Pages-fit export of the 45,008,308 B phone file (textures to 512px WebP + meshopt; geometry and rig preserved). 68 meshes, 110 images, 0 anims — no real clip yet, viewer shows the named-gap state. WORKING version: morphs not baked; finished 100% version still owed. Favorite."
+    "notes": "Served build (19,534,936 B, rebuilt 2026-11-10): REBUILD with the audit-fixed lossless pipeline — the 2026-11-09 reduction had shredded her textures (lossy resize + WebP) and the identity audit caught it by pair render. This build reduces the same 45,008,308 B source export with dedup/weld + meshopt and LOSSLESS texture handling (PNG resize, then lossless WebP); no in-use texture is pruned. Pair-verified against the original: textures, geometry, rig and morphs match the source. Intake source unchanged."
   },
   {
     "name": "Chun-li Summer",
@@ -531,7 +531,7 @@ window.MODELS_DATA = [
     "source": "local",
     "license": "CC0 1.0 (BBiyagi via SmutBase)",
     "profile": null,
-    "notes": "Served build (5,032,260 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Vielra, dark elf OC) — Blender 4.2.3 export with morphs preserved (export_apply=False; the apply=True path strips all shape keys), then the standard texture-reduce + meshopt pipeline. 8 meshes, 1 skin, 1,965 morph targets, 0 anims — no real clip yet, viewer shows the named-gap state. Authoring set-dressing (backdrop plane + volumetrics cube) removed at export, disclosed. Textures are external-file links in the source .blend (0 packed), so the export carries geometry/rig/morphs with default material factors — texture relink still owed. Intake source: GitHub release model-intake-20261108."
+    "notes": "Served build (20,993,740 B, 2026-11-10): TEXTURE RELINK LANDED — re-exported in-repo from the batch-3 intake .blend with Blender 5.2.4 from the author's full source package (all 36 externally linked texture files recovered and resolving), morphs preserved (export_apply=False), then the lossless no-prune texture reduction + meshopt pipeline. Replaces the 2026-11-10 untextured build (5,032,260 B) whose textures were external links. 8 meshes, 1 skin, 1,965 morph targets, 0 anims — no real clip yet, viewer shows the named-gap state. Authoring set-dressing (backdrop plane + volumetrics cube) removed at export, disclosed. Intake source: GitHub release model-intake-20261108; texture package recovered from the author's distribution."
   },
   {
     "name": "Mae Okyra",
@@ -552,5 +552,75 @@ window.MODELS_DATA = [
     "license": "CC BY-SA 4.0 (Samzan via SmutBase)",
     "profile": null,
     "notes": "Served build (14,466,516 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Da'ree) — Blender 4.2.3 export with morphs preserved (export_apply=False), then the standard texture-reduce + meshopt pipeline. 53 meshes, 1 skin, 28 images, 108 morph targets, 1 anim (rigAction, 4,201 channels). Only the rigAction of the source's 4 actions is the armature's active action and exported; ChockerAction, GoddessDressAction and SpeedoPose are pose actions on other objects, not exported — disclosed. Intake source: GitHub release model-intake-20261108."
+  },
+  {
+    "name": "Reptilian/Alien woman",
+    "kind": "glb",
+    "base": "examples/reptilianalienwoman/",
+    "file": "ReptilianAlienWoman.glb",
+    "source": "local",
+    "license": "CC BY-SA 4.0 (Trumbonsukk via SmutBase)",
+    "profile": null,
+    "notes": "Served build (3,125,400 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Reptilian/Alien woman) with Blender 5.2.4 (the source is a Blender 5.x file; 4.2.3 cannot open it), morphs preserved (export_apply=False); under the 25 MiB Pages cap, served unreduced. 3 meshes, 1 skin (706-joint Rigify rig), 0 morph targets, 0 anims — no clip in the source, viewer shows the named-gap state. Texture disclosure: 2 of the source's 7 packed textures converted (skin base colour + a rock diffuse); the Lizard Skin material's metallic/roughness/height maps did not survive the exporter's material conversion (factor-only in the GLB), and one unused temp image was placeholdered. ~220 Rigify WGT widget meshes excluded at export (rig UI, not character geometry). Intake source: SmutBase batch-3, re-pulled 2026-11-10, SHA-256 verified against the publisher's listing."
+  },
+  {
+    "name": "Grussy",
+    "kind": "glb",
+    "base": "examples/grussy/",
+    "file": "Grussy.glb",
+    "source": "local",
+    "license": "CC BY 4.0 (justyschultzy via SmutBase)",
+    "profile": null,
+    "notes": "Served build (3,505,608 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Grussy) with Blender 5.2.4, morphs preserved (export_apply=False), then the lossless no-prune texture reduction + meshopt pipeline. 27 meshes, 2 skins (536-bone exo rig + 502-bone body rig), 9 images, 4 morph targets, 1 anim (MouthAction — a static single-channel pose action from the source; the source's Eye/Mouth pose actions are single-frame, no real motion clip exists, disclosed). 195 Rigify control-widget (cs_*) meshes excluded at export. Intake source: SmutBase batch-3, re-pulled 2026-11-10, SHA-256 verified against the publisher's listing."
+  },
+  {
+    "name": "Desert Gobbo",
+    "kind": "glb",
+    "base": "examples/desertgobbo/",
+    "file": "DesertGobbo.glb",
+    "source": "local",
+    "license": "CC BY-NC-SA 4.0 (PalewdasArts via SmutBase)",
+    "profile": null,
+    "notes": "Served build (4,458,544 B, 2026-11-10): converted in-repo from the batch-3 intake package .blend (Desert Gobbo) with Blender 5.2.4, morphs preserved (export_apply=False), then the lossless no-prune texture reduction + meshopt pipeline. 21 meshes, 1 skin (1,061-bone rig; the source's 5-bone camera dolly rig carries no skin and drives the Dolly_360° animation), 2 morph targets, 2 anims (Desert_Gob_Pose — the source's single-frame pose exported as a static clip; Dolly_360° camera move). The source's Desert_Gob_Keying action did not export — disclosed. The author's licence-notice text billboard in the scene was excluded at export (scene dressing, not the character). 7 library textures referenced by the source (HDRI, ambientCG PBRs, one art image) are not in the held package and were placeholdered where used by prop materials. Intake source: SmutBase batch-3, re-pulled 2026-11-10, SHA-256 verified against the publisher's listing."
+  },
+  {
+    "name": "Lizzy",
+    "kind": "glb",
+    "base": "examples/lizzy/",
+    "file": "Lizzy.glb",
+    "source": "local",
+    "license": "CC0 1.0 (TealGerudo via SmutBase)",
+    "profile": null,
+    "notes": "Served build (3,806,016 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Lizzy) with Blender 5.2.4, morphs preserved (export_apply=False), then the lossless no-prune texture reduction + meshopt pipeline. 12 meshes, 1 skin (686-bone rig), 18 images, 63 morph targets, 0 anims — no clip in the source, viewer shows the named-gap state. The exporter's material conversion wired her shader-mask textures as base colour (black skin and hair, blank eyes in the first export); the shipped build's skin, hair, coat, eyes, teeth, gums, tongue and pants materials are rebuilt from Cycles bakes of the author's own evaluated diffuse, taken in-session from the untouched source scene. Eye disclosure: her iris texture is in the file and pixel-verified identical to the bake, but in the source her eyeballs are aimed by Damped Track constraints on target empties; glTF carries no constraints, so in bind pose the backs of the eyeballs show — the eyes read correctly once the eye bones are aimed at runtime. 187 Rigify WGT widget meshes excluded at export. Intake source: SmutBase batch-3, re-pulled 2026-11-10, SHA-256 verified against the publisher's listing."
+  },
+  {
+    "name": "Hara",
+    "kind": "glb",
+    "base": "examples/hara/",
+    "file": "Hara.glb",
+    "source": "local",
+    "license": "CC BY-NC-ND 4.0 (GREENGRASS via SmutBase)",
+    "profile": null,
+    "notes": "Served build (21,631,352 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Hara, Diffeomorphic Genesis 8 Female + Jeweled Oni Mask) with Blender 5.2.4, morphs preserved (export_apply=False), then the lossless no-prune texture reduction + meshopt pipeline. 7 meshes (the source's other 29 meshes are the author's own Hidden collection of MHX gizmos, outside the view layer — verified, not dropped by the converter), 2 skins (402-bone MHX rig + 48-bone mask rig), 24 images, 4,403 morph targets, 0 anims — no clip in the source, viewer shows the named-gap state. A source-visible ground plane mesh is retained as in the source. Intake source: SmutBase batch-3, re-pulled 2026-11-10, SHA-256 verified against the publisher's listing."
+  },
+  {
+    "name": "Matara Kan",
+    "kind": "glb",
+    "base": "examples/matarakan/",
+    "file": "MataraKan.glb",
+    "source": "local",
+    "license": "CC BY-NC-ND 4.0 (Samzan via SmutBase)",
+    "profile": null,
+    "notes": "Served build (18,754,540 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Matara Kan) with Blender 5.2.4, morphs preserved (export_apply=False), then the lossless no-prune texture reduction + meshopt pipeline. 20 meshes, 1 skin (1,131-bone rig; the 88-bone DAZ metarig carries no skin, as in the source), 38 images, 86 morph targets, 0 anims — no clip in the source, viewer shows the named-gap state. UDIM texture sets were extracted from the blend's packed tiles for export (every tile found packed; none placeholdered). Rig widget meshes excluded at export. Intake source: SmutBase batch-3, re-pulled 2026-11-10, SHA-256 verified against the publisher's listing."
+  },
+  {
+    "name": "Juniper Actias",
+    "kind": "glb",
+    "base": "examples/juniperactias/",
+    "file": "JuniperActias.glb",
+    "source": "local",
+    "license": "CC BY-NC-ND 4.0 (Samzan via SmutBase)",
+    "profile": null,
+    "notes": "Served build (23,667,392 B, 2026-11-10): converted in-repo from the batch-3 intake .blend (Juniper Actias) with Blender 5.2.4, morphs preserved (export_apply=False), then the lossless no-prune texture reduction + meshopt pipeline. 40 meshes, 1 skin (1,476-bone rig; the DAZ metarig carries no skin, as in the source), 49 images, 400 morph targets, 0 anims — the source's 9 actions are all single-frame pose/shape actions and none exported as a clip, disclosed; viewer shows the named-gap state. UDIM texture sets were extracted from the blend's packed tiles for export. Rig widget meshes excluded at export. Intake source: SmutBase batch-3, re-pulled 2026-11-10, SHA-256 verified against the publisher's listing."
   }
 ];

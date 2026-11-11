@@ -16,19 +16,25 @@ locally computed sha256) → pull-back spot check → only then clear local, log
 Generic pull-back: `gh release download <tag> --repo <repo> --pattern <asset-name>`
 Draft releases require an authenticated `gh` (owner account) — same as the pilot2 precedent.
 
-## ⚠ LIVE BASE — read before pulling the graft
+## Build of record — v21 (seat-fix landed 2026-11-10, PRs #176/#178)
 
-`megami-angel-graft-v2.glb` is stored on release A **and kept locally** at
-`~/workspace/_face-body-v2-20261110/megami-angel-graft-v2.glb` because the seat-fix lane
-(`_graft-seat-fix-20261110/`) still uses it as its input base. Do not clear the local copy
-until the seat-fix lane lands its corrected build and releases the base; the corrected build
-then becomes the build of record and gets staged the same way.
+`megami-angel-graft-v21.glb` (65,676,016 B, sha256 95d73b8b…, md5 56aa1d9af153880c91626de986573d99)
+supersedes the v2 graft as the build of record. It is stored on release A, full pull-back
+verified, and its local build copy is cleared. The v2 graft GLB (md5 9d71bf3b…) is also stored
+on release A as the history of record — the tattoo audit (PR #175) ran on it — and its local
+copy is cleared now that the seat-fix lane has released the base. The active carryover lane
+(`_v21-carryover-afro-20261110/`, excluded from this sweep) holds its own working copy of v21.
 
 ## Release A — `megami-facebody-20261110` (physics-playground-pwa)
 
 | Asset | Bytes | sha256 | Was (local path) | Local |
 |---|---|---|---|---|
-| megami-angel-graft-v2.glb | 65,925,164 | c05589801f39ae164439916a96b2e1a557c73963c92089af6647cdd1bcfc39fe (md5 9d71bf3b9d6801ea9787021b84f12891) | _face-body-v2-20261110/ | **KEPT** (live base, above) |
+| megami-angel-graft-v21.glb | 65,676,016 | 95d73b8b3624a725538ebd385579ead485b59c1fe1efbbde4adc47fb099f6dc6 (md5 56aa1d9af153880c91626de986573d99) | _graft-seat-fix-20261110/build/ | cleared (pull-back verified) |
+| graft_stage1_v21.npz | 3,594,692 | 29f4d0e621be2d8f139b5bbeae978adf4f94c91651f6652a0da4299d20de8d1e | _graft-seat-fix-20261110/build/graft_stage1.npz | cleared |
+| graft_stage2_v21.npz | 5,101,034 | de19f62f59503d9a425981e122648208e7377d613296dc1ba821d81079f9063d | _graft-seat-fix-20261110/build/graft_stage2.npz | cleared |
+| graft_stage1_s0848_rejected.npz | 3,594,692 | 1089110bd26bd1181082235dc03bcc47144eb559560d5ace34eb89a884d32d36 | _graft-seat-fix-20261110/build/ | cleared |
+| graft-seat-fix-support-20261110.tar.gz | 51,266,481 | 3cb6e6d756e4eee1db9bc93b296a98ebff6fc11c615a31b3698bc898f21ca171 | whole _graft-seat-fix-20261110/ (incl. v21 GLB, second copy) | bundle stored; remainder kept |
+| megami-angel-graft-v2.glb | 65,925,164 | c05589801f39ae164439916a96b2e1a557c73963c92089af6647cdd1bcfc39fe (md5 9d71bf3b9d6801ea9787021b84f12891) | _face-body-v2-20261110/ | cleared (stored; tattoo-audit history of record) |
 | graft_stage1.npz | 3,594,692 | f29f7f649b6ccb33cfe32db32c30cc3830cf5853645d2c3cd3f23176ccfe638c | _face-body-v2-20261110/ | cleared |
 | graft_stage2.npz | 5,101,034 | 45a770cd9ba453ae6889bfcac3e19d528fdad8b4430c940d0403185bf2cf74bd | _face-body-v2-20261110/ | cleared |
 | megami-angel-v3head-full.glb | 140,295,304 | 0d4d2174e737dedcb833f4fbe135117b987b1152f6bc987e670512e2f3483418 | _face-body-afro-20261110/ | cleared |
@@ -84,6 +90,16 @@ Note: local `glb_v3_c3.glb` (58,774,349 B) is **not** the release's `megami-ange
 
 ## Freed this pass
 
-927,347,307 B (≈ 884 MiB) of local binaries cleared after verification; the four workdirs went
-from 1,137 MB to ~274 MB local, the remainder being the live graft base (65.9 MB, kept on
-purpose) plus support-bundle-covered small files.
+1,047,314,631 B (≈ 999 MiB) of local binaries cleared after verification across the five
+workdirs (four original + seat-fix). Workdir sizes after: _face-body-v2 8.6 MB ·
+_face-body-afro 17 MB · _megami-rebuild 69 MB (grew post-snapshot from another lane's writes;
+its snapshot state is bundle-covered) · _gnmglam 173 MB (bundle-covered, kept) ·
+_graft-seat-fix 11 MB. System disk during the sweep: 116 G → 119 G used — other lanes were
+writing concurrently; this line's own contribution was ~1.05 GB freed.
+
+Verification notes: every individual asset above was verified by GitHub's asset `digest`
+(sha256) against the locally computed hash before clearing. Full pull-backs were completed
+for the graft v2 GLB, the v21 GLB, and the gnmglam support bundle (sha256 + listing, 511
+entries) — the first gnmglam pull-back attempt died mid-download and its partial file was
+discarded and re-downloaded, never trusted. The v21 stage npz files differ from v2's
+same-named files; they were uploaded under `_v21` asset names so the v2 record is untouched.

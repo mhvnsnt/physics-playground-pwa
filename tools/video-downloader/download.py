@@ -13,6 +13,20 @@ does NOT use any downloader site's service, does NOT bypass a login,
 a paywall, DRM, or a private-content gate. Only links the user sends,
 public only. Downloaded media files are kept OUT of the repo.
 
+FIXED ROUTE (2026-11-08, Jay's order — only this downloader from now on,
+no GetFVid browser-task workaround, no downloader-site fallback, no
+session export): yt-dlp 2026.10.26 (latest; master has the identical
+facebook.py) + --impersonate chrome (needs curl_cffi in the venv) +
+--no-check-certificates, all four URL forms (share, canonical reel,
+m.watch, www watch). Public reels download first try (2508, 2515, 2516).
+Gated reels fail honestly with "Cannot parse data" on every form —
+Facebook serves no video data for them to a logged-out requester
+(login-shell page, no video markers; Tahoe endpoint errors 1357005);
+that is the reel's own gate, not a parser bug. The Facebook-specific
+entry point with resolve + verify + sidecar JSON + FAILED.md is
+fb_download.py in this same directory; this file's download/info
+commands use the same hardened flags.
+
 Usage:
   python3 download.py info <url>
   python3 download.py download <url> [--out DIR] [--name STEM]
@@ -51,8 +65,19 @@ def yt_dlp(*args):
     return r
 
 
+def yt_dlp_hardened(*args):
+    """Fixed route (2026-11-08): --impersonate chrome (curl_cffi) +
+    --no-check-certificates. Plain retry only if the failure is about
+    impersonation itself (curl_cffi missing)."""
+    r = yt_dlp("--impersonate", "chrome", "--no-check-certificates", *args)
+    if r.returncode != 0 and ("curl_cffi" in r.stderr
+                              or "impersonat" in r.stderr.lower()):
+        r = yt_dlp("--no-check-certificates", *args)
+    return r
+
+
 def cmd_info(url):
-    r = yt_dlp("--no-warnings", "-j", "--skip-download", url)
+    r = yt_dlp_hardened("--no-warnings", "-j", "--skip-download", url)
     if r.returncode != 0:
         print(f"[{TOOL_NAME}] info failed: {r.stderr.strip()[-500:]}", file=sys.stderr)
         return 1
@@ -87,7 +112,7 @@ def cmd_download(url, outdir, stem):
     template = os.path.join(outdir, (stem or "%(title).80s") + ".%(ext)s")
     # HD first: best video + best audio merged to MP4; yt-dlp falls back
     # to the best single MP4 if no separate streams exist.
-    r = yt_dlp("--no-warnings", "-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+    r = yt_dlp_hardened("--no-warnings", "-f", "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
                "--merge-output-format", "mp4", "-o", template, url)
     print(r.stdout[-2000:])
     if r.returncode != 0:

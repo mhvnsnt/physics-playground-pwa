@@ -18,6 +18,34 @@ The public pattern, implemented originally on industry-standard tools:
    (timing scaffold from real ffmpeg scene changes; pose landmarks are
    NOT invented — they stay pending until a pose tracker runs).
 
+Facebook reels go through `fb_download.py` in this same directory — the
+fixed downloader (see below). It resolves the share link, tries all four
+URL forms with hardened yt-dlp, verifies with ffprobe + SHA-256, and
+writes a sidecar JSON on success or a FAILED.md on failure.
+
+## Fixed route — Facebook reels (2026-11-08, Jay's order)
+
+Only this downloader from now on. No GetFVid browser-task workaround,
+no downloader-site fallback, no session export, no cookies from any
+browser.
+
+- Command (run with the mocap venv python — yt-dlp 2026.10.26 +
+  curl_cffi): `python3 fb_download.py download <share link> --out DIR
+  --name STEM` (also `resolve` and `probe`).
+- What was wrong, measured: yt-dlp 2026.10.26 is the latest release and
+  master has the identical facebook.py; gallery-dl says "Unsupported
+  URL" on reels; Facebook serves no video data for gated reels to any
+  logged-out client (login-shell page, no video markers; Tahoe endpoint
+  errors 1357005); --impersonate chrome changes nothing; Playwright
+  cannot run on this box (Chromium cannot tunnel through the egress
+  proxy). Public reels download first try (2508, 2515, 2516).
+- A gated reel fails honestly with FAILED.md (reel ID + exact error +
+  cause). The only ways to get one are a signed-in session (Jay's
+  explicit say) or Jay sending the file.
+- Re-check for a new yt-dlp release whenever a new failure pattern
+  appears (`pip install -U yt-dlp` in the venv); record the version in
+  the sidecar JSON.
+
 ## What it is NOT
 
 - Not a copy of FDown or any site's code.
@@ -30,6 +58,7 @@ The public pattern, implemented originally on industry-standard tools:
 
 - Python 3, yt-dlp 2026.10.26 (module, e.g.
   `~/.local/lib/python3.12/site-packages`, or `yt-dlp` on PATH)
+- curl_cffi (for `--impersonate chrome`; the venv already has 0.17.0)
 - ffmpeg / ffprobe 8.x on PATH
 
 ## Usage
@@ -39,6 +68,10 @@ python3 tools/video-downloader/download.py info <url>
 python3 tools/video-downloader/download.py download <url> --out work --name my-video
 python3 tools/video-downloader/download.py probe work/my-video.mp4
 python3 tools/video-downloader/download.py notes work/my-video.mp4 --out work/my-video.notes.json
+# Facebook reels — the fixed downloader (2026-11-08, only route):
+python3 tools/video-downloader/fb_download.py resolve <share link>
+python3 tools/video-downloader/fb_download.py download <share link> --out work --name my-video
+python3 tools/video-downloader/fb_download.py probe work/my-video.mp4
 ```
 
 ## Honest status (2026-11-03)

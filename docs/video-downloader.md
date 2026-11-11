@@ -86,3 +86,49 @@ no private-video route, no login/paywall/DRM bypass. Honest limits from
 its TEST-LOG.md still stand: multi-site download-level proof and a true
 60 fps end-to-end run await fresh public tests; a 30 fps source is never
 claimed as 60 fps.
+
+## Fixed downloader — Facebook reels (2026-11-08, Jay's order)
+
+Jay: "That means you're doing something wrong, bro, if it keeps being
+the same story... find new ways where it stop being the same story, bro,
+and make that the permanent way." And: "Only use the fixed downloader
+from now on." From that day: no GetFVid browser-task workaround for any
+reel, no downloader-site fallback, no session export.
+
+What was actually wrong (measured 2026-11-08, full record in
+`~/workspace/video-downloader/FB-DOWNLOADER-LOG.md`):
+
+- yt-dlp 2026.10.26 is the latest stable release, and yt-dlp master has
+  the byte-identical facebook.py (diff 0 lines) — no update fixes it.
+- gallery-dl 1.32.19: "Unsupported URL" on reel URLs.
+- Facebook serves NO video data for gated reels to any logged-out
+  client: the reel URL returns a 200 login-shell page with zero video
+  markers (no playable_url, no Tahoe data, no video id anywhere — a full
+  desktop-Chrome UA instead gets HTTP 400 from the edge, same wall);
+  m.watch is the same login shell; the Tahoe POST errors 1357005;
+  video.php redirects to login; oembed 400; mbasic 400; the embed plugin
+  is a JS shell only. --impersonate chrome (curl_cffi 0.17.0) changes
+  nothing — it is not a fingerprint problem. Playwright cannot run on
+  this box: Chromium cannot tunnel through the VM's egress proxy at all
+  (example.com fails the same way).
+- Public reels DO download first try with plain yt-dlp (2508, 2515,
+  2516): m.watch redirects to the owner's /videos/<id>/ page, which
+  carries the Tahoe data yt-dlp needs. The split is per-reel and
+  server-side (gated vs public), not a parser bug.
+
+The permanent route (`tools/video-downloader/fb_download.py`, mirrored
+at `~/workspace/video-mocap/fb_download.py`): resolve the share link to
+the canonical reel (minimal UA — a full Chrome UA 400s on share links),
+try all four URL forms with hardened yt-dlp (latest + --impersonate
+chrome + --no-check-certificates), verify with ffprobe + SHA-256, write
+a sidecar JSON. A gated reel fails honestly with FAILED.md (reel ID +
+exact error + cause + next step). The only ways to get one are a
+signed-in session (Jay's explicit say, asked in plain words) or Jay
+sending the file himself.
+
+Proof on the day: 2513 (reel 2187626708488718), 2517 (2323952078171654),
+2518 (2021556311764844) — all four forms tried on each, all "Cannot
+parse data", FAILED.md written per reel. The repo copy was verified
+from the repo path with a dry-run on public reel 2516 (share
+1F7gG86sXA): extraction OK. Public-reel proof by the same route:
+2508, 2515, 2516 downloaded direct, no browser step.

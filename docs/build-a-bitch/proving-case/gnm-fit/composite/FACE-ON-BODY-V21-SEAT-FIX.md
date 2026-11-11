@@ -257,8 +257,8 @@ passenger of the head's crown oversize: on the oversize head it sat *closer*
 than it sits on the body's own head (more contact verts, lower contact mean);
 after the head was re-proportioned, its seat statistics land in the v5 family
 (15.93 vs 15.75 mm mean; hairline-to-eye-line 38.2 vs 39.1 mm). No refit was
-done or is indicated for the seat; the afro remains the WH lane's, and any
-straight-option refit is a separate lane's call.
+done or is indicated for the seat; any straight-option refit is a separate
+lane's call.
 
 ## 7. Proof — unclothed, and the standing process rule
 
@@ -314,6 +314,17 @@ by own-eyes read before use.
 4. **Eyes** are the flat placeholder pending the in-engine eye pass (V2 §10.3).
 5. **WH MediaPipe gate re-run** remains blocked in this VM (`libEGL.so.1`
    missing), same as V2 — the gate lane with a working GL stack still owes it.
+6. **Hair-over-face is not a defect** (owner ruling 2026-11-10 ~17:13 CST,
+   on the afro v2 proof): a fringe hanging over her eyes is liked, not a flaw
+   — Powerpuff-Girls-style hair-over-face. The v2 proof README's "fringe
+   curtain covers her eyes (worst defect)" label is void and retracted. This
+   lane's hair measurement (§6) is limited to the cap-to-head gap and the
+   hairline offset; no fringe is recommended cut back. Context (not a lane
+   decision): **two afro treatments are in flight** — the WH refit (REFIT-FINAL,
+   b671d07e, reshaped, v3 true-collision fix) and the BAB face-body-afro lane
+   (original source afro, 96ac9898, seated on the grafted body). They must
+   converge on **one afro of record** before either ships; this lane picks
+   neither and assumes neither as settled.
 
 ## 9. Landing note — the GLB
 

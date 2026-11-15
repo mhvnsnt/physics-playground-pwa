@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physique Lab — Menu Patterns (original, not Lyra)</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header id="topbar"><h1>Physique Lab</h1><p class="sub">Private menu patterns — built from scratch. No Lyra art, code, or textures are used here. This page is self-contained: it loads no model file, no Lyra file, and no outside data file.</p>
+<button id="ageBtn" class="small">Adults only: confirm 18+</button><span id="ageState">Not confirmed</span></header>
+<nav id="tabs" aria-label="Main sections">
+<button data-view="menu" class="tab active">Main menu</button>
+<button data-view="models" class="tab">Model menu</button>
+<button data-view="wheel" class="tab">Character wheel</button>
+<button data-view="lab" class="tab">Lab</button>
+<button data-view="town" class="tab">Town</button>
+<button data-view="fight" class="tab">Fight</button>
+<button data-view="settings" class="tab">Settings</button>
+<button data-view="credits" class="tab">Credits</button>
+</nav>
+<main>
+<section id="view-menu" class="view active">
+<h2>Main menu</h2><p class="hint">Pick a mode. Arrow keys move, Enter picks, Escape goes back. On a phone, tap.</p>
+<div class="cards">
+<button class="card" data-go="models"><strong>Model menu</strong><span>Search the roster, pick who you play</span></button>
+<button class="card" data-go="wheel"><strong>Character wheel</strong><span>Spin the wheel, pick who you play</span></button>
+<button class="card" data-go="lab"><strong>Lab</strong><span>Poses, skins, physics tests</span></button>
+<button class="card" data-go="town"><strong>Town</strong><span>Walk around, talk, live a day</span></button>
+<button class="card" data-go="fight"><strong>Fight</strong><span>Attack, block, dodge — one round</span></button>
+<button class="card" data-go="settings"><strong>Settings</strong><span>Video, sound, controls, comfort</span></button>
+</div>
+<h3>Labs register — what is on this page</h3><p class="hint">A lab is a small test room. Each one below is a pattern demo on this page, not a full game file. The same list is in <code>labs-register.json</code> for the parent to reuse.</p>
+<ul id="labsRegister"></ul>
+<p class="note">This menu does the same <em>job</em> as a game main menu. Its words, layout and code are original.</p>
+</section>
+<section id="view-models" class="view">
+<h2>Model menu</h2><p class="hint">Type to filter. Tap a loaded model to pick it. A greyed-out model is not loaded here — it cannot be picked, and the page will not crash.</p>
+<label>Search roster <input id="modelSearch" type="search" placeholder="Type a name, e.g. Adri"></label>
+<div id="modelGrid" class="cards"></div>
+<p id="modelMsg" class="note"></p>
+</section>
+<section id="view-wheel" class="view">
+<h2>Character wheel — ours, not in vanilla Lyra</h2>
+<p class="hint">Drag the wheel, use ◀ ▶ keys, or tap a name in the list. Tap / Enter picks. A greyed-out name means that model is not loaded here — it cannot be picked, and the page will not crash.</p>
+<div id="wheelWrap"><div id="wheel" aria-label="Character wheel" tabindex="0"></div>
+<div id="wheelFocus"><div id="focusName">—</div><div id="focusNote"></div><button id="pickBtn">Pick this character</button></div></div>
+<h3>Roster list (same roster, plain list fallback)</h3><ul id="rosterList"></ul>
+</section>
+<section id="view-lab" class="view">
+<h2>Lab</h2><div id="hud" class="hud"><span id="hud-left">Character: —</span><span id="hud-center">Pose: Idle</span><span id="hud-right">Physics: On</span></div>
+<div id="stage" tabindex="0" aria-label="Model stage: drag to rotate, tap to interact">Drag here to rotate &nbsp;•&nbsp; Tap to interact &nbsp;•&nbsp; Pinch / wheel to zoom (pattern demo — no model file is loaded by this pattern page)</div>
+<div class="controls"><button data-pose="Idle">Idle</button><button data-pose="Walk">Walk</button><button data-pose="Wave">Wave</button><button data-pose="Dance">Dance</button><button data-template="idle">Template: Idle keys</button><button data-template="walk">Template: Walk keys</button><button id="physBtn">Physics: On</button><button id="physReset">Reset physics</button><button id="pauseBtn">Pause</button></div>
+<p id="labMsg" class="note"></p><pre id="templateOut" class="template-out">Pick a template button to see its keys, timing and joint chains here.</pre>
+</section>
+<section id="view-town" class="view">
+<h2>Town — life-sim pattern</h2><p>Clock: <span id="clock">08:00</span> <button id="clockBtn">Pass an hour</button></p>
+<div class="bars"><label>Energy <progress id="needEnergy" max="100" value="80"></progress></label><label>Mood <progress id="needMood" max="100" value="70"></progress></label><label>Hunger <progress id="needHunger" max="100" value="60"></progress></label></div>
+<div class="controls"><button data-need="eat">Eat (+Hunger, −a little Energy)</button><button data-need="rest">Rest (+Energy)</button><button data-need="talk">Talk (+Mood)</button></div>
+<div id="dialogue" class="dialogue">Talk to someone to open a conversation here. Dialogue is written fresh for Physique Lab.</div>
+</section>
+<section id="view-fight" class="view">
+<h2>Fight — pattern, not shooter code</h2><p>Round <span id="round">1</span> • Time <span id="fightTime">60</span>s</p>
+<div class="bars"><label>You <progress id="hpYou" max="100" value="100"></progress></label><label>Opponent <progress id="hpOpp" max="100" value="100"></progress></label></div>
+<div class="controls"><button id="atkBtn">Attack</button><button id="blkBtn">Block</button><button id="dodBtn">Dodge</button><button id="resetFight">Rematch</button></div>
+<p id="fightMsg" class="note"></p>
+</section>
+<section id="view-settings" class="view">
+<h2>Settings</h2><p class="hint">Saved on this device only (browser storage). Nothing is sent anywhere.</p>
+<form id="settingsForm">
+<fieldset><legend>Video</legend><label>Quality <select name="quality"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+<label><input type="checkbox" name="motion" checked> Reduce camera shake</label></fieldset>
+<fieldset><legend>Sound</legend><label>Master volume <input type="range" name="volume" min="0" max="100" value="80"></label>
+<label><input type="checkbox" name="captions"> Show captions</label></fieldset>
+<fieldset><legend>Controls / touch</legend><label><input type="checkbox" name="haptics" checked> Touch vibration on tap</label>
+<label>Touch size <select name="touchsize"><option>Small</option><option selected>Normal</option><option>Large</option></select></label></fieldset>
+<button type="submit">Save settings</button><button type="button" id="resetSettings">Reset to defaults</button>
+</form><p id="settingsMsg" class="note"></p>
+</section>
+<section id="view-credits" class="view">
+<h2>Credits / legal</h2><p>Physique Lab menus on this page are original work, built as patterns.</p>
+<p>Lyra Starter Game content, where used in the Unreal project, is UE-Only Content: licensed for use only with Unreal Engine-based products. It is not copied into this web page.</p>
+<p>Character models, where loaded in the real game, keep their own creator licences, recorded with each model. Model files are private / local only and are never put in a public repo.</p>
+</section>
+</main>
+<div id="dialog" class="dialog hidden" role="dialog" aria-modal="true"><div class="box"><p id="dialogText"></p><button id="dialogYes">Yes</button><button id="dialogNo">Cancel</button></div></div>
+<div id="loading" class="hidden">Loading…</div>
+<script src="app.js"></script></body></html>

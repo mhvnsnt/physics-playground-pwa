@@ -1,0 +1,556 @@
+00:42.806  blend            | Read blend: "/home/hatch/workspace/real-model-demo-v2/_laezel/Lae'zel.blend"
+01:30.908  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            | 
+01:30.916  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            | 
+01:30.916  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            | 
+01:30.916  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            | 
+01:30.916  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            | 
+01:30.917  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.917  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.917  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.917  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.917  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.917  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+                            | 
+01:30.918  depsgraph        | WARNING Detected 29 dependency cycles
+01:33.076  anim.driver      | WARNING Invalid driver on Object 'BG3 Female Rig' - pose.bones["selector_eye_l"].constraints["Goblin"].influence[0]
+01:33.077  anim.driver      | WARNING Invalid driver on Object 'BG3 Female Rig' - pose.bones["selector_eye_r"].constraints["Goblin"].influence[0]
+	BPY_driver_exec: restricted access disallows name 'evalMorphs2', enable auto-execution to support
+
+Error in PyDriver: expression failed: 1.0-(+evalMorphs2(self, 0, "Rot"))
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=0)
+
+	BPY_driver_exec: restricted access disallows name 'evalMorphs2', enable auto-execution to support
+
+Error in PyDriver: expression failed: 0.0+evalMorphs2(self, 1, "Rot")
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=1)
+
+	BPY_driver_exec: restricted access disallows name 'evalMorphs2', enable auto-execution to support
+
+Error in PyDriver: expression failed: 1.0-(+evalMorphs2(self, 0, "Rot"))
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=0)
+
+	BPY_driver_exec: restricted access disallows name 'evalMorphs2', enable auto-execution to support
+
+Error in PyDriver: expression failed: 0.0+evalMorphs2(self, 1, "Rot")
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=1)
+
+MUTED ForearmBend.L IK
+MUTED ForearmBend.R IK
+MUTED Hand.L Copy Rotation
+MUTED Hand.R Copy Rotation
+01:38.784  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/BG3 Female Ass Normal 2.png' not found
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+REPOINT BG3 Female Ass Normal 2.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/BG3 Female Ass Normal 2.png
+01:38.913  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/BG3 Female Ass Normal.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\BG3 Female Ass Normal 2.png" not available. Keeping packed image
+REPOINT BG3 Female Ass Normal.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/BG3 Female Ass Normal.png
+01:38.972  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/BG3 Futa Ass Normal.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\BG3 Female Ass Normal.png" not available. Keeping packed image
+REPOINT BG3 Futa Ass Normal.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/BG3 Futa Ass Normal.png
+01:38.973  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/BG3Bump_1001.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\BG3 Futa Ass Normal.png" not available. Keeping packed image
+01:38.973  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/BG3Bump_1002.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\BG3Bump_1001.jpg" not available. Keeping packed image
+01:38.973  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/BG3Bump_1003.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\BG3Bump_1002.jpg" not available. Keeping packed image
+REPOINT_UDIM BG3Bump_<UDIM>.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/BG3Bump_<UDIM>.jpg
+01:38.974  reports          | ERROR Unable to pack file, source path '/home/hatch/workspace/real-model-demo-v2/_laezel/DAZ Body Textures/CJ8ArmsD_1004.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\BG3Bump_1003.jpg" not available. Keeping packed image
+REPOINT CJ8ArmsD_1004.jpg.001 -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/CJ8ArmsD_1004.jpg
+01:38.998  reports          | ERROR Unable to pack file, source path '/home/hatch/workspace/real-model-demo-v2/_laezel/DAZ Body Textures/CJ8LegsD_1003.jpg' not found
+ERROR: Image "//DAZ Body Textures\CJ8ArmsD_1004.jpg" not available. Keeping packed image
+REPOINT CJ8LegsD_1003.jpg.001 -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/CJ8LegsD_1003.jpg
+01:38.998  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/CJ8TorsoD_1004.jpg' not found
+ERROR: Image "//DAZ Body Textures\CJ8LegsD_1003.jpg" not available. Keeping packed image
+REPOINT CJ8TorsoD_1004.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/CJ8TorsoD_1004.jpg
+01:38.999  reports          | ERROR Unable to pack file, source path '/home/hatch/workspace/real-model-demo-v2/_laezel/DAZ Body Textures/CeridwenArmsB_1004.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\CJ8TorsoD_1004.jpg" not available. Keeping packed image
+REPOINT CeridwenArmsB_1004.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/CeridwenArmsB_1004.jpg
+01:38.999  reports          | ERROR Unable to pack file, source path '/home/hatch/workspace/real-model-demo-v2/_laezel/DAZ Body Textures/CeridwenLegsB_1003.jpg' not found
+ERROR: Image "//DAZ Body Textures\CeridwenArmsB_1004.jpg" not available. Keeping packed image
+REPOINT CeridwenLegsB_1003.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/CeridwenLegsB_1003.jpg
+01:39.000  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Shared Textures/Eyes/EYES_AO_Gith_Region_MSKA.DDS' not found
+ERROR: Image "//DAZ Body Textures\CeridwenLegsB_1003.jpg" not available. Keeping packed image
+REPOINT EYES_AO_Gith_Region_MSKA.DDS -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/EYES_AO_Gith_Region_MSKA.DDS
+01:39.000  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Shared Textures/Eyes/EYES_EyeGlassTearline_NM.DDS' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Shared Textures\Eyes\EYES_AO_Gith_Region_MSKA.DDS" not available. Keeping packed image
+REPOINT EYES_EyeGlassTearline_NM.DDS -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/EYES_EyeGlassTearline_NM.DDS
+01:39.079  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Shared Textures/Eyes/EYES_Gith_Parts_MSKA.DDS' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Shared Textures\Eyes\EYES_EyeGlassTearline_NM.DDS" not available. Keeping packed image
+REPOINT EYES_Gith_Parts_MSKA.DDS -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/EYES_Gith_Parts_MSKA.DDS
+01:39.079  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Shared Textures/Eyes/EYES_Iris_Gith_NM.DDS' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Shared Textures\Eyes\EYES_Gith_Parts_MSKA.DDS" not available. Keeping packed image
+REPOINT EYES_Iris_Gith_NM.DDS -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/EYES_Iris_Gith_NM.DDS
+01:39.079  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Shared Textures/Eyes/EYES_LashShadow_MSKskin2.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Shared Textures\Eyes\EYES_Iris_Gith_NM.DDS" not available. Keeping packed image
+REPOINT EYES_LashShadow_MSKskin2.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/EYES_LashShadow_MSKskin2.png
+01:39.079  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Shared Textures/Eyes/EYES_LashShadow_NM.DDS' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Shared Textures\Eyes\EYES_LashShadow_MSKskin2.png" not available. Keeping packed image
+REPOINT EYES_LashShadow_NM.DDS -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/EYES_LashShadow_NM.DDS
+01:39.080  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Shared Textures/Eyes/EYES_Sclera_NM.DDS' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Shared Textures\Eyes\EYES_LashShadow_NM.DDS" not available. Keeping packed image
+REPOINT EYES_Sclera_NM.DDS -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/EYES_Sclera_NM.DDS
+01:39.080  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/Eye Shadow.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Shared Textures\Eyes\EYES_Sclera_NM.DDS" not available. Keeping packed image
+REPOINT Eye Shadow.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Eye Shadow.jpg
+01:39.080  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/GTY_1001.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\Eye Shadow.jpg" not available. Keeping packed image
+01:39.080  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/GTY_1002.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\GTY_1001.jpg" not available. Keeping packed image
+01:39.080  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/GTY_1003.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\GTY_1002.jpg" not available. Keeping packed image
+REPOINT_UDIM GTY_<UDIM>.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/GTY_<UDIM>.jpg
+01:39.081  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Githyanki/Textures/Lae'zel/GTY_F_NKD_Head_Laezel_CLEA.DDS' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\GTY_1003.jpg" not available. Keeping packed image
+REPOINT GTY_F_NKD_Head_Laezel_CLEA.DDS.001 -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/GTY_F_NKD_Head_Laezel_CLEA.DDS
+01:39.081  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Githyanki/Textures/Lae'zel/GTY_F_NKD_Head_Laezel_HMVY.DDS' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Githyanki\Textures\Lae'zel\GTY_F_NKD_Head_Laezel_CLEA.DDS" not available. Keeping packed image
+REPOINT GTY_F_NKD_Head_Laezel_HMVY.DDS.001 -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/GTY_F_NKD_Head_Laezel_HMVY.DDS
+01:39.081  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Githyanki/Textures/Lae'zel/GTY_F_NKD_Head_Laezel_MSK.DDS' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Githyanki\Textures\Lae'zel\GTY_F_NKD_Head_Laezel_HMVY.DDS" not available. Keeping packed image
+REPOINT GTY_F_NKD_Head_Laezel_MSK.DDS.001 -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/GTY_F_NKD_Head_Laezel_MSK.DDS
+01:39.081  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Githyanki/Textures/Lae'zel/GTY_F_NKD_Head_Laezel_NM.DDS' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Githyanki\Textures\Lae'zel\GTY_F_NKD_Head_Laezel_MSK.DDS" not available. Keeping packed image
+REPOINT GTY_F_NKD_Head_Laezel_NM.DDS -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/GTY_F_NKD_Head_Laezel_NM.DDS
+01:39.106  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/Githyanki/Textures/Lae'zel/PNGs/GTY_F_NKD_Head_Laezel_WM_NM-Green-Invert.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Githyanki\Textures\Lae'zel\GTY_F_NKD_Head_Laezel_NM.DDS" not available. Keeping packed image
+REPOINT GTY_F_NKD_Head_Laezel_WM_NM-Green-Invert.png.001 -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/GTY_F_NKD_Head_Laezel_WM_NM-Green-Invert.png
+01:39.106  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/GoldenPalace_Color.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\Githyanki\Textures\Lae'zel\PNGs\GTY_F_NKD_Head_Laezel_WM_NM-Green-Invert.png" not available. Keeping packed image
+REPOINT GoldenPalace_Color.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/GoldenPalace_Color.jpg
+01:39.107  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/GoldenPalace_Specularity.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\GoldenPalace_Color.jpg" not available. Keeping packed image
+REPOINT GoldenPalace_Specularity.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/GoldenPalace_Specularity.jpg
+01:39.108  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/GoliathTattoo_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\GoldenPalace_Specularity.jpg" not available. Keeping packed image
+01:39.108  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/GoliathTattoo_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\GoliathTattoo_1001.png" not available. Keeping packed image
+01:39.108  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/GoliathTattoo_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\GoliathTattoo_1002.png" not available. Keeping packed image
+REPOINT_UDIM GoliathTattoo_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/GoliathTattoo_<UDIM>.png
+01:39.189  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/M_Headlights_CM2.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\GoliathTattoo_1003.png" not available. Keeping packed image
+REPOINT M_Headlights_CM2.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/M_Headlights_CM2.jpg
+01:39.193  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/M_Headlights_DM5.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\M_Headlights_CM2.jpg" not available. Keeping packed image
+REPOINT M_Headlights_DM5.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/M_Headlights_DM5.jpg
+01:39.197  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/M_Headlights_Fuzz.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\M_Headlights_DM5.jpg" not available. Keeping packed image
+REPOINT M_Headlights_Fuzz.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/M_Headlights_Fuzz.jpg
+01:39.211  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/M_Headlights_TM.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\M_Headlights_Fuzz.jpg" not available. Keeping packed image
+REPOINT M_Headlights_TM.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/M_Headlights_TM.jpg
+01:39.278  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/SkinnyNormal_1001.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\M_Headlights_TM.jpg" not available. Keeping packed image
+01:39.278  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/SkinnyNormal_1002.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\SkinnyNormal_1001.jpg" not available. Keeping packed image
+01:39.278  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/SkinnyNormal_1003.jpg' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\SkinnyNormal_1002.jpg" not available. Keeping packed image
+REPOINT_UDIM SkinnyNormal_<UDIM>.jpg -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/SkinnyNormal_<UDIM>.jpg
+01:39.279  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo1_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\SkinnyNormal_1003.jpg" not available. Keeping packed image
+01:39.279  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo1_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo1_1001.png" not available. Keeping packed image
+01:39.279  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo1_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo1_1002.png" not available. Keeping packed image
+REPOINT_UDIM Tattoo1_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Tattoo1_<UDIM>.png
+01:39.293  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo2_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo1_1003.png" not available. Keeping packed image
+01:39.293  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo2_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo2_1001.png" not available. Keeping packed image
+01:39.293  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo2_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo2_1002.png" not available. Keeping packed image
+REPOINT_UDIM Tattoo2_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Tattoo2_<UDIM>.png
+01:39.302  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo3_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo2_1003.png" not available. Keeping packed image
+01:39.302  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo3_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo3_1001.png" not available. Keeping packed image
+01:39.302  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo3_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo3_1002.png" not available. Keeping packed image
+REPOINT_UDIM Tattoo3_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Tattoo3_<UDIM>.png
+01:39.303  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo4_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo3_1003.png" not available. Keeping packed image
+01:39.303  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo4_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo4_1001.png" not available. Keeping packed image
+01:39.303  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo4_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo4_1002.png" not available. Keeping packed image
+REPOINT_UDIM Tattoo4_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Tattoo4_<UDIM>.png
+01:39.303  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo5_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo4_1003.png" not available. Keeping packed image
+01:39.303  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo5_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo5_1001.png" not available. Keeping packed image
+01:39.303  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo5_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo5_1002.png" not available. Keeping packed image
+REPOINT_UDIM Tattoo5_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Tattoo5_<UDIM>.png
+01:39.304  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo6_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo5_1003.png" not available. Keeping packed image
+01:39.304  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo6_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo6_1001.png" not available. Keeping packed image
+01:39.304  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo6_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo6_1002.png" not available. Keeping packed image
+REPOINT_UDIM Tattoo6_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Tattoo6_<UDIM>.png
+01:39.375  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo7_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo6_1003.png" not available. Keeping packed image
+01:39.375  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo7_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo7_1001.png" not available. Keeping packed image
+01:39.375  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo7_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo7_1002.png" not available. Keeping packed image
+REPOINT_UDIM Tattoo7_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Tattoo7_<UDIM>.png
+01:39.376  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo8_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo7_1003.png" not available. Keeping packed image
+01:39.376  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo8_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo8_1001.png" not available. Keeping packed image
+01:39.376  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo8_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo8_1002.png" not available. Keeping packed image
+REPOINT_UDIM Tattoo8_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Tattoo8_<UDIM>.png
+01:39.376  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo9_1001.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo8_1003.png" not available. Keeping packed image
+01:39.376  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo9_1002.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo9_1001.png" not available. Keeping packed image
+01:39.376  reports          | ERROR Unable to pack file, source path '/c/Users/troys/OneDrive/Documents/Blender/stuff for blender/blender stuff/Baldurs gate models and shit/Baldur's Gate 3 Model Update 3/Baldur's Gate 3 Model Update 3/DAZ Body Textures/UDIM/Tattoos/Tattoo9_1003.png' not found
+ERROR: Image "C:\Users\troys\OneDrive\Documents\Blender\stuff for blender\blender stuff\Baldurs gate models and shit\Baldur's Gate 3 Model Update 3\Baldur's Gate 3 Model Update 3\DAZ Body Textures\UDIM\Tattoos\Tattoo9_1002.png" not available. Keeping packed image
+REPOINT_UDIM Tattoo9_<UDIM>.png -> /home/hatch/workspace/real-model-demo-v2/_laezel/textures/Tattoo9_<UDIM>.png
+REPOINT_SUMMARY used 40 repointed 40 missing 0
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+                            | 
+01:39.769  depsgraph        | WARNING Detected 29 dependency cycles
+INFO Draco is available, use library at /home/hatch/workspace/blender/blender-5.2.0-linux-x64/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/hatch/workspace/blender/blender-5.2.0-linux-x64/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.so
+19:10:37 | INFO: Starting glTF 2.0 export
+19:10:38 | INFO: Extracting primitive: BG3 Eye Moisture Mesh
+19:10:40 | INFO: Primitives created: 1
+19:10:41 | INFO: Extracting primitive: BG3 Female Mesh
+19:10:51 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+19:10:51 | INFO: Splitting UDIM tiles into different primitives/materials

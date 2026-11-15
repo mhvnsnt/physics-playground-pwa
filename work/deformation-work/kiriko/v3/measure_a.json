@@ -1,0 +1,66 @@
+{
+ "version": "a",
+ "centre_z": 0.993,
+ "area": {
+  "z_min": 0.893,
+  "z_max": 1.093,
+  "half_x": 0.17
+ },
+ "surface_point": [
+  -0.0,
+  -0.1309,
+  1.0079
+ ],
+ "surface_vert": 3350,
+ "poker_start": [
+  0.0,
+  -0.4309,
+  1.0079
+ ],
+ "poker_poke": [
+  0.0,
+  -0.0709,
+  1.0079
+ ],
+ "camera_location": [
+  0.65,
+  -0.7809,
+  1.2579
+ ],
+ "camera_target": [
+  0.0,
+  -0.1309,
+  1.0079
+ ],
+ "front_camera_location": [
+  0.0,
+  -1.3309,
+  1.0079
+ ],
+ "poke_pixel_34": [
+  320.0,
+  240.0
+ ],
+ "poke_pixel_front": [
+  320.0,
+  240.0
+ ],
+ "belly_verts": 811,
+ "sim_faces": 1494,
+ "bind": true,
+ "displacement_max_m": 0.1583,
+ "displacement_mean_m": 0.0255,
+ "displacement_near_0.10_m": 0.1048,
+ "displacement_far_0.15_m": 0.0001,
+ "surface_y_rest": -0.1312,
+ "surface_y_poke": -0.0018,
+ "cloth": {
+  "quality": 10,
+  "mass": 0.3,
+  "tension": 5.0,
+  "compression": 5.0,
+  "shear": 2.0,
+  "bending": 0.5,
+  "collision_thickness_outer": 0.005
+ }
+}

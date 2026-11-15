@@ -1,0 +1,12 @@
+belly bone abdomenLower centre [0.0, 0.013, 1.118] verts 1130 faces 1038 sim_tris 2076 bind {'FINISHED'} True
+breast_L bone lBreast centre [0.143, 0.098, 1.323] verts 648 faces 569 sim_tris 1138 bind {'FINISHED'} True
+breast_R bone rBreast centre [-0.143, 0.098, 1.323] verts 648 faces 569 sim_tris 1138 bind {'FINISHED'} True
+pelvis_rear bone pelvis centre [0.0, -0.055, 1.116] verts 2044 faces 1913 sim_tris 3826 bind {'FINISHED'} True
+thigh_L bone lThighBend centre [0.1, 0.016, 1.014] verts 2730 faces 2655 sim_tris 5310 bind {'FINISHED'} True
+thigh_R bone rThighBend centre [-0.1, 0.016, 1.013] verts 2727 faces 2653 sim_tris 5306 bind {'FINISHED'} True
+hook placement: {'bone': 'pelvis', 'bone_head': [0.0001, -0.0055, 1.1158], 'hip_head': [0.0, -0.0043, 1.0984], 'pelvis_rear_centroid': [0.0001, -0.0555, 1.1158], 'prop_root': [0, -0.3, 1.02], 'prop_scale_effective': 0.0084, 'prop_length_m': 0.2, 'note': 'prop root is outside the rear surface, tip toward measured rear-pelvis surface; contact is a proxy sphere/capsule stopped at the surface, never passed through the mesh'}
+poker Poker_Belly start [0.0, 0.588, 1.28] poke [0.0, 0.228, 1.28]
+poker Poker_PelvisRear start [0.0, -0.603, 1.1] poke [0.0, -0.243, 1.1]
+SAVED /home/hatch/workspace/deformation-work/kiriko/kiriko_deform_v3.blend
+displacement belly max 0.0954 mean 0.0432
+displacement pelvis_rear max 0.0635 mean 0.0212

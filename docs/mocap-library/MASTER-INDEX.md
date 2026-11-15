@@ -13,7 +13,7 @@ Totals: 418 entries — 271 tracked, 147 failed (reconciled 2026-11-05 from JSON
 | 5 | PRTY DEPT. —  | hip_jiggle | None | None |  | 3 |
 | 9 | Calypso Hampton —  | unclassified_body | A | 271 | 0.58 | 3 |
 | 10 | Tahilah Carroll Carroll — You take care of business. Let's take care of the body that  | unclassified_body | A | 142 | 0.0 | 3 |
-| 14 | Tatiana Isa — Doliooo | unclassified_body | A | 386 | 0.557 | 3 |
+| 14 | Tatiana Isa — Doliooo | unclassified_body | A | 91 | 0.557 | 3 |
 | 15 | Anna Fernandes —  | unclassified_body | B | 154 | 0.0 | 1 |
 | 18 | The Mafiaa Edge —  | unclassified_body | A | 916 | 1.0 | 1 |
 | 19 | Calypsodreamsss — I doing the customs now I was sick 😭😭😭 let me live | unclassified_body | A | 195 | 0.269 | 1 |

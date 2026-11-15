@@ -1,0 +1,14 @@
+START fix_rear_rot (work4 -> work5)
+MEM startup 278912 kB
+OPEN /home/hatch/workspace/adri-deform-work/adri_deform_work4.blend
+MEM after_open 1380576 kB
+PROP rotation_mode BEFORE QUATERNION
+PROP rotation_mode AFTER XYZ
+VERIFY f84 throat loc [0.0, -0.203, 1.608] localX->world [-0.0, -1.0, 0.0] tip-X [0.0, -0.047, 1.608]
+VERIFY f204 rear loc [-0.019, 0.328, 0.91] localX->world [-0.0, 1.0, 0.0] tip-X [-0.019, 0.172, 0.91]
+ORIENT_VERIFY_OK throat tip-X y -0.047 past surface -0.103; rear tip-X y 0.172 past surface 0.188
+SD_BIND rear is_bound True
+SD_BIND throat is_bound True
+STALE_CACHE_FREED
+MEM after_save 1244968 kB
+FIX_REAR_ROT_DONE /home/hatch/workspace/adri-deform-work/adri_deform_work5.blend

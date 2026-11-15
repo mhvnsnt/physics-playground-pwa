@@ -1,6 +1,0 @@
-{
- "tool": "study.py landmark->BVH (swing+bases rotations, ZXY channels, cm)",
- "frames": 397,
- "fps": 30.0,
- "note": "Rotations are swing-only (no twist) except Hips/Chest which use full bases; root translation is estimated from image landmarks scaled by world torso length. Validate with blender_proof.py / fk_check."
-}

@@ -1,7 +1,0 @@
-{
-  "file": "/home/hatch/workspace/bare-base-work/qhala/qhala_bare.blend",
-  "before": "qhala_body and qhala_head each had two armature modifiers, both on, both on qhala_rig (same duplicate issue the Qhala fix job removed in qhala_FIXED.blend)",
-  "after": "One armature modifier each (body 'Armature', head 'Armature'), duplicate 'Armature.001' removed from both, file saved 2026-11-03T18:20 UTC (118,955,212 bytes, was 118,955,708)",
-  "rest_render_impact": "None at rest — a rest-pose armature modifier deforms nothing, so the 17:56 reframe PNG still represents the variant at rest",
-  "original_untouched": "Only the working copy qhala_bare.blend was edited; the Qhala original was not opened for writing in this job"
-}

@@ -146,6 +146,76 @@
   },
   {
    "author": "Kirill Sannikov",
+   "file": "content/props/painted_wooden_nightstand.glb",
+   "intended_test": "bedroom dressing: bedside rigid, drawer-front contact",
+   "label": "Painted Wooden Nightstand",
+   "license": "CC0 (Poly Haven)",
+   "name": "painted_wooden_nightstand",
+   "physics_class": "rigid",
+   "source_url": "https://polyhaven.org/a/painted_wooden_nightstand"
+  },
+  {
+   "author": "Amin",
+   "file": "content/props/modern_coffee_table_01.glb",
+   "intended_test": "living-room dressing: low rigid tabletop, drink/food placement surface",
+   "label": "Modern Coffee Table 01",
+   "license": "CC0 (Poly Haven)",
+   "name": "modern_coffee_table_01",
+   "physics_class": "rigid",
+   "source_url": "https://polyhaven.org/a/modern_coffee_table_01"
+  },
+  {
+   "author": "James Ray Cock",
+   "file": "content/props/side_table_01.glb",
+   "intended_test": "living-room/bedroom dressing: small rigid side surface, lamp + vase stand",
+   "label": "Side Table 01",
+   "license": "CC0 (Poly Haven)",
+   "name": "side_table_01",
+   "physics_class": "rigid",
+   "source_url": "https://polyhaven.org/a/side_table_01"
+  },
+  {
+   "author": "James Ray Cock",
+   "file": "content/props/ornate_mirror_01.glb",
+   "intended_test": "bedroom/living-room dressing: wall-mounted rigid, 0.49x0.74 m",
+   "label": "Ornate Mirror 01",
+   "license": "CC0 (Poly Haven)",
+   "name": "ornate_mirror_01",
+   "physics_class": "rigid",
+   "source_url": "https://polyhaven.org/a/ornate_mirror_01"
+  },
+  {
+   "author": "Rico Cilliers",
+   "file": "content/props/potted_plant_01.glb",
+   "intended_test": "room dressing: tall rigid plant, 1.34 m — HEAVY: 176,226 tris, 6.4 MB GLB (source geometry as-is)",
+   "label": "Potted Plant 01",
+   "license": "CC0 (Poly Haven)",
+   "name": "potted_plant_01",
+   "physics_class": "rigid",
+   "source_url": "https://polyhaven.org/a/potted_plant_01"
+  },
+  {
+   "author": "Ulan Cabanilla",
+   "file": "content/props/wooden_bookshelf_worn.glb",
+   "intended_test": "living-room/bedroom dressing: tall rigid shelf, 1.37x2.06 m, book/prop stacking",
+   "label": "Wooden Bookshelf (Worn)",
+   "license": "CC0 (Poly Haven)",
+   "name": "wooden_bookshelf_worn",
+   "physics_class": "rigid",
+   "source_url": "https://polyhaven.org/a/wooden_bookshelf_worn"
+  },
+  {
+   "author": "Google LLC (Google Scanned Objects)",
+   "file": "content/props/dishware_plastic_smallPlate_a01.glb",
+   "intended_test": "dining dressing: real scanned small plate, rigid, 0.10 m",
+   "label": "Small Plate (GSO scan)",
+   "license": "CC BY 4.0",
+   "name": "dishware_plastic_smallPlate_a01",
+   "physics_class": "rigid",
+   "source_url": "https://huggingface.co/datasets/g-ronimo/objects"
+  },
+  {
+   "author": "Kirill Sannikov",
    "file": "content/props/Sofa_01.glb",
    "intended_test": "seating collision, soft landing absorption, body-vs-cushion contact",
    "label": "Sofa 01",
@@ -196,6 +266,56 @@
    "name": "bleach_bottle",
    "physics_class": "container",
    "source_url": "https://polyhaven.org/a/bleach_bottle"
+  },
+  {
+   "author": "Google LLC (Google Scanned Objects)",
+   "file": "content/props/dishware_mug_a01.glb",
+   "intended_test": "dining dressing: real scanned mug, container/fluid proxy, 0.11 m",
+   "label": "Mug (GSO scan)",
+   "license": "CC BY 4.0",
+   "name": "dishware_mug_a01",
+   "physics_class": "container",
+   "source_url": "https://huggingface.co/datasets/g-ronimo/objects"
+  },
+  {
+   "author": "Google LLC (Google Scanned Objects)",
+   "file": "content/props/dishware_bowl_a01.glb",
+   "intended_test": "dining dressing: real scanned bowl, container/fluid proxy, 0.16 m",
+   "label": "Bowl (GSO scan)",
+   "license": "CC BY 4.0",
+   "name": "dishware_bowl_a01",
+   "physics_class": "container",
+   "source_url": "https://huggingface.co/datasets/g-ronimo/objects"
+  },
+  {
+   "author": "Google LLC (Google Scanned Objects)",
+   "file": "content/props/dishware_cup_tea_a01.glb",
+   "intended_test": "dining dressing: real scanned tea cup, container/fluid proxy, 0.12 m",
+   "label": "Tea Cup (GSO scan)",
+   "license": "CC BY 4.0",
+   "name": "dishware_cup_tea_a01",
+   "physics_class": "container",
+   "source_url": "https://huggingface.co/datasets/g-ronimo/objects"
+  },
+  {
+   "author": "Google LLC (Google Scanned Objects)",
+   "file": "content/props/dishware_glass_8oz_a01.glb",
+   "intended_test": "dining dressing: real scanned 8oz glass, container/fluid proxy, 0.10 m",
+   "label": "Glass 8oz (GSO scan)",
+   "license": "CC BY 4.0",
+   "name": "dishware_glass_8oz_a01",
+   "physics_class": "container",
+   "source_url": "https://huggingface.co/datasets/g-ronimo/objects"
+  },
+  {
+   "author": "Google LLC (Google Scanned Objects)",
+   "file": "content/props/food_beverage_beerBottle_a01.glb",
+   "intended_test": "dining dressing: real scanned beer bottle, container, 0.22 m",
+   "label": "Beer Bottle (GSO scan)",
+   "license": "CC BY 4.0",
+   "name": "food_beverage_beerBottle_a01",
+   "physics_class": "container",
+   "source_url": "https://huggingface.co/datasets/g-ronimo/objects"
   },
   {
    "author": "James Ray Cock",

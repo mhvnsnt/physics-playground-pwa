@@ -64,6 +64,17 @@ LABELS = {
     "abandoned_games_room_01": "Abandoned Games Room",
     "art_studio": "Art Studio", "ballroom": "Ballroom",
     "autumn_park": "Autumn Park", "alps_field": "Alps Field",
+    # W19 (CEILING) — rooms/props lane, 2026-11-16
+    "painted_wooden_nightstand": "Painted Wooden Nightstand",
+    "modern_coffee_table_01": "Modern Coffee Table 01",
+    "side_table_01": "Side Table 01", "ornate_mirror_01": "Ornate Mirror 01",
+    "potted_plant_01": "Potted Plant 01",
+    "wooden_bookshelf_worn": "Wooden Bookshelf (Worn)",
+    "dishware_mug_a01": "Mug (GSO scan)", "dishware_bowl_a01": "Bowl (GSO scan)",
+    "dishware_cup_tea_a01": "Tea Cup (GSO scan)",
+    "dishware_glass_8oz_a01": "Glass 8oz (GSO scan)",
+    "dishware_plastic_smallPlate_a01": "Small Plate (GSO scan)",
+    "food_beverage_beerBottle_a01": "Beer Bottle (GSO scan)",
 }
 SPARES = {"Rockingchair_01", "brass_vase_01"}
 SCENE_ORDER = ["brown_photostudio_02", "blue_photo_studio", "art_studio",

@@ -221,4 +221,4 @@ Full hashes in `w11-metrics.json` (workdir; same file staged in the PR).
   at the workdir as they landed.
 
 ---
-- PR #___ — branch `w11-lafan1-adri-20261116`. (Filled in on landing.)
+- PR #213 — branch `w11-lafan1-adri-20261116`, merged 2026-11-16T21:40:44Z, merge commit 114b7a7d8ca4c4a59ddc0ec8234b434cd4d84669.

@@ -170,7 +170,7 @@ acceptance numbers). Full numbers are in the file.
 
 ## PR
 
-PR #___ (filled in on landing) → `mhvnsnt/physics-playground-pwa`, merged
+PR #209 → `mhvnsnt/physics-playground-pwa`, merged
 green. Payload (read back from main by sha256, no sampling):
 `docs/build-a-bitch/ceiling/w8w9/xpbd-core.mjs`,
 `xpbd-core.test.mjs`, `xpbd-tongue.mjs`, `xpbd-tongue.test.mjs`,

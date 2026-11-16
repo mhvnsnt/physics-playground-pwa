@@ -19,8 +19,12 @@ shutil.make_archive(zip_path, "zip", os.path.dirname(toolkit_dir),
 bpy.ops.preferences.addon_install(filepath=zip_path + ".zip")
 bpy.ops.preferences.addon_enable(module="corrective_toolkit")
 ok_ops = all(hasattr(bpy.ops.w18, name) for name in
-             ("capture_corrective", "create_driver", "build_corrective_set"))
+             ("capture_corrective", "create_driver", "build_corrective_set",
+              "build_fans", "measure_fans"))
 print("INSTALL_CHECK ops_registered:", ok_ops)
-print("INSTALL_CHECK panel:", hasattr(bpy.types, "W18_PT_corrective_toolkit"))
+print("INSTALL_CHECK panel tool1:",
+      hasattr(bpy.types, "W18_PT_corrective_toolkit"))
+print("INSTALL_CHECK panel tool3:",
+      hasattr(bpy.types, "W18_PT_joints_fans"))
 assert ok_ops, "w18 operators did not register after install+enable"
 print("INSTALL_CHECK PASS")

@@ -1,0 +1,1479 @@
+{
+  "checks": {
+    "source_state": {
+      "pass": true,
+      "shape_keys_before": [],
+      "bones_before": 727,
+      "preserve_volume": false
+    },
+    "tool1_set_built": {
+      "pass": true,
+      "keys_after": [
+        "Basis",
+        "adri_DEF-forearm.L_elbow_45",
+        "adri_DEF-forearm.L_elbow_90",
+        "adri_DEF-shin.L_knee_120",
+        "adri_DEF-shin.L_knee_30",
+        "adri_DEF-shin.L_knee_60",
+        "adri_DEF-shin.L_knee_90"
+      ]
+    },
+    "fan_bones_created": {
+      "pass": true,
+      "joints": [
+        "knee",
+        "elbow",
+        "wrist",
+        "thigh"
+      ],
+      "fan_bones_total": 20
+    },
+    "fan_bones_layout": {
+      "pass": true,
+      "fan_bones_in_FAN_collection": 20,
+      "collections_after": [
+        "FAN"
+      ],
+      "detail": {
+        "adri_fan_DEF-shin.L_000": {
+          "parent_ok": "DEF-thigh.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 0.0,
+          "want_angle_deg": 0.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-shin.L_045": {
+          "parent_ok": "DEF-thigh.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 45.0,
+          "want_angle_deg": 45.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-shin.L_090": {
+          "parent_ok": "DEF-thigh.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 90.0,
+          "want_angle_deg": 90.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-shin.L_135": {
+          "parent_ok": "DEF-thigh.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 135.0,
+          "want_angle_deg": 135.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-shin.L_180": {
+          "parent_ok": "DEF-thigh.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 180.0,
+          "want_angle_deg": 180.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-forearm.L_000": {
+          "parent_ok": "DEF-upper_arm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 0.0,
+          "want_angle_deg": 0.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-forearm.L_045": {
+          "parent_ok": "DEF-upper_arm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 45.0,
+          "want_angle_deg": 45.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-forearm.L_090": {
+          "parent_ok": "DEF-upper_arm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 90.0,
+          "want_angle_deg": 90.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-forearm.L_135": {
+          "parent_ok": "DEF-upper_arm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 135.0,
+          "want_angle_deg": 135.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-forearm.L_180": {
+          "parent_ok": "DEF-upper_arm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 179.98,
+          "want_angle_deg": 180.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-hand.L_000": {
+          "parent_ok": "DEF-forearm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 0.01,
+          "want_angle_deg": 0.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-hand.L_045": {
+          "parent_ok": "DEF-forearm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 45.0,
+          "want_angle_deg": 45.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-hand.L_090": {
+          "parent_ok": "DEF-forearm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 90.0,
+          "want_angle_deg": 90.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-hand.L_135": {
+          "parent_ok": "DEF-forearm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 135.0,
+          "want_angle_deg": 135.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-hand.L_180": {
+          "parent_ok": "DEF-forearm.L.001",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 179.99,
+          "want_angle_deg": 180.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-thigh.L_000": {
+          "parent_ok": "DEF-spine",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 0.0,
+          "want_angle_deg": 0.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-thigh.L_045": {
+          "parent_ok": "DEF-spine",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 45.0,
+          "want_angle_deg": 45.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-thigh.L_090": {
+          "parent_ok": "DEF-spine",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 90.0,
+          "want_angle_deg": 90.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-thigh.L_135": {
+          "parent_ok": "DEF-spine",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 135.0,
+          "want_angle_deg": 135.0,
+          "head_err_mm": 0.0
+        },
+        "adri_fan_DEF-thigh.L_180": {
+          "parent_ok": "DEF-spine",
+          "use_deform": true,
+          "x_dot_hinge": 1.0,
+          "tail_angle_deg": 179.99,
+          "want_angle_deg": 180.0,
+          "head_err_mm": 0.0
+        }
+      }
+    },
+    "fan_drivers": {
+      "pass": true,
+      "detail": {
+        "adri_fan_DEF-shin.L_000": {
+          "expression": "0*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-shin.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-shin.L_045": {
+          "expression": "0.25*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-shin.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-shin.L_090": {
+          "expression": "0.5*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-shin.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-shin.L_135": {
+          "expression": "0.75*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-shin.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-shin.L_180": {
+          "expression": "1*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-shin.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-forearm.L_000": {
+          "expression": "0*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-forearm.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-forearm.L_045": {
+          "expression": "0.25*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-forearm.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-forearm.L_090": {
+          "expression": "0.5*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-forearm.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-forearm.L_135": {
+          "expression": "0.75*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-forearm.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-forearm.L_180": {
+          "expression": "1*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-forearm.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-hand.L_000": {
+          "expression": "0*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-hand.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-hand.L_045": {
+          "expression": "0.25*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-hand.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-hand.L_090": {
+          "expression": "0.5*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-hand.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-hand.L_135": {
+          "expression": "0.75*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-hand.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-hand.L_180": {
+          "expression": "1*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-hand.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-thigh.L_000": {
+          "expression": "0*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-thigh.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-thigh.L_045": {
+          "expression": "0.25*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-thigh.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-thigh.L_090": {
+          "expression": "0.5*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-thigh.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-thigh.L_135": {
+          "expression": "0.75*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-thigh.L",
+          "transform_type": "ROT_X"
+        },
+        "adri_fan_DEF-thigh.L_180": {
+          "expression": "1*bend",
+          "var_type": "TRANSFORMS",
+          "bone_target": "DEF-thigh.L",
+          "transform_type": "ROT_X"
+        }
+      }
+    },
+    "fan_rotation_fractions": {
+      "pass": true,
+      "note": "fan rotation at full bend = fraction x joint angle, exact",
+      "detail": {
+        "adri_fan_DEF-shin.L_000": {
+          "got_deg": 0.0,
+          "want_deg": -0.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-shin.L_045": {
+          "got_deg": -30.0,
+          "want_deg": -30.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-shin.L_090": {
+          "got_deg": -60.0,
+          "want_deg": -60.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-shin.L_135": {
+          "got_deg": -90.0,
+          "want_deg": -90.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-shin.L_180": {
+          "got_deg": -120.0,
+          "want_deg": -120.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-forearm.L_000": {
+          "got_deg": 0.0,
+          "want_deg": -0.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-forearm.L_045": {
+          "got_deg": -22.5,
+          "want_deg": -22.5,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-forearm.L_090": {
+          "got_deg": -45.0,
+          "want_deg": -45.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-forearm.L_135": {
+          "got_deg": -67.5,
+          "want_deg": -67.5,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-forearm.L_180": {
+          "got_deg": -90.0,
+          "want_deg": -90.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-hand.L_000": {
+          "got_deg": 0.0,
+          "want_deg": -0.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-hand.L_045": {
+          "got_deg": -15.0,
+          "want_deg": -15.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-hand.L_090": {
+          "got_deg": -30.0,
+          "want_deg": -30.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-hand.L_135": {
+          "got_deg": -45.0,
+          "want_deg": -45.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-hand.L_180": {
+          "got_deg": -60.0,
+          "want_deg": -60.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-thigh.L_000": {
+          "got_deg": 0.0,
+          "want_deg": 0.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-thigh.L_045": {
+          "got_deg": 22.5,
+          "want_deg": 22.5,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-thigh.L_090": {
+          "got_deg": 45.0,
+          "want_deg": 45.0,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-thigh.L_135": {
+          "got_deg": 67.5,
+          "want_deg": 67.5,
+          "err_deg": 0.0
+        },
+        "adri_fan_DEF-thigh.L_180": {
+          "got_deg": 90.0,
+          "want_deg": 90.0,
+          "err_deg": 0.0
+        }
+      }
+    },
+    "weight_conservation": {
+      "pass": true,
+      "detail": {
+        "knee": {
+          "moved_verts": 349,
+          "max_fan_sum_err": 1e-06,
+          "untouched_verts_checked": 951,
+          "max_untouched_err": 0.0
+        },
+        "elbow": {
+          "moved_verts": 255,
+          "max_fan_sum_err": 1e-06,
+          "untouched_verts_checked": 468,
+          "max_untouched_err": 0.0
+        },
+        "wrist": {
+          "moved_verts": 126,
+          "max_fan_sum_err": 1e-06,
+          "untouched_verts_checked": 527,
+          "max_untouched_err": 0.0
+        },
+        "thigh": {
+          "moved_verts": 534,
+          "max_fan_sum_err": 1e-06,
+          "untouched_verts_checked": 3556,
+          "max_untouched_err": 0.0
+        }
+      }
+    },
+    "volume_test": {
+      "pass": true,
+      "note": "cross-section at full bend, fans-on within 10% of rest and closer to rest than fans-off, per joint (wrist both ways; plane per joint/direction \u2014 apex polygon knee/elbow, apex winsorised ray wrist flexion, parent polygon wrist extension, child ray thigh +120 mm)",
+      "volume": {
+        "knee": {
+          "directions": {
+            "-120": {
+              "plane": "apex",
+              "primary_metric": "slice_polygon",
+              "rest_primary_mm2": 15312.5,
+              "on_primary_mm2": 15146.2,
+              "off_primary_mm2": 12215.3,
+              "on_pct_of_rest": 98.91,
+              "off_pct_of_rest": 79.77,
+              "closer_than_off": true,
+              "rest_ray_mm2": 15224.0,
+              "rest_ray_winsorised_mm2": 15224.0,
+              "rest_poly_mm2": 15312.5,
+              "on_ray_mm2": 15059.1,
+              "off_ray_mm2": 11914.1,
+              "on_ray_winsorised_mm2": 15059.1,
+              "off_ray_winsorised_mm2": 11914.1,
+              "on_capped_rays": [],
+              "off_capped_rays": [],
+              "on_poly_mm2": 15146.2,
+              "off_poly_mm2": 12215.3,
+              "poly_closed_on": true,
+              "pass": true
+            }
+          }
+        },
+        "elbow": {
+          "directions": {
+            "-90": {
+              "plane": "apex",
+              "primary_metric": "slice_polygon",
+              "rest_primary_mm2": 5426.5,
+              "on_primary_mm2": 5677.0,
+              "off_primary_mm2": 4980.8,
+              "on_pct_of_rest": 104.62,
+              "off_pct_of_rest": 91.79,
+              "closer_than_off": true,
+              "rest_ray_mm2": 5399.8,
+              "rest_ray_winsorised_mm2": 5399.8,
+              "rest_poly_mm2": 5426.5,
+              "on_ray_mm2": 5646.1,
+              "off_ray_mm2": 4365.7,
+              "on_ray_winsorised_mm2": 5646.1,
+              "off_ray_winsorised_mm2": 4256.5,
+              "on_capped_rays": [],
+              "off_capped_rays": [
+                9
+              ],
+              "on_poly_mm2": 5677.0,
+              "off_poly_mm2": 4980.8,
+              "poly_closed_on": true,
+              "pass": true
+            }
+          }
+        },
+        "wrist": {
+          "directions": {
+            "-60": {
+              "plane": "apex",
+              "primary_metric": "ray_star_winsorised",
+              "rest_primary_mm2": 2553.7,
+              "on_primary_mm2": 2436.0,
+              "off_primary_mm2": 2300.5,
+              "on_pct_of_rest": 95.39,
+              "off_pct_of_rest": 90.08,
+              "closer_than_off": true,
+              "rest_ray_mm2": 2553.7,
+              "rest_ray_winsorised_mm2": 2553.7,
+              "rest_poly_mm2": 2570.6,
+              "on_ray_mm2": 2436.0,
+              "off_ray_mm2": 2300.5,
+              "on_ray_winsorised_mm2": 2436.0,
+              "off_ray_winsorised_mm2": 2300.5,
+              "on_capped_rays": [],
+              "off_capped_rays": [],
+              "on_poly_mm2": 2453.0,
+              "off_poly_mm2": 2933.4,
+              "poly_closed_on": true,
+              "pass": true
+            },
+            "60": {
+              "plane": "parent",
+              "primary_metric": "slice_polygon",
+              "rest_primary_mm2": 2030.1,
+              "on_primary_mm2": 1998.8,
+              "off_primary_mm2": 1933.9,
+              "on_pct_of_rest": 98.46,
+              "off_pct_of_rest": 95.26,
+              "closer_than_off": true,
+              "rest_ray_mm2": 2020.6,
+              "rest_ray_winsorised_mm2": 2020.6,
+              "rest_poly_mm2": 2030.1,
+              "on_ray_mm2": 1982.4,
+              "off_ray_mm2": 1920.9,
+              "on_ray_winsorised_mm2": 1982.4,
+              "off_ray_winsorised_mm2": 1920.9,
+              "on_capped_rays": [],
+              "off_capped_rays": [],
+              "on_poly_mm2": 1998.8,
+              "off_poly_mm2": 1933.9,
+              "poly_closed_on": true,
+              "pass": true
+            }
+          }
+        },
+        "thigh": {
+          "directions": {
+            "90": {
+              "plane": "child",
+              "primary_metric": "ray_star",
+              "rest_primary_mm2": 66429.0,
+              "on_primary_mm2": 61341.6,
+              "off_primary_mm2": 49941.4,
+              "on_pct_of_rest": 92.34,
+              "off_pct_of_rest": 75.18,
+              "closer_than_off": true,
+              "rest_ray_mm2": 66429.0,
+              "rest_ray_winsorised_mm2": 66429.0,
+              "rest_poly_mm2": 66820.4,
+              "on_ray_mm2": 61341.6,
+              "off_ray_mm2": 49941.4,
+              "on_ray_winsorised_mm2": 61341.6,
+              "off_ray_winsorised_mm2": 47939.6,
+              "on_capped_rays": [],
+              "off_capped_rays": [
+                22
+              ],
+              "on_poly_mm2": 65005.9,
+              "off_poly_mm2": 141449.8,
+              "poly_closed_on": true,
+              "pass": true
+            }
+          }
+        }
+      }
+    },
+    "no_clobber": {
+      "pass": true,
+      "bone_delta": [
+        "adri_fan_DEF-forearm.L_000",
+        "adri_fan_DEF-forearm.L_045",
+        "adri_fan_DEF-forearm.L_090",
+        "adri_fan_DEF-forearm.L_135",
+        "adri_fan_DEF-forearm.L_180",
+        "adri_fan_DEF-hand.L_000",
+        "adri_fan_DEF-hand.L_045",
+        "adri_fan_DEF-hand.L_090",
+        "adri_fan_DEF-hand.L_135",
+        "adri_fan_DEF-hand.L_180",
+        "adri_fan_DEF-shin.L_000",
+        "adri_fan_DEF-shin.L_045",
+        "adri_fan_DEF-shin.L_090",
+        "adri_fan_DEF-shin.L_135",
+        "adri_fan_DEF-shin.L_180",
+        "adri_fan_DEF-thigh.L_000",
+        "adri_fan_DEF-thigh.L_045",
+        "adri_fan_DEF-thigh.L_090",
+        "adri_fan_DEF-thigh.L_135",
+        "adri_fan_DEF-thigh.L_180"
+      ],
+      "shape_keys_same": true,
+      "shape_key_drivers_same": true,
+      "armature_driver_delta_count": 20,
+      "objects_after": [
+        "Adri Mesh",
+        "Adri Rig"
+      ],
+      "modifiers_same": true,
+      "max_pose_deviation_from_prebuild": 0.0,
+      "worst_bone": null,
+      "collections_before": [],
+      "collections_after": [
+        "FAN"
+      ],
+      "note": "GNM face + hook-fix v3 corr are not in the workhorse GLB (0 shape keys before Tool 1); Tool 1's 6 keys + drivers survive Tool 3 untouched."
+    },
+    "glb_export_fans_and_morphs": {
+      "pass": true,
+      "fan_joints_missing": [],
+      "fan_joints_present": 20,
+      "morph_target_names": [
+        "adri_DEF-forearm.L_elbow_45",
+        "adri_DEF-forearm.L_elbow_90",
+        "adri_DEF-shin.L_knee_120",
+        "adri_DEF-shin.L_knee_30",
+        "adri_DEF-shin.L_knee_60",
+        "adri_DEF-shin.L_knee_90"
+      ],
+      "expected_morphs": [
+        "adri_DEF-forearm.L_elbow_45",
+        "adri_DEF-forearm.L_elbow_90",
+        "adri_DEF-shin.L_knee_120",
+        "adri_DEF-shin.L_knee_30",
+        "adri_DEF-shin.L_knee_60",
+        "adri_DEF-shin.L_knee_90"
+      ],
+      "node_count": 749,
+      "primitives": 18
+    },
+    "measure_glb_crosscheck": {
+      "pass": true,
+      "morph_targets_total": 108,
+      "primitives": 18,
+      "per_primitive": 6,
+      "verts": 22853,
+      "joints": 747,
+      "note": "727 base joints + 20 fan joints; 6 morph targets x prims"
+    }
+  },
+  "tool": "joints_fans",
+  "spec": "W18 Spec C Tool 3",
+  "addon_load": "sys.path import + register() (no install side effect)",
+  "blender_version": "5.2.3",
+  "source_glb": {
+    "path": "/home/hatch/workspace/_three-bodies-20261109/glb/Adri.glb",
+    "size": 14509328,
+    "sha256": "fda4424e70f68110b1f9bc1fac6ad7e80f888d7cee5ef67a71c4d70b63bbbf2a"
+  },
+  "mesh": {
+    "name": "Adri Mesh",
+    "verts": 22852
+  },
+  "armature": {
+    "name": "Adri Rig",
+    "bones": 727
+  },
+  "junk_removed_by_harness": [
+    "Icosphere",
+    "Lights and Camera",
+    "Plane "
+  ],
+  "involved_groups": [
+    "DEF-forearm.L",
+    "DEF-forearm.L.001",
+    "DEF-hand.L",
+    "DEF-shin.L",
+    "DEF-spine",
+    "DEF-thigh.L",
+    "DEF-thigh.L.001",
+    "DEF-upper_arm.L.001"
+  ],
+  "manifest": {
+    "path": "/home/hatch/workspace/_ceiling-100-20261116/build/w18c-tool3/adri-fans.json",
+    "entries": 4
+  },
+  "volume": {
+    "knee": {
+      "directions": {
+        "-120": {
+          "plane": "apex",
+          "primary_metric": "slice_polygon",
+          "rest_primary_mm2": 15312.5,
+          "on_primary_mm2": 15146.2,
+          "off_primary_mm2": 12215.3,
+          "on_pct_of_rest": 98.91,
+          "off_pct_of_rest": 79.77,
+          "closer_than_off": true,
+          "rest_ray_mm2": 15224.0,
+          "rest_ray_winsorised_mm2": 15224.0,
+          "rest_poly_mm2": 15312.5,
+          "on_ray_mm2": 15059.1,
+          "off_ray_mm2": 11914.1,
+          "on_ray_winsorised_mm2": 15059.1,
+          "off_ray_winsorised_mm2": 11914.1,
+          "on_capped_rays": [],
+          "off_capped_rays": [],
+          "on_poly_mm2": 15146.2,
+          "off_poly_mm2": 12215.3,
+          "poly_closed_on": true,
+          "pass": true
+        }
+      }
+    },
+    "elbow": {
+      "directions": {
+        "-90": {
+          "plane": "apex",
+          "primary_metric": "slice_polygon",
+          "rest_primary_mm2": 5426.5,
+          "on_primary_mm2": 5677.0,
+          "off_primary_mm2": 4980.8,
+          "on_pct_of_rest": 104.62,
+          "off_pct_of_rest": 91.79,
+          "closer_than_off": true,
+          "rest_ray_mm2": 5399.8,
+          "rest_ray_winsorised_mm2": 5399.8,
+          "rest_poly_mm2": 5426.5,
+          "on_ray_mm2": 5646.1,
+          "off_ray_mm2": 4365.7,
+          "on_ray_winsorised_mm2": 5646.1,
+          "off_ray_winsorised_mm2": 4256.5,
+          "on_capped_rays": [],
+          "off_capped_rays": [
+            9
+          ],
+          "on_poly_mm2": 5677.0,
+          "off_poly_mm2": 4980.8,
+          "poly_closed_on": true,
+          "pass": true
+        }
+      }
+    },
+    "wrist": {
+      "directions": {
+        "-60": {
+          "plane": "apex",
+          "primary_metric": "ray_star_winsorised",
+          "rest_primary_mm2": 2553.7,
+          "on_primary_mm2": 2436.0,
+          "off_primary_mm2": 2300.5,
+          "on_pct_of_rest": 95.39,
+          "off_pct_of_rest": 90.08,
+          "closer_than_off": true,
+          "rest_ray_mm2": 2553.7,
+          "rest_ray_winsorised_mm2": 2553.7,
+          "rest_poly_mm2": 2570.6,
+          "on_ray_mm2": 2436.0,
+          "off_ray_mm2": 2300.5,
+          "on_ray_winsorised_mm2": 2436.0,
+          "off_ray_winsorised_mm2": 2300.5,
+          "on_capped_rays": [],
+          "off_capped_rays": [],
+          "on_poly_mm2": 2453.0,
+          "off_poly_mm2": 2933.4,
+          "poly_closed_on": true,
+          "pass": true
+        },
+        "60": {
+          "plane": "parent",
+          "primary_metric": "slice_polygon",
+          "rest_primary_mm2": 2030.1,
+          "on_primary_mm2": 1998.8,
+          "off_primary_mm2": 1933.9,
+          "on_pct_of_rest": 98.46,
+          "off_pct_of_rest": 95.26,
+          "closer_than_off": true,
+          "rest_ray_mm2": 2020.6,
+          "rest_ray_winsorised_mm2": 2020.6,
+          "rest_poly_mm2": 2030.1,
+          "on_ray_mm2": 1982.4,
+          "off_ray_mm2": 1920.9,
+          "on_ray_winsorised_mm2": 1982.4,
+          "off_ray_winsorised_mm2": 1920.9,
+          "on_capped_rays": [],
+          "off_capped_rays": [],
+          "on_poly_mm2": 1998.8,
+          "off_poly_mm2": 1933.9,
+          "poly_closed_on": true,
+          "pass": true
+        }
+      }
+    },
+    "thigh": {
+      "directions": {
+        "90": {
+          "plane": "child",
+          "primary_metric": "ray_star",
+          "rest_primary_mm2": 66429.0,
+          "on_primary_mm2": 61341.6,
+          "off_primary_mm2": 49941.4,
+          "on_pct_of_rest": 92.34,
+          "off_pct_of_rest": 75.18,
+          "closer_than_off": true,
+          "rest_ray_mm2": 66429.0,
+          "rest_ray_winsorised_mm2": 66429.0,
+          "rest_poly_mm2": 66820.4,
+          "on_ray_mm2": 61341.6,
+          "off_ray_mm2": 49941.4,
+          "on_ray_winsorised_mm2": 61341.6,
+          "off_ray_winsorised_mm2": 47939.6,
+          "on_capped_rays": [],
+          "off_capped_rays": [
+            22
+          ],
+          "on_poly_mm2": 65005.9,
+          "off_poly_mm2": 141449.8,
+          "poly_closed_on": true,
+          "pass": true
+        }
+      }
+    }
+  },
+  "export_glb": {
+    "path": "/home/hatch/workspace/_ceiling-100-20261116/build/w18c-tool3/adri-fans-export-test.glb",
+    "size": 16393404,
+    "sha256": "fdf46b4b52a1190ab3caeb1323072bbf3d1f99a1ea8fa20ae7d4a78b5cc47404"
+  },
+  "measure_glb": [
+    {
+      "path": "/home/hatch/workspace/_ceiling-100-20261116/build/w18c-tool3/adri-fans-export-test.glb",
+      "size": 16393404,
+      "sha256": "fdf46b4b52a1190ab3caeb1323072bbf3d1f99a1ea8fa20ae7d4a78b5cc47404",
+      "md5": "414bda5ddb7c1f30cd4b94f32198628c",
+      "verts": 22853,
+      "tris": 40674,
+      "meshes": [
+        {
+          "name": "Adri Mesh",
+          "verts": 22853,
+          "tris": 40674,
+          "morph_targets": 108
+        }
+      ],
+      "n_meshes": 1,
+      "skins": [
+        {
+          "name": "Adri Rig",
+          "joints": 747
+        }
+      ],
+      "n_joints": 747,
+      "joint_names_jiggle_relevant": [
+        "hip(drv)",
+        "MCH-thigh_ik_target.L",
+        "MCH-thigh_ik_target.R",
+        "MCH-upper_arm_ik_target.L",
+        "MCH-upper_arm_ik_target.R",
+        "MCH-thigh_ik_target.parent.L",
+        "thigh_ik_target.L",
+        "MCH-thigh_ik_target.parent.R",
+        "thigh_ik_target.R",
+        "MCH-torso.parent",
+        "torso",
+        "chest",
+        "hips",
+        "MCH-spine",
+        "spine_fk",
+        "MCH-WGT-hips",
+        "tweak_spine",
+        "ORG-spine",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "adri_fan_DEF-shin.L_000",
+        "adri_fan_DEF-shin.L_045",
+        "adri_fan_DEF-shin.L_090",
+        "adri_fan_DEF-shin.L_135",
+        "adri_fan_DEF-shin.L_180",
+        "DEF-shin.L",
+        "DEF-shin.L.001",
+        "lShin(drv)",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-shin.R",
+        "DEF-shin.R.001",
+        "rShin(drv)",
+        "MCH-thigh_parent.L",
+        "MCH-thigh_ik_swing.L",
+        "thigh_ik.L",
+        "MCH-shin_ik.L",
+        "thigh_fk.L",
+        "shin_fk.L",
+        "MCH-thigh_parent.R",
+        "MCH-thigh_ik_swing.R",
+        "thigh_ik.R",
+        "MCH-shin_ik.R",
+        "thigh_fk.R",
+        "shin_fk.R",
+        "MCH-thigh_tweak.L",
+        "thigh_tweak.L",
+        "MCH-thigh_tweak.R",
+        "thigh_tweak.R",
+        "ORG-pelvis.L",
+        "DEF-pelvis.L",
+        "ORG-pelvis.R",
+        "DEF-pelvis.R",
+        "ORG-thigh.L",
+        "MCH-thigh_parent_widget.L",
+        "MCH-thigh_tweak.L.001",
+        "thigh_tweak.L.001",
+        "ORG-shin.L",
+        "MCH-shin_tweak.L",
+        "shin_tweak.L",
+        "MCH-shin_tweak.L.001",
+        "shin_tweak.L.001",
+        "ORG-thigh.R",
+        "MCH-thigh_parent_widget.R",
+        "MCH-thigh_tweak.R.001",
+        "thigh_tweak.R.001",
+        "ORG-shin.R",
+        "MCH-shin_tweak.R",
+        "shin_tweak.R",
+        "MCH-shin_tweak.R.001",
+        "shin_tweak.R.001",
+        "thigh_parent.L",
+        "thigh_parent.R",
+        "MCH-spine.001",
+        "spine_fk.001",
+        "tweak_spine.001",
+        "ORG-spine.001",
+        "MCH-spine.002",
+        "spine_fk.002",
+        "MCH-spine.003",
+        "spine_fk.003",
+        "MCH-spine.004",
+        "spine_fk.004",
+        "MCH-ROT-neck",
+        "neck",
+        "MCH-ROT-head",
+        "head",
+        "MCH-STR-neck",
+        "MCH-spine.006",
+        "tweak_spine.006",
+        "tweak_spine.005",
+        "MCH-WGT-chest",
+        "ORG-spine.005",
+        "ORG-spine.006",
+        "ORG-spine.007",
+        "tweak_spine.004",
+        "ORG-spine.004",
+        "ORG-shoulder.L",
+        "DEF-shoulder.L",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "adri_fan_DEF-forearm.L_000",
+        "adri_fan_DEF-forearm.L_045",
+        "adri_fan_DEF-forearm.L_090",
+        "adri_fan_DEF-forearm.L_135",
+        "adri_fan_DEF-forearm.L_180",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "MCH-upper_arm_parent.L",
+        "MCH-upper_arm_ik_swing.L",
+        "upper_arm_ik.L",
+        "MCH-forearm_ik.L",
+        "upper_arm_fk.L",
+        "forearm_fk.L",
+        "MCH-upper_arm_tweak.L",
+        "upper_arm_tweak.L",
+        "ORG-upper_arm.L",
+        "MCH-upper_arm_parent_widget.L",
+        "MCH-upper_arm_tweak.L.001",
+        "upper_arm_tweak.L.001",
+        "ORG-forearm.L",
+        "MCH-forearm_tweak.L",
+        "forearm_tweak.L",
+        "MCH-forearm_tweak.L.001",
+        "forearm_tweak.L.001",
+        "upper_arm_parent.L",
+        "ORG-shoulder.R",
+        "DEF-shoulder.R",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001",
+        "MCH-upper_arm_parent.R",
+        "MCH-upper_arm_ik_swing.R",
+        "upper_arm_ik.R",
+        "MCH-forearm_ik.R",
+        "upper_arm_fk.R",
+        "forearm_fk.R",
+        "MCH-upper_arm_tweak.R",
+        "upper_arm_tweak.R",
+        "ORG-upper_arm.R",
+        "MCH-upper_arm_parent_widget.R",
+        "MCH-upper_arm_tweak.R.001",
+        "upper_arm_tweak.R.001",
+        "ORG-forearm.R",
+        "MCH-forearm_tweak.R",
+        "forearm_tweak.R",
+        "MCH-forearm_tweak.R.001",
+        "forearm_tweak.R.001",
+        "upper_arm_parent.R",
+        "shoulder.L",
+        "shoulder.R",
+        "tweak_spine.003",
+        "ORG-spine.003",
+        "tweak_spine.002",
+        "ORG-spine.002",
+        "MCH-upper_arm_ik_target.parent.L",
+        "upper_arm_ik_target.L",
+        "MCH-upper_arm_ik_target.parent.R",
+        "upper_arm_ik_target.R",
+        "DEF-spine",
+        "abdomenLower(drv)",
+        "adri_fan_DEF-thigh.L_000",
+        "adri_fan_DEF-thigh.L_045",
+        "adri_fan_DEF-thigh.L_090",
+        "adri_fan_DEF-thigh.L_135",
+        "adri_fan_DEF-thigh.L_180",
+        "DEF-spine.001",
+        "abdomenUpper(drv)",
+        "DEF-spine.002",
+        "chestLower(drv)",
+        "DEF-spine.003",
+        "chestUpper(drv)",
+        "DEF-spine.004",
+        "DEF-spine.005",
+        "DEF-spine.006",
+        "DEF-spine.007",
+        "lowerJaw",
+        "belowJaw",
+        "cheekLower.L",
+        "cheekLower.R",
+        "jawClench.L",
+        "jawClench.R",
+        "lCheekLower(drv)",
+        "lipBelow",
+        "LipBelow(drv)",
+        "lipCorner.L",
+        "lipCorner.R",
+        "lipLowerInner.L",
+        "lipLowerInner.R",
+        "lipLowerMiddle",
+        "LipLowerMiddle(drv)",
+        "lipLowerOuter.L",
+        "lipLowerOuter.R",
+        "lLipCorner(drv)",
+        "lLipLowerInner(drv)",
+        "lLipLowerOuter(drv)",
+        "lNasolabialMouthCorner(drv)",
+        "nasolabialMouthCorner.L",
+        "nasolabialMouthCorner.R",
+        "rCheekLower(drv)",
+        "rLipCorner(drv)",
+        "rLipLowerInner(drv)",
+        "rLipLowerOuter(drv)",
+        "rNasolabialMouthCorner(drv)",
+        "ik_tongue01",
+        "ik_tongue02",
+        "ik_tongue03",
+        "tongue01",
+        "tongue02",
+        "tongue03",
+        "tongue04",
+        "tongue04(drv)",
+        "tongue03(drv)",
+        "tongue02(drv)",
+        "tongue01(drv)",
+        "tongue_parent",
+        "ik_tongue04",
+        "inv_tongue04",
+        "inv_tongue03",
+        "inv_tongue02",
+        "inv_tongue01",
+        "lowerJaw(drv)",
+        "cheekUpper.L",
+        "cheekUpper.R",
+        "lCheekUpper(drv)",
+        "lipBelowNose.L",
+        "lipBelowNose.R",
+        "lipNasolabialCrease.L",
+        "lipNasolabialCrease.R",
+        "lipUpperInner.L",
+        "lipUpperInner.R",
+        "lipUpperMiddle",
+        "LipUpperMiddle(drv)",
+        "lipUpperOuter.L",
+        "lipUpperOuter.R",
+        "lLipBelowNose(drv)",
+        "lLipNasolabialCrease(drv)",
+        "lLipUpperInner(drv)",
+        "lLipUpperOuter(drv)",
+        "rCheekUpper(drv)",
+        "rLipBelowNose(drv)",
+        "rLipNasolabialCrease(drv)",
+        "rLipUpperInner(drv)",
+        "rLipUpperOuter(drv)",
+        "head(drv)",
+        "neckUpper(drv)",
+        "neckLower(drv)",
+        "pectoral.L",
+        "lBreast",
+        "lAreola",
+        "lNipple",
+        "pectoral.R",
+        "rBreast",
+        "rAreola",
+        "rNipple",
+        "lPectoral(drv)",
+        "rPectoral(drv)",
+        "tongue_root",
+        "VIS_thigh_ik_pole.L",
+        "VIS_thigh_ik_pole.R",
+        "VIS_upper_arm_ik_pole.L",
+        "VIS_upper_arm_ik_pole.R"
+      ],
+      "jiggle_zone_joint_usage": {
+        "DEF-spine.001": {
+          "verts": 681,
+          "weight_sum": 304.78999999999974
+        },
+        "DEF-spine.002": {
+          "verts": 701,
+          "weight_sum": 226.6639999999995
+        },
+        "DEF-spine.006": {
+          "verts": 402,
+          "weight_sum": 111.69700000000005
+        },
+        "belowJaw": {
+          "verts": 151,
+          "weight_sum": 35.707
+        },
+        "lowerJaw": {
+          "verts": 387,
+          "weight_sum": 164.44200000000006
+        },
+        "DEF-spine.004": {
+          "verts": 1202,
+          "weight_sum": 315.2429999999998
+        },
+        "DEF-spine.007": {
+          "verts": 2227,
+          "weight_sum": 1351.7689999999945
+        },
+        "DEF-spine": {
+          "verts": 2668,
+          "weight_sum": 1394.4610000000002
+        },
+        "DEF-spine.003": {
+          "verts": 2046,
+          "weight_sum": 626.5699999999974
+        },
+        "DEF-spine.005": {
+          "verts": 350,
+          "weight_sum": 63.73200000000001
+        },
+        "DEF-shoulder.L": {
+          "verts": 1057,
+          "weight_sum": 189.97599999999917
+        },
+        "pectoral.L": {
+          "verts": 839,
+          "weight_sum": 169.26700000000014
+        },
+        "DEF-upper_arm.L": {
+          "verts": 414,
+          "weight_sum": 154.04900000000012
+        },
+        "adri_fan_DEF-thigh.L_045": {
+          "verts": 107,
+          "weight_sum": 43.14400000000001
+        },
+        "adri_fan_DEF-thigh.L_000": {
+          "verts": 5,
+          "weight_sum": 0.191
+        },
+        "DEF-thigh.L": {
+          "verts": 890,
+          "weight_sum": 37.347999999999864
+        },
+        "DEF-upper_arm.L.001": {
+          "verts": 224,
+          "weight_sum": 47.02200000000003
+        },
+        "adri_fan_DEF-thigh.L_090": {
+          "verts": 440,
+          "weight_sum": 152.852
+        },
+        "DEF-thigh.L.001": {
+          "verts": 531,
+          "weight_sum": 210.55199999999985
+        },
+        "adri_fan_DEF-thigh.L_135": {
+          "verts": 427,
+          "weight_sum": 209.7509999999998
+        },
+        "adri_fan_DEF-thigh.L_180": {
+          "verts": 89,
+          "weight_sum": 6.485
+        },
+        "jawClench.L": {
+          "verts": 62,
+          "weight_sum": 10.610000000000003
+        },
+        "DEF-shoulder.R": {
+          "verts": 1052,
+          "weight_sum": 190.1509999999992
+        },
+        "pectoral.R": {
+          "verts": 782,
+          "weight_sum": 169.78900000000007
+        },
+        "DEF-upper_arm.R": {
+          "verts": 414,
+          "weight_sum": 154.04900000000012
+        },
+        "DEF-thigh.R": {
+          "verts": 1497,
+          "weight_sum": 152.15800000000075
+        },
+        "DEF-upper_arm.R.001": {
+          "verts": 479,
+          "weight_sum": 188.26800000000011
+        },
+        "DEF-thigh.R.001": {
+          "verts": 880,
+          "weight_sum": 376.2889999999994
+        },
+        "jawClench.R": {
+          "verts": 62,
+          "weight_sum": 10.610000000000003
+        },
+        "rBreast": {
+          "verts": 593,
+          "weight_sum": 265.3000000000003
+        },
+        "rAreola": {
+          "verts": 550,
+          "weight_sum": 305.00500000000045
+        },
+        "rNipple": {
+          "verts": 511,
+          "weight_sum": 254.77399999999975
+        },
+        "lBreast": {
+          "verts": 676,
+          "weight_sum": 273.35900000000015
+        },
+        "lAreola": {
+          "verts": 458,
+          "weight_sum": 275.4530000000003
+        },
+        "lNipple": {
+          "verts": 508,
+          "weight_sum": 276.406
+        },
+        "lipUpperMiddle": {
+          "verts": 154,
+          "weight_sum": 60.71199999999997
+        },
+        "lipBelowNose.L": {
+          "verts": 62,
+          "weight_sum": 7.353000000000001
+        },
+        "lipBelowNose.R": {
+          "verts": 60,
+          "weight_sum": 7.21
+        },
+        "lipLowerMiddle": {
+          "verts": 141,
+          "weight_sum": 49.391000000000034
+        },
+        "lipLowerInner.L": {
+          "verts": 85,
+          "weight_sum": 18.865000000000002
+        },
+        "lipLowerInner.R": {
+          "verts": 85,
+          "weight_sum": 18.865
+        },
+        "lipUpperInner.L": {
+          "verts": 109,
+          "weight_sum": 27.835000000000004
+        },
+        "lipUpperInner.R": {
+          "verts": 109,
+          "weight_sum": 27.835000000000004
+        },
+        "lipBelow": {
+          "verts": 65,
+          "weight_sum": 23.516000000000002
+        },
+        "lipLowerOuter.L": {
+          "verts": 81,
+          "weight_sum": 25.11700000000001
+        },
+        "lipCorner.L": {
+          "verts": 121,
+          "weight_sum": 26.12800000000001
+        },
+        "lipUpperOuter.L": {
+          "verts": 86,
+          "weight_sum": 22.710000000000004
+        },
+        "lipNasolabialCrease.L": {
+          "verts": 49,
+          "weight_sum": 7.331
+        },
+        "cheekLower.L": {
+          "verts": 65,
+          "weight_sum": 13.492999999999995
+        },
+        "nasolabialMouthCorner.L": {
+          "verts": 54,
+          "weight_sum": 10.584000000000003
+        },
+        "cheekUpper.L": {
+          "verts": 100,
+          "weight_sum": 27.890000000000008
+        },
+        "lipLowerOuter.R": {
+          "verts": 81,
+          "weight_sum": 25.11700000000001
+        },
+        "lipCorner.R": {
+          "verts": 121,
+          "weight_sum": 26.12800000000001
+        },
+        "lipUpperOuter.R": {
+          "verts": 86,
+          "weight_sum": 22.710000000000004
+        },
+        "lipNasolabialCrease.R": {
+          "verts": 49,
+          "weight_sum": 7.331
+        },
+        "cheekLower.R": {
+          "verts": 65,
+          "weight_sum": 13.492999999999995
+        },
+        "nasolabialMouthCorner.R": {
+          "verts": 54,
+          "weight_sum": 10.584000000000003
+        },
+        "cheekUpper.R": {
+          "verts": 100,
+          "weight_sum": 27.890000000000008
+        },
+        "DEF-shin.L.001": {
+          "verts": 628,
+          "weight_sum": 211.19699999999997
+        },
+        "DEF-shin.L": {
+          "verts": 420,
+          "weight_sum": 120.4270000000001
+        },
+        "adri_fan_DEF-shin.L_135": {
+          "verts": 125,
+          "weight_sum": 60.24299999999999
+        },
+        "adri_fan_DEF-shin.L_180": {
+          "verts": 21,
+          "weight_sum": 4.275
+        },
+        "adri_fan_DEF-shin.L_045": {
+          "verts": 224,
+          "weight_sum": 150.13100000000006
+        },
+        "adri_fan_DEF-shin.L_090": {
+          "verts": 247,
+          "weight_sum": 112.28400000000003
+        },
+        "adri_fan_DEF-shin.L_000": {
+          "verts": 81,
+          "weight_sum": 9.343999999999998
+        },
+        "DEF-shin.R.001": {
+          "verts": 628,
+          "weight_sum": 211.18299999999996
+        },
+        "DEF-shin.R": {
+          "verts": 769,
+          "weight_sum": 290.98000000000036
+        },
+        "tongue03": {
+          "verts": 101,
+          "weight_sum": 26.437
+        },
+        "tongue02": {
+          "verts": 122,
+          "weight_sum": 35.19700000000001
+        },
+        "tongue04": {
+          "verts": 78,
+          "weight_sum": 28.596000000000004
+        },
+        "tongue01": {
+          "verts": 92,
+          "weight_sum": 33.373999999999995
+        },
+        "adri_fan_DEF-forearm.L_090": {
+          "verts": 156,
+          "weight_sum": 75.72900000000001
+        },
+        "adri_fan_DEF-forearm.L_135": {
+          "verts": 90,
+          "weight_sum": 47.784000000000006
+        },
+        "DEF-forearm.L.001": {
+          "verts": 353,
+          "weight_sum": 127.22500000000001
+        },
+        "DEF-forearm.L": {
+          "verts": 244,
+          "weight_sum": 95.41300000000001
+        },
+        "adri_fan_DEF-forearm.L_000": {
+          "verts": 79,
+          "weight_sum": 22.817999999999998
+        },
+        "adri_fan_DEF-forearm.L_045": {
+          "verts": 165,
+          "weight_sum": 83.296
+        },
+        "adri_fan_DEF-forearm.L_180": {
+          "verts": 20,
+          "weight_sum": 2.7969999999999997
+        },
+        "DEF-forearm.R": {
+          "verts": 499,
+          "weight_sum": 186.60599999999997
+        },
+        "DEF-forearm.R.001": {
+          "verts": 479,
+          "weight_sum": 186.0200000000001
+        }
+      },
+      "n_animations": 0,
+      "animations": [],
+      "n_images": 20,
+      "n_materials": 18,
+      "generator": "Khronos glTF Blender I/O v5.2.41",
+      "extensionsUsed": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ],
+      "total_weighted_joint_slots": 209,
+      "bin_usage_error": null
+    }
+  ],
+  "overall_pass": true
+}

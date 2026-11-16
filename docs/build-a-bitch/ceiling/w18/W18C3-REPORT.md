@@ -1,6 +1,6 @@
 # W18C — SPEC C TOOL 3 BUILD REPORT (`joints_fans`)
 
-**Lane:** Spec C Tool 3 · **Date:** 2026-11-16 · **Status:** LANDED (PR #___ — filled on merge)
+**Lane:** Spec C Tool 3 · **Date:** 2026-11-16 · **Status:** LANDED (PR #219)
 **Spec:** `docs/build-a-bitch/ceiling/w18/NATIVE-PACKS-CLEAN-ROOM-SPEC.md` §C (Tool 3 only)
 **Proof model:** Adri (workhorse GLB) — knee + elbow + wrist + thigh (5 fan bones each)
 **Proof video:** `~/workspace/your_files/adri-fans-joints-w18c-tool3-20261116.mp4`

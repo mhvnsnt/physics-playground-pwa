@@ -1,0 +1,7141 @@
+{
+ "model": "adri",
+ "blend": "/home/hatch/workspace/real-model-demo-v2/_adri/Adrii_v5.2.blend",
+ "size_bytes": 355696902,
+ "objects_total": 181,
+ "actions": [],
+ "armatures": [
+  {
+   "name": "Adri Rig",
+   "bones": 727,
+   "pose_bones": 727,
+   "hidden": false
+  },
+  {
+   "name": "Hair 1 Rig",
+   "bones": 89,
+   "pose_bones": 89,
+   "hidden": false
+  },
+  {
+   "name": "Hair 2 Rig",
+   "bones": 57,
+   "pose_bones": 57,
+   "hidden": false
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Adri Mesh",
+   "data_name": "Adri Mesh",
+   "verts": 20525,
+   "polygons": 20346,
+   "shape_keys_total": 557,
+   "shape_keys": [
+    "Basis",
+    "pPBMlBreastsFlatten",
+    "pPBMlBreastsHangForward",
+    "pPBMrBreastsFlatten",
+    "pPBMrBreastsHangForward",
+    "AN_BreastsG8V1_01",
+    "AN_BreastsG8V1_02",
+    "AN_BreastsG8V1_03",
+    "AN_BreastsG8V1_04",
+    "AN_BreastsG8V1_05",
+    "AN_BreastsG8V1_06",
+    "AN_BreastsG8V1_07",
+    "AN_BreastsG8V1_08",
+    "AN_BreastsG8V1_09",
+    "AN_BreastsG8V1_10",
+    "AN_NoseG8V2_01",
+    "AN_NoseG8V2_02",
+    "AN_NoseG8V2_03",
+    "AN_NoseG8V2_04",
+    "AN_NoseG8V2_05",
+    "ANBigGlutesG8FV3_05",
+    "ANBigGlutesG8FV3_06",
+    "ANBigGlutesG8FV3_07",
+    "ANBigGlutesG8FV3_08",
+    "ANBigGlutesG8FV3_09",
+    "ANBigGlutesG8FV3_10",
+    "RB1-0xa48f73c",
+    "RB10-0xa48f73c",
+    "RB11-0xa48f73c",
+    "RB12-0xa48f73c",
+    "RB13-0xa48f73c",
+    "RB14-0xa48f73c",
+    "RB15-0xa48f73c",
+    "RB2-0xa48f73c",
+    "RB3-0xa48f73c",
+    "RB4-0xa48f73c",
+    "RB5-0xa48f73c",
+    "RB6-0xa48f73c",
+    "RB7-0xa48f73c",
+    "RB8-0xa48f73c",
+    "RB9-0xa48f73c",
+    "PM1_1",
+    "PM1_2",
+    "PM1_3",
+    "PM1_4",
+    "PM1_5",
+    "PM1_6",
+    "B_D",
+    "B_IN",
+    "B_OUT",
+    "B_U",
+    "R_E11",
+    "R_E110",
+    "R_E111",
+    "R_E112",
+    "R_E113",
+    "R_E114",
+    "R_E115",
+    "R_E12",
+    "R_E13",
+    "R_E14",
+    "R_E15",
+    "R_E16",
+    "R_E17",
+    "R_E18",
+    "R_E19",
+    "R_E21",
+    "R_E210",
+    "R_E211",
+    "R_E212",
+    "R_E213",
+    "R_E214",
+    "R_E215",
+    "R_E22",
+    "R_E23",
+    "R_E24",
+    "R_E25",
+    "R_E26",
+    "R_E27",
+    "R_E28",
+    "R_E29",
+    "R_EL1",
+    "R_EL10",
+    "R_EL11",
+    "R_EL12",
+    "R_EL13",
+    "R_EL14",
+    "R_EL15",
+    "R_EL2",
+    "R_EL3",
+    "R_EL4",
+    "R_EL5",
+    "R_EL6",
+    "R_EL7",
+    "R_EL8",
+    "R_EL9",
+    "R_ER1",
+    "R_ER10",
+    "R_ER11",
+    "R_ER12",
+    "R_ER13",
+    "R_ER14",
+    "R_ER15",
+    "R_ER2",
+    "R_ER3",
+    "R_ER4",
+    "R_ER5",
+    "R_ER6",
+    "R_ER7",
+    "R_ER8",
+    "R_ER9",
+    "DTM_01",
+    "DTM_02",
+    "DTM_03",
+    "DTM_04",
+    "DTM_05",
+    "PHMBrowCompression_HD_div2",
+    "ePHMCheekCreaseL",
+    "ePHMCheekCreaseR",
+    "PHMCheeksDimpleCreaseL_HD_div2",
+    "PHMCheeksDimpleCreaseR_HD_div2",
+    "PHMNoseCompression_HD_div2",
+    "eJCMAfraid_HD_div2",
+    "eJCMAngry_HD_div2",
+    "eJCMFlirting_HD_div2",
+    "eJCMFrown_HD_div2",
+    "eJCMShock_HD_div2",
+    "eJCMSmileFullFace_HD_div2",
+    "eJCMSmileOpenFullFace_HD_div2",
+    "eJCMSurprise_HD_div2",
+    "facs_BrowDownLeft",
+    "facs_BrowDownRight",
+    "facs_bs_BrowInnerUpLeft_div2",
+    "facs_bs_BrowInnerUpRight_div2",
+    "facs_BrowOuterUpLeft",
+    "facs_BrowOuterUpRight",
+    "facs_bs_CheekPuffLeft_div2",
+    "facs_bs_CheekPuffRight_div2",
+    "facs_bs_CheekSquintLeft_div2",
+    "facs_bs_CheekSquintRight_div2",
+    "facs_bs_EyeLookInLeft_div2",
+    "facs_bs_EyeLookInRight_div2",
+    "facs_bs_EyeLookOutLeft_div2",
+    "facs_bs_EyeLookOutRight_div2",
+    "facs_bs_EyeSquintLeft_div2",
+    "facs_bs_EyeSquintRight_div2",
+    "facs_bs_MouthClose_div2",
+    "facs_bs_MouthDimpleLeft_div2",
+    "facs_bs_MouthDimpleRight_div2",
+    "facs_bs_MouthFrownLeft_div2",
+    "facs_bs_MouthFrownRight_div2",
+    "facs_bs_MouthFunnel_div2",
+    "facs_bs_MouthLeft_div2",
+    "facs_bs_MouthLowerDownLeft_div2",
+    "facs_bs_MouthLowerDownRight_div2",
+    "facs_bs_MouthPressLeft_div2",
+    "facs_bs_MouthPressRight_div2",
+    "facs_bs_MouthPucker_div2",
+    "facs_bs_MouthRight_div2",
+    "facs_bs_MouthRollLower_div2",
+    "facs_bs_MouthRollUpper_div2",
+    "facs_bs_MouthShrugLower_div2",
+    "facs_bs_MouthShrugUpper_div2",
+    "facs_bs_MouthSmileLeft_div2",
+    "facs_bs_MouthSmileRight_div2",
+    "facs_bs_MouthStretchLeft_div2",
+    "facs_bs_MouthStretchRight_div2",
+    "facs_bs_MouthUpperUpLeft_div2",
+    "facs_bs_MouthUpperUpRight_div2",
+    "facs_bs_NasalFlare_div2",
+    "facs_bs_NoseSneerLeft_div2",
+    "facs_bs_NoseSneerRight_div2",
+    "facs_bs_TongueIn",
+    "facs_bs_TongueNarrow",
+    "facs_bs_TongueOut",
+    "facs_bs_TongueTipNarrow",
+    "facs_bs_TongueTipWide",
+    "MCM_facs_BDL_xBIU",
+    "MCM_facs_BDR_xBIU",
+    "facs_cbs_BIUxBOUL_div2",
+    "facs_cbs_BIUxBOUR_div2",
+    "facs_cbs_EBL_BIU_div2",
+    "facs_cbs_EBL_BOUL_div2",
+    "facs_cbs_EBL_CSL_div2",
+    "facs_cbs_EBLxELDL_div2",
+    "facs_cbs_EBL_ELIL_div2",
+    "facs_cbs_EBL_ELOL_div2",
+    "facs_cbs_EBLxELUL_div2",
+    "facs_cbs_EBL_ESL_div2",
+    "facs_cbs_EBL_NSL_div2",
+    "facs_cbs_EBR_BIU_div2",
+    "facs_cbs_EBR_BOUR_div2",
+    "facs_cbs_EBR_CSR_div2",
+    "facs_cbs_EBRxELDR_div2",
+    "facs_cbs_EBR_ELIR_div2",
+    "facs_cbs_EBR_ELOR_div2",
+    "facs_cbs_EBRxELUR_div2",
+    "facs_cbs_EBR_ESR_div2",
+    "facs_cbs_EBR_NSR_div2",
+    "facs_cbs_EyeBlinkLeft_div2",
+    "facs_cbs_EyeBlinkRight_div2",
+    "facs_cbs_EyeLookDownLeft_div2",
+    "facs_cbs_EyeLookDownRight_div2",
+    "facs_cbs_EyeLookUpLeft_div2",
+    "facs_cbs_EyeLookUpRight_div2",
+    "facs_cbs_EyesWideLeft_div2",
+    "facs_cbs_EyesWideRight_div2",
+    "facs_cbs_JO_JL_div2",
+    "facs_cbs_JO_JR_div2",
+    "facs_cbs_JO_MF_div2",
+    "facs_cbs_JO_ML_div2",
+    "facs_cbs_JO_MR_div2",
+    "facs_cbs_JawForward_div2",
+    "facs_cbs_JawLeft_div2",
+    "facs_cbs_JawOpen_div2",
+    "facs_cbs_JawRecess_div2",
+    "facs_cbs_JawRight_div2",
+    "facs_cbs_MP_CPL_div2",
+    "facs_cbs_MP_CPR_div2",
+    "facs_cbs_MP_MC_div2",
+    "facs_cbs_MP_MF_div2",
+    "facs_cbs_MSL_MDL_div2",
+    "facs_cbs_MSR_MDR_div2",
+    "facs_cbs_MouthPuckerDetails_div2",
+    "pJCMFlexBiceps_L",
+    "pJCMFlexBiceps_R",
+    "pJCMFlexCalf_L",
+    "pJCMFlexCalf_R",
+    "pJCMFlexCollarUpperBack_L",
+    "pJCMFlexCollarUpperBack_R",
+    "pJCMFlexGluteClench_L",
+    "pJCMFlexGluteClench_R",
+    "pJCMFlexHamstring_L",
+    "pJCMFlexHamstring_R",
+    "pJCMFlexQuad_L",
+    "pJCMFlexQuad_R",
+    "pJCMFlexTriceps_L",
+    "pJCMFlexTriceps_R",
+    "pJCMAbdomen2Fwd_40",
+    "pJCMAbdomen2Side_24_L",
+    "pJCMAbdomen2Side_24_R",
+    "pJCMAbdomenFwd_35",
+    "pJCMAbdomenLowerFwd_Navel",
+    "pJCMAbdomenUpperFwd_Navel",
+    "pJCMChestFwd_35",
+    "pJCMChestSide_24_L",
+    "pJCMChestSide_24_R",
+    "pJCMCollarTwist_n30_L",
+    "pJCMCollarTwist_n30_R",
+    "pJCMCollarTwist_p30_L",
+    "pJCMCollarTwist_p30_R",
+    "pJCMCollarUp_55_L",
+    "pJCMCollarUp_55_R",
+    "pJCMFootDwn_75_L",
+    "pJCMFootDwn_75_R",
+    "pJCMHDFootUp_40_L",
+    "pJCMHDFootUp_40_R",
+    "pJCMForeArmFwdL",
+    "pJCMForeArmFwdR",
+    "pJCMForeArmFwd_75_L",
+    "pJCMForeArmFwd_75_R",
+    "pJCMHandDwn_70_L",
+    "pJCMHandDwn_70_R",
+    "pJCMHandUp_80_L",
+    "pJCMHandUp_80_R",
+    "pJCMHeadBack_27",
+    "pJCMHeadFwd_25",
+    "pJCMNeckBack_27",
+    "pJCMNeckFwd_35",
+    "pJCMNeckLowerSide_40_L",
+    "pJCMNeckLowerSide_40_R",
+    "pJCMNeckTwist_22_L",
+    "pJCMNeckTwist_22_R",
+    "pJCMPelvisFwd_25",
+    "pJCMShinBend_155_L",
+    "pJCMShinBend_155_R",
+    "pJCMShinBend_90_L",
+    "pJCMShinBend_90_R",
+    "pJCMShldrDown_40_L",
+    "pJCMShldrDown_40_R",
+    "pJCMShldrFront_n110_Bend_n40_L",
+    "pJCMShldrFront_n110_Bend_p90_L",
+    "pJCMShldrFront_p110_Bend_n90_R",
+    "pJCMShldrFront_p110_Bend_p40_R",
+    "pJCMShldrFwd_110_L",
+    "pJCMShldrFwd_110_R",
+    "pJCMShldrUp_90_L",
+    "pJCMShldrUp_90_R",
+    "pJCMThighBack_35_L",
+    "pJCMThighBack_35_R",
+    "pJCMThighFwd_115_L",
+    "pJCMThighFwd_115_R",
+    "pJCMThighFwd_57_L",
+    "pJCMThighFwd_57_R",
+    "pJCMThighSide_85_L",
+    "pJCMThighSide_85_R",
+    "Jaw Lower InOut",
+    "Jaw Lower InOut Assist 1",
+    "Jaw Lower InOut Assist 2",
+    "Jaw Lower InOut Assist 3",
+    "Lips Out Bottom",
+    "Lips Bottom UpDown",
+    "Lips Out Top",
+    "Lips Top UpDown",
+    "Lips Top UpDown Assist",
+    "Lips Top UpDown Assist 2",
+    "Lip Corner InOut",
+    "Lip Corner InOut Assist",
+    "Lip Corner InOut&Wide Assist",
+    "Lip Corner Height",
+    "Lip Corner Height Assist",
+    "Lip Corner Height Assist 2",
+    "Mouth Corner UpDown Assist 2B",
+    "Mouth Corner UpDown Assist 3",
+    "open height 4",
+    "Mouth Open Height Assist",
+    "Mouth Open Wide",
+    "open wide 4",
+    "Mouth Open Width Assist",
+    "Mouth Open Wide&Height Assist",
+    "Mouth Open Width&Height Assist 2",
+    "MouthFull Both",
+    "MouthFull Left",
+    "MouthFull Right",
+    "Open Height Cheek Smoother",
+    "Open Width & Wide & Height  Assist",
+    "Open Width & Wide Assist",
+    "Real Details",
+    "Edge Lumps HD",
+    "Bump Detail HD",
+    "Fine Roughage",
+    "Rough hd1",
+    "Lumpy 2 Detail HD",
+    "Mouth Assist Open",
+    "Width All",
+    "daz width left",
+    "daz width Right",
+    "Mouth Width L+W",
+    "Mouth Width R+W",
+    "Rib Details HD",
+    "ZMouth Open Horizontal",
+    "ZMouth Open V&H Assist",
+    "ZMouth Open Vertical",
+    "ZTongue Base In Assist 1",
+    "ZTongue Base In Assist 2",
+    "ZTongue Base InOut",
+    "ZTongue Base In/Out",
+    "ZTongue Base In&Out Assist 2",
+    "ZTongue Base Raise/Lower",
+    "ZTongue Base Raise&Lower",
+    "ZTongue Curl All Down-Fork Assist",
+    "ZTongue Curl Assist",
+    "ZTongue Curl Assist Neg",
+    "ZTongue Forked Tip Bend Down Assist",
+    "ZTongue Forked Tip Bend Up Assist",
+    "ZTongue Horizontal+Width Assist",
+    "ZTongue L+W Assist",
+    "ZTongue Length",
+    "ZTongue Length Assist",
+    "ZTongue Lower Assist",
+    "ZTongue Out Assist",
+    "ZTongue Ridge Top",
+    "Ztongue Ridge Under",
+    "ZTongue Thickness",
+    "ZTongue Thickness Tip",
+    "forked",
+    "ZTongue Twist L",
+    "ZTongue Twist R",
+    "ZTongue Width",
+    "ZTongue Tip Width",
+    "ZTongue+Curl Down",
+    "ZTongue+Curl Up",
+    "PH3-ThickFitBody-01-0xa55751c",
+    "BatovFBMJuicylvl1",
+    "BatovFBMJuicylvl2",
+    "BatovFBMJuicylvl3",
+    "Razzle MM Body 1 Details",
+    "Razzle MM Body 1 Shape",
+    "Razzle MM Body 2 Details",
+    "Razzle MM Body 2 Shape",
+    "Razzle MM Body 1 Arm Fix",
+    "Razzle MM Body 2 Arm Fix",
+    "Razzle MM Body 2 Traps Fix",
+    "Grimm Body Morph 06-0xa6b6a4e",
+    "Bellly Lower",
+    "Belly Ab 1",
+    "Belly Ab 3",
+    "Belly Beer Belly",
+    "Belly FUPA",
+    "Belly General",
+    "Belly Love Handles",
+    "Belly Old",
+    "Belly Pregnant",
+    "Belly Rib Fat",
+    "Belly Smoother",
+    "Belly Upper",
+    "Anus Gape_Out",
+    "AnusGape_Height",
+    "AnusGape_Width",
+    "Anus_Blow Up",
+    "Anus_Blow Up More 2",
+    "Anus_Blow Up_More 1",
+    "Anus_Open1",
+    "Anus_Open2",
+    "Anus_Open3",
+    "Bridge_Forward",
+    "COR_Vo3_Vfw",
+    "CTRLAuroreSize",
+    "Cameltoe 2_Insert",
+    "Cameltoe 2_Smooth Back",
+    "Cameltoe 2_Wider",
+    "Cameltoe2",
+    "Clitoris Inflate",
+    "Clitoris_Out",
+    "Clitoris_Out2",
+    "Clitoris_Out3",
+    "GP_G8M Shape build",
+    "GP_Penetration Bulge",
+    "Gen Scale X",
+    "Gen Scale Y",
+    "Gen Scale Z",
+    "GenMove_Forward",
+    "GenMove_SS1",
+    "GenMove_SS2",
+    "GenMove_SS3",
+    "GlansClitoris_Expose",
+    "Glutes_Widen2",
+    "HoodRoot_Upper",
+    "Hood_Enlarge",
+    "Hood_Forward",
+    "Hood_Inflate",
+    "Hood_Length",
+    "Hood_Reduce1",
+    "Hood_Reduce2",
+    "Hood_Thin",
+    "Hood_Widen",
+    "Hood_Wrinkles",
+    "Hymen Forward",
+    "Hymen Relax",
+    "Hymen_Pinch",
+    "Hymen_Pinch Move",
+    "Hymen_Smooth",
+    "Labia Majora_Blow Up",
+    "Labia Majora_Blow Up More 1",
+    "Labia Majora_Blow Up More 2",
+    "Labia Majora_Front Fix",
+    "LabiaMajora_EdgeCrease1",
+    "LabiaMajora_EdgeCrease2",
+    "LabiaMajora_Enlarge",
+    "LabiaMajora_Flatten",
+    "LabiaMajora_Inflate",
+    "LabiaMajora_Length",
+    "LabiaMajora_Pinch1 Left",
+    "LabiaMajora_Pinch1Right",
+    "LabiaMajora_Pinch2 Left",
+    "LabiaMajora_Pinch2 Right",
+    "LabiaMajora_Push Back",
+    "LabiaMajora_Pinch3 Left",
+    "LabiaMajora_Pinch3 Right",
+    "LabiaMajora_Pinch4 Left",
+    "LabiaMajora_Pinch4 Right",
+    "LabiaMajora_Pinch5 Left",
+    "LabiaMajora_Pinch5 Right",
+    "LabiaMajora_Smooth Back",
+    "LabiaMajora_Straight",
+    "LabiaMinora_Deflate",
+    "LabiaMinora_Inflate",
+    "LabiaMinora_Inflate_Front",
+    "LabiaMinora_Length1",
+    "LabiaMinora_Length3",
+    "LabiaMinora_Length2",
+    "LabiaMinora_Length4",
+    "LabiaMinora_Length5",
+    "LabiaMinora_Length6",
+    "LabiaMinora_MoveLeft01",
+    "LabiaMinora_MoveLeft02",
+    "LabiaMinora_MoveLeft03",
+    "LabiaMinora_MoveLeft04",
+    "LabiaMinora_MoveLeft05",
+    "LabiaMinora_MoveLeft06",
+    "LabiaMinora_MoveLeft07",
+    "LabiaMinora_MoveLeft08",
+    "LabiaMinora_MoveLeft09",
+    "LabiaMinora_MoveLeft10",
+    "LabiaMinora_MoveLeft11",
+    "LabiaMinora_MoveRight01",
+    "LabiaMinora_MoveRight02",
+    "LabiaMinora_MoveRight03",
+    "LabiaMinora_MoveRight04",
+    "LabiaMinora_MoveRight05",
+    "LabiaMinora_MoveRight06",
+    "LabiaMinora_MoveRight07",
+    "LabiaMinora_MoveRight08",
+    "LabiaMinora_MoveRight09",
+    "LabiaMinora_MoveRight10",
+    "LabiaMinora_MoveRight11",
+    "LabiaMinora_Pinch1Left",
+    "LabiaMinora_Pinch1Right",
+    "LabiaMinora_Pinch2Left",
+    "LabiaMinora_Pinch2Right",
+    "LabiaMinora_Puffy",
+    "LabiaMinora_SmoothBack",
+    "LabiaMinora_Step",
+    "MonsVeneris_Forward",
+    "PBMGlutesLowerDepth",
+    "PBMLegsLength",
+    "PBMThighsSize",
+    "PBMThighsTone",
+    "PBMTorsoLength",
+    "Rectum_Deep",
+    "Urethra_Forward",
+    "Urethra_Open",
+    "Urethra_Wide Open 1",
+    "Urethra_Wide Open 2",
+    "Urethra_Wide Open 3",
+    "Urethra_Wide Open 4",
+    "Urethra_Wide Open_Clit Fix",
+    "VagOpen1_LongitudinalStretch",
+    "VagOpen2_LongitudinalStretch",
+    "VagOpen3_LongitudinalStretch",
+    "Vagina Gape_Out",
+    "Vagina Open_Bend Fix Left",
+    "Vagina Open_Bend Fix Right",
+    "Vagina Open_Bend Fix",
+    "Vagina Open_Bend Fix2",
+    "VaginaGape_Height",
+    "VaginaGape_Width",
+    "Vagina Open 1",
+    "Vagina_Open 1_MoveFW",
+    "Vagina_Open 2",
+    "Vagina_Open 3",
+    "Vagina_Open_SideStretch",
+    "Prolapse_Vag1",
+    "Prolapse_Vag1_More",
+    "Prolapse_Vag2",
+    "Prolapse_Vag2_More",
+    "Prolapse_Vag3",
+    "Prolapse_Vag3_More",
+    "Vagina_Shrink",
+    "pJCM_VO3_ThighSide_85_L",
+    "pJCM_VO3_ThighSide_85_R",
+    "A Open Smother",
+    "A Open Smoother Assist",
+    "Anus Rim Smoother Gen Gap 1",
+    "Anus Rim Smoother Gen Gap 2",
+    "Anus Rim Smoother Gen Gap Null",
+    "Coccyx Adjust 3 Assist",
+    "Gen Gap 1 & 2 Null",
+    "Gen Gap 1 & Alt Null",
+    "Gen Gap 1 & Vag Open Smoother",
+    "Gen Gap 1 Support",
+    "Gen Gap 1Alt & Vag Open Smoother",
+    "Gen Gap 2 & Vag Open Smoother",
+    "Gen Gap 2 Support",
+    "Gen Gap 3 & Vag Open Smoother",
+    "Glute Spread A Open Smoother",
+    "Glute Spread Support"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    },
+    {
+     "name": "Subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Torso-3",
+     "images": [
+      {
+       "name": "Blue_Torso_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Torso_Diffuse",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Diffuse.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Noise",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Noise.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Torso_Specular",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Specular.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Face-2",
+     "images": [
+      {
+       "name": "Bimbofication_Face_N.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_N.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Bimbofication_Face_B.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_B.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Bimbofication_Face_S.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_S.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Face_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Lips-2",
+     "images": [
+      {
+       "name": "Bimbofication_Face_D.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_D.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Bimbofication_Face_N.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_N.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Bimbofication_Face_B.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_B.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Bimbofication_Face_S.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_S.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Teeth-2.002",
+     "images": [
+      {
+       "name": "Mouth_D_2.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_D_2.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Mouth_N_2.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_N_2.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Mouth_R_2.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_R_2.png",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Ears-2",
+     "images": [
+      {
+       "name": "Bimbofication_Face_N.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_N.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Bimbofication_Face_B.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_B.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Bimbofication_Face_S.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_S.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Face_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Legs-2",
+     "images": [
+      {
+       "name": "little_bonus_gift_himiko_old_normal_maps_by_nec91_ddvtf1m",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/NecDAZ91/Realistic Feet/little_bonus_gift__himiko_old_normal_maps_by_necdaz91_ddvtf1m.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "MicroDetail_Main",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Necdaz3D/NecFeet_2/MicroDetail_Main.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Legs_Diffuse",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Diffuse.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Noise",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Noise.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Legs_Specular",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Specular.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "2000_watcher_gift2_displacement_maps_himiko_by_nec91_dde4nhh",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/NecDAZ91/Realistic Feet/2000_watcher_gift2___displacement_maps__himiko_by_necdaz91_dde4nhh.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "EyeSocket-2",
+     "images": [
+      {
+       "name": "Blue_Face_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Face_Diffuse",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Diffuse.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Face_Specular",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Specular.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Mouth-2.002",
+     "images": [
+      {
+       "name": "Mouth_D_2.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_D_2.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Mouth_N_2.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_N_2.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Mouth_R_2.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_R_2.png",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Arms-3",
+     "images": [
+      {
+       "name": "Blue_Arms_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Arms_Diffuse",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Diffuse.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Noise",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Noise.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Arms_Specular",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Specular.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Pupils-2",
+     "images": []
+    },
+    {
+     "name": "EyeMoisture-3",
+     "images": [
+      {
+       "name": "Eyes_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8Eyes Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Fingernails-2",
+     "images": [
+      {
+       "name": "Blue_Arms_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Arms_Diffuse",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Diffuse.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Arms_Specular",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Specular.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Cornea-2",
+     "images": []
+    },
+    {
+     "name": "Irises-2",
+     "images": [
+      {
+       "name": "EyesNORMAL",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8EyesNORMAL.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Eyes_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8Eyes Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Eyes02",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8Eyes02.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Sclera-2",
+     "images": [
+      {
+       "name": "EyesNORMAL",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8EyesNORMAL.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Eyes_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8Eyes Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Eyes02",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8Eyes02.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Toenails-2",
+     "images": [
+      {
+       "name": "Blue_Legs_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Legs_Diffuse",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Diffuse.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Legs_Specular",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Specular.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "GP_Torso-1",
+     "images": [
+      {
+       "name": "Blue_Torso_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Torso_Diffuse",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Diffuse.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Noise",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Noise.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Torso_Specular",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Specular.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "GP_Torso_Back-1",
+     "images": [
+      {
+       "name": "Blue_Torso_Bump",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Bump.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Torso_Diffuse",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Diffuse.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Noise",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Noise.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Blue_Torso_Specular",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Specular.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "DEF-f_index.03.L",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-f_middle.03.L",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-f_ring.03.L",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-f_pinky.03.L",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-f_index.03.R",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-f_middle.03.R",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-f_ring.03.R",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-f_pinky.03.R",
+     "max_weight": 1.0
+    }
+   ],
+   "vertex_groups_total": 191
+  },
+  {
+   "name": "Bottom",
+   "data_name": "Bottom",
+   "verts": 6161,
+   "polygons": 6088,
+   "shape_keys_total": 71,
+   "shape_keys": [
+    "Basis",
+    "ANBigGlutesG8FV3_05",
+    "ANBigGlutesG8FV3_06",
+    "ANBigGlutesG8FV3_07",
+    "ANBigGlutesG8FV3_08",
+    "ANBigGlutesG8FV3_09",
+    "ANBigGlutesG8FV3_10",
+    "PM1_1",
+    "PM1_2",
+    "B_D",
+    "B_IN",
+    "B_OUT",
+    "B_U",
+    "R_E110",
+    "R_E111",
+    "R_E14",
+    "R_E15",
+    "R_E16",
+    "R_E17",
+    "R_E18",
+    "R_E19",
+    "R_E210",
+    "R_E24",
+    "R_E25",
+    "R_E26",
+    "R_E27",
+    "R_E28",
+    "R_E29",
+    "R_EL5",
+    "R_EL6",
+    "R_EL7",
+    "R_EL8",
+    "R_ER5",
+    "R_ER6",
+    "R_ER7",
+    "pJCMFlexGluteClench_L",
+    "pJCMFlexGluteClench_R",
+    "pJCMAbdomen2Fwd_40",
+    "pJCMAbdomen2Side_24_L",
+    "pJCMAbdomen2Side_24_R",
+    "pJCMAbdomenFwd_35",
+    "pJCMPelvisFwd_25",
+    "pJCMThighBack_35_L",
+    "pJCMThighBack_35_R",
+    "pJCMThighFwd_115_L",
+    "pJCMThighFwd_115_R",
+    "pJCMThighFwd_57_L",
+    "pJCMThighFwd_57_R",
+    "pJCMThighSide_85_L",
+    "pJCMThighSide_85_R",
+    "PH3-ThickFitBody-01-0xa55751c",
+    "BatovFBMJuicylvl1",
+    "BatovFBMJuicylvl2",
+    "BatovFBMJuicylvl3",
+    "Razzle MM Body 1 Details",
+    "Razzle MM Body 1 Shape",
+    "Razzle MM Body 2 Details",
+    "Razzle MM Body 2 Shape",
+    "Grimm Body Morph 06-0xa6b6a4e",
+    "Bellly Lower",
+    "Belly Ab 1",
+    "Belly Ab 3",
+    "Belly Beer Belly",
+    "Belly FUPA",
+    "Belly General",
+    "Belly Love Handles",
+    "Belly Old",
+    "Belly Pregnant",
+    "Belly Rib Fat",
+    "Belly Smoother",
+    "Belly Upper"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "bikini-1.001",
+     "images": [
+      {
+       "name": "thong_D.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Desktop/thong_D.png",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "DEF-spine",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-spine.001",
+     "max_weight": 0.655
+    },
+    {
+     "name": "DEF-thigh.R",
+     "max_weight": 0.169
+    },
+    {
+     "name": "DEF-thigh.L",
+     "max_weight": 0.168
+    },
+    {
+     "name": "DEF-thigh.L.001",
+     "max_weight": 0.068
+    },
+    {
+     "name": "DEF-thigh.R.001",
+     "max_weight": 0.068
+    },
+    {
+     "name": "DEF-upper_arm.L",
+     "max_weight": 0.0
+    },
+    {
+     "name": "DEF-upper_arm.R",
+     "max_weight": 0.0
+    }
+   ],
+   "vertex_groups_total": 17
+  },
+  {
+   "name": "Bottom.001",
+   "data_name": "Bottom.001",
+   "verts": 2272,
+   "polygons": 2196,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "Armature",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    },
+    {
+     "name": "SurfaceDeform",
+     "type": "SURFACE_DEFORM",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Pants.001",
+     "images": [
+      {
+       "name": "normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Downloads/normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Pants_Color",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//Pants_Color.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Fishnet.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../Fishnet.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "pants_Mask2.png.001",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//Adri V5.1/pants_Mask2.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Pants_color_Mask2.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//Adri V5.1/Pants_color_Mask2.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "color gradient.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../color gradient.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Pantsmask7.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//Adri V5.1/Pantsmask7.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Pantsmask6.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//Adri V5.1/Pantsmask6.png",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "DEF-spine",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-spine.001",
+     "max_weight": 0.937
+    },
+    {
+     "name": "DEF-thigh.L.001",
+     "max_weight": 0.707
+    },
+    {
+     "name": "DEF-thigh.R.001",
+     "max_weight": 0.707
+    },
+    {
+     "name": "DEF-thigh.L",
+     "max_weight": 0.486
+    },
+    {
+     "name": "DEF-thigh.R",
+     "max_weight": 0.486
+    },
+    {
+     "name": "DEF-spine.002",
+     "max_weight": 0.013
+    },
+    {
+     "name": "DEF-f_index.03.L",
+     "max_weight": 0.0
+    }
+   ],
+   "vertex_groups_total": 95
+  },
+  {
+   "name": "Bra",
+   "data_name": "Bra",
+   "verts": 2422,
+   "polygons": 2256,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": null,
+     "vertex_group": ""
+    },
+    {
+     "name": "Subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    },
+    {
+     "name": "Armature",
+     "type": "ARMATURE",
+     "object": null,
+     "vertex_group": ""
+    },
+    {
+     "name": "Armature.001",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "top-1",
+     "images": [
+      {
+       "name": "X-Fashion_Flora_s_Lingerie_Top_N",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "C:/Users/Public/Documents/My DAZ 3D Library/Runtime/Textures/xtrart-3d/X-Fashion_Flora's_Lingerie/X-Fashion_Flora's_Lingerie_Top_N.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Downloads/normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "pectoral.L",
+     "max_weight": 0.945
+    },
+    {
+     "name": "pectoral.R",
+     "max_weight": 0.945
+    },
+    {
+     "name": "DEF-spine.003",
+     "max_weight": 0.936
+    },
+    {
+     "name": "DEF-shoulder.L",
+     "max_weight": 0.844
+    },
+    {
+     "name": "DEF-shoulder.R",
+     "max_weight": 0.844
+    },
+    {
+     "name": "DEF-spine.002",
+     "max_weight": 0.466
+    },
+    {
+     "name": "DEF-spine.004",
+     "max_weight": 0.334
+    },
+    {
+     "name": "DEF-upper_arm.L",
+     "max_weight": 0.186
+    }
+   ],
+   "vertex_groups_total": 13
+  },
+  {
+   "name": "Dress",
+   "data_name": "Dress",
+   "verts": 7213,
+   "polygons": 7081,
+   "shape_keys_total": 151,
+   "shape_keys": [
+    "Basis",
+    "pPBMlBreastsFlatten",
+    "pPBMlBreastsHangForward",
+    "pPBMrBreastsFlatten",
+    "pPBMrBreastsHangForward",
+    "AN_BreastsG8V1_01",
+    "AN_BreastsG8V1_02",
+    "AN_BreastsG8V1_03",
+    "AN_BreastsG8V1_04",
+    "AN_BreastsG8V1_05",
+    "AN_BreastsG8V1_06",
+    "AN_BreastsG8V1_07",
+    "AN_BreastsG8V1_08",
+    "AN_BreastsG8V1_09",
+    "AN_BreastsG8V1_10",
+    "ANBigGlutesG8FV3_05",
+    "ANBigGlutesG8FV3_06",
+    "ANBigGlutesG8FV3_07",
+    "ANBigGlutesG8FV3_08",
+    "ANBigGlutesG8FV3_09",
+    "ANBigGlutesG8FV3_10",
+    "RB10-0xa48f73c",
+    "RB11-0xa48f73c",
+    "RB12-0xa48f73c",
+    "RB13-0xa48f73c",
+    "RB2-0xa48f73c",
+    "RB3-0xa48f73c",
+    "RB4-0xa48f73c",
+    "RB5-0xa48f73c",
+    "RB6-0xa48f73c",
+    "RB7-0xa48f73c",
+    "RB8-0xa48f73c",
+    "RB9-0xa48f73c",
+    "PM1_1",
+    "PM1_2",
+    "PM1_3",
+    "PM1_4",
+    "PM1_5",
+    "PM1_6",
+    "B_D",
+    "B_IN",
+    "B_OUT",
+    "B_U",
+    "R_E110",
+    "R_E111",
+    "R_E112",
+    "R_E13",
+    "R_E14",
+    "R_E15",
+    "R_E16",
+    "R_E17",
+    "R_E18",
+    "R_E19",
+    "R_E210",
+    "R_E211",
+    "R_E23",
+    "R_E24",
+    "R_E25",
+    "R_E26",
+    "R_E27",
+    "R_E28",
+    "R_E29",
+    "R_EL10",
+    "R_EL5",
+    "R_EL6",
+    "R_EL7",
+    "R_EL8",
+    "R_EL9",
+    "R_ER5",
+    "R_ER6",
+    "R_ER7",
+    "R_ER8",
+    "R_ER9",
+    "eJCMAngry_HD_div2",
+    "facs_bs_MouthStretchLeft_div2",
+    "facs_bs_MouthStretchRight_div2",
+    "pJCMFlexCollarUpperBack_L",
+    "pJCMFlexCollarUpperBack_R",
+    "pJCMFlexGluteClench_L",
+    "pJCMFlexGluteClench_R",
+    "pJCMFlexHamstring_L",
+    "pJCMFlexHamstring_R",
+    "pJCMFlexQuad_L",
+    "pJCMFlexQuad_R",
+    "pJCMAbdomen2Fwd_40",
+    "pJCMAbdomen2Side_24_L",
+    "pJCMAbdomen2Side_24_R",
+    "pJCMAbdomenFwd_35",
+    "pJCMAbdomenLowerFwd_Navel",
+    "pJCMAbdomenUpperFwd_Navel",
+    "pJCMChestFwd_35",
+    "pJCMChestSide_24_L",
+    "pJCMChestSide_24_R",
+    "pJCMCollarTwist_n30_L",
+    "pJCMCollarTwist_n30_R",
+    "pJCMCollarTwist_p30_L",
+    "pJCMCollarTwist_p30_R",
+    "pJCMCollarUp_55_L",
+    "pJCMCollarUp_55_R",
+    "pJCMHeadFwd_25",
+    "pJCMNeckBack_27",
+    "pJCMNeckFwd_35",
+    "pJCMNeckLowerSide_40_L",
+    "pJCMNeckLowerSide_40_R",
+    "pJCMNeckTwist_22_L",
+    "pJCMNeckTwist_22_R",
+    "pJCMPelvisFwd_25",
+    "pJCMShinBend_155_L",
+    "pJCMShinBend_155_R",
+    "pJCMShinBend_90_L",
+    "pJCMShinBend_90_R",
+    "pJCMShldrDown_40_L",
+    "pJCMShldrDown_40_R",
+    "pJCMShldrFront_n110_Bend_n40_L",
+    "pJCMShldrFront_n110_Bend_p90_L",
+    "pJCMShldrFront_p110_Bend_n90_R",
+    "pJCMShldrFront_p110_Bend_p40_R",
+    "pJCMShldrFwd_110_L",
+    "pJCMShldrFwd_110_R",
+    "pJCMShldrUp_90_L",
+    "pJCMShldrUp_90_R",
+    "pJCMThighBack_35_L",
+    "pJCMThighBack_35_R",
+    "pJCMThighFwd_115_L",
+    "pJCMThighFwd_115_R",
+    "pJCMThighFwd_57_L",
+    "pJCMThighFwd_57_R",
+    "pJCMThighSide_85_L",
+    "pJCMThighSide_85_R",
+    "PH3-ThickFitBody-01-0xa55751c",
+    "BatovFBMJuicylvl1",
+    "BatovFBMJuicylvl2",
+    "BatovFBMJuicylvl3",
+    "Razzle MM Body 1 Details",
+    "Razzle MM Body 1 Shape",
+    "Razzle MM Body 2 Details",
+    "Razzle MM Body 2 Shape",
+    "Razzle MM Body 2 Traps Fix",
+    "Grimm Body Morph 06-0xa6b6a4e",
+    "Bellly Lower",
+    "Belly Ab 1",
+    "Belly Ab 3",
+    "Belly Beer Belly",
+    "Belly FUPA",
+    "Belly General",
+    "Belly Love Handles",
+    "Belly Old",
+    "Belly Pregnant",
+    "Belly Rib Fat",
+    "Belly Smoother",
+    "Belly Upper"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    },
+    {
+     "name": "Subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Straps-1.001",
+     "images": [
+      {
+       "name": "Dress_N",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Sveva/dForceLateNightsDress/dForce_LateNightsDress_N02.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Dress T5.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Desktop/Dress T5.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dressmask.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Desktop/dressmask.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Dress D3.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Desktop/Dress D3.png",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "DEF-thigh.L",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-thigh.R",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-spine",
+     "max_weight": 0.977
+    },
+    {
+     "name": "DEF-spine.001",
+     "max_weight": 0.961
+    },
+    {
+     "name": "pectoral.L",
+     "max_weight": 0.946
+    },
+    {
+     "name": "pectoral.R",
+     "max_weight": 0.946
+    },
+    {
+     "name": "DEF-spine.002",
+     "max_weight": 0.928
+    },
+    {
+     "name": "DEF-shoulder.L",
+     "max_weight": 0.847
+    }
+   ],
+   "vertex_groups_total": 18
+  },
+  {
+   "name": "Eyelashes",
+   "data_name": "Eyelashes",
+   "verts": 464,
+   "polygons": 352,
+   "shape_keys_total": 67,
+   "shape_keys": [
+    "Basis",
+    "AN_NoseG8V2_01",
+    "AN_NoseG8V2_03",
+    "AN_NoseG8V2_04",
+    "AN_NoseG8V2_05",
+    "PHMBrowCompression_HD_div2",
+    "PHMNoseCompression_HD_div2",
+    "eJCMAfraid_HD_div2",
+    "eJCMAngry_HD_div2",
+    "eJCMFlirting_HD_div2",
+    "eJCMFrown_HD_div2",
+    "eJCMShock_HD_div2",
+    "eJCMSmileFullFace_HD_div2",
+    "eJCMSmileOpenFullFace_HD_div2",
+    "eJCMSurprise_HD_div2",
+    "facs_BrowDownLeft",
+    "facs_BrowDownRight",
+    "facs_bs_BrowInnerUpLeft_div2",
+    "facs_bs_BrowInnerUpRight_div2",
+    "facs_BrowOuterUpLeft",
+    "facs_BrowOuterUpRight",
+    "facs_bs_CheekSquintLeft_div2",
+    "facs_bs_CheekSquintRight_div2",
+    "facs_bs_EyeLookInLeft_div2",
+    "facs_bs_EyeLookInRight_div2",
+    "facs_bs_EyeLookOutLeft_div2",
+    "facs_bs_EyeLookOutRight_div2",
+    "facs_bs_EyeSquintLeft_div2",
+    "facs_bs_EyeSquintRight_div2",
+    "facs_bs_MouthSmileLeft_div2",
+    "facs_bs_MouthSmileRight_div2",
+    "facs_bs_MouthUpperUpLeft_div2",
+    "facs_bs_MouthUpperUpRight_div2",
+    "facs_bs_NoseSneerLeft_div2",
+    "facs_bs_NoseSneerRight_div2",
+    "facs_cbs_EBL_BIU_div2",
+    "facs_cbs_EBL_BOUL_div2",
+    "facs_cbs_EBL_CSL_div2",
+    "facs_cbs_EBLxELDL_div2",
+    "facs_cbs_EBL_ELIL_div2",
+    "facs_cbs_EBL_ELOL_div2",
+    "facs_cbs_EBLxELUL_div2",
+    "facs_cbs_EBL_ESL_div2",
+    "facs_cbs_EBL_NSL_div2",
+    "facs_cbs_EBR_BIU_div2",
+    "facs_cbs_EBR_BOUR_div2",
+    "facs_cbs_EBR_CSR_div2",
+    "facs_cbs_EBRxELDR_div2",
+    "facs_cbs_EBR_ELIR_div2",
+    "facs_cbs_EBR_ELOR_div2",
+    "facs_cbs_EBRxELUR_div2",
+    "facs_cbs_EBR_ESR_div2",
+    "facs_cbs_EBR_NSR_div2",
+    "facs_cbs_EyeBlinkLeft_div2",
+    "facs_cbs_EyeBlinkRight_div2",
+    "facs_cbs_EyeLookDownLeft_div2",
+    "facs_cbs_EyeLookDownRight_div2",
+    "facs_cbs_EyeLookUpLeft_div2",
+    "facs_cbs_EyeLookUpRight_div2",
+    "facs_cbs_EyesWideLeft_div2",
+    "facs_cbs_EyesWideRight_div2",
+    "BatovFBMJuicylvl1",
+    "BatovFBMJuicylvl2",
+    "BatovFBMJuicylvl3",
+    "Razzle MM Body 1 Shape",
+    "Razzle MM Body 2 Shape",
+    "Grimm Body Morph 06-0xa6b6a4e"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    },
+    {
+     "name": "Subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "EyeMoisture-4",
+     "images": []
+    },
+    {
+     "name": "Eyelashes-1",
+     "images": [
+      {
+       "name": "Eyelashes",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Eyelashes.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "eyelidInner.L",
+     "max_weight": 0.839
+    },
+    {
+     "name": "eyelidInner.R",
+     "max_weight": 0.839
+    },
+    {
+     "name": "eyelidLower.L",
+     "max_weight": 0.833
+    },
+    {
+     "name": "eyelidLower.R",
+     "max_weight": 0.833
+    },
+    {
+     "name": "eyelidOuter.L",
+     "max_weight": 0.813
+    },
+    {
+     "name": "eyelidOuter.R",
+     "max_weight": 0.813
+    },
+    {
+     "name": "eyelidUpper.L",
+     "max_weight": 0.803
+    },
+    {
+     "name": "eyelidUpper.R",
+     "max_weight": 0.803
+    }
+   ],
+   "vertex_groups_total": 16
+  },
+  {
+   "name": "GZM_Foot",
+   "data_name": "GZM_Foot",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_Gaze",
+   "data_name": "GZM_Gaze",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_Knuckle",
+   "data_name": "GZM_Knuckle",
+   "verts": 18,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_MJaw",
+   "data_name": "GZM_MJaw",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_MTongue",
+   "data_name": "GZM_MTongue",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_Pectoral",
+   "data_name": "GZM_Pectoral",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "Hair 1",
+   "data_name": "Hair 1",
+   "verts": 63720,
+   "polygons": 61596,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "Armature Hair",
+     "type": "ARMATURE",
+     "object": "Hair 1 Rig",
+     "vertex_group": ""
+    },
+    {
+     "name": "Subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Hair Bottom-12.002",
+     "images": [
+      {
+       "name": "Hair_Top_02_NRM.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 NRM.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_05_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Hair_Top_02_A.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 A.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Bottom Roots-12.002",
+     "images": [
+      {
+       "name": "Hair_Top_02_NRM.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 NRM.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_05_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Hair_Top_02_A.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 A.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Mid-12.002",
+     "images": [
+      {
+       "name": "Hair_Top_02_NRM.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 NRM.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_05_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Hair_Top_02_A.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 A.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Mid Roots-12.002",
+     "images": [
+      {
+       "name": "Hair_Top_02_NRM.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 NRM.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_05_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Hair_Top_02_A.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 A.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Mid 2-12.002",
+     "images": [
+      {
+       "name": "Hair_Top_02_NRM.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 NRM.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_05_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Hair_Top_02_A.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 A.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Mid 2 Roots-12.002",
+     "images": [
+      {
+       "name": "Hair_Top_02_NRM.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 NRM.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_05_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Hair_Top_02_A.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 A.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Top Roots-12.002",
+     "images": [
+      {
+       "name": "Hair_Top_01_NRM.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 01 NRM.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_05_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Hair_Top_01_A.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 01 A.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Top-12.002",
+     "images": [
+      {
+       "name": "Hair_Top_01_NRM.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 01 NRM.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_05_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Hair_Top_01_A.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 01 A.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Top Thin-12.002",
+     "images": [
+      {
+       "name": "Hair_Thin_02_NRM.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 02 NRM.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_06_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "dFCBH_Brown_Multi_05_SSS.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Hair_Thin_02_A.002",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 02 A.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "head",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_5_0",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_5_1",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_5_3",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_5_6",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_5_7",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_4_0",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_4_1",
+     "max_weight": 1.0
+    }
+   ],
+   "vertex_groups_total": 89
+  },
+  {
+   "name": "Hair 2",
+   "data_name": "dForce Romantic Curly Hair.001",
+   "verts": 86237,
+   "polygons": 84084,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "Armature Hair",
+     "type": "ARMATURE",
+     "object": "Hair 2 Rig",
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Hair Bottom Roots-4.001",
+     "images": [
+      {
+       "name": "RCH_Top_Hair_01_normal.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_normal.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01-3_albedo.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01-3_albedo.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01_translucency.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_translucency.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01_depth.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_depth.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Bottom-4.001",
+     "images": [
+      {
+       "name": "RCH_Top_Hair_01_normal.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_normal.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01-3_albedo.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01-3_albedo.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01_translucency.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_translucency.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01_depth.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_depth.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Top Roots-4.001",
+     "images": [
+      {
+       "name": "RCH_Top_Hair_01_normal.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_normal.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01-3_albedo.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01-3_albedo.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01_translucency.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_translucency.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01_depth.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_depth.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Top-4.001",
+     "images": [
+      {
+       "name": "RCH_Top_Hair_01_normal.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_normal.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01-3_albedo.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01-3_albedo.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01_translucency.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_translucency.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Top_Hair_01_depth.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_depth.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Top Thin Roots-4.001",
+     "images": [
+      {
+       "name": "RCH_Thin_Hair_04_normal.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_normal.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Thin_Hair_04-3_albedo.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04-3_albedo.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Thin_Hair_04_translucency.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_translucency.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Thin_Hair_04_depth.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_depth.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    },
+    {
+     "name": "Hair Top Thin-4.001",
+     "images": [
+      {
+       "name": "RCH_Thin_Hair_04_normal.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_normal.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Thin_Hair_04-3_albedo.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04-3_albedo.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Thin_Hair_04_translucency.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_translucency.jpg",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "RCH_Thin_Hair_04_depth.004",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_depth.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "head",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_3_0",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_3_1",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_3_2",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_3_3",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_3_4",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_3_5",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Hair_3_6",
+     "max_weight": 1.0
+    }
+   ],
+   "vertex_groups_total": 57
+  },
+  {
+   "name": "Necklace",
+   "data_name": "Necklace",
+   "verts": 2728,
+   "polygons": 2726,
+   "shape_keys_total": 61,
+   "shape_keys": [
+    "Basis",
+    "pPBMlBreastsFlatten",
+    "pPBMlBreastsHangForward",
+    "pPBMrBreastsFlatten",
+    "pPBMrBreastsHangForward",
+    "AN_BreastsG8V1_01",
+    "AN_BreastsG8V1_02",
+    "AN_BreastsG8V1_03",
+    "AN_BreastsG8V1_04",
+    "AN_BreastsG8V1_05",
+    "AN_BreastsG8V1_06",
+    "AN_BreastsG8V1_07",
+    "AN_BreastsG8V1_08",
+    "AN_BreastsG8V1_09",
+    "AN_BreastsG8V1_10",
+    "RB5-0xa48f73c",
+    "RB6-0xa48f73c",
+    "RB7-0xa48f73c",
+    "RB8-0xa48f73c",
+    "RB9-0xa48f73c",
+    "DTM_04",
+    "DTM_05",
+    "eJCMAfraid_HD_div2",
+    "eJCMAngry_HD_div2",
+    "facs_bs_MouthStretchLeft_div2",
+    "facs_bs_MouthStretchRight_div2",
+    "pJCMFlexCollarUpperBack_L",
+    "pJCMFlexCollarUpperBack_R",
+    "pJCMCollarTwist_n30_L",
+    "pJCMCollarTwist_n30_R",
+    "pJCMCollarTwist_p30_L",
+    "pJCMCollarTwist_p30_R",
+    "pJCMCollarUp_55_L",
+    "pJCMCollarUp_55_R",
+    "pJCMHeadFwd_25",
+    "pJCMNeckBack_27",
+    "pJCMNeckFwd_35",
+    "pJCMNeckLowerSide_40_L",
+    "pJCMNeckLowerSide_40_R",
+    "pJCMNeckTwist_22_L",
+    "pJCMNeckTwist_22_R",
+    "pJCMShldrFront_n110_Bend_n40_L",
+    "pJCMShldrFront_n110_Bend_p90_L",
+    "pJCMShldrFront_p110_Bend_n90_R",
+    "pJCMShldrFront_p110_Bend_p40_R",
+    "pJCMShldrFwd_110_L",
+    "pJCMShldrFwd_110_R",
+    "pJCMShldrUp_90_L",
+    "pJCMShldrUp_90_R",
+    "PH3-ThickFitBody-01-0xa55751c",
+    "BatovFBMJuicylvl1",
+    "BatovFBMJuicylvl2",
+    "BatovFBMJuicylvl3",
+    "Razzle MM Body 1 Details",
+    "Razzle MM Body 1 Shape",
+    "Razzle MM Body 2 Details",
+    "Razzle MM Body 2 Shape",
+    "Razzle MM Body 2 Traps Fix",
+    "Grimm Body Morph 06-0xa6b6a4e",
+    "Belly General",
+    "Belly Rib Fat"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "RockyShoo Necklace Ring-1",
+     "images": []
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "DEF-spine.004",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-spine.005",
+     "max_weight": 0.588
+    },
+    {
+     "name": "Rigidity",
+     "max_weight": 0.499
+    }
+   ],
+   "vertex_groups_total": 3
+  },
+  {
+   "name": "Pantie",
+   "data_name": "Pantie",
+   "verts": 6329,
+   "polygons": 6108,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": null,
+     "vertex_group": ""
+    },
+    {
+     "name": "Armature",
+     "type": "ARMATURE",
+     "object": null,
+     "vertex_group": ""
+    },
+    {
+     "name": "Armature.001",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Bikini-1",
+     "images": [
+      {
+       "name": "normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Downloads/normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "DEF-spine",
+     "max_weight": 1.0
+    },
+    {
+     "name": "DEF-spine.001",
+     "max_weight": 0.875
+    },
+    {
+     "name": "DEF-thigh.L",
+     "max_weight": 0.119
+    },
+    {
+     "name": "DEF-thigh.R",
+     "max_weight": 0.119
+    },
+    {
+     "name": "DEF-thigh.L.001",
+     "max_weight": 0.062
+    },
+    {
+     "name": "DEF-thigh.R.001",
+     "max_weight": 0.062
+    },
+    {
+     "name": "DEF-spine.002",
+     "max_weight": 0.01
+    }
+   ],
+   "vertex_groups_total": 7
+  },
+  {
+   "name": "Pastie",
+   "data_name": "PAstie",
+   "verts": 1264,
+   "polygons": 1240,
+   "shape_keys_total": 557,
+   "shape_keys": [
+    "Basis",
+    "pPBMlBreastsFlatten",
+    "pPBMlBreastsHangForward",
+    "pPBMrBreastsFlatten",
+    "pPBMrBreastsHangForward",
+    "AN_BreastsG8V1_01",
+    "AN_BreastsG8V1_02",
+    "AN_BreastsG8V1_03",
+    "AN_BreastsG8V1_04",
+    "AN_BreastsG8V1_05",
+    "AN_BreastsG8V1_06",
+    "AN_BreastsG8V1_07",
+    "AN_BreastsG8V1_08",
+    "AN_BreastsG8V1_09",
+    "AN_BreastsG8V1_10",
+    "AN_NoseG8V2_01",
+    "AN_NoseG8V2_02",
+    "AN_NoseG8V2_03",
+    "AN_NoseG8V2_04",
+    "AN_NoseG8V2_05",
+    "ANBigGlutesG8FV3_05",
+    "ANBigGlutesG8FV3_06",
+    "ANBigGlutesG8FV3_07",
+    "ANBigGlutesG8FV3_08",
+    "ANBigGlutesG8FV3_09",
+    "ANBigGlutesG8FV3_10",
+    "RB1-0xa48f73c",
+    "RB10-0xa48f73c",
+    "RB11-0xa48f73c",
+    "RB12-0xa48f73c",
+    "RB13-0xa48f73c",
+    "RB14-0xa48f73c",
+    "RB15-0xa48f73c",
+    "RB2-0xa48f73c",
+    "RB3-0xa48f73c",
+    "RB4-0xa48f73c",
+    "RB5-0xa48f73c",
+    "RB6-0xa48f73c",
+    "RB7-0xa48f73c",
+    "RB8-0xa48f73c",
+    "RB9-0xa48f73c",
+    "PM1_1",
+    "PM1_2",
+    "PM1_3",
+    "PM1_4",
+    "PM1_5",
+    "PM1_6",
+    "B_D",
+    "B_IN",
+    "B_OUT",
+    "B_U",
+    "R_E11",
+    "R_E110",
+    "R_E111",
+    "R_E112",
+    "R_E113",
+    "R_E114",
+    "R_E115",
+    "R_E12",
+    "R_E13",
+    "R_E14",
+    "R_E15",
+    "R_E16",
+    "R_E17",
+    "R_E18",
+    "R_E19",
+    "R_E21",
+    "R_E210",
+    "R_E211",
+    "R_E212",
+    "R_E213",
+    "R_E214",
+    "R_E215",
+    "R_E22",
+    "R_E23",
+    "R_E24",
+    "R_E25",
+    "R_E26",
+    "R_E27",
+    "R_E28",
+    "R_E29",
+    "R_EL1",
+    "R_EL10",
+    "R_EL11",
+    "R_EL12",
+    "R_EL13",
+    "R_EL14",
+    "R_EL15",
+    "R_EL2",
+    "R_EL3",
+    "R_EL4",
+    "R_EL5",
+    "R_EL6",
+    "R_EL7",
+    "R_EL8",
+    "R_EL9",
+    "R_ER1",
+    "R_ER10",
+    "R_ER11",
+    "R_ER12",
+    "R_ER13",
+    "R_ER14",
+    "R_ER15",
+    "R_ER2",
+    "R_ER3",
+    "R_ER4",
+    "R_ER5",
+    "R_ER6",
+    "R_ER7",
+    "R_ER8",
+    "R_ER9",
+    "DTM_01",
+    "DTM_02",
+    "DTM_03",
+    "DTM_04",
+    "DTM_05",
+    "PHMBrowCompression_HD_div2",
+    "ePHMCheekCreaseL",
+    "ePHMCheekCreaseR",
+    "PHMCheeksDimpleCreaseL_HD_div2",
+    "PHMCheeksDimpleCreaseR_HD_div2",
+    "PHMNoseCompression_HD_div2",
+    "eJCMAfraid_HD_div2",
+    "eJCMAngry_HD_div2",
+    "eJCMFlirting_HD_div2",
+    "eJCMFrown_HD_div2",
+    "eJCMShock_HD_div2",
+    "eJCMSmileFullFace_HD_div2",
+    "eJCMSmileOpenFullFace_HD_div2",
+    "eJCMSurprise_HD_div2",
+    "facs_BrowDownLeft",
+    "facs_BrowDownRight",
+    "facs_bs_BrowInnerUpLeft_div2",
+    "facs_bs_BrowInnerUpRight_div2",
+    "facs_BrowOuterUpLeft",
+    "facs_BrowOuterUpRight",
+    "facs_bs_CheekPuffLeft_div2",
+    "facs_bs_CheekPuffRight_div2",
+    "facs_bs_CheekSquintLeft_div2",
+    "facs_bs_CheekSquintRight_div2",
+    "facs_bs_EyeLookInLeft_div2",
+    "facs_bs_EyeLookInRight_div2",
+    "facs_bs_EyeLookOutLeft_div2",
+    "facs_bs_EyeLookOutRight_div2",
+    "facs_bs_EyeSquintLeft_div2",
+    "facs_bs_EyeSquintRight_div2",
+    "facs_bs_MouthClose_div2",
+    "facs_bs_MouthDimpleLeft_div2",
+    "facs_bs_MouthDimpleRight_div2",
+    "facs_bs_MouthFrownLeft_div2",
+    "facs_bs_MouthFrownRight_div2",
+    "facs_bs_MouthFunnel_div2",
+    "facs_bs_MouthLeft_div2",
+    "facs_bs_MouthLowerDownLeft_div2",
+    "facs_bs_MouthLowerDownRight_div2",
+    "facs_bs_MouthPressLeft_div2",
+    "facs_bs_MouthPressRight_div2",
+    "facs_bs_MouthPucker_div2",
+    "facs_bs_MouthRight_div2",
+    "facs_bs_MouthRollLower_div2",
+    "facs_bs_MouthRollUpper_div2",
+    "facs_bs_MouthShrugLower_div2",
+    "facs_bs_MouthShrugUpper_div2",
+    "facs_bs_MouthSmileLeft_div2",
+    "facs_bs_MouthSmileRight_div2",
+    "facs_bs_MouthStretchLeft_div2",
+    "facs_bs_MouthStretchRight_div2",
+    "facs_bs_MouthUpperUpLeft_div2",
+    "facs_bs_MouthUpperUpRight_div2",
+    "facs_bs_NasalFlare_div2",
+    "facs_bs_NoseSneerLeft_div2",
+    "facs_bs_NoseSneerRight_div2",
+    "facs_bs_TongueIn",
+    "facs_bs_TongueNarrow",
+    "facs_bs_TongueOut",
+    "facs_bs_TongueTipNarrow",
+    "facs_bs_TongueTipWide",
+    "MCM_facs_BDL_xBIU",
+    "MCM_facs_BDR_xBIU",
+    "facs_cbs_BIUxBOUL_div2",
+    "facs_cbs_BIUxBOUR_div2",
+    "facs_cbs_EBL_BIU_div2",
+    "facs_cbs_EBL_BOUL_div2",
+    "facs_cbs_EBL_CSL_div2",
+    "facs_cbs_EBLxELDL_div2",
+    "facs_cbs_EBL_ELIL_div2",
+    "facs_cbs_EBL_ELOL_div2",
+    "facs_cbs_EBLxELUL_div2",
+    "facs_cbs_EBL_ESL_div2",
+    "facs_cbs_EBL_NSL_div2",
+    "facs_cbs_EBR_BIU_div2",
+    "facs_cbs_EBR_BOUR_div2",
+    "facs_cbs_EBR_CSR_div2",
+    "facs_cbs_EBRxELDR_div2",
+    "facs_cbs_EBR_ELIR_div2",
+    "facs_cbs_EBR_ELOR_div2",
+    "facs_cbs_EBRxELUR_div2",
+    "facs_cbs_EBR_ESR_div2",
+    "facs_cbs_EBR_NSR_div2",
+    "facs_cbs_EyeBlinkLeft_div2",
+    "facs_cbs_EyeBlinkRight_div2",
+    "facs_cbs_EyeLookDownLeft_div2",
+    "facs_cbs_EyeLookDownRight_div2",
+    "facs_cbs_EyeLookUpLeft_div2",
+    "facs_cbs_EyeLookUpRight_div2",
+    "facs_cbs_EyesWideLeft_div2",
+    "facs_cbs_EyesWideRight_div2",
+    "facs_cbs_JO_JL_div2",
+    "facs_cbs_JO_JR_div2",
+    "facs_cbs_JO_MF_div2",
+    "facs_cbs_JO_ML_div2",
+    "facs_cbs_JO_MR_div2",
+    "facs_cbs_JawForward_div2",
+    "facs_cbs_JawLeft_div2",
+    "facs_cbs_JawOpen_div2",
+    "facs_cbs_JawRecess_div2",
+    "facs_cbs_JawRight_div2",
+    "facs_cbs_MP_CPL_div2",
+    "facs_cbs_MP_CPR_div2",
+    "facs_cbs_MP_MC_div2",
+    "facs_cbs_MP_MF_div2",
+    "facs_cbs_MSL_MDL_div2",
+    "facs_cbs_MSR_MDR_div2",
+    "facs_cbs_MouthPuckerDetails_div2",
+    "pJCMFlexBiceps_L",
+    "pJCMFlexBiceps_R",
+    "pJCMFlexCalf_L",
+    "pJCMFlexCalf_R",
+    "pJCMFlexCollarUpperBack_L",
+    "pJCMFlexCollarUpperBack_R",
+    "pJCMFlexGluteClench_L",
+    "pJCMFlexGluteClench_R",
+    "pJCMFlexHamstring_L",
+    "pJCMFlexHamstring_R",
+    "pJCMFlexQuad_L",
+    "pJCMFlexQuad_R",
+    "pJCMFlexTriceps_L",
+    "pJCMFlexTriceps_R",
+    "pJCMAbdomen2Fwd_40",
+    "pJCMAbdomen2Side_24_L",
+    "pJCMAbdomen2Side_24_R",
+    "pJCMAbdomenFwd_35",
+    "pJCMAbdomenLowerFwd_Navel",
+    "pJCMAbdomenUpperFwd_Navel",
+    "pJCMChestFwd_35",
+    "pJCMChestSide_24_L",
+    "pJCMChestSide_24_R",
+    "pJCMCollarTwist_n30_L",
+    "pJCMCollarTwist_n30_R",
+    "pJCMCollarTwist_p30_L",
+    "pJCMCollarTwist_p30_R",
+    "pJCMCollarUp_55_L",
+    "pJCMCollarUp_55_R",
+    "pJCMFootDwn_75_L",
+    "pJCMFootDwn_75_R",
+    "pJCMHDFootUp_40_L",
+    "pJCMHDFootUp_40_R",
+    "pJCMForeArmFwdL",
+    "pJCMForeArmFwdR",
+    "pJCMForeArmFwd_75_L",
+    "pJCMForeArmFwd_75_R",
+    "pJCMHandDwn_70_L",
+    "pJCMHandDwn_70_R",
+    "pJCMHandUp_80_L",
+    "pJCMHandUp_80_R",
+    "pJCMHeadBack_27",
+    "pJCMHeadFwd_25",
+    "pJCMNeckBack_27",
+    "pJCMNeckFwd_35",
+    "pJCMNeckLowerSide_40_L",
+    "pJCMNeckLowerSide_40_R",
+    "pJCMNeckTwist_22_L",
+    "pJCMNeckTwist_22_R",
+    "pJCMPelvisFwd_25",
+    "pJCMShinBend_155_L",
+    "pJCMShinBend_155_R",
+    "pJCMShinBend_90_L",
+    "pJCMShinBend_90_R",
+    "pJCMShldrDown_40_L",
+    "pJCMShldrDown_40_R",
+    "pJCMShldrFront_n110_Bend_n40_L",
+    "pJCMShldrFront_n110_Bend_p90_L",
+    "pJCMShldrFront_p110_Bend_n90_R",
+    "pJCMShldrFront_p110_Bend_p40_R",
+    "pJCMShldrFwd_110_L",
+    "pJCMShldrFwd_110_R",
+    "pJCMShldrUp_90_L",
+    "pJCMShldrUp_90_R",
+    "pJCMThighBack_35_L",
+    "pJCMThighBack_35_R",
+    "pJCMThighFwd_115_L",
+    "pJCMThighFwd_115_R",
+    "pJCMThighFwd_57_L",
+    "pJCMThighFwd_57_R",
+    "pJCMThighSide_85_L",
+    "pJCMThighSide_85_R",
+    "Jaw Lower InOut",
+    "Jaw Lower InOut Assist 1",
+    "Jaw Lower InOut Assist 2",
+    "Jaw Lower InOut Assist 3",
+    "Lips Out Bottom",
+    "Lips Bottom UpDown",
+    "Lips Out Top",
+    "Lips Top UpDown",
+    "Lips Top UpDown Assist",
+    "Lips Top UpDown Assist 2",
+    "Lip Corner InOut",
+    "Lip Corner InOut Assist",
+    "Lip Corner InOut&Wide Assist",
+    "Lip Corner Height",
+    "Lip Corner Height Assist",
+    "Lip Corner Height Assist 2",
+    "Mouth Corner UpDown Assist 2B",
+    "Mouth Corner UpDown Assist 3",
+    "open height 4",
+    "Mouth Open Height Assist",
+    "Mouth Open Wide",
+    "open wide 4",
+    "Mouth Open Width Assist",
+    "Mouth Open Wide&Height Assist",
+    "Mouth Open Width&Height Assist 2",
+    "MouthFull Both",
+    "MouthFull Left",
+    "MouthFull Right",
+    "Open Height Cheek Smoother",
+    "Open Width & Wide & Height  Assist",
+    "Open Width & Wide Assist",
+    "Real Details",
+    "Edge Lumps HD",
+    "Bump Detail HD",
+    "Fine Roughage",
+    "Rough hd1",
+    "Lumpy 2 Detail HD",
+    "Mouth Assist Open",
+    "Width All",
+    "daz width left",
+    "daz width Right",
+    "Mouth Width L+W",
+    "Mouth Width R+W",
+    "Rib Details HD",
+    "ZMouth Open Horizontal",
+    "ZMouth Open V&H Assist",
+    "ZMouth Open Vertical",
+    "ZTongue Base In Assist 1",
+    "ZTongue Base In Assist 2",
+    "ZTongue Base InOut",
+    "ZTongue Base In/Out",
+    "ZTongue Base In&Out Assist 2",
+    "ZTongue Base Raise/Lower",
+    "ZTongue Base Raise&Lower",
+    "ZTongue Curl All Down-Fork Assist",
+    "ZTongue Curl Assist",
+    "ZTongue Curl Assist Neg",
+    "ZTongue Forked Tip Bend Down Assist",
+    "ZTongue Forked Tip Bend Up Assist",
+    "ZTongue Horizontal+Width Assist",
+    "ZTongue L+W Assist",
+    "ZTongue Length",
+    "ZTongue Length Assist",
+    "ZTongue Lower Assist",
+    "ZTongue Out Assist",
+    "ZTongue Ridge Top",
+    "Ztongue Ridge Under",
+    "ZTongue Thickness",
+    "ZTongue Thickness Tip",
+    "forked",
+    "ZTongue Twist L",
+    "ZTongue Twist R",
+    "ZTongue Width",
+    "ZTongue Tip Width",
+    "ZTongue+Curl Down",
+    "ZTongue+Curl Up",
+    "PH3-ThickFitBody-01-0xa55751c",
+    "BatovFBMJuicylvl1",
+    "BatovFBMJuicylvl2",
+    "BatovFBMJuicylvl3",
+    "Razzle MM Body 1 Details",
+    "Razzle MM Body 1 Shape",
+    "Razzle MM Body 2 Details",
+    "Razzle MM Body 2 Shape",
+    "Razzle MM Body 1 Arm Fix",
+    "Razzle MM Body 2 Arm Fix",
+    "Razzle MM Body 2 Traps Fix",
+    "Grimm Body Morph 06-0xa6b6a4e",
+    "Bellly Lower",
+    "Belly Ab 1",
+    "Belly Ab 3",
+    "Belly Beer Belly",
+    "Belly FUPA",
+    "Belly General",
+    "Belly Love Handles",
+    "Belly Old",
+    "Belly Pregnant",
+    "Belly Rib Fat",
+    "Belly Smoother",
+    "Belly Upper",
+    "Anus Gape_Out",
+    "AnusGape_Height",
+    "AnusGape_Width",
+    "Anus_Blow Up",
+    "Anus_Blow Up More 2",
+    "Anus_Blow Up_More 1",
+    "Anus_Open1",
+    "Anus_Open2",
+    "Anus_Open3",
+    "Bridge_Forward",
+    "COR_Vo3_Vfw",
+    "CTRLAuroreSize",
+    "Cameltoe 2_Insert",
+    "Cameltoe 2_Smooth Back",
+    "Cameltoe 2_Wider",
+    "Cameltoe2",
+    "Clitoris Inflate",
+    "Clitoris_Out",
+    "Clitoris_Out2",
+    "Clitoris_Out3",
+    "GP_G8M Shape build",
+    "GP_Penetration Bulge",
+    "Gen Scale X",
+    "Gen Scale Y",
+    "Gen Scale Z",
+    "GenMove_Forward",
+    "GenMove_SS1",
+    "GenMove_SS2",
+    "GenMove_SS3",
+    "GlansClitoris_Expose",
+    "Glutes_Widen2",
+    "HoodRoot_Upper",
+    "Hood_Enlarge",
+    "Hood_Forward",
+    "Hood_Inflate",
+    "Hood_Length",
+    "Hood_Reduce1",
+    "Hood_Reduce2",
+    "Hood_Thin",
+    "Hood_Widen",
+    "Hood_Wrinkles",
+    "Hymen Forward",
+    "Hymen Relax",
+    "Hymen_Pinch",
+    "Hymen_Pinch Move",
+    "Hymen_Smooth",
+    "Labia Majora_Blow Up",
+    "Labia Majora_Blow Up More 1",
+    "Labia Majora_Blow Up More 2",
+    "Labia Majora_Front Fix",
+    "LabiaMajora_EdgeCrease1",
+    "LabiaMajora_EdgeCrease2",
+    "LabiaMajora_Enlarge",
+    "LabiaMajora_Flatten",
+    "LabiaMajora_Inflate",
+    "LabiaMajora_Length",
+    "LabiaMajora_Pinch1 Left",
+    "LabiaMajora_Pinch1Right",
+    "LabiaMajora_Pinch2 Left",
+    "LabiaMajora_Pinch2 Right",
+    "LabiaMajora_Push Back",
+    "LabiaMajora_Pinch3 Left",
+    "LabiaMajora_Pinch3 Right",
+    "LabiaMajora_Pinch4 Left",
+    "LabiaMajora_Pinch4 Right",
+    "LabiaMajora_Pinch5 Left",
+    "LabiaMajora_Pinch5 Right",
+    "LabiaMajora_Smooth Back",
+    "LabiaMajora_Straight",
+    "LabiaMinora_Deflate",
+    "LabiaMinora_Inflate",
+    "LabiaMinora_Inflate_Front",
+    "LabiaMinora_Length1",
+    "LabiaMinora_Length3",
+    "LabiaMinora_Length2",
+    "LabiaMinora_Length4",
+    "LabiaMinora_Length5",
+    "LabiaMinora_Length6",
+    "LabiaMinora_MoveLeft01",
+    "LabiaMinora_MoveLeft02",
+    "LabiaMinora_MoveLeft03",
+    "LabiaMinora_MoveLeft04",
+    "LabiaMinora_MoveLeft05",
+    "LabiaMinora_MoveLeft06",
+    "LabiaMinora_MoveLeft07",
+    "LabiaMinora_MoveLeft08",
+    "LabiaMinora_MoveLeft09",
+    "LabiaMinora_MoveLeft10",
+    "LabiaMinora_MoveLeft11",
+    "LabiaMinora_MoveRight01",
+    "LabiaMinora_MoveRight02",
+    "LabiaMinora_MoveRight03",
+    "LabiaMinora_MoveRight04",
+    "LabiaMinora_MoveRight05",
+    "LabiaMinora_MoveRight06",
+    "LabiaMinora_MoveRight07",
+    "LabiaMinora_MoveRight08",
+    "LabiaMinora_MoveRight09",
+    "LabiaMinora_MoveRight10",
+    "LabiaMinora_MoveRight11",
+    "LabiaMinora_Pinch1Left",
+    "LabiaMinora_Pinch1Right",
+    "LabiaMinora_Pinch2Left",
+    "LabiaMinora_Pinch2Right",
+    "LabiaMinora_Puffy",
+    "LabiaMinora_SmoothBack",
+    "LabiaMinora_Step",
+    "MonsVeneris_Forward",
+    "PBMGlutesLowerDepth",
+    "PBMLegsLength",
+    "PBMThighsSize",
+    "PBMThighsTone",
+    "PBMTorsoLength",
+    "Rectum_Deep",
+    "Urethra_Forward",
+    "Urethra_Open",
+    "Urethra_Wide Open 1",
+    "Urethra_Wide Open 2",
+    "Urethra_Wide Open 3",
+    "Urethra_Wide Open 4",
+    "Urethra_Wide Open_Clit Fix",
+    "VagOpen1_LongitudinalStretch",
+    "VagOpen2_LongitudinalStretch",
+    "VagOpen3_LongitudinalStretch",
+    "Vagina Gape_Out",
+    "Vagina Open_Bend Fix Left",
+    "Vagina Open_Bend Fix Right",
+    "Vagina Open_Bend Fix",
+    "Vagina Open_Bend Fix2",
+    "VaginaGape_Height",
+    "VaginaGape_Width",
+    "Vagina Open 1",
+    "Vagina_Open 1_MoveFW",
+    "Vagina_Open 2",
+    "Vagina_Open 3",
+    "Vagina_Open_SideStretch",
+    "Prolapse_Vag1",
+    "Prolapse_Vag1_More",
+    "Prolapse_Vag2",
+    "Prolapse_Vag2_More",
+    "Prolapse_Vag3",
+    "Prolapse_Vag3_More",
+    "Vagina_Shrink",
+    "pJCM_VO3_ThighSide_85_L",
+    "pJCM_VO3_ThighSide_85_R",
+    "A Open Smother",
+    "A Open Smoother Assist",
+    "Anus Rim Smoother Gen Gap 1",
+    "Anus Rim Smoother Gen Gap 2",
+    "Anus Rim Smoother Gen Gap Null",
+    "Coccyx Adjust 3 Assist",
+    "Gen Gap 1 & 2 Null",
+    "Gen Gap 1 & Alt Null",
+    "Gen Gap 1 & Vag Open Smoother",
+    "Gen Gap 1 Support",
+    "Gen Gap 1Alt & Vag Open Smoother",
+    "Gen Gap 2 & Vag Open Smoother",
+    "Gen Gap 2 Support",
+    "Gen Gap 3 & Vag Open Smoother",
+    "Glute Spread A Open Smoother",
+    "Glute Spread Support"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    },
+    {
+     "name": "Subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Pastie",
+     "images": [
+      {
+       "name": "Torso Mask55.png.001",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Desktop/Torso Mask55.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "rIRp9.jpg",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Downloads/rIRp9.jpg",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "lNipple",
+     "max_weight": 1.0
+    },
+    {
+     "name": "rNipple",
+     "max_weight": 1.0
+    },
+    {
+     "name": "lAreola",
+     "max_weight": 1.0
+    },
+    {
+     "name": "rAreola",
+     "max_weight": 1.0
+    },
+    {
+     "name": "Rigidity",
+     "max_weight": 0.95
+    },
+    {
+     "name": "lBreast",
+     "max_weight": 0.895
+    },
+    {
+     "name": "rBreast",
+     "max_weight": 0.884
+    },
+    {
+     "name": "pectoral.L",
+     "max_weight": 0.152
+    }
+   ],
+   "vertex_groups_total": 191
+  },
+  {
+   "name": "Plane",
+   "data_name": "Plane",
+   "verts": 4,
+   "polygons": 1,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "Subdivision",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Material.001",
+     "images": [
+      {
+       "name": "rock_wall_16_nor_gl_4k.exr",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../../Downloads/rock_wall_16_4k.blend/textures/rock_wall_16_nor_gl_4k.exr",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "Top",
+   "data_name": "Top",
+   "verts": 10247,
+   "polygons": 10176,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "Armature",
+     "type": "ARMATURE",
+     "object": "Adri Rig",
+     "vertex_group": ""
+    },
+    {
+     "name": "SurfaceDeform",
+     "type": "SURFACE_DEFORM",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Top",
+     "images": [
+      {
+       "name": "Hand_Mask2.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//Hand_Mask2.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../../../../../../Downloads/normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Mask Colours3.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//Mask Colours4.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Fishnet.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//../Fishnet.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Top_Mask.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//Top_Mask.png",
+       "has_data": false,
+       "on_disk": false
+      },
+      {
+       "name": "Mask3.png",
+       "size": [
+        0,
+        0
+       ],
+       "packed": true,
+       "filepath": "//Mask3.png",
+       "has_data": false,
+       "on_disk": false
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "DEF-forearm.L.001",
+     "max_weight": 0.967
+    },
+    {
+     "name": "DEF-forearm.R.001",
+     "max_weight": 0.967
+    },
+    {
+     "name": "DEF-upper_arm.L.001",
+     "max_weight": 0.964
+    },
+    {
+     "name": "DEF-upper_arm.R.001",
+     "max_weight": 0.964
+    },
+    {
+     "name": "DEF-forearm.R",
+     "max_weight": 0.962
+    },
+    {
+     "name": "DEF-forearm.L",
+     "max_weight": 0.961
+    },
+    {
+     "name": "DEF-upper_arm.L",
+     "max_weight": 0.958
+    },
+    {
+     "name": "DEF-upper_arm.R",
+     "max_weight": 0.958
+    }
+   ],
+   "vertex_groups_total": 193
+  },
+  {
+   "name": "WGT-rig_chest",
+   "data_name": "WGT-rig_chest",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01.L",
+   "data_name": "WGT-rig_f_index.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01.L.001",
+   "data_name": "WGT-rig_f_index.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01.R",
+   "data_name": "WGT-rig_f_index.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01.R.001",
+   "data_name": "WGT-rig_f_index.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01_ik.L",
+   "data_name": "WGT-rig_f_index.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01_ik.R",
+   "data_name": "WGT-rig_f_index.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01_master.L",
+   "data_name": "WGT-rig_f_index.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01_master.R",
+   "data_name": "WGT-rig_f_index.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.02.L",
+   "data_name": "WGT-rig_f_index.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.02.R",
+   "data_name": "WGT-rig_f_index.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.03.L",
+   "data_name": "WGT-rig_f_index.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.03.R",
+   "data_name": "WGT-rig_f_index.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01.L",
+   "data_name": "WGT-rig_f_middle.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01.L.001",
+   "data_name": "WGT-rig_f_middle.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01.R",
+   "data_name": "WGT-rig_f_middle.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01.R.001",
+   "data_name": "WGT-rig_f_middle.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01_ik.L",
+   "data_name": "WGT-rig_f_middle.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01_ik.R",
+   "data_name": "WGT-rig_f_middle.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01_master.L",
+   "data_name": "WGT-rig_f_middle.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01_master.R",
+   "data_name": "WGT-rig_f_middle.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.02.L",
+   "data_name": "WGT-rig_f_middle.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.02.R",
+   "data_name": "WGT-rig_f_middle.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.03.L",
+   "data_name": "WGT-rig_f_middle.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.03.R",
+   "data_name": "WGT-rig_f_middle.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.L",
+   "data_name": "WGT-rig_f_pinky.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.L.001",
+   "data_name": "WGT-rig_f_pinky.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.R",
+   "data_name": "WGT-rig_f_pinky.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.R.001",
+   "data_name": "WGT-rig_f_pinky.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_ik.L",
+   "data_name": "WGT-rig_f_pinky.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_ik.R",
+   "data_name": "WGT-rig_f_pinky.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_master.L",
+   "data_name": "WGT-rig_f_pinky.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_master.R",
+   "data_name": "WGT-rig_f_pinky.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.02.L",
+   "data_name": "WGT-rig_f_pinky.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.02.R",
+   "data_name": "WGT-rig_f_pinky.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.03.L",
+   "data_name": "WGT-rig_f_pinky.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.03.R",
+   "data_name": "WGT-rig_f_pinky.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01.L",
+   "data_name": "WGT-rig_f_ring.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01.L.001",
+   "data_name": "WGT-rig_f_ring.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01.R",
+   "data_name": "WGT-rig_f_ring.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01.R.001",
+   "data_name": "WGT-rig_f_ring.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01_ik.L",
+   "data_name": "WGT-rig_f_ring.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01_ik.R",
+   "data_name": "WGT-rig_f_ring.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01_master.L",
+   "data_name": "WGT-rig_f_ring.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01_master.R",
+   "data_name": "WGT-rig_f_ring.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.02.L",
+   "data_name": "WGT-rig_f_ring.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.02.R",
+   "data_name": "WGT-rig_f_ring.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.03.L",
+   "data_name": "WGT-rig_f_ring.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.03.R",
+   "data_name": "WGT-rig_f_ring.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_fk.L",
+   "data_name": "WGT-rig_foot_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_fk.R",
+   "data_name": "WGT-rig_foot_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_heel_ik.L",
+   "data_name": "WGT-rig_foot_heel_ik",
+   "verts": 52,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_heel_ik.R",
+   "data_name": "WGT-rig_foot_heel_ik",
+   "verts": 52,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_ik.L",
+   "data_name": "WGT-rig_foot_ik",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_ik.R",
+   "data_name": "WGT-rig_foot_ik",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_spin_ik.L",
+   "data_name": "WGT-rig_foot_spin_ik",
+   "verts": 52,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_spin_ik.R",
+   "data_name": "WGT-rig_foot_spin_ik",
+   "verts": 52,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_tweak.L",
+   "data_name": "WGT-rig_foot_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_tweak.R",
+   "data_name": "WGT-rig_foot_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_fk.L",
+   "data_name": "WGT-rig_forearm_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_fk.R",
+   "data_name": "WGT-rig_forearm_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.L",
+   "data_name": "WGT-rig_forearm_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.L.001",
+   "data_name": "WGT-rig_forearm_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.R",
+   "data_name": "WGT-rig_forearm_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.R.001",
+   "data_name": "WGT-rig_forearm_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_fk.L",
+   "data_name": "WGT-rig_hand_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_fk.R",
+   "data_name": "WGT-rig_hand_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_ik.L",
+   "data_name": "WGT-rig_hand_ik",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_ik.R",
+   "data_name": "WGT-rig_hand_ik",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_tweak.L",
+   "data_name": "WGT-rig_hand_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_tweak.R",
+   "data_name": "WGT-rig_hand_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_head",
+   "data_name": "WGT-rig_head",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hips",
+   "data_name": "WGT-rig_hips",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_neck",
+   "data_name": "WGT-rig_neck",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_palm.L",
+   "data_name": "WGT-rig_palm",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_palm.R",
+   "data_name": "WGT-rig_palm",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_root",
+   "data_name": "WGT-rig_root",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_fk.L",
+   "data_name": "WGT-rig_shin_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_fk.R",
+   "data_name": "WGT-rig_shin_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_tweak.L",
+   "data_name": "WGT-rig_shin_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_tweak.L.001",
+   "data_name": "WGT-rig_shin_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_tweak.R",
+   "data_name": "WGT-rig_shin_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_tweak.R.001",
+   "data_name": "WGT-rig_shin_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shoulder.L",
+   "data_name": "WGT-rig_shoulder",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shoulder.R",
+   "data_name": "WGT-rig_shoulder",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk",
+   "data_name": "WGT-rig_spine_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk.001",
+   "data_name": "WGT-rig_spine_fk.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk.002",
+   "data_name": "WGT-rig_spine_fk.002",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk.003",
+   "data_name": "WGT-rig_spine_fk.003",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk.004",
+   "data_name": "WGT-rig_spine_fk.004",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_fk.L",
+   "data_name": "WGT-rig_thigh_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_fk.R",
+   "data_name": "WGT-rig_thigh_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_ik.L",
+   "data_name": "WGT-rig_thigh_ik",
+   "verts": 14,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_ik.R",
+   "data_name": "WGT-rig_thigh_ik",
+   "verts": 14,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_ik_target.L",
+   "data_name": "WGT-rig_thigh_ik_target",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_ik_target.R",
+   "data_name": "WGT-rig_thigh_ik_target",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_parent.L",
+   "data_name": "WGT-rig_thigh_parent",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_parent.R",
+   "data_name": "WGT-rig_thigh_parent",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.L",
+   "data_name": "WGT-rig_thigh_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.L.001",
+   "data_name": "WGT-rig_thigh_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.R",
+   "data_name": "WGT-rig_thigh_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.R.001",
+   "data_name": "WGT-rig_thigh_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01.L",
+   "data_name": "WGT-rig_thumb.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01.L.001",
+   "data_name": "WGT-rig_thumb.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01.R",
+   "data_name": "WGT-rig_thumb.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01.R.001",
+   "data_name": "WGT-rig_thumb.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01_ik.L",
+   "data_name": "WGT-rig_thumb.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01_ik.R",
+   "data_name": "WGT-rig_thumb.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01_master.L",
+   "data_name": "WGT-rig_thumb.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01_master.R",
+   "data_name": "WGT-rig_thumb.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.02.L",
+   "data_name": "WGT-rig_thumb.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.02.R",
+   "data_name": "WGT-rig_thumb.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.03.L",
+   "data_name": "WGT-rig_thumb.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.03.R",
+   "data_name": "WGT-rig_thumb.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_toe_fk.L",
+   "data_name": "WGT-rig_toe_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_toe_fk.R",
+   "data_name": "WGT-rig_toe_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_toe_ik.L",
+   "data_name": "WGT-rig_toe_ik",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_toe_ik.R",
+   "data_name": "WGT-rig_toe_ik",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_torso",
+   "data_name": "WGT-rig_torso",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine",
+   "data_name": "WGT-rig_tweak_spine",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.001",
+   "data_name": "WGT-rig_tweak_spine.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.002",
+   "data_name": "WGT-rig_tweak_spine.002",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.003",
+   "data_name": "WGT-rig_tweak_spine.003",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.004",
+   "data_name": "WGT-rig_tweak_spine.004",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.005",
+   "data_name": "WGT-rig_tweak_spine.005",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.006",
+   "data_name": "WGT-rig_tweak_spine.006",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_fk.L",
+   "data_name": "WGT-rig_upper_arm_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_fk.R",
+   "data_name": "WGT-rig_upper_arm_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik.L",
+   "data_name": "WGT-rig_upper_arm_ik",
+   "verts": 14,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik.R",
+   "data_name": "WGT-rig_upper_arm_ik",
+   "verts": 14,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik_target.L",
+   "data_name": "WGT-rig_upper_arm_ik_target",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik_target.R",
+   "data_name": "WGT-rig_upper_arm_ik_target",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_parent.L",
+   "data_name": "WGT-rig_upper_arm_parent",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_parent.R",
+   "data_name": "WGT-rig_upper_arm_parent",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.L",
+   "data_name": "WGT-rig_upper_arm_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.L.001",
+   "data_name": "WGT-rig_upper_arm_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.R",
+   "data_name": "WGT-rig_upper_arm_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.R.001",
+   "data_name": "WGT-rig_upper_arm_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_VIS_thigh_ik_pole.L",
+   "data_name": "WGT-rig_VIS_thigh_ik_pole",
+   "verts": 2,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_VIS_thigh_ik_pole.R",
+   "data_name": "WGT-rig_VIS_thigh_ik_pole",
+   "verts": 2,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_VIS_upper_arm_ik_pole.L",
+   "data_name": "WGT-rig_VIS_upper_arm_ik_pole",
+   "verts": 2,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_VIS_upper_arm_ik_pole.R",
+   "data_name": "WGT-rig_VIS_upper_arm_ik_pole",
+   "verts": 2,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  }
+ ],
+ "images_total": 106,
+ "images": [
+  {
+   "name": "2000_watcher_gift2_displacement_maps_himiko_by_nec91_dde4nhh",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/NecDAZ91/Realistic Feet/2000_watcher_gift2___displacement_maps__himiko_by_necdaz91_dde4nhh.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Adria Head rgb fixed2.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../Desktop/Adria Head rgb fixed2.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Bimbofication_Face_B.jpg",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_B.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Bimbofication_Face_D.jpg",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_D.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Bimbofication_Face_N.jpg",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_N.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Bimbofication_Face_S.jpg",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_S.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Arms_Bump",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Bump.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Arms_Diffuse",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Diffuse.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Arms_Specular",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Specular.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Face_Bump",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Bump.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Face_Diffuse",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Diffuse.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Face_Specular",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Specular.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Legs_Bump",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Bump.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Legs_Diffuse",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Diffuse.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Legs_Specular",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Specular.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Torso_Bump",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Bump.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Torso_Diffuse",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Diffuse.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Blue_Torso_Specular",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Specular.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "color gradient.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../color gradient.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "concrete-depths.exr.001",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../AppData/Local/New textures/concrete-depths.exr",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "dFCBH_Brown_Multi_05_SSS.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "dFCBH_Brown_Multi_06.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "dFCBH_Brown_Multi_06_SSS.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Dress D3.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/Dress D3.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Dress T5.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/Dress T5.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Dress_N",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Sveva/dForceLateNightsDress/dForce_LateNightsDress_N02.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "dressmask.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/dressmask.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Eyelashes",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Eyelashes.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Eyes02",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8Eyes02.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Eyes_Bump",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8Eyes Bump.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "EyesNORMAL",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8EyesNORMAL.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Fishnet.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../Fishnet.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "GoldenPalace_Color",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Color.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "GoldenPalace_Displacement",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Displacement.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "GoldenPalace_NormalMap",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_NormalMap.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "GoldenPalace_Specularity",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Specularity.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "GoldenPalace_Translucency",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Translucency.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "GoldenPalace_Trasparency",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Trasparency.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "GoldenPalace_WetMap",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_WetMap.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Mid_A.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Mid A.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Mid_NRM.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Mid NRM.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_01_A.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 01 A.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_01_NRM.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 01 NRM.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_02_A.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 02 A.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_02_NRM.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 02 NRM.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_03_A.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 03 A.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_03_NRM.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 03 NRM.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_04_A.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 04 A.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_04_NRM.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 04 NRM.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_05_A.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 05 A.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Thin_05_NRM.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 05 NRM.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Top_01_A.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 01 A.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Top_01_NRM.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 01 NRM.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Top_02_A.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 A.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hair_Top_02_NRM.002",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 NRM.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Hand_Mask2.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//Hand_Mask2.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "little_bonus_gift_himiko_old_normal_maps_by_nec91_ddvtf1m",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/NecDAZ91/Realistic Feet/little_bonus_gift__himiko_old_normal_maps_by_necdaz91_ddvtf1m.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Mask Colours3.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//Mask Colours4.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Mask3.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//Mask3.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "MicroDetail_Main",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Necdaz3D/NecFeet_2/MicroDetail_Main.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Mouth_D_2.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_D_2.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Mouth_N_2.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_N_2.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Mouth_R_2.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_R_2.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Noise",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Noise.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Downloads/normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Pants_Color",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//Pants_Color.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Pants_color_Mask2.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//Adri V5.1/Pants_color_Mask2.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "pants_Mask2.png.001",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//Adri V5.1/pants_Mask2.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Pantsmask6.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//Adri V5.1/Pantsmask6.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Pantsmask7.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//Adri V5.1/Pantsmask7.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Hair_Roots_01-3_albedo.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Hair Roots 01-3_albedo.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Hair_Roots_01_depth.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Hair Roots 01_depth.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Hair_Roots_01_normal.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Hair Roots 01_normal.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Hair_Roots_01_translucency.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Hair Roots 01_translucency.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_01-3_albedo.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 01-3_albedo.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_01_depth.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 01_depth.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_01_normal.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 01_normal.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_01_translucency.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 01_translucency.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_02-3_albedo.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 02-3_albedo.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_02_depth.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 02_depth.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_02_normal.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 02_normal.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_02_translucency.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 02_translucency.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_03-3_albedo.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 03-3_albedo.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_03_depth.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 03_depth.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_03_normal.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 03_normal.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_03_translucency.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 03_translucency.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_04-3_albedo.004",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04-3_albedo.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_04_depth.004",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_depth.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_04_normal.004",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_normal.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Thin_Hair_04_translucency.004",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_translucency.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Top_Hair_01-3_albedo.004",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01-3_albedo.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Top_Hair_01_depth.004",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_depth.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Top_Hair_01_normal.004",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_normal.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Top_Hair_01_translucency.004",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_translucency.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Top_Hair_02-3_albedo.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 02-3_albedo.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Top_Hair_02_depth.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 02_depth.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Top_Hair_02_normal.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 02_normal.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "RCH_Top_Hair_02_translucency.003",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 02_translucency.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Render Result",
+   "size": [
+    0,
+    0
+   ],
+   "packed": false,
+   "filepath": "",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "rIRp9.jpg",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Downloads/rIRp9.jpg",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "rock_wall_16_nor_gl_4k.exr",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../../Downloads/rock_wall_16_4k.blend/textures/rock_wall_16_nor_gl_4k.exr",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "thong_D.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/thong_D.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Top_Mask.png",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//Top_Mask.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Torso Mask55.png.001",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/Torso Mask55.png",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Viewer Node",
+   "size": [
+    0,
+    0
+   ],
+   "packed": false,
+   "filepath": "",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "X-Fashion_Flora_s_Lingerie_Top_N",
+   "size": [
+    0,
+    0
+   ],
+   "packed": true,
+   "filepath": "C:/Users/Public/Documents/My DAZ 3D Library/Runtime/Textures/xtrart-3d/X-Fashion_Flora's_Lingerie/X-Fashion_Flora's_Lingerie_Top_N.jpg",
+   "has_data": false,
+   "on_disk": false
+  }
+ ],
+ "materials_total": 44
+}

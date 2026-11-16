@@ -1,0 +1,59 @@
+[0;93m2026-11-08 18:35:11.607719146 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1701'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-08 18:35:11.607829391 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1706'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-08 18:35:11.607862471 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1709'. It is not used by any node and should be removed from the model.[m
+video /home/hatch/workspace/video-mocap/video2505/v2505_h264.mp4 1440x2560 262f @30.0fps mode=performance
+load /home/hatch/.cache/rtmlib/hub/checkpoints/yolox_m_8xb8-300e_humanart-c2c7a14a.onnx with onnxruntime backend
+load /home/hatch/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
+Wholebody loaded (mode=performance device=cpu)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794162913.625230  118992 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794162913.643838  118998 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794162913.697447  118996 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794162913.819005  119002 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794162913.888555  119002 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794162913.905784  119006 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794162919.899690  119002 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 30/262 (172s, 5.74s/f) det={'P1': True}
+checkpoint frame 30 FAILED (tracking continues): [Errno 122] Disk quota exceeded: '/home/hatch/workspace/video-mocap/video2505/rtmw/checkpoint'
+frame 60/262 (359s, 5.98s/f) det={'P1': True}
+checkpoint frame 60 FAILED (tracking continues): [Errno 122] Disk quota exceeded: '/home/hatch/workspace/video-mocap/video2505/rtmw/checkpoint'
+frame 90/262 (543s, 6.04s/f) det={'P1': True}
+checkpoint frame 90 FAILED (tracking continues): [Errno 122] Disk quota exceeded: '/home/hatch/workspace/video-mocap/video2505/rtmw/checkpoint'
+frame 120/262 (730s, 6.08s/f) det={'P1': True}
+checkpoint frame 120 FAILED (tracking continues): [Errno 122] Disk quota exceeded: '/home/hatch/workspace/video-mocap/video2505/rtmw/checkpoint'
+frame 150/262 (943s, 6.29s/f) det={'P1': True}
+checkpoint frame 150 -> /home/hatch/workspace/video-mocap/video2505/rtmw/checkpoint
+frame 180/262 (1178s, 6.55s/f) det={'P1': True}
+checkpoint frame 180 -> /home/hatch/workspace/video-mocap/video2505/rtmw/checkpoint
+frame 210/262 (1415s, 6.74s/f) det={'P1': True}
+checkpoint frame 210 -> /home/hatch/workspace/video-mocap/video2505/rtmw/checkpoint
+frame 240/262 (1661s, 6.92s/f) det={'P1': True}
+checkpoint frame 240 FAILED (tracking continues): [Errno 122] Disk quota exceeded: '/home/hatch/workspace/video-mocap/video2505/rtmw/checkpoint/v2505_pose.csv'
+outputs staged in /tmp/rtmw_out_2505_performance
+TRACK DONE: {
+ "video": "v2505.mp4",
+ "pose_source": "RTMW (rtmlib Wholebody mode=performance)",
+ "frames": 262,
+ "w": 1440,
+ "h": 2560,
+ "persons": 1,
+ "rtmw_det": {
+  "P1": 262
+ },
+ "rtmw_det_both": 262,
+ "rtmw_det_none": 0,
+ "rtmw_det_3plus": 0,
+ "face_det": {
+  "P1": 0
+ },
+ "face_unassigned": 0,
+ "hand_det": {
+  "P1": 0
+ },
+ "hand_unassigned": 0,
+ "identity_swaps": [],
+ "single_detection_frames": 2,
+ "elapsed_s": 1810.5,
+ "s_per_frame": 6.91
+}

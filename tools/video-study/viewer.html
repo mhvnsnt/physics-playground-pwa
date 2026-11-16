@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physique Lab - Video Study Viewer</title>
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --txt:#e6edf3;
+          --dim:#8b949e; --acc:#3fb950; --acc2:#58a6ff; --warn:#d29922; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+         font:14px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+           padding:10px 14px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  header .sub { color:var(--dim); font-size:12px; }
+  select, button, input[type=file] { background:#21262d; color:var(--txt);
+    border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  button.active { border-color:var(--acc); color:var(--acc); }
+  main { display:flex; flex-wrap:wrap; gap:12px; padding:12px; }
+  #stage { position:relative; width:min(56vh, 92vw); aspect-ratio: 9/16;
+           background:#000; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #stage video, #stage canvas { position:absolute; inset:0; width:100%; height:100%; }
+  #stage canvas { pointer-events:none; }
+  #panel { flex:1 1 320px; min-width:300px; display:flex; flex-direction:column; gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em;
+             color:var(--dim); margin:0 0 8px; }
+  .card .body { white-space:pre-wrap; }
+  #segments { display:flex; flex-wrap:wrap; gap:6px; }
+  .seg { cursor:pointer; border:1px solid var(--line); background:#21262d; color:var(--txt);
+         border-radius:20px; padding:4px 10px; font-size:12px; }
+  .seg.now { border-color:var(--acc2); color:var(--acc2); }
+  .tag { display:inline-block; background:#21262d; border:1px solid var(--line);
+         border-radius:4px; padding:1px 6px; margin:2px 2px 0 0; font-size:12px; }
+  .bar-row { display:flex; align-items:center; gap:8px; margin:3px 0; font-size:12px; }
+  .bar-row .name { width:110px; color:var(--dim); }
+  .bar { flex:1; height:8px; background:#21262d; border-radius:4px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--acc2); }
+  .bar-row .val { width:44px; text-align:right; font-variant-numeric:tabular-nums; }
+  #transport { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #scrub { flex:1 1 200px; }
+  .hint { color:var(--warn); font-size:12px; }
+  .mono { font-family:ui-monospace, Menlo, monospace; font-size:12px; color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Video Study Viewer</h1>
+  <span class="sub">Physique Lab - reference videos, actively studied</span>
+  <select id="vidSel"></select>
+  <label>Video file: <input type="file" id="fileIn" accept="video/*"></label>
+  <span class="hint" id="serveHint"></span>
+</header>
+<main>
+  <div>
+    <div id="stage">
+      <video id="vid" controls playsinline></video>
+      <canvas id="ovl"></canvas>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div id="transport">
+        <button id="btnOverlay" class="active">Skeleton overlay</button>
+        <button id="btnSlow">0.25x</button>
+        <button id="btnNorm" class="active">1x</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0">
+        <span class="mono" id="clock">0.00s</span>
+      </div>
+      <div id="segments" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div id="panel">
+    <div class="card"><h2>Capability / feeds</h2><div class="body" id="capability">-</div></div>
+    <div class="card"><h2>Now - scene</h2><div class="body" id="nowScene">-</div></div>
+    <div class="card"><h2>Transcript (current)</h2><div class="body" id="nowTranscript">-</div></div>
+    <div class="card"><h2>On-screen text (OCR, near current time)</h2><div class="body" id="nowOcr">-</div></div>
+    <div class="card"><h2>Tags (current scene)</h2><div id="nowTags">-</div></div>
+    <div class="card" id="faceCard" style="display:none"><h2>Face / Live2D parameters</h2><div id="faceBars"></div></div>
+    <div class="card"><h2>Data files</h2><div class="mono" id="dataFiles">-</div></div>
+  </div>
+</main>
+<script>
+"use strict";
+const DATA = "../../data/video-study/";
+const POSE_CONNECTIONS = [[0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10],
+  [11,12],[11,13],[13,15],[15,17],[15,19],[15,21],[17,19],[12,14],[14,16],[16,18],
+  [16,20],[16,22],[18,20],[11,23],[12,24],[23,24],[23,25],[24,26],[25,27],[26,28],
+  [27,29],[28,30],[29,31],[30,32],[27,31],[28,32]];
+const $ = id => document.getElementById(id);
+const state = { id:null, meta:null, scenes:[], transcript:[], ocr:[], tags:null,
+                landmarks:null, face:null, overlay:true };
+
+async function fetchJson(url) {
+  try { const r = await fetch(url); if (!r.ok) return null; return await r.json(); }
+  catch (e) { return null; }
+}
+
+async function loadCatalog() {
+  const idx = await fetchJson(DATA + "index.json");
+  const sel = $("vidSel");
+  const ids = idx ? idx.videos.map(v => v.id) : ["v1","v2","v3","v4","v5","v6"];
+  sel.innerHTML = ids.map(id => `<option value="${id}">${id.toUpperCase()}</option>`).join("");
+  if (!idx) $("serveHint").textContent =
+    "Tip: serve the repo root (python3 -m http.server) so data JSON can load.";
+  state.catalog = idx;
+  const q = new URLSearchParams(location.search);
+  await loadVideo(q.get("v") || ids[ids.length > 4 ? 4 : 0]);
+  if (q.get("src")) { $("vid").src = q.get("src"); }
+}
+
+async function loadVideo(id) {
+  state.id = id;
+  $("vidSel").value = id;
+  const base = DATA + id + "/";
+  const [meta, scenes, transcript, ocr, tags, landmarks, face] = await Promise.all([
+    fetchJson(base + "meta.json"), fetchJson(base + "scenes.json"),
+    fetchJson(base + "transcript.json"), fetchJson(base + "ocr.json"),
+    fetchJson(base + "tags.json"), fetchJson(base + "landmarks.json"),
+    fetchJson(base + "face_params.json")]);
+  state.meta = meta; state.scenes = scenes ? scenes.scenes : [];
+  state.transcript = transcript ? transcript.segments : [];
+  state.ocr = ocr ? ocr.frames : [];
+  state.tags = tags; state.landmarks = landmarks; state.face = face;
+  const cat = state.catalog ? state.catalog.videos.find(v => v.id === id) : null;
+  $("capability").textContent =
+    ((cat && cat.capability) || (meta && meta.catalog && meta.catalog.capability) || "-") +
+    "\nFeeds: " + ((cat && cat.feeds) || (meta && meta.catalog && meta.catalog.feeds) || "-");
+  $("segments").innerHTML = state.scenes.map((s, i) =>
+    `<button class="seg" data-t="${s.start_s}">#${i} ${s.start_s.toFixed(1)}-${s.end_s.toFixed(1)}s</button>`).join("");
+  document.querySelectorAll(".seg").forEach(b =>
+    b.addEventListener("click", () => { $("vid").currentTime = parseFloat(b.dataset.t); }));
+  const files = ["meta.json","scenes.json","transcript.json","ocr.json","tags.json",
+    "flow.json","landmarks.csv.gz","landmarks.json","pose.json",
+    "keypoints_dwpose.json","face_params.csv.gz","face_params.json",
+    id + ".bvh","spring-fit.json","fk_check.json"];
+  $("dataFiles").textContent = files.join("  ");
+  $("faceCard").style.display = face ? "" : "none";
+}
+
+function sceneAt(t) {
+  return state.scenes.find(s => t >= s.start_s && t < s.end_s) ||
+         state.scenes[state.scenes.length - 1] || null;
+}
+
+function updatePanel() {
+  const vid = $("vid"), t = vid.currentTime || 0;
+  $("clock").textContent = t.toFixed(2) + "s";
+  if (vid.duration) $("scrub").value = Math.round(1000 * t / vid.duration);
+  const sc = sceneAt(t);
+  $("nowScene").textContent = sc ?
+    `Scene #${sc.index}: ${sc.start_s.toFixed(2)}s - ${sc.end_s.toFixed(2)}s` : "-";
+  document.querySelectorAll(".seg").forEach((b, i) =>
+    b.classList.toggle("now", !!sc && i === sc.index));
+  const seg = state.transcript.find(s => t >= s.start && t <= s.end);
+  $("nowTranscript").textContent = seg ? seg.text :
+    (state.transcript.length ? "(no speech at this moment)" : "(no transcript)");
+  let best = null;
+  for (const fr of state.ocr) if (!best || Math.abs(fr.t_s - t) < Math.abs(best.t_s - t)) best = fr;
+  $("nowOcr").textContent = best && Math.abs(best.t_s - t) < 4 ?
+    best.lines.map(l => l.text).join(" | ") : "(none near this time)";
+  let tagsHtml = "-";
+  if (state.tags && sc) {
+    let bf = null;
+    for (const pf of state.tags.per_frame) {
+      const mid = (sc.start_s + sc.end_s) / 2;
+      if (!bf || Math.abs(pf.t_s - mid) < Math.abs(bf.t_s - mid)) bf = pf;
+    }
+    if (bf) tagsHtml = bf.tags.map(x =>
+      `<span class="tag">${x.label} ${(x.score * 100).toFixed(0)}%</span>`).join("");
+  }
+  $("nowTags").innerHTML = tagsHtml;
+  if (state.face) {
+    const fi = Math.min(state.face.frames.length - 1,
+                         Math.max(0, Math.round(t * state.face.fps)));
+    const row = state.face.frames[fi];
+    const show = [["Angle X", "l2d_angle_x", -30, 30], ["Angle Y", "l2d_angle_y", -30, 30],
+      ["Angle Z", "l2d_angle_z", -30, 30], ["Eye open L", "l2d_eye_open_l", 0, 1],
+      ["Eye open R", "l2d_eye_open_r", 0, 1], ["Mouth open", "l2d_mouth_open", 0, 1],
+      ["Mouth form", "l2d_mouth_form", -1, 1]];
+    $("faceBars").innerHTML = row ? show.map(([n, k, lo, hi]) => {
+      const v = row[k]; if (v === undefined) return "";
+      const pct = Math.max(0, Math.min(100, 100 * (v - lo) / (hi - lo)));
+      return `<div class="bar-row"><span class="name">${n}</span>` +
+        `<div class="bar"><div style="width:${pct}%"></div></div>` +
+        `<span class="val">${v}</span></div>`;
+    }).join("") : "(no face detected at this time)";
+  }
+}
+
+function drawOverlay() {
+  const vid = $("vid"), cv = $("ovl");
+  if (!state.overlay || !state.landmarks || !vid.videoWidth) return;
+  const stage = $("stage");
+  cv.width = stage.clientWidth; cv.height = stage.clientHeight;
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  // letterboxed video rect inside the stage
+  const va = vid.videoWidth / vid.videoHeight, sa = cv.width / cv.height;
+  let w, h, ox, oy;
+  if (va > sa) { w = cv.width; h = w / va; ox = 0; oy = (cv.height - h) / 2; }
+  else { h = cv.height; w = h * va; oy = 0; ox = (cv.width - w) / 2; }
+  const fi = Math.min(state.landmarks.frames.length - 1,
+                      Math.max(0, Math.round(vid.currentTime * state.landmarks.fps)));
+  const pts = state.landmarks.frames[fi];
+  if (!pts) return;
+  ctx.strokeStyle = "#3fb950"; ctx.fillStyle = "#58a6ff"; ctx.lineWidth = 2;
+  for (const [a, b] of POSE_CONNECTIONS) {
+    if (!pts[a] || !pts[b]) continue;
+    ctx.beginPath();
+    ctx.moveTo(ox + pts[a][0] * w, oy + pts[a][1] * h);
+    ctx.lineTo(ox + pts[b][0] * w, oy + pts[b][1] * h);
+    ctx.stroke();
+  }
+  for (const p of pts) {
+    if (!p) continue;
+    ctx.beginPath(); ctx.arc(ox + p[0] * w, oy + p[1] * h, 3, 0, 7); ctx.fill();
+  }
+}
+
+function loop() { updatePanel(); drawOverlay(); requestAnimationFrame(loop); }
+
+$("fileIn").addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (f) $("vid").src = URL.createObjectURL(f);
+});
+$("vidSel").addEventListener("change", e => loadVideo(e.target.value));
+$("btnOverlay").addEventListener("click", e => {
+  state.overlay = !state.overlay;
+  e.target.classList.toggle("active", state.overlay);
+  if (!state.overlay) { const c = $("ovl"); c.getContext("2d").clearRect(0, 0, c.width, c.height); }
+});
+$("btnSlow").addEventListener("click", () => { $("vid").playbackRate = 0.25; });
+$("btnNorm").addEventListener("click", () => { $("vid").playbackRate = 1; });
+$("scrub").addEventListener("input", e => {
+  const vid = $("vid");
+  if (vid.duration) vid.currentTime = vid.duration * e.target.value / 1000;
+});
+loadCatalog().then(() => requestAnimationFrame(loop));
+</script>
+</body>
+</html>

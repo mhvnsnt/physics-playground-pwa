@@ -1,0 +1,53 @@
+# Adri deform fix — OUTCOME (2026-11-06 ~02:20 UTC)
+
+## Verdict: PARTIAL — throat FIXED, rear gate FAILED, NO RENDER
+
+## What changed in fix_v2d (vs fix_v2c)
+- Same proven deletion: throat sim comps 5–36 deleted, keep 0–4,
+  4,591 → 3,333 verts (verified in-run).
+- NEW: instead of re-binding the already-bound throat Surface Deform
+  (fix_v2c proved that returns with is_bound False), the modifier is
+  REMOVED and RE-ADDED with the same vertex group ('throat') and target
+  (throat_sim), then view_layer.update(), then bind.
+- Result: BIND_OP_RETURN {'FINISHED'} is_bound True — REBIND_OK.
+  The already-bound-modifier hypothesis is confirmed.
+- Saved adri_deform_work4.blend (736 MB, 02:14 UTC), uncompressed.
+  work3 untouched on disk.
+
+## MEASURE3 numbers (fix_v2b_work4.py, bake 1–240, work4)
+- throat contact f84: max 0.0703 m, mean 0.0132 m, n 3,333 — IN GATE [0.005, 0.5]
+- throat hold f60: max 0.0703 m, mean 0.0132 m — same max (stable penetration)
+- rear contact f204: max 0.0001 m, mean 0.0 m, n 658 — GATE FAILED
+- rear hold f186: max 0.0001 m, mean 0.0 m — no movement at all
+- Gate assert: "AssertionError: area rear contact max 0.0001 m out of range"
+  (fix_v2b4_run.log line 194). NO MEASURE3.json written.
+- The 16 m throat free-fall is GONE (v1/v2: 16.11 m; now 0.0703 m).
+
+## Renders: NONE — stopped at the failed gate per orders
+- No probe stills, no frames, no mp4. Do not render on a failed gate.
+
+## State left on disk
+- adri_deform_work4.blend (736 MB, 02:14 UTC) = fix_v2d save, PRE-bake.
+  The bake cache is NOT on disk: no blendcache_adri_deform_work4/ dir
+  exists, and the blend was never re-saved after baking (script dies at
+  the gate assert before saving). Next worker must re-bake after the
+  rear fix (or fix rear + re-bake in one pass).
+- fix_v2d.py, fix_v2b_work4.py, fix_v2d_progress.txt,
+  fix_v2b4_progress.txt, fix_v2d_run.log, fix_v2b4_run.log all in
+  ~/workspace/adri-deform-work/.
+
+## Still owed (for the coordinator / next worker)
+- Rear diagnosis: rear sim shows exactly zero displacement. Unproven
+  leads only: rear prop Armature-modifier fix (fix_v2a) had never been
+  measured until now; rear pin ring is 566/658 fully pinned (only 92
+  free verts); rear collision may not be engaging at all. Needs a
+  diagnostic pass on work4 (prop position at f204, rear cloth/collision
+  state, pin weights), then a rear fix + full re-bake + re-measure.
+- Then: probe render (frames 1/48/84/121/168/204, 720x405), full render,
+  ffmpeg mp4, ffprobe verify.
+- Trap for next worker: Blender exited 0 despite the gate assert —
+  detect gate failure from MEASURE3.json / progress file, NOT the exit
+  code.
+
+## Slot
+- Lock released by Worker A at end of this run.

@@ -1,0 +1,181 @@
+{
+ "video": 316,
+ "tile": 135,
+ "reel": "1651222303384844",
+ "canonical_reel": "https://www.facebook.com/reel/1651222303384844/",
+ "file": "v316.mp4",
+ "bytes": 1449938,
+ "codec": "vp9",
+ "pixels": "720x1280",
+ "fps": 30.0,
+ "duration_s": 10.733,
+ "frames": 322,
+ "sha256": "b4d8391541d1e05227faf388a1d141c06c848e7dda89facc018e867d9820220a",
+ "counts": {
+  "pose": {
+   "rows": 322,
+   "detected": 319
+  },
+  "face_mesh": {
+   "rows": 322,
+   "detected": 0
+  },
+  "face_blendshapes": {
+   "rows": 322,
+   "detected": 0
+  },
+  "eyes_lips": {
+   "rows": 322,
+   "detected": 0
+  },
+  "hands": {
+   "rows": 322,
+   "detected": 322
+  },
+  "body_params": {
+   "rows": 322,
+   "detected": 0
+  }
+ },
+ "body_params": {
+  "rows": 322,
+  "pose_detected": 319,
+  "seg_detected": 322
+ },
+ "segments": [
+  {
+   "frames": [
+    0,
+    321
+   ],
+   "label": "FEMALE single subject"
+  }
+ ],
+ "scene_cut_frames_gt0.4": [],
+ "blendshape_columns": 2,
+ "has_tongue_column": false,
+ "top_blendshape_medians": [
+  [
+   "t",
+   5.35
+  ],
+  [
+   "detected",
+   0.0
+  ]
+ ],
+ "content": "TWO people on a bed indoors: a man sitting up on his phone and a woman lying against him. On-screen chat bubbles suggest a relationship-argument skit. Mostly still/lying, small shifts only.",
+ "lesson": "GROUP video (two people) \u2014 tracker is lead-subject-only, so counts describe one tracked subject, never both. NOT a walk, dance, or poke reference. Face 0/322 (faces turned/down).",
+ "notes": "Pixel/normalised units only, NOT cm. No tongue column. No retarget. No poke/contact.",
+ "body_regions": {
+  "video": "316",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 322,
+  "segments": {
+   "0": {
+    "n_frames": 322,
+    "breast_L_cy": {
+     "n_visible": 319,
+     "amp_norm": 0.0015,
+     "freq_hz": 1.1743772241992882,
+     "bursts": [],
+     "peak_disp_frame": 45,
+     "peak_disp_norm": 0.0061,
+     "coverage": 0.991,
+     "mean_norm": 0.6427
+    },
+    "breast_R_cy": {
+     "n_visible": 319,
+     "amp_norm": 0.0015,
+     "freq_hz": 1.1743772241992882,
+     "bursts": [],
+     "peak_disp_frame": 45,
+     "peak_disp_norm": 0.006,
+     "coverage": 0.991,
+     "mean_norm": 0.6436
+    },
+    "breast_L_cx": {
+     "n_visible": 319,
+     "amp_norm": 0.0011,
+     "freq_hz": 1.9217081850533806,
+     "bursts": [],
+     "peak_disp_frame": 246,
+     "peak_disp_norm": 0.0051,
+     "coverage": 0.991,
+     "mean_norm": 0.402
+    },
+    "breast_R_cx": {
+     "n_visible": 319,
+     "amp_norm": 0.0029,
+     "freq_hz": 1.281138790035587,
+     "bursts": [],
+     "peak_disp_frame": 229,
+     "peak_disp_norm": 0.0205,
+     "coverage": 0.991,
+     "mean_norm": 0.6723
+    },
+    "hip_L_cy": {
+     "n_visible": 319,
+     "amp_norm": 0.0029,
+     "freq_hz": 2.98932384341637,
+     "bursts": [],
+     "peak_disp_frame": 51,
+     "peak_disp_norm": 0.0116,
+     "coverage": 0.991,
+     "mean_norm": 0.7518
+    },
+    "hip_R_cy": {
+     "n_visible": 319,
+     "amp_norm": 0.0028,
+     "freq_hz": 2.98932384341637,
+     "bursts": [],
+     "peak_disp_frame": 51,
+     "peak_disp_norm": 0.011,
+     "coverage": 0.991,
+     "mean_norm": 0.7516
+    },
+    "mons_cy": {
+     "n_visible": 319,
+     "amp_norm": 0.0035,
+     "freq_hz": 1.1743772241992882,
+     "bursts": [],
+     "peak_disp_frame": 51,
+     "peak_disp_norm": 0.0125,
+     "coverage": 0.991,
+     "mean_norm": 0.769
+    },
+    "hip_cy": {
+     "n_visible": 319,
+     "amp_norm": 0.0028,
+     "freq_hz": 2.98932384341637,
+     "bursts": [],
+     "peak_disp_frame": 51,
+     "peak_disp_norm": 0.0115,
+     "coverage": 0.991,
+     "mean_norm": 0.752
+    },
+    "chest_cy": {
+     "n_visible": 319,
+     "amp_norm": 0.0015,
+     "freq_hz": 1.1743772241992882,
+     "bursts": [],
+     "peak_disp_frame": 45,
+     "peak_disp_norm": 0.006,
+     "coverage": 0.991,
+     "mean_norm": 0.6431
+    },
+    "hip_cx": {
+     "n_visible": 319,
+     "amp_norm": 0.0038,
+     "freq_hz": 1.8149466192170816,
+     "bursts": [],
+     "peak_disp_frame": 247,
+     "peak_disp_norm": 0.0178,
+     "coverage": 0.991,
+     "mean_norm": 0.4921
+    }
+   }
+  }
+ }
+}

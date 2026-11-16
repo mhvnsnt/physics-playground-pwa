@@ -1,0 +1,22 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793842239.180301   14190 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793842240.757313   14190 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793842240.871254   14203 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1793842241.049337   14205 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793842241.269089   14205 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793842241.780367   14210 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793842242.176531   14210 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793842242.383545   14215 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793842243.746603   14190 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 60 pose=True face=True hands=0
+frame 120 pose=True face=False hands=0
+frame 180 pose=True face=False hands=2
+frame 240 pose=True face=False hands=1
+v360_pose.csv 275 rows
+v360_face_mesh.csv 275 rows
+v360_face_blendshapes.csv 275 rows
+v360_eyes_lips.csv 275 rows
+v360_hands.csv 275 rows
+v360_body_params.csv 275 rows
+{"frames": 275, "fps": 30.0, "pose_det": 275, "face_det": 92, "hand_frames": 198}

@@ -1,0 +1,219 @@
+{
+  "source": "/home/hatch/workspace/local-models/primaries/golden-thumbs-feminine-humanoid-base-mesh.blend",
+  "steps": [
+    {
+      "step": "apply_mirror",
+      "ok": true,
+      "verts": 1220,
+      "bbox_min": [
+        -0.4575849175453186,
+        -0.22672246396541595,
+        -0.02368929609656334
+      ],
+      "bbox_max": [
+        0.4575849175453186,
+        0.13880547881126404,
+        1.2931181192398071
+      ]
+    },
+    {
+      "step": "metarig_edit_fit_arms_down",
+      "ok": true,
+      "scale": 0.6652,
+      "translate": [
+        0.0,
+        -0.008,
+        -0.0237
+      ],
+      "mesh_h": 1.3168,
+      "meta_h": 1.9796
+    },
+    {
+      "step": "rigify_generate",
+      "ok": true,
+      "name": "rig",
+      "bones": 706,
+      "def": 160,
+      "face": 156
+    },
+    {
+      "step": "parent_automatic_weights",
+      "ok": true,
+      "vg_nonempty": 93,
+      "def_nonempty": 93
+    },
+    {
+      "step": "pose_test_evaluated",
+      "ok": false,
+      "passed": 2,
+      "total": 8
+    },
+    {
+      "step": "glb_phone_copy",
+      "ok": true,
+      "path": "/home/hatch/workspace/rigify-finish/golden-thumbs-rigify-finished2.glb",
+      "bytes": 409612
+    }
+  ],
+  "edit_fit": {
+    "scale": 0.6652,
+    "translate": [
+      0.0,
+      -0.008,
+      -0.0237
+    ],
+    "mesh_h": 1.3168,
+    "meta_h": 1.9796
+  },
+  "rig": {
+    "name": "rig",
+    "bones": 706,
+    "def": 160,
+    "face": 156
+  },
+  "skinning": {
+    "vg_total": 160,
+    "vg_nonempty": 93,
+    "def_nonempty": 93,
+    "weighted_verts": 1220,
+    "verts": 1220,
+    "major_def": {
+      "DEF-spine_family": 128,
+      "DEF-shoulder.L": 56,
+      "DEF-shoulder.R": 56,
+      "DEF-upper_arm.L": 74,
+      "DEF-upper_arm.R": 74,
+      "DEF-forearm.L": 292,
+      "DEF-forearm.R": 292,
+      "DEF-hand.L": 96,
+      "DEF-hand.R": 96,
+      "DEF-thigh.L": 140,
+      "DEF-thigh.R": 140,
+      "DEF-shin.L": 153,
+      "DEF-shin.R": 153,
+      "DEF-foot.L": 11,
+      "DEF-foot.R": 11,
+      "DEF-toe.L": 134,
+      "DEF-toe.R": 134,
+      "DEF-pelvis.L": 43,
+      "DEF-pelvis.R": 43
+    },
+    "top_groups": [
+      [
+        "DEF-forearm.L.001",
+        167
+      ],
+      [
+        "DEF-forearm.R.001",
+        167
+      ],
+      [
+        "DEF-toe.L",
+        134
+      ],
+      [
+        "DEF-toe.R",
+        134
+      ],
+      [
+        "DEF-forearm.L",
+        125
+      ],
+      [
+        "DEF-forearm.R",
+        125
+      ],
+      [
+        "DEF-shin.L.001",
+        119
+      ],
+      [
+        "DEF-shin.R.001",
+        119
+      ],
+      [
+        "DEF-hand.L",
+        96
+      ],
+      [
+        "DEF-hand.R",
+        96
+      ],
+      [
+        "DEF-palm.04.L",
+        80
+      ],
+      [
+        "DEF-palm.04.R",
+        80
+      ],
+      [
+        "DEF-thigh.L",
+        76
+      ],
+      [
+        "DEF-thigh.R",
+        76
+      ],
+      [
+        "DEF-palm.01.L",
+        67
+      ]
+    ]
+  },
+  "pose_test_evaluated": {
+    "upper_arm.L": {
+      "ok": false,
+      "max_move_m": 0.0,
+      "avg_move_m": 0.0,
+      "eval_verts": 1220
+    },
+    "forearm.L": {
+      "ok": false,
+      "max_move_m": 0.0,
+      "avg_move_m": 0.0,
+      "eval_verts": 1220
+    },
+    "thigh.L": {
+      "ok": false,
+      "max_move_m": 0.0,
+      "avg_move_m": 0.0,
+      "eval_verts": 1220
+    },
+    "shin.L": {
+      "ok": false,
+      "max_move_m": 0.0,
+      "avg_move_m": 0.0,
+      "eval_verts": 1220
+    },
+    "spine": {
+      "ok": true,
+      "max_move_m": 0.0678,
+      "avg_move_m": 0.0047,
+      "eval_verts": 1220
+    },
+    "head": {
+      "ok": true,
+      "max_move_m": 0.2694,
+      "avg_move_m": 0.0176,
+      "eval_verts": 1220
+    },
+    "upper_arm.R": {
+      "ok": false,
+      "max_move_m": 0.0,
+      "avg_move_m": 0.0,
+      "eval_verts": 1220
+    },
+    "thigh.R": {
+      "ok": false,
+      "max_move_m": 0.0,
+      "avg_move_m": 0.0,
+      "eval_verts": 1220
+    }
+  },
+  "saved_blend": "/home/hatch/workspace/rigify-finish/golden-thumbs-rigify-finished2.blend",
+  "phone_glb": {
+    "path": "/home/hatch/workspace/rigify-finish/golden-thumbs-rigify-finished2.glb",
+    "bytes": 409612
+  }
+}

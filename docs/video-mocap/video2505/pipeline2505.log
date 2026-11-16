@@ -1,0 +1,34 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794152690.744610   45200 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794152690.802219   45199 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794152690.827509   45208 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794152690.854647   45210 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794152690.882405   45210 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794152690.961100   45219 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794152690.987503   45220 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794152691.006544   45226 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794152691.354105   45201 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+h264 copy: 262 frames (matches source)
+== stage track ==
+frame 60 pose=True face=False hands=0
+frame 120 pose=True face=False hands=0
+frame 180 pose=True face=False hands=0
+frame 240 pose=True face=False hands=0
+W0000 00:00:1794152725.433806   45628 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794152725.486139   45630 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794152725.502202   45631 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794152736.777680   45761 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== stage pose_recover ==
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=back
+regions frame 120 view=back
+regions frame 180 view=back
+regions frame 240 view=back
+== stage overlay ==
+== stage gate ==
+GATE: FAIL ['flicker: l_elbow ok toggles 0.069 of frame pairs > 0.05']
+pipeline log: /home/hatch/workspace/video-mocap/video2505/v2505_pipeline_v2.json
+EXIT=0

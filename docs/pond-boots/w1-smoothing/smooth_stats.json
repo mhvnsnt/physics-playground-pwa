@@ -1,0 +1,125 @@
+{
+ "fill_counts": {
+  "nose": 6,
+  "l_eye_in": 6,
+  "l_eye": 6,
+  "l_eye_out": 6,
+  "r_eye_in": 6,
+  "r_eye": 6,
+  "r_eye_out": 6,
+  "l_ear": 6,
+  "r_ear": 6,
+  "l_mouth": 6,
+  "r_mouth": 6,
+  "l_shoulder": 6,
+  "r_shoulder": 6,
+  "l_elbow": 725,
+  "r_elbow": 792,
+  "l_wrist": 898,
+  "r_wrist": 945,
+  "l_pinky": 998,
+  "r_pinky": 1050,
+  "l_index": 992,
+  "r_index": 1068,
+  "l_thumb": 1034,
+  "r_thumb": 1175,
+  "l_hip": 6,
+  "r_hip": 6,
+  "l_knee": 31,
+  "r_knee": 52,
+  "l_ankle": 32,
+  "r_ankle": 151,
+  "l_heel": 68,
+  "r_heel": 208,
+  "l_foot": 30,
+  "r_foot": 93
+ },
+ "w1_window": {
+  "src_frames": [
+   1867,
+   2102
+  ]
+ },
+ "angle_jitter_deg_per_frame": {
+  "L upperArm raw": {
+   "median": 3.35,
+   "p95": 15.67,
+   "max": 53.64
+  },
+  "L upperArm smooth": {
+   "median": 0.87,
+   "p95": 2.94,
+   "max": 3.82
+  },
+  "L forearm raw": {
+   "median": 6.79,
+   "p95": 36.17,
+   "max": 124.5
+  },
+  "L forearm smooth": {
+   "median": 1.38,
+   "p95": 5.57,
+   "max": 8.61
+  },
+  "R upperArm raw": {
+   "median": 2.18,
+   "p95": 13.85,
+   "max": 22.28
+  },
+  "R upperArm smooth": {
+   "median": 2.32,
+   "p95": 8.19,
+   "max": 11.49
+  },
+  "R forearm raw": {
+   "median": 1.84,
+   "p95": 8.64,
+   "max": 23.69
+  },
+  "R forearm smooth": {
+   "median": 1.14,
+   "p95": 3.82,
+   "max": 4.5
+  },
+  "L thigh raw": {
+   "median": 1.0,
+   "p95": 10.7,
+   "max": 14.67
+  },
+  "L thigh smooth": {
+   "median": 0.93,
+   "p95": 6.29,
+   "max": 8.02
+  },
+  "R thigh raw": {
+   "median": 1.14,
+   "p95": 6.7,
+   "max": 12.28
+  },
+  "R thigh smooth": {
+   "median": 0.9,
+   "p95": 4.43,
+   "max": 5.56
+  },
+  "L shin raw": {
+   "median": 2.24,
+   "p95": 13.15,
+   "max": 21.92
+  },
+  "L shin smooth": {
+   "median": 1.46,
+   "p95": 7.6,
+   "max": 9.06
+  },
+  "R shin raw": {
+   "median": 2.18,
+   "p95": 11.39,
+   "max": 19.88
+  },
+  "R shin smooth": {
+   "median": 1.34,
+   "p95": 6.99,
+   "max": 8.8
+  }
+ }
+}

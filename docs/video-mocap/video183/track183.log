@@ -1,0 +1,23 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793833021.077096   10154 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793833021.277820   10154 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793833021.371416   10163 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1793833021.458159   10165 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793833022.174027   10167 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793833022.768107   10174 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793833023.051044   10174 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793833023.169701   10179 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793833023.956153   10154 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 60 pose=True face=False hands=2
+frame 120 pose=True face=False hands=2
+frame 180 pose=True face=False hands=2
+frame 240 pose=True face=False hands=2
+frame 300 pose=True face=False hands=2
+v183_pose.csv 352 rows
+v183_face_mesh.csv 352 rows
+v183_face_blendshapes.csv 352 rows
+v183_eyes_lips.csv 352 rows
+v183_hands.csv 352 rows
+v183_body_params.csv 352 rows
+{"frames": 352, "fps": 30.0, "pose_det": 348, "face_det": 0, "hand_frames": 352}

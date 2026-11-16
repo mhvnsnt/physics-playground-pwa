@@ -1,0 +1,30 @@
+{
+  "task": "Qhala bare reframe render, re-run cleanly, restart #2",
+  "original_script": "reframe_render.py",
+  "first_clean_rerun": {
+    "png": "/home/hatch/workspace/bare-base-work/qhala/qhala_bare.png",
+    "size_bytes": 841609,
+    "sha256": "bfd4f388384147823334a36d5dfdb81a9f672418e81693ab312591744a624286",
+    "dimensions": "640x640",
+    "timestamp_utc": "2026-11-03T17:56:02",
+    "framing": "Close framing from bbox-mean camera position; figure fills frame width, legs cropped below the knee in this render",
+    "bbox_mean_cen": [0.0, 0.0318, 1.3029],
+    "bbox_size": 1.8032
+  },
+  "corrected_framing": {
+    "script": "reframe_render_fixed.py",
+    "method": "True bbox min/max centre, distance fitted to both width and height, 1.30 margin",
+    "bbox_min": [-0.8476, -0.1836, -0.0128],
+    "bbox_max": [0.8476, 1.6196, 1.7846],
+    "bbox_cen": [0.0, 0.718, 0.8859],
+    "width": 1.6953,
+    "height": 1.7974,
+    "camera_distance": "~3.78 (computed, not printed — the Cycles attempt was killed before its printout)",
+    "workbench_preview": "/home/hatch/workspace/bare-base-work/qhala/qhala_bare_frame_preview.png",
+    "workbench_preview_bytes": 291991,
+    "workbench_preview_verified": "Full figure fits frame in preview (head top and feet at frame edge, margin 1.30 used for the Cycles attempt); Workbench preview is untextured by design, NOT the textured proof"
+  },
+  "cycles_final_status": "BLOCKED_OOM",
+  "cycles_final_detail": "Corrected-framing Cycles render killed twice with exit 137 (OOM) on a 7.7 GB VM while 5 sibling Blender jobs were running (load ~26). The first clean re-run PNG above IS verified and current; the corrected full-figure textured Cycles render is owed in a quiet memory window, not faked from the Workbench preview.",
+  "known_warning": "Bare blend still loads with the tongue14 Spline IK driver warning (original file issue, also noted in Qhala fix job); fixed master qhala_FIXED.blend removed it, bare variant was built from the original and retains it"
+}

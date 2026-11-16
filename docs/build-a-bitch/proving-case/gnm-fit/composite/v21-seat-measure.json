@@ -1,0 +1,457 @@
+{
+ "measure_seat": {
+  "bones_v5_mm": {
+   "Neck": [
+    -0.89,
+    1422.23,
+    -18.3
+   ],
+   "neck-1": [
+    -0.11,
+    1445.78,
+    -5.12
+   ],
+   "Head": [
+    0.05,
+    1480.23,
+    -2.45
+   ],
+   "lowerJaw": [
+    0.13,
+    1491.45,
+    10.85
+   ],
+   "neckhead": [
+    -0.89,
+    1422.23,
+    -18.3
+   ],
+   "eye.L": [
+    22.43,
+    1523.79,
+    50.96
+   ],
+   "eye.R": [
+    -22.23,
+    1523.82,
+    50.57
+   ],
+   "upperTeeth": [
+    0.12,
+    1478.93,
+    51.57
+   ],
+   "lowerTeeth": [
+    0.27,
+    1470.81,
+    49.42
+   ],
+   "tongue01": [
+    0.35,
+    1463.46,
+    36.2
+   ],
+   "tongue03": [
+    0.3,
+    1469.4,
+    51.95
+   ]
+  },
+  "bones_graft_file_mm": {
+   "Neck": [
+    -0.89,
+    1422.23,
+    -18.3
+   ],
+   "neck-1": [
+    -0.11,
+    1445.78,
+    -5.12
+   ],
+   "Head": [
+    0.05,
+    1480.23,
+    -2.45
+   ],
+   "lowerJaw": [
+    0.13,
+    1491.45,
+    10.85
+   ],
+   "neckhead": [
+    -0.89,
+    1422.23,
+    -18.3
+   ],
+   "eye.L": [
+    22.43,
+    1523.79,
+    50.96
+   ],
+   "eye.R": [
+    -22.23,
+    1523.82,
+    50.57
+   ],
+   "upperTeeth": [
+    0.12,
+    1478.93,
+    51.57
+   ],
+   "lowerTeeth": [
+    0.27,
+    1470.81,
+    49.42
+   ],
+   "tongue01": [
+    0.35,
+    1463.46,
+    36.2
+   ],
+   "tongue03": [
+    0.3,
+    1469.4,
+    51.95
+   ]
+  },
+  "bones_identical": true,
+  "anatomy_graft": {
+   "label": "graft (GNM head on v5 body)",
+   "menton_mm": [
+    0.36,
+    1412.0,
+    15.39
+   ],
+   "crown_y_mm": 1606.34,
+   "head_height_crown_minus_menton_mm": 194.34,
+   "menton_above_cut_mm": 0.0,
+   "chinfront_band_vert_mm": [
+    3.81,
+    1411.74,
+    16.5
+   ],
+   "chinfront_above_cut_mm": -0.26,
+   "shoulder_top_p99_mm": 1411.92
+  },
+  "anatomy_v5": {
+   "label": "v5 original (own head)",
+   "menton_mm": [
+    0.25,
+    1437.3,
+    26.89
+   ],
+   "crown_y_mm": 1602.12,
+   "head_height_crown_minus_menton_mm": 164.82,
+   "menton_above_cut_mm": 25.3,
+   "chinfront_band_vert_mm": [
+    0.04,
+    1429.87,
+    20.59
+   ],
+   "chinfront_above_cut_mm": 17.87,
+   "shoulder_top_p99_mm": 1409.39
+  },
+  "anatomy_deltas_graft_minus_v5_mm": {
+   "menton_y": -25.3,
+   "crown_y": 4.22,
+   "head_height": 29.52,
+   "menton_above_cut": -25.3,
+   "chinfront_above_cut": -18.13
+  },
+  "neck_visible_cut_to_menton_mm": {
+   "graft": 0.0,
+   "v5": 25.3
+  },
+  "bone_frame_graft": {
+   "label": "graft",
+   "eyeball_centre_L_mm": [
+    23.25,
+    1526.41,
+    54.39
+   ],
+   "eyeball_centre_R_mm": [
+    -22.61,
+    1526.13,
+    54.5
+   ],
+   "IOD_mm": 45.86,
+   "eyeball_minus_eye_bone_L_mm": [
+    0.82,
+    2.62,
+    3.43
+   ],
+   "eyeball_minus_eye_bone_L_norm_mm": 4.39,
+   "eyeball_minus_eye_bone_R_mm": [
+    -0.38,
+    2.32,
+    3.93
+   ],
+   "eyeball_minus_eye_bone_R_norm_mm": 4.58,
+   "head_bone_mm": [
+    0.05,
+    1480.23,
+    -2.45
+   ],
+   "eye_mid_minus_head_bone_mm": [
+    0.27,
+    46.04,
+    56.9
+   ],
+   "tragion_midpoint_proxy_mm": [
+    0.16,
+    1523.61,
+    34.56
+   ],
+   "tragion_mid_minus_head_bone_mm": [
+    0.12,
+    43.38,
+    37.01
+   ],
+   "tragion_mid_minus_head_bone_norm_mm": 57.03,
+   "eye_mid_minus_head_bone_dy_mm": 46.04,
+   "menton_minus_head_bone_dy_mm": -68.23,
+   "crown_minus_head_bone_dy_mm": 126.11,
+   "eye_mid_z_minus_head_bone_mm": 56.9,
+   "jawbone_mm": [
+    0.13,
+    1491.45,
+    10.85
+   ],
+   "mouth_band_centroid_mm": [
+    0.31,
+    1474.15,
+    23.78
+   ]
+  },
+  "bone_frame_v5": {
+   "label": "v5",
+   "eyeball_centre_L_mm": [
+    20.16,
+    1522.42,
+    50.55
+   ],
+   "eyeball_centre_R_mm": [
+    -22.15,
+    1524.26,
+    49.62
+   ],
+   "IOD_mm": 42.36,
+   "eyeball_minus_eye_bone_L_mm": [
+    -2.28,
+    -1.37,
+    -0.41
+   ],
+   "eyeball_minus_eye_bone_L_norm_mm": 2.69,
+   "eyeball_minus_eye_bone_R_mm": [
+    0.08,
+    0.44,
+    -0.94
+   ],
+   "eyeball_minus_eye_bone_R_norm_mm": 1.04,
+   "head_bone_mm": [
+    0.05,
+    1480.23,
+    -2.45
+   ],
+   "eye_mid_minus_head_bone_mm": [
+    -1.05,
+    43.11,
+    52.54
+   ],
+   "tragion_midpoint_proxy_mm": [
+    -4.04,
+    1516.49,
+    16.54
+   ],
+   "tragion_mid_minus_head_bone_mm": [
+    -4.09,
+    36.26,
+    18.99
+   ],
+   "tragion_mid_minus_head_bone_norm_mm": 41.14,
+   "eye_mid_minus_head_bone_dy_mm": 43.11,
+   "menton_minus_head_bone_dy_mm": -42.93,
+   "crown_minus_head_bone_dy_mm": 121.89,
+   "eye_mid_z_minus_head_bone_mm": 52.54,
+   "jawbone_mm": [
+    0.13,
+    1491.45,
+    10.85
+   ],
+   "mouth_band_centroid_mm": [
+    1.47,
+    1479.1,
+    47.79
+   ]
+  },
+  "bone_frame_deltas_graft_minus_v5_mm": {
+   "eye_mid_dy_vs_head_bone": 2.93,
+   "menton_dy_vs_head_bone": -25.3,
+   "crown_dy_vs_head_bone": 4.22,
+   "eye_mid_z_vs_head_bone": 4.36,
+   "eyeball_y_minus_eye_bone_L": 3.99,
+   "eyeball_y_minus_eye_bone_R": 1.88
+  },
+  "gnm_pivots_mapped_to_body_mm": {
+   "neck_joint_mapped_mm": [
+    0.66,
+    1413.38,
+    -36.64
+   ],
+   "head_joint_mapped_mm": [
+    0.48,
+    1466.48,
+    -12.66
+   ],
+   "head_joint_mapped_minus_staying_head_bone_mm": [
+    0.43,
+    -13.75,
+    -10.21
+   ],
+   "head_joint_mapped_minus_staying_head_bone_norm_mm": 17.13,
+   "neck_joint_mapped_minus_staying_neck_bone_mm": [
+    1.55,
+    -8.86,
+    -18.33
+   ]
+  },
+  "gnm_standalone": {
+   "joint_names": [
+    "neck",
+    "head",
+    "left_eye",
+    "right_eye"
+   ],
+   "menton_mm": [
+    -0.07,
+    67.54,
+    83.18
+   ],
+   "crown_y_mm": 402.6,
+   "head_height_mm": 335.06,
+   "eyeL_mm": [
+    31.45,
+    301.92,
+    99.59
+   ],
+   "eyeR_mm": [
+    -31.47,
+    301.83,
+    99.66
+   ],
+   "IOD_mm": 62.92,
+   "neck_joint_mm": [
+    -0.08,
+    133.82,
+    -6.86
+   ],
+   "head_joint_mm": [
+    -0.04,
+    209.93,
+    17.56
+   ],
+   "eye_mid_minus_neck_joint_dy_mm": 168.05,
+   "menton_minus_neck_joint_dy_mm": -66.29,
+   "similarity_s": 0.7289595009621701,
+   "scaled_eye_above_neck_dy_mm": 122.5,
+   "scaled_menton_below_neck_dy_mm": 48.32
+  },
+  "v5_ratios": {
+   "eye_mid_above_neck_joint_dy_mm": 101.11,
+   "menton_below_neck_joint_dy_mm": -15.07,
+   "eye_mid_above_neck1_dy_mm": 77.56
+  },
+  "graft_ratios": {
+   "eye_mid_above_neck_joint_dy_mm": 104.04,
+   "menton_below_neck_joint_dy_mm": 10.23,
+   "eye_mid_above_neck1_dy_mm": 80.5
+  }
+ },
+ "pixel_method": {
+  "front": {
+   "crown": {
+    "graft_row_px": 381.5,
+    "v5_row_px": 389.5,
+    "delta_px_graft_minus_v5": -8.0,
+    "mm_per_px_at_landmark": 0.524,
+    "delta_mm_from_pixels": -4.19,
+    "delta_mm_from_3d": 4.22
+   },
+   "eye_mid": {
+    "graft_row_px": 519.8,
+    "v5_row_px": 527.1,
+    "delta_px_graft_minus_v5": -7.3,
+    "mm_per_px_at_landmark": 0.478,
+    "delta_mm_from_pixels": -3.47,
+    "delta_mm_from_3d": 2.93
+   },
+   "menton": {
+    "graft_row_px": 754.8,
+    "v5_row_px": 705.2,
+    "delta_px_graft_minus_v5": 49.6,
+    "mm_per_px_at_landmark": 0.506,
+    "delta_mm_from_pixels": 25.12,
+    "delta_mm_from_3d": -25.3
+   },
+   "neck_bone": {
+    "graft_row_px": 731.9,
+    "v5_row_px": 731.9,
+    "delta_px_graft_minus_v5": 0.0,
+    "mm_per_px_at_landmark": 0.534,
+    "delta_mm_from_pixels": 0.0,
+    "delta_mm_from_3d": 0.0
+   },
+   "shoulder_top_p99": {
+    "graft_row_px": 753.2,
+    "v5_row_px": 758.1,
+    "delta_px_graft_minus_v5": -4.9,
+    "mm_per_px_at_landmark": 0.519,
+    "delta_mm_from_pixels": -2.54,
+    "delta_mm_from_3d": 2.53
+   }
+  },
+  "profile": {
+   "crown": {
+    "graft_row_px": 452.6,
+    "v5_row_px": 462.0,
+    "delta_px_graft_minus_v5": -9.4,
+    "mm_per_px_at_landmark": 0.447,
+    "delta_mm_from_pixels": -4.22,
+    "delta_mm_from_3d": 4.22
+   },
+   "eye_mid": {
+    "graft_row_px": 631.6,
+    "v5_row_px": 638.1,
+    "delta_px_graft_minus_v5": -6.6,
+    "mm_per_px_at_landmark": 0.447,
+    "delta_mm_from_pixels": -2.93,
+    "delta_mm_from_3d": 2.93
+   },
+   "menton": {
+    "graft_row_px": 887.2,
+    "v5_row_px": 830.5,
+    "delta_px_graft_minus_v5": 56.6,
+    "mm_per_px_at_landmark": 0.447,
+    "delta_mm_from_pixels": 25.32,
+    "delta_mm_from_3d": -25.3
+   },
+   "neck_bone": {
+    "graft_row_px": 863.8,
+    "v5_row_px": 863.8,
+    "delta_px_graft_minus_v5": 0.0,
+    "mm_per_px_at_landmark": 0.448,
+    "delta_mm_from_pixels": 0.0,
+    "delta_mm_from_3d": 0.0
+   },
+   "shoulder_top_p99": {
+    "graft_row_px": 887.2,
+    "v5_row_px": 892.8,
+    "delta_px_graft_minus_v5": -5.7,
+    "mm_per_px_at_landmark": 0.447,
+    "delta_mm_from_pixels": -2.53,
+    "delta_mm_from_3d": 2.53
+   }
+  }
+ },
+ "superseded_first_pass_note": "measure_seat fields menton_y/head_height/neck_visible_cut_to_menton used the head y-minimum (a back-of-neck ring vertex) as menton; superseded by the chin-underside instrument in verify_v21.json and report section 2a."
+}

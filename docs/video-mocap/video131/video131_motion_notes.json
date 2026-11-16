@@ -1,0 +1,212 @@
+{
+ "body_params_method": "Widths from MediaPipe Pose landmarks (normalised 0-1) and MediaPipe Selfie Segmenter mask rows (confidence > 0.5) at pose-derived rows, frame 1080 px wide. A row counts as reliable only if landmark visibility >= 0.5 AND hip y is at least 0.1 below shoulder y AND all coordinates are inside 0-1. Circumference estimate = pi x silhouette width, pixels only, circular-cross-section assumption, labelled ESTIMATE FROM 2D SILHOUETTE. No calibration object is visible, so no centimetre conversion exists.",
+ "buttocks": {
+  "buttock_crack_line_present": "NOT VISIBLE on all 366 frames",
+  "buttock_lobes_visible": "NOT VISIBLE on all 366 frames",
+  "hip_centre_motion": "NOT MEASURABLE - 0 reliable hip frames after visibility + anatomical filter",
+  "note": "Front-facing video, lower body never in frame. No 3D crack depth claimed."
+ },
+ "calf_width": "NOT MEASURABLE - 0 reliable ankle/knee frames, calves never in frame",
+ "caption": "PMS Can't Stop The Lip Combo \u2728 #LipGloss #LipCombo #BeautyReels",
+ "chest_width": "NOT MEASURABLE as a standalone width - chest mask rows in raw CSV (25 frames) derive from mislabelled hip rows in close-up and are discarded; upper-torso shoulder-row width only, see shoulder_width_mask",
+ "download": {
+  "codec": "av1",
+  "duration_s": 12.214,
+  "file": "v131.mp4",
+  "fps": 30,
+  "frames": 366,
+  "h264_file": "v131-h264.mp4",
+  "height": 1920,
+  "method": "yt-dlp direct from share link, no retry needed (first attempt succeeded)",
+  "size_bytes": 2422682,
+  "width": 1080
+ },
+ "eyes_lips": {
+  "blink_frames_gt_0.7": [
+   209,
+   210,
+   211,
+   212,
+   213,
+   317,
+   318
+  ],
+  "eye_open_l": {
+   "max": 0.4276,
+   "mean": 0.1885,
+   "min": 0.038
+  },
+  "eye_open_r": {
+   "max": 0.4033,
+   "mean": 0.1725,
+   "min": 0.0559
+  },
+  "gaze_dx_l_mean": -0.0684,
+  "gaze_dy_l_mean": -0.0236,
+  "jaw_open_blendshape_mean": 0.0082,
+  "label": "MediaPipe-derived estimates from 2D video, NOT ARKit / face-suit capture, no true 3D depth",
+  "mouth_open_ratio_mean": 0.0683,
+  "mouth_pucker_max_frame": 201,
+  "mouth_pucker_mean": 0.5451,
+  "mouth_width_mean_norm": 0.1865
+ },
+ "face": {
+  "blendshape_frames": 216,
+  "face_mesh_frames": 216,
+  "landmarks_per_frame": 478,
+  "missing_frames": 150,
+  "note": "Face mesh drops out on extreme lip close-up and occluded frames."
+ },
+ "hands": {
+  "frames_range": "297-343",
+  "frames_with_hand": 32,
+  "labels": [
+   "Right"
+  ],
+  "note": "Right hand applying lip product only; no other hand track."
+ },
+ "hip_width": "NOT MEASURABLE - hips never in frame; 29 visibility-passing hip rows fail anatomical filter (hip y at/above shoulder y in close-up)",
+ "jiggle_proxies": {
+  "belly": "NOT MEASURABLE",
+  "buttocks": "NOT MEASURABLE",
+  "chest_upper_torso_shoulder_width": {
+   "frames_0_138": {
+    "dominant_freq_hz": 2.16,
+    "resid_sd_norm": 0.0414
+   },
+   "frames_285_347": {
+    "dominant_freq_hz": 2.86,
+    "resid_sd_norm": 0.0892
+   },
+   "warning": "Dominated by subject/camera movement and close-up tracker noise; NOT a chest tissue jiggle measurement."
+  },
+  "lips_mouth_width": {
+   "dominant_freq_hz": "2.4-2.8",
+   "resid_sd_norm": 0.01,
+   "warning": "Lip movement during application/pucker, not tissue jiggle."
+  },
+  "method": "15-frame rolling-median detrend, residual SD + dominant FFT frequency 2-12 Hz, contiguous runs >= 30 frames at 30 fps",
+  "thighs": "NOT MEASURABLE"
+ },
+ "motion_notes": "Opens medium upper-body shot, side/down gaze, right-hand lip product application (~frames 297-343), extreme lip close-up (~frame 240, face mesh lost), returns to medium shots with puckered lips to camera. No dance, no hip motion, no full-body movement. Lip story is pucker + gloss, not smiling (smile means ~0.01) or puffing (cheekPuff 0).",
+ "owner": "Barli Banks",
+ "pose": {
+  "frames_with_pose_result": 277,
+  "hip_reliable_frames": 0,
+  "knee_visibility_ge_0.5_frames": 0,
+  "landmarks_per_frame": 33,
+  "note": "Raw pose count is not a reliability count; see reliability filter in REPORT.md.",
+  "shoulder_visibility_ge_0.5_frames": 226,
+  "wrist_visibility_ge_0.5_frames": 0
+ },
+ "sample_rate": "every frame, 30 fps (366 frames) - higher than v01 ~15 fps sample",
+ "schema": "physique-lab.physics-notes/1, video 131 extension",
+ "share": "https://www.facebook.com/share/r/1FHqwP7rjk/",
+ "shoulder_width_mask_circumference_estimate_px": {
+  "method": "pi x median shoulder-row width",
+  "note": "ESTIMATE FROM 2D SILHOUETTE, pixels only, NOT cm, NOT a tape measurement.",
+  "value_px": 2595
+ },
+ "shoulder_width_mask_px": {
+  "frames": 224,
+  "median": 826,
+  "note": "Wide-shot segment only for measurement use; close-up extremes 162-1079 px are head/upper-chest rows, not shoulders.",
+  "range": [
+   162,
+   1079
+  ]
+ },
+ "status": "downloaded_tracked",
+ "thigh_gap": "NOT VISIBLE on all 366 frames - legs never in frame",
+ "thigh_width": "NOT MEASURABLE - 0 reliable knee frames",
+ "video": 131,
+ "waist_width": "NOT MEASURABLE - waist never in frame as a measurable region; waist mask rows in raw CSV derive from mislabelled hip rows and are discarded",
+ "body_regions": {
+  "video": "131",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 366,
+  "segments": {
+   "0": {
+    "n_frames": 366,
+    "breast_L_cy": {
+     "n_visible": 137,
+     "amp_norm": 0.0091,
+     "freq_hz": 2.0338983050847457,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0372,
+     "coverage": 0.374,
+     "mean_norm": 0.8743
+    },
+    "breast_R_cy": {
+     "n_visible": 130,
+     "amp_norm": 0.0084,
+     "freq_hz": 2.0338983050847457,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0366,
+     "coverage": 0.355,
+     "mean_norm": 0.8932
+    },
+    "breast_L_cx": {
+     "n_visible": 137,
+     "amp_norm": 0.0109,
+     "freq_hz": 2.796610169491525,
+     "bursts": [],
+     "peak_disp_frame": 116,
+     "peak_disp_norm": 0.033,
+     "coverage": 0.374,
+     "mean_norm": 0.3899
+    },
+    "breast_R_cx": {
+     "n_visible": 130,
+     "amp_norm": 0.0089,
+     "freq_hz": 6.3559322033898304,
+     "bursts": [],
+     "peak_disp_frame": 19,
+     "peak_disp_norm": 0.0316,
+     "coverage": 0.355,
+     "mean_norm": 0.8043
+    },
+    "hip_cy": {
+     "n_visible": 277,
+     "amp_norm": 0.0244,
+     "freq_hz": 3.116883116883117,
+     "bursts": [
+      {
+       "start_frame": 139,
+       "peak_frame": 140,
+       "amp_norm": 0.0922,
+       "len_frames": 9
+      }
+     ],
+     "peak_disp_frame": 140,
+     "peak_disp_norm": 0.0922,
+     "coverage": 0.757,
+     "mean_norm": 0.6817
+    },
+    "chest_cy": {
+     "n_visible": 137,
+     "amp_norm": 0.0088,
+     "freq_hz": 2.0338983050847457,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0369,
+     "coverage": 0.374,
+     "mean_norm": 0.8744
+    },
+    "hip_cx": {
+     "n_visible": 277,
+     "amp_norm": 0.1844,
+     "freq_hz": 2.7272727272727275,
+     "bursts": [],
+     "peak_disp_frame": 153,
+     "peak_disp_norm": 1.7133,
+     "coverage": 0.757,
+     "mean_norm": 0.6322
+    }
+   }
+  }
+ }
+}

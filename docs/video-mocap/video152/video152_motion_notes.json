@@ -1,0 +1,173 @@
+{
+ "body_params_medians": {
+  "hip_cx_sd": 0.0176,
+  "hip_cy_sd": 0.0268,
+  "mask_calf_width_px": 212,
+  "mask_chest_width_px": 205,
+  "mask_hip_width_px": 261,
+  "mask_shoulder_width_px": 195,
+  "mask_thigh_width_px": 231,
+  "mask_waist_width_px": 213,
+  "pose_hip_width_norm": 0.0907,
+  "pose_shoulder_width_norm": 0.1348
+ },
+ "canonical_url": "https://www.facebook.com/reel/785076393863606/",
+ "caption": null,
+ "content": "Single woman in a gym, back to camera throughout, bent over at a barbell then standing with hip sway/bounce movement. On-screen handle @strongdemonbabe. No poke/contact.",
+ "face_frames_detected": [
+  24,
+  25,
+  81,
+  86
+ ],
+ "file": {
+  "codec": "VP9",
+  "duration_s": 7.0,
+  "fps": 30,
+  "frames": 210,
+  "height": 1440,
+  "name": "v152.mp4",
+  "sha256": "ac39e1f08f0ad6afec0eef69591b808c022c857ee8fddc6fed9271c92f749b79",
+  "size_bytes": 1474265,
+  "width": 1080,
+  "working_copy": "v152-h264.mp4"
+ },
+ "honesty": {
+  "buttocks": "visible clothed in rear view; no lobe-separation measurement claimed",
+  "face": "only 4 frames detected, back to camera; not a usable face layer, nothing filled in",
+  "hands": "0/210 is a tracker miss \u2014 hands are visible at the subject's sides in later frames",
+  "jiggle": "NOT MEASURED \u2014 hip centre/width variation is whole-body hip movement, not tissue displacement",
+  "poke_contact": "none appears; do not use for belly-poke parameters",
+  "thigh_gap": "NOT MEASURABLE as a frontal gap (177 thigh rows, gap value 0 = single mask interval in rear projection)",
+  "tongue": "no tongue column in tracker blendshape output; tongue motion not in any CSV",
+  "torso_lean_median_deg": 173.3,
+  "torso_lean_note": "formula artefact of bent-over/back-view posture, NOT INTERPRETABLE as upright lean",
+  "units": "normalised/pixels only, NOT cm; no 3D depth",
+  "view": "rear view \u2014 pose widths are rear-view projections, not frontal anatomical widths"
+ },
+ "lesson": "Standing back-view hip-sway/bounce idle layer and bent-over-to-standing transition at a barbell in a gym. NOT a walk, face, hand, or poke reference. Label any clip LEAD-SUBJECT-ONLY and REAR-VIEW.",
+ "owner": "Mercedes Demon",
+ "retarget_claimed": false,
+ "share_url": "https://www.facebook.com/share/r/18gBkaFD2C/",
+ "status": "TRACKED",
+ "track_counts": {
+  "blendshapes": 4,
+  "body_params_rows": 210,
+  "eyes_lips": 4,
+  "face_mesh": 4,
+  "hands_frames": 0,
+  "pose": 207
+ },
+ "video": 152,
+ "body_regions": {
+  "video": "152",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 210,
+  "segments": {
+   "0": {
+    "n_frames": 210,
+    "breast_L_cy": {
+     "n_visible": 138,
+     "amp_norm": 0.001,
+     "freq_hz": 2.481203007518797,
+     "bursts": [],
+     "peak_disp_frame": 77,
+     "peak_disp_norm": 0.008,
+     "coverage": 0.657,
+     "mean_norm": 0.448
+    },
+    "breast_R_cy": {
+     "n_visible": 138,
+     "amp_norm": 0.001,
+     "freq_hz": 2.481203007518797,
+     "bursts": [],
+     "peak_disp_frame": 77,
+     "peak_disp_norm": 0.0083,
+     "coverage": 0.657,
+     "mean_norm": 0.4482
+    },
+    "breast_L_cx": {
+     "n_visible": 138,
+     "amp_norm": 0.0017,
+     "freq_hz": 1.1278195488721803,
+     "bursts": [],
+     "peak_disp_frame": 206,
+     "peak_disp_norm": 0.0091,
+     "coverage": 0.657,
+     "mean_norm": 0.4901
+    },
+    "breast_R_cx": {
+     "n_visible": 138,
+     "amp_norm": 0.0028,
+     "freq_hz": 2.932330827067669,
+     "bursts": [],
+     "peak_disp_frame": 77,
+     "peak_disp_norm": 0.0213,
+     "coverage": 0.657,
+     "mean_norm": 0.5895
+    },
+    "hip_L_cy": {
+     "n_visible": 138,
+     "amp_norm": 0.0005,
+     "freq_hz": 1.1278195488721803,
+     "bursts": [],
+     "peak_disp_frame": 209,
+     "peak_disp_norm": 0.0028,
+     "coverage": 0.657,
+     "mean_norm": 0.5065
+    },
+    "hip_R_cy": {
+     "n_visible": 138,
+     "amp_norm": 0.0005,
+     "freq_hz": 1.1278195488721803,
+     "bursts": [],
+     "peak_disp_frame": 77,
+     "peak_disp_norm": 0.0027,
+     "coverage": 0.657,
+     "mean_norm": 0.5064
+    },
+    "mons_cy": {
+     "n_visible": 138,
+     "amp_norm": 0.0004,
+     "freq_hz": 4.962406015037594,
+     "bursts": [],
+     "peak_disp_frame": 77,
+     "peak_disp_norm": 0.0019,
+     "coverage": 0.657,
+     "mean_norm": 0.5179
+    },
+    "hip_cy": {
+     "n_visible": 207,
+     "amp_norm": 0.0005,
+     "freq_hz": 1.1278195488721803,
+     "bursts": [],
+     "peak_disp_frame": 209,
+     "peak_disp_norm": 0.0031,
+     "coverage": 0.986,
+     "mean_norm": 0.4894
+    },
+    "chest_cy": {
+     "n_visible": 138,
+     "amp_norm": 0.001,
+     "freq_hz": 2.481203007518797,
+     "bursts": [],
+     "peak_disp_frame": 77,
+     "peak_disp_norm": 0.0081,
+     "coverage": 0.657,
+     "mean_norm": 0.4481
+    },
+    "hip_cx": {
+     "n_visible": 207,
+     "amp_norm": 0.0008,
+     "freq_hz": 2.481203007518797,
+     "bursts": [],
+     "peak_disp_frame": 209,
+     "peak_disp_norm": 0.0055,
+     "coverage": 0.986,
+     "mean_norm": 0.519
+    }
+   }
+  }
+ }
+}

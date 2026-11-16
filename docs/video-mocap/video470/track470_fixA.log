@@ -1,0 +1,68 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793930814.692400    1877 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793930814.735949    1877 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793930814.770172    1879 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1793930814.782991    1883 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793930814.800635    1882 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793930814.860436    1889 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793930814.879462    1888 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793930814.894715    1893 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793930814.988803    1876 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 4560 pose=False face=True hands=1
+frame 4620 pose=False face=True hands=1
+frame 4680 pose=True face=True hands=1
+frame 4740 pose=True face=True hands=1
+frame 4800 pose=True face=True hands=1
+frame 4860 pose=True face=True hands=0
+frame 4920 pose=True face=True hands=0
+frame 4980 pose=True face=True hands=0
+frame 5040 pose=True face=True hands=0
+frame 5100 pose=True face=True hands=0
+frame 5160 pose=True face=True hands=0
+frame 5220 pose=True face=True hands=0
+frame 5280 pose=True face=True hands=0
+frame 5340 pose=True face=False hands=0
+frame 5400 pose=True face=False hands=0
+frame 5460 pose=True face=True hands=1
+frame 5520 pose=True face=True hands=0
+frame 5580 pose=True face=True hands=1
+frame 5640 pose=True face=True hands=1
+frame 5700 pose=True face=True hands=0
+frame 5760 pose=True face=True hands=0
+frame 5820 pose=True face=True hands=0
+frame 5880 pose=True face=True hands=0
+frame 5940 pose=True face=True hands=1
+frame 6000 pose=True face=True hands=1
+frame 6060 pose=True face=True hands=1
+frame 6120 pose=True face=True hands=1
+frame 6180 pose=True face=True hands=0
+frame 6240 pose=True face=True hands=0
+frame 6300 pose=True face=True hands=0
+frame 6360 pose=True face=True hands=0
+frame 6420 pose=True face=True hands=0
+frame 6480 pose=True face=True hands=0
+frame 6540 pose=True face=True hands=1
+frame 6600 pose=True face=True hands=1
+frame 6660 pose=True face=True hands=1
+frame 6720 pose=True face=True hands=0
+frame 6780 pose=True face=True hands=0
+frame 6840 pose=True face=True hands=0
+frame 6900 pose=True face=True hands=1
+frame 6960 pose=True face=True hands=1
+frame 7020 pose=True face=True hands=0
+frame 7080 pose=True face=True hands=0
+frame 7140 pose=True face=True hands=0
+frame 7200 pose=True face=True hands=0
+frame 7260 pose=True face=True hands=0
+frame 7320 pose=True face=True hands=0
+frame 7380 pose=True face=True hands=0
+frame 7440 pose=True face=True hands=0
+frame 7500 pose=True face=True hands=0
+v470_pose_fixA.csv 3000 rows
+v470_face_mesh_fixA.csv 3000 rows
+v470_face_blendshapes_fixA.csv 3000 rows
+v470_eyes_lips_fixA.csv 3000 rows
+v470_hands_fixA.csv 3000 rows
+v470_body_params_fixA.csv 3000 rows
+{"frames": 7507, "fps": 29.97, "pose_det": 2774, "face_det": 2888, "hand_frames": 981}

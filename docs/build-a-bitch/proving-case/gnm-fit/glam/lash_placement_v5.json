@@ -1,0 +1,268 @@
+{
+ "instrument": "fitted GNM v3-params geometry; margin = fitted landmark eye polygon projected onto the fitted skin mesh; gap decomposition on the 3D upper->lower margin segment at the root's own u; tau validated (0 on margin, 1 on lower)",
+ "margin_projection_residual_mm": {
+  "mean": 0.34,
+  "max": 1.24
+ },
+ "mesh_margin_discretisation_mm": 0.33,
+ "assets": {
+  "lashes_glam_v3seat (PR #151)": {
+   "asset": "lashes_glam_v3seat (PR #151)",
+   "R": {
+    "iris_d_mm": 15.035,
+    "eye_w_mm": 26.885,
+    "span_check": {
+     "root_span_eyewidths": 1.015,
+     "wing_tip_extent_eyewidths": 0.614,
+     "wing_spec_eyewidths": 0.6
+    },
+    "root_gap_along_lid_mm": {
+     "median": 4.489,
+     "p90": 7.068,
+     "max": 7.186,
+     "min": -0.526
+    },
+    "root_gap_fwd_mm": {
+     "median": 0.232
+    },
+    "root_dist_3d_mm": {
+     "median": 4.564,
+     "max": 7.355
+    },
+    "root_gap_profile": [
+     {
+      "u_bin": 0.08,
+      "along_med": 0.52,
+      "along_max": 3.524
+     },
+     {
+      "u_bin": 0.25,
+      "along_med": 4.54,
+      "along_max": 5.713
+     },
+     {
+      "u_bin": 0.42,
+      "along_med": 6.781,
+      "along_max": 7.148
+     },
+     {
+      "u_bin": 0.58,
+      "along_med": 7.082,
+      "along_max": 7.186
+     },
+     {
+      "u_bin": 0.75,
+      "along_med": 5.083,
+      "along_max": 6.593
+     },
+     {
+      "u_bin": 0.92,
+      "along_med": 2.422,
+      "along_max": 4.324
+     }
+    ],
+    "ball_clearance_mm": {
+     "min": -0.616,
+     "n_inside": 23,
+     "n_verts": 2450
+    },
+    "wing_roots": {
+     "fwd_med_mm": 0.608,
+     "up_med_mm": 5.027
+    }
+   },
+   "L": {
+    "iris_d_mm": 15.019,
+    "eye_w_mm": 26.826,
+    "span_check": {
+     "root_span_eyewidths": 1.016,
+     "wing_tip_extent_eyewidths": 0.616,
+     "wing_spec_eyewidths": 0.6
+    },
+    "root_gap_along_lid_mm": {
+     "median": 4.544,
+     "p90": 7.129,
+     "max": 7.241,
+     "min": -0.48
+    },
+    "root_gap_fwd_mm": {
+     "median": 0.14
+    },
+    "root_dist_3d_mm": {
+     "median": 4.601,
+     "max": 7.388
+    },
+    "root_gap_profile": [
+     {
+      "u_bin": 0.08,
+      "along_med": 0.635,
+      "along_max": 3.579
+     },
+     {
+      "u_bin": 0.25,
+      "along_med": 4.548,
+      "along_max": 5.825
+     },
+     {
+      "u_bin": 0.42,
+      "along_med": 6.773,
+      "along_max": 7.187
+     },
+     {
+      "u_bin": 0.58,
+      "along_med": 7.129,
+      "along_max": 7.241
+     },
+     {
+      "u_bin": 0.75,
+      "along_med": 5.166,
+      "along_max": 6.676
+     },
+     {
+      "u_bin": 0.92,
+      "along_med": 2.617,
+      "along_max": 4.4
+     }
+    ],
+    "ball_clearance_mm": {
+     "min": -0.648,
+     "n_inside": 28,
+     "n_verts": 2450
+    },
+    "wing_roots": {
+     "fwd_med_mm": 0.555,
+     "up_med_mm": 4.915
+    }
+   }
+  },
+  "lashes_glam_v5seat": {
+   "asset": "lashes_glam_v5seat",
+   "R": {
+    "iris_d_mm": 15.035,
+    "eye_w_mm": 26.885,
+    "span_check": {
+     "root_span_eyewidths": 1.03,
+     "wing_tip_extent_eyewidths": 0.612,
+     "wing_spec_eyewidths": 0.6
+    },
+    "root_gap_along_lid_mm": {
+     "median": -0.539,
+     "p90": 0.488,
+     "max": 2.916,
+     "min": -0.841
+    },
+    "root_gap_fwd_mm": {
+     "median": 0.148
+    },
+    "root_dist_3d_mm": {
+     "median": 0.582,
+     "max": 2.948
+    },
+    "root_gap_profile": [
+     {
+      "u_bin": 0.08,
+      "along_med": -0.653,
+      "along_max": 0.0
+     },
+     {
+      "u_bin": 0.25,
+      "along_med": -0.59,
+      "along_max": -0.464
+     },
+     {
+      "u_bin": 0.42,
+      "along_med": -0.538,
+      "along_max": -0.46
+     },
+     {
+      "u_bin": 0.58,
+      "along_med": -0.547,
+      "along_max": -0.504
+     },
+     {
+      "u_bin": 0.75,
+      "along_med": -0.463,
+      "along_max": 0.594
+     },
+     {
+      "u_bin": 0.92,
+      "along_med": 0.37,
+      "along_max": 2.916
+     }
+    ],
+    "ball_clearance_mm": {
+     "min": -0.026,
+     "n_inside": 1,
+     "n_verts": 2450
+    },
+    "wing_roots": {
+     "fwd_med_mm": -0.666,
+     "up_med_mm": 2.017
+    }
+   },
+   "L": {
+    "iris_d_mm": 15.019,
+    "eye_w_mm": 26.826,
+    "span_check": {
+     "root_span_eyewidths": 1.038,
+     "wing_tip_extent_eyewidths": 0.632,
+     "wing_spec_eyewidths": 0.6
+    },
+    "root_gap_along_lid_mm": {
+     "median": -0.536,
+     "p90": 0.488,
+     "max": 2.864,
+     "min": -0.846
+    },
+    "root_gap_fwd_mm": {
+     "median": 0.157
+    },
+    "root_dist_3d_mm": {
+     "median": 0.581,
+     "max": 2.918
+    },
+    "root_gap_profile": [
+     {
+      "u_bin": 0.08,
+      "along_med": -0.643,
+      "along_max": 0.0
+     },
+     {
+      "u_bin": 0.25,
+      "along_med": -0.595,
+      "along_max": -0.473
+     },
+     {
+      "u_bin": 0.42,
+      "along_med": -0.532,
+      "along_max": -0.446
+     },
+     {
+      "u_bin": 0.58,
+      "along_med": -0.548,
+      "along_max": -0.507
+     },
+     {
+      "u_bin": 0.75,
+      "along_med": 0.383,
+      "along_max": 0.644
+     },
+     {
+      "u_bin": 0.92,
+      "along_med": 0.38,
+      "along_max": 2.864
+     }
+    ],
+    "ball_clearance_mm": {
+     "min": 0.008,
+     "n_inside": 0,
+     "n_verts": 2450
+    },
+    "wing_roots": {
+     "fwd_med_mm": -0.498,
+     "up_med_mm": 2.053
+    }
+   }
+  }
+ }
+}

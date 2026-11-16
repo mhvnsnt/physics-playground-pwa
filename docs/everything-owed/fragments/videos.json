@@ -1,0 +1,4394 @@
+[
+ {
+  "id": "video-044",
+  "category": "video",
+  "title": "Video 44 \u2014 FAILED, FDown says private; user-upload candidate proven to be video 173's file, not 44",
+  "video_number": 44,
+  "owner": "PRTY DEPT.",
+  "reel_id": "3269914576536422",
+  "share_url": "https://www.facebook.com/share/r/1CskxjfySA/",
+  "status": "FAILED_PRIVATE_FDOWN",
+  "error": "yt-dlp: [facebook] 3269914576536422: Cannot parse data. FDown browser route flags the reel as private. User-upload candidate (SHA 25d35c55...) proven byte-identical to video 173's FDown file, NOT video 44. Private-video tool never used. Index canonical_url 2146447042923797 is a shared placeholder (41 entries share it).",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video44/FAILED.md",
+   "/home/hatch/workspace/video-downloader/FB-DOWNLOADER-LOG.md"
+  ],
+  "next_step": "jay-decision-private-route",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "video-155",
+  "category": "video",
+  "title": "Video 155 \u2014 FAILED, Cannot parse data",
+  "video_number": 155,
+  "owner": "",
+  "reel_id": "1163742515790188",
+  "share_url": "https://www.facebook.com/share/v/19xjrmudgC/",
+  "status": "FAILED",
+  "error": "[facebook] 1163742515790188: Cannot parse data (share, canonical reel, and m.facebook.com/watch URLs all tried)",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video155/FAILED.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-165",
+  "category": "video",
+  "title": "Video 165 \u2014 index FAILED but FDown file on disk UNVERIFIED (2h25m animated drama, identity unconfirmed)",
+  "video_number": 165,
+  "owner": "",
+  "reel_id": "1114873091443769",
+  "share_url": "https://www.facebook.com/share/r/1NrxzSbtDY/",
+  "status": "FAILED_INDEX_BUT_FILE_ON_DISK_UNVERIFIED",
+  "error": "yt-dlp: [facebook] 1114873091443769: Cannot parse data. FDown-recovered v165.mp4 (1,034,488,314 B, 2h25m04s, H.264 1280x720) is a Vietnamese-subtitled 3D-animated drama (watermark VTB: SUMIO), sampled frames only \u2014 does not match its Bodiedbyshibbbsss batch-mates (short vertical reels). Do NOT present as the 165 reel without Jay confirming it is what he meant; do NOT run full every-frame mocap as-is.",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video165/FAILED.md",
+   "/home/hatch/workspace/video-mocap/video165/PROBE.md"
+  ],
+  "next_step": "jay-confirm-identity",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "video-167",
+  "category": "video",
+  "title": "Video 167 \u2014 FAILED, Cannot parse data (share+reel+mobile)",
+  "video_number": 167,
+  "owner": "",
+  "reel_id": "1178595101325712",
+  "share_url": "https://www.facebook.com/share/r/1FJHvdGFpQ/",
+  "status": "FAILED",
+  "error": "yt-dlp: [facebook] 1178595101325712: Cannot parse data (all three forms). FDown 720p attempts outcome unknown (per parent brief; not in FAILED.md). Not video 44.",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video167/FAILED.md"
+  ],
+  "next_step": "fdown-browser-360p-or-jay-takeover",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-174",
+  "category": "video",
+  "title": "Video 174 \u2014 FAILED, Cannot parse data",
+  "video_number": 174,
+  "owner": "Miss Anjela",
+  "reel_id": "1360052019388227",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1360052019388227: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video174/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-175",
+  "category": "video",
+  "title": "Video 175 \u2014 FAILED, Cannot parse data",
+  "video_number": 175,
+  "owner": "Miss Anjela",
+  "reel_id": "2197882304500507",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2197882304500507: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video175/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-176",
+  "category": "video",
+  "title": "Video 176 \u2014 FAILED, Cannot parse data",
+  "video_number": 176,
+  "owner": "Miss Anjela",
+  "reel_id": "2377123519728484",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2377123519728484: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video176/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-177",
+  "category": "video",
+  "title": "Video 177 \u2014 FAILED, Cannot parse data",
+  "video_number": 177,
+  "owner": "Miss Anjela",
+  "reel_id": "1650970696557106",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1650970696557106: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video177/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-178",
+  "category": "video",
+  "title": "Video 178 \u2014 FAILED, Cannot parse data",
+  "video_number": 178,
+  "owner": "Miss Anjela",
+  "reel_id": "1102484312633803",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1102484312633803: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video178/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-180",
+  "category": "video",
+  "title": "Video 180 \u2014 FAILED, Cannot parse data",
+  "video_number": 180,
+  "owner": "Miss Anjela",
+  "reel_id": "1462286519330798",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1462286519330798: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video180/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-181",
+  "category": "video",
+  "title": "Video 181 \u2014 FAILED, Cannot parse data",
+  "video_number": 181,
+  "owner": "Miss Anjela",
+  "reel_id": "1562887709206654",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1562887709206654: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video181/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-182",
+  "category": "video",
+  "title": "Video 182 \u2014 FAILED, Cannot parse data",
+  "video_number": 182,
+  "owner": "Miss Anjela",
+  "reel_id": "1818564269461104",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1818564269461104: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video182/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-184",
+  "category": "video",
+  "title": "Video 184 \u2014 FAILED, Cannot parse data",
+  "video_number": 184,
+  "owner": "Miss Anjela",
+  "reel_id": "29160330800265350",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 29160330800265350: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video184/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-185",
+  "category": "video",
+  "title": "Video 185 \u2014 FAILED, Cannot parse data",
+  "video_number": 185,
+  "owner": "Miss Anjela",
+  "reel_id": "1622987725565977",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1622987725565977: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video185/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-186",
+  "category": "video",
+  "title": "Video 186 \u2014 FAILED, Cannot parse data",
+  "video_number": 186,
+  "owner": "Miss Anjela",
+  "reel_id": "1504236776095530",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1504236776095530: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video186/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-187",
+  "category": "video",
+  "title": "Video 187 \u2014 FAILED, Cannot parse data",
+  "video_number": 187,
+  "owner": "Miss Anjela",
+  "reel_id": "1183158160966401",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1183158160966401: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video187/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-188",
+  "category": "video",
+  "title": "Video 188 \u2014 FAILED, Cannot parse data",
+  "video_number": 188,
+  "owner": "Miss Anjela",
+  "reel_id": "1031644306617543",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1031644306617543: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video188/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-189",
+  "category": "video",
+  "title": "Video 189 \u2014 FAILED, Cannot parse data",
+  "video_number": 189,
+  "owner": "Miss Anjela",
+  "reel_id": "999940086481031",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 999940086481031: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video189/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-190",
+  "category": "video",
+  "title": "Video 190 \u2014 FAILED, Cannot parse data",
+  "video_number": 190,
+  "owner": "Miss Anjela",
+  "reel_id": "1436829601868339",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1436829601868339: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video190/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-191",
+  "category": "video",
+  "title": "Video 191 \u2014 FAILED, Cannot parse data",
+  "video_number": 191,
+  "owner": "Miss Anjela",
+  "reel_id": "2295672447888657",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2295672447888657: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video191/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-192",
+  "category": "video",
+  "title": "Video 192 \u2014 FAILED, Cannot parse data",
+  "video_number": 192,
+  "owner": "Miss Anjela",
+  "reel_id": "1873236180755017",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1873236180755017: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video192/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-193",
+  "category": "video",
+  "title": "Video 193 \u2014 FAILED, Cannot parse data",
+  "video_number": 193,
+  "owner": "Miss Anjela",
+  "reel_id": "999974582445579",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 999974582445579: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video193/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-194",
+  "category": "video",
+  "title": "Video 194 \u2014 FAILED, Cannot parse data",
+  "video_number": 194,
+  "owner": "Miss Anjela",
+  "reel_id": "1437313147878743",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1437313147878743: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video194/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-195",
+  "category": "video",
+  "title": "Video 195 \u2014 FAILED, Cannot parse data",
+  "video_number": 195,
+  "owner": "Miss Anjela",
+  "reel_id": "1460271849374719",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1460271849374719: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video195/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-197",
+  "category": "video",
+  "title": "Video 197 \u2014 FAILED, Cannot parse data",
+  "video_number": 197,
+  "owner": "Miss Anjela",
+  "reel_id": "1460124282747659",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1460124282747659: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video197/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-198",
+  "category": "video",
+  "title": "Video 198 \u2014 FAILED, Cannot parse data",
+  "video_number": 198,
+  "owner": "Miss Anjela",
+  "reel_id": "4215638415400038",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 4215638415400038: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video198/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-199",
+  "category": "video",
+  "title": "Video 199 \u2014 FAILED, Cannot parse data",
+  "video_number": 199,
+  "owner": "Miss Anjela",
+  "reel_id": "3806539946166895",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 3806539946166895: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video199/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-200",
+  "category": "video",
+  "title": "Video 200 \u2014 FAILED, Cannot parse data",
+  "video_number": 200,
+  "owner": "Miss Anjela",
+  "reel_id": "2119374928943591",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2119374928943591: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video200/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-202",
+  "category": "video",
+  "title": "Video 202 \u2014 FAILED, Cannot parse data",
+  "video_number": 202,
+  "owner": "Miss Anjela",
+  "reel_id": "1863837511420630",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1863837511420630: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video202/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-203",
+  "category": "video",
+  "title": "Video 203 \u2014 FAILED, Cannot parse data",
+  "video_number": 203,
+  "owner": "Miss Anjela",
+  "reel_id": "2178180956412110",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2178180956412110: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video203/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-204",
+  "category": "video",
+  "title": "Video 204 \u2014 FAILED, Cannot parse data",
+  "video_number": 204,
+  "owner": "Miss Anjela",
+  "reel_id": "1671401051006971",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1671401051006971: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video204/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-205",
+  "category": "video",
+  "title": "Video 205 \u2014 FAILED, Cannot parse data",
+  "video_number": 205,
+  "owner": "Miss Anjela",
+  "reel_id": "2339928466856028",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2339928466856028: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video205/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-206",
+  "category": "video",
+  "title": "Video 206 \u2014 FAILED, Cannot parse data",
+  "video_number": 206,
+  "owner": "Miss Anjela",
+  "reel_id": "2423746941787507",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2423746941787507: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video206/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-207",
+  "category": "video",
+  "title": "Video 207 \u2014 FAILED, Cannot parse data",
+  "video_number": 207,
+  "owner": "Miss Anjela",
+  "reel_id": "1016103161518630",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1016103161518630: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video207/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-208",
+  "category": "video",
+  "title": "Video 208 \u2014 FAILED, Cannot parse data",
+  "video_number": 208,
+  "owner": "Miss Anjela",
+  "reel_id": "2454365415384127",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2454365415384127: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video208/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-209",
+  "category": "video",
+  "title": "Video 209 \u2014 FAILED, Cannot parse data",
+  "video_number": 209,
+  "owner": "Miss Anjela",
+  "reel_id": "1345502374272589",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1345502374272589: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video209/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-210",
+  "category": "video",
+  "title": "Video 210 \u2014 FAILED, Cannot parse data",
+  "video_number": 210,
+  "owner": "Miss Anjela",
+  "reel_id": "1106482985706741",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1106482985706741: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video210/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-219",
+  "category": "video",
+  "title": "Video 219 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 38)",
+  "video_number": 219,
+  "owner": "Miss Anjela",
+  "reel_id": "1108249912054849",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1108249912054849: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video219/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-220",
+  "category": "video",
+  "title": "Video 220 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 39)",
+  "video_number": 220,
+  "owner": "Miss Anjela",
+  "reel_id": "1129991876194145",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1129991876194145: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video220/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-221",
+  "category": "video",
+  "title": "Video 221 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 40)",
+  "video_number": 221,
+  "owner": "Miss Anjela",
+  "reel_id": "2101540044083301",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2101540044083301: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video221/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-222",
+  "category": "video",
+  "title": "Video 222 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 41)",
+  "video_number": 222,
+  "owner": "Miss Anjela",
+  "reel_id": "2001877487154842",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2001877487154842: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video222/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-223",
+  "category": "video",
+  "title": "Video 223 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 42)",
+  "video_number": 223,
+  "owner": "Miss Anjela",
+  "reel_id": "1123957403348467",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1123957403348467: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video223/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-224",
+  "category": "video",
+  "title": "Video 224 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 43)",
+  "video_number": 224,
+  "owner": "Miss Anjela",
+  "reel_id": "1844772533384690",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1844772533384690: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video224/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-225",
+  "category": "video",
+  "title": "Video 225 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 45)",
+  "video_number": 225,
+  "owner": "Miss Anjela",
+  "reel_id": "1136110399202543",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1136110399202543: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video225/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-226",
+  "category": "video",
+  "title": "Video 226 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 46)",
+  "video_number": 226,
+  "owner": "Miss Anjela",
+  "reel_id": "1883118073066155",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1883118073066155: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video226/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-228",
+  "category": "video",
+  "title": "Video 228 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 48)",
+  "video_number": 228,
+  "owner": "Miss Anjela",
+  "reel_id": "1581518930414755",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1581518930414755: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video228/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-229",
+  "category": "video",
+  "title": "Video 229 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 49)",
+  "video_number": 229,
+  "owner": "Miss Anjela",
+  "reel_id": "2204772866752891",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2204772866752891: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video229/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-230",
+  "category": "video",
+  "title": "Video 230 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 50)",
+  "video_number": 230,
+  "owner": "Miss Anjela",
+  "reel_id": "1429908862635913",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1429908862635913: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video230/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-231",
+  "category": "video",
+  "title": "Video 231 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 51)",
+  "video_number": 231,
+  "owner": "Miss Anjela",
+  "reel_id": "1131312122815196",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1131312122815196: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video231/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-232",
+  "category": "video",
+  "title": "Video 232 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 52)",
+  "video_number": 232,
+  "owner": "Miss Anjela",
+  "reel_id": "1628173652114444",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1628173652114444: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video232/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-235",
+  "category": "video",
+  "title": "Video 235 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 55)",
+  "video_number": 235,
+  "owner": "Miss Anjela",
+  "reel_id": "1862935108398061",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1862935108398061: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video235/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-236",
+  "category": "video",
+  "title": "Video 236 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 56)",
+  "video_number": 236,
+  "owner": "Miss Anjela",
+  "reel_id": "2209196290000219",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2209196290000219: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video236/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-237",
+  "category": "video",
+  "title": "Video 237 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 57)",
+  "video_number": 237,
+  "owner": "Miss Anjela",
+  "reel_id": "1671433814628984",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1671433814628984: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video237/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-239",
+  "category": "video",
+  "title": "Video 239 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 59)",
+  "video_number": 239,
+  "owner": "Miss Anjela",
+  "reel_id": "1101709635814767",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1101709635814767: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video239/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-241",
+  "category": "video",
+  "title": "Video 241 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 61)",
+  "video_number": 241,
+  "owner": "Miss Anjela",
+  "reel_id": "1107403115214398",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1107403115214398: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video241/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-242",
+  "category": "video",
+  "title": "Video 242 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 62)",
+  "video_number": 242,
+  "owner": "Miss Anjela",
+  "reel_id": "28831675093165314",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 28831675093165314: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video242/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-243",
+  "category": "video",
+  "title": "Video 243 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 63)",
+  "video_number": 243,
+  "owner": "Miss Anjela",
+  "reel_id": "1831624081505590",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1831624081505590: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video243/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-244",
+  "category": "video",
+  "title": "Video 244 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 64)",
+  "video_number": 244,
+  "owner": "Miss Anjela",
+  "reel_id": "1851009712909896",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1851009712909896: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video244/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-245",
+  "category": "video",
+  "title": "Video 245 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 65)",
+  "video_number": 245,
+  "owner": "Miss Anjela",
+  "reel_id": "1870857097275073",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1870857097275073: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video245/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-247",
+  "category": "video",
+  "title": "Video 247 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 67)",
+  "video_number": 247,
+  "owner": "Miss Anjela",
+  "reel_id": "1090622203605140",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1090622203605140: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video247/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-248",
+  "category": "video",
+  "title": "Video 248 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 68)",
+  "video_number": 248,
+  "owner": "Miss Anjela",
+  "reel_id": "1433045974994829",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1433045974994829: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video248/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-252",
+  "category": "video",
+  "title": "Video 252 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 71)",
+  "video_number": 252,
+  "owner": "Miss Anjela",
+  "reel_id": "2328025737774106",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2328025737774106: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video252/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-253",
+  "category": "video",
+  "title": "Video 253 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 72)",
+  "video_number": 253,
+  "owner": "Miss Anjela",
+  "reel_id": "1789659665585621",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1789659665585621: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video253/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-254",
+  "category": "video",
+  "title": "Video 254 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 73)",
+  "video_number": 254,
+  "owner": "Miss Anjela",
+  "reel_id": "1101159069300851",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1101159069300851: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video254/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-255",
+  "category": "video",
+  "title": "Video 255 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 74)",
+  "video_number": 255,
+  "owner": "Miss Anjela",
+  "reel_id": "1779348283134853",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1779348283134853: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video255/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-257",
+  "category": "video",
+  "title": "Video 257 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 76)",
+  "video_number": 257,
+  "owner": "Miss Anjela",
+  "reel_id": "28451202344582688",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 28451202344582688: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video257/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-258",
+  "category": "video",
+  "title": "Video 258 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 77)",
+  "video_number": 258,
+  "owner": "Miss Anjela",
+  "reel_id": "4638960433029420",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 4638960433029420: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video258/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-260",
+  "category": "video",
+  "title": "Video 260 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 79)",
+  "video_number": 260,
+  "owner": "Miss Anjela",
+  "reel_id": "1791458998774381",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1791458998774381: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video260/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-261",
+  "category": "video",
+  "title": "Video 261 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 80)",
+  "video_number": 261,
+  "owner": "Miss Anjela",
+  "reel_id": "1966681057625861",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1966681057625861: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video261/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-262",
+  "category": "video",
+  "title": "Video 262 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 81)",
+  "video_number": 262,
+  "owner": "Miss Anjela",
+  "reel_id": "4680431112277530",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 4680431112277530: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video262/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-263",
+  "category": "video",
+  "title": "Video 263 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 82)",
+  "video_number": 263,
+  "owner": "Miss Anjela",
+  "reel_id": "977429344827356",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 977429344827356: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video263/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-264",
+  "category": "video",
+  "title": "Video 264 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 83)",
+  "video_number": 264,
+  "owner": "Miss Anjela",
+  "reel_id": "1470516681646766",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1470516681646766: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video264/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-265",
+  "category": "video",
+  "title": "Video 265 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 84)",
+  "video_number": 265,
+  "owner": "Miss Anjela",
+  "reel_id": "1432079678312917",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1432079678312917: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video265/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-266",
+  "category": "video",
+  "title": "Video 266 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 85)",
+  "video_number": 266,
+  "owner": "Miss Anjela",
+  "reel_id": "3430751627312452",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 3430751627312452: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video266/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-267",
+  "category": "video",
+  "title": "Video 267 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 86)",
+  "video_number": 267,
+  "owner": "Miss Anjela",
+  "reel_id": "1689097729218014",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1689097729218014: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video267/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-269",
+  "category": "video",
+  "title": "Video 269 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 88)",
+  "video_number": 269,
+  "owner": "Miss Anjela",
+  "reel_id": "1424140196542260",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1424140196542260: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video269/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-270",
+  "category": "video",
+  "title": "Video 270 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 89)",
+  "video_number": 270,
+  "owner": "Miss Anjela",
+  "reel_id": "1773521743923724",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1773521743923724: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video270/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-272",
+  "category": "video",
+  "title": "Video 272 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 91)",
+  "video_number": 272,
+  "owner": "Miss Anjela",
+  "reel_id": "1126879620030435",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1126879620030435: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video272/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-273",
+  "category": "video",
+  "title": "Video 273 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 92)",
+  "video_number": 273,
+  "owner": "Miss Anjela",
+  "reel_id": "1095686653450680",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1095686653450680: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video273/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-274",
+  "category": "video",
+  "title": "Video 274 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 93)",
+  "video_number": 274,
+  "owner": "Miss Anjela",
+  "reel_id": "1423653939345970",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1423653939345970: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video274/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-275",
+  "category": "video",
+  "title": "Video 275 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 94)",
+  "video_number": 275,
+  "owner": "Miss Anjela",
+  "reel_id": "1667937665044345",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1667937665044345: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video275/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-276",
+  "category": "video",
+  "title": "Video 276 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 95)",
+  "video_number": 276,
+  "owner": "Miss Anjela",
+  "reel_id": "28886980987635368",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 28886980987635368: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video276/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-278",
+  "category": "video",
+  "title": "Video 278 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 97)",
+  "video_number": 278,
+  "owner": "Miss Anjela",
+  "reel_id": "1090605853753392",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1090605853753392: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video278/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-280",
+  "category": "video",
+  "title": "Video 280 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 99)",
+  "video_number": 280,
+  "owner": "Miss Anjela",
+  "reel_id": "4633787010186063",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 4633787010186063: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video280/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-281",
+  "category": "video",
+  "title": "Video 281 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 100)",
+  "video_number": 281,
+  "owner": "Miss Anjela",
+  "reel_id": "1151890627338624",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1151890627338624: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video281/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-283",
+  "category": "video",
+  "title": "Video 283 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 102)",
+  "video_number": 283,
+  "owner": "Miss Anjela",
+  "reel_id": "1845847609904502",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1845847609904502: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video283/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-284",
+  "category": "video",
+  "title": "Video 284 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 103)",
+  "video_number": 284,
+  "owner": "Miss Anjela",
+  "reel_id": "1634118831506575",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1634118831506575: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video284/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-286",
+  "category": "video",
+  "title": "Video 286 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 105)",
+  "video_number": 286,
+  "owner": "Miss Anjela",
+  "reel_id": "2353778955158991",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2353778955158991: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video286/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-287",
+  "category": "video",
+  "title": "Video 287 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 106)",
+  "video_number": 287,
+  "owner": "Miss Anjela",
+  "reel_id": "1590081319450850",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1590081319450850: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video287/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-288",
+  "category": "video",
+  "title": "Video 288 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 107)",
+  "video_number": 288,
+  "owner": "Miss Anjela",
+  "reel_id": "1585448123331256",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1585448123331256: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video288/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-289",
+  "category": "video",
+  "title": "Video 289 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 108)",
+  "video_number": 289,
+  "owner": "Miss Anjela",
+  "reel_id": "1650052530181025",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1650052530181025: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video289/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-290",
+  "category": "video",
+  "title": "Video 290 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 109)",
+  "video_number": 290,
+  "owner": "Miss Anjela",
+  "reel_id": "2188537505340655",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2188537505340655: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video290/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-291",
+  "category": "video",
+  "title": "Video 291 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 110)",
+  "video_number": 291,
+  "owner": "Miss Anjela",
+  "reel_id": "1132093589507670",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1132093589507670: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video291/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-293",
+  "category": "video",
+  "title": "Video 293 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 112)",
+  "video_number": 293,
+  "owner": "Miss Anjela",
+  "reel_id": "1096730413332921",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1096730413332921: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video293/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-294",
+  "category": "video",
+  "title": "Video 294 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 113)",
+  "video_number": 294,
+  "owner": "Miss Anjela",
+  "reel_id": "2327949221077663",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2327949221077663: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video294/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-296",
+  "category": "video",
+  "title": "Video 296 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 115)",
+  "video_number": 296,
+  "owner": "Miss Anjela",
+  "reel_id": "1456340083093683",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1456340083093683: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video296/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-297",
+  "category": "video",
+  "title": "Video 297 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 116)",
+  "video_number": 297,
+  "owner": "Miss Anjela",
+  "reel_id": "27607284808948041",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 27607284808948041: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video297/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-298",
+  "category": "video",
+  "title": "Video 298 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 117)",
+  "video_number": 298,
+  "owner": "Miss Anjela",
+  "reel_id": "2875635362811364",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2875635362811364: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video298/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-299",
+  "category": "video",
+  "title": "Video 299 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 118)",
+  "video_number": 299,
+  "owner": "Miss Anjela",
+  "reel_id": "1926518152050559",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1926518152050559: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video299/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-300",
+  "category": "video",
+  "title": "Video 300 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 119)",
+  "video_number": 300,
+  "owner": "Miss Anjela",
+  "reel_id": "1578433140722357",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1578433140722357: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video300/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-302",
+  "category": "video",
+  "title": "Video 302 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 121)",
+  "video_number": 302,
+  "owner": "Miss Anjela",
+  "reel_id": "2234435347477356",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2234435347477356: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video302/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-303",
+  "category": "video",
+  "title": "Video 303 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 122)",
+  "video_number": 303,
+  "owner": "Miss Anjela",
+  "reel_id": "1616285449967141",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1616285449967141: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video303/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-304",
+  "category": "video",
+  "title": "Video 304 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 123)",
+  "video_number": 304,
+  "owner": "Miss Anjela",
+  "reel_id": "976502255502092",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 976502255502092: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video304/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-305",
+  "category": "video",
+  "title": "Video 305 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 124)",
+  "video_number": 305,
+  "owner": "Miss Anjela",
+  "reel_id": "1085397417448442",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1085397417448442: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video305/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-307",
+  "category": "video",
+  "title": "Video 307 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 126)",
+  "video_number": 307,
+  "owner": "Miss Anjela",
+  "reel_id": "1497390858866366",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1497390858866366: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video307/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-308",
+  "category": "video",
+  "title": "Video 308 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 127)",
+  "video_number": 308,
+  "owner": "Miss Anjela",
+  "reel_id": "1083668947873024",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1083668947873024: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video308/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-309",
+  "category": "video",
+  "title": "Video 309 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 128)",
+  "video_number": 309,
+  "owner": "Miss Anjela",
+  "reel_id": "1053001377745380",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1053001377745380: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video309/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-310",
+  "category": "video",
+  "title": "Video 310 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 129)",
+  "video_number": 310,
+  "owner": "Miss Anjela",
+  "reel_id": "29868540406069944",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 29868540406069944: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video310/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-311",
+  "category": "video",
+  "title": "Video 311 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 130)",
+  "video_number": 311,
+  "owner": "Miss Anjela",
+  "reel_id": "2142045370019804",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2142045370019804: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video311/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-312",
+  "category": "video",
+  "title": "Video 312 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 131)",
+  "video_number": 312,
+  "owner": "Miss Anjela",
+  "reel_id": "2391977454924869",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2391977454924869: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video312/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-314",
+  "category": "video",
+  "title": "Video 314 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 133)",
+  "video_number": 314,
+  "owner": "Miss Anjela",
+  "reel_id": "991255067386391",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 991255067386391: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video314/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-315",
+  "category": "video",
+  "title": "Video 315 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 134)",
+  "video_number": 315,
+  "owner": "Miss Anjela",
+  "reel_id": "1607629320301286",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1607629320301286: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video315/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-317",
+  "category": "video",
+  "title": "Video 317 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 136)",
+  "video_number": 317,
+  "owner": "Miss Anjela",
+  "reel_id": "992730753838312",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 992730753838312: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video317/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-318",
+  "category": "video",
+  "title": "Video 318 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 137)",
+  "video_number": 318,
+  "owner": "Miss Anjela",
+  "reel_id": "2976047006080061",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2976047006080061: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video318/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-319",
+  "category": "video",
+  "title": "Video 319 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 138)",
+  "video_number": 319,
+  "owner": "Miss Anjela",
+  "reel_id": "1105612415780963",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1105612415780963: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video319/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-321",
+  "category": "video",
+  "title": "Video 321 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 140)",
+  "video_number": 321,
+  "owner": "Miss Anjela",
+  "reel_id": "2510019186169368",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2510019186169368: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video321/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-323",
+  "category": "video",
+  "title": "Video 323 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 142)",
+  "video_number": 323,
+  "owner": "Miss Anjela",
+  "reel_id": "1814899472850697",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1814899472850697: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video323/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-324",
+  "category": "video",
+  "title": "Video 324 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 143)",
+  "video_number": 324,
+  "owner": "Miss Anjela",
+  "reel_id": "1406562161683525",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1406562161683525: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video324/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-356",
+  "category": "video",
+  "title": "Video 356 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 147)",
+  "video_number": 356,
+  "owner": "Miss Anjela",
+  "reel_id": "1081431368218107",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1081431368218107: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video356/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-357",
+  "category": "video",
+  "title": "Video 357 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 148)",
+  "video_number": 357,
+  "owner": "Miss Anjela",
+  "reel_id": "2183125893086830",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2183125893086830: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video357/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-358",
+  "category": "video",
+  "title": "Video 358 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 149)",
+  "video_number": 358,
+  "owner": "Miss Anjela",
+  "reel_id": "1782045853015815",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1782045853015815: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video358/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-334",
+  "category": "video",
+  "title": "Video 334 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 153)",
+  "video_number": 334,
+  "owner": "Miss Anjela",
+  "reel_id": "1756135669010759",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1756135669010759: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video334/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-335",
+  "category": "video",
+  "title": "Video 335 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 154)",
+  "video_number": 335,
+  "owner": "Miss Anjela",
+  "reel_id": "2356285041860525",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2356285041860525: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video335/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-337",
+  "category": "video",
+  "title": "Video 337 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 156)",
+  "video_number": 337,
+  "owner": "Miss Anjela",
+  "reel_id": "1439175294792986",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1439175294792986: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video337/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-338",
+  "category": "video",
+  "title": "Video 338 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 157)",
+  "video_number": 338,
+  "owner": "Miss Anjela",
+  "reel_id": "1751867316082118",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1751867316082118: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video338/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-339",
+  "category": "video",
+  "title": "Video 339 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 158)",
+  "video_number": 339,
+  "owner": "Miss Anjela",
+  "reel_id": "921190417460421",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 921190417460421: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video339/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-340",
+  "category": "video",
+  "title": "Video 340 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 159)",
+  "video_number": 340,
+  "owner": "Miss Anjela",
+  "reel_id": "1283964474810336",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1283964474810336: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video340/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-343",
+  "category": "video",
+  "title": "Video 343 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 162)",
+  "video_number": 343,
+  "owner": "Miss Anjela",
+  "reel_id": "1075563008569902",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1075563008569902: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video343/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-344",
+  "category": "video",
+  "title": "Video 344 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 163)",
+  "video_number": 344,
+  "owner": "Miss Anjela",
+  "reel_id": "1082236717850416",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1082236717850416: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video344/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-345",
+  "category": "video",
+  "title": "Video 345 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 164)",
+  "video_number": 345,
+  "owner": "Miss Anjela",
+  "reel_id": "28503706502603609",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 28503706502603609: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video345/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-346",
+  "category": "video",
+  "title": "Video 346 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 165)",
+  "video_number": 346,
+  "owner": "Miss Anjela",
+  "reel_id": "1465054368845043",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 1465054368845043: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video346/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-348",
+  "category": "video",
+  "title": "Video 348 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 167)",
+  "video_number": 348,
+  "owner": "Miss Anjela",
+  "reel_id": "955995317057859",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 955995317057859: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video348/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-350",
+  "category": "video",
+  "title": "Video 350 \u2014 FAILED, Cannot parse data (Miss Anjela grid tile 169)",
+  "video_number": 350,
+  "owner": "Miss Anjela",
+  "reel_id": "2636944266722751",
+  "share_url": "",
+  "status": "FAILED",
+  "error": "[facebook] 2636944266722751: Cannot parse data",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video350/FAILED.md",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-anjela-tile152",
+  "category": "video",
+  "title": "Miss Anjela grid tile 152 \u2014 FAILED, unnumbered (number 333 belongs to a different reel)",
+  "video_number": null,
+  "owner": "Miss Anjela",
+  "reel_id": "955226590476760",
+  "share_url": "",
+  "status": "FAILED_UNNUMBERED",
+  "error": "[facebook] 955226590476760: Cannot parse data (reel + mobile-watch). File under video333 is hash-proven to be reel 1468037598494392 (Calypsodreamsss), not tile 152.",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-212",
+  "category": "video",
+  "title": "Video 212 \u2014 FAILED, Cannot parse data",
+  "video_number": 212,
+  "owner": "",
+  "reel_id": "1657509882752616",
+  "share_url": "https://www.facebook.com/share/r/1EKk9b4umf/",
+  "status": "FAILED",
+  "error": "[facebook] 1657509882752616: Cannot parse data (all three forms: share, canonical reel, m.facebook.com/watch?v=)",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video212/FAILED.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-390",
+  "category": "video",
+  "title": "Video 390 \u2014 FAILED, share resolves to Melanin Beauties profile page, no reel ID",
+  "video_number": 390,
+  "owner": "Melanin Beauties",
+  "reel_id": "",
+  "share_url": "https://www.facebook.com/share/1ENTXfvNn6/",
+  "status": "FAILED_NO_REEL_ID",
+  "error": "ERROR: Unsupported URL: https://www.facebook.com/people/Melanin-Beauties/61557026456870/ \u2014 yt-dlp cannot download a profile page; no specific reel/post ID recoverable unauthenticated.",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video390/FAILED.md"
+  ],
+  "next_step": "live-browser-pass-to-identify-shared-post-or-jay-sends-direct-reel",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-391",
+  "category": "video",
+  "title": "Video 391 \u2014 FAILED, Cannot parse data; FDown also says private (per parent brief)",
+  "video_number": 391,
+  "owner": "",
+  "reel_id": "26826713750359432",
+  "share_url": "https://www.facebook.com/reel/26826713750359432/?mibextid=9drbnH&s=yWDuG2&fs=e",
+  "status": "FAILED",
+  "error": "[facebook] 26826713750359432: Cannot parse data (reel + mobile-watch + full URL). Parent brief: FDown also says private.",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video391/FAILED.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-392",
+  "category": "video",
+  "title": "Video 392 \u2014 Acts-25 lane 5 (winking) FAILED, Pornhub provider block",
+  "video_number": 392,
+  "owner": "TheLocdGoddesss",
+  "reel_id": "677d0428104a5",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=677d0428104a5",
+  "status": "FAILED_PORNHUB_BLOCK",
+  "error": "ERROR: [PornHub] 677d0428104a5: Redirection detected; the video may be deleted or require login",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video392/FAILED.md",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_FDOWN-LIST.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_INDEX-UPDATE.md"
+  ],
+  "next_step": "live-browser-download-pornhub-viewkey",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-393",
+  "category": "video",
+  "title": "Video 393 \u2014 Acts-25 lane 5 (winking) FAILED, Pornhub provider block",
+  "video_number": 393,
+  "owner": "Marissa Sweet",
+  "reel_id": "64fa0315d7a66",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=64fa0315d7a66",
+  "status": "FAILED_PORNHUB_BLOCK",
+  "error": "ERROR: unable to download video data: HTTP Error 474: Client Error",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video393/FAILED.md",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_FDOWN-LIST.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_INDEX-UPDATE.md"
+  ],
+  "next_step": "live-browser-download-pornhub-viewkey",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-394",
+  "category": "video",
+  "title": "Video 394 \u2014 Acts-25 lane 5 (winking) FAILED, Pornhub provider block",
+  "video_number": 394,
+  "owner": "daddysfav_x",
+  "reel_id": "6803eb991af23",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=6803eb991af23",
+  "status": "FAILED_PORNHUB_BLOCK",
+  "error": "ERROR: [PornHub] 6803eb991af23: This video is not available from your location due to geo restriction",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video394/FAILED.md",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_FDOWN-LIST.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_INDEX-UPDATE.md"
+  ],
+  "next_step": "live-browser-download-pornhub-viewkey",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-395",
+  "category": "video",
+  "title": "Video 395 \u2014 Acts-25 lane 5 (winking) FAILED, Pornhub provider block",
+  "video_number": 395,
+  "owner": "LovelyLittleLady92",
+  "reel_id": "68608ccdb04ee",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=68608ccdb04ee",
+  "status": "FAILED_PORNHUB_BLOCK",
+  "error": "ERROR: unable to download video data: HTTP Error 474: Client Error",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video395/FAILED.md",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_FDOWN-LIST.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_INDEX-UPDATE.md"
+  ],
+  "next_step": "live-browser-download-pornhub-viewkey",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-396",
+  "category": "video",
+  "title": "Video 396 \u2014 Acts-25 lane 5 (winking) FAILED, Pornhub provider block",
+  "video_number": 396,
+  "owner": "Hanifasexy",
+  "reel_id": "6625203ca632a",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=6625203ca632a",
+  "status": "FAILED_PORNHUB_BLOCK",
+  "error": "ERROR: unable to download video data: HTTP Error 474: Client Error",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video396/FAILED.md",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_FDOWN-LIST.md",
+   "/home/hatch/workspace/acts-25-work/lane5-winking_INDEX-UPDATE.md"
+  ],
+  "next_step": "live-browser-download-pornhub-viewkey",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-430",
+  "category": "video",
+  "title": "Video 430 \u2014 Acts-25 lane 4 (gaping) FAILED; replacement viewkey 69898be39a045 also failed; next candidate 6805b241ab3bf unvetted",
+  "video_number": 430,
+  "owner": "Ksu Colt",
+  "reel_id": "66a46f529f2fb",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=66a46f529f2fb",
+  "status": "FAILED_PORNHUB_BLOCK",
+  "error": "ERROR: unable to download video data: HTTP Error 474: Client Error Replacement 69898be39a045: No video formats found / HTTP 474. Candidate 6a29ff546a611 probed dead (redirection/login). Candidate 6805b241ab3bf probe hit PhantomJS-not-found, unvetted.",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/video430/FAILED.md",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane4-gaping_INDEX-UPDATE.md"
+  ],
+  "next_step": "live-browser-pass-replacement-gaping-clip",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-376",
+  "category": "video",
+  "title": "Video 376 \u2014 FAILED but DUPLICATE number: same reel 1633995028468906 already recovered + tracked as video 362 (FDown browser)",
+  "video_number": 376,
+  "owner": "",
+  "reel_id": "1633995028468906",
+  "share_url": "https://www.facebook.com/share/r/14sn4whtRVP/",
+  "status": "FAILED_DUPLICATE_OF_RECOVERED",
+  "error": "[facebook] 1633995028468906: Cannot parse data (all forms). Batch15 re-sent the 361-375 link set under new numbers 376-389; the reel was recovered via FDown and is tracked as video 362. No download is owed for this number.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video376/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch15/FDOWN-LIST.md",
+   "/home/hatch/workspace/video-mocap/video362/RECOVERED.md",
+   "/home/hatch/workspace/video-downloader/FB-DOWNLOADER-LOG.md"
+  ],
+  "next_step": "parent-decision-duplicate-numbers",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-377",
+  "category": "video",
+  "title": "Video 377 \u2014 FAILED but DUPLICATE number: same reel 915484651531130 already recovered + tracked as video 363 (FDown browser)",
+  "video_number": 377,
+  "owner": "",
+  "reel_id": "915484651531130",
+  "share_url": "https://www.facebook.com/share/r/1JCPbsn782/",
+  "status": "FAILED_DUPLICATE_OF_RECOVERED",
+  "error": "[facebook] 915484651531130: Cannot parse data (all forms). Batch15 re-sent the 361-375 link set under new numbers 376-389; the reel was recovered via FDown and is tracked as video 363. No download is owed for this number.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video377/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch15/FDOWN-LIST.md",
+   "/home/hatch/workspace/video-mocap/video363/RECOVERED.md",
+   "/home/hatch/workspace/video-downloader/FB-DOWNLOADER-LOG.md"
+  ],
+  "next_step": "parent-decision-duplicate-numbers",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-379",
+  "category": "video",
+  "title": "Video 379 \u2014 FAILED but DUPLICATE number: same reel 127354398202548 already recovered + tracked as video 365 (FDown browser)",
+  "video_number": 379,
+  "owner": "",
+  "reel_id": "127354398202548",
+  "share_url": "https://www.facebook.com/share/v/14vnLatrUf2/",
+  "status": "FAILED_DUPLICATE_OF_RECOVERED",
+  "error": "[facebook] 127354398202548: Cannot parse data (all forms). Batch15 re-sent the 361-375 link set under new numbers 376-389; the reel was recovered via FDown and is tracked as video 365. No download is owed for this number.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video379/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch15/FDOWN-LIST.md",
+   "/home/hatch/workspace/video-mocap/video365/RECOVERED.md",
+   "/home/hatch/workspace/video-downloader/FB-DOWNLOADER-LOG.md"
+  ],
+  "next_step": "parent-decision-duplicate-numbers",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-381",
+  "category": "video",
+  "title": "Video 381 \u2014 FAILED but DUPLICATE number: same reel 1605145504690598 already recovered + tracked as video 367 (FDown browser)",
+  "video_number": 381,
+  "owner": "",
+  "reel_id": "1605145504690598",
+  "share_url": "https://www.facebook.com/share/r/1ETRcTJCHA/",
+  "status": "FAILED_DUPLICATE_OF_RECOVERED",
+  "error": "[facebook] 1605145504690598: Cannot parse data (all forms). Batch15 re-sent the 361-375 link set under new numbers 376-389; the reel was recovered via FDown and is tracked as video 367. No download is owed for this number.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video381/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch15/FDOWN-LIST.md",
+   "/home/hatch/workspace/video-mocap/video367/RECOVERED.md",
+   "/home/hatch/workspace/video-downloader/FB-DOWNLOADER-LOG.md"
+  ],
+  "next_step": "parent-decision-duplicate-numbers",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-385",
+  "category": "video",
+  "title": "Video 385 \u2014 FAILED but DUPLICATE number: same reel 961645320106160 already recovered + tracked as video 371 (FDown browser)",
+  "video_number": 385,
+  "owner": "",
+  "reel_id": "961645320106160",
+  "share_url": "https://www.facebook.com/share/r/1EjGa16P4Q/",
+  "status": "FAILED_DUPLICATE_OF_RECOVERED",
+  "error": "[facebook] 961645320106160: Cannot parse data (all forms). Batch15 re-sent the 361-375 link set under new numbers 376-389; the reel was recovered via FDown and is tracked as video 371. No download is owed for this number.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video385/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch15/FDOWN-LIST.md",
+   "/home/hatch/workspace/video-mocap/video371/RECOVERED.md",
+   "/home/hatch/workspace/video-downloader/FB-DOWNLOADER-LOG.md"
+  ],
+  "next_step": "parent-decision-duplicate-numbers",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-389",
+  "category": "video",
+  "title": "Video 389 \u2014 FAILED but DUPLICATE number: same reel 1800611914686298 already recovered + tracked as video 375 (FDown browser)",
+  "video_number": 389,
+  "owner": "",
+  "reel_id": "1800611914686298",
+  "share_url": "https://www.facebook.com/reel/1800611914686298",
+  "status": "FAILED_DUPLICATE_OF_RECOVERED",
+  "error": "[facebook] 1800611914686298: Cannot parse data (all forms). Batch15 re-sent the 361-375 link set under new numbers 376-389; the reel was recovered via FDown and is tracked as video 375. No download is owed for this number.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video389/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch15/FDOWN-LIST.md",
+   "/home/hatch/workspace/video-mocap/video375/RECOVERED.md",
+   "/home/hatch/workspace/video-downloader/FB-DOWNLOADER-LOG.md"
+  ],
+  "next_step": "parent-decision-duplicate-numbers",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-458",
+  "category": "video",
+  "title": "Video 458 \u2014 FAILED, Cannot parse data (share+reel+mobile)",
+  "video_number": 458,
+  "owner": "",
+  "reel_id": "2160721151498542",
+  "share_url": "https://www.facebook.com/share/r/19dceSqwaQ/",
+  "status": "FAILED",
+  "error": "[facebook] 2160721151498542: Cannot parse data (all three forms).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video458/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch-2026-11-05-7fb/INDEX-UPDATE.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-460",
+  "category": "video",
+  "title": "Video 460 \u2014 FAILED, Cannot parse data / connection errors",
+  "video_number": 460,
+  "owner": "",
+  "reel_id": "1151587437405513",
+  "share_url": "https://www.facebook.com/share/r/1Myjh6RqkS/",
+  "status": "FAILED",
+  "error": "share: Cannot parse data; reel: Remote end closed connection without response; m.facebook: IncompleteRead (111489 bytes read).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video460/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch-2026-11-05-7fb/INDEX-UPDATE.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-461",
+  "category": "video",
+  "title": "Video 461 \u2014 FAILED, Cannot parse data (share+reel+mobile)",
+  "video_number": 461,
+  "owner": "",
+  "reel_id": "1709689324159984",
+  "share_url": "https://www.facebook.com/reel/1709689324159984?mibextid=9drbnH&s=yWDuG2&fs=e",
+  "status": "FAILED",
+  "error": "[facebook] 1709689324159984: Cannot parse data (all three forms). Sent as a reel link, not a share link.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video461/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch-4-links-20261105/INDEX-UPDATE.md"
+  ],
+  "next_step": "fdown-browser-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-463",
+  "category": "video",
+  "title": "Video 463 \u2014 FAILED, X post by bedras, api.x.com hangs (guest-token timeout)",
+  "video_number": 463,
+  "owner": "bedras",
+  "reel_id": "2118032735096787387",
+  "share_url": "https://x.com/bedras/status/2118032735096787387",
+  "status": "FAILED_X_API_TIMEOUT",
+  "error": "yt-dlp: guest token download timed out (api.x.com hangs from this VM). gallery-dl: api.x.com read timed out, KeyError 'guest_token'. No sign-in, no cookies, no bypass used.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video463/FAILED.md",
+   "/home/hatch/workspace/video-mocap/batch-4-links-20261105/INDEX-UPDATE.md"
+  ],
+  "next_step": "live-browser-pass-on-x-post",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-398",
+  "category": "video",
+  "title": "Video 398 \u2014 Acts-25 lane 2 (oral) owed; MilaMuse beach oral 590 s, CLI loops v1-v4 exhausted, 154 MB partial retained",
+  "video_number": 398,
+  "owner": "MilaMuse",
+  "reel_id": "696621e464761",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=696621e464761",
+  "status": "FAILED_PORNHUB_BLOCK_PARTIAL_RETAINED",
+  "error": "HTTP 474 / redirection / 'No video formats found' / 'Unable to extract title' (alternating). Partial v398.mp4.part 154 MB (frag 68/148) retained. One 240p download and three full HLS downloads succeeded earlier, so the block is intermittent, not a paywall.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video398/CLAIM.txt",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane2-oral_INDEX-UPDATE.md",
+   "/home/hatch/workspace/acts-25-work/lane2_retry4.log"
+  ],
+  "next_step": "live-browser-download-pornhub-viewkey-or-jay-sends-link",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-429-window",
+  "category": "video",
+  "title": "Video 429 \u2014 window-tracked only (f10800-13002); frames 0-10799 NOT TRACKED, owed as follow-up (file on disk)",
+  "video_number": 429,
+  "owner": "alexbreecooper",
+  "reel_id": "6655b74aa52b0",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=6655b74aa52b0",
+  "status": "TRACKED_WINDOW_FOLLOWUP_OWED",
+  "error": "Prep/toy-handling frames 0-10799 untracked. No download needed \u2014 v429.mp4 on disk.",
+  "sources": [
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/video-mocap/video429/REPORT.md"
+  ],
+  "next_step": "retrack-remaining-frames-from-disk-mp4",
+  "owner_job": "body-mocap-backfill",
+  "needs_jay": false
+ },
+ {
+  "id": "video-431-window",
+  "category": "video",
+  "title": "Video 431 \u2014 window-tracked only (f450-3600); frames 0-449 and 3601-16884 NOT TRACKED, owed as follow-up (file on disk)",
+  "video_number": 431,
+  "owner": "apocalypsex369",
+  "reel_id": "6529cffdd2a65",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=6529cffdd2a65",
+  "status": "TRACKED_WINDOW_FOLLOWUP_OWED",
+  "error": "Frames 0-449 and 3601-16884 untracked. No download needed \u2014 v431.mp4 on disk.",
+  "sources": [
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/video-mocap/video431/REPORT.md"
+  ],
+  "next_step": "retrack-remaining-frames-from-disk-mp4",
+  "owner_job": "body-mocap-backfill",
+  "needs_jay": false
+ },
+ {
+  "id": "video-432-window",
+  "category": "video",
+  "title": "Video 432 \u2014 window-tracked only (f450-3600); frames 0-449 and 3601-18654 NOT TRACKED, owed as follow-up (file on disk)",
+  "video_number": 432,
+  "owner": "NowFaceBaby",
+  "reel_id": "65c3a36c60f52",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=65c3a36c60f52",
+  "status": "TRACKED_WINDOW_FOLLOWUP_OWED",
+  "error": "Frames 0-449 and 3601-18654 untracked (incl. floor kneeling sequence from ~t=300 s). No wide-hold episode visible in-window; free hold display, if any, lies in the untracked remainder. No download needed \u2014 v432.mp4 on disk.",
+  "sources": [
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/video-mocap/video432/REPORT.md"
+  ],
+  "next_step": "retrack-remaining-frames-from-disk-mp4",
+  "owner_job": "body-mocap-backfill",
+  "needs_jay": false
+ },
+ {
+  "id": "video-407-full",
+  "category": "video",
+  "title": "Video 407 \u2014 excerpt-tracked only (60 s @127.4 s); full v407.mp4 ABSENT, byte-identical copy exists as v433.mp4",
+  "video_number": 407,
+  "owner": "",
+  "reel_id": "6625b094ec412",
+  "share_url": "https://www.pornhub.com/view_video.php?viewkey=6625b094ec412",
+  "status": "TRACKED_EXCERPT_FULL_FILE_MISSING",
+  "error": "v433.mp4 is byte-identical to the v2 407 source (SHA-256 923de6935924709cbdf190e91160d3b3cddc9b0f8386d083404a85d76dd6bce2, 64,202,052 B, 637 s). Only v407-excerpt.mp4 survives. Recovery from the v433 copy is a parent decision \u2014 not taken, no re-download done.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED-INDEX-UPDATE.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "parent-decision-copy-v433-to-v407",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "acts25-lane1-5clips",
+  "category": "video",
+  "title": "Acts-25 lane 1 (dildo insertion, solo) \u2014 0 of 5 tracked; no verifiable free public links found, no numbers assigned",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_SOURCE_LINK",
+  "error": "Source-blocked, not tracker-blocked. Searches returned only review/aggregator/leak pages (rejected); Pornhub search not supported by installed yt-dlp (no pornhubsearch scheme); ManyVids/Clips4Sale free previews are browse-only; no Jay-sent link supplied. Big-toy shapes (Flint, Ika, Chance, Stan, Tempestt, Orochi, N\u00f8kken + knotted/horse/tentacle/oversized/inflatable) belong inside the 5.",
+  "sources": [
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane1-dildo_INDEX-UPDATE.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pornhub-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "acts25-lane3-402",
+  "category": "video",
+  "title": "Acts-25 lane 3 (anal extreme insertion) \u2014 video 402 reserved, no clip sourced (0 of 5 tracked)",
+  "video_number": 402,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "RESERVED_NO_CLIP_SOURCED",
+  "error": "Reservation only (CLAIM.txt). No verifiable free public link found; Pornhub listing probe hit login/redirect (HTTP 410) from this VM; no Jay-sent link supplied. Number must be kept on arrival.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video402/CLAIM.txt",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane3-anal-extreme_INDEX-UPDATE.md",
+   "/home/hatch/workspace/acts-25-work/lane3-FDOWN-LIST.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pornhub-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "acts25-lane3-403",
+  "category": "video",
+  "title": "Acts-25 lane 3 (anal extreme insertion) \u2014 video 403 reserved, no clip sourced (0 of 5 tracked)",
+  "video_number": 403,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "RESERVED_NO_CLIP_SOURCED",
+  "error": "Reservation only (CLAIM.txt). No verifiable free public link found; Pornhub listing probe hit login/redirect (HTTP 410) from this VM; no Jay-sent link supplied. Number must be kept on arrival.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video403/CLAIM.txt",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane3-anal-extreme_INDEX-UPDATE.md",
+   "/home/hatch/workspace/acts-25-work/lane3-FDOWN-LIST.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pornhub-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "acts25-lane3-404",
+  "category": "video",
+  "title": "Acts-25 lane 3 (anal extreme insertion) \u2014 video 404 reserved, no clip sourced (0 of 5 tracked)",
+  "video_number": 404,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "RESERVED_NO_CLIP_SOURCED",
+  "error": "Reservation only (CLAIM.txt). No verifiable free public link found; Pornhub listing probe hit login/redirect (HTTP 410) from this VM; no Jay-sent link supplied. Number must be kept on arrival.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video404/CLAIM.txt",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane3-anal-extreme_INDEX-UPDATE.md",
+   "/home/hatch/workspace/acts-25-work/lane3-FDOWN-LIST.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pornhub-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "acts25-lane3-405",
+  "category": "video",
+  "title": "Acts-25 lane 3 (anal extreme insertion) \u2014 video 405 reserved, no clip sourced (0 of 5 tracked)",
+  "video_number": 405,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "RESERVED_NO_CLIP_SOURCED",
+  "error": "Reservation only (CLAIM.txt). No verifiable free public link found; Pornhub listing probe hit login/redirect (HTTP 410) from this VM; no Jay-sent link supplied. Number must be kept on arrival.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video405/CLAIM.txt",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane3-anal-extreme_INDEX-UPDATE.md",
+   "/home/hatch/workspace/acts-25-work/lane3-FDOWN-LIST.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pornhub-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "acts25-lane3-406",
+  "category": "video",
+  "title": "Acts-25 lane 3 (anal extreme insertion) \u2014 video 406 reserved, no clip sourced (0 of 5 tracked)",
+  "video_number": 406,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "RESERVED_NO_CLIP_SOURCED",
+  "error": "Reservation only (CLAIM.txt). No verifiable free public link found; Pornhub listing probe hit login/redirect (HTTP 410) from this VM; no Jay-sent link supplied. Number must be kept on arrival.",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video406/CLAIM.txt",
+   "/home/hatch/workspace/acts-25-work/ACTS25-STUDY.md",
+   "/home/hatch/workspace/acts-25-work/lane3-anal-extreme_INDEX-UPDATE.md",
+   "/home/hatch/workspace/acts-25-work/lane3-FDOWN-LIST.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pornhub-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "stars-a1-backgrounds",
+  "category": "video",
+  "title": "Stars v2 \u00a7A1 backgrounds/motions \u2014 OWED, one clip per background per act, face visible (no clip on disk for any listed performer)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Ebony: Moriah Mills, Ebony Mystique, Skyy Black, Luna Lark; Latina: Angelina Castro, Marica Hase, Vannessa; Asian: Maria Nagai, Asa Akira, Sakura Man; Indian: Priya Rai, Sunny Leone, Anri Okita; White: Mandi May, Anri Okita, Maria Nagai, Aria Giovanni; Biracial: Layla Love; Asian-Pacific: Serebi Ryohka, Asa Akira.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a2-gaping",
+  "category": "video",
+  "title": "Stars v2 \u00a7A2 gaping \u2014 OWED remaining: held-gap WITH release on camera; pulse gaping; vaginal gaping; oral gaping; same-subject repeat take",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "407/428/429/431/432 tracked do not cover these. Performer-first: Candela X, Ellen Betsy, Claudia Adams (by public lists, not yet collected).",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a3-squirting",
+  "category": "video",
+  "title": "Stars v2 \u00a7A3 squirting \u2014 OWED: 3-2 face+spasm pairing; 3-3 multiple squirts one take; 3-4 paired; 3-5 squirting+ahegao; build-up peak AND post-peak in frame, no cut at peak; repeat take",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "408 excerpt (3-1) has face 5/1711, so no face pairing is tracked. Performer-first: Mia Malkova, Riley Reid, Adriana Chechik, Lexi Belle, Abella Danger, Gina Valentina.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a4-watersports",
+  "category": "video",
+  "title": "Stars v2 \u00a7A4 watersports/urine drinking \u2014 OWED: 4-1 solo full clip face layer; 4-2 partner full clip face layer; 4-4 watersports+cum swapping continuous chain, face visible; 4-5 pissing play with named sub-variant",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "409 excerpt (4-3) tracked only. No performer claimed for any of these by a collected clip.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a5a-gagging",
+  "category": "video",
+  "title": "Stars v2 \u00a7A5A gagging/deepthroat \u2014 OWED, one clip with usable face layer for the full act (jaw-open plateau + gag-response timing + head/neck pitch)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "434 segment proves the rhythm lane only (jawOpen max 0.246). Performer-first: Candela X.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a5b-vomiting",
+  "category": "video",
+  "title": "Stars v2 \u00a7A5B vomiting/emetophilia \u2014 OWED, NO confirmed performer",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Shock-video names (Latifa, Raquel, Leslie, Mary Castro) and horror art-film names (Regan Fox, Filthina Pig / LucyFur Dahmer) are NOT accepted as performers. Needs one verifiable clip from a public source with the name attached to a person on camera.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a6-gangbang",
+  "category": "video",
+  "title": "Stars v2 \u00a7A6 gangbang \u2014 OWED, one clip with usable face layer (face-forward through a position change; lead + 3+ partners)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No gangbang clip tracked. Performer-first: Aria Giovanni, Adriana Chechik, Mia Malkova, Riley Reid, Abella Danger, Gina Valentina, Lexi Belle.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a7-dp",
+  "category": "video",
+  "title": "Stars v2 \u00a7A7 DP \u2014 OWED, one clip with usable face layer and two-rhythm timing (lead + one partner, separate tracks)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Performer-first: Adriana Chechik, Candela X (by public lists, not yet collected).",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a8-dap",
+  "category": "video",
+  "title": "Stars v2 \u00a7A8 DAP \u2014 OWED, no clip on disk; one clip with two-anal-rhythm timing (lead + two anal partner tracks, separate)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Performer-first: Adriana Chechik (2014 film Gangbang Me \u2014 DAP reference by public lists, not yet collected).",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a9-triple-pen",
+  "category": "video",
+  "title": "Stars v2 \u00a7A9 triple penetration \u2014 OWED, no clip on disk; one clip with three-rhythm timing (lead + three partner tracks, separate, segment-split per position change)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No performer claimed.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a10-triple-anal",
+  "category": "video",
+  "title": "Stars v2 \u00a7A10 triple anal \u2014 OWED, performer UNCONFIRMED (Candela X entry WEAK, not trusted; Adriana Chechik stronger list-level candidate, still OWED)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Needs one verifiable clip from a public source with the name attached to a person on camera. A list-level candidate does NOT convert the lane to TRACKED.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a11-big-toys",
+  "category": "video",
+  "title": "Stars v2 \u00a7A11 big toys \u2014 OWED, one clip per shape class (Knot, Bulge, Ball-knot, Textured, Big-diameter, Extreme-diameter), slow insertion timing visible",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Toy names (Flint, Ika, Chance, Stan, Tempestt, Orochi, N\u00f8kken) are a table only; no performer claimed; no clip on disk.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a12-odd-insert",
+  "category": "video",
+  "title": "Stars v2 \u00a7A12 odd insertions \u2014 OWED, one clip per sub-variant (12-1 vaginal hand/fist, 12-2 anal hand/fist, 12-3 everyday-object, 12-4 non-penetrative object framing, 12-5 toy-held object, 12-6 object+fluid chain)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "433 fisting segment does NOT prove any of these (hand out of frame for the whole segment). Performer-first for 12-1/12-2: Ellen Betsy, Claudia Adams.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a13-ahegao",
+  "category": "video",
+  "title": "Stars v2 \u00a7A13 ahegao/lewd face \u2014 OWED, one clip per combination with trackable face layer (C1 classic, C2 tongue, C3 open-mouth, C4 dazed, Torogao, Double Peace, ahegao+squirting)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No clip on disk has jawOpen >0.9 with eyeballs-up >0.9 together; tongue is never tracked. Performer-first: Lana Rhodes, Riley Reid.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-a14-crosslane",
+  "category": "video",
+  "title": "Stars v2 \u00a7A14 cross-lane map \u2014 OWED, one clip per transfer family (M1 vaginal-hold, M2 fluid-chain, M3 face-build, M4 multiple-events, M5 group), each carrying TWO lanes at once",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No two-lane clip is on disk yet.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-V2-LANES.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b1-fisting",
+  "category": "video",
+  "title": "Stars v2 \u00a7B1 fisting \u2014 OWED: solo/paired clip, hand visible for full ramp, 10+ s, held beat 2+ s; vaginal hand-phase; anal hand-phase",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "433 segment tracked but hand out of frame, does NOT prove the lane. Performer-first: Ellen Betsy, Claudia Adams.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b2-deepthroat",
+  "category": "video",
+  "title": "Stars v2 \u00a7B2 deepthroat/face-fucking \u2014 OWED: face-forward clip, face visible full act, jaw-open plateau 2+ s, gag-response spike + recovery; partner-rhythm clip; throat-training framing",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "434 segment is rhythm only (jawOpen max 0.246). Performer-first: Candela X.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b3-creampie",
+  "category": "video",
+  "title": "Stars v2 \u00a7B3 creampie \u2014 OWED: face-visible continuous take through peak, hold 2+ s, slow withdrawal; internal-finish + slow-withdrawal; multiple-finish, segment-split per finish",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "435 segment is pose hold/decay only, face 0.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b4-bukkake",
+  "category": "video",
+  "title": "Stars v2 \u00a7B4 bukkake \u2014 OWED: face-forward clip, receiving face visible full sequence, 3+ finish events with visible face response between events; seated/reclined; standing",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "436 segment is group framing only, face 0.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b5-rimming",
+  "category": "video",
+  "title": "Stars v2 \u00a7B5 rimming/anilingus \u2014 OWED: receiving-prone clip, head-oscillation readable 10+ s; receiving standing bent-forward; giving-subject head-timing (slow vs rhythmic)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "437 segment tracked (best face peaks of the horizontal pass) but sub-variants still owed.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b6-pegging",
+  "category": "video",
+  "title": "Stars v2 \u00a7B6 pegging \u2014 OWED: separate frontal clip with female face visible; female-active fast rhythm; receiving reclined",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "438 segment is side-view proof angle, face 0. Same clip cannot serve the DP lane (\u00a7A7).",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b7-prostate",
+  "category": "video",
+  "title": "Stars v2 \u00a7B7 prostate play \u2014 OWED: 20+ s continuous face-visible slow-build; paired partner-led slow; toy-assisted small-prop slow-rhythm",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "439 segment is hand phase only, face 8/300.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b8-sounding",
+  "category": "video",
+  "title": "Stars v2 \u00a7B8 sounding \u2014 OWED: hand+face together clip (hand steady full insertion, face visible for response); solo hand-led; paired hand-led; slow depth-ramp",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "440 segment is hands-led only, face 0.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b9-bondage",
+  "category": "video",
+  "title": "Stars v2 \u00a7B9 bondage/restraint \u2014 OWED: standing held-posture (full body, 10+ s, face visible part of hold); reclined held-posture; hogtie-style folded; rope-restraint; cuff/strap-restraint",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "441 segment is seated held posture only.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b10-impact",
+  "category": "video",
+  "title": "Stars v2 \u00a7B10 impact play \u2014 OWED: clip with receiving face visible for per-event response (5+ strike events + decay); spanking; flogging; repeated-rhythm with tempo shift (slow to fast)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "442 segment is pose series only, face 0. System level only \u2014 no force, no implement detail beyond the category name, no how-to.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b11-breathplay",
+  "category": "video",
+  "title": "Stars v2 \u00a7B11 breath play \u2014 CATEGORY ONLY, no clip kind defined, no how-to, no performer; nothing owed beyond the category name",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "CATEGORY_ONLY_NOTHING_OWED",
+  "error": "If Jay sends a clip in this category it is logged as OWED with its source only, and the parent decides the next step.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b12-feet",
+  "category": "video",
+  "title": "Stars v2 \u00a7B12 feet/foot worship \u2014 OWED, one clip per sub-variant on its own framing: soles; arches; toes/toe spread; foot worship (hands+face around foot); foot presentation in posing/walk",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "443 segment is a foot moment only.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b13-lactation",
+  "category": "video",
+  "title": "Stars v2 \u00a7B13 lactation \u2014 OWED: paired chest-focused framing; solo chest-focused posing/jiggle-timing; chest-forward thick build, jiggle timing readable 10+ s, face visible part",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "444 segment is pumping setup only.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b14-pregnant",
+  "category": "video",
+  "title": "Stars v2 \u00a7B14 pregnant \u2014 OWED: full-body walk (belly-forward posture, 10+ s); seated/reclined posing; paired framing (belly-forward, two-person, lead track only)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "445 segment is posing only.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b15-muscle",
+  "category": "video",
+  "title": "Stars v2 \u00a7B15 muscle women \u2014 OWED, no clip on disk; one clip per sub-variant: posing/flex holds (2+ s); walk (tension-led, 10+ s); paired framing (muscular lead); wrestling-adjacent posing (posture only)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Reserved numbers 446 (muscle-women) hold only a CLAIM.txt; no clip sourced.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b16-femdom",
+  "category": "video",
+  "title": "Stars v2 \u00a7B16 femdom \u2014 OWED, no clip on disk; dominant subject full posture + face visible 10+ s, gaze shift + hand-phase change; femdom POV; verbal femdom (audio-led, face+gaze)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Performer-first: Anri Okita (femdom-style posture by public lists, not yet collected). Reserved number 447 (femdom) holds only a CLAIM.txt.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b17-cuckolding",
+  "category": "video",
+  "title": "Stars v2 \u00a7B17 cuckolding \u2014 OWED, no clip on disk; watcher face AND posture visible full act framing, 20+ s, 2+ visible reaction shifts; watcher-seated; watcher-standing",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Reserved number 448 (cuckolding) holds only a CLAIM.txt.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b18-voyeur",
+  "category": "video",
+  "title": "Stars v2 \u00a7B18 voyeur \u2014 OWED, no clip on disk; voyeur framing (distance/angle/partial occlusion visible), walk or posing readable 10+ s; voyeur walk; voyeur act-framing (lead track only)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Reserved number 449 (voyeur) holds only a CLAIM.txt.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b19-public",
+  "category": "video",
+  "title": "Stars v2 \u00a7B19 public/outdoor \u2014 OWED, no clip on disk; outdoor/public-setting clip, setting visible, walk or posing cycle 10+ s; outdoor walk; public act-framing (lead track only)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Reserved number 450 (public-outdoor) holds only a CLAIM.txt.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b20-cosplay",
+  "category": "video",
+  "title": "Stars v2 \u00a7B20 cosplay \u2014 OWED, no clip on disk; costume + character visible, posing or walk cycle 10+ s; character-posing (held posture); cosplay face-work",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Performer-first: Maria Nagai (cosplay framing by public lists, not yet collected). Reserved number 451 (cosplay) holds only a CLAIM.txt.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b21-joi",
+  "category": "video",
+  "title": "Stars v2 \u00a7B21 JOI \u2014 OWED, no clip on disk; face-forward speaking to camera, jaw+gaze+hand-gesture beat, 20+ s, 3+ instruction cues; JOI with countdown timing; JOI paired with solo act (segment-split)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Reserved number 452 (joi) holds only a CLAIM.txt.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b22-asmr",
+  "category": "video",
+  "title": "Stars v2 \u00a7B22 erotic ASMR \u2014 OWED, no clip on disk; face-forward whisper/soft speech, quiet face readable 20+ s, slow blink rate; close-mic hand-sounds (slow); roleplay ASMR",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Reserved number 453 (erotic-asmr) holds only a CLAIM.txt.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b23-facesitting",
+  "category": "video",
+  "title": "Stars v2 \u00a7B23 facesitting/ass worship \u2014 OWED, no clip on disk; seated subject full posture + at least one face visible 10+ s; seated facesitting; reclined facesitting; ass-worship (posing + hand phase around rear, no seat)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No clip on disk.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b24-strapon",
+  "category": "video",
+  "title": "Stars v2 \u00a7B24 strap-on (non-pegging framing) \u2014 OWED, no clip on disk; one clip per sub-variant (solo posing; lesbian framing; paired framing), prop + handling hand visible full sequence, 10+ s",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No clip on disk.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b25-tease",
+  "category": "video",
+  "title": "Stars v2 \u00a7B25 tease & denial/edging \u2014 OWED, no clip on disk; one continuous take with 2+ build-and-stop cycles, face visible full ramp and decay; solo; paired",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No clip on disk.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b26-wetmessy",
+  "category": "video",
+  "title": "Stars v2 \u00a7B26 wet & messy/food play \u2014 OWED, no clip on disk; hand application + face response both visible 10+ s; food-play; cake-sitting (seated posture + weight shift)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No clip on disk.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b27-latex",
+  "category": "video",
+  "title": "Stars v2 \u00a7B27 latex/leather gear \u2014 OWED, no clip on disk; full-body clip, gear visible unoccluded, walk or posing cycle 10+ s; latex; leather; gear + femdom-framing (separate mocap, lead track is dominant subject)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No clip on disk.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b28-pov",
+  "category": "video",
+  "title": "Stars v2 \u00a7B28 POV framing \u2014 OWED, no clip on disk; one clip per sub-variant (POV posing; POV solo act; POV paired framing), true POV (camera at subject eye level, subject addressing camera), face + posture readable 10+ s",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No clip on disk.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b29-bbw",
+  "category": "video",
+  "title": "Stars v2 \u00a7B29 BBW/PAWG build lane \u2014 OWED, no clip on disk; one clip per sub-variant (BBW posing; BBW walk/hip sway; PAWG posing/bounce; BBW paired framing), full-body, thick build unoccluded, 10+ s, bounce timing readable",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Performer-first: Moriah Mills, Ebony Mystique, Skyy Black, Luna Lark (by public lists, not yet collected).",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b30-threesome",
+  "category": "video",
+  "title": "Stars v2 \u00a7B30 threesome/FFM group framing \u2014 OWED, no clip on disk; all three subjects visible, lead hip-centre travel readable along one axis, 10+ s per segment, segment boundary at every position change; FFM; threesome-posing (posture-led)",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "Performer-first: Mandi May (threesome framing by public lists, not yet collected).",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-b31-milf",
+  "category": "video",
+  "title": "Stars v2 \u00a7B31 MILF/mature thick \u2014 OWED, no clip on disk; full-body clip, mature thick subject, walk or posing cycle 10+ s, hold 2+ s; mature posing (long holds); mature walk (slow cycle); mature paired-framing",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NO_CLIP_ON_DISK",
+  "error": "No clip on disk.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED.md",
+   "/home/hatch/workspace/stars-research/CLIPS-HORIZONTAL.md"
+  ],
+  "next_step": "jay-send-links-or-live-browser-pass",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-reserved-410-422",
+  "category": "video",
+  "title": "Stars v2 lanes \u2014 numbers 410-422 reserved, folders hold only CLAIM.txt, no clips sourced",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "RESERVED_NO_CLIP_SOURCED",
+  "error": "13 reserved numbers (Stars-v2 lanes mocap, parent task 6c3a8c09). Sibling cleanup removed the claim dirs once mid-run; recreated. Nothing tracked, nothing owed beyond the reservation itself.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED-INDEX-UPDATE.md"
+  ],
+  "next_step": "sourcing-when-clips-arrive",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "stars-reserved-446-453",
+  "category": "video",
+  "title": "Stars v2 horizontal categories \u2014 numbers 446-453 reserved, folders hold only CLAIM.txt, no clips sourced",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "RESERVED_NO_CLIP_SOURCED",
+  "error": "8 reserved numbers (muscle-women 446, femdom 447, cuckolding 448, voyeur 449, public-outdoor 450, cosplay 451, joi 452, erotic-asmr 453). Renumbered from 407-427 / 420-427 after the sibling clips-v2-lanes job claimed 407-422. Nothing tracked.",
+  "sources": [
+   "/home/hatch/workspace/stars-research/STARS-V2-EXPANDED-INDEX-UPDATE.md"
+  ],
+  "next_step": "sourcing-when-clips-arrive",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "numbers-423-427-gap",
+  "category": "video",
+  "title": "Numbers 423-427 \u2014 no folder, no index entry, no CLAIM found; unaccounted gap",
+  "video_number": null,
+  "owner": "",
+  "reel_id": "",
+  "share_url": "",
+  "status": "NUMBER_GAP_NO_FOLDER_NO_CLAIM",
+  "error": "423-427 appear in no disk folder, no MASTER-INDEX entry, and no CLAIM.txt found by search. They sit between the Stars-v2 410-422 reservation and the Acts-25 lane-4 428-432 reservation.",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json"
+  ],
+  "next_step": "parent-decision-assign-or-leave-gap",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "scruppy97-1924116086179393746",
+  "category": "video",
+  "title": "Scruppy97 X post 1924116086179393746 \u2014 FAILED, api.x.com hangs (age-restricted account, guest-token timeout)",
+  "video_number": null,
+  "owner": "Scruppy97",
+  "reel_id": "1924116086179393746",
+  "share_url": "https://x.com/Scruppy97/status/1924116086179393746",
+  "status": "FAILED_X_API_TIMEOUT",
+  "error": "Kind: front bounce loop. yt-dlp: guest-token read timeout (api.x.com hangs from this VM). Syndication API: 'No video could be found in this tweet' (age-restricted media not exposed unauthenticated). Tweet page HTML: poster frame only, zero video_info/variants/mp4. No sign-in, no cookies, no leak/aggregation site, no guessed URLs.",
+  "sources": [
+   "/home/hatch/workspace/scruppy97-work/SCRUPPY97-5-VIDEOS.md"
+  ],
+  "next_step": "jay-browser-takeover-or-send-files",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "scruppy97-1920842595514650878",
+  "category": "video",
+  "title": "Scruppy97 X post 1920842595514650878 \u2014 FAILED, api.x.com hangs (age-restricted account, guest-token timeout)",
+  "video_number": null,
+  "owner": "Scruppy97",
+  "reel_id": "1920842595514650878",
+  "share_url": "https://x.com/Scruppy97/status/1920842595514650878",
+  "status": "FAILED_X_API_TIMEOUT",
+  "error": "Kind: back-view rear bounce/sway. yt-dlp: guest-token read timeout (api.x.com hangs from this VM). Syndication API: 'No video could be found in this tweet' (age-restricted media not exposed unauthenticated). Tweet page HTML: poster frame only, zero video_info/variants/mp4. No sign-in, no cookies, no leak/aggregation site, no guessed URLs.",
+  "sources": [
+   "/home/hatch/workspace/scruppy97-work/SCRUPPY97-5-VIDEOS.md"
+  ],
+  "next_step": "jay-browser-takeover-or-send-files",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "scruppy97-1917256929379864938",
+  "category": "video",
+  "title": "Scruppy97 X post 1917256929379864938 \u2014 FAILED, api.x.com hangs (age-restricted account, guest-token timeout)",
+  "video_number": null,
+  "owner": "Scruppy97",
+  "reel_id": "1917256929379864938",
+  "share_url": "https://x.com/Scruppy97/status/1917256929379864938",
+  "status": "FAILED_X_API_TIMEOUT",
+  "error": "Kind: lean-forward-and-return cycle. yt-dlp: guest-token read timeout (api.x.com hangs from this VM). Syndication API: 'No video could be found in this tweet' (age-restricted media not exposed unauthenticated). Tweet page HTML: poster frame only, zero video_info/variants/mp4. No sign-in, no cookies, no leak/aggregation site, no guessed URLs.",
+  "sources": [
+   "/home/hatch/workspace/scruppy97-work/SCRUPPY97-5-VIDEOS.md"
+  ],
+  "next_step": "jay-browser-takeover-or-send-files",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "scruppy97-1915791019846598738",
+  "category": "video",
+  "title": "Scruppy97 X post 1915791019846598738 \u2014 FAILED, api.x.com hangs (age-restricted account, guest-token timeout)",
+  "video_number": null,
+  "owner": "Scruppy97",
+  "reel_id": "1915791019846598738",
+  "share_url": "https://x.com/Scruppy97/status/1915791019846598738",
+  "status": "FAILED_X_API_TIMEOUT",
+  "error": "Kind: seated torso bounce. yt-dlp: guest-token read timeout (api.x.com hangs from this VM). Syndication API: 'No video could be found in this tweet' (age-restricted media not exposed unauthenticated). Tweet page HTML: poster frame only, zero video_info/variants/mp4. No sign-in, no cookies, no leak/aggregation site, no guessed URLs.",
+  "sources": [
+   "/home/hatch/workspace/scruppy97-work/SCRUPPY97-5-VIDEOS.md"
+  ],
+  "next_step": "jay-browser-takeover-or-send-files",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "scruppy97-1895142351938703601",
+  "category": "video",
+  "title": "Scruppy97 X post 1895142351938703601 \u2014 FAILED, api.x.com hangs (age-restricted account, guest-token timeout)",
+  "video_number": null,
+  "owner": "Scruppy97",
+  "reel_id": "1895142351938703601",
+  "share_url": "https://x.com/Scruppy97/status/1895142351938703601",
+  "status": "FAILED_X_API_TIMEOUT",
+  "error": "Kind: one more front or rear loop. yt-dlp: guest-token read timeout (api.x.com hangs from this VM). Syndication API: 'No video could be found in this tweet' (age-restricted media not exposed unauthenticated). Tweet page HTML: poster frame only, zero video_info/variants/mp4. No sign-in, no cookies, no leak/aggregation site, no guessed URLs.",
+  "sources": [
+   "/home/hatch/workspace/scruppy97-work/SCRUPPY97-5-VIDEOS.md"
+  ],
+  "next_step": "jay-browser-takeover-or-send-files",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "scruppy97-12-unattempted",
+  "category": "video",
+  "title": "Scruppy97 \u2014 12 further X video posts found by browser pass, NOT attempted (0 downloaded of 17 total)",
+  "video_number": null,
+  "owner": "Scruppy97",
+  "reel_id": "",
+  "share_url": "",
+  "status": "OWED_NOT_ATTEMPTED",
+  "error": "Unattempted status IDs: 1919061719831171191, 1915439617861378137, 1865763515581047221, 1871241412634919243, 1826595235767763021, 1950220125782618438, 1851046628616024377, 1866467841756811724, 1825854394828558770, 1838032156515279096, 1873396384130556271, 1887173586978263502. Same api.x.com block is expected; no retry of the same failing forms is scheduled.",
+  "sources": [
+   "/home/hatch/workspace/scruppy97-work/SCRUPPY97-5-VIDEOS.md"
+  ],
+  "next_step": "jay-browser-takeover-or-send-files",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "terabox-1024terabox-16files",
+  "category": "video",
+  "title": "TeraBox share (Jay's own folder 'physics playground mocap') \u2014 0 of 16 files downloaded, both browser routes failed",
+  "video_number": null,
+  "owner": "Jay (own share)",
+  "reel_id": "",
+  "share_url": "https://1024terabox.com/s/1bWVz_Nf2ZDGYeRg3zXAhLw",
+  "status": "FAILED_SHARE_OWNER_BLOCK",
+  "error": "16 files, 31.1 MB total: 5 mp4s, 3 gifs, 8 jpegs. Route 1 (share page): 'You cannot save your own resources' \u2014 the signed-in account OWNS the share, so TeraBox will not let it re-download its own files. Route 2 (own drive): 'Download files to PC client' prompt produced no file; single-file download produced nothing; mp4 preview player error 'Unable to connect to the Internet'. No workaround attempted. Durations/resolutions of the mp4s remain UNKNOWN (no file on disk).",
+  "sources": [
+   "/home/hatch/workspace/memory/2026-11-04.md"
+  ],
+  "next_step": "jay-takeover-live-browser-or-phone-app-upload",
+  "owner_job": "UNOWNED",
+  "needs_jay": true
+ },
+ {
+  "id": "anjela-tiles-1-37",
+  "category": "video",
+  "title": "Miss Anjela grid tiles 1-37 \u2014 unlisted: 0 entries in MASTER-INDEX.json, no reel IDs on file (33 FAILED per parent brief, NOT verified from files)",
+  "video_number": null,
+  "owner": "Miss Anjela",
+  "reel_id": "",
+  "share_url": "",
+  "status": "UNLISTED_NO_REEL_IDS",
+  "error": "Index grid_tile range is 38-174 only (136 entries; tile 44 excluded as duplicate of video 173). Tiles 1-37 have no index entry, no folder, and no reel ID in any file found by this sweep. The '33 FAILED' count comes from the parent brief only and could not be verified.",
+  "sources": [
+   "/home/hatch/workspace/mocap-library/MASTER-INDEX.json",
+   "/home/hatch/workspace/video-mocap/miss-anjela-38-174-batch-summary.md"
+  ],
+  "next_step": "enumerate-tiles-1-37-reel-ids-from-profile-grid-then-fdown-queue",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-378-unindexed",
+  "category": "video",
+  "title": "Video 378 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 378,
+  "owner": "",
+  "reel_id": "1410348454540184",
+  "share_url": "https://www.facebook.com/share/r/1DSMNRjxjt/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video378/ with INDEX-UPDATE entry filed (batch batch15) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video378/REPORT.md",
+   "/home/hatch/workspace/video-mocap/video378/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-380-unindexed",
+  "category": "video",
+  "title": "Video 380 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 380,
+  "owner": "",
+  "reel_id": "1109673922045884",
+  "share_url": "https://www.facebook.com/share/r/1CJD3i25o6/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video380/ with INDEX-UPDATE entry filed (batch batch15) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video380/REPORT.md",
+   "/home/hatch/workspace/video-mocap/video380/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-382-unindexed",
+  "category": "video",
+  "title": "Video 382 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 382,
+  "owner": "",
+  "reel_id": "1421948686271666",
+  "share_url": "https://www.facebook.com/share/r/1CVbFBADy3/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video382/ with INDEX-UPDATE entry filed (batch batch15) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video382/REPORT.md",
+   "/home/hatch/workspace/video-mocap/video382/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-383-unindexed",
+  "category": "video",
+  "title": "Video 383 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 383,
+  "owner": "",
+  "reel_id": "1983113892608936",
+  "share_url": "https://www.facebook.com/share/r/1DtpbERPqZ/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video383/ with INDEX-UPDATE entry filed (batch batch15) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video383/REPORT.md",
+   "/home/hatch/workspace/video-mocap/video383/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-384-unindexed",
+  "category": "video",
+  "title": "Video 384 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 384,
+  "owner": "",
+  "reel_id": "2244926882737722",
+  "share_url": "https://www.facebook.com/share/r/14yohSiZr3u/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video384/ with INDEX-UPDATE entry filed (batch batch15) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video384/REPORT.md",
+   "/home/hatch/workspace/video-mocap/video384/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-386-unindexed",
+  "category": "video",
+  "title": "Video 386 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 386,
+  "owner": "",
+  "reel_id": "4906840122883481",
+  "share_url": "https://www.facebook.com/reel/4906840122883481",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video386/ with INDEX-UPDATE entry filed (batch batch15) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video386/REPORT.md",
+   "/home/hatch/workspace/video-mocap/video386/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-387-unindexed",
+  "category": "video",
+  "title": "Video 387 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 387,
+  "owner": "",
+  "reel_id": "1557688869716926",
+  "share_url": "https://www.facebook.com/share/r/1CG2onGcaX/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video387/ with INDEX-UPDATE entry filed (batch batch15) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video387/REPORT.md",
+   "/home/hatch/workspace/video-mocap/video387/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-388-unindexed",
+  "category": "video",
+  "title": "Video 388 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 388,
+  "owner": "",
+  "reel_id": "1092520250427696",
+  "share_url": "https://www.facebook.com/reel/1092520250427696",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video388/ with INDEX-UPDATE entry filed (batch batch15) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video388/REPORT.md",
+   "/home/hatch/workspace/video-mocap/video388/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-454-unindexed",
+  "category": "video",
+  "title": "Video 454 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 454,
+  "owner": "Karilicous Lilicous",
+  "reel_id": "1144628908090085",
+  "share_url": "https://www.facebook.com/share/r/1ag6an3eqj/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video454/ with INDEX-UPDATE entry filed (batch 7fb) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video454/REPORT.md",
+   "/home/hatch/workspace/video-mocap/batch-2026-11-05-7fb/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-455-unindexed",
+  "category": "video",
+  "title": "Video 455 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 455,
+  "owner": "SexyBaka Cosplays",
+  "reel_id": "876978048737558",
+  "share_url": "https://www.facebook.com/share/r/1S6YUCFHDG/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video455/ with INDEX-UPDATE entry filed (batch 7fb) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video455/REPORT.md",
+   "/home/hatch/workspace/video-mocap/batch-2026-11-05-7fb/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-456-unindexed",
+  "category": "video",
+  "title": "Video 456 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 456,
+  "owner": "Chimocurves",
+  "reel_id": "1083020301008052",
+  "share_url": "https://www.facebook.com/share/r/189nErh5Pk/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video456/ with INDEX-UPDATE entry filed (batch 7fb) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video456/REPORT.md",
+   "/home/hatch/workspace/video-mocap/batch-2026-11-05-7fb/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-457-unindexed",
+  "category": "video",
+  "title": "Video 457 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 457,
+  "owner": "AngelFerrnandezz",
+  "reel_id": "1451430239779948",
+  "share_url": "https://www.facebook.com/share/r/1Ycr3HsfMW/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video457/ with INDEX-UPDATE entry filed (batch 7fb) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video457/REPORT.md",
+   "/home/hatch/workspace/video-mocap/batch-2026-11-05-7fb/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-459-unindexed",
+  "category": "video",
+  "title": "Video 459 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 459,
+  "owner": "Twinadime",
+  "reel_id": "1395426556005690",
+  "share_url": "https://www.facebook.com/share/v/1FiW4LRNm5/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video459/ with INDEX-UPDATE entry filed (batch 7fb) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video459/REPORT.md",
+   "/home/hatch/workspace/video-mocap/batch-2026-11-05-7fb/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ },
+ {
+  "id": "video-462-unindexed",
+  "category": "video",
+  "title": "Video 462 \u2014 TRACKED on disk (mp4 + REPORT + CSVs) but NOT in MASTER-INDEX.json (index gap, not a download)",
+  "video_number": 462,
+  "owner": "Neenahbtch",
+  "reel_id": "1110514021801528",
+  "share_url": "https://www.facebook.com/share/r/17pz8iVjN9/",
+  "status": "TRACKED_ON_DISK_NOT_IN_INDEX",
+  "error": "Full deeper mocap on disk in video462/ with INDEX-UPDATE entry filed (batch 4link) but never appended to the master index. Note: batch15 numbers 378-388 are DUPLICATE numbers for the same reels already tracked as 361-375 \u2014 the index must not gain a second TRACKED entry for the same reel; parent decision needed (alias vs drop duplicate numbers).",
+  "sources": [
+   "/home/hatch/workspace/video-mocap/video462/REPORT.md",
+   "/home/hatch/workspace/video-mocap/batch-4-links-20261105/INDEX-UPDATE.md"
+  ],
+  "next_step": "index-reconciliation-append-or-parent-duplicate-decision",
+  "owner_job": "UNOWNED",
+  "needs_jay": false
+ }
+]

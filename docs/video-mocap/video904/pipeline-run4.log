@@ -1,0 +1,27 @@
+== stage track ==
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794115232.068518    5864 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794115232.547234    5864 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794115232.744305    5872 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794115232.884994    5881 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794115233.075281    5881 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794115233.752022    5886 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794115234.264463    5886 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794115234.385318    5896 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794115235.593770    5871 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 60 pose=True face=True hands=0
+frame 120 pose=True face=True hands=0
+frame 180 pose=True face=True hands=0
+== stage pose_recover ==
+== stage clean ==
+== stage recover ==
+== stage regions ==
+W0000 00:00:1794115699.878903    8074 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+regions frame 60 view=back
+regions frame 120 view=back
+regions frame 180 view=back
+== stage overlay ==
+== stage gate ==
+GATE: FAIL ['flicker: r_pinky ok toggles 0.052 of frame pairs > 0.05']
+pipeline log: /home/hatch/workspace/video-mocap/video904/v904_pipeline_v2.json

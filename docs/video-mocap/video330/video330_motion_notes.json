@@ -1,0 +1,77 @@
+{
+ "blendshape_peaks": {
+  "browInnerUp_max": 0.9337,
+  "browInnerUp_max_frame": 1,
+  "jawOpen_max": 0.4661,
+  "jawOpen_max_frame": 81,
+  "mouthPucker_max": 0.9011,
+  "mouthPucker_max_frame": 74,
+  "mouthSmileLeft_max": 0.7999,
+  "mouthSmileRight_max": 0.7598
+ },
+ "body_measurable": false,
+ "body_note": "Extreme face close-up; no body in frame",
+ "codec": "av1",
+ "duration_s": 5.968,
+ "fps": 30,
+ "frames_nominal": 179,
+ "frames_tracked": 178,
+ "h264_copy": "v330-h264.mp4",
+ "h264_copy_bytes": 5597116,
+ "hands": "0/178",
+ "jiggle_measured": false,
+ "labels": [
+  "FACE-ONLY",
+  "EXTREME CLOSE-UP"
+ ],
+ "lesson": "Wide-open mouth + sustained tongue-out expression reference; pairs with 143/168. Tongue itself NOT tracked (no tongue column). Not body/walk/hand/poke.",
+ "poke_present": false,
+ "pose": "174/178",
+ "reel": "1458490847340003",
+ "segments": [
+  {
+   "end_frame": 178,
+   "label": "FEMALE",
+   "note": "Extreme face-only close-up, mouth open, tongue out long toward camera",
+   "start_frame": 0
+  }
+ ],
+ "sha256": "3013692bb1ce1fbc430333a7fceb80caf71c52d255cb39da63247d7d5224e52a",
+ "share": "https://www.facebook.com/share/r/1JPZyAP69Q/",
+ "size_bytes": 1707459,
+ "tongue_column": false,
+ "tongue_visible_not_tracked": true,
+ "tracker": "track330.py",
+ "video": 330,
+ "body_regions": {
+  "video": "330",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 178,
+  "segments": {
+   "0": {
+    "n_frames": 178,
+    "hip_cy": {
+     "n_visible": 174,
+     "amp_norm": 0.0705,
+     "freq_hz": 2.045454545454546,
+     "bursts": [],
+     "peak_disp_frame": 39,
+     "peak_disp_norm": 0.2695,
+     "coverage": 0.978,
+     "mean_norm": 1.8549
+    },
+    "hip_cx": {
+     "n_visible": 174,
+     "amp_norm": 0.0599,
+     "freq_hz": 1.022727272727273,
+     "bursts": [],
+     "peak_disp_frame": 87,
+     "peak_disp_norm": 0.3316,
+     "coverage": 0.978,
+     "mean_norm": 0.4049
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "video": 407,
+ "lane": "gaping",
+ "source_kind": "Pornhub public free video (verified-uploader library)",
+ "viewkey": "6625b094ec412",
+ "download": {
+  "file": "v407.mp4",
+  "sha256": "923de6935924709cbdf190e91160d3b3cddc9b0f8386d083404a85d76dd6bce2",
+  "codec": "h264",
+  "width": 854,
+  "height": 480,
+  "fps": 30.0,
+  "duration_s": 636.99,
+  "nominal_frames": 19110
+ },
+ "tracking_source": "v407-excerpt.mp4",
+ "excerpt": {
+  "start_s": 127.4,
+  "dur_s": 60,
+  "full_duration_s": 636.99,
+  "note": "60 s excerpt at 20% in; full source retained"
+ },
+ "track_counts": {
+  "frames": 1799,
+  "pose": 1145,
+  "face_mesh": 1,
+  "blendshapes": 1,
+  "eyes_lips": 1,
+  "hands": 1291,
+  "hands_one": 1283,
+  "hands_two": 8,
+  "body_rows": 1799,
+  "seg_detected": 1799
+ },
+ "blendshape_maxima": {
+  "mouthPucker": {
+   "max": 0.2089,
+   "frame": 0,
+   "median": 0.2089
+  },
+  "mouthFunnel": {
+   "max": 0.0315,
+   "frame": 0,
+   "median": 0.0315
+  },
+  "jawOpen": {
+   "max": 0.8729,
+   "frame": 0,
+   "median": 0.8729
+  },
+  "browInnerUp": {
+   "max": 0.4861,
+   "frame": 0,
+   "median": 0.4861
+  },
+  "browDownLeft": {
+   "max": 0.0125,
+   "frame": 0,
+   "median": 0.0125
+  },
+  "browDownRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  },
+  "eyeBlinkLeft": {
+   "max": 0.0288,
+   "frame": 0,
+   "median": 0.0288
+  },
+  "eyeBlinkRight": {
+   "max": 0.004,
+   "frame": 0,
+   "median": 0.004
+  },
+  "eyeLookUpLeft": {
+   "max": 0.0294,
+   "frame": 0,
+   "median": 0.0294
+  },
+  "eyeLookUpRight": {
+   "max": 0.0794,
+   "frame": 0,
+   "median": 0.0794
+  },
+  "mouthSmileLeft": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  },
+  "mouthSmileRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  },
+  "mouthFrownLeft": {
+   "max": 0.0496,
+   "frame": 0,
+   "median": 0.0496
+  },
+  "mouthFrownRight": {
+   "max": 0.0378,
+   "frame": 0,
+   "median": 0.0378
+  },
+  "cheekPuff": {
+   "max": 0.0004,
+   "frame": 0,
+   "median": 0.0004
+  },
+  "noseSneerLeft": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  },
+  "noseSneerRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  }
+ },
+ "jiggle_proxy": {
+  "shoulder_width_mask_norm": {
+   "n": 596,
+   "median": 0.9766,
+   "iqr": 0.1756,
+   "std": 0.1542,
+   "iqr_pct_of_median": 17.98
+  }
+ },
+ "scene_cuts_frames": [],
+ "peak_still_frames": [
+  0,
+  899
+ ],
+ "segments": "PENDING contact-sheet review \u2014 scene cuts listed, content/group labels not yet assigned, never guessed.",
+ "tongue": "No tongue column in tracker output. Any visible tongue is reference only, never tracked.",
+ "status": "TRACKED",
+ "body_regions": {
+  "video": "407",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 1799,
+  "segments": {
+   "0": {
+    "n_frames": 1799,
+    "hip_cy": {
+     "n_visible": 1175,
+     "amp_norm": 0.0906,
+     "freq_hz": 2.8625954198473287,
+     "bursts": [],
+     "peak_disp_frame": 479,
+     "peak_disp_norm": 0.5262,
+     "coverage": 0.653,
+     "mean_norm": 1.9517
+    },
+    "hip_cx": {
+     "n_visible": 1175,
+     "amp_norm": 0.0494,
+     "freq_hz": 2.9770992366412217,
+     "bursts": [],
+     "peak_disp_frame": 480,
+     "peak_disp_norm": 0.3544,
+     "coverage": 0.653,
+     "mean_norm": -0.1992
+    }
+   }
+  }
+ }
+}

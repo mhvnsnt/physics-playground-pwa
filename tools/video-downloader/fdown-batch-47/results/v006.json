@@ -1,0 +1,54 @@
+{
+ "video": 6,
+ "share_link": "https://www.facebook.com/share/r/19cRHmRgeg/",
+ "reel_id": "1590163615644842",
+ "file_bytes": 6271613,
+ "sha256": "768b7eb2f13ed10d193b537b0e1b19d26e2ec63778b349b9f8fea751345a64f3",
+ "codec": "H.264",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "duration_s": 64.0,
+ "frames": 1920,
+ "owner": "Daphaney Ramera",
+ "caption": null,
+ "content": "One woman dancing in a gym/studio (GTX sign, exercise mat on a wooden floor), orange t-shirt and white knee-high socks. The camera sits low on the floor: the clip opens on a close leg/thigh framing, moves to full-body dancing mid-clip, and ends with her kneeling as an Instagram outro (@DAPHANEYGOD) fades in. Clothed throughout, single subject.",
+ "tracks": {
+  "pose": 1874,
+  "face_mesh": 3,
+  "blendshapes": 3,
+  "eyes_lips": 3,
+  "hands_frames": 18,
+  "body_params_rows": 1920
+ },
+ "body_parameter_medians": {
+  "shoulder_width_pose_norm_median": 0.1437,
+  "hip_width_pose_norm_median": 0.0935,
+  "hip_cx_median": 0.1211,
+  "hip_cy_median": 0.4482,
+  "hip_cx_range": [
+   -0.9945,
+   0.5287
+  ],
+  "hip_cy_range": [
+   -0.2287,
+   0.8553
+  ]
+ },
+ "silhouette_px_medians": {
+  "shoulder_width_mask_px": 149.0,
+  "hip_width_mask_px": 155.0,
+  "waist_width_mask_px": 147.0,
+  "chest_width_mask_px": 148.0,
+  "thigh_width_mask_px": 155.0,
+  "calf_width_mask_px": 121.0
+ },
+ "honesty_notes": "Normalised/pixel units only, NOT cm. Jiggle figures are motion-dominated detrend proxies, NOT tissue jiggle. No retarget, no ARKit/Rokoko.",
+ "blender_gameplay_lesson": [
+  "Low-angle dance footwork and weight shift in a gym setting \u2014 a reference for dance idle/movement, not a walk cycle.",
+  "Close leg framing on early frames limits full-body pose there; only full-body frames carry usable whole-body data.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+  "Pose widths are 2D projection spans, NOT anatomical widths; do not use them as body measurements."
+ ],
+ "buttocks": "Clothed, visible in some full-body frames; lobe separation / crack line NOT MEASURED as 3D depth from 2D video; no depth claimed."
+}

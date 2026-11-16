@@ -1,0 +1,15 @@
+00:01.096  blend            | Read blend: "/home/hatch/workspace/finish-everything/blender/golden.blend"
+INFO Draco is available, use library at /home/hatch/workspace/blender/blender-5.2.0-linux-x64/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/hatch/workspace/blender/blender-5.2.0-linux-x64/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.so
+23:03:03 | INFO: Starting glTF 2.0 export
+23:03:03 | INFO: Extracting primitive: CharacterMesh
+23:03:03 | INFO: Primitives created: 1
+23:03:03 | INFO: Extracting primitive: Plane
+23:03:03 | INFO: Primitives created: 1
+23:03:03 | WARNING: Baking animation because there are keyframes with different interpolation methods in one channel
+23:03:03 | INFO: Finished glTF 2.0 export in 0.627216100692749 s
+
+INSPECT_JSON:{"source": "/home/hatch/workspace/finish-everything/blender/golden.blend", "objects": [{"name": "Character", "type": "MESH", "verts": 623, "tris": 1218, "materials": 0}, {"name": "Ground", "type": "MESH", "verts": 4, "tris": 2, "materials": 1}, {"name": "Sun", "type": "LIGHT"}, {"name": "Thumbnail", "type": "CAMERA"}, {"name": "Turntable", "type": "CAMERA"}, {"name": "Turntable Root", "type": "EMPTY"}], "total_mesh_verts": 627, "total_mesh_tris": 1220, "total_armature_bones": 0, "glb": "/home/hatch/workspace/finish-everything/blender/golden_out/golden.glb", "glb_bytes": 936040}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

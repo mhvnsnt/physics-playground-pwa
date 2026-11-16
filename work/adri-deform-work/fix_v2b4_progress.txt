@@ -1,0 +1,12 @@
+START fix_v2b4 (work4)
+MEM startup 278592 kB
+OPEN /home/hatch/workspace/adri-deform-work/adri_deform_work4.blend
+MEM after_open 1379592 kB
+OPENED
+REBAKING cloth 1-240 ...
+MEM after_bake 1364092 kB
+BAKE_DONE
+DISP throat contact 84 {'frame': 84, 'max_m': 0.0703, 'mean_m': 0.0132, 'n_verts': 3333}
+DISP throat hold 60 {'frame': 60, 'max_m': 0.0703, 'mean_m': 0.0132, 'n_verts': 3333}
+DISP rear contact 204 {'frame': 204, 'max_m': 0.0001, 'mean_m': 0.0, 'n_verts': 658}
+DISP rear hold 186 {'frame': 186, 'max_m': 0.0001, 'mean_m': 0.0, 'n_verts': 658}

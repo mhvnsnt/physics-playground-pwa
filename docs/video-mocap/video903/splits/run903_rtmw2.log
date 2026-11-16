@@ -1,0 +1,43 @@
+== 903_B1 gate ==
+GATE 903_B1 : PASS []
+pipeline log: /home/hatch/workspace/video-mocap/video903/splits/v903_B1_pipeline_v2.json
+== 903_B2 overlay ==
+== 903_B2 gate ==
+GATE 903_B2 : FAIL ['flicker: l_hip ok toggles 0.056 of frame pairs > 0.05']
+pipeline log: /home/hatch/workspace/video-mocap/video903/splits/v903_B2_pipeline_v2.json
+== 903_B3 clean ==
+== 903_B3 recover ==
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794105727.453754   44636 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794105727.543653   44640 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794105727.753489   44640 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== 903_B3 regions ==
+W0000 00:00:1794105732.056275   44695 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== 903_B3 overlay ==
+== 903_B3 gate ==
+GATE 903_B3 : FAIL ['flicker: l_hip ok toggles 0.080 of frame pairs > 0.05']
+pipeline log: /home/hatch/workspace/video-mocap/video903/splits/v903_B3_pipeline_v2.json
+== 903_B4 clean ==
+== 903_B4 recover ==
+W0000 00:00:1794105748.561865   44786 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794105748.633454   44788 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794105748.952249   44788 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== 903_B4 regions ==
+W0000 00:00:1794105752.153295   44840 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== 903_B4 overlay ==
+== 903_B4 gate ==
+GATE 903_B4 : FAIL ['flicker: l_shoulder ok toggles 0.059 of frame pairs > 0.05']
+pipeline log: /home/hatch/workspace/video-mocap/video903/splits/v903_B4_pipeline_v2.json
+== 903_B5 clean ==
+== 903_B5 recover ==
+W0000 00:00:1794105769.471300   45085 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794105769.535497   45094 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794105769.741391   45094 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== 903_B5 regions ==
+W0000 00:00:1794105773.142249   45161 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== 903_B5 overlay ==
+== 903_B5 gate ==
+GATE 903_B5 : FAIL ['flicker: r_shoulder ok toggles 0.051 of frame pairs > 0.05']
+pipeline log: /home/hatch/workspace/video-mocap/video903/splits/v903_B5_pipeline_v2.json
+STAGES ALL DONE

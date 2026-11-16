@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Meshopt load test — pending</title>
+<style>body{font-family:system-ui,sans-serif;background:#14171f;color:#eee;margin:12px}pre{white-space:pre-wrap;background:#1c2029;padding:10px;border-radius:8px}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head><body>
+<h1>Meshopt GLB — rendered load test (Astra)</h1>
+<p id="status">Loading…</p>
+<pre id="result">pending</pre>
+<div id="stage"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from './vendor/three/addons/libs-meshopt.js';
+const status = document.getElementById('status');
+const resultEl = document.getElementById('result');
+const out = { file: 'astra-meshopt.glb', loaded: false, meshes: 0, tris: 0, verts: 0, skins: 0, animations: 0, drawCalls: 0, textures: 0, renderedFrames: 0, error: null };
+try {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x20242e);
+  const camera = new THREE.PerspectiveCamera(45, 800/450, 0.1, 100); camera.position.set(0, 1.6, 5);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(800, 450);
+  document.getElementById('stage').appendChild(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.5); dl.position.set(3, 5, 4); scene.add(dl);
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  loader.load('/five-other/gltf/astra-meshopt.glb', (gltf) => {
+    scene.add(gltf.scene);
+    out.animations = gltf.animations.length;
+    gltf.scene.traverse((o) => {
+      if (o.isMesh) {
+        out.meshes++;
+        const g = o.geometry;
+        const pos = g.attributes.position ? g.attributes.position.count : 0;
+        out.verts += pos;
+        out.tris += g.index ? g.index.count / 3 : pos / 3;
+        if (o.material && o.material.map) out.textures++;
+      }
+      if (o.isSkinnedMesh) out.skins++;
+    });
+    out.drawCalls = renderer.info.render.calls;
+    renderer.render(scene, camera);
+    out.renderedFrames = 1;
+    out.loaded = true;
+    // Second frame after one animation tick, to prove the render loop runs.
+    requestAnimationFrame(() => {
+      renderer.render(scene, camera);
+      out.renderedFrames = 2;
+      out.drawCalls = renderer.info.render.calls;
+      status.textContent = 'LOADED and rendered 2 frames.';
+      resultEl.textContent = JSON.stringify(out, null, 2);
+      document.title = 'Meshopt load test — LOADED';
+      window.__LOAD_DONE__ = true;
+      console.log('MESOPT_LOAD_RESULT ' + JSON.stringify(out));
+    });
+  }, undefined, (err) => {
+    out.error = String(err && err.message ? err.message : err);
+    status.textContent = 'FAILED: ' + out.error;
+    resultEl.textContent = JSON.stringify(out, null, 2);
+    document.title = 'Meshopt load test — FAILED';
+    window.__LOAD_DONE__ = true;
+    console.log('MESOPT_LOAD_RESULT ' + JSON.stringify(out));
+  });
+} catch (e) {
+  out.error = String(e);
+  status.textContent = 'FAILED: ' + out.error;
+  resultEl.textContent = JSON.stringify(out, null, 2);
+  window.__LOAD_DONE__ = true;
+  console.log('MESOPT_LOAD_RESULT ' + JSON.stringify(out));
+}
+</script>
+</body></html>

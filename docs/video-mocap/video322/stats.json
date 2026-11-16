@@ -1,0 +1,181 @@
+{
+  "tile": 141,
+  "reel": "3259745020892201",
+  "video": 322,
+  "status": "tracked",
+  "facts": {
+    "codec": "vp9",
+    "width": 720,
+    "height": 1280,
+    "fps": 30.0,
+    "duration": 6.759,
+    "frames": 202,
+    "bytes": 3733064,
+    "sha256": "4e0b3ab315837989a37a116aee32b063e4b24579aa36d695e1bfbd79e0055003"
+  },
+  "work_file": "v322.mp4",
+  "counts": {
+    "pose": 202,
+    "face_mesh": 120,
+    "blend": 120,
+    "eyes": 120,
+    "hands": 197,
+    "body_rows": 202,
+    "seg_mask": 202
+  },
+  "medians": {
+    "shoulder_width_pose_norm": {
+      "median": 0.2516,
+      "n": 202,
+      "min": 0.002,
+      "max": 0.3387
+    },
+    "hip_width_pose_norm": {
+      "median": 0.1416,
+      "n": 202,
+      "min": 0.0001,
+      "max": 0.2805
+    },
+    "shoulder_width_mask_px": {
+      "median": 306.0,
+      "n": 202,
+      "min": 211.0,
+      "max": 463.0
+    },
+    "chest_width_mask_px": {
+      "median": 408.0,
+      "n": 202,
+      "min": 243.0,
+      "max": 629.0
+    },
+    "waist_width_mask_px": {
+      "median": 332.5,
+      "n": 202,
+      "min": 214.0,
+      "max": 589.0
+    },
+    "hip_width_mask_px": {
+      "median": 349.5,
+      "n": 202,
+      "min": 230.0,
+      "max": 587.0
+    },
+    "thigh_width_mask_px": {
+      "median": 307.0,
+      "n": 105,
+      "min": 229.0,
+      "max": 497.0
+    },
+    "calf_width_mask_px": {
+      "median": 116.0,
+      "n": 73,
+      "min": 91.0,
+      "max": 246.0
+    },
+    "hip_cx": {
+      "median": 0.5641,
+      "n": 202,
+      "min": 0.4688,
+      "max": 0.7036
+    },
+    "hip_cy": {
+      "median": 0.6532,
+      "n": 202,
+      "min": 0.5609,
+      "max": 0.8713
+    },
+    "blend_cols": [
+      "_neutral",
+      "browDownLeft",
+      "browDownRight",
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "cheekPuff",
+      "cheekSquintLeft",
+      "cheekSquintRight",
+      "eyeBlinkLeft",
+      "eyeBlinkRight",
+      "eyeLookDownLeft",
+      "eyeLookDownRight",
+      "eyeLookInLeft",
+      "eyeLookInRight",
+      "eyeLookOutLeft",
+      "eyeLookOutRight",
+      "eyeLookUpLeft",
+      "eyeLookUpRight",
+      "eyeSquintLeft",
+      "eyeSquintRight",
+      "eyeWideLeft",
+      "eyeWideRight",
+      "jawForward",
+      "jawLeft",
+      "jawOpen",
+      "jawRight",
+      "mouthClose",
+      "mouthDimpleLeft",
+      "mouthDimpleRight",
+      "mouthFrownLeft",
+      "mouthFrownRight",
+      "mouthFunnel",
+      "mouthLeft",
+      "mouthLowerDownLeft",
+      "mouthLowerDownRight",
+      "mouthPressLeft",
+      "mouthPressRight",
+      "mouthPucker",
+      "mouthRight",
+      "mouthRollLower",
+      "mouthRollUpper",
+      "mouthShrugLower",
+      "mouthShrugUpper",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthStretchLeft",
+      "mouthStretchRight",
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight",
+      "noseSneerLeft",
+      "noseSneerRight"
+    ],
+    "has_tongue": false,
+    "blend_jawOpen": {
+      "median": 0.0009,
+      "max": 0.3596
+    },
+    "blend_mouthPucker": {
+      "median": 0.2234,
+      "max": 0.9648
+    },
+    "blend_mouthSmileLeft": {
+      "median": 0.0397,
+      "max": 0.779
+    },
+    "blend_mouthSmileRight": {
+      "median": 0.0192,
+      "max": 0.6899
+    },
+    "blend_browInnerUp": {
+      "median": 0.3288,
+      "max": 0.6717
+    },
+    "blend_browDownLeft": {
+      "median": 0.0046,
+      "max": 0.1278
+    },
+    "blend_browDownRight": {
+      "median": 0.0048,
+      "max": 0.1246
+    }
+  },
+  "scene_cut_frames": [
+    0
+  ],
+  "checks": [
+    0,
+    50,
+    101,
+    151,
+    201
+  ]
+}

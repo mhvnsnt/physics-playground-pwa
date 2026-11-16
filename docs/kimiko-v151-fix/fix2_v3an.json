@@ -1,0 +1,306 @@
+{
+ "source": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v3an.blend",
+ "cloth_cache_before": {
+  "Kiriko Mesh.pelvis_rear_sim": {
+   "is_baked": true,
+   "frame_start": 1,
+   "frame_end": 250,
+   "use_disk_cache": false
+  },
+  "Kiriko Mesh.belly_sim": {
+   "is_baked": true,
+   "frame_start": 1,
+   "frame_end": 250,
+   "use_disk_cache": false
+  },
+  "Kiriko Mesh.breast_L_sim": {
+   "is_baked": true,
+   "frame_start": 1,
+   "frame_end": 250,
+   "use_disk_cache": false
+  },
+  "Kiriko Mesh.breast_R_sim": {
+   "is_baked": true,
+   "frame_start": 1,
+   "frame_end": 250,
+   "use_disk_cache": false
+  },
+  "Kiriko Mesh.thigh_L_sim": {
+   "is_baked": true,
+   "frame_start": 1,
+   "frame_end": 250,
+   "use_disk_cache": false
+  },
+  "Kiriko Mesh.thigh_R_sim": {
+   "is_baked": true,
+   "frame_start": 1,
+   "frame_end": 250,
+   "use_disk_cache": false
+  }
+ },
+ "scene_frame_range": [
+  1,
+  160
+ ],
+ "relax_fcurve_found": true,
+ "rest_pelvis_head": [
+  0.0405,
+  -0.0484,
+  1.1158
+ ],
+ "reparented_at_rest": {
+  "ANUS_CanalTube": {
+   "parent_bone": "pelvis",
+   "world_after_rest": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ANUS_IAS_Ring": {
+   "parent_bone": "pelvis",
+   "world_after_rest": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ANUS_EAS_Ring": {
+   "parent_bone": "pelvis",
+   "world_after_rest": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ANUS_BONE_SacrumTip": {
+   "parent_bone": "pelvis",
+   "world_after_rest": [
+    0.0,
+    -0.0879,
+    0.9717
+   ]
+  },
+  "ANUS_BONE_CoccyxTip": {
+   "parent_bone": "pelvis",
+   "world_after_rest": [
+    0.0,
+    -0.0799,
+    0.9417
+   ]
+  },
+  "ANUS_BONE_Isch_L": {
+   "parent_bone": "pelvis",
+   "world_after_rest": [
+    0.0356,
+    -0.0522,
+    0.9326
+   ]
+  },
+  "ANUS_BONE_Isch_R": {
+   "parent_bone": "pelvis",
+   "world_after_rest": [
+    -0.0354,
+    -0.0522,
+    0.9326
+   ]
+  },
+  "ANUS_BONE_PubicSymph": {
+   "parent_bone": "pelvis",
+   "world_after_rest": [
+    0.0,
+    -0.0995,
+    0.9789
+   ]
+  },
+  "ANUS_BONE_PerinealBody": {
+   "parent_bone": "pelvis",
+   "world_after_rest": [
+    0.0,
+    0.005,
+    0.938
+   ]
+  }
+ },
+ "coccyx_rekeyed_at_rest": true,
+ "surface_deform_rebound_at_f1": {
+  "SurfaceDeform_belly": true,
+  "SurfaceDeform_breast_L": true,
+  "SurfaceDeform_breast_R": true,
+  "SurfaceDeform_pelvis_rear": true,
+  "SurfaceDeform_thigh_L": true,
+  "SurfaceDeform_thigh_R": true
+ },
+ "bake_needed": false,
+ "verify": {
+  "frame_1": {
+   "tube_rim_centre": [
+    0.0,
+    0.0332,
+    0.9391
+   ],
+   "tube_rim_diameter_m": 0.0074,
+   "anus_centroid_eval": [
+    0.0404,
+    -0.0121,
+    0.9401
+   ],
+   "rim_to_anus_mm": 60.72,
+   "skin_opening_m": {
+    "x_extent": 0.0084,
+    "y_extent": 0.0094,
+    "boundary_verts_near": 44
+   }
+  },
+  "frame_63": {
+   "tube_rim_centre": [
+    -0.0331,
+    0.1546,
+    0.9391
+   ],
+   "tube_rim_diameter_m": 0.023,
+   "anus_centroid_eval": [
+    0.0055,
+    0.1186,
+    0.9077
+   ],
+   "rim_to_anus_mm": 61.41,
+   "skin_opening_m": {
+    "x_extent": 0.0024,
+    "y_extent": 0.0091,
+    "boundary_verts_near": 44
+   }
+  },
+  "frame_160": {
+   "tube_rim_centre": [
+    -0.0885,
+    0.0213,
+    0.9391
+   ],
+   "tube_rim_diameter_m": 0.006,
+   "anus_centroid_eval": [
+    -0.0519,
+    -0.0155,
+    0.9095
+   ],
+   "rim_to_anus_mm": 59.77,
+   "skin_opening_m": {
+    "x_extent": 0.0038,
+    "y_extent": 0.0093,
+    "boundary_verts_near": 44
+   }
+  },
+  "driver_eval": {
+   "1": {
+    "anus_relax": 0.083,
+    "tube_open": 0.083
+   },
+   "63": {
+    "anus_relax": 1.0,
+    "tube_open": 1.0
+   },
+   "160": {
+    "anus_relax": 0.0,
+    "tube_open": 0.0
+   }
+  },
+  "bone_frame_offsets_from_pelvis_m": {
+   "1": {
+    "ANUS_BONE_SacrumTip": [
+     -0.0405,
+     -0.0395,
+     -0.1441
+    ],
+    "ANUS_BONE_CoccyxTip": [
+     -0.0405,
+     -0.0315,
+     -0.1736
+    ],
+    "ANUS_BONE_Isch_L": [
+     -0.0049,
+     -0.0038,
+     -0.1832
+    ],
+    "ANUS_BONE_Isch_R": [
+     -0.0759,
+     -0.0038,
+     -0.1832
+    ],
+    "ANUS_BONE_PubicSymph": [
+     -0.0405,
+     -0.0511,
+     -0.1369
+    ],
+    "ANUS_BONE_PerinealBody": [
+     -0.0405,
+     0.0534,
+     -0.1778
+    ]
+   },
+   "63": {
+    "ANUS_BONE_SacrumTip": [
+     -0.0405,
+     -0.0395,
+     -0.1441
+    ],
+    "ANUS_BONE_CoccyxTip": [
+     -0.0405,
+     -0.0315,
+     -0.1709
+    ],
+    "ANUS_BONE_Isch_L": [
+     -0.0049,
+     -0.0038,
+     -0.1832
+    ],
+    "ANUS_BONE_Isch_R": [
+     -0.0759,
+     -0.0038,
+     -0.1832
+    ],
+    "ANUS_BONE_PubicSymph": [
+     -0.0405,
+     -0.0511,
+     -0.1369
+    ],
+    "ANUS_BONE_PerinealBody": [
+     -0.0405,
+     0.0534,
+     -0.1778
+    ]
+   },
+   "160": {
+    "ANUS_BONE_SacrumTip": [
+     -0.0405,
+     -0.0395,
+     -0.1441
+    ],
+    "ANUS_BONE_CoccyxTip": [
+     -0.0405,
+     -0.0315,
+     -0.1738
+    ],
+    "ANUS_BONE_Isch_L": [
+     -0.0049,
+     -0.0038,
+     -0.1832
+    ],
+    "ANUS_BONE_Isch_R": [
+     -0.0759,
+     -0.0038,
+     -0.1832
+    ],
+    "ANUS_BONE_PubicSymph": [
+     -0.0405,
+     -0.0511,
+     -0.1369
+    ],
+    "ANUS_BONE_PerinealBody": [
+     -0.0405,
+     0.0534,
+     -0.1778
+    ]
+   }
+  }
+ }
+}

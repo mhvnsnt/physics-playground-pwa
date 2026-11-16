@@ -1,0 +1,492 @@
+{
+ "label": "Madelyn",
+ "source": "glbs/madelyn.glb",
+ "scale_note": "Units treated as metres. Remeasure 2026-11-09: GLB skinning applied (joint matrices x inverse bind matrices), triangle-plane slice intersections, torso = non-arm/non-leg vertex-group tris (roster measure10/measure_vol2 method ported from Blender to pygltflib).",
+ "axis_diagnosis": {
+  "extents_xyz": [
+   1.3496,
+   1.6752,
+   0.2615
+  ],
+  "vertical_axis": "Y",
+  "height_trimmed_0.1pct_m": 1.6667967749359687
+ },
+ "mesh_objects_used": [
+  "Body",
+  "Body",
+  "Face",
+  "Face",
+  "Face",
+  "Face",
+  "Face",
+  "Face",
+  "Face",
+  "Face",
+  "Head",
+  "Head",
+  "Head"
+ ],
+ "all_mesh": [
+  [
+   "Body",
+   38999,
+   true
+  ],
+  [
+   "Body",
+   2892,
+   true
+  ],
+  [
+   "Face",
+   791,
+   true
+  ],
+  [
+   "Face",
+   216,
+   true
+  ],
+  [
+   "Face",
+   183,
+   true
+  ],
+  [
+   "Face",
+   2266,
+   true
+  ],
+  [
+   "Face",
+   290,
+   true
+  ],
+  [
+   "Face",
+   52,
+   true
+  ],
+  [
+   "Face",
+   90,
+   true
+  ],
+  [
+   "Face",
+   132,
+   true
+  ],
+  [
+   "goat_tongue.dmx",
+   1002,
+   true
+  ],
+  [
+   "Hair",
+   15939,
+   true
+  ],
+  [
+   "Head",
+   616,
+   true
+  ],
+  [
+   "Head",
+   616,
+   true
+  ],
+  [
+   "Head",
+   760,
+   true
+  ]
+ ],
+ "mesh_stats": [
+  {
+   "node": "Body",
+   "mesh": "ReVAmped_body_base_regular.006",
+   "verts": 38999,
+   "tris": 52988,
+   "skin": true,
+   "bbox_min": [
+    -0.6745,
+    -0.0004,
+    -0.1328
+   ],
+   "bbox_max": [
+    0.6745,
+    1.1833,
+    0.0997
+   ],
+   "extent": [
+    1.349,
+    1.1837,
+    0.2325
+   ]
+  },
+  {
+   "node": "Body",
+   "mesh": "ReVAmped_body_base_regular.006",
+   "verts": 2892,
+   "tris": 3840,
+   "skin": true,
+   "bbox_min": [
+    -0.6748,
+    0.0102,
+    -0.0267
+   ],
+   "bbox_max": [
+    0.6748,
+    1.0645,
+    0.0696
+   ],
+   "extent": [
+    1.3496,
+    1.0543,
+    0.0964
+   ]
+  },
+  {
+   "node": "Face",
+   "mesh": "Face (merged).002",
+   "verts": 791,
+   "tris": 1248,
+   "skin": true,
+   "bbox_min": [
+    -0.0253,
+    1.1732,
+    0.0172
+   ],
+   "bbox_max": [
+    0.0247,
+    1.1981,
+    0.0554
+   ],
+   "extent": [
+    0.05,
+    0.0249,
+    0.0382
+   ]
+  },
+  {
+   "node": "Face",
+   "mesh": "Face (merged).002",
+   "verts": 216,
+   "tris": 374,
+   "skin": true,
+   "bbox_min": [
+    -0.0527,
+    1.2269,
+    0.0276
+   ],
+   "bbox_max": [
+    0.052,
+    1.2523,
+    0.0378
+   ],
+   "extent": [
+    0.1047,
+    0.0254,
+    0.0102
+   ]
+  },
+  {
+   "node": "Face",
+   "mesh": "Face (merged).002",
+   "verts": 183,
+   "tris": 304,
+   "skin": true,
+   "bbox_min": [
+    -0.0526,
+    1.2304,
+    0.0281
+   ],
+   "bbox_max": [
+    0.0521,
+    1.2523,
+    0.0383
+   ],
+   "extent": [
+    0.1047,
+    0.0219,
+    0.0102
+   ]
+  },
+  {
+   "node": "Face",
+   "mesh": "Face (merged).002",
+   "verts": 2266,
+   "tris": 4232,
+   "skin": true,
+   "bbox_min": [
+    -0.0914,
+    1.1492,
+    -0.0654
+   ],
+   "bbox_max": [
+    0.0908,
+    1.3831,
+    0.0664
+   ],
+   "extent": [
+    0.1822,
+    0.2339,
+    0.1318
+   ]
+  },
+  {
+   "node": "Face",
+   "mesh": "Face (merged).002",
+   "verts": 290,
+   "tris": 528,
+   "skin": true,
+   "bbox_min": [
+    -0.0682,
+    1.2218,
+    0.0162
+   ],
+   "bbox_max": [
+    0.0676,
+    1.2563,
+    0.0395
+   ],
+   "extent": [
+    0.1358,
+    0.0345,
+    0.0232
+   ]
+  },
+  {
+   "node": "Face",
+   "mesh": "Face (merged).002",
+   "verts": 52,
+   "tris": 54,
+   "skin": true,
+   "bbox_min": [
+    -0.0721,
+    1.2698,
+    0.0284
+   ],
+   "bbox_max": [
+    0.0715,
+    1.2877,
+    0.0531
+   ],
+   "extent": [
+    0.1435,
+    0.018,
+    0.0247
+   ]
+  },
+  {
+   "node": "Face",
+   "mesh": "Face (merged).002",
+   "verts": 90,
+   "tris": 120,
+   "skin": true,
+   "bbox_min": [
+    -0.0771,
+    1.2315,
+    0.0225
+   ],
+   "bbox_max": [
+    0.0766,
+    1.2546,
+    0.0499
+   ],
+   "extent": [
+    0.1537,
+    0.0231,
+    0.0274
+   ]
+  },
+  {
+   "node": "Face",
+   "mesh": "Face (merged).002",
+   "verts": 132,
+   "tris": 154,
+   "skin": true,
+   "bbox_min": [
+    -0.0706,
+    1.2258,
+    0.0215
+   ],
+   "bbox_max": [
+    0.07,
+    1.261,
+    0.0488
+   ],
+   "extent": [
+    0.1405,
+    0.0353,
+    0.0273
+   ]
+  },
+  {
+   "node": "goat_tongue.dmx",
+   "mesh": "goat_tongue.dmx_MESH.001",
+   "verts": 1002,
+   "tris": 1856,
+   "skin": true,
+   "bbox_min": [
+    -0.0173,
+    1.1744,
+    0.0006
+   ],
+   "bbox_max": [
+    0.017,
+    1.189,
+    0.042
+   ],
+   "extent": [
+    0.0343,
+    0.0146,
+    0.0414
+   ]
+  },
+  {
+   "node": "Hair",
+   "mesh": "Hair001 (merged).002",
+   "verts": 15939,
+   "tris": 19366,
+   "skin": true,
+   "bbox_min": [
+    -0.1631,
+    0.8469,
+    -0.2267
+   ],
+   "bbox_max": [
+    0.1637,
+    1.4658,
+    0.0829
+   ],
+   "extent": [
+    0.3268,
+    0.6189,
+    0.3097
+   ]
+  },
+  {
+   "node": "Head",
+   "mesh": "Body (merged).002",
+   "verts": 616,
+   "tris": 1070,
+   "skin": true,
+   "bbox_min": [
+    -0.0918,
+    1.14,
+    -0.157
+   ],
+   "bbox_max": [
+    0.0912,
+    1.3904,
+    -0.0024
+   ],
+   "extent": [
+    0.183,
+    0.2503,
+    0.1547
+   ]
+  },
+  {
+   "node": "Head",
+   "mesh": "Body (merged).002",
+   "verts": 616,
+   "tris": 1036,
+   "skin": true,
+   "bbox_min": [
+    -0.1453,
+    1.3569,
+    -0.0541
+   ],
+   "bbox_max": [
+    0.1448,
+    1.6748,
+    -0.0088
+   ],
+   "extent": [
+    0.2901,
+    0.3179,
+    0.0452
+   ]
+  },
+  {
+   "node": "Head",
+   "mesh": "Body (merged).002",
+   "verts": 760,
+   "tris": 1408,
+   "skin": true,
+   "bbox_min": [
+    -0.097,
+    1.1506,
+    -0.1617
+   ],
+   "bbox_max": [
+    0.0964,
+    1.3959,
+    0.0503
+   ],
+   "extent": [
+    0.1933,
+    0.2453,
+    0.212
+   ]
+  }
+ ],
+ "height_m": 1.6751943789758053,
+ "raw_height_units": 1.6751943789758053,
+ "landmarks_z_raw": {
+  "bust_z": 0.9951379169754386,
+  "waist_z": 1.0214495154789067,
+  "hip_z": 0.8874339651608424,
+  "neck_z": 1.1556778875067601,
+  "ankle_z": 0.09641449163575702,
+  "shoulder_z": 1.071380085910742
+ },
+ "bust": {
+  "perimeter_m": 0.7032075473633738,
+  "area_m2": 0.03660449269151946,
+  "points": 748,
+  "width_m": 0.21297164749792133,
+  "slice_z_m": 0.9951379169754386
+ },
+ "waist": {
+  "perimeter_m": 0.5399538286140758,
+  "area_m2": 0.021953706652367344,
+  "points": 336,
+  "width_m": 0.17368224714136649,
+  "slice_z_m": 0.9374339651608424
+ },
+ "hip": {
+  "perimeter_m": 0.6237613657198787,
+  "area_m2": 0.028604917777965023,
+  "points": 416,
+  "width_m": 0.18904998032534892,
+  "slice_z_m": 0.9549534030584227
+ },
+ "neck": {
+  "perimeter_m": 0.5472475006363859,
+  "area_m2": 0.02334407625654498,
+  "points": 464,
+  "width_m": 0.16401271262635808,
+  "slice_z_m": 1.2156778875067602
+ },
+ "thigh_mid": {
+  "perimeter_m": 0.11612335171216215,
+  "legs": [
+   0.11612363314581564,
+   0.11612307027850867
+  ]
+ },
+ "shoulder_width_m": 0.07973781076190412,
+ "arm_length_m": null,
+ "leg_length_m": null,
+ "inseam_m": null,
+ "volume_slice_m3": 0.02229278744672895,
+ "weight_kg_slice": 21.958395635028015,
+ "tri_count_body": 67356,
+ "remeasure_engine": "tools/model-measurements/measure_glb.py (this lane)",
+ "volume_flag": "Remeasure 2026-11-09 (GLB skinning engine) confirms the old sheet: height 1.675 m matches, but the shipped GLB's slice volume (0.0223 m3 -> 22.0 kg) contradicts the file's own girths (bust slice 0.703 / hip slice 0.624 m in this run; roster-recorded bust 64.6 cm / hip 62.4 cm). The GLB body geometry under-represents her mass; mass stays excluded in the generator (WEIGHT_UNUSABLE)."
+}

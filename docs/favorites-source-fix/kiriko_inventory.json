@@ -1,0 +1,4643 @@
+{
+ "model": "kiriko",
+ "blend": "/home/hatch/workspace/real-model-demo-v2/_kiriko/Kiriko blacked/Kiriko Blacked.blend",
+ "size_bytes": 28463254,
+ "objects_total": 160,
+ "actions": [],
+ "armatures": [
+  {
+   "name": "Kiriko",
+   "bones": 246,
+   "pose_bones": 246,
+   "hidden": true
+  },
+  {
+   "name": "Kiriko_RIGIFY",
+   "bones": 624,
+   "pose_bones": 624,
+   "hidden": false
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Genesis 8 Female Eyelashes Mesh",
+   "data_name": "Genesis8FemaleEyelashes",
+   "verts": 464,
+   "polygons": 352,
+   "shape_keys_total": 12,
+   "shape_keys": [
+    "Basis",
+    "PHMBrowCompression_HD_div2",
+    "PHMNoseCompression_HD_div2",
+    "eJCMAfraid_HD_div2",
+    "eJCMAngry_HD_div2",
+    "eJCMFlirting_HD_div2",
+    "eJCMFrown_HD_div2",
+    "eJCMShock_HD_div2",
+    "eJCMSmileFullFace_HD_div2",
+    "eJCMSmileOpenFullFace_HD_div2",
+    "eJCMSurprise_HD_div2",
+    "Onlyasss 1-0xa6982ef"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Kiriko",
+     "vertex_group": ""
+    },
+    {
+     "name": "Subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "EyeMoisture-5",
+     "images": []
+    },
+    {
+     "name": "Eyelashes-1",
+     "images": [
+      {
+       "name": "Kiriko_Eyelashes",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyelashes.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "lEyelidInner",
+     "max_weight": 0.839
+    },
+    {
+     "name": "rEyelidInner",
+     "max_weight": 0.839
+    },
+    {
+     "name": "lEyelidLower",
+     "max_weight": 0.833
+    },
+    {
+     "name": "rEyelidLower",
+     "max_weight": 0.833
+    },
+    {
+     "name": "lEyelidOuter",
+     "max_weight": 0.813
+    },
+    {
+     "name": "rEyelidOuter",
+     "max_weight": 0.813
+    },
+    {
+     "name": "lEyelidUpper",
+     "max_weight": 0.803
+    },
+    {
+     "name": "rEyelidUpper",
+     "max_weight": 0.803
+    }
+   ],
+   "vertex_groups_total": 16
+  },
+  {
+   "name": "GZM_Foot",
+   "data_name": "GZM_Foot",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_Gaze",
+   "data_name": "GZM_Gaze",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_Knuckle",
+   "data_name": "GZM_Knuckle",
+   "verts": 18,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_MJaw",
+   "data_name": "GZM_MJaw",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_MTongue",
+   "data_name": "GZM_MTongue",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "GZM_Pectoral",
+   "data_name": "GZM_Pectoral",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "Kiriko Eyebrowns Mesh",
+   "data_name": "Kiriko Eyebrowns_18680",
+   "verts": 18680,
+   "polygons": 8406,
+   "shape_keys_total": 12,
+   "shape_keys": [
+    "Basis",
+    "PHMBrowCompression_HD_div2",
+    "PHMNoseCompression_HD_div2",
+    "eJCMAfraid_HD_div2",
+    "eJCMAngry_HD_div2",
+    "eJCMFlirting_HD_div2",
+    "eJCMFrown_HD_div2",
+    "eJCMShock_HD_div2",
+    "eJCMSmileFullFace_HD_div2",
+    "eJCMSmileOpenFullFace_HD_div2",
+    "eJCMSurprise_HD_div2",
+    "Onlyasss 1-0xa6982ef"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Kiriko",
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Layer1-1",
+     "images": []
+    },
+    {
+     "name": "Layer2-1",
+     "images": []
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "lBrowMid",
+     "max_weight": 0.75
+    },
+    {
+     "name": "rBrowMid",
+     "max_weight": 0.745
+    },
+    {
+     "name": "rBrowOuter",
+     "max_weight": 0.744
+    },
+    {
+     "name": "lBrowOuter",
+     "max_weight": 0.744
+    },
+    {
+     "name": "rBrowInner",
+     "max_weight": 0.609
+    },
+    {
+     "name": "lBrowInner",
+     "max_weight": 0.609
+    },
+    {
+     "name": "CenterBrow",
+     "max_weight": 0.571
+    },
+    {
+     "name": "head",
+     "max_weight": 0.493
+    }
+   ],
+   "vertex_groups_total": 8
+  },
+  {
+   "name": "Kiriko Hair Mesh",
+   "data_name": "Kiriko FInal Hair_217516",
+   "verts": 217516,
+   "polygons": 153025,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Kiriko",
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Main-1",
+     "images": [
+      {
+       "name": "KirikoHair_Normal",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/KirikoHair_Normal.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Hair_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Hair_D.png",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Bow-1",
+     "images": [
+      {
+       "name": "Kiriko_Base_N",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Base_N.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Base_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Base_D.png",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "HairA-1",
+     "images": [
+      {
+       "name": "KirikoHair_Normal",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/KirikoHair_Normal.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "C2",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/C2.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "KirikoHair_OP",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/KirikoHair_OP.png",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "HairB-1",
+     "images": [
+      {
+       "name": "KirikoHair_Normal",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/KirikoHair_Normal.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "C2",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/C2.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "KirikoHair_O",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/KirikoHair_O.png",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "CenterBrow",
+     "max_weight": 1.0
+    },
+    {
+     "name": "head",
+     "max_weight": 1.0
+    },
+    {
+     "name": "lowerJaw",
+     "max_weight": 0.99
+    },
+    {
+     "name": "rBrowOuter",
+     "max_weight": 0.748
+    },
+    {
+     "name": "lBrowOuter",
+     "max_weight": 0.748
+    },
+    {
+     "name": "neckUpper",
+     "max_weight": 0.693
+    },
+    {
+     "name": "rBrowInner",
+     "max_weight": 0.643
+    },
+    {
+     "name": "lBrowMid",
+     "max_weight": 0.596
+    }
+   ],
+   "vertex_groups_total": 16
+  },
+  {
+   "name": "Kiriko Mesh",
+   "data_name": "Genesis8Female",
+   "verts": 20516,
+   "polygons": 20330,
+   "shape_keys_total": 415,
+   "shape_keys": [
+    "Basis",
+    "PHMBrowCompression_HD_div2",
+    "ePHMCheekCreaseL",
+    "ePHMCheekCreaseR",
+    "PHMCheeksDimpleCreaseL_HD_div2",
+    "PHMCheeksDimpleCreaseR_HD_div2",
+    "PHMNoseCompression_HD_div2",
+    "eJCMAfraid_HD_div2",
+    "eJCMAngry_HD_div2",
+    "eJCMFlirting_HD_div2",
+    "eJCMFrown_HD_div2",
+    "eJCMShock_HD_div2",
+    "eJCMSmileFullFace_HD_div2",
+    "eJCMSmileOpenFullFace_HD_div2",
+    "eJCMSurprise_HD_div2",
+    "pJCMFlexBiceps_L",
+    "pJCMFlexBiceps_R",
+    "pJCMFlexCalf_L",
+    "pJCMFlexCalf_R",
+    "pJCMFlexCollarUpperBack_L",
+    "pJCMFlexCollarUpperBack_R",
+    "pJCMFlexGluteClench_L",
+    "pJCMFlexGluteClench_R",
+    "pJCMFlexHamstring_L",
+    "pJCMFlexHamstring_R",
+    "pJCMFlexQuad_L",
+    "pJCMFlexQuad_R",
+    "pJCMFlexTriceps_L",
+    "pJCMFlexTriceps_R",
+    "pJCMAbdomen2Fwd_40",
+    "pJCMAbdomen2Side_24_L",
+    "pJCMAbdomen2Side_24_R",
+    "pJCMAbdomenFwd_35",
+    "pJCMAbdomenLowerFwd_Navel",
+    "pJCMAbdomenUpperFwd_Navel",
+    "pJCMChestFwd_35",
+    "pJCMChestSide_24_L",
+    "pJCMChestSide_24_R",
+    "pJCMCollarTwist_n30_L",
+    "pJCMCollarTwist_n30_R",
+    "pJCMCollarTwist_p30_L",
+    "pJCMCollarTwist_p30_R",
+    "pJCMCollarUp_55_L",
+    "pJCMCollarUp_55_R",
+    "pJCMFootDwn_75_L",
+    "pJCMFootDwn_75_R",
+    "pJCMHDFootUp_40_L",
+    "pJCMHDFootUp_40_R",
+    "pJCMForeArmFwdL",
+    "pJCMForeArmFwdR",
+    "pJCMForeArmFwd_75_L",
+    "pJCMForeArmFwd_75_R",
+    "pJCMHandDwn_70_L",
+    "pJCMHandDwn_70_R",
+    "pJCMHandUp_80_L",
+    "pJCMHandUp_80_R",
+    "pJCMHeadBack_27",
+    "pJCMHeadFwd_25",
+    "pJCMNeckBack_27",
+    "pJCMNeckFwd_35",
+    "pJCMNeckLowerSide_40_L",
+    "pJCMNeckLowerSide_40_R",
+    "pJCMNeckTwist_22_L",
+    "pJCMNeckTwist_22_R",
+    "pJCMPelvisFwd_25",
+    "pJCMShinBend_155_L",
+    "pJCMShinBend_155_R",
+    "pJCMShinBend_90_L",
+    "pJCMShinBend_90_R",
+    "pJCMShldrDown_40_L",
+    "pJCMShldrDown_40_R",
+    "pJCMShldrFront_n110_Bend_n40_L",
+    "pJCMShldrFront_n110_Bend_p90_L",
+    "pJCMShldrFront_p110_Bend_n90_R",
+    "pJCMShldrFront_p110_Bend_p40_R",
+    "pJCMShldrFwd_110_L",
+    "pJCMShldrFwd_110_R",
+    "pJCMShldrUp_90_L",
+    "pJCMShldrUp_90_R",
+    "pJCMThighBack_35_L",
+    "pJCMThighBack_35_R",
+    "pJCMThighFwd_115_L",
+    "pJCMThighFwd_115_R",
+    "pJCMThighFwd_57_L",
+    "pJCMThighFwd_57_R",
+    "pJCMThighSide_85_L",
+    "pJCMThighSide_85_R",
+    "APR_AnusSpread01_Left",
+    "APR_AnusSpread01_Right",
+    "APR_AnusSpread02_Left",
+    "APR_AnusSpread02_Right",
+    "APR_AnusSpread03_Left",
+    "APR_AnusSpread03_Right",
+    "APR_AnusSpread04_Left",
+    "APR_AnusSpread04_Right",
+    "APR_AnusSpread05",
+    "APR_AP_Average_Default",
+    "APR_AP_Average_DH",
+    "APR_AP_Average_DV",
+    "APR_AP_Average_Q",
+    "APR_AP_Average_TI",
+    "APR_AP_Average_TP",
+    "APR_AP_Big_DE",
+    "APR_AP_Big_DH",
+    "APR_AP_Big_DV",
+    "APR_AP_Big_Q",
+    "APR_AP_Big_TI",
+    "APR_AP_Big_TP",
+    "APR_AP_Huge_DE",
+    "APR_AP_Huge_DH",
+    "APR_AP_Huge_DV",
+    "APR_AP_Huge_Q",
+    "APR_AP_Huge_TI",
+    "APR_AP_Huge_TP",
+    "APR_AP_Insane_DE",
+    "APR_AP_Small_Default",
+    "APR_AP_Small_DH",
+    "APR_AP_Small_DV",
+    "APR_AP_Small_Q",
+    "APR_AP_Small_TI",
+    "APR_AP_Small_TP",
+    "APR_AP_Tiny_DH",
+    "APR_AP_Tiny_DV",
+    "APR_AP_Tiny_Q",
+    "APR_AP_Tiny_TI",
+    "APR_AP_Tiny_TP",
+    "APR_ButtSpread01_Left",
+    "APR_ButtSpread01_Right",
+    "APR_P_Average_Default",
+    "APR_P_Small_Default",
+    "APR_PussySpread01_Left",
+    "APR_PussySpread01_Right",
+    "APR_PussySpread02_Left",
+    "APR_PussySpread02_Right",
+    "APR_PussySpread03_Left",
+    "APR_PussySpread03_Right",
+    "APR_PussySpread04_Left",
+    "APR_PussySpread04_Right",
+    "APR_PussySpread05_Left",
+    "APR_PussySpread05_Right",
+    "APR_PussySpread06",
+    "APR_VP_Average_DH",
+    "APR_VP_Average_DV",
+    "APR_VP_Average_Q",
+    "APR_VP_Average_TI",
+    "APR_VP_Average_TP",
+    "APR_VP_Big_Default",
+    "APR_VP_Big_DH",
+    "APR_VP_Big_DV",
+    "APR_VP_Big_Q",
+    "APR_VP_Big_TI",
+    "APR_VP_Big_TP",
+    "APR_VP_Huge_Default",
+    "APR_VP_Huge_DH",
+    "APR_VP_Huge_DV",
+    "APR_VP_Huge_Q",
+    "APR_VP_Huge_TI",
+    "APR_VP_Huge_TP",
+    "APR_VP_Insane_Default",
+    "APR_VP_Small_DV",
+    "APR_VP_Small_Q",
+    "APR_VP_Small_TI",
+    "APR_VP_Small_TP",
+    "APR_VP_Tiny_DH",
+    "APR_VP_Tiny_DV",
+    "APR_VP_Tiny_Q",
+    "APR_VP_Tiny_TI",
+    "APR_VP_Tiny_TP",
+    "Onlyasss 1-0xa6982ef",
+    "SDM_Pregnant02_NavelFIX",
+    "SDM_PregnantShape01",
+    "Anus Gape",
+    "ZExpansion Vag Gape Assist",
+    "ZExpansion Gape Width",
+    "AP_Ctrl_AC_Ripples01_Lv4",
+    "AP_Ctrl_AC_Ripples02_Lv4",
+    "AP_Ctrl_AC_Ripples03_Lv4",
+    "AP_Ctrl_AC_Ripples04_Lv4",
+    "AP_Ctrl_AC_Style01_Lv4",
+    "AP_Ctrl_AC_Style02_Lv4",
+    "AP_Ctrl_AP01_Tiny01D",
+    "AP_Ctrl_AP01_Tiny01Dpi",
+    "AP_Ctrl_AP01_Tiny01Dpo",
+    "AP_Ctrl_AP01_Tiny02DHpi",
+    "AP_Ctrl_AP01_Tiny02DHpo",
+    "AP_Ctrl_AP01_Tiny03DVpi",
+    "AP_Ctrl_AP01_Tiny03DVpo",
+    "AP_Ctrl_AP01_Tiny04TPpi",
+    "AP_Ctrl_AP01_Tiny04TPpo",
+    "AP_Ctrl_AP01_Tiny05TIpi",
+    "AP_Ctrl_AP01_Tiny05TIpo",
+    "AP_Ctrl_AP01_Tiny06Qpi",
+    "AP_Ctrl_AP01_Tiny06Qpo",
+    "AP_Ctrl_AP02_Small01Dpi",
+    "AP_Ctrl_AP02_Small01Dpo",
+    "AP_Ctrl_AP02_Small02DHpi",
+    "AP_Ctrl_AP02_Small02DHpo",
+    "AP_Ctrl_AP02_Small03DVpi",
+    "AP_Ctrl_AP02_Small03DVpo",
+    "AP_Ctrl_AP02_Small04TPpi",
+    "AP_Ctrl_AP02_Small04TPpo",
+    "AP_Ctrl_AP02_Small05TIpi",
+    "AP_Ctrl_AP02_Small05TIpo",
+    "AP_Ctrl_AP02_Small06Qpi",
+    "AP_Ctrl_AP02_Small06Qpo",
+    "AP_Ctrl_AP03_Average01Dpi",
+    "AP_Ctrl_AP03_Average01Dpo",
+    "AP_Ctrl_AP03_Average02DHpi",
+    "AP_Ctrl_AP03_Average02DHpo",
+    "AP_Ctrl_AP03_Average03DVpi",
+    "AP_Ctrl_AP03_Average03DVpo",
+    "AP_Ctrl_AP03_Average04TPpi",
+    "AP_Ctrl_AP03_Average04TPpo",
+    "AP_Ctrl_AP03_Average05TIpi",
+    "AP_Ctrl_AP03_Average05TIpo",
+    "AP_Ctrl_AP03_Average06Qpi",
+    "AP_Ctrl_AP03_Average06Qpo",
+    "AP_Ctrl_AP04_Big01Dpi",
+    "AP_Ctrl_AP04_Big01Dpo",
+    "AP_Ctrl_AP04_Big02DHpi",
+    "AP_Ctrl_AP04_Big02DHpo",
+    "AP_Ctrl_AP04_Big03DVpi",
+    "AP_Ctrl_AP04_Big03DVpo",
+    "AP_Ctrl_AP04_Big04TPpi",
+    "AP_Ctrl_AP04_Big04TPpo",
+    "AP_Ctrl_AP04_Big05TIpi",
+    "AP_Ctrl_AP04_Big05TIpo",
+    "AP_Ctrl_AP04_Big06Qpi",
+    "AP_Ctrl_AP04_Big06Qpo",
+    "AP_Ctrl_AP05_Huge01Dpi",
+    "AP_Ctrl_AP05_Huge01Dpo",
+    "AP_Ctrl_AP05_Huge02DHpi",
+    "AP_Ctrl_AP05_Huge02DHpo",
+    "AP_Ctrl_AP05_Huge03DVpi",
+    "AP_Ctrl_AP05_Huge03DVpo",
+    "AP_Ctrl_AP05_Huge04TPpi",
+    "AP_Ctrl_AP05_Huge04TPpo",
+    "AP_Ctrl_AP05_Huge05TIpi",
+    "AP_Ctrl_AP05_Huge05TIpo",
+    "AP_Ctrl_AP05_Huge06Qpi",
+    "AP_Ctrl_AP05_Huge06Qpo",
+    "AP_Ctrl_AP06_Insane01Dpi",
+    "AP_Ctrl_AP06_Insane01Dpo",
+    "AP_Ctrl_PussySnatch01",
+    "AP_Ctrl_PussySnatch02",
+    "AP_Ctrl_PussySnatch03",
+    "AP_Ctrl_PussySnatch04",
+    "AP_Ctrl_PussySnatch05",
+    "AP_Ctrl_PussySnatch06",
+    "AP_Ctrl_VP01_Tiny01D",
+    "AP_Ctrl_VP01_Tiny01Dpi",
+    "AP_Ctrl_VP01_Tiny01Dpo",
+    "AP_Ctrl_VP01_Tiny02DHpi",
+    "AP_Ctrl_VP01_Tiny02DHpo",
+    "AP_Ctrl_VP01_Tiny03DVpi",
+    "AP_Ctrl_VP01_Tiny03DVpo",
+    "AP_Ctrl_VP01_Tiny04TPpi",
+    "AP_Ctrl_VP01_Tiny04TPpo",
+    "AP_Ctrl_VP01_Tiny05TIpi",
+    "AP_Ctrl_VP01_Tiny05TIpo",
+    "AP_Ctrl_VP01_Tiny06Qpi",
+    "AP_Ctrl_VP01_Tiny06Qpo",
+    "AP_Ctrl_VP02_Small01Dpi",
+    "AP_Ctrl_VP02_Small01Dpo",
+    "AP_Ctrl_VP02_Small02DHpi",
+    "AP_Ctrl_VP02_Small02DHpo",
+    "AP_Ctrl_VP02_Small03DVpi",
+    "AP_Ctrl_VP02_Small03DVpo",
+    "AP_Ctrl_VP02_Small04TPpi",
+    "AP_Ctrl_VP02_Small04TPpo",
+    "AP_Ctrl_VP02_Small05TIpi",
+    "AP_Ctrl_VP02_Small05TIpo",
+    "AP_Ctrl_VP02_Small06Qpi",
+    "AP_Ctrl_VP02_Small06Qpo",
+    "AP_Ctrl_VP03_Average01Dpi",
+    "AP_Ctrl_VP03_Average01Dpo",
+    "AP_Ctrl_VP03_Average02DHpi",
+    "AP_Ctrl_VP03_Average02DHpo",
+    "AP_Ctrl_VP03_Average03DVpi",
+    "AP_Ctrl_VP03_Average03DVpo",
+    "AP_Ctrl_VP03_Average04TPpi",
+    "AP_Ctrl_VP03_Average04TPpo",
+    "AP_Ctrl_VP03_Average05TIpi",
+    "AP_Ctrl_VP03_Average05TIpo",
+    "AP_Ctrl_VP03_Average06Qpi",
+    "AP_Ctrl_VP03_Average06Qpo",
+    "AP_Ctrl_VP04_Big01Dpi",
+    "AP_Ctrl_VP04_Big01Dpo",
+    "AP_Ctrl_VP04_Big02DHpi",
+    "AP_Ctrl_VP04_Big02DHpo",
+    "AP_Ctrl_VP04_Big03DVpi",
+    "AP_Ctrl_VP04_Big03DVpo",
+    "AP_Ctrl_VP04_Big04TPpi",
+    "AP_Ctrl_VP04_Big04TPpo",
+    "AP_Ctrl_VP04_Big05TIpi",
+    "AP_Ctrl_VP04_Big05TIpo",
+    "AP_Ctrl_VP04_Big06Qpi",
+    "AP_Ctrl_VP04_Big06Qpo",
+    "AP_Ctrl_VP05_Huge01Dpi",
+    "AP_Ctrl_VP05_Huge01Dpo",
+    "AP_Ctrl_VP05_Huge02DHpi",
+    "AP_Ctrl_VP05_Huge02DHpo",
+    "AP_Ctrl_VP05_Huge03DVpi",
+    "AP_Ctrl_VP05_Huge03DVpo",
+    "AP_Ctrl_VP05_Huge04TPpi",
+    "AP_Ctrl_VP05_Huge04TPpo",
+    "AP_Ctrl_VP05_Huge05TIpi",
+    "AP_Ctrl_VP05_Huge05TIpo",
+    "AP_Ctrl_VP05_Huge06Qpi",
+    "AP_Ctrl_VP05_Huge06Qpo",
+    "AP_Ctrl_VP06_Insane01Dpi",
+    "AP_Ctrl_VP06_Insane01Dpo",
+    "AP_Shape_AnalCanalDeep01",
+    "AP_Shape_AnalCanalDeep02",
+    "AP_Shape_AnalCanalIrregular01",
+    "AP_Shape_AnalCanalIrregular02",
+    "AP_Shape_AnalCanalShut01",
+    "AP_Shape_AnalCanalShut02",
+    "AP_Shape_AnalCanalShut03",
+    "AP_Shape_AnalCanalShut04",
+    "AP_Shape_AnalCanalSize",
+    "AP_Shape_AnusBulge_Lv4",
+    "AP_Shape_AnusShut01",
+    "AP_Shape_AnusShut02",
+    "AP_Shape_AnusShut03",
+    "AP_Shape_AnusShut04",
+    "AP_Shape_AnusWiden",
+    "AP_Shape_AnusWidenH",
+    "AP_Shape_AnusWidenV",
+    "AP_Shape_CervixBendDown",
+    "AP_Shape_CervixBendUp",
+    "AP_Shape_CervixBulge",
+    "AP_Shape_CervixGape01",
+    "AP_Shape_CervixGape02",
+    "AP_Shape_CervixShut01",
+    "AP_Shape_CervixShut02",
+    "AP_Shape_CervixShut03",
+    "AP_Shape_CervixShut04",
+    "AP_Shape_CervixShut05",
+    "AP_Shape_CervixSmoothBorder",
+    "AP_Shape_CervixStyle01_Lv4",
+    "AP_Shape_CervixStyle02_Lv4",
+    "AP_Shape_CervixStyle03_Lv4",
+    "AP_Shape_CervixStyle04_Lv4",
+    "AP_Shape_ClitorisBig",
+    "AP_Shape_ClitorisCovered01",
+    "AP_Shape_ClitorisCovered02",
+    "AP_Shape_ClitorisCovered03",
+    "AP_Shape_ClitorisCovered04",
+    "AP_Shape_ClitorisErect",
+    "AP_Shape_ClitorisExposed01",
+    "AP_Shape_ClitorisExposed02",
+    "AP_Shape_ClitorisExposed03",
+    "AP_Shape_ClitorisExposed04",
+    "AP_Shape_ClitorisGone",
+    "AP_Shape_ClitorisSmall01",
+    "AP_Shape_ClitorisSmall02",
+    "AP_Shape_ClitorisSmall03",
+    "AP_Shape_ClitorisSmall04",
+    "AP_Shape_HoodStyle01_Lv4",
+    "AP_Shape_HoodStyle02_Lv4",
+    "AP_Shape_HoodStyle03_Lv4",
+    "AP_Shape_HoodStyle04_Lv4",
+    "AP_Shape_HoodThick",
+    "AP_Shape_HoodThin",
+    "AP_Shape_HymenOpen01",
+    "AP_Shape_HymenShut01",
+    "AP_Shape_HymenShut02",
+    "AP_Shape_HymenShut03",
+    "AP_Shape_HymenShut04",
+    "AP_Shape_HymenShut05",
+    "AP_Shape_HymenShut06",
+    "AP_Shape_LabiaMajoraAlt",
+    "AP_Shape_LabiaMajoraBulge",
+    "AP_Shape_LabiaMajoraFlatten",
+    "AP_Shape_LabiaMajoraInflate",
+    "AP_Shape_LabiaMajoraThin",
+    "AP_Shape_LabiaMinoraButterfly",
+    "AP_Shape_LabiaMinoraThick",
+    "AP_Shape_LabiaMinoraThin",
+    "AP_Shape_MinoraStyle01_Lv4",
+    "AP_Shape_MinoraStyle02_Lv4",
+    "AP_Shape_MinoraStyle03_Lv4",
+    "AP_Shape_MinoraStyle04_Lv4",
+    "AP_Shape_UrethraBulge01_Lv4",
+    "AP_Shape_UrethraBulge02_Lv4",
+    "AP_Shape_UrethraGape01",
+    "AP_Shape_UrethraGape02",
+    "AP_Shape_UrethraShut01",
+    "AP_Shape_UrethraShut02",
+    "AP_Shape_UrethraShut03",
+    "AP_Shape_UrethraWidenH",
+    "AP_Shape_UrethraWidenV",
+    "AP_Shape_VC_Ripples01_Lv4",
+    "AP_Shape_VC_Ripples02_Lv4",
+    "AP_Shape_VC_Ripples03_Lv4",
+    "AP_Shape_VC_Ripples04_Lv4",
+    "AP_Shape_VC_Ripples05_Lv4",
+    "AP_Shape_VC_Ripples06_Lv4",
+    "AP_Shape_VaginaClose01",
+    "AP_Shape_VaginaClose02",
+    "AP_Shape_VaginaClose03",
+    "AP_Shape_VaginaClose04",
+    "AP_Shape_VaginaWidenH",
+    "AP_Shape_VaginaWidenV",
+    "AP_Shape_VaginalCanalIrregular01",
+    "AP_Shape_VaginalCanalIrregular02",
+    "AP_Shape_VaginalCanalIrregular03",
+    "AP_Shape_VaginalCanalIrregular04",
+    "AP_Shape_VaginalCanalIrregular05",
+    "AP_Shape_VaginalCanalSize",
+    "AP_Shape_VestibuleStyle01_Lv4",
+    "AP_Shape_VestibuleStyle02_Lv4",
+    "AP_Shape_VestibuleStyle03_Lv4",
+    "AP_Shape_VestibuleStyle04_Lv4"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Kiriko",
+     "vertex_group": ""
+    },
+    {
+     "name": "Subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Torso-5",
+     "images": [
+      {
+       "name": "Kiriko_Body_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Body_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Face-3",
+     "images": [
+      {
+       "name": "Kiriko_Face_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Face_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Lips-3",
+     "images": [
+      {
+       "name": "Kiriko_Face_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Face_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_D.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Face_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Teeth-3",
+     "images": [
+      {
+       "name": "Kiriko_Mouth_D",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Mouth_D.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Ears-3",
+     "images": [
+      {
+       "name": "Kiriko_Face_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Face_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_D.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Face_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Legs-3",
+     "images": [
+      {
+       "name": "Kiriko_Legs_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Legs_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Legs_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Legs_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "EyeSocket-3",
+     "images": [
+      {
+       "name": "Kiriko_Face_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Face_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_D.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Face_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Face_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Mouth-3",
+     "images": [
+      {
+       "name": "Kiriko_Mouth_D",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Mouth_D.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Arms-4",
+     "images": [
+      {
+       "name": "Kiriko_Arms_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Arms_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Arms_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Arms_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Pupils-3",
+     "images": [
+      {
+       "name": "Kiriko_Eyes_N",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyes_N.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Eyes_B",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyes_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Eyes_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyes_D.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "EyeMoisture-4",
+     "images": [
+      {
+       "name": "Kiriko_Eyes_B",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyes_B.png",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Fingernails-3",
+     "images": [
+      {
+       "name": "Kiriko_Arms_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Arms_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Arms_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Arms_D.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Arms_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Arms_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Cornea-3",
+     "images": []
+    },
+    {
+     "name": "Irises-3",
+     "images": [
+      {
+       "name": "Kiriko_Eyes_N",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyes_N.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Eyes_B",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyes_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Eyes_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyes_D.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Sclera-3",
+     "images": [
+      {
+       "name": "Kiriko_Eyes_B",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyes_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Eyes_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Eyes_D.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Toenails-3",
+     "images": [
+      {
+       "name": "Kiriko_Legs_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Legs_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Legs_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Legs_D.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Legs_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Legs_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Torso-6",
+     "images": [
+      {
+       "name": "Kiriko_Body_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Body_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Gen-1",
+     "images": [
+      {
+       "name": "Kiriko_Body_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Body_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "AP_Anus-1",
+     "images": [
+      {
+       "name": "Kiriko_Body_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Body_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Torso-8",
+     "images": [
+      {
+       "name": "Kiriko_Body_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Body_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Body_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    },
+    {
+     "name": "Arms-6",
+     "images": [
+      {
+       "name": "Kiriko_Arms_B",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Arms_B.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Arms_S",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Arms_S.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "lIndex3",
+     "max_weight": 1.0
+    },
+    {
+     "name": "lMid3",
+     "max_weight": 1.0
+    },
+    {
+     "name": "lRing3",
+     "max_weight": 1.0
+    },
+    {
+     "name": "lPinky3",
+     "max_weight": 1.0
+    },
+    {
+     "name": "rIndex3",
+     "max_weight": 1.0
+    },
+    {
+     "name": "rMid3",
+     "max_weight": 1.0
+    },
+    {
+     "name": "rRing3",
+     "max_weight": 1.0
+    },
+    {
+     "name": "rPinky3",
+     "max_weight": 1.0
+    }
+   ],
+   "vertex_groups_total": 175
+  },
+  {
+   "name": "Mask",
+   "data_name": "Mask-3",
+   "verts": 1017,
+   "polygons": 1646,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [
+    {
+     "name": "Helmet-1",
+     "images": [
+      {
+       "name": "Kiriko_Base_N",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Base_N.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Base_D",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Base_D.png",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Kiriko_Base_M",
+       "size": [
+        4096,
+        4096
+       ],
+       "packed": false,
+       "filepath": "//textures/Kiriko_Base_M.png",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "PS Panty Mesh",
+   "data_name": "PS Panty_596",
+   "verts": 596,
+   "polygons": 605,
+   "shape_keys_total": 268,
+   "shape_keys": [
+    "Basis",
+    "pJCMFlexGluteClench_L",
+    "pJCMFlexGluteClench_R",
+    "pJCMAbdomen2Fwd_40",
+    "pJCMAbdomen2Side_24_L",
+    "pJCMAbdomen2Side_24_R",
+    "pJCMAbdomenFwd_35",
+    "pJCMChestSide_24_L",
+    "pJCMChestSide_24_R",
+    "pJCMPelvisFwd_25",
+    "pJCMThighBack_35_L",
+    "pJCMThighBack_35_R",
+    "pJCMThighFwd_115_L",
+    "pJCMThighFwd_115_R",
+    "pJCMThighFwd_57_L",
+    "pJCMThighFwd_57_R",
+    "pJCMThighSide_85_L",
+    "pJCMThighSide_85_R",
+    "APR_AnusSpread01_Left",
+    "APR_AnusSpread01_Right",
+    "APR_AnusSpread02_Left",
+    "APR_AnusSpread02_Right",
+    "APR_AnusSpread03_Left",
+    "APR_AnusSpread03_Right",
+    "APR_AnusSpread04_Left",
+    "APR_AnusSpread04_Right",
+    "APR_AnusSpread05",
+    "APR_AP_Average_Default",
+    "APR_AP_Average_DH",
+    "APR_AP_Average_DV",
+    "APR_AP_Average_Q",
+    "APR_AP_Average_TI",
+    "APR_AP_Average_TP",
+    "APR_AP_Big_DE",
+    "APR_AP_Big_DH",
+    "APR_AP_Big_DV",
+    "APR_AP_Big_Q",
+    "APR_AP_Big_TI",
+    "APR_AP_Big_TP",
+    "APR_AP_Huge_DE",
+    "APR_AP_Huge_DH",
+    "APR_AP_Huge_DV",
+    "APR_AP_Huge_Q",
+    "APR_AP_Huge_TI",
+    "APR_AP_Huge_TP",
+    "APR_AP_Insane_DE",
+    "APR_AP_Small_Default",
+    "APR_AP_Small_DH",
+    "APR_AP_Small_DV",
+    "APR_AP_Small_Q",
+    "APR_AP_Small_TI",
+    "APR_AP_Small_TP",
+    "APR_AP_Tiny_DH",
+    "APR_AP_Tiny_DV",
+    "APR_AP_Tiny_Q",
+    "APR_AP_Tiny_TI",
+    "APR_AP_Tiny_TP",
+    "APR_ButtSpread01_Left",
+    "APR_ButtSpread01_Right",
+    "APR_P_Average_Default",
+    "APR_P_Small_Default",
+    "APR_PussySpread01_Left",
+    "APR_PussySpread01_Right",
+    "APR_PussySpread02_Left",
+    "APR_PussySpread02_Right",
+    "APR_PussySpread03_Left",
+    "APR_PussySpread03_Right",
+    "APR_PussySpread04_Left",
+    "APR_PussySpread04_Right",
+    "APR_PussySpread05_Left",
+    "APR_PussySpread05_Right",
+    "APR_PussySpread06",
+    "APR_VP_Average_DH",
+    "APR_VP_Average_DV",
+    "APR_VP_Average_Q",
+    "APR_VP_Average_TI",
+    "APR_VP_Average_TP",
+    "APR_VP_Big_Default",
+    "APR_VP_Big_DH",
+    "APR_VP_Big_DV",
+    "APR_VP_Big_Q",
+    "APR_VP_Big_TI",
+    "APR_VP_Big_TP",
+    "APR_VP_Huge_Default",
+    "APR_VP_Huge_DH",
+    "APR_VP_Huge_DV",
+    "APR_VP_Huge_Q",
+    "APR_VP_Huge_TI",
+    "APR_VP_Huge_TP",
+    "APR_VP_Insane_Default",
+    "APR_VP_Small_DV",
+    "APR_VP_Small_Q",
+    "APR_VP_Small_TI",
+    "APR_VP_Small_TP",
+    "APR_VP_Tiny_DH",
+    "APR_VP_Tiny_DV",
+    "APR_VP_Tiny_Q",
+    "APR_VP_Tiny_TI",
+    "APR_VP_Tiny_TP",
+    "Onlyasss 1-0xa6982ef",
+    "SDM_PregnantShape01",
+    "Anus Gape",
+    "ZExpansion Vag Gape Assist",
+    "ZExpansion Gape Width",
+    "AP_Ctrl_AC_Style01_Lv4",
+    "AP_Ctrl_AC_Style02_Lv4",
+    "AP_Ctrl_AP01_Tiny01D",
+    "AP_Ctrl_AP01_Tiny01Dpi",
+    "AP_Ctrl_AP01_Tiny01Dpo",
+    "AP_Ctrl_AP01_Tiny02DHpi",
+    "AP_Ctrl_AP01_Tiny02DHpo",
+    "AP_Ctrl_AP01_Tiny03DVpi",
+    "AP_Ctrl_AP01_Tiny03DVpo",
+    "AP_Ctrl_AP01_Tiny04TPpi",
+    "AP_Ctrl_AP01_Tiny04TPpo",
+    "AP_Ctrl_AP01_Tiny05TIpi",
+    "AP_Ctrl_AP01_Tiny05TIpo",
+    "AP_Ctrl_AP01_Tiny06Qpi",
+    "AP_Ctrl_AP01_Tiny06Qpo",
+    "AP_Ctrl_AP02_Small01Dpi",
+    "AP_Ctrl_AP02_Small01Dpo",
+    "AP_Ctrl_AP02_Small02DHpi",
+    "AP_Ctrl_AP02_Small02DHpo",
+    "AP_Ctrl_AP02_Small03DVpi",
+    "AP_Ctrl_AP02_Small03DVpo",
+    "AP_Ctrl_AP02_Small04TPpi",
+    "AP_Ctrl_AP02_Small04TPpo",
+    "AP_Ctrl_AP02_Small05TIpi",
+    "AP_Ctrl_AP02_Small05TIpo",
+    "AP_Ctrl_AP02_Small06Qpi",
+    "AP_Ctrl_AP02_Small06Qpo",
+    "AP_Ctrl_AP03_Average01Dpi",
+    "AP_Ctrl_AP03_Average01Dpo",
+    "AP_Ctrl_AP03_Average02DHpi",
+    "AP_Ctrl_AP03_Average02DHpo",
+    "AP_Ctrl_AP03_Average03DVpi",
+    "AP_Ctrl_AP03_Average03DVpo",
+    "AP_Ctrl_AP03_Average04TPpi",
+    "AP_Ctrl_AP03_Average04TPpo",
+    "AP_Ctrl_AP03_Average05TIpi",
+    "AP_Ctrl_AP03_Average05TIpo",
+    "AP_Ctrl_AP03_Average06Qpi",
+    "AP_Ctrl_AP03_Average06Qpo",
+    "AP_Ctrl_AP04_Big01Dpi",
+    "AP_Ctrl_AP04_Big01Dpo",
+    "AP_Ctrl_AP04_Big02DHpi",
+    "AP_Ctrl_AP04_Big02DHpo",
+    "AP_Ctrl_AP04_Big03DVpi",
+    "AP_Ctrl_AP04_Big03DVpo",
+    "AP_Ctrl_AP04_Big04TPpi",
+    "AP_Ctrl_AP04_Big04TPpo",
+    "AP_Ctrl_AP04_Big05TIpi",
+    "AP_Ctrl_AP04_Big05TIpo",
+    "AP_Ctrl_AP04_Big06Qpi",
+    "AP_Ctrl_AP04_Big06Qpo",
+    "AP_Ctrl_AP05_Huge01Dpi",
+    "AP_Ctrl_AP05_Huge01Dpo",
+    "AP_Ctrl_AP05_Huge02DHpi",
+    "AP_Ctrl_AP05_Huge02DHpo",
+    "AP_Ctrl_AP05_Huge03DVpi",
+    "AP_Ctrl_AP05_Huge03DVpo",
+    "AP_Ctrl_AP05_Huge04TPpi",
+    "AP_Ctrl_AP05_Huge04TPpo",
+    "AP_Ctrl_AP05_Huge05TIpi",
+    "AP_Ctrl_AP05_Huge05TIpo",
+    "AP_Ctrl_AP05_Huge06Qpi",
+    "AP_Ctrl_AP05_Huge06Qpo",
+    "AP_Ctrl_AP06_Insane01Dpi",
+    "AP_Ctrl_AP06_Insane01Dpo",
+    "AP_Ctrl_PussySnatch01",
+    "AP_Ctrl_PussySnatch02",
+    "AP_Ctrl_PussySnatch03",
+    "AP_Ctrl_PussySnatch04",
+    "AP_Ctrl_PussySnatch05",
+    "AP_Ctrl_PussySnatch06",
+    "AP_Ctrl_VP01_Tiny01D",
+    "AP_Ctrl_VP01_Tiny01Dpi",
+    "AP_Ctrl_VP01_Tiny01Dpo",
+    "AP_Ctrl_VP01_Tiny02DHpi",
+    "AP_Ctrl_VP01_Tiny02DHpo",
+    "AP_Ctrl_VP01_Tiny03DVpi",
+    "AP_Ctrl_VP01_Tiny03DVpo",
+    "AP_Ctrl_VP01_Tiny04TPpi",
+    "AP_Ctrl_VP01_Tiny04TPpo",
+    "AP_Ctrl_VP01_Tiny05TIpi",
+    "AP_Ctrl_VP01_Tiny05TIpo",
+    "AP_Ctrl_VP01_Tiny06Qpi",
+    "AP_Ctrl_VP01_Tiny06Qpo",
+    "AP_Ctrl_VP02_Small01Dpi",
+    "AP_Ctrl_VP02_Small01Dpo",
+    "AP_Ctrl_VP02_Small02DHpi",
+    "AP_Ctrl_VP02_Small02DHpo",
+    "AP_Ctrl_VP02_Small03DVpi",
+    "AP_Ctrl_VP02_Small03DVpo",
+    "AP_Ctrl_VP02_Small04TPpi",
+    "AP_Ctrl_VP02_Small04TPpo",
+    "AP_Ctrl_VP02_Small05TIpi",
+    "AP_Ctrl_VP02_Small05TIpo",
+    "AP_Ctrl_VP02_Small06Qpi",
+    "AP_Ctrl_VP02_Small06Qpo",
+    "AP_Ctrl_VP03_Average01Dpi",
+    "AP_Ctrl_VP03_Average01Dpo",
+    "AP_Ctrl_VP03_Average02DHpi",
+    "AP_Ctrl_VP03_Average02DHpo",
+    "AP_Ctrl_VP03_Average03DVpi",
+    "AP_Ctrl_VP03_Average03DVpo",
+    "AP_Ctrl_VP03_Average04TPpi",
+    "AP_Ctrl_VP03_Average04TPpo",
+    "AP_Ctrl_VP03_Average05TIpi",
+    "AP_Ctrl_VP03_Average05TIpo",
+    "AP_Ctrl_VP03_Average06Qpi",
+    "AP_Ctrl_VP03_Average06Qpo",
+    "AP_Ctrl_VP04_Big01Dpi",
+    "AP_Ctrl_VP04_Big01Dpo",
+    "AP_Ctrl_VP04_Big02DHpi",
+    "AP_Ctrl_VP04_Big02DHpo",
+    "AP_Ctrl_VP04_Big03DVpi",
+    "AP_Ctrl_VP04_Big03DVpo",
+    "AP_Ctrl_VP04_Big04TPpi",
+    "AP_Ctrl_VP04_Big04TPpo",
+    "AP_Ctrl_VP04_Big05TIpi",
+    "AP_Ctrl_VP04_Big05TIpo",
+    "AP_Ctrl_VP04_Big06Qpi",
+    "AP_Ctrl_VP04_Big06Qpo",
+    "AP_Ctrl_VP05_Huge01Dpi",
+    "AP_Ctrl_VP05_Huge01Dpo",
+    "AP_Ctrl_VP05_Huge02DHpi",
+    "AP_Ctrl_VP05_Huge02DHpo",
+    "AP_Ctrl_VP05_Huge03DVpi",
+    "AP_Ctrl_VP05_Huge03DVpo",
+    "AP_Ctrl_VP05_Huge04TPpi",
+    "AP_Ctrl_VP05_Huge04TPpo",
+    "AP_Ctrl_VP05_Huge05TIpi",
+    "AP_Ctrl_VP05_Huge05TIpo",
+    "AP_Ctrl_VP05_Huge06Qpi",
+    "AP_Ctrl_VP05_Huge06Qpo",
+    "AP_Ctrl_VP06_Insane01Dpi",
+    "AP_Ctrl_VP06_Insane01Dpo",
+    "AP_Shape_AnusShut01",
+    "AP_Shape_AnusShut02",
+    "AP_Shape_AnusShut03",
+    "AP_Shape_AnusShut04",
+    "AP_Shape_AnusWiden",
+    "AP_Shape_AnusWidenH",
+    "AP_Shape_AnusWidenV",
+    "AP_Shape_ClitorisBig",
+    "AP_Shape_ClitorisCovered02",
+    "AP_Shape_ClitorisCovered03",
+    "AP_Shape_ClitorisErect",
+    "AP_Shape_ClitorisExposed04",
+    "AP_Shape_ClitorisSmall02",
+    "AP_Shape_ClitorisSmall03",
+    "AP_Shape_HoodStyle01_Lv4",
+    "AP_Shape_HoodStyle02_Lv4",
+    "AP_Shape_HoodStyle03_Lv4",
+    "AP_Shape_HoodStyle04_Lv4",
+    "AP_Shape_LabiaMajoraAlt",
+    "AP_Shape_LabiaMajoraBulge",
+    "AP_Shape_LabiaMajoraFlatten",
+    "AP_Shape_LabiaMajoraInflate",
+    "AP_Shape_LabiaMajoraThin",
+    "AP_Shape_LabiaMinoraButterfly",
+    "AP_Shape_LabiaMinoraThick",
+    "AP_Shape_LabiaMinoraThin",
+    "AP_Shape_MinoraStyle01_Lv4",
+    "AP_Shape_MinoraStyle02_Lv4",
+    "AP_Shape_MinoraStyle03_Lv4",
+    "AP_Shape_MinoraStyle04_Lv4"
+   ],
+   "modifiers": [
+    {
+     "name": "Armature SkinBinding",
+     "type": "ARMATURE",
+     "object": "Kiriko",
+     "vertex_group": ""
+    }
+   ],
+   "materials": [
+    {
+     "name": "Panty-1",
+     "images": [
+      {
+       "name": "Panty_BlackedBlack",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Panty_BlackedBlack.jpg",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Panty_Roughness",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Panty_Roughness.jpg",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Panty_Metallic",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Panty_Metallic.jpg",
+       "has_data": false,
+       "on_disk": true
+      },
+      {
+       "name": "Panty_Displacement_Blacked",
+       "size": [
+        2048,
+        2048
+       ],
+       "packed": false,
+       "filepath": "//textures/Panty_Displacement_Blacked.jpg",
+       "has_data": false,
+       "on_disk": true
+      }
+     ]
+    }
+   ],
+   "hide_render": false,
+   "vertex_groups_top": [
+    {
+     "name": "pelvis",
+     "max_weight": 1.0
+    },
+    {
+     "name": "abdomenLower",
+     "max_weight": 0.799
+    },
+    {
+     "name": "lThighBend",
+     "max_weight": 0.43
+    },
+    {
+     "name": "rThighBend",
+     "max_weight": 0.428
+    },
+    {
+     "name": "lThighTwist",
+     "max_weight": 0.208
+    },
+    {
+     "name": "rThighTwist",
+     "max_weight": 0.202
+    },
+    {
+     "name": "abdomenUpper",
+     "max_weight": 0.0
+    }
+   ],
+   "vertex_groups_total": 7
+  },
+  {
+   "name": "WGT-rig_chest",
+   "data_name": "WGT-rig_chest",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01.L",
+   "data_name": "WGT-rig_f_index.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01.L.001",
+   "data_name": "WGT-rig_f_index.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01.R",
+   "data_name": "WGT-rig_f_index.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01.R.001",
+   "data_name": "WGT-rig_f_index.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01_ik.L",
+   "data_name": "WGT-rig_f_index.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01_ik.R",
+   "data_name": "WGT-rig_f_index.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01_master.L",
+   "data_name": "WGT-rig_f_index.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.01_master.R",
+   "data_name": "WGT-rig_f_index.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.02.L",
+   "data_name": "WGT-rig_f_index.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.02.R",
+   "data_name": "WGT-rig_f_index.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.03.L",
+   "data_name": "WGT-rig_f_index.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_index.03.R",
+   "data_name": "WGT-rig_f_index.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01.L",
+   "data_name": "WGT-rig_f_middle.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01.L.001",
+   "data_name": "WGT-rig_f_middle.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01.R",
+   "data_name": "WGT-rig_f_middle.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01.R.001",
+   "data_name": "WGT-rig_f_middle.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01_ik.L",
+   "data_name": "WGT-rig_f_middle.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01_ik.R",
+   "data_name": "WGT-rig_f_middle.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01_master.L",
+   "data_name": "WGT-rig_f_middle.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.01_master.R",
+   "data_name": "WGT-rig_f_middle.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.02.L",
+   "data_name": "WGT-rig_f_middle.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.02.R",
+   "data_name": "WGT-rig_f_middle.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.03.L",
+   "data_name": "WGT-rig_f_middle.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_middle.03.R",
+   "data_name": "WGT-rig_f_middle.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.L",
+   "data_name": "WGT-rig_f_pinky.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.L.001",
+   "data_name": "WGT-rig_f_pinky.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.R",
+   "data_name": "WGT-rig_f_pinky.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.R.001",
+   "data_name": "WGT-rig_f_pinky.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_ik.L",
+   "data_name": "WGT-rig_f_pinky.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_ik.R",
+   "data_name": "WGT-rig_f_pinky.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_master.L",
+   "data_name": "WGT-rig_f_pinky.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_master.R",
+   "data_name": "WGT-rig_f_pinky.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.02.L",
+   "data_name": "WGT-rig_f_pinky.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.02.R",
+   "data_name": "WGT-rig_f_pinky.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.03.L",
+   "data_name": "WGT-rig_f_pinky.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_pinky.03.R",
+   "data_name": "WGT-rig_f_pinky.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01.L",
+   "data_name": "WGT-rig_f_ring.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01.L.001",
+   "data_name": "WGT-rig_f_ring.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01.R",
+   "data_name": "WGT-rig_f_ring.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01.R.001",
+   "data_name": "WGT-rig_f_ring.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01_ik.L",
+   "data_name": "WGT-rig_f_ring.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01_ik.R",
+   "data_name": "WGT-rig_f_ring.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01_master.L",
+   "data_name": "WGT-rig_f_ring.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.01_master.R",
+   "data_name": "WGT-rig_f_ring.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.02.L",
+   "data_name": "WGT-rig_f_ring.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.02.R",
+   "data_name": "WGT-rig_f_ring.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.03.L",
+   "data_name": "WGT-rig_f_ring.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_f_ring.03.R",
+   "data_name": "WGT-rig_f_ring.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_fk.L",
+   "data_name": "WGT-rig_foot_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_fk.R",
+   "data_name": "WGT-rig_foot_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_heel_ik.L",
+   "data_name": "WGT-rig_foot_heel_ik",
+   "verts": 52,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_heel_ik.R",
+   "data_name": "WGT-rig_foot_heel_ik",
+   "verts": 52,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_ik.L",
+   "data_name": "WGT-rig_foot_ik",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_ik.R",
+   "data_name": "WGT-rig_foot_ik",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_spin_ik.L",
+   "data_name": "WGT-rig_foot_spin_ik",
+   "verts": 52,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_spin_ik.R",
+   "data_name": "WGT-rig_foot_spin_ik",
+   "verts": 52,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_tweak.L",
+   "data_name": "WGT-rig_foot_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_foot_tweak.R",
+   "data_name": "WGT-rig_foot_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_fk.L",
+   "data_name": "WGT-rig_forearm_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_fk.R",
+   "data_name": "WGT-rig_forearm_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.L",
+   "data_name": "WGT-rig_forearm_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.L.001",
+   "data_name": "WGT-rig_forearm_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.R",
+   "data_name": "WGT-rig_forearm_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.R.001",
+   "data_name": "WGT-rig_forearm_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_fk.L",
+   "data_name": "WGT-rig_hand_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_fk.R",
+   "data_name": "WGT-rig_hand_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_ik.L",
+   "data_name": "WGT-rig_hand_ik",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_ik.R",
+   "data_name": "WGT-rig_hand_ik",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_tweak.L",
+   "data_name": "WGT-rig_hand_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hand_tweak.R",
+   "data_name": "WGT-rig_hand_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_head",
+   "data_name": "WGT-rig_head",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_hips",
+   "data_name": "WGT-rig_hips",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_neck",
+   "data_name": "WGT-rig_neck",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_palm.L",
+   "data_name": "WGT-rig_palm",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_palm.R",
+   "data_name": "WGT-rig_palm",
+   "verts": 16,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [
+    {
+     "name": "subsurf",
+     "type": "SUBSURF",
+     "object": null,
+     "vertex_group": ""
+    }
+   ],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_root",
+   "data_name": "WGT-rig_root",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_fk.L",
+   "data_name": "WGT-rig_shin_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_fk.R",
+   "data_name": "WGT-rig_shin_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_tweak.L",
+   "data_name": "WGT-rig_shin_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_tweak.L.001",
+   "data_name": "WGT-rig_shin_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_tweak.R",
+   "data_name": "WGT-rig_shin_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shin_tweak.R.001",
+   "data_name": "WGT-rig_shin_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shoulder.L",
+   "data_name": "WGT-rig_shoulder",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_shoulder.R",
+   "data_name": "WGT-rig_shoulder",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk",
+   "data_name": "WGT-rig_spine_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk.001",
+   "data_name": "WGT-rig_spine_fk.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk.002",
+   "data_name": "WGT-rig_spine_fk.002",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk.003",
+   "data_name": "WGT-rig_spine_fk.003",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_spine_fk.004",
+   "data_name": "WGT-rig_spine_fk.004",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_fk.L",
+   "data_name": "WGT-rig_thigh_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_fk.R",
+   "data_name": "WGT-rig_thigh_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_ik.L",
+   "data_name": "WGT-rig_thigh_ik",
+   "verts": 14,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_ik.R",
+   "data_name": "WGT-rig_thigh_ik",
+   "verts": 14,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_ik_target.L",
+   "data_name": "WGT-rig_thigh_ik_target",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_ik_target.R",
+   "data_name": "WGT-rig_thigh_ik_target",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_parent.L",
+   "data_name": "WGT-rig_thigh_parent",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_parent.R",
+   "data_name": "WGT-rig_thigh_parent",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.L",
+   "data_name": "WGT-rig_thigh_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.L.001",
+   "data_name": "WGT-rig_thigh_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.R",
+   "data_name": "WGT-rig_thigh_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.R.001",
+   "data_name": "WGT-rig_thigh_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01.L",
+   "data_name": "WGT-rig_thumb.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01.L.001",
+   "data_name": "WGT-rig_thumb.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01.R",
+   "data_name": "WGT-rig_thumb.01",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01.R.001",
+   "data_name": "WGT-rig_thumb.01.001",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01_ik.L",
+   "data_name": "WGT-rig_thumb.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01_ik.R",
+   "data_name": "WGT-rig_thumb.01_ik",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01_master.L",
+   "data_name": "WGT-rig_thumb.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.01_master.R",
+   "data_name": "WGT-rig_thumb.01_master",
+   "verts": 6,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.02.L",
+   "data_name": "WGT-rig_thumb.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.02.R",
+   "data_name": "WGT-rig_thumb.02",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.03.L",
+   "data_name": "WGT-rig_thumb.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_thumb.03.R",
+   "data_name": "WGT-rig_thumb.03",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_toe_fk.L",
+   "data_name": "WGT-rig_toe_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_toe_fk.R",
+   "data_name": "WGT-rig_toe_fk",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_toe_ik.L",
+   "data_name": "WGT-rig_toe_ik",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_toe_ik.R",
+   "data_name": "WGT-rig_toe_ik",
+   "verts": 32,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_torso",
+   "data_name": "WGT-rig_torso",
+   "verts": 8,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine",
+   "data_name": "WGT-rig_tweak_spine",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.001",
+   "data_name": "WGT-rig_tweak_spine.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.002",
+   "data_name": "WGT-rig_tweak_spine.002",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.003",
+   "data_name": "WGT-rig_tweak_spine.003",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.004",
+   "data_name": "WGT-rig_tweak_spine.004",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.005",
+   "data_name": "WGT-rig_tweak_spine.005",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_tweak_spine.006",
+   "data_name": "WGT-rig_tweak_spine.006",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_fk.L",
+   "data_name": "WGT-rig_upper_arm_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_fk.R",
+   "data_name": "WGT-rig_upper_arm_fk",
+   "verts": 34,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik.L",
+   "data_name": "WGT-rig_upper_arm_ik",
+   "verts": 14,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik.R",
+   "data_name": "WGT-rig_upper_arm_ik",
+   "verts": 14,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik_target.L",
+   "data_name": "WGT-rig_upper_arm_ik_target",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik_target.R",
+   "data_name": "WGT-rig_upper_arm_ik_target",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_parent.L",
+   "data_name": "WGT-rig_upper_arm_parent",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_parent.R",
+   "data_name": "WGT-rig_upper_arm_parent",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.L",
+   "data_name": "WGT-rig_upper_arm_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.L.001",
+   "data_name": "WGT-rig_upper_arm_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.R",
+   "data_name": "WGT-rig_upper_arm_tweak",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.R.001",
+   "data_name": "WGT-rig_upper_arm_tweak.001",
+   "verts": 48,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_VIS_thigh_ik_pole.L",
+   "data_name": "WGT-rig_VIS_thigh_ik_pole",
+   "verts": 2,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_VIS_thigh_ik_pole.R",
+   "data_name": "WGT-rig_VIS_thigh_ik_pole",
+   "verts": 2,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_VIS_upper_arm_ik_pole.L",
+   "data_name": "WGT-rig_VIS_upper_arm_ik_pole",
+   "verts": 2,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  },
+  {
+   "name": "WGT-rig_VIS_upper_arm_ik_pole.R",
+   "data_name": "WGT-rig_VIS_upper_arm_ik_pole",
+   "verts": 2,
+   "polygons": 0,
+   "shape_keys_total": 0,
+   "shape_keys": [],
+   "modifiers": [],
+   "materials": [],
+   "hide_render": false,
+   "vertex_groups_top": [],
+   "vertex_groups_total": 0
+  }
+ ],
+ "images_total": 74,
+ "images": [
+  {
+   "name": "AP_HighMaps_Anus_Opacity01",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/AP_HighMaps_Anus_Opacity01.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "AP_HighMaps_Pussy_Bump02",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/AP_HighMaps_Pussy_Bump02.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "AP_HighMaps_Pussy_C2SSS",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/AP_HighMaps_Pussy_C2SSS.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "AP_HighMaps_Pussy_C2TX",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/AP_HighMaps_Pussy_C2TX.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "AP_HighMaps_Pussy_NM",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/AP_HighMaps_Pussy_NM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "AP_HighMaps_Pussy_Opacity01",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/AP_HighMaps_Pussy_Opacity01.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Arm_L_-_Fist",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Arm L - Fist.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Arm_R_-_Forearm_Floral_A",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Arm R - Forearm Floral A.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Arm_R_-_Should_Floral_A",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Arm R - Should Floral A.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Ass_-_White_Black",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Ass - White Black.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Ass_L-_QoS",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Ass L- QoS.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Blank",
+   "size": [
+    10,
+    10
+   ],
+   "packed": false,
+   "filepath": "//textures/Blank.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "C2",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/C2.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Chest_-_Blacked",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Chest - Blacked.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "DTHDR-RuinsB-500",
+   "size": [
+    0,
+    0
+   ],
+   "packed": false,
+   "filepath": "//textures/DTHDR-RuinsB-500.hdr",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Arms_B",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Arms_B.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Arms_D",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Arms_D.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Arms_S",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Arms_S.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Base_D",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Base_D.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Base_M",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Base_M.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Base_N",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Base_N.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Body_B",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Body_B.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Body_D",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Body_D.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Body_S",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Body_S.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Eyelashes",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Eyelashes.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Eyes_B",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Eyes_B.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Eyes_D",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Eyes_D.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Eyes_N",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Eyes_N.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Face_B",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Face_B.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Face_D",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Face_D.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Face_S",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Face_S.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Hair_D",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Hair_D.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Legs_B",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Legs_B.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Legs_D",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Legs_D.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Legs_S",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Legs_S.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Marks_A",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Marks_A.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Kiriko_Mouth_D",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/Kiriko_Mouth_D.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "KirikoHair_Normal",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/KirikoHair_Normal.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "KirikoHair_O",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/KirikoHair_O.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "KirikoHair_OP",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/KirikoHair_OP.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Left_Arm_-_Band",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Left Arm - Band.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Left_Breast_-_Spades",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Left Breast - Spades.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Left_Leg_-_Band",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Left Leg - Band.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Areolas02_TM",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Areolas02_TM.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Areolas03_DM",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Areolas03_DM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Areolas03_NM",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Areolas03_NM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Areolas04bBumpy_CM",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Areolas04bBumpy_CM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Areolas04Bumpy_TrM",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Areolas04Bumpy_TrM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Areolas_BM",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Areolas_BM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Jewel6_Base_Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Jewel6_Base_Color.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Jewel6_Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Jewel6_Roughness.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Piercing1__Base_Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Piercing1__Base_Color.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Piercing1_Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Piercing1_Roughness.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Piercing2_Metal_1_Base_Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Piercing2_Metal_1_Base_Color.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MK_Piercing2_Metal_1_Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "packed": false,
+   "filepath": "//textures/MK_Piercing2_Metal_1_Roughness.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "MTT_IO_QOS_FR001",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/MTT_IO QOS FR001.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Neck_-_Breeder",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Neck - Breeder.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Panty_BlackedBlack",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/Panty_BlackedBlack.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Panty_Displacement_Blacked",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/Panty_Displacement_Blacked.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Panty_Metallic",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/Panty_Metallic.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Panty_Roughness",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": false,
+   "filepath": "//textures/Panty_Roughness.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Pubic_-_Arrows",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Pubic - Arrows.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "R_Thigh_-_Tribal_-_Full",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/R Thigh - Tribal - Full.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Render Result",
+   "size": [
+    0,
+    0
+   ],
+   "packed": false,
+   "filepath": "",
+   "has_data": false,
+   "on_disk": false
+  },
+  {
+   "name": "Side_-_Tattoo",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Side - Tattoo.png",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Swt_001_Face_BM",
+   "size": [
+    4000,
+    4000
+   ],
+   "packed": false,
+   "filepath": "//textures/Swt 001 Face BM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Swt_001_Face_OP",
+   "size": [
+    4000,
+    4000
+   ],
+   "packed": false,
+   "filepath": "//textures/Swt 001 Face OP.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Swt_005_TorsoBT_BM",
+   "size": [
+    6000,
+    6000
+   ],
+   "packed": false,
+   "filepath": "//textures/Swt 005 TorsoBT BM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Swt_005_TorsoBT_OP",
+   "size": [
+    6000,
+    6000
+   ],
+   "packed": false,
+   "filepath": "//textures/Swt 005 TorsoBT OP.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Swt_006_Arms_BM",
+   "size": [
+    4000,
+    4000
+   ],
+   "packed": false,
+   "filepath": "//textures/Swt 006 Arms BM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Swt_006_Arms_OP",
+   "size": [
+    4000,
+    4000
+   ],
+   "packed": false,
+   "filepath": "//textures/Swt 006 Arms OP.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Swt_007_Legs_BM",
+   "size": [
+    4000,
+    4000
+   ],
+   "packed": false,
+   "filepath": "//textures/Swt 007 Legs BM.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Swt_007_Legs_OP",
+   "size": [
+    4000,
+    4000
+   ],
+   "packed": false,
+   "filepath": "//textures/Swt 007 Legs OP.jpg",
+   "has_data": false,
+   "on_disk": true
+  },
+  {
+   "name": "Torso_-Tribal_Between_Breasts",
+   "size": [
+    4096,
+    4096
+   ],
+   "packed": false,
+   "filepath": "//textures/Torso -Tribal Between Breasts.png",
+   "has_data": false,
+   "on_disk": true
+  }
+ ],
+ "materials_total": 32
+}

@@ -1,0 +1,367 @@
+{
+  "frames_total": 15256,
+  "pose_detected": 15032,
+  "pose_rate": 0.9853,
+  "seg_detected": 15180,
+  "face_mesh_detected": 840,
+  "face_blendshapes_detected": 840,
+  "eyes_lips_detected": 840,
+  "hands_frames_ge1": 9453,
+  "hands_n1": 4842,
+  "hands_n2": 4611,
+  "hands_left_label": 6718,
+  "hands_right_label": 5834,
+  "body_params_median_pose_detected": {
+    "shoulder_width_pose_norm": {
+      "median": 0.1981,
+      "n": 15032
+    },
+    "hip_width_pose_norm": {
+      "median": 0.1269,
+      "n": 15032
+    },
+    "shoulder_width_mask_px": {
+      "median": 228.0,
+      "n": 15026
+    },
+    "shoulder_width_mask_norm": {
+      "median": 0.3167,
+      "n": 15026
+    },
+    "shoulder_circ_est_px": {
+      "median": 716.3,
+      "n": 15026
+    },
+    "hip_width_mask_px": {
+      "median": 234.0,
+      "n": 15026
+    },
+    "hip_width_mask_norm": {
+      "median": 0.325,
+      "n": 15026
+    },
+    "hip_circ_est_px": {
+      "median": 735.1,
+      "n": 15026
+    },
+    "chest_width_mask_px": {
+      "median": 264.0,
+      "n": 15026
+    },
+    "chest_width_mask_norm": {
+      "median": 0.3667,
+      "n": 15026
+    },
+    "chest_circ_est_px": {
+      "median": 829.4,
+      "n": 15026
+    },
+    "waist_width_mask_px": {
+      "median": 243.0,
+      "n": 15026
+    },
+    "waist_width_mask_norm": {
+      "median": 0.3375,
+      "n": 15026
+    },
+    "waist_circ_est_px": {
+      "median": 763.4,
+      "n": 15026
+    },
+    "thigh_width_mask_px": {
+      "median": 232.0,
+      "n": 12688
+    },
+    "thigh_width_mask_norm": {
+      "median": 0.3222,
+      "n": 12688
+    },
+    "thigh_circ_est_px": {
+      "median": 728.8,
+      "n": 12688
+    },
+    "calf_width_mask_px": {
+      "median": 187.0,
+      "n": 11954
+    },
+    "calf_width_mask_norm": {
+      "median": 0.2597,
+      "n": 11954
+    },
+    "calf_circ_est_px": {
+      "median": 587.5,
+      "n": 11954
+    },
+    "thigh_gap_px": {
+      "median": 0.0,
+      "n": 12688
+    },
+    "thigh_width_combined_px": {
+      "median": 224.0,
+      "n": 10949
+    },
+    "thigh_width_L_px": {
+      "median": 213.0,
+      "n": 1609
+    },
+    "thigh_width_R_px": {
+      "median": 214.0,
+      "n": 1656
+    }
+  },
+  "face_medians_face_detected": {
+    "eye_open_l": {
+      "median": 0.1494,
+      "n": 840
+    },
+    "eye_open_r": {
+      "median": 0.165,
+      "n": 840
+    },
+    "jaw_open": {
+      "median": 0.0111,
+      "n": 840
+    },
+    "mouth_width": {
+      "median": 0.0771,
+      "n": 840
+    },
+    "mouth_open_ratio": {
+      "median": 0.1526,
+      "n": 840
+    },
+    "smile_l": {
+      "median": -0.0016,
+      "n": 840
+    },
+    "smile_r": {
+      "median": -0.0007,
+      "n": 840
+    },
+    "lip_pucker_ratio": {
+      "median": 6.554,
+      "n": 840
+    },
+    "eyeBlinkLeft": {
+      "median": 0.3502,
+      "n": 840
+    },
+    "eyeBlinkRight": {
+      "median": 0.2966,
+      "n": 840
+    },
+    "browInnerUp": {
+      "median": 0.237,
+      "n": 840
+    },
+    "mouthSmileLeft": {
+      "median": 0.2804,
+      "n": 840
+    },
+    "mouthSmileRight": {
+      "median": 0.2798,
+      "n": 840
+    },
+    "mouthPucker": {
+      "median": 0.0205,
+      "n": 840
+    }
+  },
+  "segments": [
+    {
+      "segment": 1,
+      "frames_start": 0,
+      "frames_end": 1320,
+      "frames": 1320,
+      "pose_detected": 1319,
+      "face_detected": 291,
+      "hands_ge1": 660
+    },
+    {
+      "segment": 2,
+      "frames_start": 1320,
+      "frames_end": 2529,
+      "frames": 1209,
+      "pose_detected": 1209,
+      "face_detected": 187,
+      "hands_ge1": 1045
+    },
+    {
+      "segment": 3,
+      "frames_start": 2529,
+      "frames_end": 3120,
+      "frames": 591,
+      "pose_detected": 591,
+      "face_detected": 0,
+      "hands_ge1": 11
+    },
+    {
+      "segment": 4,
+      "frames_start": 3120,
+      "frames_end": 3600,
+      "frames": 480,
+      "pose_detected": 480,
+      "face_detected": 0,
+      "hands_ge1": 434
+    },
+    {
+      "segment": 5,
+      "frames_start": 3600,
+      "frames_end": 4560,
+      "frames": 960,
+      "pose_detected": 937,
+      "face_detected": 30,
+      "hands_ge1": 374
+    },
+    {
+      "segment": 6,
+      "frames_start": 4560,
+      "frames_end": 5249,
+      "frames": 689,
+      "pose_detected": 689,
+      "face_detected": 0,
+      "hands_ge1": 425
+    },
+    {
+      "segment": 7,
+      "frames_start": 5249,
+      "frames_end": 5669,
+      "frames": 420,
+      "pose_detected": 411,
+      "face_detected": 0,
+      "hands_ge1": 215
+    },
+    {
+      "segment": 8,
+      "frames_start": 5669,
+      "frames_end": 6433,
+      "frames": 764,
+      "pose_detected": 764,
+      "face_detected": 0,
+      "hands_ge1": 750
+    },
+    {
+      "segment": 9,
+      "frames_start": 6433,
+      "frames_end": 7005,
+      "frames": 572,
+      "pose_detected": 572,
+      "face_detected": 281,
+      "hands_ge1": 484
+    },
+    {
+      "segment": 10,
+      "frames_start": 7005,
+      "frames_end": 7560,
+      "frames": 555,
+      "pose_detected": 555,
+      "face_detected": 0,
+      "hands_ge1": 392
+    },
+    {
+      "segment": 11,
+      "frames_start": 7560,
+      "frames_end": 7947,
+      "frames": 387,
+      "pose_detected": 387,
+      "face_detected": 0,
+      "hands_ge1": 318
+    },
+    {
+      "segment": 12,
+      "frames_start": 7947,
+      "frames_end": 8818,
+      "frames": 871,
+      "pose_detected": 870,
+      "face_detected": 0,
+      "hands_ge1": 128
+    },
+    {
+      "segment": 13,
+      "frames_start": 8818,
+      "frames_end": 9532,
+      "frames": 714,
+      "pose_detected": 714,
+      "face_detected": 0,
+      "hands_ge1": 654
+    },
+    {
+      "segment": 14,
+      "frames_start": 9532,
+      "frames_end": 10272,
+      "frames": 740,
+      "pose_detected": 740,
+      "face_detected": 0,
+      "hands_ge1": 556
+    },
+    {
+      "segment": 15,
+      "frames_start": 10272,
+      "frames_end": 10792,
+      "frames": 520,
+      "pose_detected": 520,
+      "face_detected": 0,
+      "hands_ge1": 437
+    },
+    {
+      "segment": 16,
+      "frames_start": 10792,
+      "frames_end": 11585,
+      "frames": 793,
+      "pose_detected": 792,
+      "face_detected": 0,
+      "hands_ge1": 337
+    },
+    {
+      "segment": 17,
+      "frames_start": 11585,
+      "frames_end": 12720,
+      "frames": 1135,
+      "pose_detected": 1062,
+      "face_detected": 0,
+      "hands_ge1": 916
+    },
+    {
+      "segment": 18,
+      "frames_start": 12720,
+      "frames_end": 13451,
+      "frames": 731,
+      "pose_detected": 616,
+      "face_detected": 51,
+      "hands_ge1": 431
+    },
+    {
+      "segment": 19,
+      "frames_start": 13451,
+      "frames_end": 15256,
+      "frames": 1805,
+      "pose_detected": 1804,
+      "face_detected": 0,
+      "hands_ge1": 886
+    }
+  ],
+  "chunks": {
+    "c1_frames_0_3814": {
+      "pose_det": 3813,
+      "face_det": 478,
+      "hand_frames": 2205
+    },
+    "c2_frames_3814_7628": {
+      "pose_det": 3782,
+      "face_det": 311,
+      "hand_frames": 2653
+    },
+    "c3_frames_7628_11442": {
+      "pose_det": 3812,
+      "face_det": 0,
+      "hand_frames": 2263
+    },
+    "c4_frames_11442_15256": {
+      "pose_det": 3625,
+      "face_det": 51,
+      "hand_frames": 2332
+    }
+  },
+  "buttock_fields": "NOT MEASURED: buttock_lobes_visible, buttock_crack_line_present and buttock_view columns contain placeholder text ('TO BE SET FROM FRAME CHECKS') on all 15256 rows; no per-frame buttock observation was recorded by this tracker run.",
+  "segment_17_18_correction": "First segment draft listed a standalone empty-gym segment 18 at 101.33-106s. Frame checks after tracking proved that wrong: at 102s and 104s the grey-strappy-set woman is in frame (lunge, then standing), at 105s the camera swings to empty turf, and at 105.5s she is back in frame (standing, hands on hips). The empty bit is a sub-second pan-away INSIDE the grey-set clip, not its own segment. Final map has 19 segments: seg 17 = grey set 11585-12720 (with that brief pan-away noted), seg 18 = dark jumpsuit 12720-13451, seg 19 = blue headphones set 13451-15256."
+}

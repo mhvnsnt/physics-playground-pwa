@@ -1,0 +1,166 @@
+{
+ "pelvis_rest_world": [
+  0.0001,
+  -0.0055,
+  1.1158
+ ],
+ "pelvis_f1_world": [
+  0.0405,
+  -0.0484,
+  1.1158
+ ],
+ "pose_offset_f1": [
+  0.0404,
+  -0.043,
+  0.0
+ ],
+ "ANUS_IAS_Ring": {
+  "parent_set": "{'FINISHED'}",
+  "parent_type": "BONE",
+  "parent_bone": "pelvis",
+  "matrix_world_loc_f1": [
+   0.0404,
+   -0.043,
+   0.0
+  ],
+  "matrix_world_loc_before_parent": [
+   0.0404,
+   -0.043,
+   0.0
+  ],
+  "kept_transform": true
+ },
+ "ANUS_EAS_Ring": {
+  "parent_set": "{'FINISHED'}",
+  "parent_type": "BONE",
+  "parent_bone": "pelvis",
+  "matrix_world_loc_f1": [
+   0.0404,
+   -0.043,
+   0.0
+  ],
+  "matrix_world_loc_before_parent": [
+   0.0404,
+   -0.043,
+   0.0
+  ],
+  "kept_transform": true
+ },
+ "ANUS_RimTorus": {
+  "parent_set": "{'FINISHED'}",
+  "parent_type": "BONE",
+  "parent_bone": "pelvis",
+  "matrix_world_loc_f1": [
+   0.0404,
+   -0.043,
+   0.0
+  ],
+  "matrix_world_loc_before_parent": [
+   0.0404,
+   -0.043,
+   0.0
+  ],
+  "kept_transform": true
+ },
+ "f1": {
+  "ANUS_IAS_Ring": {
+   "centroid_world": [
+    0.0398,
+    0.0731,
+    0.95
+   ],
+   "matrix_world_loc": [
+    0.0404,
+    -0.043,
+    0.0
+   ]
+  },
+  "ANUS_EAS_Ring": {
+   "centroid_world": [
+    0.0398,
+    0.0757,
+    0.938
+   ],
+   "matrix_world_loc": [
+    0.0404,
+    -0.043,
+    0.0
+   ]
+  },
+  "ANUS_RimTorus": {
+   "centroid_world": [
+    0.0398,
+    0.0784,
+    0.9258
+   ],
+   "matrix_world_loc": [
+    0.0404,
+    -0.043,
+    0.0
+   ]
+  },
+  "ANUS_CanalTube": {
+   "centroid_world": [
+    0.0399,
+    0.0752,
+    0.9563
+   ],
+   "matrix_world_loc": [
+    0.0399,
+    0.0457,
+    -0.0152
+   ]
+  }
+ },
+ "f63": {
+  "ANUS_IAS_Ring": {
+   "centroid_world": [
+    0.0067,
+    0.1945,
+    0.95
+   ],
+   "matrix_world_loc": [
+    0.0073,
+    0.0784,
+    0.0
+   ]
+  },
+  "ANUS_EAS_Ring": {
+   "centroid_world": [
+    0.0067,
+    0.1971,
+    0.938
+   ],
+   "matrix_world_loc": [
+    0.0073,
+    0.0784,
+    0.0
+   ]
+  },
+  "ANUS_RimTorus": {
+   "centroid_world": [
+    0.0067,
+    0.1998,
+    0.9258
+   ],
+   "matrix_world_loc": [
+    0.0073,
+    0.0784,
+    0.0
+   ]
+  },
+  "ANUS_CanalTube": {
+   "centroid_world": [
+    0.01,
+    0.2019,
+    0.916
+   ],
+   "matrix_world_loc": [
+    0.01,
+    0.1724,
+    -0.0555
+   ]
+  }
+ },
+ "saved": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v4an.blend"
+}

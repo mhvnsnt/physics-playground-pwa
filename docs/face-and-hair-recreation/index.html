@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Face and Hair Recreation — Best Tools &amp; Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f1; --surface:#ffffff; --surface2:#f0ede7; --ink:#191c1a; --muted:#5b6560; --line:#ddd8cf;
+  --teal:#0d6e5f; --teal-bg:#e6f2ef; --amber:#92400e; --amber-bg:#fef3c7; --red:#9b2226; --red-bg:#fdecec; --green:#166534; --green-bg:#dcfce7;
+  --radius:14px;
+}
+@media(prefers-color-scheme:dark){
+  :root{ --bg:#111413; --surface:#1a1e1c; --surface2:#232826; --ink:#eceeed; --muted:#9aa8a2; --line:#333a37; --teal:#3ec9b2; --teal-bg:#12332d; --amber-bg:#3a2a0a; --amber:#fbbf24; --red-bg:#3a1515; --red:#fca5a5; --green-bg:#14351e; --green:#86efac; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:var(--teal);text-decoration-color:color-mix(in srgb,var(--teal) 40%, transparent)}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:0}
+h2{font-size:clamp(1.5rem,3.5vw,2rem);margin:0 0 .4rem}
+h3{font-size:1.15rem;margin:0 0 .35rem}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.82em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.topnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topnav-inner{display:flex;gap:18px;overflow-x:auto;padding:12px 20px;max-width:1080px;margin:0 auto;white-space:nowrap;font-size:.88rem;font-weight:600}
+.topnav a{color:var(--ink);text-decoration:none}
+.topnav a:hover{color:var(--teal)}
+.hero{padding:36px 0 8px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--teal);margin-bottom:12px}
+.lede{font-size:1.12rem;color:var(--muted);max-width:680px;margin:16px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start;margin-top:28px}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}}
+.verdict{border:1px solid #f59e0b;background:var(--amber-bg);border-radius:var(--radius);padding:18px 18px 16px}
+.verdict strong{color:var(--amber)}
+.verdict p{margin:6px 0 0;font-size:.95rem}
+.toggle-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.toggle-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;font-weight:600;cursor:pointer;font-size:.9rem;color:var(--ink)}
+.toggle-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#adultNote,#nonAdultNote{margin-top:12px;font-size:.94rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{font-size:1.6rem;display:block;line-height:1;font-family:"IBM Plex Serif",serif}
+.stat span{font-size:.86rem;color:var(--muted)}
+.pipeline-visual{background:var(--ink);color:#fff;border-radius:16px;padding:20px;margin-top:18px}
+.pipeline-visual h3{color:#fff;font-family:"IBM Plex Sans",sans-serif;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.flow{display:flex;flex-direction:column;gap:0;margin-top:14px}
+.flow-step{display:flex;gap:12px;align-items:flex-start}
+.flow-dot{width:32px;height:32px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:700;flex-shrink:0;font-size:.9rem}
+.flow-line{width:2px;height:22px;background:#ffffff44;margin-left:15px}
+.flow-step p{margin:2px 0 10px;font-size:.93rem;line-height:1.45}
+.flow-step p b{display:block;font-size:1rem}
+section{padding:34px 0 6px}
+.section-head{max-width:720px;margin-bottom:18px}
+.section-head p{color:var(--muted);margin:6px 0 0}
+.kicker{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--teal);margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.card.top{border:2px solid var(--teal)}
+.badge{display:inline-flex;align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;margin-bottom:12px}
+.badge-clean{background:var(--green-bg);color:var(--green)} .badge-check{background:var(--amber-bg);color:var(--amber)} .badge-banned{background:var(--red-bg);color:var(--red)} .badge-info{background:var(--teal-bg);color:var(--teal)}
+.price{font-size:1.7rem;font-weight:700;font-family:"IBM Plex Serif",serif;line-height:1}
+.price small{font-size:.9rem;font-family:"IBM Plex Sans",sans-serif;font-weight:500;color:var(--muted)}
+.card ul{margin:12px 0 0;padding-left:18px;font-size:.93rem;color:var(--muted)}
+.card ul li{margin:5px 0;color:var(--ink)}
+.card ul li span{color:var(--muted)}
+.card .foot{margin-top:auto;padding-top:14px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);margin-top:16px}
+.table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;padding:12px 14px;background:var(--surface2);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr td:first-child{font-weight:600}
+@media(max-width:720px){
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border-top:1px solid var(--line);padding:8px 0}
+  td{border:none;padding:6px 14px}
+  td::before{content:attr(data-label);display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h3{margin-bottom:8px}
+.panel p,.panel li{font-size:.94rem;color:var(--muted)} .panel li{color:var(--ink)}
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:14px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step-num{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.1rem}
+.step p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.capture-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.capture-list li{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.check{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;flex-shrink:0;font-size:.8rem;margin-top:1px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+summary::marker{color:var(--teal)}
+.callout{border-radius:14px;padding:18px;border:1px solid var(--line);background:var(--surface)}
+.callout.red{border-color:#fca5a5;background:var(--red-bg)}
+.sources{font-size:.88rem;color:var(--muted)}
+.sources li{margin:6px 0;word-break:break-word}
+footer{padding:36px 0 44px;color:var(--muted);font-size:.88rem}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{font-size:.8rem;border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px}
+</style>
+</head>
+<body>
+<nav class="topnav"><div class="topnav-inner">
+<a href="#answer">Short answer</a><a href="#face">Face</a><a href="#hair">Hair</a><a href="#pipeline">Blender pipeline</a><a href="#traps">Licence traps</a><a href="#scan">Phone scans</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Research • 8 Nov 2026 • For a private Blender / Unreal project</div>
+  <h1>How to turn a photo into a face — and hair — that actually looks like someone</h1>
+  <p class="lede">The best-known tools in the world are not the best tools for this project. One licence line changes everything. This page gives you the winners you <em>can</em> use, the famous ones you can't, and the exact steps to wire the winners into Blender.</p>
+
+  <div class="hero-grid">
+    <div>
+      <div class="verdict">
+        <strong>⚠ The one finding that flips the ranking</strong>
+        <p>The industry standard for faces is <strong>FLAME</strong> — and FLAME, DECA, EMOCA, MICA, SMPL/SMPL-X and DiffLocks all explicitly ban pornographic use in their licences, even the FLAME 2023 “Open” CC BY model. If this project is adult, they are all out. If it isn't adult, they become the quality leaders again.</p>
+        <div class="toggle-row" role="group" aria-label="Project type">
+          <button class="toggle-btn active" id="btnAdult" onclick="setMode('adult')">This project IS adult / private</button>
+          <button class="toggle-btn" id="btnNonAdult" onclick="setMode('nonadult')">This project is NOT adult</button>
+        </div>
+        <div id="adultNote"><strong>Showing: licence-clean ranking.</strong> KeenFace + MediaPipe/ICT-FaceKit/GNM for faces, Im2Haircut / Neural Haircut / HairDeck for hair. Everything FLAME-based is marked banned below.</div>
+        <div id="nonAdultNote" class="hidden"><strong>Ranking flips.</strong> For a non-commercial artistic project with no adult use, use FLAME + DECA (quick) or MICA (best neutral likeness) + Pixel3DMM for posed faces, and DiffLocks for hair — it is the only single-photo method that handles afro / highly curled hair well. The licence-clean tools below still work, but they are no longer the quality leaders.</div>
+      </div>
+
+      <div class="pipeline-visual">
+        <h3>The winning all-in-one — it's two tools, not one</h3>
+        <div class="flow">
+          <div class="flow-step"><div class="flow-dot">1</div><p><b>KeenFace — the head</b>2–15 photos → MetaHuman-topology head, 4K PBR maps, ARKit blendshapes. $15 per head.</p></div><div class="flow-line"></div>
+          <div class="flow-step"><div class="flow-dot">2</div><p><b>Im2Haircut or Neural Haircut — the hair</b>KeenFace gives you a bald head on purpose. Hair is made separately as real strands.</p></div><div class="flow-line"></div>
+          <div class="flow-step"><div class="flow-dot">3</div><p><b>Blender → Unreal</b>Head via MetaHuman ZIP / FBX. Hair via Blender Hair Curves → Alembic (.abc) groom.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="stats">
+        <div class="stat"><b>$15</b><span>per KeenFace head — 150 credits at $0.10. 450 free starter credits = 3 heads free. Failed heads are free.</span></div>
+        <div class="stat"><b>$0</b><span>for the free face path — MediaPipe (Apache-2.0) + ICT-FaceKit (MIT) / GNM Head (Apache-2.0)</span></div>
+        <div class="stat"><b>478</b><span>face landmarks + 52 blendshapes from MediaPipe Face Landmarker, per photo or video frame</span></div>
+        <div class="stat"><b>~100k</b><span>strands from DiffLocks — the best hair quality published, but licence-banned for this project</span></div>
+      </div>
+      <div class="callout" style="margin-top:14px">
+        <h3>Ask for a video, not just a photo</h3>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:.94rem">A single front photo has no back of the head, no ears, no scalp shape and no true scale — every tool has to invent those parts. A 10–20 second head-turn video is the single biggest quality jump for both face and hair.</p>
+        <ul class="capture-list">
+          <li><span class="check">✓</span><span><strong>Face pass:</strong> hair tied back, even light, front → left 45° → right 45°</span></li>
+          <li><span class="check">✓</span><span><strong>Hair pass:</strong> hair down, same turn, plus the back if the hairstyle matters</span></li>
+          <li><span class="check">✓</span><span><strong>Photos as backup:</strong> 2–15 clear photos for KeenFace; 30–60 orbiting photos if you phone-scan</span></li>
+        </ul>
+      </div>
+      <div class="pill-row"><span class="pill">Bald base by design — hair is separate</span><span class="pill">Likeness = a fit, not a clone</span><span class="pill">Get permission — a face photo is biometric data</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="answer">
+  <div class="section-head"><div class="kicker">Short answer</div><h2>The ranked winners</h2><p>All of these are licence-clean for a private, non-commercial, adult project on the evidence found. Where the report says UNCONFIRMED, it means no ban was found but the full terms were not exhaustively read — check before adult use.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Job</th><th>Winner</th><th>Licence</th><th>Cost</th><th>What you get</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Job">Best face — paid, automatic</td><td data-label="Winner">KeenFace (Oct 2026)</td><td data-label="Licence">Commercial ToS — no porn ban found; adult clause <strong>UNCONFIRMED</strong></td><td data-label="Cost">$15 / head</td><td data-label="What you get">Head in MetaHuman topology + 4K PBR (BaseColor / Normal / Roughness / Specular) + ARKit blendshapes. GLB / OBJ / PLY / STL / FBX + MetaHuman ZIP</td></tr>
+      <tr><td data-label="Job">Best face — free / open</td><td data-label="Winner">MediaPipe Face Landmarker + ICT-FaceKit / Google GNM Head</td><td data-label="Licence">Apache-2.0 + MIT / Apache-2.0 — no use restriction</td><td data-label="Cost">Free</td><td data-label="What you get">478 landmarks fitted to a 26,719-vert template (ICT, 100 identity modes, 53 expressions) or 17,821-vert GNM Head</td></tr>
+      <tr><td data-label="Job">Best hair — one photo, strands</td><td data-label="Winner">Im2Haircut (ICCV 2025)</td><td data-label="Licence">CC BY-NC-SA 4.0 — non-commercial only, no porn ban</td><td data-label="Cost">Free — needs NVIDIA GPU, A100 tested</td><td data-label="What you get">Strand-based 3D hair from a single photo</td></tr>
+      <tr><td data-label="Job">Best hair — video, strands</td><td data-label="Winner">Neural Haircut (ICCV 2023)</td><td data-label="Licence">CC BY-NC 4.0 — non-commercial only, no porn ban</td><td data-label="Cost">Free</td><td data-label="What you get">Strand hair from video / multi-view</td></tr>
+      <tr><td data-label="Job">Best hair — stylised / cards</td><td data-label="Winner">HairDeck (Oct 2026)</td><td data-label="Licence">Apache-2.0 code + weights — no porn ban</td><td data-label="Cost">Free — needs CUDA GPU</td><td data-label="What you get">Stylised hair cards + spring bones in ~1 second, VRM export. Not realistic strands.</td></tr>
+      <tr><td data-label="Job">Best all-in-one</td><td data-label="Winner">KeenFace → MetaHuman + Im2Haircut / Neural Haircut</td><td data-label="Licence">As above; MetaHuman under UE EULA — addendum <strong>UNCONFIRMED</strong></td><td data-label="Cost">$15 / head + free tools</td><td data-label="What you get">Rigged MetaHuman head + strand hair, assembled in Blender / Unreal</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:.85rem;color:var(--muted)">Sources: KeenFace pricing — keenface.ai/pricing; FLAME licence — flame.is.tue.mpg.de/modellicense.html (verified live 2026-11-08); ICT-FaceKit — github.com/USC-ICT/ICT-FaceKit; GNM — github.com/google/GNM.</p>
+</section>
+
+<section id="face">
+  <div class="section-head"><div class="kicker">Faces</div><h2>Three ways to make the face</h2><p>Pick by budget and how much hands-on work you want. All three end in Blender as a normal mesh with expressions.</p></div>
+  <div class="cards">
+    <article class="card top"><span class="badge badge-check">★ Best paid — check ToS first</span><h3>KeenFace</h3><div class="price">$15 <small>/ head</small></div><p style="color:var(--muted);font-size:.94rem;margin:8px 0 0">The only tool in the survey that is fully automatic, pipeline-ready, and not licence-banned on the evidence found.</p><ul><li>2–15 photos in <span>— no manual pinning</span></li><li>MetaHuman topology <span>+ 4K PBR maps</span></li><li>ARKit blendshapes <span>for expressions</span></li><li>REST API v2 <span>— can be wired in automatically</span></li><li>De-haired bald base <span>— hair added separately</span></li></ul><div class="foot">Wiring: API → download GLB/FBX → Blender, or MetaHuman ZIP → Unreal → export DNA/FBX to Blender. <strong>Verify the adult clause in its ToS before uploading.</strong></div></article>
+
+    <article class="card"><span class="badge badge-clean">✓ Cleanest licence — free</span><h3>MediaPipe + ICT-FaceKit / GNM</h3><div class="price">$0 <small>free &amp; open</small></div><p style="color:var(--muted);font-size:.94rem;margin:8px 0 0">You build the fitting yourself. About a day of work, and expect a good base mesh that still needs sculpt cleanup — not a one-click double.</p><ul><li>MediaPipe: <span>478 landmarks + 52 blendshapes, runs on CPU</span></li><li>ICT-FaceKit: <span>26,719 verts, 100 PCA identity modes, 53 ARKit expressions, Blender scripts included — Light model only (MIT)</span></li><li>GNM Head: <span>17,821 verts, ~5,000 subjects, eyes/teeth/tongue — newer prior, less tooling, no photo-fit pipeline released</span></li></ul><div class="foot">Wiring: run Landmarker on 3–5 frames, average the neutral landmarks, fit the template's PCA coefficients, project the photo as texture, transfer the 53 expressions as Blender shape keys.</div></article>
+
+    <article class="card"><span class="badge badge-check">Inside Blender — check ToS</span><h3>KeenTools FaceBuilder</h3><div class="price">$192 <small>/ year freelancer</small></div><p style="color:var(--muted);font-size:.94rem;margin:8px 0 0">Semi-automatic and lives inside Blender, if you prefer to work there rather than via an API.</p><ul><li>$15.99/mo annual <span>($191.88/yr) or $19.99/mo; Studio $699/yr; 15-day trial</span></li><li>AI auto-align <span>+ manual pinning for accuracy</span></li><li>FACS blendshapes <span>+ MetaHuman export path</span></li><li>Native Blender mesh <span>— export FBX / OBJ, fully portable</span></li></ul><div class="foot">Commercial use allowed per its site; adult clause <strong>UNCONFIRMED</strong> — same ToS check as KeenFace.</div></article>
+  </div>
+
+  <div class="two-col" style="margin-top:16px">
+    <div class="panel"><h3>What about MetaHuman itself?</h3><p><strong>MetaHuman Creator</strong> is preset-based (no photo). <strong>MetaHuman Identity</strong> turns an iPhone video into a digital double. <strong>Mesh to MetaHuman</strong> wraps any scan or sculpt onto MetaHuman topology with rig + blendshapes — useful as a finishing step for a scan.</p><p>Cost: free to create. Unreal Engine is free under $1M revenue; over $1M is $1,850/seat/yr (secondary source in the report). No porn ban was found in the UE EULA itself — Epic staff have said the licence is for “any lawful purpose” (2014–2016 forum answers, old EULA) — but the <strong>MetaHuman-specific Content Addendum is UNCONFIRMED</strong>. Also note: AI-training use is prohibited, and MetaHuman hair grooms don't transfer cleanly over FBX — use Alembic for grooms, and Poly Hammer Character DNA (~$79) or MetaWrap ($158) for DNA work in Blender.</p></div>
+    <div class="panel"><h3>Other face tools — quick verdicts</h3><ul style="padding-left:18px;margin:0"><li><strong>FaceGen Modeller</strong> — 1–3 photos, 110+ morphs, truly portable FBX/OBJ. Demo free (watermark, no export); Core $300, Pro $900, Enterprise $2,900. Windows only. Adult clause <strong>UNCONFIRMED</strong>.</li><li style="margin-top:8px"><strong>HRN</strong> (CVPR 2023) — detailed mesh in &lt;1s, wrinkles/dimples, but no blendshapes and heavy setup. Code reported Apache-2.0; <strong>weights licence UNCONFIRMED</strong>.</li><li style="margin-top:8px"><strong>3DDFA_V2</strong> — easiest to run (ONNX, ~1.35 ms/face on CPU, 38,365-vert mesh) but its BFM2009 model is non-commercial research/evaluation/testing only. Adult use is not that — <strong>not clean</strong>, and it's face-only (no scalp/ears).</li></ul></div>
+  </div>
+</section>
+
+<section id="hair">
+  <div class="section-head"><div class="kicker">Hair</div><h2>Hair is the weakest link — here's how it works</h2><p>A photo becomes hair in four steps: find the hair in the image and which way strands run → lift that into 3D → grow thousands of strand lines rooted on the scalp → deliver them as <strong>strands</strong> (best quality, simulate, for Unreal Groom / Blender Hair Curves), <strong>cards</strong> (textured strips, cheap and game-ready), or tubes/mesh (cheap fallback). In a single photo, everything behind the head is invented.</p></div>
+  <div class="cards">
+    <article class="card top"><span class="badge badge-clean">✓ Best — one photo</span><h3>Im2Haircut</h3><div class="price">Free <small>research code</small></div><p style="color:var(--muted);font-size:.94rem;margin:8px 0 0">Single photo → global hair prior + 3D Gaussian optimisation → real strands.</p><ul><li>Licence: <span>CC BY-NC-SA 4.0 (3DGS component separate) — non-commercial only, no porn ban</span></li><li>Hardware: <span>NVIDIA GPU, A100 tested — heavy</span></li></ul><div class="foot">Wiring: run inference → export strands → Blender Hair Curves → Alembic groom for Unreal, or convert to cards.</div></article>
+    <article class="card top"><span class="badge badge-clean">✓ Best — video</span><h3>Neural Haircut</h3><div class="price">Free <small>research code</small></div><p style="color:var(--muted);font-size:.94rem;margin:8px 0 0">Video or multi-view → prior-guided strand reconstruction. Better than any single-photo method because it actually sees the back.</p><ul><li>Licence: <span>CC BY-NC 4.0 — non-commercial only, no porn ban</span></li><li>Also usable: <span>Gaussian Haircut — CC BY-NC-SA 4.0 for main code; check its rasteriser licence</span></li></ul><div class="foot">Same strand → Blender curves → .abc route as Im2Haircut.</div></article>
+    <article class="card"><span class="badge badge-clean">✓ Fastest — stylised</span><h3>HairDeck</h3><div class="price">Free <small>~1 second</small></div><p style="color:var(--muted);font-size:.94rem;margin:8px 0 0">Single image → stylised hair cards with spring bones. Great for a stylised character, not for realistic strands.</p><ul><li>Licence: <span>Apache-2.0 code + weights — no porn ban (gated SAM 3 / DINOv3 deps keep their own licences)</span></li><li>Output: <span>cards + VRM export, needs CUDA GPU</span></li></ul><div class="foot">Wiring: import cards / VRM straight into Blender.</div></article>
+  </div>
+  <div class="callout" style="margin-top:16px"><h3>The practical fallback that often wins</h3><p style="margin:6px 0 0;color:var(--muted)">Use the photo as a reference, pick the nearest hairstyle from a library (USC-HairSalon / Hair20k — non-commercial dataset licence — or a Blender hair asset), and comb Blender Hair Curves to match the silhouette, length and parting. For a game character this often beats a bad ML reconstruction. Export cards with GroomForge PRO (Blender → Unreal) if you need them. <strong>Known failure mode:</strong> braids, curly and afro hair fail in most methods — DiffLocks is the exception, and it is banned here (see traps).</p></div>
+
+  <details style="margin-top:12px"><summary>Hair methods to avoid or hold — tap to expand</summary><div style="margin-top:10px;font-size:.94rem;color:var(--muted)"><p><strong style="color:var(--ink)">DiffLocks — DO NOT USE.</strong> Best single-photo hair published (~100k strands, first to recover afro/highly-curled hair) but MPI/Meshcapade non-commercial licence with an explicit porn ban.</p><p><strong style="color:var(--ink)">MonoHair — DO NOT USE yet.</strong> Best video quality if cleared, but GitHub licence is NOASSERTION (contents not verified) and it uses a FLAME template. UNCONFIRMED + FLAME trap.</p><p><strong style="color:var(--ink)">NeuralHDHair — DO NOT USE without permission.</strong> No licence file found in its repo. Training-only release; data/render code not open.</p><p><strong style="color:var(--ink)">HairStep — possible, verify first.</strong> A fork lists MIT, but the original repo licence is UNCONFIRMED. Fails on braids / complex curly hair.</p><p><strong style="color:var(--ink)">HairNet &amp; PERM — not usable.</strong> HairNet has no usable public code/licence verified. PERM's single-view pipeline is not in its public repo (needs an Adobe licence); ~40% success in its 78 examples, poor on curly/kinky hair.</p></div></details>
+</section>
+
+<section id="pipeline">
+  <div class="section-head"><div class="kicker">Wiring it up</div><h2>The Blender pipeline, step by step</h2><p>This is the report's suggested practical route, in plain order. No step uses SMPL/SMPL-X for the body — same MPI porn ban as FLAME.</p></div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div><h3>Capture</h3><p>Ask for a front photo plus a 10–20s head-turn video (front → left 45° → right 45° → back), even light. Hair tied back for the face pass, down for the hair pass.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div><h3>Face</h3><p>KeenFace API on the photos — or MediaPipe + ICT-FaceKit/GNM if it must be free — → GLB/FBX → Blender. Clean up the neck/scalp cap and ears, project the texture, add ICT-FaceKit's 53 ARKit shape keys for expressions.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div><h3>Hair</h3><p>Video frames → Neural Haircut (or single photo → Im2Haircut) → strands → Blender Hair Curves rooted to the scalp, colour sampled from the photo → export an .abc groom for Unreal, or bake cards for Blender renders.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div><h3>Body &amp; rig</h3><p>Attach the head to your character body in Blender, or to a MetaHuman body in Unreal. Keep grooms in Alembic — they do not survive an FBX trip to Blender.</p></div></div>
+    <div class="step"><div class="step-num">5</div><div><h3>If a step fails</h3><p>Phone-scan the head (RealityScan is free), wrap the scan onto the KeenFace/ICT head with shrinkwrap + manual sculpt, and pick a library hairstyle combed to the photo.</p></div></div>
+  </div>
+</section>
+
+<section id="traps">
+  <div class="section-head"><div class="kicker">Licence traps</div><h2>Do not use these for this project</h2><p>The rule used throughout the research: a tool only counts if its licence <em>and</em> the licences of its model, weights and template don't ban the use. “The code is MIT” is not enough — FLAME, BFM and weight licences are the recurring trap.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tool / family</th><th>Licence</th><th>Porn ban?</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Tool">FLAME (all versions, incl. 2023 Open) + FLAME texture</td><td data-label="Licence">MPI non-commercial; 2023 Open is CC BY</td><td data-label="Porn ban?">Yes — explicit, verified live</td><td data-label="Verdict"><strong>Banned</strong></td></tr>
+      <tr><td data-label="Tool">DECA, EMOCA, MICA</td><td data-label="Licence">MPI non-commercial</td><td data-label="Porn ban?">Yes — explicit, verified</td><td data-label="Verdict"><strong>Banned</strong></td></tr>
+      <tr><td data-label="Tool">SMIRK, TokenFace, FlowFace, Pixel3DMM</td><td data-label="Licence">MIT / unknown / planned — all fit FLAME</td><td data-label="Porn ban?">Yes — via FLAME</td><td data-label="Verdict"><strong>Banned (downstream)</strong> — TokenFace &amp; FlowFace are also not publicly released</td></tr>
+      <tr><td data-label="Tool">SMPL / SMPL-X</td><td data-label="Licence">MPI non-commercial</td><td data-label="Porn ban?">Yes — explicit</td><td data-label="Verdict"><strong>Banned</strong></td></tr>
+      <tr><td data-label="Tool">DiffLocks (hair)</td><td data-label="Licence">Meshcapade + MPI non-commercial</td><td data-label="Porn ban?">Yes — explicit</td><td data-label="Verdict"><strong>Banned</strong></td></tr>
+      <tr><td data-label="Tool">Reallusion Character Creator 5 + Headshot 3</td><td data-label="Licence">Commercial EULA (Content EULA upd. 2026-11-01 + AI Service EULA)</td><td data-label="Porn ban?">Yes — pornographic use and sexually explicit input/output banned; also bans ML/AI-training use of Content</td><td data-label="Verdict"><strong>Banned</strong> — despite being a true all-in-one. For reference: CC5 $299 perpetual or $29/mo ($99/yr); Headshot 3 $199 perpetual ($149 member); 30-day trial has no FBX/OBJ export</td></tr>
+      <tr><td data-label="Tool">AvatarSDK / MetaPerson</td><td data-label="Licence">Itseez3D ToS §3.1</td><td data-label="Porn ban?">Yes — vendor may exclude anything it deems objectionable, incl. pornographic use, at its sole discretion</td><td data-label="Verdict"><strong>Banned / discretionary</strong> — first avatar free; Pro $800/mo (1,000 avatars). Avaturn is in the same market at the same Pro price; its clause is UNCONFIRMED</td></tr>
+      <tr><td data-label="Tool">3DDFA_V2 (BFM2009)</td><td data-label="Licence">Code MIT; model non-commercial research only</td><td data-label="Porn ban?">No explicit sentence found</td><td data-label="Verdict"><strong>Not clean</strong> — adult use is not research/evaluation/testing</td></tr>
+      <tr><td data-label="Tool">Blender &amp; Unreal Engine (the tools themselves)</td><td data-label="Licence">GPL / UE EULA “any lawful purpose”</td><td data-label="Porn ban?">No</td><td data-label="Verdict"><strong>Clean</strong> — Blender puts no restriction on what you create with it; MetaHuman's own addendum is still UNCONFIRMED</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="scan">
+  <div class="section-head"><div class="kicker">Capture alternatives</div><h2>Phone scan apps &amp; game face scans</h2><p>Useful as a capture step — never as a finished character. A scan has no rig, no blendshapes and no clean topology, and hair comes out as a solid shell. It still has to be wrapped onto a rigged head. Each app's own terms for uploading adult content are UNCONFIRMED — check before uploading.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>App</th><th>How it captures</th><th>Price</th><th>Export</th></tr></thead>
+    <tbody>
+      <tr><td data-label="App">RealityScan (Epic)</td><td data-label="How">Photogrammetry</td><td data-label="Price">Free, no paid tier; up to 300 photos/scan</td><td data-label="Export">OBJ / GLB — best free mesh quality; no SDK/API</td></tr>
+      <tr><td data-label="App">Scaniverse (Niantic)</td><td data-label="How">LiDAR + photogrammetry</td><td data-label="Price">Fully free, exports included</td><td data-label="Export">Mesh exports — best genuinely-free option</td></tr>
+      <tr><td data-label="App">Polycam</td><td data-label="How">LiDAR (Pro iPhone) + photogrammetry + 3DGS</td><td data-label="Price">Free capture; free export GLTF only; other formats ~$150/yr</td><td data-label="Export">OBJ / STL / glTF / USDZ / FBX / PLY</td></tr>
+      <tr><td data-label="App">Kiri Engine</td><td data-label="How">Photogrammetry + neural + 3DGS</td><td data-label="Price">Free tier 150 photos/scan, unlimited free exports (v4.0); Pro $17.99/mo or $79.99/yr; API $1/scan ($500 min)</td><td data-label="Export">OBJ / FBX / STL / GLB / USDZ / PLY — strongest on Android; only one with a self-serve REST API</td></tr>
+      <tr><td data-label="App">Luma AI</td><td data-label="How">NeRF / 3D Gaussian Splatting from video</td><td data-label="Price">Free tier; full export paid; enterprise API contact-sales</td><td data-label="Export">glTF / USDZ / PLY / OBJ — best-looking splats, but a splat is not an editable mesh</td></tr>
+    </tbody>
+  </table></div>
+  <div class="two-col" style="margin-top:16px">
+    <div class="panel"><h3>Games: copy the method, not the tool</h3><p><strong>NBA 2K</strong> (phone app, support page upd. 2026-08-18): camera ~18″ away at eye level, even front light, slow head turn to max 45° until the frame turns green. The old Kinect version captured ~5,000 reference points in 30–45s. <strong>EA GameFace</strong> is effectively dead (removed 2018–2020). <strong>WWE 2K's</strong> consumer version pastes a cropped face photo onto a template head — not a true scan; its pros use a studio multi-camera rig.</p><p>None of them export anything or offer an SDK. The lesson: all three are template-fitting + texture projection — the same architecture as KeenFace and Headshot, with the template owned by the game. Reuse the capture routine above; there is nothing else to reuse.</p></div>
+    <div class="panel"><h3>Why video beats a photo, in one list</h3><ul style="padding-left:18px;margin:0"><li>It sees the sides and back — a photo never does</li><li>It gives real scale and head shape, not a guessed prior</li><li>Identity can be averaged across frames (MediaPipe path)</li><li>It unlocks the video hair methods, which are simply better</li><li>A 360° orbit in RealityScan/Kiri gives the same benefit as a scan</li></ul></div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="section-head"><div class="kicker">Honest limits</div><h2>What no tool here can do</h2></div>
+  <div class="two-col">
+    <div class="callout"><h3>Single-photo limits</h3><ul style="padding-left:18px;color:var(--muted)"><li>No back of head, ears, scalp or true scale — all invented from a prior</li><li>Identical twins, heavy makeup, glasses, beards and extreme angles all degrade the fit</li><li>All FLAME-family and BFM outputs are face-only — no cranium, no hair</li><li>Expect “recognisably them, after cleanup” — not a scan, not a clone</li></ul></div>
+    <div class="callout"><h3>Build limits</h3><ul style="padding-left:18px;color:var(--muted)"><li>Research hair code is fragile: old PyTorch/CUDA pins, missing code, A100/3090-class GPU, hours of setup — budget for it</li><li>MetaHuman grooms don't survive FBX to Blender — use Alembic (.abc) and regenerate cards in Unreal</li><li>Prices move fast: KeenFace $15/head and the Reallusion prices are as found on 2026-11-08 — re-check at purchase</li><li>No tool in this research was run hands-on — this is a licence + capability survey, not a benchmark</li></ul></div>
+  </div>
+  <div class="callout red" style="margin-top:16px"><h3>Still UNCONFIRMED — check before you rely on these</h3><p style="color:var(--muted);margin:6px 0 0">KeenFace, FaceBuilder, FaceGen and the MetaHuman Content Addendum adult-use clauses (no ban found, full text not exhaustively read) • HRN weights/dataset licence • HairStep original repo licence • MonoHair LICENSE.txt contents • NeuralHDHair licence (no file found) • Pixel3DMM final licence/release status (code “planned”; one secondary source says CC BY-NC 4.0 — and it fits FLAME regardless) • Phone-app terms for adult uploads • Current 2026 Unreal/MetaHuman EULA text on adult content (only pre-2016 Epic staff forum answers were found).</p></div>
+</section>
+
+<section id="sources">
+  <div class="section-head"><div class="kicker">Provenance</div><h2>Sources</h2><p>Deep research, 2026-11-08. Key primary sources — the full source list is in the research report.</p></div>
+  <ul class="sources">
+    <li>FLAME model licence (verified live) — <a href="https://flame.is.tue.mpg.de/modellicense.html">flame.is.tue.mpg.de/modellicense.html</a></li>
+    <li>DECA licence — <a href="https://deca.is.tue.mpg.de/license.html">deca.is.tue.mpg.de/license.html</a> · EMOCA — <a href="https://emoca.is.tue.mpg.de/license.html">emoca.is.tue.mpg.de/license.html</a> · DiffLocks — <a href="https://difflocks.is.tue.mpg.de/license.html">difflocks.is.tue.mpg.de/license.html</a></li>
+    <li>KeenFace pricing — <a href="https://keenface.ai/pricing">keenface.ai/pricing</a> · FaceBuilder — <a href="https://keentools.io/products/facebuilder-for-blender">keentools.io/products/facebuilder-for-blender</a></li>
+    <li>ICT-FaceKit — <a href="https://github.com/USC-ICT/ICT-FaceKit">github.com/USC-ICT/ICT-FaceKit</a> · Google GNM — <a href="https://github.com/google/GNM">github.com/google/GNM</a> · MediaPipe Face Landmarker — <a href="https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker">developers.google.com/edge/mediapipe</a></li>
+    <li>Im2Haircut — <a href="https://github.com/Vanessik/Im2Haircut">github.com/Vanessik/Im2Haircut</a> · MetaHuman EULA — <a href="https://www.unrealengine.com/eula/mhc">unrealengine.com/eula/mhc</a></li>
+    <li>Reallusion Content EULA — <a href="https://www.reallusion.com/Content/EULA/EULA.htm">reallusion.com/Content/EULA/EULA.htm</a> · AvatarSDK ToS — <a href="https://cn.avatarsdk.com/eula/">cn.avatarsdk.com/eula</a> · NBA 2K face scan — <a href="https://support.nba2k.com/hc/en-us/articles/42220890638227-NBA-2K-How-To-Scan-Your-Face">support.nba2k.com</a></li>
+  </ul>
+</section>
+
+<footer>Built from the 2026-11-08 deep-research report on face &amp; hair auto-recreation. Licence verdicts are as found on that date and are not legal advice — verify the current terms of any tool marked UNCONFIRMED before adult use, and get the photographed person's permission for the intended use.</footer>
+</div>
+
+<script>
+function setMode(m){
+  var adult=m==='adult';
+  document.getElementById('btnAdult').classList.toggle('active',adult);
+  document.getElementById('btnNonAdult').classList.toggle('active',!adult);
+  document.getElementById('adultNote').classList.toggle('hidden',!adult);
+  document.getElementById('nonAdultNote').classList.toggle('hidden',adult);
+}
+</script>
+</body>
+</html>

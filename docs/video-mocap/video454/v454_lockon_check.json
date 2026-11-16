@@ -1,0 +1,62 @@
+{
+ "video": "454",
+ "window": 30,
+ "channels": {
+  "pose": {
+   "opening_detected": 30,
+   "clip_detected": 542,
+   "frames": 547,
+   "expected_opening": 29.73,
+   "drop_frames": -0.27,
+   "verdict": "PASS"
+  },
+  "face": {
+   "opening_detected": 0,
+   "clip_detected": 106,
+   "frames": 547,
+   "expected_opening": 5.81,
+   "drop_frames": 5.81,
+   "verdict": "FLAG-RETRACKED",
+   "prior_retrack": {
+    "first_stable_frame": 12,
+    "retracked_frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "before": 0,
+    "after": 0,
+    "outcome": "NO_IMPROVEMENT \u2014 genuinely not visible, recorded, do not re-track"
+   }
+  }
+ },
+ "flagged": false,
+ "action": "none"
+}

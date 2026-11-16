@@ -1,0 +1,19 @@
+{
+ "video": "v903_overlay_v2.mp4",
+ "frames": 1335,
+ "fps": 30.0,
+ "decoded": 1335,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "chest line: straight green line across the chest \u2014 the CSV shoulder line spans >60% of frame width in 746 frames (f235\u2013f1334) [bone list old20; pixel Hough longest segment 602 px in 0 frames is corroboration only \u2014 often an arm bone]",
+  "face zigzag: face mesh AND pose face-chain bones drawn on her face in 824 frames (f235\u2013f1334) [bone list old20; pixel green in face box 0 frames is corroboration only \u2014 the zigzag green is too dulled in most frames]",
+  "bone stability: nose-l_eye_in length cv 0.544 (mean 95.1 px, min 13.5, max 216.9)",
+  "bone stability: l_eye_in-l_eye length cv 0.588 (mean 32.7 px, min 0.3, max 117.1)",
+  "bone stability: l_eye-l_eye_out length cv 0.556 (mean 33.0 px, min 0.6, max 78.8)",
+  "bone stability: nose-r_eye_in length cv 0.518 (mean 96.1 px, min 10.6, max 293.4)",
+  "bone stability: r_eye_in-r_eye length cv 0.563 (mean 35.1 px, min 0.1, max 94.7)",
+  "bone stability: r_eye-r_eye_out length cv 0.562 (mean 34.5 px, min 0.1, max 58.8)",
+  "bone stability: nose-l_mouth length cv 0.529 (mean 121.0 px, min 12.5, max 373.6)",
+  "bone stability: l_mouth-r_mouth length cv 0.561 (mean 117.0 px, min 0.4, max 227.6)"
+ ]
+}

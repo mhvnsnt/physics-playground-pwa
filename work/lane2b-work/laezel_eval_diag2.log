@@ -1,0 +1,390 @@
+AUTO_EXEC_SET True
+00:08.616  blend            | Read blend: "/home/hatch/workspace/lane2b-work/laezel_working.blend"
+00:27.815  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+                            | 
+00:27.816  depsgraph        | WARNING Detected 29 dependency cycles
+00:29.304  anim.driver      | WARNING Invalid driver on Object 'BG3 Female Rig' - pose.bones["selector_eye_l"].constraints["Goblin"].influence[0]
+00:29.304  anim.driver      | WARNING Invalid driver on Object 'BG3 Female Rig' - pose.bones["selector_eye_r"].constraints["Goblin"].influence[0]
+
+Error in PyDriver: expression failed: 1.0-(+evalMorphs2(self, 0, "Rot"))
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=0)
+
+Traceback (most recent call last):
+  File "<bpy driver>", line 1, in <module>
+NameError: name 'evalMorphs2' is not defined
+
+Error in PyDriver: expression failed: 0.0+evalMorphs2(self, 1, "Rot")
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=1)
+
+Traceback (most recent call last):
+  File "<bpy driver>", line 1, in <module>
+NameError: name 'evalMorphs2' is not defined
+
+Error in PyDriver: expression failed: 1.0-(+evalMorphs2(self, 0, "Rot"))
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=0)
+
+Traceback (most recent call last):
+  File "<bpy driver>", line 1, in <module>
+NameError: name 'evalMorphs2' is not defined
+
+Error in PyDriver: expression failed: 0.0+evalMorphs2(self, 1, "Rot")
+For target: (type=Object, name="BG3 Female Rig", property=rotation_quaternion, property_index=1)
+
+Traceback (most recent call last):
+  File "<bpy driver>", line 1, in <module>
+NameError: name 'evalMorphs2' is not defined
+00:34.531  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["lPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            | 
+00:34.597  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            | 
+00:34.598  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["headDrv"].scale) via 'Driver Serialization'
+                            | 
+00:34.598  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            | 
+00:34.598  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckUpperDrv"].scale) via 'Driver Serialization'
+                            | 
+00:34.598  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.598  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.598  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Tiefling_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.598  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.600  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.600  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Githyanki_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Elves_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans1_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Humans2_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Elves_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Halfling_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Half-Orc_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["rPectoralDrv"].rotation_euler) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Rectum"].rotation_quaternion) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Colon"].rotation_quaternion) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Dwarves_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_r"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["Gnomes_eye_l"].location) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Dependency cycle detected:
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) depends on
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+                            |   OBBG3 Female Rig/DRIVER(pose.bones["neckLowerDrv"].scale) via 'Driver Serialization'
+                            | 
+00:34.601  depsgraph        | WARNING Detected 29 dependency cycles
+EVAL2 1 {'hip': [-0.0005, -0.0323, 1.0766], 'Hand.L': [0.5541, -0.0203, 1.1049], 'Hand.R': [-0.5545, -0.0041, 1.1049], 'ShldrBend.L': [0.1701, 0.038, 1.4892], 'ForearmBend.L': [0.3615, 0.0098, 1.2975], 'ThighBend.L': [0.082, -0.018, 0.9876]}
+EVAL2 75 {'hip': [-0.0005, -0.0323, 1.0766], 'Hand.L': [0.5541, -0.0203, 1.1049], 'Hand.R': [-0.5545, -0.0041, 1.1049], 'ShldrBend.L': [0.1701, 0.038, 1.4892], 'ForearmBend.L': [0.3615, 0.0098, 1.2975], 'ThighBend.L': [0.082, -0.018, 0.9876]}
+EVAL2 150 {'hip': [-0.0005, -0.0323, 1.0766], 'Hand.L': [0.5541, -0.0203, 1.1049], 'Hand.R': [-0.5545, -0.0041, 1.1049], 'ShldrBend.L': [0.1701, 0.038, 1.4892], 'ForearmBend.L': [0.3615, 0.0098, 1.2975], 'ThighBend.L': [0.082, -0.018, 0.9876]}
+EVAL2 250 {'hip': [-0.0005, -0.0323, 1.0766], 'Hand.L': [0.5541, -0.0203, 1.1049], 'Hand.R': [-0.5545, -0.0041, 1.1049], 'ShldrBend.L': [0.1701, 0.038, 1.4892], 'ForearmBend.L': [0.3615, 0.0098, 1.2975], 'ThighBend.L': [0.082, -0.018, 0.9876]}
+EVAL2 400 {'hip': [-0.0005, -0.0323, 1.0766], 'Hand.L': [0.5541, -0.0203, 1.1049], 'Hand.R': [-0.5545, -0.0041, 1.1049], 'ShldrBend.L': [0.1701, 0.038, 1.4892], 'ForearmBend.L': [0.3615, 0.0098, 1.2975], 'ThighBend.L': [0.082, -0.018, 0.9876]}
+EVAL2 501 {'hip': [-0.0005, -0.0323, 1.0766], 'Hand.L': [0.5541, -0.0203, 1.1049], 'Hand.R': [-0.5545, -0.0041, 1.1049], 'ShldrBend.L': [0.1701, 0.038, 1.4892], 'ForearmBend.L': [0.3615, 0.0098, 1.2975], 'ThighBend.L': [0.082, -0.018, 0.9876]}
+EVAL2_DONE
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

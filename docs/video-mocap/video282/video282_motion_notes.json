@@ -1,0 +1,158 @@
+{
+ "video": 282,
+ "tile": 101,
+ "canonical_reel": "https://www.facebook.com/reel/1096925289892509/",
+ "owner": "Miss Anjela",
+ "profile": "61574768731891",
+ "status": "TRACKED",
+ "file": "v282.mp4",
+ "bytes": 1969426,
+ "codec": "vp9",
+ "width_px": 720,
+ "height_px": 1280,
+ "fps": 30.0,
+ "duration_s": 9.1,
+ "frames": 273,
+ "sha256": "8c47586f76064edb826053e70c0a23b2ec8e6ee5fbb80626d43ba11cbd704c17",
+ "h264_copy": false,
+ "tracks": {
+  "pose_33": "273/273",
+  "face_mesh_478": "1/273",
+  "face_blendshapes_52": "1/273",
+  "eyes_lips": "1/273",
+  "hands_2x21": "180/273",
+  "body_params": "273 rows"
+ },
+ "face_medians": {
+  "jawOpen": 0.0041,
+  "mouthPucker": 0.8502,
+  "mouthSmileLeft": 0.0,
+  "mouthSmileRight": 0.0,
+  "browInnerUp": 0.0106
+ },
+ "tongue_column": false,
+ "scene_cuts": [
+  0
+ ],
+ "segments": [
+  {
+   "frames": "0-272",
+   "label": "female",
+   "subjects": "single",
+   "description": "rear-view: opens door with key card, walks away down hotel corridor, heels, handbag"
+  }
+ ],
+ "lesson": "Rear-view indoor walk + door-open reference. Face 1/273 (rear view) \u2014 NOT a face reference. Hands 180/273 incl. door reach. NOT frontal/dance/poke.",
+ "body_notes": "Pixel/normalised units only, NOT cm. Jiggle NOT MEASURED. Not-visible parts NOT VISIBLE / NOT MEASURABLE, never estimated.",
+ "body_regions": {
+  "video": "282",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 273,
+  "segments": {
+   "0": {
+    "n_frames": 273,
+    "breast_L_cy": {
+     "n_visible": 273,
+     "amp_norm": 0.0031,
+     "freq_hz": 1.6483516483516483,
+     "bursts": [],
+     "peak_disp_frame": 101,
+     "peak_disp_norm": 0.0171,
+     "coverage": 1.0,
+     "mean_norm": 0.547
+    },
+    "breast_R_cy": {
+     "n_visible": 273,
+     "amp_norm": 0.0025,
+     "freq_hz": 1.6483516483516483,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0143,
+     "coverage": 1.0,
+     "mean_norm": 0.5451
+    },
+    "breast_L_cx": {
+     "n_visible": 273,
+     "amp_norm": 0.0043,
+     "freq_hz": 2.6373626373626373,
+     "bursts": [],
+     "peak_disp_frame": 51,
+     "peak_disp_norm": 0.0169,
+     "coverage": 1.0,
+     "mean_norm": 0.4169
+    },
+    "breast_R_cx": {
+     "n_visible": 273,
+     "amp_norm": 0.0035,
+     "freq_hz": 1.6483516483516483,
+     "bursts": [],
+     "peak_disp_frame": 120,
+     "peak_disp_norm": 0.0143,
+     "coverage": 1.0,
+     "mean_norm": 0.6576
+    },
+    "hip_L_cy": {
+     "n_visible": 273,
+     "amp_norm": 0.0044,
+     "freq_hz": 1.6483516483516483,
+     "bursts": [],
+     "peak_disp_frame": 102,
+     "peak_disp_norm": 0.0227,
+     "coverage": 1.0,
+     "mean_norm": 0.6741
+    },
+    "hip_R_cy": {
+     "n_visible": 273,
+     "amp_norm": 0.0043,
+     "freq_hz": 1.6483516483516483,
+     "bursts": [],
+     "peak_disp_frame": 102,
+     "peak_disp_norm": 0.0219,
+     "coverage": 1.0,
+     "mean_norm": 0.6741
+    },
+    "mons_cy": {
+     "n_visible": 254,
+     "amp_norm": 0.0055,
+     "freq_hz": 1.6304347826086958,
+     "bursts": [],
+     "peak_disp_frame": 102,
+     "peak_disp_norm": 0.0248,
+     "coverage": 0.93,
+     "mean_norm": 0.6865
+    },
+    "hip_cy": {
+     "n_visible": 273,
+     "amp_norm": 0.0044,
+     "freq_hz": 1.6483516483516483,
+     "bursts": [],
+     "peak_disp_frame": 102,
+     "peak_disp_norm": 0.0233,
+     "coverage": 1.0,
+     "mean_norm": 0.6746
+    },
+    "chest_cy": {
+     "n_visible": 273,
+     "amp_norm": 0.0027,
+     "freq_hz": 1.6483516483516483,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0137,
+     "coverage": 1.0,
+     "mean_norm": 0.5461
+    },
+    "hip_cx": {
+     "n_visible": 273,
+     "amp_norm": 0.0057,
+     "freq_hz": 1.6483516483516483,
+     "bursts": [],
+     "peak_disp_frame": 104,
+     "peak_disp_norm": 0.0219,
+     "coverage": 1.0,
+     "mean_norm": 0.5222
+    }
+   }
+  }
+ }
+}

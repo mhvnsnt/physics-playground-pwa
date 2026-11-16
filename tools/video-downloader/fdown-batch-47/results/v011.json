@@ -1,0 +1,54 @@
+{
+ "video": 11,
+ "share_link": "https://www.facebook.com/share/r/18gvwTU3MU/",
+ "reel_id": "1129657642937575",
+ "file_bytes": 1457459,
+ "sha256": "687de31a7ae62e9a483abfd65063dd6bb9ccea73e66cc3b1ad7afa114a73826e",
+ "codec": "H.264",
+ "width": 720,
+ "height": 1280,
+ "fps": 30,
+ "duration_s": 9.285,
+ "frames": 275,
+ "owner": "Melissa Coleman",
+ "caption": null,
+ "content": "One woman in a home gym (dumbbells, resistance bands, exercise balls, blue mat) doing bent-over dumbbell work, wearing a loose blue sweatshirt and light pants, barefoot. She looks toward the camera during the move. On-screen text reads 'WHEW'. Clothed throughout, single subject.",
+ "tracks": {
+  "pose": 275,
+  "face_mesh": 0,
+  "blendshapes": 0,
+  "eyes_lips": 0,
+  "hands_frames": 275,
+  "body_params_rows": 275
+ },
+ "body_parameter_medians": {
+  "shoulder_width_pose_norm_median": 0.2143,
+  "hip_width_pose_norm_median": 0.1316,
+  "hip_cx_median": 0.4628,
+  "hip_cy_median": 0.5018,
+  "hip_cx_range": [
+   0.2481,
+   0.6439
+  ],
+  "hip_cy_range": [
+   0.4596,
+   0.5921
+  ]
+ },
+ "silhouette_px_medians": {
+  "shoulder_width_mask_px": 346.0,
+  "hip_width_mask_px": 250.0,
+  "waist_width_mask_px": 288.0,
+  "chest_width_mask_px": 307.0,
+  "thigh_width_mask_px": 304.0,
+  "calf_width_mask_px": 361.0
+ },
+ "honesty_notes": "Normalised/pixel units only, NOT cm. Jiggle figures are motion-dominated detrend proxies, NOT tissue jiggle. No retarget, no ARKit/Rokoko.",
+ "blender_gameplay_lesson": [
+  "Bent-over hip-hinge posture with arm reach to a dumbbell \u2014 a reference for bent-over exercise poses.",
+  "Face layer is absent in this track (0/275 face frames \u2014 face angled/small in frame for the detector); expression data must come from another source.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing.",
+  "Pose widths are 2D projection spans in a bent-over posture, NOT anatomical widths."
+ ],
+ "buttocks": "Clothed, bent-over rear/side view at times; NOT MEASURED as 3D depth from 2D video; no depth claimed."
+}

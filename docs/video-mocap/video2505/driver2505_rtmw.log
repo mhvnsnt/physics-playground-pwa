@@ -1,0 +1,18 @@
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794164765.791413  129096 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794164766.112905  129107 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794164766.597080  129107 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794164813.718706  129812 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+video 1440x2560
+== 2505 clean ==
+== 2505 recover ==
+== 2505 regions ==
+regions frame 60 view=back
+regions frame 120 view=back
+regions frame 180 view=back
+regions frame 240 view=back
+== 2505 overlay ==
+== 2505 gate ==
+GATE 2505 : PASS []
+pipeline log: /home/hatch/workspace/video-mocap/video2505/rtmw/v2505_pipeline_rtmw.json

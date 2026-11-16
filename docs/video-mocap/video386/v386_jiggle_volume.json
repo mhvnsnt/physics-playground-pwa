@@ -1,0 +1,46 @@
+{
+  "video": "386",
+  "fps": 30.3,
+  "jiggle_proxies": {
+    "hips_vertical": {
+      "n": 451,
+      "amp_norm": 0.0079,
+      "freq_hz": 1.142128603104213
+    },
+    "hips_horizontal": {
+      "n": 451,
+      "amp_norm": 0.0145,
+      "freq_hz": 0.6046563192904657
+    },
+    "shoulders_vertical": {
+      "n": 451,
+      "amp_norm": 0.004,
+      "freq_hz": 0.9405764966740578
+    },
+    "hip_width": {
+      "n": 451,
+      "amp_norm": 0.0227,
+      "freq_hz": 1.0077605321507763
+    },
+    "waist_width": {
+      "n": 451,
+      "amp_norm": 0.0502,
+      "freq_hz": 1.4780487804878053
+    },
+    "chest_width": {
+      "n": 451,
+      "amp_norm": 0.0596,
+      "freq_hz": 0.806208425720621
+    }
+  },
+  "volume_proxy": {
+    "mean": 0.2329,
+    "std": 0.12264,
+    "n_frames": 451,
+    "note": "RELATIVE index from 2D mask widths only; NOT litres/cm/kg."
+  },
+  "mass_proxy": {
+    "note": "volume_proxy x assumed density = relative index ONLY; never reported as kg.",
+    "density_assumption": "uniform density assumed; no true mass measured from 2D video."
+  }
+}

@@ -1,0 +1,117 @@
+===== VIEWER v130 02:55:28 =====
+{
+ "video": "v130_overlay_v2.mp4",
+ "frames": 380,
+ "fps": 30.0,
+ "decoded": 380,
+ "verdict": "PASS",
+ "fail_reasons": []
+}
+===== VIEWER END v130 exit=0 02:55:46 =====
+copied viewer outputs to video130/round_t1/
+===== VIEWER v153 02:55:46 =====
+{
+ "video": "v153_overlay_v2.mp4",
+ "frames": 1917,
+ "fps": 30.0,
+ "decoded": 1917,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "bone stability: l_ankle-l_heel length cv 1.424 (mean 25.4 px, min 4.3, max 105.1)"
+ ]
+}
+===== VIEWER END v153 exit=0 02:58:40 =====
+copied viewer outputs to video153/round_t1/
+===== VIEWER v366 02:58:40 =====
+{
+ "video": "v366_overlay_v2.mp4",
+ "frames": 448,
+ "fps": 30.0,
+ "decoded": 448,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "bone stability: r_ankle-r_heel length cv 0.573 (mean 32.1 px, min 8.5, max 58.0)"
+ ]
+}
+===== VIEWER END v366 exit=0 02:59:01 =====
+copied viewer outputs to video366/round_t1/
+===== VIEWER v052 02:59:01 =====
+{
+ "video": "v052_overlay_v2.mp4",
+ "frames": 2154,
+ "fps": 29.997,
+ "decoded": 2154,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "bone stability: l_heel-l_foot length cv 0.563 (mean 43.5 px, min 7.9, max 100.6)",
+  "bone stability: r_ankle-r_heel length cv 0.574 (mean 12.3 px, min 0.5, max 31.2)"
+ ]
+}
+===== VIEWER END v052 exit=0 03:00:13 =====
+copied viewer outputs to video052/round_t1/
+===== VIEWER v085 03:00:13 =====
+{
+ "video": "v085_overlay_v2.mp4",
+ "frames": 272,
+ "fps": 30.0,
+ "decoded": 272,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "flicker: r_pinky toggles ok 18 times (limit 13, 272 frames)",
+  "flicker: r_index toggles ok 18 times (limit 13, 272 frames)",
+  "flicker: r_thumb toggles ok 16 times (limit 13, 272 frames)",
+  "flicker: l_pinky toggles ok 14 times (limit 13, 272 frames)",
+  "bone stability: l_ankle-l_heel length cv 0.545 (mean 17.0 px, min 6.9, max 37.3)"
+ ]
+}
+===== VIEWER END v085 exit=0 03:00:31 =====
+copied viewer outputs to video085/round_t1/
+===== VIEWER v011 03:00:31 =====
+{
+ "video": "v011_overlay_v2.mp4",
+ "frames": 275,
+ "fps": 30.0,
+ "decoded": 275,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "flicker: l_elbow toggles ok 14 times (limit 13, 275 frames)"
+ ]
+}
+===== VIEWER END v011 exit=0 03:00:44 =====
+copied viewer outputs to video011/round_t1/
+===== VIEWER v141 03:00:44 =====
+{
+ "video": "v141_overlay_v2.mp4",
+ "frames": 2353,
+ "fps": 30.0,
+ "decoded": 2353,
+ "verdict": "PASS",
+ "fail_reasons": []
+}
+===== VIEWER END v141 exit=0 03:03:33 =====
+copied viewer outputs to video141/round_t1/
+===== VIEWER v150 03:03:33 =====
+{
+ "video": "v150_overlay_v2.mp4",
+ "frames": 373,
+ "fps": 29.897,
+ "decoded": 373,
+ "verdict": "PASS",
+ "fail_reasons": []
+}
+===== VIEWER END v150 exit=0 03:04:00 =====
+copied viewer outputs to video150/round_t1/
+===== VIEWER v132 03:04:00 =====
+{
+ "video": "v132_overlay_v2.mp4",
+ "frames": 512,
+ "fps": 30.0,
+ "decoded": 512,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "flicker: l_foot toggles ok 36 times (limit 25, 512 frames)"
+ ]
+}
+===== VIEWER END v132 exit=0 03:04:31 =====
+copied viewer outputs to video132/round_t1/
+VIEWERS ALL DONE

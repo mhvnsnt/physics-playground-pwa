@@ -1,0 +1,178 @@
+{
+ "segments": [
+  [
+   0,
+   261
+  ]
+ ],
+ "pose": {
+  "frames": 262,
+  "jump_rejected": 296,
+  "bone_rejected": 346,
+  "out_of_frame_rejected": 1413,
+  "mask_rejected": 181,
+  "mask_checked": true,
+  "joints_ok": 5873,
+  "joints_total": 8646,
+  "jump_after": [
+   [
+    "nose",
+    4.0,
+    14.2
+   ],
+   [
+    "l_eye_in",
+    4.5,
+    14.0
+   ],
+   [
+    "l_eye",
+    4.7,
+    13.7
+   ],
+   [
+    "l_eye_out",
+    4.8,
+    13.6
+   ],
+   [
+    "r_eye_in",
+    3.6,
+    14.1
+   ],
+   [
+    "r_eye",
+    3.8,
+    14.2
+   ],
+   [
+    "r_eye_out",
+    3.7,
+    14.5
+   ],
+   [
+    "l_ear",
+    4.3,
+    14.3
+   ],
+   [
+    "r_ear",
+    3.4,
+    16.3
+   ],
+   [
+    "l_mouth",
+    4.3,
+    13.3
+   ],
+   [
+    "r_mouth",
+    3.7,
+    15.2
+   ],
+   [
+    "l_shoulder",
+    3.5,
+    10.0
+   ],
+   [
+    "r_shoulder",
+    3.9,
+    17.6
+   ],
+   [
+    "l_elbow",
+    6.6,
+    13.9
+   ],
+   [
+    "r_elbow",
+    6.9,
+    17.0
+   ],
+   [
+    "l_wrist",
+    6.7,
+    12.9
+   ],
+   [
+    "r_wrist",
+    6.7,
+    13.7
+   ],
+   [
+    "l_pinky",
+    7.7,
+    14.8
+   ],
+   [
+    "r_pinky",
+    7.8,
+    16.5
+   ],
+   [
+    "l_index",
+    7.2,
+    13.9
+   ],
+   [
+    "r_index",
+    7.7,
+    15.9
+   ],
+   [
+    "l_thumb",
+    7.0,
+    13.2
+   ],
+   [
+    "r_thumb",
+    7.0,
+    14.6
+   ],
+   [
+    "l_hip",
+    11.7,
+    22.9
+   ],
+   [
+    "r_hip",
+    11.3,
+    20.1
+   ],
+   [
+    "l_knee",
+    10.5,
+    19.6
+   ]
+  ],
+  "bone_rejected_smoothed": 48,
+  "min_run_dropped": 1188,
+  "min_run_frames": 10,
+  "jump_before_med": 26.3,
+  "jump_before_p95": 531.7
+ },
+ "face": {
+  "face_nose_teleports": 0
+ },
+ "hands": {
+  "hands_dropped_wrist_gate": 0
+ },
+ "view_correction": {
+  "0-261": {
+   "rule": "min-run 10, no segment forcing",
+   "reassigned": 12,
+   "detected": 255,
+   "counts": {
+    "back": 255
+   },
+   "runs": [
+    [
+     "back",
+     0,
+     261
+    ]
+   ]
+  }
+ }
+}

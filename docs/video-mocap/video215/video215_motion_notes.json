@@ -1,0 +1,149 @@
+{
+ "blender_gameplay_lesson": "Pout-led face performance with the best side-eye glances in this batch: held pout -> sideways eye roll/glance -> wide-eyed smile -> smiling side glance, tracked cleanly for all 583 frames with no gaps. Pairs with 143 (eye rolls), 168 (eye roll + tongue-out), 211 (pout/tongue-out): 215 adds sustained pout + lateral gaze as a combinable layer. NOT a body/walk/dance/poke reference. No poke/press/dent \u2014 do not use for belly-poke parameters.",
+ "body_params": {
+  "buttocks": "NOT VISIBLE",
+  "jiggle": "NOT MEASURED",
+  "note": "Body below chest NOT in frame; mask widths are crop spans only.",
+  "thigh_gap": "NOT MEASURABLE"
+ },
+ "content": "Single woman, head-and-shoulders selfie indoors, jersey top: held pout, sideways eye roll/glance, wide-eyed smile, smiling side glance at the end.",
+ "download_route": "pinned yt-dlp route by the 9-link batch job (file already on disk); resume job fixed the truncated working copy and re-tracked in full, no re-download",
+ "face_medians_detected_frames": {
+  "browInnerUp": 0.1448,
+  "browInnerUp_note": "low median, no close-up saturation here \u2014 face sits further from the lens",
+  "eyeBlinkLeft": 0.4023,
+  "eyeBlink_note": "side-eye glances drive these scores \u2014 NOT a blink rate",
+  "gaze_dx_medians": {
+   "L": -0.0237,
+   "R": 0.0269
+  },
+  "gaze_dx_ranges": {
+   "L": "-0.2066 to 0.0757",
+   "R": "-0.1995 to 0.1966"
+  },
+  "jawOpen": 0.0029,
+  "jawOpen_max": 0.2447,
+  "jawOpen_max_frame": 132,
+  "mouthPucker": 0.1883,
+  "mouthPucker_max": 0.9745,
+  "mouthPucker_max_frame": 505,
+  "mouthPucker_note": "frame 505 lies in the previously-missing tail \u2014 the truncation fix recovered the clip's strongest pucker moment",
+  "mouthSmileLeft_max": 0.7921,
+  "mouthSmileRight_max": 0.8429
+ },
+ "file": {
+  "bytes": 4600460,
+  "codec": "AV1",
+  "duration_s": 19.457,
+  "fps": 30,
+  "frames": 584,
+  "height": 1920,
+  "mp4": "v215.mp4",
+  "sha256": "59a0ded9e35c08f98bbbfde3bbe8e7a2f0714758ca5826cf957f737f66c3b39d",
+  "width": 1080,
+  "working_copy": "v215-h264.mp4 (H.264, 1080x1920, 6253011 B, tracking source; tracker read 583 frames, nominal 584). Truncated 449-frame copy preserved as v215-h264-TRUNCATED-449f.mp4; partial first track in truncated-449-run/."
+ },
+ "limits": [
+  "Tracking CSVs are not playable clips; no retarget claimed.",
+  "No cm measurements.",
+  "No ARKit/Rokoko claims.",
+  "No tongue column invented.",
+  "Nothing pushed."
+ ],
+ "segments": [
+  {
+   "frames": "0-582",
+   "label": "FEMALE single-subject, head-and-shoulders selfie, pout -> side-eye glance -> wide-eyed smile -> smiling side glance"
+  }
+ ],
+ "share": "https://www.facebook.com/share/r/1EtVv4MtCn/",
+ "tracks": {
+  "eyes_lips": "583/583",
+  "face_blendshapes": "583/583 (no tongue column)",
+  "face_mesh": "583/583, one continuous run 0-582",
+  "hands": "0/583 (out of frame, real result)",
+  "pose": "583/583 (head/shoulders only in frame)",
+  "silhouette_body_params": "583 rows (crop span only)"
+ },
+ "body_regions": {
+  "video": "215",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 583,
+  "segments": {
+   "0": {
+    "n_frames": 583,
+    "breast_L_cy": {
+     "n_visible": 53,
+     "amp_norm": 0.0052,
+     "freq_hz": 2.8125,
+     "bursts": [],
+     "peak_disp_frame": 464,
+     "peak_disp_norm": 0.0124,
+     "coverage": 0.091,
+     "mean_norm": 0.9907
+    },
+    "breast_R_cy": {
+     "n_visible": 53,
+     "amp_norm": 0.0052,
+     "freq_hz": 2.8125,
+     "bursts": [],
+     "peak_disp_frame": 464,
+     "peak_disp_norm": 0.0125,
+     "coverage": 0.091,
+     "mean_norm": 0.9907
+    },
+    "breast_L_cx": {
+     "n_visible": 53,
+     "amp_norm": 0.0075,
+     "freq_hz": 1.875,
+     "bursts": [],
+     "peak_disp_frame": 454,
+     "peak_disp_norm": 0.0303,
+     "coverage": 0.091,
+     "mean_norm": 0.2732
+    },
+    "breast_R_cx": {
+     "n_visible": 53,
+     "amp_norm": 0.0053,
+     "freq_hz": 1.875,
+     "bursts": [],
+     "peak_disp_frame": 443,
+     "peak_disp_norm": 0.0153,
+     "coverage": 0.091,
+     "mean_norm": 0.771
+    },
+    "hip_cy": {
+     "n_visible": 583,
+     "amp_norm": 0.013,
+     "freq_hz": 1.8524871355060035,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0572,
+     "coverage": 1.0,
+     "mean_norm": 1.7675
+    },
+    "chest_cy": {
+     "n_visible": 53,
+     "amp_norm": 0.0052,
+     "freq_hz": 2.8125,
+     "bursts": [],
+     "peak_disp_frame": 464,
+     "peak_disp_norm": 0.0124,
+     "coverage": 0.091,
+     "mean_norm": 0.9907
+    },
+    "hip_cx": {
+     "n_visible": 583,
+     "amp_norm": 0.0164,
+     "freq_hz": 2.109777015437393,
+     "bursts": [],
+     "peak_disp_frame": 228,
+     "peak_disp_norm": 0.0889,
+     "coverage": 1.0,
+     "mean_norm": 0.5569
+    }
+   }
+  }
+ }
+}

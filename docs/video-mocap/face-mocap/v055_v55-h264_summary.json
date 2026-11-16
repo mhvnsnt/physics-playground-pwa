@@ -1,0 +1,56 @@
+{
+ "sampled_frames": 134,
+ "source_fps": 30.0,
+ "sampled_fps": 10.0,
+ "face_detect_rate": 0.746,
+ "hands_any_rate": 0.522,
+ "pose_detect_rate": 0.993,
+ "seg_detect_rate": 1.0,
+ "mean_shoulder_w_norm": 0.3498,
+ "mean_chest_w_norm": 0.6927,
+ "mean_waist_w_norm": 0.6682,
+ "mean_hip_w_norm": 0.6014,
+ "mean_butt_w_norm": 0.6014,
+ "mean_thigh_w_L": 0.5787,
+ "mean_thigh_w_R": 0.58,
+ "mean_calf_w_L": 0.0289,
+ "mean_calf_w_R": 0.0416,
+ "mean_thigh_gap_norm": 0.0186,
+ "butt_lobes_visible_frames": 21,
+ "mean_blink_L": 0.5249,
+ "mean_blink_R": 0.4878,
+ "mean_jaw_open": 0.0352,
+ "mean_mouth_width_norm": 0.4038,
+ "jiggle_proxies": {
+  "buttocks": {
+   "rms": 0.0838,
+   "dom_freq_hz": 0.9022556390977443,
+   "peak": 0.2553,
+   "n": 133
+  },
+  "thighs": {
+   "rms": 0.0497,
+   "dom_freq_hz": 0.9774436090225563,
+   "peak": 0.2104,
+   "n": 133
+  },
+  "chest": {
+   "rms": 0.0935,
+   "dom_freq_hz": 0.9022556390977443,
+   "peak": 0.271,
+   "n": 133
+  },
+  "belly_waist": {
+   "rms": 0.0977,
+   "dom_freq_hz": 0.6015037593984962,
+   "peak": 0.2919,
+   "n": 133
+  },
+  "hip_centre_y": {
+   "rms": 0.0188,
+   "dom_freq_hz": 0.8270676691729323,
+   "peak": 0.0717,
+   "n": 133
+  }
+ }
+}

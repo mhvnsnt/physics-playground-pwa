@@ -1,0 +1,2117 @@
+{
+  "materials": {
+    "Torso-5": {
+      "name": "Torso-5",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Torso-5",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Torso-5",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    "Face-3": {
+      "name": "Face-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Face-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Face-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Face_B",
+          "image": "Kiriko_Face_B",
+          "filepath": "//textures/Kiriko_Face_B.png"
+        },
+        {
+          "node": "Kiriko_Face_S",
+          "image": "Kiriko_Face_S",
+          "filepath": "//textures/Kiriko_Face_S.jpg"
+        }
+      ]
+    },
+    "Lips-3": {
+      "name": "Lips-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 6,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Face_B",
+          "image": "Kiriko_Face_B",
+          "filepath": "//textures/Kiriko_Face_B.png"
+        },
+        {
+          "node": "Kiriko_Face_D",
+          "image": "Kiriko_Face_D",
+          "filepath": "//textures/Kiriko_Face_D.png"
+        },
+        {
+          "node": "Kiriko_Face_S",
+          "image": "Kiriko_Face_S",
+          "filepath": "//textures/Kiriko_Face_S.jpg"
+        }
+      ]
+    },
+    "Teeth-3": {
+      "name": "Teeth-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 6,
+        "TEX_IMAGE": 1,
+        "GAMMA": 1,
+        "MIX": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Mouth_D",
+          "image": "Kiriko_Mouth_D",
+          "filepath": "//textures/Kiriko_Mouth_D.jpg"
+        }
+      ]
+    },
+    "Ears-3": {
+      "name": "Ears-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 8,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Ears-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Ears-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Face_B",
+          "image": "Kiriko_Face_B",
+          "filepath": "//textures/Kiriko_Face_B.png"
+        },
+        {
+          "node": "Kiriko_Face_D",
+          "image": "Kiriko_Face_D",
+          "filepath": "//textures/Kiriko_Face_D.png"
+        },
+        {
+          "node": "Kiriko_Face_S",
+          "image": "Kiriko_Face_S",
+          "filepath": "//textures/Kiriko_Face_S.jpg"
+        }
+      ]
+    },
+    "Legs-3": {
+      "name": "Legs-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Legs-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Legs-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Legs_B",
+          "image": "Kiriko_Legs_B",
+          "filepath": "//textures/Kiriko_Legs_B.png"
+        },
+        {
+          "node": "Kiriko_Legs_S",
+          "image": "Kiriko_Legs_S",
+          "filepath": "//textures/Kiriko_Legs_S.jpg"
+        }
+      ]
+    },
+    "EyeSocket-3": {
+      "name": "EyeSocket-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 5,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Face_B",
+          "image": "Kiriko_Face_B",
+          "filepath": "//textures/Kiriko_Face_B.png"
+        },
+        {
+          "node": "Kiriko_Face_D",
+          "image": "Kiriko_Face_D",
+          "filepath": "//textures/Kiriko_Face_D.png"
+        },
+        {
+          "node": "Kiriko_Face_S",
+          "image": "Kiriko_Face_S",
+          "filepath": "//textures/Kiriko_Face_S.jpg"
+        }
+      ]
+    },
+    "Mouth-3": {
+      "name": "Mouth-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 5,
+        "TEX_IMAGE": 1,
+        "GAMMA": 1,
+        "MIX": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Mouth_D",
+          "image": "Kiriko_Mouth_D",
+          "filepath": "//textures/Kiriko_Mouth_D.jpg"
+        }
+      ]
+    },
+    "Arms-4": {
+      "name": "Arms-4",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Arms-4",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Arms-4",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Arms_B",
+          "image": "Kiriko_Arms_B",
+          "filepath": "//textures/Kiriko_Arms_B.png"
+        },
+        {
+          "node": "Kiriko_Arms_S",
+          "image": "Kiriko_Arms_S",
+          "filepath": "//textures/Kiriko_Arms_S.jpg"
+        }
+      ]
+    },
+    "Pupils-3": {
+      "name": "Pupils-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "NORMAL_MAP": 2,
+        "BUMP": 2,
+        "GROUP": 4,
+        "INVERT": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Diffuse",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyes_N",
+          "image": "Kiriko_Eyes_N",
+          "filepath": "//textures/Kiriko_Eyes_N.png"
+        },
+        {
+          "node": "Kiriko_Eyes_B",
+          "image": "Kiriko_Eyes_B",
+          "filepath": "//textures/Kiriko_Eyes_B.png"
+        },
+        {
+          "node": "Kiriko_Eyes_D",
+          "image": "Kiriko_Eyes_D",
+          "filepath": "//textures/Kiriko_Eyes_D.jpg"
+        }
+      ]
+    },
+    "EyeMoisture-4": {
+      "name": "EyeMoisture-4",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 1,
+        "GAMMA": 1,
+        "BUMP": 1,
+        "GROUP": 3,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Thin Wall",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyes_B",
+          "image": "Kiriko_Eyes_B",
+          "filepath": "//textures/Kiriko_Eyes_B.png"
+        }
+      ]
+    },
+    "Fingernails-3": {
+      "name": "Fingernails-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 7,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Fingernails-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Fingernails-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Arms_B",
+          "image": "Kiriko_Arms_B",
+          "filepath": "//textures/Kiriko_Arms_B.png"
+        },
+        {
+          "node": "Kiriko_Arms_D",
+          "image": "Kiriko_Arms_D",
+          "filepath": "//textures/Kiriko_Arms_D.png"
+        },
+        {
+          "node": "Kiriko_Arms_S",
+          "image": "Kiriko_Arms_S",
+          "filepath": "//textures/Kiriko_Arms_S.jpg"
+        }
+      ]
+    },
+    "Cornea-3": {
+      "name": "Cornea-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 4,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": []
+    },
+    "Irises-3": {
+      "name": "Irises-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "NORMAL_MAP": 2,
+        "BUMP": 2,
+        "GROUP": 5,
+        "INVERT": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Glossy",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyes_N",
+          "image": "Kiriko_Eyes_N",
+          "filepath": "//textures/Kiriko_Eyes_N.png"
+        },
+        {
+          "node": "Kiriko_Eyes_B",
+          "image": "Kiriko_Eyes_B",
+          "filepath": "//textures/Kiriko_Eyes_B.png"
+        },
+        {
+          "node": "Kiriko_Eyes_D",
+          "image": "Kiriko_Eyes_D",
+          "filepath": "//textures/Kiriko_Eyes_D.jpg"
+        }
+      ]
+    },
+    "Sclera-3": {
+      "name": "Sclera-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "NORMAL_MAP": 2,
+        "BUMP": 2,
+        "GROUP": 5,
+        "INVERT": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Glossy",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyes_B",
+          "image": "Kiriko_Eyes_B",
+          "filepath": "//textures/Kiriko_Eyes_B.png"
+        },
+        {
+          "node": "Kiriko_Eyes_D",
+          "image": "Kiriko_Eyes_D",
+          "filepath": "//textures/Kiriko_Eyes_D.jpg"
+        }
+      ]
+    },
+    "Toenails-3": {
+      "name": "Toenails-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 7,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Toenails-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Toenails-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Legs_B",
+          "image": "Kiriko_Legs_B",
+          "filepath": "//textures/Kiriko_Legs_B.png"
+        },
+        {
+          "node": "Kiriko_Legs_D",
+          "image": "Kiriko_Legs_D",
+          "filepath": "//textures/Kiriko_Legs_D.png"
+        },
+        {
+          "node": "Kiriko_Legs_S",
+          "image": "Kiriko_Legs_S",
+          "filepath": "//textures/Kiriko_Legs_S.jpg"
+        }
+      ]
+    },
+    "Torso-6": {
+      "name": "Torso-6",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 9,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    "Gen-1": {
+      "name": "Gen-1",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "UVMAP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Gen-1",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Gen-1",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    "AP_Anus-1": {
+      "name": "AP_Anus-1",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "UVMAP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_AP_Anus-1",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_AP_Anus-1",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    "Torso-8": {
+      "name": "Torso-8",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 11,
+        "INVERT": 1,
+        "MATH": 2,
+        "UVMAP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Torso-8",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Torso-8",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    "Arms-6": {
+      "name": "Arms-6",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 11,
+        "INVERT": 1,
+        "MATH": 2,
+        "UVMAP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Arms-6",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Arms-6",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Arms_B",
+          "image": "Kiriko_Arms_B",
+          "filepath": "//textures/Kiriko_Arms_B.png"
+        },
+        {
+          "node": "Kiriko_Arms_S",
+          "image": "Kiriko_Arms_S",
+          "filepath": "//textures/Kiriko_Arms_S.jpg"
+        }
+      ]
+    },
+    "Main-1": {
+      "name": "Main-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "NORMAL_MAP": 1,
+        "GROUP": 3,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "KirikoHair_Normal",
+          "image": "KirikoHair_Normal",
+          "filepath": "//textures/KirikoHair_Normal.png"
+        },
+        {
+          "node": "Kiriko_Hair_D",
+          "image": "Kiriko_Hair_D",
+          "filepath": "//textures/Kiriko_Hair_D.png"
+        }
+      ]
+    },
+    "Bow-1": {
+      "name": "Bow-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "NORMAL_MAP": 1,
+        "GROUP": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Diffuse",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Base_N",
+          "image": "Kiriko_Base_N",
+          "filepath": "//textures/Kiriko_Base_N.png"
+        },
+        {
+          "node": "Kiriko_Base_D",
+          "image": "Kiriko_Base_D",
+          "filepath": "//textures/Kiriko_Base_D.png"
+        }
+      ]
+    },
+    "HairA-1": {
+      "name": "HairA-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "NORMAL_MAP": 1,
+        "GROUP": 4,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "KirikoHair_Normal",
+          "image": "KirikoHair_Normal",
+          "filepath": "//textures/KirikoHair_Normal.png"
+        },
+        {
+          "node": "C2",
+          "image": "C2",
+          "filepath": "//textures/C2.png"
+        },
+        {
+          "node": "KirikoHair_OP",
+          "image": "KirikoHair_OP",
+          "filepath": "//textures/KirikoHair_OP.png"
+        }
+      ]
+    },
+    "HairB-1": {
+      "name": "HairB-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "NORMAL_MAP": 1,
+        "GROUP": 4,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "KirikoHair_Normal",
+          "image": "KirikoHair_Normal",
+          "filepath": "//textures/KirikoHair_Normal.png"
+        },
+        {
+          "node": "C2",
+          "image": "C2",
+          "filepath": "//textures/C2.png"
+        },
+        {
+          "node": "KirikoHair_O",
+          "image": "KirikoHair_O",
+          "filepath": "//textures/KirikoHair_O.png"
+        }
+      ]
+    },
+    "Layer1-1": {
+      "name": "Layer1-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 6,
+        "OUTPUT_MATERIAL": 1,
+        "VALUE": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        },
+        {
+          "from": "VALUE",
+          "from_name": "Value",
+          "socket": "Value"
+        }
+      ],
+      "image_nodes": []
+    },
+    "Layer2-1": {
+      "name": "Layer2-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 6,
+        "OUTPUT_MATERIAL": 1,
+        "VALUE": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        },
+        {
+          "from": "VALUE",
+          "from_name": "Value",
+          "socket": "Value"
+        }
+      ],
+      "image_nodes": []
+    },
+    "EyeMoisture-5": {
+      "name": "EyeMoisture-5",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 3,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Thin Wall",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": []
+    },
+    "Eyelashes-1": {
+      "name": "Eyelashes-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 3,
+        "TEX_IMAGE": 1,
+        "GAMMA": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyelashes",
+          "image": "Kiriko_Eyelashes",
+          "filepath": "//textures/Kiriko_Eyelashes.jpg"
+        }
+      ]
+    }
+  },
+  "images_total": 74,
+  "Kiriko Mesh": [
+    {
+      "name": "Torso-5",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Torso-5",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Torso-5",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Face-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Face-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Face-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Face_B",
+          "image": "Kiriko_Face_B",
+          "filepath": "//textures/Kiriko_Face_B.png"
+        },
+        {
+          "node": "Kiriko_Face_S",
+          "image": "Kiriko_Face_S",
+          "filepath": "//textures/Kiriko_Face_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Lips-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 6,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Face_B",
+          "image": "Kiriko_Face_B",
+          "filepath": "//textures/Kiriko_Face_B.png"
+        },
+        {
+          "node": "Kiriko_Face_D",
+          "image": "Kiriko_Face_D",
+          "filepath": "//textures/Kiriko_Face_D.png"
+        },
+        {
+          "node": "Kiriko_Face_S",
+          "image": "Kiriko_Face_S",
+          "filepath": "//textures/Kiriko_Face_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Teeth-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 6,
+        "TEX_IMAGE": 1,
+        "GAMMA": 1,
+        "MIX": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Mouth_D",
+          "image": "Kiriko_Mouth_D",
+          "filepath": "//textures/Kiriko_Mouth_D.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Ears-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 8,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Ears-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Ears-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Face_B",
+          "image": "Kiriko_Face_B",
+          "filepath": "//textures/Kiriko_Face_B.png"
+        },
+        {
+          "node": "Kiriko_Face_D",
+          "image": "Kiriko_Face_D",
+          "filepath": "//textures/Kiriko_Face_D.png"
+        },
+        {
+          "node": "Kiriko_Face_S",
+          "image": "Kiriko_Face_S",
+          "filepath": "//textures/Kiriko_Face_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Legs-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Legs-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Legs-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Legs_B",
+          "image": "Kiriko_Legs_B",
+          "filepath": "//textures/Kiriko_Legs_B.png"
+        },
+        {
+          "node": "Kiriko_Legs_S",
+          "image": "Kiriko_Legs_S",
+          "filepath": "//textures/Kiriko_Legs_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "EyeSocket-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 5,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Face_B",
+          "image": "Kiriko_Face_B",
+          "filepath": "//textures/Kiriko_Face_B.png"
+        },
+        {
+          "node": "Kiriko_Face_D",
+          "image": "Kiriko_Face_D",
+          "filepath": "//textures/Kiriko_Face_D.png"
+        },
+        {
+          "node": "Kiriko_Face_S",
+          "image": "Kiriko_Face_S",
+          "filepath": "//textures/Kiriko_Face_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Mouth-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 5,
+        "TEX_IMAGE": 1,
+        "GAMMA": 1,
+        "MIX": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Mouth_D",
+          "image": "Kiriko_Mouth_D",
+          "filepath": "//textures/Kiriko_Mouth_D.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Arms-4",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Arms-4",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Arms-4",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Arms_B",
+          "image": "Kiriko_Arms_B",
+          "filepath": "//textures/Kiriko_Arms_B.png"
+        },
+        {
+          "node": "Kiriko_Arms_S",
+          "image": "Kiriko_Arms_S",
+          "filepath": "//textures/Kiriko_Arms_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Pupils-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "NORMAL_MAP": 2,
+        "BUMP": 2,
+        "GROUP": 4,
+        "INVERT": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Diffuse",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyes_N",
+          "image": "Kiriko_Eyes_N",
+          "filepath": "//textures/Kiriko_Eyes_N.png"
+        },
+        {
+          "node": "Kiriko_Eyes_B",
+          "image": "Kiriko_Eyes_B",
+          "filepath": "//textures/Kiriko_Eyes_B.png"
+        },
+        {
+          "node": "Kiriko_Eyes_D",
+          "image": "Kiriko_Eyes_D",
+          "filepath": "//textures/Kiriko_Eyes_D.jpg"
+        }
+      ]
+    },
+    {
+      "name": "EyeMoisture-4",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 1,
+        "GAMMA": 1,
+        "BUMP": 1,
+        "GROUP": 3,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Thin Wall",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyes_B",
+          "image": "Kiriko_Eyes_B",
+          "filepath": "//textures/Kiriko_Eyes_B.png"
+        }
+      ]
+    },
+    {
+      "name": "Fingernails-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 7,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Fingernails-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Fingernails-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Arms_B",
+          "image": "Kiriko_Arms_B",
+          "filepath": "//textures/Kiriko_Arms_B.png"
+        },
+        {
+          "node": "Kiriko_Arms_D",
+          "image": "Kiriko_Arms_D",
+          "filepath": "//textures/Kiriko_Arms_D.png"
+        },
+        {
+          "node": "Kiriko_Arms_S",
+          "image": "Kiriko_Arms_S",
+          "filepath": "//textures/Kiriko_Arms_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Cornea-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 4,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": []
+    },
+    {
+      "name": "Irises-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "NORMAL_MAP": 2,
+        "BUMP": 2,
+        "GROUP": 5,
+        "INVERT": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Glossy",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyes_N",
+          "image": "Kiriko_Eyes_N",
+          "filepath": "//textures/Kiriko_Eyes_N.png"
+        },
+        {
+          "node": "Kiriko_Eyes_B",
+          "image": "Kiriko_Eyes_B",
+          "filepath": "//textures/Kiriko_Eyes_B.png"
+        },
+        {
+          "node": "Kiriko_Eyes_D",
+          "image": "Kiriko_Eyes_D",
+          "filepath": "//textures/Kiriko_Eyes_D.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Sclera-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "NORMAL_MAP": 2,
+        "BUMP": 2,
+        "GROUP": 5,
+        "INVERT": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Glossy",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyes_B",
+          "image": "Kiriko_Eyes_B",
+          "filepath": "//textures/Kiriko_Eyes_B.png"
+        },
+        {
+          "node": "Kiriko_Eyes_D",
+          "image": "Kiriko_Eyes_D",
+          "filepath": "//textures/Kiriko_Eyes_D.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Toenails-3",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 2,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "BUMP": 2,
+        "GROUP": 7,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Toenails-3",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Ultimate Moisture Shell_Toenails-3",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Legs_B",
+          "image": "Kiriko_Legs_B",
+          "filepath": "//textures/Kiriko_Legs_B.png"
+        },
+        {
+          "node": "Kiriko_Legs_D",
+          "image": "Kiriko_Legs_D",
+          "filepath": "//textures/Kiriko_Legs_D.png"
+        },
+        {
+          "node": "Kiriko_Legs_S",
+          "image": "Kiriko_Legs_S",
+          "filepath": "//textures/Kiriko_Legs_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Torso-6",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 9,
+        "INVERT": 1,
+        "MATH": 2,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Gen-1",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "UVMAP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Gen-1",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Gen-1",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "AP_Anus-1",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 10,
+        "INVERT": 1,
+        "MATH": 2,
+        "UVMAP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_AP_Anus-1",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_AP_Anus-1",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Torso-8",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 11,
+        "INVERT": 1,
+        "MATH": 2,
+        "UVMAP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Torso-8",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Torso-8",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Body_B",
+          "image": "Kiriko_Body_B",
+          "filepath": "//textures/Kiriko_Body_B.png"
+        },
+        {
+          "node": "Kiriko_Body_S",
+          "image": "Kiriko_Body_S",
+          "filepath": "//textures/Kiriko_Body_S.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Arms-6",
+      "use_nodes": true,
+      "node_types": {
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "BUMP": 2,
+        "GROUP": 11,
+        "INVERT": 1,
+        "MATH": 2,
+        "UVMAP": 1,
+        "OUTPUT_MATERIAL": 1,
+        "TEX_COORD": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Arms-6",
+          "socket": "BSDF"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Volume",
+          "socket": "Volume"
+        },
+        {
+          "from": "GROUP",
+          "from_name": "Advaced Pussy Redux Shell_Arms-6",
+          "socket": "Displacement"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Arms_B",
+          "image": "Kiriko_Arms_B",
+          "filepath": "//textures/Kiriko_Arms_B.png"
+        },
+        {
+          "node": "Kiriko_Arms_S",
+          "image": "Kiriko_Arms_S",
+          "filepath": "//textures/Kiriko_Arms_S.jpg"
+        }
+      ]
+    }
+  ],
+  "Kiriko Hair Mesh": [
+    {
+      "name": "Main-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "NORMAL_MAP": 1,
+        "GROUP": 3,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Top Coat",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "KirikoHair_Normal",
+          "image": "KirikoHair_Normal",
+          "filepath": "//textures/KirikoHair_Normal.png"
+        },
+        {
+          "node": "Kiriko_Hair_D",
+          "image": "Kiriko_Hair_D",
+          "filepath": "//textures/Kiriko_Hair_D.png"
+        }
+      ]
+    },
+    {
+      "name": "Bow-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 2,
+        "GAMMA": 2,
+        "NORMAL_MAP": 1,
+        "GROUP": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Diffuse",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Base_N",
+          "image": "Kiriko_Base_N",
+          "filepath": "//textures/Kiriko_Base_N.png"
+        },
+        {
+          "node": "Kiriko_Base_D",
+          "image": "Kiriko_Base_D",
+          "filepath": "//textures/Kiriko_Base_D.png"
+        }
+      ]
+    },
+    {
+      "name": "HairA-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "NORMAL_MAP": 1,
+        "GROUP": 4,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "KirikoHair_Normal",
+          "image": "KirikoHair_Normal",
+          "filepath": "//textures/KirikoHair_Normal.png"
+        },
+        {
+          "node": "C2",
+          "image": "C2",
+          "filepath": "//textures/C2.png"
+        },
+        {
+          "node": "KirikoHair_OP",
+          "image": "KirikoHair_OP",
+          "filepath": "//textures/KirikoHair_OP.png"
+        }
+      ]
+    },
+    {
+      "name": "HairB-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "TEX_IMAGE": 3,
+        "GAMMA": 3,
+        "NORMAL_MAP": 1,
+        "GROUP": 4,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "KirikoHair_Normal",
+          "image": "KirikoHair_Normal",
+          "filepath": "//textures/KirikoHair_Normal.png"
+        },
+        {
+          "node": "C2",
+          "image": "C2",
+          "filepath": "//textures/C2.png"
+        },
+        {
+          "node": "KirikoHair_O",
+          "image": "KirikoHair_O",
+          "filepath": "//textures/KirikoHair_O.png"
+        }
+      ]
+    }
+  ],
+  "Kiriko Eyebrowns Mesh": [
+    {
+      "name": "Layer1-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 6,
+        "OUTPUT_MATERIAL": 1,
+        "VALUE": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        },
+        {
+          "from": "VALUE",
+          "from_name": "Value",
+          "socket": "Value"
+        }
+      ],
+      "image_nodes": []
+    },
+    {
+      "name": "Layer2-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 6,
+        "OUTPUT_MATERIAL": 1,
+        "VALUE": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        },
+        {
+          "from": "VALUE",
+          "from_name": "Value",
+          "socket": "Value"
+        }
+      ],
+      "image_nodes": []
+    }
+  ],
+  "Genesis 8 Female Eyelashes Mesh": [
+    {
+      "name": "EyeMoisture-5",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 3,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Thin Wall",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": []
+    },
+    {
+      "name": "Eyelashes-1",
+      "use_nodes": true,
+      "node_types": {
+        "UVMAP": 1,
+        "GROUP": 3,
+        "TEX_IMAGE": 1,
+        "GAMMA": 1,
+        "OUTPUT_MATERIAL": 1
+      },
+      "output_links": [
+        {
+          "from": "GROUP",
+          "from_name": "DAZ Transparent",
+          "socket": "BSDF"
+        }
+      ],
+      "image_nodes": [
+        {
+          "node": "Kiriko_Eyelashes",
+          "image": "Kiriko_Eyelashes",
+          "filepath": "//textures/Kiriko_Eyelashes.jpg"
+        }
+      ]
+    }
+  ]
+}

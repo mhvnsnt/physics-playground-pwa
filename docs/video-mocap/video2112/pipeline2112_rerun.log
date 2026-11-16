@@ -1,0 +1,13 @@
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794114723.044375    3340 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794114723.250243    3349 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114723.464261    3349 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114770.546461    3533 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=front
+regions frame 120 view=back
+regions frame 180 view=side
+regions frame 240 view=front

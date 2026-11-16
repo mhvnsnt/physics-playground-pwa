@@ -1,0 +1,55 @@
+{
+ "viewer_verdict": "FAIL",
+ "viewer_fail_reasons": [
+  "jitter: worst median 21.6 px/frame (limit 15.0)"
+ ],
+ "viewer_bone_list": "current",
+ "viewer_flicker_worst": [
+  {
+   "joint": "nose",
+   "toggles": 4
+  },
+  {
+   "joint": "r_eye",
+   "toggles": 4
+  },
+  {
+   "joint": "r_ear",
+   "toggles": 4
+  },
+  {
+   "joint": "r_wrist",
+   "toggles": 4
+  },
+  {
+   "joint": "r_knee",
+   "toggles": 4
+  },
+  {
+   "joint": "r_ankle",
+   "toggles": 4
+  },
+  {
+   "joint": "l_eye",
+   "toggles": 2
+  },
+  {
+   "joint": "l_ear",
+   "toggles": 2
+  },
+  {
+   "joint": "r_elbow",
+   "toggles": 2
+  },
+  {
+   "joint": "l_wrist",
+   "toggles": 2
+  }
+ ],
+ "viewer_flicker_total_toggles": 36,
+ "viewer_chest_line_frames": 0,
+ "viewer_chest_line_csv_frames": 0,
+ "viewer_face_zigzag_frames": 0,
+ "viewer_face_zigzag_csv_frames": 0,
+ "viewer_frames_decoded": 334
+}

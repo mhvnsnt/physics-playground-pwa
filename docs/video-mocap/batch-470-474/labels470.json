@@ -1,0 +1,21 @@
+{
+  "share_url": "https://www.facebook.com/share/v/19vbvkSkCj/",
+  "canonical_url": "https://www.facebook.com/reel/1712784519949317/",
+  "owner": "The Cryer Family",
+  "caption": "The Worst Gold Digger EVER 🙄 | Damion Cryer",
+  "label": "FEMALE-led scripted skit — the 'gold digger' test: a woman in a black crop top + denim shorts dismisses a man in a McDonald's polo outdoors by a brick wall, then discovers his white Rolls-Royce Cullinan (red leather interior) and changes her tune; the long in-car conversation in the back seat is the bulk of the clip. Dialogue-driven, captioned throughout. 39 cut segments: outdoor approach, B-roll inserts (empty car interior, exterior Rolls shots, whip-pan montage over the car bodywork f3374–3574), and the in-car two-shot conversation. SWAP-FIX APPLIED: the first track used single-subject landmarkers (num_poses=1, num_faces=1) which flipped between the two people in the two-shots — 51% of in-car frames had pose-nose vs face-nose > 0.15, and the first face peaks included the man's (pucker 0.9965 @f15710 and jawOpen 0.8542 @f15438 were his). Re-tracked f0–4506 with a right-side lead and f4507–16577 with a left-side lead (num_poses=2, num_faces=2, mutual-consistency gate 0.15, never filled with the other subject); after the fix the mismatch is 0.0% in-car (1 frame) and 1.9% outdoors (3 frames). Originals kept as *.pre-swapfix. In seg 37 (f13680–16577) she is out of frame — her pose/face are correctly undetected there (gaps, not his data).",
+  "short": "GOLD DIGGER SKIT - ROLLS-ROYCE REVEAL",
+  "motion_type": "scripted_skit_talk",
+  "stills": [0, 4180, 8361, 12542, 16693],
+  "extra": "Talk-heavy skit, not a body-motion clip — the value is face/talk and seated/standing conversation gesture. CORRECTED coverage (female lead only, after the swap-fix): pose 11792/16721, face 9203/16721, hands 4183/16721 (3780 one-hand, 403 two-hand). Face peaks are HERS (true frames): pucker 0.9717 @f769, jawOpen 0.836 @f13882, browInnerUp 0.9885 @f13825, smile 0.9637 @f5164, eyeLookUpRight 0.9959 @f1734, browDownLeft 0.9902 @f1401, eyeBlinkRight 0.953 @f1375. Body regions: view front 11563, back 20, side 205, unknown 4933; breast 11452/16721 flagged (clothed crop top — silhouette proxy), mons 9379/16721 (clothed proxy), hips 11381/16721; buttocks 17/16721; cleavage 1/16721. ONE oscillation burst: segment 31 (in-car two-shot), absolute frames ~7523–7530 (8 frames), peak f7525, breast_R_cx, amp_norm 0.1254 — a brief shift during the conversation, not sustained jiggle. First track attempt reached f3120 then the VM restarted (~23:57 UTC) and killed it; re-track from f0 completed cleanly.",
+  "body_lines": [
+    "View: front 11563/16721, back 20, side 205, unknown 4933.",
+    "Breast region: 11452/16721 flagged visible (clothed — black crop top; silhouette proxy, never bare anatomy under clothing). Hips: 11381/16721. Mons: 9379/16721 flagged visible (clothed silhouette proxy — denim shorts).",
+    "Buttocks: 17/16721 flagged visible (her back-to-camera moments) — the rest not visible.",
+    "Cleavage: module flag fired on 1/16721 frames only — essentially not visible.",
+    "Oscillation: ONE burst — segment 31 (in-car two-shot), absolute frames ~7523–7530 (8 frames), peak f7525, breast_R_cx, amp_norm 0.1254. A brief shift during the conversation, not sustained jiggle."
+  ],
+  "download": {"file": "v470.mp4", "size": 125379170, "sha256": "bbb2c8d658f10a35e973aaba400e486e13d7322e9730879beb60c693385dca76", "codec": "av1", "width": 1080, "height": 1080, "fps": 29.97, "duration_s": 557.9, "nominal_frames": 16721},
+  "tracking_source": "v470_h264.mp4",
+  "lockon": "Pose PASS 30/30 opening (clip 11792/16721 after the swap-fix). Face FLAG-RETRACKED — backward warm-start re-track of frames 0–29: before 0, after 0. Face genuinely absent in the opening (she is in side profile looking down at her phone by the tree; first face lock comes later when she turns to camera). Recorded, do not re-track."
+}

@@ -1,0 +1,69 @@
+{
+ "rule": "Archive holds index + URLs + hashes + mocap + clips so any video can be re-fetched and rerun; raw video files (12 GB total at last check) do NOT go into git.",
+ "videos": [
+  {
+   "folder": "video131",
+   "mp4": [
+    "v131.mp4",
+    "v131-h264.mp4"
+   ],
+   "tracks": [
+    "v131_pose.csv",
+    "v131_face_mesh.csv",
+    "v131_face_blendshapes.csv",
+    "v131_eyes_lips.csv",
+    "v131_hands.csv",
+    "v131_body_params.csv"
+   ],
+   "report": true
+  },
+  {
+   "folder": "video132",
+   "mp4": [
+    "v132.mp4",
+    "v132-h264.mp4"
+   ],
+   "tracks": [
+    "v132_pose.csv",
+    "v132_face_mesh.csv",
+    "v132_face_blendshapes.csv",
+    "v132_eyes_lips.csv",
+    "v132_hands.csv",
+    "v132_body_params.csv"
+   ],
+   "report": true
+  },
+  {
+   "folder": "video133",
+   "mp4": [
+    "v133.mp4",
+    "v133-h264.mp4"
+   ],
+   "tracks": [
+    "v133_pose.csv",
+    "v133_face_mesh.csv",
+    "v133_face_blendshapes.csv",
+    "v133_eyes_lips.csv",
+    "v133_hands.csv",
+    "v133_body_params.csv"
+   ],
+   "report": true
+  },
+  {
+   "folder": "video134",
+   "mp4": [
+    "v134.mp4",
+    "v134-h264.mp4"
+   ],
+   "tracks": [
+    "v134_pose.csv",
+    "v134_face_mesh.csv",
+    "v134_face_blendshapes.csv",
+    "v134_eyes_lips.csv",
+    "v134_hands.csv",
+    "v134_body_params.csv"
+   ],
+   "report": true
+  }
+ ]
+}

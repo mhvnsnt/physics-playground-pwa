@@ -1,0 +1,31 @@
+{
+ "video": "masturhub-109026",
+ "fps": 29.97,
+ "method": "15-frame rolling-median detrend of the series; amp_norm = residual SD (normalised units); freq_hz = dominant FFT frequency 0.5-12 Hz. Detrended oscillation proxy ONLY \u2014 never true tissue movement, never cm/kg.",
+ "jiggle_proxies": {
+  "hips_vertical": {
+   "note": "EXTRAPOLATED landmarks only (median visibility < 0.5) \u2014 NOT a usable jiggle track."
+  },
+  "hips_horizontal": {
+   "note": "EXTRAPOLATED landmarks only (median visibility < 0.5) \u2014 NOT a usable jiggle track."
+  },
+  "shoulders_vertical": {
+   "n": 2709,
+   "amp_norm": 0.0293,
+   "freq_hz": 1.3718
+  },
+  "chest_width": {
+   "note": "NOT MEASURABLE \u2014 fewer than 30 usable rows."
+  }
+ },
+ "volume_proxy": {
+  "mean": 0.7944,
+  "std": 0.13938,
+  "n_frames": 2618,
+  "note": "RELATIVE index from 2D mask widths only; NOT litres/cm/kg."
+ },
+ "mass_proxy": {
+  "note": "volume_proxy x assumed density = relative index ONLY; never reported as kg.",
+  "density_assumption": "uniform density assumed; no true mass measured from 2D video."
+ }
+}

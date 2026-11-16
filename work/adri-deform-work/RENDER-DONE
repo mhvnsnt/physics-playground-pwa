@@ -1,0 +1,90 @@
+# Adri deform — RENDER — OUTCOME (Worker A3, 2026-11-06 10:04–16:04 UTC)
+
+## Verdict: NO RENDER — SLOT NEVER FREED IN 6 HOURS. No Blender ever launched.
+
+No probe stills, no frames, no mp4. The deform itself is unchanged and
+still proven only by MEASURE3 (see REAR-DONE): throat f84 0.1041 m /
+rear f204 0.0536 m, binds both True. The stills/video are STILL OWED.
+Nothing was touched: work5, work3/work4 and the original Adri blend
+were never opened, modified, or rendered by this worker.
+
+## What was prepared (ready for the next worker, no Blender used)
+- `wait_render_a3.sh` — gated waiter (pgrep -x blender empty AND
+  BLENDER-LOCK/ empty AND MemAvailable > 3 GB; 2 consecutive free
+  checks 60 s apart; claims BLENDER-LOCK/adri-deform-render, writes
+  SLOT-CLAIMED). Log: `wait_render_a3.log` (one short line per check).
+- `downscale_copy.py` (syntax OK) — step 3, ready to run: opens a blend,
+  scales each PACKED image > 512 down to 512 one at a time, re-packs,
+  repoints file-based big images at tex/ copies (metadata only), saves
+  an uncompressed render copy, progress flushed per line to
+  `downscale_progress.txt`. Source blend never touched.
+- `probe_notex_a3.py` (syntax OK) — textureless fallback (probe_notex2
+  pattern): removes ALL images, renders listed frames 720x405, Cycles
+  CPU, denoise OFF, 32 samples, compositor OFF. Progress flushed per
+  line to `probe_notex_a3_progress.txt`.
+- `render_v3.py` (existing) + `probe_work5/` outdir stand ready for the
+  textured probe (frames 1/48/84/121/168/204, 720x405, noegl env,
+  -t 2) once the downscale copy exists.
+
+## Wait history (6h00m, 10:04–16:04 UTC) — slot NEVER free, not once
+- Waiter 1 (pid 54102): checks 1–27, 10:06–10:32, died silently
+  (SIGTERM-style, killer unknown — same reaper pattern as A2's 3 waiter
+  deaths). Relaunched.
+- Waiter 2 (pid 1791): checks 1–117, 10:32–12:29, died silently.
+  Relaunched. (Note: `pgrep -f wait_render_a3.sh` FALSE-POSITIVES by
+  matching the checking shell's own cmdline — verify waiter liveness
+  with `ps -eo pid,etime,cmd | grep "[b]in/bash ./wait_render_a3.sh"`
+  plus the log's last-line timestamp, not pgrep -f.)
+- Waiter 3 (pid 2177): checks 1–118, 12:31–14:28, died silently.
+  Relaunched.
+- Waiter 4 (pid 1810): checks 1–96, 14:29–16:04, killed by this worker
+  at the 6h bound (own waiter only — no other process touched).
+- Total: 0 FREE checks in ~358 checks. The free condition (no Blender
+  + empty lock dir + MemAvailable > 3 GB) never held even once.
+
+## Who held the machine the whole time
+- `adri-454rebake` lock claimed 10:05:57 UTC (marker pid 51713), held
+  continuously to 16:04. Its job: Adri 454 walk render driver
+  (render_windows_v2.sh, 16-frame chunks, ~144 s/frame). Chunks ran
+  361–395, then STOPPED: last frame file frame_0395.png 12:29, no
+  frame 396+ in the 3.5 h after, no log line after "CHUNK 393..408
+  start 12:21:32". Its Blender (PID 12098) exited ~12:29–12:31, yet
+  the lock stayed held AND host memory stayed pinned (~600 MB avail)
+  until ~14:54. All 35 frames 361–395 are byte-identical size
+  (2,078,589 B each) — noted, not investigated (other job's business).
+- `pond-artpack-v1` lock appeared ~14:26 alongside a short Blender
+  (PID 14782, ~3 min), still held at 16:04. Blender 2836 ran
+  14:45–15:14; Blender 5970 ran 15:16–16:02. New Blenders kept starting
+  within ~2 min of the previous one exiting — there was never a gap.
+- Memory: host MemAvailable mostly 0.2–0.7 GB (7.9 GB total) with NO
+  Blender visible in this cell — /proc/meminfo is host-wide while
+  /proc lists only this cell's 14 processes (AnonPages ~0.4 GB here,
+  ~6.9 GB unaccounted = other cells' work). It twice spiked to
+  3.5–4.3 GB avail (14:54, 15:26) while a Blender was still running,
+  so the memory gate alone never aligned with the other two either.
+- Closest approach: 15:14–15:15, Blender 2836 just exited, avail
+  2,868 MB and climbing — but both locks were still held, and Blender
+  5970 started at 15:16 before avail crossed 3 GB or the locks cleared.
+
+## Bound / why this worker stopped
+- No deadline was in the A3 task. This worker applied A2's precedent:
+  a 6 h wait window from its 10:04 start, ending 16:04 UTC. Stopping
+  now so the coordinator can decide (sequence/pause the other drivers,
+  or respawn the next render worker) instead of burning more turns on
+  a wait with no free slot in 6 h. The waiter was stopped; nothing is
+  left running by this worker; no lock of mine exists to release (the
+  slot was never claimed).
+- STALE FILE WARNING for the next worker: `SLOT-CLAIMED` in this dir
+  still reads "2026-11-06 09:47:50Z waiter-pid=1960" — that is A2b's
+  leftover, NOT a live claim. The waiter overwrites it on claim;
+  do not treat the file as evidence the slot is held.
+
+## Still owed (for the coordinator)
+- A free slot (parent sequencing decision — the queue never gaps on its
+  own; two lock-holders chain Blenders back-to-back).
+- Then, in order: (3) downscale copy via downscale_copy.py (or two-pass
+  / textureless fallback if it OOMs), (4) probe stills 1/48/84/121/168/
+  204 + viewed verdicts (incl. the 0.044 m rear residual dent),
+  (5) full render 240f (or every 3rd) + ffmpeg mp4 + ffprobe verify.
+- Deform proof stands at MEASURE3 only; no video exists. Do not claim
+  the deform is proven on video until a video exists.

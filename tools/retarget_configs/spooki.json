@@ -1,0 +1,80 @@
+{
+ "armature": "Armature",
+ "clips": [
+  [
+   "Idle_Loop",
+   "SpookiIdle"
+  ],
+  [
+   "Walk_Loop",
+   "SpookiWalk"
+  ]
+ ],
+ "delta_bones": [
+  "spine",
+  "spine.001"
+ ],
+ "fk_add": [
+  "control-hand.l",
+  "control-hand.r"
+ ],
+ "follow": {},
+ "hips_target": "spine",
+ "keep": [],
+ "map": {
+  "arm.L.001": [
+   "DEF-upper_arm.L",
+   1.0
+  ],
+  "arm.L.002": [
+   "DEF-forearm.L",
+   1.0
+  ],
+  "arm.R.001": [
+   "DEF-upper_arm.R",
+   1.0
+  ],
+  "arm.R.002": [
+   "DEF-forearm.R",
+   1.0
+  ],
+  "control-hand.l": [
+   "DEF-hand.L",
+   1.0
+  ],
+  "control-hand.r": [
+   "DEF-hand.R",
+   1.0
+  ],
+  "shoulder.L": [
+   "DEF-shoulder.L",
+   1.0
+  ],
+  "shoulder.R": [
+   "DEF-shoulder.R",
+   1.0
+  ],
+  "spine": [
+   "DEF-hips",
+   1.0
+  ],
+  "spine.001": [
+   "DEF-spine.001",
+   1.0
+  ],
+  "spine.002": [
+   "DEF-spine.002",
+   1.0
+  ],
+  "spine.003": [
+   "DEF-neck",
+   1.0
+  ],
+  "spine.004": [
+   "DEF-head",
+   1.0
+  ]
+ },
+ "ride": [],
+ "twist_bones": []
+}

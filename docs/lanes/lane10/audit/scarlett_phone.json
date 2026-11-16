@@ -1,0 +1,1029 @@
+{
+ "input": "/home/hatch/workspace/lane10-work/audit/scarlett_phone_copy.glb",
+ "bytes": 739108,
+ "import_error": null,
+ "objects": [
+  {
+   "name": "Icosphere",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "Mesh_0",
+   "type": "MESH",
+   "parent": "RIG-SCARLETT"
+  },
+  {
+   "name": "RIG-SCARLETT",
+   "type": "ARMATURE",
+   "parent": null
+  },
+  {
+   "name": "Scarlett ",
+   "type": "EMPTY",
+   "parent": "RIG-SCARLETT"
+  }
+ ],
+ "armatures": [
+  {
+   "name": "RIG-SCARLETT",
+   "bones": 1111,
+   "bone_sample": [
+    "MCH-foot_ik.parent.L",
+    "foot_ik.L",
+    "foot_spin_ik.L",
+    "foot_heel_ik.L",
+    "MCH-heel.02_rock2.L",
+    "MCH-heel.02_rock1.L",
+    "MCH-heel.02_roll2.L",
+    "MCH-heel.02_roll1.L",
+    "MCH-foot_roll.L",
+    "MCH-thigh_ik_target.L",
+    "MCH-toe_ik_parent.L",
+    "toe_ik.L",
+    "MCH-foot_ik.parent.R",
+    "foot_ik.R",
+    "foot_spin_ik.R",
+    "foot_heel_ik.R",
+    "MCH-heel.02_rock2.R",
+    "MCH-heel.02_rock1.R",
+    "MCH-heel.02_roll2.R",
+    "MCH-heel.02_roll1.R"
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Icosphere",
+   "verts": 42,
+   "polys": 80,
+   "materials": [],
+   "shape_keys": [],
+   "vertex_groups": 0,
+   "verts_with_weights": 0,
+   "modifiers": []
+  },
+  {
+   "name": "Mesh_0",
+   "verts": 19334,
+   "polys": 37905,
+   "materials": [
+    "Torso",
+    "Fingernails.001",
+    "Toenails"
+   ],
+   "shape_keys": [
+    "Basis",
+    "NipplesHide",
+    "SwimsuitSqusih",
+    "SportSquish",
+    "DressSquish",
+    "ThightsSqiush",
+    "PussyPuffy",
+    "PussyOpen1",
+    "PussyOpen2",
+    "PussyOpen3",
+    "AnusOpen1",
+    "AnusOpen2",
+    "AnusOpen3",
+    "JeansFix",
+    "FlarePantsFix"
+   ],
+   "vertex_groups": 1111,
+   "verts_with_weights": 19334,
+   "modifiers": [
+    {
+     "type": "ARMATURE",
+     "object": "RIG-SCARLETT"
+    }
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "name": "Action.001",
+   "fcurves": 80,
+   "moving_fcurves": 80,
+   "frame_min": 1.0,
+   "frame_max": 72.20001220703125,
+   "curves": [
+    {
+     "path": "pose.bones[\"hips\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.941373884677887,
+     "val_max": 0.9994201064109802,
+     "val_range": 0.05804622173309326,
+     "distinct": 86
+    },
+    {
+     "path": "pose.bones[\"hips\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.26737257838249207,
+     "val_max": 0.09051784127950668,
+     "val_range": 0.35789041966199875,
+     "distinct": 74
+    },
+    {
+     "path": "pose.bones[\"hips\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.24283576011657715,
+     "val_max": 0.24353767931461334,
+     "val_range": 0.4863734394311905,
+     "distinct": 80
+    },
+    {
+     "path": "pose.bones[\"hips\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.07736441493034363,
+     "val_max": 0.00381480879150331,
+     "val_range": 0.08117922372184694,
+     "distinct": 60
+    },
+    {
+     "path": "pose.bones[\"DEF-toe.L\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -1.0000091791152954,
+     "val_max": -0.9745681285858154,
+     "val_range": 0.02544105052947998,
+     "distinct": 85
+    },
+    {
+     "path": "pose.bones[\"DEF-toe.L\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.21057948470115662,
+     "val_max": 0.09344857931137085,
+     "val_range": 0.30402806401252747,
+     "distinct": 85
+    },
+    {
+     "path": "pose.bones[\"DEF-toe.L\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.00020538363605737686,
+     "val_max": 0.00017661601305007935,
+     "val_range": 0.0003819996491074562,
+     "distinct": 78
+    },
+    {
+     "path": "pose.bones[\"DEF-toe.L\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.034158624708652496,
+     "val_max": 0.0766322985291481,
+     "val_range": 0.1107909232378006,
+     "distinct": 84
+    },
+    {
+     "path": "pose.bones[\"DEF-foot.L\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.9111777544021606,
+     "val_max": 0.9987269043922424,
+     "val_range": 0.08754914999008179,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-foot.L\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.378943532705307,
+     "val_max": -0.04899526759982109,
+     "val_range": 0.3299482651054859,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-foot.L\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.07492789626121521,
+     "val_max": 0.015532100573182106,
+     "val_range": 0.09045999683439732,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-foot.L\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.21683157980442047,
+     "val_max": 0.023998849093914032,
+     "val_range": 0.2408304288983345,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-shin.L\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.7479410171508789,
+     "val_max": 0.9571835994720459,
+     "val_range": 0.209242582321167,
+     "distinct": 87
+    },
+    {
+     "path": "pose.bones[\"DEF-shin.L\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.261030375957489,
+     "val_max": 0.5983830094337463,
+     "val_range": 0.3373526334762573,
+     "distinct": 87
+    },
+    {
+     "path": "pose.bones[\"DEF-shin.L\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.2148803174495697,
+     "val_max": -0.09361696243286133,
+     "val_range": 0.12126335501670837,
+     "distinct": 87
+    },
+    {
+     "path": "pose.bones[\"DEF-shin.L\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.0830000638961792,
+     "val_max": 0.19067394733428955,
+     "val_range": 0.10767388343811035,
+     "distinct": 87
+    },
+    {
+     "path": "pose.bones[\"DEF-thigh.L\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.9990609288215637,
+     "val_max": -0.8030645847320557,
+     "val_range": 0.19599634408950806,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-thigh.L\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.15552856028079987,
+     "val_max": 0.5597270131111145,
+     "val_range": 0.7152555733919144,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-thigh.L\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.004126669839024544,
+     "val_max": 0.08151203393936157,
+     "val_range": 0.07738536410033703,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-thigh.L\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.14784027636051178,
+     "val_max": 0.23225443065166473,
+     "val_range": 0.3800947070121765,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-toe.R\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.9563968181610107,
+     "val_max": 1.000002145767212,
+     "val_range": 0.04360532760620117,
+     "distinct": 84
+    },
+    {
+     "path": "pose.bones[\"DEF-toe.R\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.03171491622924805,
+     "val_max": 0.27446332573890686,
+     "val_range": 0.3061782419681549,
+     "distinct": 84
+    },
+    {
+     "path": "pose.bones[\"DEF-toe.R\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.0002275034785270691,
+     "val_max": 0.0001970529556274414,
+     "val_range": 0.0004245564341545105,
+     "distinct": 74
+    },
+    {
+     "path": "pose.bones[\"DEF-toe.R\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.01174006424844265,
+     "val_max": 0.09988054633140564,
+     "val_range": 0.11162061057984829,
+     "distinct": 83
+    },
+    {
+     "path": "pose.bones[\"DEF-foot.R\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.9215825796127319,
+     "val_max": 0.9991828203201294,
+     "val_range": 0.07760024070739746,
+     "distinct": 88
+    },
+    {
+     "path": "pose.bones[\"DEF-foot.R\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.345416784286499,
+     "val_max": 0.30080801248550415,
+     "val_range": 0.6462247967720032,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-foot.R\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.06174822524189949,
+     "val_max": 0.08861267566680908,
+     "val_range": 0.15036090090870857,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-foot.R\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.11361115425825119,
+     "val_max": 0.209141805768013,
+     "val_range": 0.3227529600262642,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-shin.R\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.31635069847106934,
+     "val_max": 0.9417226314544678,
+     "val_range": 0.6253719329833984,
+     "distinct": 88
+    },
+    {
+     "path": "pose.bones[\"DEF-shin.R\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.3032703995704651,
+     "val_max": 0.8551620841026306,
+     "val_range": 0.5518916845321655,
+     "distinct": 88
+    },
+    {
+     "path": "pose.bones[\"DEF-shin.R\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.10896401852369308,
+     "val_max": 0.30722931027412415,
+     "val_range": 0.19826529175043106,
+     "distinct": 88
+    },
+    {
+     "path": "pose.bones[\"DEF-shin.R\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.27241915464401245,
+     "val_max": -0.09648483991622925,
+     "val_range": 0.1759343147277832,
+     "distinct": 88
+    },
+    {
+     "path": "pose.bones[\"DEF-thigh.R\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.9923376441001892,
+     "val_max": -0.4234212338924408,
+     "val_range": 0.5689164102077484,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-thigh.R\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.031034020707011223,
+     "val_max": 0.8682124614715576,
+     "val_range": 0.8992464821785688,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-thigh.R\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.08181671798229218,
+     "val_max": 0.25078412890434265,
+     "val_range": 0.3326008468866348,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-thigh.R\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.28431031107902527,
+     "val_max": 0.15270058810710907,
+     "val_range": 0.43701089918613434,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"head\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.9709498882293701,
+     "val_max": 0.9975038766860962,
+     "val_range": 0.026553988456726074,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"head\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.0003474308759905398,
+     "val_max": 0.1441861391067505,
+     "val_range": 0.14453356998274103,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"head\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.15061098337173462,
+     "val_max": 0.008177157491445541,
+     "val_range": 0.15878814086318016,
+     "distinct": 89
+    },
+    {
+     "path": "pose.bones[\"head\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.05471202731132507,
+     "val_max": 0.16923478245735168,
+     "val_range": 0.11452275514602661,
+     "distinct": 89
+    },
+    {
+     "path": "pose.bones[\"neck\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.9920294284820557,
+     "val_max": 0.9991440773010254,
+     "val_range": 0.0071146488189697266,
+     "distinct": 75
+    },
+    {
+     "path": "pose.bones[\"neck\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.04077339172363281,
+     "val_max": 0.00686889560893178,
+     "val_range": 0.04764228733256459,
+     "distinct": 76
+    },
+    {
+     "path": "pose.bones[\"neck\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.11584848165512085,
+     "val_max": -0.009922172874212265,
+     "val_range": 0.10592630878090858,
+     "distinct": 84
+    },
+    {
+     "path": "pose.bones[\"neck\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.05498775839805603,
+     "val_max": -0.01930150017142296,
+     "val_range": 0.03568625822663307,
+     "distinct": 84
+    },
+    {
+     "path": "pose.bones[\"DEF-hand.L\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.9065764546394348,
+     "val_max": 0.9997149109840393,
+     "val_range": 0.09313845634460449,
+     "distinct": 85
+    },
+    {
+     "path": "pose.bones[\"DEF-hand.L\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.0023161284625530243,
+     "val_max": 0.040204230695962906,
+     "val_range": 0.03788810223340988,
+     "distinct": 82
+    },
+    {
+     "path": "pose.bones[\"DEF-hand.L\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.41976672410964966,
+     "val_max": -0.02348005212843418,
+     "val_range": 0.3962866719812155,
+     "distinct": 84
+    },
+    {
+     "path": "pose.bones[\"DEF-hand.L\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.0009210369316861033,
+     "val_max": 0.017630668357014656,
+     "val_range": 0.016709631425328553,
+     "distinct": 84
+    },
+    {
+     "path": "pose.bones[\"DEF-forearm.L\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.6166468858718872,
+     "val_max": 0.8911631107330322,
+     "val_range": 0.274516224861145,
+     "distinct": 81
+    },
+    {
+     "path": "pose.bones[\"DEF-forearm.L\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.32316136360168457,
+     "val_max": 0.5606915354728699,
+     "val_range": 0.2375301718711853,
+     "distinct": 81
+    },
+    {
+     "path": "pose.bones[\"DEF-forearm.L\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.041670411825180054,
+     "val_max": 0.07204900681972504,
+     "val_range": 0.030378594994544983,
+     "distinct": 81
+    },
+    {
+     "path": "pose.bones[\"DEF-forearm.L\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.31570616364479065,
+     "val_max": 0.547886073589325,
+     "val_range": 0.2321799099445343,
+     "distinct": 81
+    },
+    {
+     "path": "pose.bones[\"DEF-upper_arm.L\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.7750928401947021,
+     "val_max": -0.5847452878952026,
+     "val_range": 0.1903475522994995,
+     "distinct": 89
+    },
+    {
+     "path": "pose.bones[\"DEF-upper_arm.L\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.5331324338912964,
+     "val_max": -0.263104110956192,
+     "val_range": 0.27002832293510437,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-upper_arm.L\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.555031418800354,
+     "val_max": -0.18475639820098877,
+     "val_range": 0.37027502059936523,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-upper_arm.L\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.2913951873779297,
+     "val_max": 0.5331987738609314,
+     "val_range": 0.2418035864830017,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-hand.R\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.9881190061569214,
+     "val_max": 1.0000078678131104,
+     "val_range": 0.011888861656188965,
+     "distinct": 79
+    },
+    {
+     "path": "pose.bones[\"DEF-hand.R\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.00825297087430954,
+     "val_max": 0.014764872379601002,
+     "val_range": 0.02301784325391054,
+     "distinct": 75
+    },
+    {
+     "path": "pose.bones[\"DEF-hand.R\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.08513891696929932,
+     "val_max": 0.1528618037700653,
+     "val_range": 0.23800072073936462,
+     "distinct": 82
+    },
+    {
+     "path": "pose.bones[\"DEF-hand.R\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.006606900133192539,
+     "val_max": 0.0035394420847296715,
+     "val_range": 0.01014634221792221,
+     "distinct": 81
+    },
+    {
+     "path": "pose.bones[\"DEF-forearm.R\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.4231724441051483,
+     "val_max": 0.8177860975265503,
+     "val_range": 0.394613653421402,
+     "distinct": 80
+    },
+    {
+     "path": "pose.bones[\"DEF-forearm.R\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.4097745418548584,
+     "val_max": 0.6452720761299133,
+     "val_range": 0.23549753427505493,
+     "distinct": 80
+    },
+    {
+     "path": "pose.bones[\"DEF-forearm.R\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.08308617025613785,
+     "val_max": -0.05260997638106346,
+     "val_range": 0.030476193875074387,
+     "distinct": 80
+    },
+    {
+     "path": "pose.bones[\"DEF-forearm.R\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.6306203603744507,
+     "val_max": -0.4006264805793762,
+     "val_range": 0.22999387979507446,
+     "distinct": 80
+    },
+    {
+     "path": "pose.bones[\"DEF-upper_arm.R\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.7467930316925049,
+     "val_max": 0.871662974357605,
+     "val_range": 0.1248699426651001,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-upper_arm.R\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.16623136401176453,
+     "val_max": 0.35701680183410645,
+     "val_range": 0.19078543782234192,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-upper_arm.R\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.3990294933319092,
+     "val_max": -0.10993786156177521,
+     "val_range": 0.28909163177013397,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-upper_arm.R\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.3119358420372009,
+     "val_max": 0.5389424562454224,
+     "val_range": 0.22700661420822144,
+     "distinct": 90
+    },
+    {
+     "path": "pose.bones[\"DEF-spine.006\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.9946302175521851,
+     "val_max": 0.9974937438964844,
+     "val_range": 0.0028635263442993164,
+     "distinct": 73
+    },
+    {
+     "path": "pose.bones[\"DEF-spine.006\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.08230260014533997,
+     "val_max": -0.0584024079144001,
+     "val_range": 0.023900192230939865,
+     "distinct": 78
+    },
+    {
+     "path": "pose.bones[\"DEF-spine.006\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.014529854990541935,
+     "val_max": 0.03215818852186203,
+     "val_range": 0.046688043512403965,
+     "distinct": 86
+    },
+    {
+     "path": "pose.bones[\"DEF-spine.006\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.017279354855418205,
+     "val_max": 0.07584459334611893,
+     "val_range": 0.09312394820153713,
+     "distinct": 86
+    },
+    {
+     "path": "pose.bones[\"DEF-spine.003\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.995303750038147,
+     "val_max": 1.000002145767212,
+     "val_range": 0.004698395729064941,
+     "distinct": 74
+    },
+    {
+     "path": "pose.bones[\"DEF-spine.003\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.016791386529803276,
+     "val_max": 0.08893051743507385,
+     "val_range": 0.10572190396487713,
+     "distinct": 75
+    },
+    {
+     "path": "pose.bones[\"DEF-spine.003\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.014038285240530968,
+     "val_max": 0.06547287106513977,
+     "val_range": 0.07951115630567074,
+     "distinct": 83
+    },
+    {
+     "path": "pose.bones[\"DEF-spine.003\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.0018678143387660384,
+     "val_max": 0.038471758365631104,
+     "val_range": 0.04033957270439714,
+     "distinct": 83
+    },
+    {
+     "path": "pose.bones[\"DEF-spine\"].rotation_quaternion",
+     "index": 0,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.944377064704895,
+     "val_max": 0.9926294684410095,
+     "val_range": 0.0482524037361145,
+     "distinct": 77
+    },
+    {
+     "path": "pose.bones[\"DEF-spine\"].rotation_quaternion",
+     "index": 1,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": 0.10703602433204651,
+     "val_max": 0.32542404532432556,
+     "val_range": 0.21838802099227905,
+     "distinct": 88
+    },
+    {
+     "path": "pose.bones[\"DEF-spine\"].rotation_quaternion",
+     "index": 2,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.023198336362838745,
+     "val_max": 0.05252532660961151,
+     "val_range": 0.07572366297245026,
+     "distinct": 61
+    },
+    {
+     "path": "pose.bones[\"DEF-spine\"].rotation_quaternion",
+     "index": 3,
+     "keys": 90,
+     "frame_min": 1.0,
+     "frame_max": 72.20001220703125,
+     "val_min": -0.08329819142818451,
+     "val_max": 0.04909414052963257,
+     "val_range": 0.13239233195781708,
+     "distinct": 83
+    }
+   ]
+  }
+ ],
+ "images": [
+  {
+   "name": "HF_TH_Arms_B",
+   "size": [
+    1024,
+    1024
+   ],
+   "packed": true,
+   "filepath": "",
+   "has_data": true
+  },
+  {
+   "name": "HF_TH_Legs_B",
+   "size": [
+    1024,
+    1024
+   ],
+   "packed": true,
+   "filepath": "",
+   "has_data": true
+  }
+ ],
+ "materials": [
+  {
+   "name": "Fingernails.001",
+   "use_nodes": true
+  },
+  {
+   "name": "Toenails",
+   "use_nodes": true
+  },
+  {
+   "name": "Torso",
+   "use_nodes": true
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "body_medians": {
+  "hip_cx_range": [
+   0.3778,
+   0.65
+  ],
+  "hip_cy_range": [
+   0.4714,
+   0.7921
+  ],
+  "note": "pose widths mix near/far camera distance as she walks away; mask rows are pixels only, NOT anatomical widths; thigh gap NOT MEASURABLE (rear view); jiggle NOT MEASURED",
+  "pose_hip_width_norm": 0.1857,
+  "pose_shoulder_width_norm": 0.2746
+ },
+ "file": {
+  "bytes": 3412505,
+  "codec": "VP9",
+  "duration_s": 14.0,
+  "fps": 30,
+  "frames": 420,
+  "height": 960,
+  "name": "v196.mp4",
+  "sha256": "28cf7ecfb61fab94a68cf9d316556621610075e49377944f0d644d93b5f676af",
+  "width": 540
+ },
+ "grid_views": "992",
+ "lesson": "Real walk-away reference: doorway exit, walk down garden path back-to-camera, turn to side at end, natural arm swing. NOT face/frontal/poke. No poke, press, or dent appears.",
+ "limits": [
+  "No retarget claimed",
+  "No cm measurements",
+  "No ARKit/Rokoko claims",
+  "Nothing pushed"
+ ],
+ "page": "Miss Anjela",
+ "reel": "https://www.facebook.com/reel/1171546378867083/",
+ "segments": [
+  {
+   "frames": "0-419",
+   "label": "single continuous take, no cut segments"
+  }
+ ],
+ "subject": "FEMALE SINGLE, outdoors walk-away, rear view",
+ "tracks": {
+  "body_params": "420 rows",
+  "eyes_lips": "1/420",
+  "face_blendshapes": "1/420",
+  "face_mesh": "1/420",
+  "hands": "168/420",
+  "pose": "414/420"
+ },
+ "video": 196,
+ "body_regions": {
+  "video": "196",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 420,
+  "segments": {
+   "0": {
+    "n_frames": 420,
+    "breast_L_cy": {
+     "n_visible": 414,
+     "amp_norm": 0.0045,
+     "freq_hz": 1.7586206896551726,
+     "bursts": [],
+     "peak_disp_frame": 167,
+     "peak_disp_norm": 0.0156,
+     "coverage": 0.986,
+     "mean_norm": 0.4855
+    },
+    "breast_R_cy": {
+     "n_visible": 414,
+     "amp_norm": 0.0041,
+     "freq_hz": 1.7586206896551726,
+     "bursts": [],
+     "peak_disp_frame": 130,
+     "peak_disp_norm": 0.0175,
+     "coverage": 0.986,
+     "mean_norm": 0.4847
+    },
+    "breast_L_cx": {
+     "n_visible": 414,
+     "amp_norm": 0.0075,
+     "freq_hz": 0.8275862068965518,
+     "bursts": [],
+     "peak_disp_frame": 155,
+     "peak_disp_norm": 0.043,
+     "coverage": 0.986,
+     "mean_norm": 0.4474
+    },
+    "breast_R_cx": {
+     "n_visible": 414,
+     "amp_norm": 0.0058,
+     "freq_hz": 0.9310344827586208,
+     "bursts": [],
+     "peak_disp_frame": 133,
+     "peak_disp_norm": 0.0214,
+     "coverage": 0.986,
+     "mean_norm": 0.6931
+    },
+    "hip_L_cy": {
+     "n_visible": 414,
+     "amp_norm": 0.0043,
+     "freq_hz": 1.7586206896551726,
+     "bursts": [],
+     "peak_disp_frame": 130,
+     "peak_disp_norm": 0.0297,
+     "coverage": 0.986,
+     "mean_norm": 0.6127
+    },
+    "hip_R_cy": {
+     "n_visible": 414,
+     "amp_norm": 0.0042,
+     "freq_hz": 1.7586206896551726,
+     "bursts": [],
+     "peak_disp_frame": 130,
+     "peak_disp_norm": 0.0295,
+     "coverage": 0.986,
+     "mean_norm": 0.6129
+    },
+    "mons_cy": {
+     "n_visible": 399,
+     "amp_norm": 0.0037,
+     "freq_hz": 1.6791044776119404,
+     "bursts": [],
+     "peak_disp_frame": 167,
+     "peak_disp_norm": 0.0126,
+     "coverage": 0.95,
+     "mean_norm": 0.6316
+    },
+    "hip_cy": {
+     "n_visible": 414,
+     "amp_norm": 0.0043,
+     "freq_hz": 1.7586206896551726,
+     "bursts": [],
+     "peak_disp_frame": 130,
+     "peak_disp_norm": 0.0296,
+     "coverage": 0.986,
+     "mean_norm": 0.6136
+    },
+    "chest_cy": {
+     "n_visible": 414,
+     "amp_norm": 0.0043,
+     "freq_hz": 1.7586206896551726,
+     "bursts": [],
+     "peak_disp_frame": 130,
+     "peak_disp_norm": 0.0164,
+     "coverage": 0.986,
+     "mean_norm": 0.4851
+    },
+    "hip_cx": {
+     "n_visible": 414,
+     "amp_norm": 0.0076,
+     "freq_hz": 0.9310344827586208,
+     "bursts": [],
+     "peak_disp_frame": 168,
+     "peak_disp_norm": 0.0374,
+     "coverage": 0.986,
+     "mean_norm": 0.5544
+    }
+   }
+  }
+ }
+}

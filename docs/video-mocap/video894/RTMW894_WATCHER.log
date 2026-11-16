@@ -1,0 +1,53 @@
+=== watcher started Sun Nov  8 03:01:39 UTC 2026 UTC, watching track PID 45318 ===
+=== track PID 45318 exited Sun Nov  8 03:06:39 UTC 2026 UTC ===
+--- tail of track log ---
+[0;93m2026-11-08 02:43:35.942156194 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1701'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-08 02:43:35.944991068 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1706'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-08 02:43:35.945055515 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1709'. It is not used by any node and should be removed from the model.[m
+video /home/hatch/workspace/video-mocap/video894/v894_h264.mp4 720x1280 2072f @30.0fps mode=performance
+load /home/hatch/.cache/rtmlib/hub/checkpoints/yolox_m_8xb8-300e_humanart-c2c7a14a.onnx with onnxruntime backend
+load /home/hatch/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
+Wholebody loaded (mode=performance)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794105887.342726   45679 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794105887.531526   45687 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794105887.853857   45695 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794105888.942913   45715 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794105889.545538   45715 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794105889.739300   45749 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794105905.540296   45714 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 30/2072 (461s, 15.37s/f) det={'P1': True}
+frame 60/2072 (827s, 13.78s/f) det={'P1': True}
+--- staged dir ---
+ls: cannot access '/tmp/rtmw_out_894_performance': No such file or directory
+--- rtmw out dir ---
+total 0
+drwxrws--- 1 root nogroup    0 Nov  8 02:43 .
+drwxrws--- 1 root nogroup 1276 Nov  8 03:01 ..
+=== starting step 2: run_rtmw.py --vid 894 Sun Nov  8 03:06:40 UTC 2026 UTC ===
+video 720x1280
+== 894 clean ==
+Traceback (most recent call last):
+  File "/home/hatch/workspace/video-mocap/run_rtmw.py", line 109, in <module>
+    main()
+  File "/home/hatch/workspace/video-mocap/run_rtmw.py", line 89, in main
+    log["stages"]["clean"] = stage_clean(OUT, vid, W, H)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 557, in stage_clean
+    pose = load_csv(pose_p)
+           ^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 98, in load_csv
+    with open(path, newline="") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/hatch/workspace/video-mocap/video894/rtmw/v894_pose.csv'
+=== run_rtmw.py exited rc=1 Sun Nov  8 03:07:36 UTC 2026 UTC ===
+total 20
+drwxrws--- 1 root nogroup  168 Nov  8 03:07 .
+drwxrws--- 1 root nogroup 1276 Nov  8 03:01 ..
+lrwxrwxrwx 1 root nogroup   63 Nov  8 03:07 face_landmarker.task -> /home/hatch/workspace/video-mocap/video894/face_landmarker.task
+lrwxrwxrwx 1 root nogroup   63 Nov  8 03:07 hand_landmarker.task -> /home/hatch/workspace/video-mocap/video894/hand_landmarker.task
+lrwxrwxrwx 1 root nogroup   66 Nov  8 03:07 selfie_segmenter.tflite -> /home/hatch/workspace/video-mocap/video894/selfie_segmenter.tflite
+lrwxrwxrwx 1 root nogroup   51 Nov  8 03:07 v894.mp4 -> /home/hatch/workspace/video-mocap/video894/v894.mp4
+lrwxrwxrwx 1 root nogroup   56 Nov  8 03:07 v894_h264.mp4 -> /home/hatch/workspace/video-mocap/video894/v894_h264.mp4
+track log tail + downstream log are in /home/hatch/workspace/video-mocap/video894/RTMW894_WATCHER.log

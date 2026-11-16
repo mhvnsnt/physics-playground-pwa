@@ -1,0 +1,20 @@
+Stop deforming your belly with your hand like this.
+There's a much jigglier way.
+First, click the body and press Tab to edit.
+Select the belly buttons center vertex
+and spam control numpad plus to grow the selection.
+Switch to face select, complete the square
+and assign it to a vertex group called belly.
+Shift D, right click, then P and selection.
+We're turning this patch into a separate object.
+Tab out, select the duplicate and hit slash.
+Select the boundary edges, E to extrude,
+then control F and grid fill.
+Grow the selection once and assign it to a new group called pin.
+This is the part we'll hold in place.
+Now add cloth physics.
+Settings are in the description.
+On the main body, add surface deform.
+Target the duplicate, choose belly and bind.
+This makes the body follow the cloth simulation.
+Hide the duplicate, add collision to the hand and hit play.

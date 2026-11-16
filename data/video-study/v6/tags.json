@@ -1,0 +1,157 @@
+{
+ "tool": "CLIP ViT-B-32 via ONNX (Xenova exports; substitute for open_clip - torch unavailable on this VM)",
+ "vocab": [
+  "a person performing a flip or cartwheel in the air",
+  "a person standing outdoors",
+  "a 3d computer graphics software interface",
+  "the blender 3d software interface",
+  "an anime style character face",
+  "face tracking or motion capture visualization",
+  "a 3d model of a creature or monster",
+  "a video game scene with realistic graphics",
+  "two characters fighting in a video game",
+  "a clay render of a human body sculpture",
+  "a rotating 3d model turntable",
+  "a close-up drawing of a human eye",
+  "text or captions on a screen",
+  "a software menu or parameter list",
+  "a person talking to the camera",
+  "a dark room with a computer monitor"
+ ],
+ "aggregate_top": [
+  {
+   "label": "an anime style character face",
+   "max_score": 0.7453
+  },
+  {
+   "label": "text or captions on a screen",
+   "max_score": 0.6616
+  },
+  {
+   "label": "face tracking or motion capture visualization",
+   "max_score": 0.3644
+  },
+  {
+   "label": "a 3d model of a creature or monster",
+   "max_score": 0.128
+  },
+  {
+   "label": "a person talking to the camera",
+   "max_score": 0.1267
+  },
+  {
+   "label": "the blender 3d software interface",
+   "max_score": 0.114
+  },
+  {
+   "label": "a 3d computer graphics software interface",
+   "max_score": 0.0626
+  },
+  {
+   "label": "a software menu or parameter list",
+   "max_score": 0.0598
+  }
+ ],
+ "per_frame": [
+  {
+   "t_s": 4.17,
+   "tags": [
+    {
+     "label": "text or captions on a screen",
+     "score": 0.2536
+    },
+    {
+     "label": "an anime style character face",
+     "score": 0.2366
+    },
+    {
+     "label": "face tracking or motion capture visualization",
+     "score": 0.1627
+    },
+    {
+     "label": "a person talking to the camera",
+     "score": 0.1267
+    },
+    {
+     "label": "the blender 3d software interface",
+     "score": 0.114
+    }
+   ]
+  },
+  {
+   "t_s": 9.53,
+   "tags": [
+    {
+     "label": "face tracking or motion capture visualization",
+     "score": 0.3644
+    },
+    {
+     "label": "an anime style character face",
+     "score": 0.2819
+    },
+    {
+     "label": "a 3d model of a creature or monster",
+     "score": 0.128
+    },
+    {
+     "label": "the blender 3d software interface",
+     "score": 0.0963
+    },
+    {
+     "label": "a 3d computer graphics software interface",
+     "score": 0.0626
+    }
+   ]
+  },
+  {
+   "t_s": 11.28,
+   "tags": [
+    {
+     "label": "an anime style character face",
+     "score": 0.7453
+    },
+    {
+     "label": "a person talking to the camera",
+     "score": 0.1058
+    },
+    {
+     "label": "text or captions on a screen",
+     "score": 0.0986
+    },
+    {
+     "label": "face tracking or motion capture visualization",
+     "score": 0.0168
+    },
+    {
+     "label": "a 3d model of a creature or monster",
+     "score": 0.016
+    }
+   ]
+  },
+  {
+   "t_s": 13.83,
+   "tags": [
+    {
+     "label": "text or captions on a screen",
+     "score": 0.6616
+    },
+    {
+     "label": "face tracking or motion capture visualization",
+     "score": 0.1797
+    },
+    {
+     "label": "a software menu or parameter list",
+     "score": 0.0598
+    },
+    {
+     "label": "a person talking to the camera",
+     "score": 0.029
+    },
+    {
+     "label": "two characters fighting in a video game",
+     "score": 0.0204
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+== stage pose_recover ==
+== stage clean ==
+== stage recover ==
+== stage regions ==
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794117035.551212   12216 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+regions frame 60 view=front
+regions frame 120 view=front
+regions frame 180 view=front
+regions frame 240 view=front
+regions frame 300 view=front
+regions frame 360 view=front
+regions frame 420 view=front
+== stage overlay ==
+== stage gate ==
+GATE: PASS []
+pipeline log: /home/hatch/workspace/video-mocap/video901/v901_pipeline_v2.json

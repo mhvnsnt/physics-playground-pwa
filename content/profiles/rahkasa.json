@@ -1,0 +1,15 @@
+{
+  "name": "Rahkasa",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/hold-none-work/phone-glbs/rahkasa_phone.glb",
+  "measurement_source_note": "",
+  "measurements": {},
+  "ratios": {},
+  "weight_estimate": null,
+  "not_measurable": [
+    {
+      "measurement": "all measurements",
+      "reason": "Measurement run found no body mesh to measure (no body tris). Next step: get a clean body mesh for this character (for Wolf women's, a proper fresh Rigify fit is owed \u2014 the werewolf-rig reuse was rejected and the phone copy is skinless/partial), then re-run the measurement script. No number is guessed in the meantime."
+    }
+  ]
+}

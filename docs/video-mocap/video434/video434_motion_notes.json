@@ -1,0 +1,159 @@
+{
+ "video": 434,
+ "category": "deepthroat",
+ "status": "TRACKED",
+ "source_kind": "XVideos public free video page",
+ "xv_id": "opvekdo01d7",
+ "segment": {
+  "start_s": 200.0,
+  "length_s": 20.0,
+  "file": "v434_seg.mp4",
+  "sampling": "every 2nd frame (15 fps)"
+ },
+ "track_counts": {
+  "frames": 250,
+  "pose": "250/250",
+  "face_mesh": "140/250",
+  "blendshapes": "140/250",
+  "eyes_lips": "140/250",
+  "hands": "31/250 (30 one-hand, 1 two-hand)",
+  "body_params": "250 rows",
+  "seg_detected": "250/250"
+ },
+ "blendshape_maxima": {
+  "mouthPucker": {
+   "max": 0.9736,
+   "frame": 123,
+   "median": 0.1176
+  },
+  "mouthFunnel": {
+   "max": 0.3821,
+   "frame": 17,
+   "median": 0.0617
+  },
+  "jawOpen": {
+   "max": 0.2455,
+   "frame": 68,
+   "median": 0.0026
+  },
+  "browInnerUp": {
+   "max": 0.9813,
+   "frame": 115,
+   "median": 0.4847
+  },
+  "browDownLeft": {
+   "max": 0.1347,
+   "frame": 122,
+   "median": 0.0007
+  },
+  "browDownRight": {
+   "max": 0.1595,
+   "frame": 56,
+   "median": 0.0005
+  },
+  "eyeBlinkLeft": {
+   "max": 0.809,
+   "frame": 2,
+   "median": 0.5993
+  },
+  "eyeBlinkRight": {
+   "max": 0.4178,
+   "frame": 1,
+   "median": 0.2392
+  },
+  "eyeLookUpLeft": {
+   "max": 0.39,
+   "frame": 122,
+   "median": 0.0068
+  },
+  "eyeLookUpRight": {
+   "max": 0.831,
+   "frame": 122,
+   "median": 0.0627
+  },
+  "mouthSmileLeft": {
+   "max": 0.3128,
+   "frame": 87,
+   "median": 0.0084
+  },
+  "mouthSmileRight": {
+   "max": 0.1855,
+   "frame": 87,
+   "median": 0.0038
+  },
+  "mouthFrownLeft": {
+   "max": 0.1439,
+   "frame": 72,
+   "median": 0.0019
+  },
+  "mouthFrownRight": {
+   "max": 0.1375,
+   "frame": 72,
+   "median": 0.0028
+  },
+  "cheekPuff": {
+   "max": 0.0004,
+   "frame": 67,
+   "median": 0.0
+  },
+  "noseSneerLeft": {
+   "max": 0.0004,
+   "frame": 120,
+   "median": 0.0
+  },
+  "noseSneerRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  }
+ },
+ "jiggle_proxy": {
+  "shoulder_width_mask_norm": {
+   "n": 249,
+   "median": 0.8489,
+   "iqr": 0.1967,
+   "std": 0.1165,
+   "iqr_pct_of_median": 23.17,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "hip_cy": {
+   "n": 0,
+   "note": "NOT COMPUTABLE \u2014 too few in-frame landmark values (close crop / extrapolated landmarks dropped, never proxied)."
+  },
+  "sh_cy": {
+   "n": 0,
+   "note": "NOT COMPUTABLE \u2014 too few in-frame landmark values (close crop / extrapolated landmarks dropped, never proxied)."
+  }
+ },
+ "volume_proxy_widths": {},
+ "landmark_visibility_median": {
+  "l_hip": 0.014,
+  "r_hip": 0.05,
+  "l_shoulder": 0.9,
+  "r_shoulder": 0.983,
+  "l_knee": 0.122,
+  "r_knee": 0.057
+ },
+ "extrapolation_note": "Hip landmarks are EXTRAPOLATED in this crop (median hip visibility 0.014) \u2014 no hip/body track is claimed from them.",
+ "scene_cuts_in_segment": [],
+ "overlay_stills_frames": [
+  2,
+  68,
+  87,
+  115,
+  123,
+  125
+ ],
+ "notes": "System-level notes only: timing, posture, rhythm, hold/release, proxies. No cm, no mass from pixels, no tongue column, not-visible recorded never invented, occlusion never filled. Group clips: single-pose tracker = lead subject only, never averaged.",
+ "body_regions": {
+  "video": "434",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 25.0,
+  "frames": 25925,
+  "segments": {
+   "0": {
+    "n_frames": 25925
+   }
+  }
+ }
+}

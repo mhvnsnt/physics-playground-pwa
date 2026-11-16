@@ -1,0 +1,17 @@
+{
+  "file": "/home/hatch/workspace/video-mocap/video164/v164.mp4",
+  "fps": 30.0,
+  "frames": 1770,
+  "threshold": 0.4,
+  "cuts_frames": [],
+  "segments": [
+    {
+      "start_frame": 0,
+      "end_frame": 1769,
+      "label": "FEMALE single-subject, rear-view mini-trampoline bounce/step with hip sway, pink room",
+      "start_s": 0.0,
+      "end_s": 58.967
+    }
+  ],
+  "method": "ffmpeg scene detection, select='gt(scene,0.4)', cut frame = round(pts_time*fps) from showinfo; labels from frame checks / folder REPORT (171 seg boundary corrected: see note)"
+}

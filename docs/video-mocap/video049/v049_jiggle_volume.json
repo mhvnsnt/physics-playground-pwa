@@ -1,0 +1,47 @@
+{
+ "video": "049",
+ "fps": 30.0,
+ "method": "15-frame rolling-median detrend of the series; amp_norm = residual SD (normalised units); freq_hz = dominant FFT frequency 0.5-12 Hz. Detrended oscillation proxy ONLY \u2014 never true tissue movement, never cm/kg.",
+ "jiggle_proxies": {
+  "hips_vertical": {
+   "n": 537,
+   "amp_norm": 0.0123,
+   "freq_hz": 1.3966
+  },
+  "hips_horizontal": {
+   "n": 537,
+   "amp_norm": 0.0187,
+   "freq_hz": 2.3464
+  },
+  "shoulders_vertical": {
+   "n": 537,
+   "amp_norm": 0.0086,
+   "freq_hz": 1.8994
+  },
+  "hip_width": {
+   "n": 281,
+   "amp_norm": 0.0531,
+   "freq_hz": 2.7758
+  },
+  "waist_width": {
+   "n": 308,
+   "amp_norm": 0.0326,
+   "freq_hz": 2.8247
+  },
+  "chest_width": {
+   "n": 308,
+   "amp_norm": 0.0634,
+   "freq_hz": 1.5584
+  }
+ },
+ "volume_proxy": {
+  "mean": 0.77017,
+  "std": 0.17473,
+  "n_frames": 537,
+  "note": "RELATIVE index from 2D mask widths only; NOT litres/cm/kg."
+ },
+ "mass_proxy": {
+  "note": "volume_proxy x assumed density = relative index ONLY; never reported as kg.",
+  "density_assumption": "uniform density assumed; no true mass measured from 2D video."
+ }
+}

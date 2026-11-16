@@ -1,0 +1,499 @@
+{
+ "model": "Jessy",
+ "slug": "jessy",
+ "control_type": "morph (face) + eye bones only (gaze)",
+ "source_file": "all-models-work/phone-glbs/jessy_phone.glb (body mesh Esfera.004, 45 morph targets) and all-models-fix/jessy/jessy_work.blend = Jessy_v2.blend (Jessy.Body 46 shape keys incl. New Base; Jessy.Bra 29 keys)",
+ "verification": "VERIFIED from file (GLB JSON-chunk parse with targetNames + read-only headless-Blender dump of the work/original blend)",
+ "face_bones": 6,
+ "mouth_bones": 0,
+ "tongue_bones": 0,
+ "tongue": {
+  "count": 0,
+  "bone_names": [],
+  "morph_candidates": [
+   "Longue",
+   "Longue :3"
+  ],
+  "note": "TONGUE BONE COUNT IS ZERO in both the GLB (Rig.BloodySussy + Rig.Base.BloodySussy) and the original blend (metarig.001 + rig.001). tongueOut has no bone target. Morph candidates Longue / Longue :3 are unverified deformations; fallback = author a tongue-out shape key later, or leave the tongue still."
+ },
+ "mouth": {
+  "morph_keys": [
+   "Mouth Open A",
+   "Mouth Open B",
+   "Mouth Sad",
+   "Mouth Sad Open",
+   "Mouth Happy",
+   "Mouth Happy Open",
+   "FF",
+   "E",
+   "U",
+   "Oh",
+   "Scare Open",
+   "Gein",
+   "Gein Open",
+   "Frown",
+   "Smile",
+   ":3",
+   "Maw"
+  ],
+  "jaw": [],
+  "chin": [],
+  "teeth": [],
+  "note": "No jaw, lip, corner, chin or teeth bones exist; all mouth shapes are morphs."
+ },
+ "brows": {
+  "morph_keys": [
+   "Angry Eyes",
+   "Doubt Eye.L",
+   "Doubt Eye.R"
+  ],
+  "bones": []
+ },
+ "eyes": {
+  "bones": [
+   "Eye.L",
+   "Eye.R"
+  ],
+  "morph_keys": [
+   "Blinks",
+   "Open Eyes",
+   "Angry Eyes",
+   "Happy Eyes",
+   "Doubt Eye.L",
+   "Doubt Eye.R"
+  ]
+ },
+ "cheeks": {
+  "morph_keys": [],
+  "bones": []
+ },
+ "nose": {
+  "morph_keys": [],
+  "bones": []
+ },
+ "morphs": {
+  "total_targets_on_body_mesh": 45,
+  "face_related_on_body_mesh": 28,
+  "face_related_keys": [
+   "Blinks",
+   "Open Eyes",
+   "Angry Eyes",
+   "Happy Eyes",
+   "Doubt Eye.L",
+   "Doubt Eye.R",
+   "Mouth Open A",
+   "Mouth Open B",
+   "Mouth Sad",
+   "Mouth Sad Open",
+   "Mouth Happy",
+   "Mouth Happy Open",
+   "FF",
+   "E",
+   "U",
+   "Oh",
+   "Scare Open",
+   "Gein",
+   "Gein Open",
+   "Frown",
+   "Smile",
+   ":3",
+   "Longue",
+   "Longue :3",
+   "Maw",
+   "Throat contract",
+   "Esophagus contract 1",
+   "Esophagus contract 2"
+  ],
+  "bra_face_keys": [
+   "Blinks",
+   "Open Eyes",
+   "Angry Eyes",
+   "Happy Eyes",
+   "Doubt Eye.L",
+   "Doubt Eye.R",
+   "Mouth Open A",
+   "Mouth Open B",
+   "Mouth Sad",
+   "Mouth Sad Open",
+   "Mouth Happy",
+   "Mouth Happy Open"
+  ],
+  "non_face_body_targets_note": "Remaining body targets are body/genital/breast/belly shapes (Fat_Pussy, Open_Pussy, Belly, Fat, Hyper_Ass, etc.) plus Key 45; they are not face controls.",
+  "count_correction": "CORRECTION TO TASK PREMISE: the task brief said 14 face keys. Measured: 28 face-related keys on the body mesh (6 eye + 6 mouth-open/sad/happy + 4 vowel + 6 scare/gein/frown/smile/:3 + 3 tongue/maw + 3 throat/esophagus). The 14 figure was not reproduced from either the GLB or the original blend and is NOT used here."
+ },
+ "mapping": {
+  "jawOpen": {
+   "targets": [
+    "Mouth Open A",
+    "Mouth Open B"
+   ],
+   "kind": "mapped",
+   "note": "Morphs on Esfera.004 (body mesh). A vs B deformation difference is unverified; both are listed, A first."
+  },
+  "jawForward": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No forward-jaw morph and no jaw bone."
+  },
+  "jawLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No lateral-jaw morph and no jaw bone."
+  },
+  "jawRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No lateral-jaw morph and no jaw bone."
+  },
+  "mouthClose": {
+   "targets": [],
+   "kind": "candidate",
+   "note": "No dedicated close key; closed is the rest pose (all mouth keys at 0). Listed as candidate, not as a key."
+  },
+  "mouthFunnel": {
+   "targets": [
+    "Oh"
+   ],
+   "kind": "candidate",
+   "note": "Oh is the rounded-mouth key; funnel deformation is unverified."
+  },
+  "mouthPucker": {
+   "targets": [
+    "U"
+   ],
+   "kind": "mapped",
+   "note": "U is the puckered vowel key; name-based mapping."
+  },
+  "mouthLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No per-side mouth key."
+  },
+  "mouthRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No per-side mouth key."
+  },
+  "mouthSmileLeft": {
+   "targets": [
+    "Smile"
+   ],
+   "kind": "candidate",
+   "note": "Smile is bilateral; there is no per-side smile key."
+  },
+  "mouthSmileRight": {
+   "targets": [
+    "Smile"
+   ],
+   "kind": "candidate",
+   "note": "Smile is bilateral; there is no per-side smile key."
+  },
+  "mouthFrownLeft": {
+   "targets": [
+    "Frown"
+   ],
+   "kind": "candidate",
+   "note": "Frown is bilateral; there is no per-side frown key."
+  },
+  "mouthFrownRight": {
+   "targets": [
+    "Frown"
+   ],
+   "kind": "candidate",
+   "note": "Frown is bilateral; there is no per-side frown key."
+  },
+  "mouthDimpleLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No dimple key."
+  },
+  "mouthDimpleRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No dimple key."
+  },
+  "mouthStretchLeft": {
+   "targets": [
+    "Scare Open"
+   ],
+   "kind": "candidate",
+   "note": "Scare Open is the wide-open key; stretch deformation is approximate."
+  },
+  "mouthStretchRight": {
+   "targets": [
+    "Scare Open"
+   ],
+   "kind": "candidate",
+   "note": "Scare Open is the wide-open key; stretch deformation is approximate."
+  },
+  "mouthRollLower": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No lip-roll key."
+  },
+  "mouthRollUpper": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No lip-roll key."
+  },
+  "mouthShrugLower": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No lip-shrug key."
+  },
+  "mouthShrugUpper": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No lip-shrug key."
+  },
+  "mouthPressLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No lip-press key."
+  },
+  "mouthPressRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No lip-press key."
+  },
+  "mouthLowerDownLeft": {
+   "targets": [
+    "Mouth Sad Open"
+   ],
+   "kind": "candidate",
+   "note": "Sad-open is the closest lower-lip-down shape; approximate."
+  },
+  "mouthLowerDownRight": {
+   "targets": [
+    "Mouth Sad Open"
+   ],
+   "kind": "candidate",
+   "note": "Sad-open is the closest lower-lip-down shape; approximate."
+  },
+  "mouthUpperUpLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No upper-lip-up key."
+  },
+  "mouthUpperUpRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No upper-lip-up key."
+  },
+  "browDownLeft": {
+   "targets": [
+    "Angry Eyes"
+   ],
+   "kind": "candidate",
+   "note": "Angry Eyes is bilateral; there is no per-side brow-down key."
+  },
+  "browDownRight": {
+   "targets": [
+    "Angry Eyes"
+   ],
+   "kind": "candidate",
+   "note": "Angry Eyes is bilateral; there is no per-side brow-down key."
+  },
+  "browInnerUp": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No brow-inner-up key and no brow bones."
+  },
+  "browOuterUpLeft": {
+   "targets": [
+    "Doubt Eye.L"
+   ],
+   "kind": "candidate",
+   "note": "Doubt Eye.L is the per-side doubtful/raised-brow key; exact brow motion is unverified."
+  },
+  "browOuterUpRight": {
+   "targets": [
+    "Doubt Eye.R"
+   ],
+   "kind": "candidate",
+   "note": "Doubt Eye.R is the per-side doubtful/raised-brow key; exact brow motion is unverified."
+  },
+  "cheekPuff": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No cheek key and no cheek bones."
+  },
+  "cheekSquintLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No cheek key and no cheek bones."
+  },
+  "cheekSquintRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No cheek key and no cheek bones."
+  },
+  "eyeBlinkLeft": {
+   "targets": [
+    "Blinks"
+   ],
+   "kind": "candidate",
+   "note": "Blinks is bilateral; there is no per-side blink key."
+  },
+  "eyeBlinkRight": {
+   "targets": [
+    "Blinks"
+   ],
+   "kind": "candidate",
+   "note": "Blinks is bilateral; there is no per-side blink key."
+  },
+  "eyeSquintLeft": {
+   "targets": [
+    "Happy Eyes"
+   ],
+   "kind": "candidate",
+   "note": "Happy Eyes is the closed happy-eye shape; bilateral."
+  },
+  "eyeSquintRight": {
+   "targets": [
+    "Happy Eyes"
+   ],
+   "kind": "candidate",
+   "note": "Happy Eyes is the closed happy-eye shape; bilateral."
+  },
+  "eyeWideLeft": {
+   "targets": [
+    "Open Eyes"
+   ],
+   "kind": "candidate",
+   "note": "Open Eyes is bilateral; there is no per-side wide key."
+  },
+  "eyeWideRight": {
+   "targets": [
+    "Open Eyes"
+   ],
+   "kind": "candidate",
+   "note": "Open Eyes is bilateral; there is no per-side wide key."
+  },
+  "eyeLookDownLeft": {
+   "targets": [
+    "Eye.L"
+   ],
+   "kind": "mapped",
+   "note": "Bone, not morph: Jessy's only face bones are the eye bones."
+  },
+  "eyeLookDownRight": {
+   "targets": [
+    "Eye.R"
+   ],
+   "kind": "mapped",
+   "note": "Bone, not morph."
+  },
+  "eyeLookInLeft": {
+   "targets": [
+    "Eye.L"
+   ],
+   "kind": "mapped",
+   "note": "Bone, not morph."
+  },
+  "eyeLookInRight": {
+   "targets": [
+    "Eye.R"
+   ],
+   "kind": "mapped",
+   "note": "Bone, not morph."
+  },
+  "eyeLookOutLeft": {
+   "targets": [
+    "Eye.L"
+   ],
+   "kind": "mapped",
+   "note": "Bone, not morph."
+  },
+  "eyeLookOutRight": {
+   "targets": [
+    "Eye.R"
+   ],
+   "kind": "mapped",
+   "note": "Bone, not morph."
+  },
+  "eyeLookUpLeft": {
+   "targets": [
+    "Eye.L"
+   ],
+   "kind": "mapped",
+   "note": "Bone, not morph."
+  },
+  "eyeLookUpRight": {
+   "targets": [
+    "Eye.R"
+   ],
+   "kind": "mapped",
+   "note": "Bone, not morph."
+  },
+  "noseSneerLeft": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No nose key and no nose bones."
+  },
+  "noseSneerRight": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "No nose key and no nose bones."
+  },
+  "tongueOut": {
+   "targets": [
+    "Longue",
+    "Longue :3"
+   ],
+   "kind": "candidate",
+   "note": "TONGUE BONES: ZERO (verified). Longue (tongue) keys exist on the body mesh and are the only tongue-related controls found, but their deformation was NOT verified in this mapping-only job. If Longue does not protrude the tongue, the fallback is to author a dedicated tongue-out shape key later, or leave the tongue still. NEVER present a tongue bone chain for Jessy — none exists."
+  }
+ },
+ "counts": {
+  "mapped": 10,
+  "candidate": 21,
+  "unmapped": 21
+ },
+ "unmapped": [
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "mouthLeft",
+  "mouthRight",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browInnerUp",
+  "cheekPuff",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "noseSneerLeft",
+  "noseSneerRight"
+ ],
+ "candidates": [
+  "mouthClose",
+  "mouthFunnel",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "browDownLeft",
+  "browDownRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "tongueOut"
+ ]
+}

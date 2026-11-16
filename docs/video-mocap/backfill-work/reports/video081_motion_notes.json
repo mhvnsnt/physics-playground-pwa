@@ -1,0 +1,72 @@
+{
+ "video": 81,
+ "owner": "Lewa.janay",
+ "share_url": "https://www.facebook.com/share/r/1JpmnNi5N9/",
+ "canonical_url": "https://www.facebook.com/reel/1631999781780507",
+ "label": "Video Physics Motion Study (09:12/09:14/09:18 batches)",
+ "caption": "I\u2019m gonna keep shinning\ud83e\udd29\n#calisthenics #gymgirly #strongwomen #manifestation #letsgo",
+ "motion": "hip centre x 0.2758-0.6894 (sd 0.1467) \u2014 lateral travel hip centre y 0.4866-0.5723 (sd 0.0226) \u2014 vertical bounce shoulder-minus-hip vertical -0.0949 to 0.0947 (sd 0.0705) \u2014 torso length in frame changes as the torso bends/leans hip width 0.0005-0.0422 (sd 0.0097) \u2014 stance width in frame Jiggle note: hip-centre oscillation only \u2014 skeleton joints do NOT measure soft-tissue jiggle in mm; drive butt/thigh jiggle chains from hip-centre oscillation with lag/settle on retarget. Retarget: 2D-proxy, rotations for spine/chest/neck/head and leg bones, location only for hips/root, baked, labelled RETARGETED; arm bones are NOT driven in these clips because the pose CSVs have no elbow/wrist columns (see track.py keys) \u2014 arms stay near rest pose unless a later full-landmark re-track is done.",
+ "duration_s": 8.033991,
+ "fps": 30,
+ "file": "v81.mp4",
+ "pose_rows_sampled": 121,
+ "face_sampled": {
+  "sampled_frames": 81,
+  "source_fps": 30.0,
+  "sampled_fps": 10.0,
+  "face_detect_rate": 0.0,
+  "hands_any_rate": 0.407,
+  "pose_detect_rate": 0.988,
+  "seg_detect_rate": 1.0,
+  "mean_shoulder_w_norm": 0.0344,
+  "mean_chest_w_norm": 0.172,
+  "mean_waist_w_norm": 0.1577,
+  "mean_hip_w_norm": 0.1459,
+  "mean_butt_w_norm": 0.1459,
+  "mean_thigh_w_L": 0.1428,
+  "mean_thigh_w_R": 0.1465,
+  "mean_calf_w_L": 0.1144,
+  "mean_calf_w_R": 0.1102,
+  "mean_thigh_gap_norm": 0.0022,
+  "butt_lobes_visible_frames": 5,
+  "mean_blink_L": null,
+  "mean_blink_R": null,
+  "mean_jaw_open": null,
+  "mean_mouth_width_norm": null,
+  "jiggle_proxies": {
+   "buttocks": {
+    "rms": 0.0331,
+    "dom_freq_hz": 0.75,
+    "peak": 0.162,
+    "n": 80
+   },
+   "thighs": {
+    "rms": 0.0305,
+    "dom_freq_hz": 0.641025641025641,
+    "peak": 0.1438,
+    "n": 78
+   },
+   "chest": {
+    "rms": 0.0352,
+    "dom_freq_hz": 0.625,
+    "peak": 0.1591,
+    "n": 80
+   },
+   "belly_waist": {
+    "rms": 0.0317,
+    "dom_freq_hz": 0.625,
+    "peak": 0.1538,
+    "n": 80
+   },
+   "hip_centre_y": {
+    "rms": 0.0088,
+    "dom_freq_hz": 0.5,
+    "peak": 0.0224,
+    "n": 80
+   }
+  }
+ },
+ "face_class": "NO face frames (face not visible in sampled frames \u2014 not a missing file)",
+ "index_link_mismatch": false,
+ "backfill": "compiled report 2026-11-04 from original motion-notes record matched by video number; full-frame face mesh+blendshapes added only if face-rich (>=50%)"
+}

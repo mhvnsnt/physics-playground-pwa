@@ -1,0 +1,150 @@
+{
+  "stats": {
+    "frames": 707,
+    "pose": 706,
+    "face_mesh": 581,
+    "blendshapes": 581,
+    "eyes_lips": 581,
+    "hands": 595,
+    "hands_one": 193,
+    "hands_two": 402,
+    "body_rows": 707,
+    "seg_detected": 707
+  },
+  "maxima": {
+    "mouthPucker": {
+      "max": 0.8268,
+      "frame": 218,
+      "median": 0.096
+    },
+    "mouthFunnel": {
+      "max": 0.1439,
+      "frame": 177,
+      "median": 0.0044
+    },
+    "jawOpen": {
+      "max": 0.4651,
+      "frame": 626,
+      "median": 0.0433
+    },
+    "browInnerUp": {
+      "max": 0.6069,
+      "frame": 263,
+      "median": 0.0223
+    },
+    "browDownLeft": {
+      "max": 0.61,
+      "frame": 121,
+      "median": 0.0082
+    },
+    "browDownRight": {
+      "max": 0.586,
+      "frame": 121,
+      "median": 0.0082
+    },
+    "eyeBlinkLeft": {
+      "max": 0.8925,
+      "frame": 142,
+      "median": 0.0805
+    },
+    "eyeBlinkRight": {
+      "max": 0.8063,
+      "frame": 236,
+      "median": 0.0285
+    },
+    "eyeLookUpLeft": {
+      "max": 0.692,
+      "frame": 517,
+      "median": 0.0529
+    },
+    "eyeLookUpRight": {
+      "max": 0.309,
+      "frame": 210,
+      "median": 0.0533
+    },
+    "mouthSmileLeft": {
+      "max": 0.9453,
+      "frame": 156,
+      "median": 0.0001
+    },
+    "mouthSmileRight": {
+      "max": 0.9469,
+      "frame": 162,
+      "median": 0.0001
+    },
+    "mouthFrownLeft": {
+      "max": 0.0746,
+      "frame": 210,
+      "median": 0.0001
+    },
+    "mouthFrownRight": {
+      "max": 0.0625,
+      "frame": 210,
+      "median": 0.0001
+    },
+    "cheekPuff": {
+      "max": 0.0019,
+      "frame": 182,
+      "median": 0.0
+    },
+    "noseSneerLeft": {
+      "max": 0.0,
+      "frame": 706,
+      "median": 0.0
+    },
+    "noseSneerRight": {
+      "max": 0.0,
+      "frame": 706,
+      "median": 0.0
+    }
+  },
+  "jiggle": {
+    "hip_width_mask_norm": {
+      "n": 497,
+      "median": 0.6398,
+      "iqr": 0.2593,
+      "std": 0.155,
+      "iqr_pct_of_median": 40.53
+    },
+    "shoulder_width_mask_norm": {
+      "n": 706,
+      "median": 0.7185,
+      "iqr": 0.3019,
+      "std": 0.216,
+      "iqr_pct_of_median": 42.02
+    },
+    "waist_width_mask_norm": {
+      "n": 673,
+      "median": 0.7528,
+      "iqr": 0.5028,
+      "std": 0.2394,
+      "iqr_pct_of_median": 66.79
+    },
+    "chest_width_mask_norm": {
+      "n": 673,
+      "median": 0.9,
+      "iqr": 0.513,
+      "std": 0.2507,
+      "iqr_pct_of_median": 57.0
+    }
+  },
+  "cuts": [
+    112,
+    156,
+    209,
+    262,
+    450,
+    517,
+    535,
+    608,
+    625
+  ],
+  "check_frames": [
+    0,
+    156,
+    218,
+    263,
+    450,
+    626
+  ]
+}

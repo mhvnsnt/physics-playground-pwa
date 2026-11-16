@@ -1,0 +1,177 @@
+{
+ "canonical_url": "https://www.pornhub.com/view_video.php?viewkey=69cad5cce0494",
+ "clip": "O-1",
+ "content": "Female lead, prone/kneeling on a bed, head-and-hand rhythm in a close-up take; face visible in most frames (downcast/profile at times, head-down with hair occlusion in part); one hand visible, partner's hand enters at the right in some frames; male partner mostly out of frame (torso only). Lead-subject-only tracking.",
+ "face": "1876/2252",
+ "fps": 30,
+ "frames": 2252,
+ "hands": "2252/2252 (2196 two-hand frames = lead hand + partner hand where both visible; 56 one-hand)",
+ "jiggle_proxy_mask_width_norm": {
+  "chest": {
+   "iqr": 0.0587,
+   "median": 0.5141
+  },
+  "hip": {
+   "iqr": 0.0915,
+   "median": 0.5587
+  },
+  "shoulder": {
+   "iqr": 0.0587,
+   "median": 0.4765
+  },
+  "waist": {
+   "iqr": 0.0728,
+   "median": 0.5235
+  }
+ },
+ "lane": "acts25-lane2-sucking-oral",
+ "limits": "No tongue column. CheekPuff channel dead (~0.005 max, not a real reading). lip_pucker_ratio max is a degenerate divide-by-near-zero artefact (mouth height ~0 at f2120) and is NOT quoted as a peak. Face gaps (376/2252) are head-down/hair occlusion, not filled. Widths are normalised pixel spans, not cm. 240p source limits face-mesh precision. No retarget claimed.",
+ "peak_frames": {
+  "browInnerUp": 1087,
+  "eyeBlinkLeft": 1449,
+  "eyeBlinkRight": 1240,
+  "jawOpen": 1607,
+  "mouthPucker": 19,
+  "mouthSmileLeft": 199,
+  "mouthSmileRight": 200
+ },
+ "peaks": {
+  "browInnerUp": 0.9756,
+  "cheekPuff": 0.0052,
+  "eyeBlinkLeft": 0.8866,
+  "eyeBlinkRight": 0.9534,
+  "jawOpen": 0.7751,
+  "mouthPucker": 0.9992,
+  "mouthSmileLeft": 0.7399,
+  "mouthSmileRight": 0.8457
+ },
+ "pose": "2252/2252",
+ "rhythm": {
+  "blink_left_rises_over_0.5": 42,
+  "blink_right_rises_over_0.5": 30,
+  "head_bob_median_period_s": 1.13,
+  "head_bob_nose_y_rises": 35,
+  "jawOpen_median_period_s": 1.23,
+  "jawOpen_period_spread_s": "0.07-8.17 (irregular, no stable metronome)",
+  "jawOpen_rises": 40
+ },
+ "segment": "source 360.0-435.0 s (inside scene segment S1 358.7-492.2 s, no cuts inside)",
+ "segments": [
+  {
+   "frames": "0-2251 (local; source 360.0-435.0 s)",
+   "label": "S1 sub-window, oral close-up, female lead, head + hand rhythm"
+  }
+ ],
+ "source_duration_s": 588.19,
+ "source_file": "v397_240.mp4",
+ "teaches": "Oral head-rhythm timing (jawOpen median period ~1.23 s, irregular), near-maximum mouthPucker at opening, browInnerUp + smile peaks, blink timing, hand hold/release timing. Prone torso orientation (lean median ~170 deg). NOT a walk, NOT a dance, NOT a poke clip.",
+ "torso_lean_deg": {
+  "max": 179.3,
+  "median": 169.6,
+  "min": 82.3
+ },
+ "tracked_file": "v397.mp4",
+ "uploader": "MilaMuse",
+ "video": 397,
+ "body_regions": {
+  "video": "397",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 2252,
+  "segments": {
+   "0": {
+    "n_frames": 2252,
+    "breast_L_cy": {
+     "n_visible": 2023,
+     "amp_norm": 0.0087,
+     "freq_hz": 2.6666666666666665,
+     "bursts": [],
+     "peak_disp_frame": 626,
+     "peak_disp_norm": 0.0292,
+     "coverage": 0.898,
+     "mean_norm": 0.6709
+    },
+    "breast_R_cy": {
+     "n_visible": 2023,
+     "amp_norm": 0.0088,
+     "freq_hz": 2.6666666666666665,
+     "bursts": [],
+     "peak_disp_frame": 634,
+     "peak_disp_norm": 0.0292,
+     "coverage": 0.898,
+     "mean_norm": 0.6725
+    },
+    "breast_L_cx": {
+     "n_visible": 2023,
+     "amp_norm": 0.0069,
+     "freq_hz": 1.4,
+     "bursts": [],
+     "peak_disp_frame": 851,
+     "peak_disp_norm": 0.096,
+     "coverage": 0.898,
+     "mean_norm": 0.381
+    },
+    "breast_R_cx": {
+     "n_visible": 2023,
+     "amp_norm": 0.0025,
+     "freq_hz": 0.6666666666666666,
+     "bursts": [],
+     "peak_disp_frame": 883,
+     "peak_disp_norm": 0.0132,
+     "coverage": 0.898,
+     "mean_norm": 0.6554
+    },
+    "hip_L_cy": {
+     "n_visible": 1691,
+     "amp_norm": 0.0115,
+     "freq_hz": 0.6666666666666666,
+     "bursts": [],
+     "peak_disp_frame": 797,
+     "peak_disp_norm": 0.0499,
+     "coverage": 0.751,
+     "mean_norm": 0.7444
+    },
+    "hip_R_cy": {
+     "n_visible": 1692,
+     "amp_norm": 0.0116,
+     "freq_hz": 0.6666666666666666,
+     "bursts": [],
+     "peak_disp_frame": 745,
+     "peak_disp_norm": 0.0506,
+     "coverage": 0.751,
+     "mean_norm": 0.7447
+    },
+    "hip_cy": {
+     "n_visible": 2252,
+     "amp_norm": 0.0159,
+     "freq_hz": 1.2388987566607461,
+     "bursts": [],
+     "peak_disp_frame": 1763,
+     "peak_disp_norm": 0.1536,
+     "coverage": 1.0,
+     "mean_norm": 0.805
+    },
+    "chest_cy": {
+     "n_visible": 2023,
+     "amp_norm": 0.0087,
+     "freq_hz": 2.6666666666666665,
+     "bursts": [],
+     "peak_disp_frame": 626,
+     "peak_disp_norm": 0.0291,
+     "coverage": 0.898,
+     "mean_norm": 0.6717
+    },
+    "hip_cx": {
+     "n_visible": 2252,
+     "amp_norm": 0.0055,
+     "freq_hz": 2.7708703374777977,
+     "bursts": [],
+     "peak_disp_frame": 1295,
+     "peak_disp_norm": 0.0371,
+     "coverage": 1.0,
+     "mean_norm": 0.5039
+    }
+   }
+  }
+ }
+}

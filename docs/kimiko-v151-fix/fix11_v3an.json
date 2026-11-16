@@ -1,0 +1,65 @@
+{
+ "source": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v3an.blend",
+ "pelvis_rear_weight_at_anus": {
+  "n_anus_verts": 47,
+  "min": 0.648,
+  "max": 0.705,
+  "mean": 0.648
+ },
+ "pelvis_rear_weight_within_15mm": {
+  "n": 507,
+  "mean": 0.712,
+  "min": 0.671
+ },
+ "weights_set_to_1.0": 507,
+ "unbind_note": "Calling operator \"bpy.ops.object.surfacedeform_unbind\" error, could not be found",
+ "rebound_pelvis_rear": true,
+ "sag_mm": {
+  "f1": [
+   0.1,
+   -1.9,
+   -0.9
+  ],
+  "f63": [
+   -2.8,
+   11.8,
+   -37.9
+  ],
+  "f160": [
+   -5.1,
+   10.8,
+   -36.0
+  ]
+ },
+ "sag_keyframes_per_object": 34,
+ "bake_done": true,
+ "verify": {
+  "frame_1": {
+   "tube_rim_diameter_m": 0.0074,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0084,
+    "y_extent_m": 0.0094,
+    "boundary_verts": 44
+   }
+  },
+  "frame_63": {
+   "tube_rim_diameter_m": 0.023,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0029,
+    "y_extent_m": 0.0092,
+    "boundary_verts": 44
+   }
+  },
+  "frame_160": {
+   "tube_rim_diameter_m": 0.006,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0043,
+    "y_extent_m": 0.0093,
+    "boundary_verts": 44
+   }
+  }
+ }
+}

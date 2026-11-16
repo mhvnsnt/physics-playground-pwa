@@ -1,0 +1,14 @@
+{
+  "character": "adri",
+  "source": "/home/hatch/workspace/real-model-demo-v2/_adri/Adrii_v5.2.blend",
+  "variant": "/home/hatch/workspace/bare-base-work/adri/adri_bare.blend",
+  "clothes_hidden": ["Bottom", "Bottom.001", "Bra", "Dress", "Top", "Pantie", "Pastie"],
+  "clothes_method": "hide_render",
+  "clothes_not_found": [],
+  "body_mask_modifiers_removed": [],
+  "pose_test": {"bone": "upper_arm_fk.L", "method": "fk_with_parent_IK_FK=1", "mean_disp": 0.01992928408055555, "max_disp": 0.24444681993669704, "worked": true},
+  "rig": "Adri Rig",
+  "render": null,
+  "render_status": "OWED_OOM: Cycles proof render killed with exit 137 (OOM) after the variant blend was saved; blend verified structurally (see verify.json) but no proof PNG exists yet — do NOT claim a PNG for Adri",
+  "verification": "/home/hatch/workspace/bare-base-work/adri/verify.json"
+}

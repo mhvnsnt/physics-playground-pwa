@@ -1,0 +1,60 @@
+{
+ "viewer_verdict": "FAIL",
+ "viewer_fail_reasons": [
+  "flicker: l_elbow toggles ok 18 times (limit 13, 262 frames)",
+  "flicker: l_thumb toggles ok 16 times (limit 13, 262 frames)",
+  "flicker: l_pinky toggles ok 15 times (limit 13, 262 frames)",
+  "flicker: l_index toggles ok 15 times (limit 13, 262 frames)",
+  "flicker: r_index toggles ok 15 times (limit 13, 262 frames)",
+  "flicker: r_thumb toggles ok 15 times (limit 13, 262 frames)"
+ ],
+ "viewer_bone_list": "current",
+ "viewer_flicker_worst": [
+  {
+   "joint": "l_elbow",
+   "toggles": 18
+  },
+  {
+   "joint": "l_thumb",
+   "toggles": 16
+  },
+  {
+   "joint": "l_pinky",
+   "toggles": 15
+  },
+  {
+   "joint": "l_index",
+   "toggles": 15
+  },
+  {
+   "joint": "r_index",
+   "toggles": 15
+  },
+  {
+   "joint": "r_thumb",
+   "toggles": 15
+  },
+  {
+   "joint": "l_wrist",
+   "toggles": 13
+  },
+  {
+   "joint": "r_pinky",
+   "toggles": 13
+  },
+  {
+   "joint": "r_shoulder",
+   "toggles": 11
+  },
+  {
+   "joint": "r_elbow",
+   "toggles": 10
+  }
+ ],
+ "viewer_flicker_total_toggles": 236,
+ "viewer_chest_line_frames": 4,
+ "viewer_chest_line_csv_frames": 0,
+ "viewer_face_zigzag_frames": 0,
+ "viewer_face_zigzag_csv_frames": 0,
+ "viewer_frames_decoded": 262
+}

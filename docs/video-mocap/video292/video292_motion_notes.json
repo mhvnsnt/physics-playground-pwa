@@ -1,0 +1,148 @@
+{
+ "body_notes": "Pixel/normalised units only, NOT cm. Pose widths (lead only) shoulder 0.0963, hip 0.0683. Mask widths NOT reliable here: busy walkway, mask rows can span lead subject plus bystanders. Thigh gap is a walking stride indicator only, not a standing gap. Jiggle NOT MEASURED. No poke/contact \u2014 not a belly-poke reference.",
+ "bytes": 2861295,
+ "canonical_reel": "https://www.facebook.com/reel/1133546005843252/",
+ "codec": "VP9",
+ "duration_s": 5.412,
+ "face_medians": null,
+ "face_note": "Face never detected (0/162): rear/side view throughout, no face numbers, no blendshape columns, no tongue column.",
+ "file": "v292.mp4",
+ "fps": 30,
+ "frames": 162,
+ "height_px": 1280,
+ "lesson": "Natural outdoor rear-view walk through a theme-park walkway, relaxed arm swing, step-to-step weight shift. NOT frontal-face, pose, dance, hand (71/162 only), or poke reference.",
+ "owner": null,
+ "segments": [
+  {
+   "description": "woman walking away down a theme-park walkway, background pedestrians untracked",
+   "frames": "0-161",
+   "label": "female",
+   "subjects": "single lead"
+  }
+ ],
+ "sha256": "8a42cce7b439bfeb2a54136aa7cb562073259a5fa5fc33e77a7027b61c39fa74",
+ "status": "TRACKED",
+ "tile": 111,
+ "tongue_column": false,
+ "tracks": {
+  "body_params": "162 rows",
+  "eyes_lips": "0/162 detected",
+  "face_blendshapes_52": "0/162 detected, no columns",
+  "face_mesh_478": "0/162 detected",
+  "hands_2x21": "71/162",
+  "pose_33": "162/162"
+ },
+ "video": 292,
+ "width_px": 720,
+ "body_regions": {
+  "video": "292",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 162,
+  "segments": {
+   "0": {
+    "n_frames": 162,
+    "breast_L_cy": {
+     "n_visible": 162,
+     "amp_norm": 0.0024,
+     "freq_hz": 1.4814814814814814,
+     "bursts": [],
+     "peak_disp_frame": 37,
+     "peak_disp_norm": 0.0071,
+     "coverage": 1.0,
+     "mean_norm": 0.4276
+    },
+    "breast_R_cy": {
+     "n_visible": 162,
+     "amp_norm": 0.0026,
+     "freq_hz": 1.4814814814814814,
+     "bursts": [],
+     "peak_disp_frame": 111,
+     "peak_disp_norm": 0.0072,
+     "coverage": 1.0,
+     "mean_norm": 0.4272
+    },
+    "breast_L_cx": {
+     "n_visible": 162,
+     "amp_norm": 0.0359,
+     "freq_hz": 1.2962962962962963,
+     "bursts": [],
+     "peak_disp_frame": 135,
+     "peak_disp_norm": 0.2471,
+     "coverage": 1.0,
+     "mean_norm": 0.3652
+    },
+    "breast_R_cx": {
+     "n_visible": 162,
+     "amp_norm": 0.0187,
+     "freq_hz": 1.4814814814814814,
+     "bursts": [],
+     "peak_disp_frame": 138,
+     "peak_disp_norm": 0.2272,
+     "coverage": 1.0,
+     "mean_norm": 0.628
+    },
+    "hip_L_cy": {
+     "n_visible": 162,
+     "amp_norm": 0.0021,
+     "freq_hz": 1.4814814814814814,
+     "bursts": [],
+     "peak_disp_frame": 159,
+     "peak_disp_norm": 0.0069,
+     "coverage": 1.0,
+     "mean_norm": 0.4935
+    },
+    "hip_R_cy": {
+     "n_visible": 162,
+     "amp_norm": 0.0021,
+     "freq_hz": 1.4814814814814814,
+     "bursts": [],
+     "peak_disp_frame": 159,
+     "peak_disp_norm": 0.007,
+     "coverage": 1.0,
+     "mean_norm": 0.4936
+    },
+    "mons_cy": {
+     "n_visible": 156,
+     "amp_norm": 0.0022,
+     "freq_hz": 1.3548387096774193,
+     "bursts": [],
+     "peak_disp_frame": 159,
+     "peak_disp_norm": 0.0064,
+     "coverage": 0.963,
+     "mean_norm": 0.5035
+    },
+    "hip_cy": {
+     "n_visible": 162,
+     "amp_norm": 0.0021,
+     "freq_hz": 1.4814814814814814,
+     "bursts": [],
+     "peak_disp_frame": 159,
+     "peak_disp_norm": 0.0066,
+     "coverage": 1.0,
+     "mean_norm": 0.4943
+    },
+    "chest_cy": {
+     "n_visible": 162,
+     "amp_norm": 0.0025,
+     "freq_hz": 1.4814814814814814,
+     "bursts": [],
+     "peak_disp_frame": 111,
+     "peak_disp_norm": 0.0068,
+     "coverage": 1.0,
+     "mean_norm": 0.4274
+    },
+    "hip_cx": {
+     "n_visible": 162,
+     "amp_norm": 0.0014,
+     "freq_hz": 0.7407407407407407,
+     "bursts": [],
+     "peak_disp_frame": 144,
+     "peak_disp_norm": 0.0061,
+     "coverage": 1.0,
+     "mean_norm": 0.5807
+    }
+   }
+  }
+ }
+}

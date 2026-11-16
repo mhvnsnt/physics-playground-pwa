@@ -1,0 +1,947 @@
+{
+ "video": "898_P2",
+ "pose_source": "RTMW (rtmlib Wholebody)",
+ "stages": {
+  "clean": {
+   "segments": [
+    [
+     0,
+     333
+    ]
+   ],
+   "pose": {
+    "frames": 334,
+    "jump_rejected": 765,
+    "bone_rejected": 1133,
+    "out_of_frame_rejected": 128,
+    "mask_rejected": 366,
+    "mask_checked": true,
+    "joints_ok": 5719,
+    "joints_total": 11022,
+    "jump_after": [
+     [
+      "nose",
+      9.2,
+      45.8
+     ],
+     [
+      "l_eye_in",
+      9.9,
+      54.8
+     ],
+     [
+      "l_eye",
+      13.6,
+      44.4
+     ],
+     [
+      "l_eye_out",
+      14.0,
+      64.8
+     ],
+     [
+      "r_eye_in",
+      12.4,
+      43.7
+     ],
+     [
+      "r_eye",
+      10.4,
+      56.7
+     ],
+     [
+      "r_eye_out",
+      14.8,
+      44.9
+     ],
+     [
+      "l_ear",
+      14.0,
+      42.8
+     ],
+     [
+      "r_ear",
+      10.9,
+      48.2
+     ],
+     [
+      "l_mouth",
+      10.0,
+      48.5
+     ],
+     [
+      "r_mouth",
+      13.5,
+      43.9
+     ],
+     [
+      "l_shoulder",
+      14.4,
+      21.0
+     ],
+     [
+      "r_shoulder",
+      5.3,
+      11.8
+     ],
+     [
+      "l_elbow",
+      3.4,
+      5.1
+     ],
+     [
+      "r_elbow",
+      6.0,
+      12.6
+     ],
+     [
+      "l_wrist",
+      34.7,
+      39.3
+     ],
+     [
+      "r_wrist",
+      7.5,
+      30.6
+     ],
+     [
+      "l_pinky",
+      17.7,
+      38.7
+     ],
+     [
+      "r_pinky",
+      7.8,
+      33.2
+     ],
+     [
+      "l_index",
+      26.1,
+      39.8
+     ],
+     [
+      "r_index",
+      9.1,
+      38.8
+     ],
+     [
+      "l_thumb",
+      16.6,
+      35.8
+     ],
+     [
+      "r_thumb",
+      8.7,
+      20.7
+     ],
+     [
+      "l_hip",
+      4.9,
+      15.3
+     ],
+     [
+      "r_hip",
+      5.9,
+      16.1
+     ],
+     [
+      "l_knee",
+      10.9,
+      17.0
+     ],
+     [
+      "r_knee",
+      12.6,
+      30.6
+     ],
+     [
+      "l_ankle",
+      13.7,
+      21.6
+     ],
+     [
+      "r_ankle",
+      19.9,
+      36.2
+     ],
+     [
+      "l_heel",
+      20.2,
+      49.7
+     ],
+     [
+      "r_heel",
+      20.5,
+      43.2
+     ],
+     [
+      "l_foot",
+      26.3,
+      38.3
+     ],
+     [
+      "r_foot",
+      19.8,
+      43.2
+     ]
+    ],
+    "bone_rejected_smoothed": 104,
+    "min_run_dropped": 2179,
+    "min_run_frames": 10,
+    "jump_before_med": 41.6,
+    "jump_before_p95": 660.1
+   },
+   "face": {
+    "face_nose_teleports": 1
+   },
+   "hands": {
+    "hands_dropped_wrist_gate": 44
+   },
+   "view_correction": {
+    "0-333": {
+     "rule": "min-run 10, no segment forcing",
+     "reassigned": 26,
+     "detected": 270,
+     "counts": {
+      "front": 174,
+      "back": 65,
+      "side": 31
+     },
+     "runs": [
+      [
+       "front",
+       8,
+       143
+      ],
+      [
+       "back",
+       144,
+       199
+      ],
+      [
+       "front",
+       200,
+       217
+      ],
+      [
+       "back",
+       218,
+       231
+      ],
+      [
+       "side",
+       233,
+       263
+      ],
+      [
+       "front",
+       264,
+       311
+      ]
+     ]
+    }
+   }
+  },
+  "recover": {
+   "skipped": false,
+   "before_face": 42,
+   "pose_det": 284,
+   "recovered": 54,
+   "recovered_dropped_short_runs": 3,
+   "min_run_frames": 10,
+   "runs_kept": [
+    [
+     7,
+     45
+    ],
+    [
+     47,
+     61
+    ]
+   ],
+   "runs_dropped": [
+    [
+     146,
+     146
+    ],
+    [
+     149,
+     149
+    ],
+    [
+     240,
+     240
+    ]
+   ],
+   "after_face": 96,
+   "recovered_frames": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61
+   ]
+  },
+  "regions": {
+   "breast_visible": 0,
+   "cleavage_visible": 0,
+   "hip_visible": 10,
+   "buttock_visible": 10,
+   "mons_visible": 0,
+   "frames": 334
+  },
+  "overlay": {
+   "frames": 334,
+   "overlay": "v898_P2_overlay_v2.mp4",
+   "drawn": {
+    "pose_joints": 1303,
+    "pose_bones": 368,
+    "face_frames": 95,
+    "hand_joints": 229
+   }
+  },
+  "gate": {
+   "video": "898_P2",
+   "frames": 334,
+   "thresholds": {
+    "teleport_px_per_frame": 133.33333333333331,
+    "jitter_median_max_px_per_frame": 15.0,
+    "jitter_p95_max_px_per_frame": 100.0,
+    "ok_rate_min": 0.6,
+    "ok_rate_basis": "in-frame joints only (raw positions)",
+    "flicker_max_toggle_rate": 0.05,
+    "arm_angle_alive_max_deg": 60.0,
+    "arm_angle_alive_min_seconds": 2.0
+   },
+   "meter": "per-frame movement of each tracked point, px/frame, median + largest; bone-length deviation vs segment median; arm angle from vertical in degrees; ok-flag toggling (flicker) per joint",
+   "cleaned_jumps_px_per_frame": {
+    "nose": {
+     "median": 9.2,
+     "p95": 45.8,
+     "max": 68.4,
+     "n": 147,
+     "n_over_teleport": 0
+    },
+    "l_eye_in": {
+     "median": 9.9,
+     "p95": 54.8,
+     "max": 73.1,
+     "n": 147,
+     "n_over_teleport": 0
+    },
+    "l_eye": {
+     "median": 13.6,
+     "p95": 44.4,
+     "max": 62.2,
+     "n": 182,
+     "n_over_teleport": 0
+    },
+    "l_eye_out": {
+     "median": 14.0,
+     "p95": 64.8,
+     "max": 79.0,
+     "n": 136,
+     "n_over_teleport": 0
+    },
+    "r_eye_in": {
+     "median": 12.4,
+     "p95": 43.7,
+     "max": 65.3,
+     "n": 203,
+     "n_over_teleport": 0
+    },
+    "r_eye": {
+     "median": 10.4,
+     "p95": 56.7,
+     "max": 76.1,
+     "n": 157,
+     "n_over_teleport": 0
+    },
+    "r_eye_out": {
+     "median": 14.8,
+     "p95": 44.9,
+     "max": 59.8,
+     "n": 202,
+     "n_over_teleport": 0
+    },
+    "l_ear": {
+     "median": 14.0,
+     "p95": 42.8,
+     "max": 47.6,
+     "n": 220,
+     "n_over_teleport": 0
+    },
+    "r_ear": {
+     "median": 10.9,
+     "p95": 48.2,
+     "max": 75.2,
+     "n": 196,
+     "n_over_teleport": 0
+    },
+    "l_mouth": {
+     "median": 10.0,
+     "p95": 48.5,
+     "max": 69.8,
+     "n": 168,
+     "n_over_teleport": 0
+    },
+    "r_mouth": {
+     "median": 13.5,
+     "p95": 43.9,
+     "max": 59.5,
+     "n": 195,
+     "n_over_teleport": 0
+    },
+    "l_shoulder": {
+     "median": 14.4,
+     "p95": 21.0,
+     "max": 21.0,
+     "n": 9,
+     "n_over_teleport": 0
+    },
+    "r_shoulder": {
+     "median": 5.3,
+     "p95": 11.8,
+     "max": 11.8,
+     "n": 16,
+     "n_over_teleport": 0
+    },
+    "l_elbow": {
+     "median": 3.4,
+     "p95": 5.1,
+     "max": 5.1,
+     "n": 9,
+     "n_over_teleport": 0
+    },
+    "r_elbow": {
+     "median": 6.0,
+     "p95": 12.6,
+     "max": 12.6,
+     "n": 13,
+     "n_over_teleport": 0
+    },
+    "l_wrist": {
+     "median": 34.7,
+     "p95": 39.3,
+     "max": 40.2,
+     "n": 34,
+     "n_over_teleport": 0
+    },
+    "r_wrist": {
+     "median": 7.5,
+     "p95": 30.6,
+     "max": 32.1,
+     "n": 33,
+     "n_over_teleport": 0
+    },
+    "l_pinky": {
+     "median": 17.7,
+     "p95": 38.7,
+     "max": 40.0,
+     "n": 71,
+     "n_over_teleport": 0
+    },
+    "r_pinky": {
+     "median": 7.8,
+     "p95": 33.2,
+     "max": 39.7,
+     "n": 111,
+     "n_over_teleport": 0
+    },
+    "l_index": {
+     "median": 26.1,
+     "p95": 39.8,
+     "max": 40.2,
+     "n": 59,
+     "n_over_teleport": 0
+    },
+    "r_index": {
+     "median": 9.1,
+     "p95": 38.8,
+     "max": 41.5,
+     "n": 91,
+     "n_over_teleport": 0
+    },
+    "l_thumb": {
+     "median": 16.6,
+     "p95": 35.8,
+     "max": 37.9,
+     "n": 67,
+     "n_over_teleport": 0
+    },
+    "r_thumb": {
+     "median": 8.7,
+     "p95": 20.7,
+     "max": 28.9,
+     "n": 104,
+     "n_over_teleport": 0
+    },
+    "l_hip": {
+     "median": 4.9,
+     "p95": 15.3,
+     "max": 16.2,
+     "n": 29,
+     "n_over_teleport": 0
+    },
+    "r_hip": {
+     "median": 5.9,
+     "p95": 16.1,
+     "max": 16.1,
+     "n": 9,
+     "n_over_teleport": 0
+    },
+    "l_knee": {
+     "median": 10.9,
+     "p95": 17.0,
+     "max": 19.4,
+     "n": 51,
+     "n_over_teleport": 0
+    },
+    "r_knee": {
+     "median": 12.6,
+     "p95": 30.6,
+     "max": 34.9,
+     "n": 56,
+     "n_over_teleport": 0
+    },
+    "l_ankle": {
+     "median": 13.7,
+     "p95": 21.6,
+     "max": 27.1,
+     "n": 80,
+     "n_over_teleport": 0
+    },
+    "r_ankle": {
+     "median": 19.9,
+     "p95": 36.2,
+     "max": 46.8,
+     "n": 84,
+     "n_over_teleport": 0
+    },
+    "l_heel": {
+     "median": 20.2,
+     "p95": 49.7,
+     "max": 71.3,
+     "n": 120,
+     "n_over_teleport": 0
+    },
+    "r_heel": {
+     "median": 20.5,
+     "p95": 43.2,
+     "max": 72.2,
+     "n": 125,
+     "n_over_teleport": 0
+    },
+    "l_foot": {
+     "median": 26.3,
+     "p95": 38.3,
+     "max": 40.8,
+     "n": 28,
+     "n_over_teleport": 0
+    },
+    "r_foot": {
+     "median": 19.8,
+     "p95": 43.2,
+     "max": 43.9,
+     "n": 30,
+     "n_over_teleport": 0
+    }
+   },
+   "jitter_sample_floor": "worst median / p95 decide only over joints with >= 10 jumps \u2014 a median over 9 jumps is noise: 498's l_foot read 15.6 on n=9 (feet under a blanket) while every well-sampled joint moved <= 10.2",
+   "jitter_finger_tips_excluded": {
+    "l_thumb": 16.6,
+    "r_index": 9.1,
+    "r_pinky": 7.8,
+    "l_pinky": 17.7,
+    "r_thumb": 8.7,
+    "l_index": 26.1
+   },
+   "jitter_finger_tips_note": "pose finger tips are measured, not gated \u2014 the hand landmarker is the authoritative hand track",
+   "cleaned_median_worst_joint": 34.7,
+   "cleaned_median_worst_joint_name": "l_wrist",
+   "cleaned_teleports_remaining": 0,
+   "raw_jumps_px_per_frame": {
+    "nose": {
+     "median": 22.4,
+     "p95": 294.9,
+     "max": 675.4,
+     "n": 270,
+     "n_over_teleport": 24
+    },
+    "l_eye_in": {
+     "median": 21.5,
+     "p95": 335.6,
+     "max": 689.3,
+     "n": 263,
+     "n_over_teleport": 21
+    },
+    "l_eye": {
+     "median": 22.6,
+     "p95": 269.5,
+     "max": 767.9,
+     "n": 271,
+     "n_over_teleport": 22
+    },
+    "l_eye_out": {
+     "median": 21.2,
+     "p95": 294.5,
+     "max": 637.2,
+     "n": 261,
+     "n_over_teleport": 16
+    },
+    "r_eye_in": {
+     "median": 21.0,
+     "p95": 230.9,
+     "max": 703.3,
+     "n": 261,
+     "n_over_teleport": 15
+    },
+    "r_eye": {
+     "median": 21.7,
+     "p95": 343.3,
+     "max": 645.6,
+     "n": 264,
+     "n_over_teleport": 26
+    },
+    "r_eye_out": {
+     "median": 21.6,
+     "p95": 216.0,
+     "max": 716.5,
+     "n": 262,
+     "n_over_teleport": 15
+    },
+    "l_ear": {
+     "median": 20.6,
+     "p95": 132.0,
+     "max": 398.6,
+     "n": 271,
+     "n_over_teleport": 13
+    },
+    "r_ear": {
+     "median": 20.4,
+     "p95": 251.8,
+     "max": 503.8,
+     "n": 267,
+     "n_over_teleport": 26
+    },
+    "l_mouth": {
+     "median": 23.2,
+     "p95": 238.5,
+     "max": 430.0,
+     "n": 250,
+     "n_over_teleport": 14
+    },
+    "r_mouth": {
+     "median": 21.3,
+     "p95": 91.2,
+     "max": 418.3,
+     "n": 241,
+     "n_over_teleport": 7
+    },
+    "l_shoulder": {
+     "median": 19.8,
+     "p95": 213.9,
+     "max": 890.1,
+     "n": 269,
+     "n_over_teleport": 20
+    },
+    "r_shoulder": {
+     "median": 22.0,
+     "p95": 283.7,
+     "max": 622.9,
+     "n": 267,
+     "n_over_teleport": 25
+    },
+    "l_elbow": {
+     "median": 23.3,
+     "p95": 259.7,
+     "max": 833.3,
+     "n": 258,
+     "n_over_teleport": 18
+    },
+    "r_elbow": {
+     "median": 21.4,
+     "p95": 151.6,
+     "max": 909.6,
+     "n": 252,
+     "n_over_teleport": 16
+    },
+    "l_wrist": {
+     "median": 36.3,
+     "p95": 240.3,
+     "max": 799.1,
+     "n": 250,
+     "n_over_teleport": 28
+    },
+    "r_wrist": {
+     "median": 29.8,
+     "p95": 288.5,
+     "max": 823.7,
+     "n": 252,
+     "n_over_teleport": 25
+    },
+    "l_pinky": {
+     "median": 38.7,
+     "p95": 261.0,
+     "max": 1279.8,
+     "n": 217,
+     "n_over_teleport": 27
+    },
+    "r_pinky": {
+     "median": 31.0,
+     "p95": 441.2,
+     "max": 965.4,
+     "n": 236,
+     "n_over_teleport": 40
+    },
+    "l_index": {
+     "median": 40.7,
+     "p95": 308.8,
+     "max": 1079.5,
+     "n": 227,
+     "n_over_teleport": 39
+    },
+    "r_index": {
+     "median": 32.1,
+     "p95": 525.4,
+     "max": 891.3,
+     "n": 237,
+     "n_over_teleport": 42
+    },
+    "l_thumb": {
+     "median": 46.5,
+     "p95": 284.7,
+     "max": 1336.6,
+     "n": 215,
+     "n_over_teleport": 35
+    },
+    "r_thumb": {
+     "median": 30.1,
+     "p95": 389.4,
+     "max": 1008.5,
+     "n": 236,
+     "n_over_teleport": 36
+    },
+    "l_hip": {
+     "median": 21.5,
+     "p95": 202.1,
+     "max": 749.3,
+     "n": 259,
+     "n_over_teleport": 20
+    },
+    "r_hip": {
+     "median": 23.2,
+     "p95": 225.7,
+     "max": 346.8,
+     "n": 236,
+     "n_over_teleport": 32
+    },
+    "l_knee": {
+     "median": 26.6,
+     "p95": 195.7,
+     "max": 489.0,
+     "n": 252,
+     "n_over_teleport": 24
+    },
+    "r_knee": {
+     "median": 23.8,
+     "p95": 226.1,
+     "max": 933.7,
+     "n": 220,
+     "n_over_teleport": 18
+    },
+    "l_ankle": {
+     "median": 33.3,
+     "p95": 271.5,
+     "max": 976.8,
+     "n": 241,
+     "n_over_teleport": 25
+    },
+    "r_ankle": {
+     "median": 36.0,
+     "p95": 332.4,
+     "max": 1388.5,
+     "n": 250,
+     "n_over_teleport": 27
+    },
+    "l_heel": {
+     "median": 40.3,
+     "p95": 270.6,
+     "max": 829.7,
+     "n": 228,
+     "n_over_teleport": 27
+    },
+    "r_heel": {
+     "median": 35.2,
+     "p95": 276.6,
+     "max": 1416.6,
+     "n": 224,
+     "n_over_teleport": 23
+    },
+    "l_foot": {
+     "median": 45.1,
+     "p95": 336.4,
+     "max": 1234.6,
+     "n": 218,
+     "n_over_teleport": 38
+    },
+    "r_foot": {
+     "median": 42.9,
+     "p95": 282.8,
+     "max": 1247.3,
+     "n": 229,
+     "n_over_teleport": 27
+    }
+   },
+   "raw_teleports_total": 811,
+   "pose_detected_frames": 284,
+   "pose_ok_rate": 0.392,
+   "pose_ok_rate_all": 0.356,
+   "pose_ok_rate_in_frame_n": [
+    3332,
+    8493
+   ],
+   "ok_rate_by_segment": [
+    {
+     "segment": [
+      0,
+      333
+     ],
+     "in_frame_ok_rate": 0.392,
+     "in_frame_joints": 8493,
+     "worst_body_median_px_per_frame": 34.7,
+     "worst_body_median_joint": "l_wrist",
+     "teleports_remaining": 0,
+     "verdict": "FAIL"
+    }
+   ],
+   "face_detected_frames": 96,
+   "hand_frames": 52,
+   "folded_occluded_unusable_frames": 217,
+   "first_second": {
+    "pose": 23,
+    "face": 23,
+    "note": "tracker must lock at the start; the pose-recovery stage (0.3 retry) covers the opening when the pose rate is < 0.80. If pose is still 0/30 in the first second while later stable, a backward re-track from the first stable frame is owed."
+   },
+   "arm_angle_deg": {
+    "L": {
+     "min": 0.4,
+     "median": 35.0,
+     "max": 74.0
+    },
+    "R": {
+     "min": 0.0,
+     "median": 35.4,
+     "max": 96.1
+    },
+    "both_above_60_longest_seconds": 0.03,
+    "alive_rule": "arms > 60 deg from vertical for >= 2 s = NOT alive (T-pose/frozen arms)"
+   },
+   "body_part_range_px": {
+    "head": 1136.7,
+    "arms": 1066.2,
+    "torso": 584.5,
+    "legs": 757.4
+   },
+   "regions_visible_counts": {
+    "breast_visible": 0,
+    "cleavage_visible": 0,
+    "hip_visible": 10,
+    "buttock_visible": 10,
+    "mons_visible": 0,
+    "frames": 334,
+    "rule": "VISIBLE only when band in person mask + anchors ok + in frame + view fits; geometry alone never claims bare anatomy"
+   },
+   "dark_gap_check": {
+    "required": "bed/blanket/dim-light clips: zoom dark gaps and slits before calling them shadow (484 lesson)",
+    "status": "NOT DONE by this pipeline run \u2014 a human must zoom-check and record what the zoom shows (see video folder zoomcheck/)",
+    "note": "for 498 the zoom check was done by the grid worker (zoomcheck/ crops, blanket continuous, nothing hidden); that evidence stands, it is not re-proven here."
+   },
+   "flicker_ok_toggle": {
+    "r_eye_in": {
+     "rate": 0.048,
+     "flips": 16,
+     "pairs": 333
+    },
+    "nose": {
+     "rate": 0.042,
+     "flips": 14,
+     "pairs": 333
+    },
+    "l_eye": {
+     "rate": 0.042,
+     "flips": 14,
+     "pairs": 333
+    },
+    "l_eye_out": {
+     "rate": 0.042,
+     "flips": 14,
+     "pairs": 333
+    },
+    "r_eye": {
+     "rate": 0.042,
+     "flips": 14,
+     "pairs": 333
+    }
+   },
+   "flicker_worst_rate": 0.048,
+   "flicker_worst_joint": "r_eye_in",
+   "verdict": "FAIL",
+   "fail_reasons": [
+    "worst-joint cleaned median 34.7 px/frame > 15",
+    "pose ok-rate 0.392 < 0.60"
+   ],
+   "limits": "meter limits: 2D pixels only, never cm; a low jump number proves the track is stable, not that the motion is real \u2014 the overlay must still be watched; visibility can lie for occluded parts, so ok flags rest on jump + bone + in-frame + in-mask checks, not visibility alone; the person mask includes bedding, so under-blanket joints rest on the jump + bone checks; ok-rate is measured on in-frame joints only (overall rate reported alongside); arm-angle aliveness is recorded separately from track quality."
+  }
+ },
+ "note": "pose_recover SKIPPED (MediaPipe pose would corrupt the RTMW track); face-crop recover kept"
+}

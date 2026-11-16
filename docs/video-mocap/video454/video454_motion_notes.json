@@ -1,0 +1,350 @@
+{
+ "video": 454,
+ "share_url": "https://www.facebook.com/share/r/1ag6an3eqj/",
+ "canonical_url": "https://www.facebook.com/reel/1144628908090085/",
+ "owner": "Karilicous Lilicous",
+ "download": {
+  "file": "v454.mp4",
+  "sha256": "f997c5b8d511827b69fa06d7f9e026a9ec4044ba90f71ee135fa11a35b48be6b",
+  "codec": "h264",
+  "width": 464,
+  "height": 832,
+  "fps": 30.0,
+  "duration_s": 18.364,
+  "nominal_frames": 551
+ },
+ "track_counts": {
+  "frames": 547,
+  "pose": 542,
+  "face_mesh": 106,
+  "blendshapes": 106,
+  "eyes_lips": 106,
+  "hands": 125,
+  "hands_one": 105,
+  "hands_two": 20,
+  "body_rows": 547,
+  "seg_detected": 541,
+  "pose_opening_fix": {
+   "before_first30": 23,
+   "after_first30": 30,
+   "before_total": 535,
+   "after_total": 542,
+   "method": "backward VIDEO-mode track from stable f60, spliced frames 0-29 only; originals kept as *.csv.pre-lockfix"
+  },
+  "pose_note": "535 originally; +7 recovered in frames 0-29 by backward-VIDEO lock-on splice (2026-11-05)"
+ },
+ "blendshape_maxima": {
+  "mouthPucker": {
+   "max": 0.9689,
+   "frame": 74,
+   "median": 0.0553
+  },
+  "mouthFunnel": {
+   "max": 0.1202,
+   "frame": 98,
+   "median": 0.009
+  },
+  "jawOpen": {
+   "max": 0.0819,
+   "frame": 95,
+   "median": 0.0065
+  },
+  "browInnerUp": {
+   "max": 0.666,
+   "frame": 105,
+   "median": 0.0001
+  },
+  "browDownLeft": {
+   "max": 0.6159,
+   "frame": 49,
+   "median": 0.1891
+  },
+  "browDownRight": {
+   "max": 0.7035,
+   "frame": 6,
+   "median": 0.3063
+  },
+  "eyeBlinkLeft": {
+   "max": 0.8714,
+   "frame": 66,
+   "median": 0.5157
+  },
+  "eyeBlinkRight": {
+   "max": 0.7642,
+   "frame": 47,
+   "median": 0.4849
+  },
+  "eyeLookUpLeft": {
+   "max": 0.1457,
+   "frame": 0,
+   "median": 0.0333
+  },
+  "eyeLookUpRight": {
+   "max": 0.5227,
+   "frame": 69,
+   "median": 0.0255
+  },
+  "mouthSmileLeft": {
+   "max": 0.7687,
+   "frame": 63,
+   "median": 0.1258
+  },
+  "mouthSmileRight": {
+   "max": 0.8553,
+   "frame": 63,
+   "median": 0.271
+  },
+  "mouthFrownLeft": {
+   "max": 0.0623,
+   "frame": 92,
+   "median": 0.003
+  },
+  "mouthFrownRight": {
+   "max": 0.1329,
+   "frame": 70,
+   "median": 0.0026
+  },
+  "cheekPuff": {
+   "max": 0.0002,
+   "frame": 45,
+   "median": 0.0
+  },
+  "noseSneerLeft": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  },
+  "noseSneerRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  }
+ },
+ "jiggle_proxy": {
+  "hip_width_mask_norm": {
+   "n": 529,
+   "median": 0.2866,
+   "iqr": 0.291,
+   "std": 0.2142,
+   "iqr_pct_of_median": 101.54
+  },
+  "shoulder_width_mask_norm": {
+   "n": 534,
+   "median": 0.1897,
+   "iqr": 0.2995,
+   "std": 0.1815,
+   "iqr_pct_of_median": 157.88
+  },
+  "waist_width_mask_norm": {
+   "n": 534,
+   "median": 0.2155,
+   "iqr": 0.278,
+   "std": 0.2474,
+   "iqr_pct_of_median": 129.0
+  },
+  "chest_width_mask_norm": {
+   "n": 534,
+   "median": 0.2091,
+   "iqr": 0.3966,
+   "std": 0.2505,
+   "iqr_pct_of_median": 189.67
+  }
+ },
+ "scene_cuts_frames": [],
+ "segments": [
+  {
+   "start_frame": 0,
+   "end_frame": 546,
+   "label": "FEMALE single-subject, outdoors at a pool/waterpark, pink bikini top + lavender shorts, walking toward camera holding a drink, talking/posing; camera follows, ends close-up.",
+   "start_s": 0.0,
+   "end_s": 18.2
+  }
+ ],
+ "tongue": "No tongue column in tracker output. Any visible tongue is reference only, never tracked.",
+ "status": "TRACKED",
+ "motion_label": "FEMALE single-subject, outdoors at a pool/waterpark, pink bikini top + lavender shorts, walking toward camera holding a drink, talking/posing; camera follows, ends close-up.",
+ "motion_type_derived": "walk_pose",
+ "body_regions": {
+  "video": "454",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 547,
+  "segments": {
+   "0": {
+    "n_frames": 547,
+    "breast_L_cy": {
+     "n_visible": 541,
+     "amp_norm": 0.0018,
+     "freq_hz": 1.7142857142857142,
+     "bursts": [],
+     "peak_disp_frame": 314,
+     "peak_disp_norm": 0.0106,
+     "coverage": 0.989,
+     "mean_norm": 0.5483
+    },
+    "breast_R_cy": {
+     "n_visible": 541,
+     "amp_norm": 0.0016,
+     "freq_hz": 1.7142857142857142,
+     "bursts": [],
+     "peak_disp_frame": 314,
+     "peak_disp_norm": 0.0089,
+     "coverage": 0.989,
+     "mean_norm": 0.5496
+    },
+    "breast_L_cx": {
+     "n_visible": 541,
+     "amp_norm": 0.0039,
+     "freq_hz": 1.7142857142857142,
+     "bursts": [],
+     "peak_disp_frame": 314,
+     "peak_disp_norm": 0.0465,
+     "coverage": 0.989,
+     "mean_norm": 0.5455
+    },
+    "breast_R_cx": {
+     "n_visible": 541,
+     "amp_norm": 0.0022,
+     "freq_hz": 0.8571428571428571,
+     "bursts": [],
+     "peak_disp_frame": 312,
+     "peak_disp_norm": 0.0103,
+     "coverage": 0.989,
+     "mean_norm": 0.7175
+    },
+    "hip_L_cy": {
+     "n_visible": 538,
+     "amp_norm": 0.0017,
+     "freq_hz": 1.7142857142857142,
+     "bursts": [],
+     "peak_disp_frame": 314,
+     "peak_disp_norm": 0.0139,
+     "coverage": 0.984,
+     "mean_norm": 0.6495
+    },
+    "hip_R_cy": {
+     "n_visible": 538,
+     "amp_norm": 0.0017,
+     "freq_hz": 1.7142857142857142,
+     "bursts": [],
+     "peak_disp_frame": 314,
+     "peak_disp_norm": 0.0118,
+     "coverage": 0.984,
+     "mean_norm": 0.6495
+    },
+    "mons_cy": {
+     "n_visible": 524,
+     "amp_norm": 0.0012,
+     "freq_hz": 1.7252396166134185,
+     "bursts": [],
+     "peak_disp_frame": 281,
+     "peak_disp_norm": 0.0054,
+     "coverage": 0.958,
+     "mean_norm": 0.6623
+    },
+    "hip_cy": {
+     "n_visible": 542,
+     "amp_norm": 0.0024,
+     "freq_hz": 1.708860759493671,
+     "bursts": [],
+     "peak_disp_frame": 315,
+     "peak_disp_norm": 0.0315,
+     "coverage": 0.991,
+     "mean_norm": 0.6532
+    },
+    "chest_cy": {
+     "n_visible": 541,
+     "amp_norm": 0.0017,
+     "freq_hz": 1.7142857142857142,
+     "bursts": [],
+     "peak_disp_frame": 314,
+     "peak_disp_norm": 0.0097,
+     "coverage": 0.989,
+     "mean_norm": 0.549
+    },
+    "hip_cx": {
+     "n_visible": 542,
+     "amp_norm": 0.0035,
+     "freq_hz": 0.8544303797468356,
+     "bursts": [],
+     "peak_disp_frame": 304,
+     "peak_disp_norm": 0.0203,
+     "coverage": 0.991,
+     "mean_norm": 0.6091
+    }
+   }
+  }
+ },
+ "lockon": {
+  "check": {
+   "video": "454",
+   "window": 30,
+   "channels": {
+    "pose": {
+     "opening_detected": 30,
+     "clip_detected": 542,
+     "frames": 547,
+     "expected_opening": 29.73,
+     "drop_frames": -0.27,
+     "verdict": "PASS"
+    },
+    "face": {
+     "opening_detected": 0,
+     "clip_detected": 106,
+     "frames": 547,
+     "expected_opening": 5.81,
+     "drop_frames": 5.81,
+     "verdict": "FLAG-RETRACKED",
+     "prior_retrack": {
+      "first_stable_frame": 12,
+      "retracked_frames": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29
+      ],
+      "before": 0,
+      "after": 0,
+      "outcome": "NO_IMPROVEMENT \u2014 genuinely not visible, recorded, do not re-track"
+     }
+    }
+   },
+   "flagged": false,
+   "action": "none"
+  },
+  "method": "backward-VIDEO warm start (variant B spliced by lockfix run); IMAGE-mode retrack also tried (no gain)",
+  "seam_nose_jump_f29_f30": 0.0005,
+  "first_face_frame": 420,
+  "face_opening": "genuinely not visible in frames 0-29 by all three methods (forward-low, backward-VIDEO, IMAGE); stays not-visible",
+  "backups": [
+   "v454_pose.csv.pre-lockon (true originals)",
+   "v454_pose.csv.pre-lockfix (sibling splice backup)"
+  ]
+ }
+}

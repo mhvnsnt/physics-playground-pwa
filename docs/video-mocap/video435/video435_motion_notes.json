@@ -1,0 +1,109 @@
+{
+ "video": 435,
+ "category": "creampie",
+ "status": "TRACKED",
+ "source_kind": "XVideos public free video page",
+ "xv_id": "upuadbb16e7",
+ "segment": {
+  "start_s": 340.0,
+  "length_s": 20.0,
+  "file": "v435_seg.mp4",
+  "sampling": "every 2nd frame (15 fps)"
+ },
+ "track_counts": {
+  "frames": 250,
+  "pose": "250/250",
+  "face_mesh": "0/250",
+  "blendshapes": "0/250",
+  "eyes_lips": "0/250",
+  "hands": "45/250 (27 one-hand, 18 two-hand)",
+  "body_params": "250 rows",
+  "seg_detected": "250/250"
+ },
+ "blendshape_maxima": {},
+ "jiggle_proxy": {
+  "hip_width_mask_norm": {
+   "n": 246,
+   "median": 0.7578,
+   "iqr": 0.1093,
+   "std": 0.1835,
+   "iqr_pct_of_median": 14.42,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "shoulder_width_mask_norm": {
+   "n": 244,
+   "median": 0.4828,
+   "iqr": 0.1235,
+   "std": 0.1816,
+   "iqr_pct_of_median": 25.58,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "waist_width_mask_norm": {
+   "n": 245,
+   "median": 0.4828,
+   "iqr": 0.1047,
+   "std": 0.1802,
+   "iqr_pct_of_median": 21.69,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "chest_width_mask_norm": {
+   "n": 245,
+   "median": 0.4906,
+   "iqr": 0.1141,
+   "std": 0.1823,
+   "iqr_pct_of_median": 23.26,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "hip_cy": {
+   "n": 246,
+   "median": 0.77,
+   "iqr": 0.0351,
+   "std": 0.0715,
+   "iqr_pct_of_median": 4.56,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "sh_cy": {
+   "n": 0,
+   "note": "NOT COMPUTABLE \u2014 too few in-frame landmark values (close crop / extrapolated landmarks dropped, never proxied)."
+  }
+ },
+ "volume_proxy_widths": {
+  "chest_width_mask_norm": {
+   "n": 245,
+   "mean": 0.5346
+  },
+  "waist_width_mask_norm": {
+   "n": 245,
+   "mean": 0.536
+  },
+  "hip_width_mask_norm": {
+   "n": 246,
+   "mean": 0.7064
+  }
+ },
+ "landmark_visibility_median": {
+  "l_hip": 0.981,
+  "r_hip": 0.985,
+  "l_shoulder": 0.995,
+  "r_shoulder": 0.999,
+  "l_knee": 0.072,
+  "r_knee": 0.465
+ },
+ "extrapolation_note": "",
+ "scene_cuts_in_segment": [],
+ "overlay_stills_frames": [
+  125
+ ],
+ "notes": "System-level notes only: timing, posture, rhythm, hold/release, proxies. No cm, no mass from pixels, no tongue column, not-visible recorded never invented, occlusion never filled. Group clips: single-pose tracker = lead subject only, never averaged.",
+ "body_regions": {
+  "video": "435",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 25.0,
+  "frames": 9593,
+  "segments": {
+   "0": {
+    "n_frames": 9593
+   }
+  }
+ }
+}

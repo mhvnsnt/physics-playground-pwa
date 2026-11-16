@@ -1,0 +1,72 @@
+{
+ "video": 118,
+ "owner": "Callmeboots Mane",
+ "share_url": "https://www.facebook.com/share/r/19kHJd1dK4/",
+ "canonical_url": "https://www.facebook.com/reel/1818020829404051",
+ "label": "Video Physics Motion Study (13:57 batch 3)",
+ "caption": "Call me . : \ud83e\udd23 TikTok : @jayythickness\n\n#comedy #comedyreels #viralreels\u30b7",
+ "motion": "hip centre x 0.102-0.6666 (sd 0.107) \u2014 lateral travel hip centre y 0.3123-0.6805 (sd 0.0819) \u2014 vertical bounce shoulder-minus-hip vertical -0.2451 to 0.3469 (sd 0.1587) \u2014 torso length in frame changes as the torso bends/leans hip width 0.0001-0.1983 (sd 0.0445) \u2014 stance width in frame WARNING: only 54.8% of sampled frames passed the 0-1 outlier filter \u2014 filter before retarget and check for tracker misses / camera moves / other people in frame; single-pose tracker follows one person only Jiggle note: hip-centre oscillation only \u2014 skeleton joints do NOT measure soft-tissue jiggle in mm; drive butt/thigh jiggle chains from hip-centre oscillation with lag/settle on retarget. Retarget: 2D-proxy, rotations for spine/chest/neck/head and leg bones, location only for hips/root, baked, labelled RETARGETED; arm bones are NOT driven in these clips because the pose CSVs have no elbow/wrist columns (see track.py keys) \u2014 arms stay near rest pose unless a later full-landmark re-track is done.",
+ "duration_s": 19.466667,
+ "fps": 30,
+ "file": "v118.mp4",
+ "pose_rows_sampled": 292,
+ "face_sampled": {
+  "sampled_frames": 195,
+  "source_fps": 30.0,
+  "sampled_fps": 10.0,
+  "face_detect_rate": 0.005,
+  "hands_any_rate": 0.021,
+  "pose_detect_rate": 0.605,
+  "seg_detect_rate": 1.0,
+  "mean_shoulder_w_norm": 0.1051,
+  "mean_chest_w_norm": 0.3643,
+  "mean_waist_w_norm": 0.3842,
+  "mean_hip_w_norm": 0.3752,
+  "mean_butt_w_norm": 0.3752,
+  "mean_thigh_w_L": 0.1864,
+  "mean_thigh_w_R": 0.1841,
+  "mean_calf_w_L": 0.1114,
+  "mean_calf_w_R": 0.1247,
+  "mean_thigh_gap_norm": 0.0455,
+  "butt_lobes_visible_frames": 38,
+  "mean_blink_L": 0.637,
+  "mean_blink_R": 0.4,
+  "mean_jaw_open": 0.049,
+  "mean_mouth_width_norm": 0.289,
+  "jiggle_proxies": {
+   "buttocks": {
+    "rms": 0.1369,
+    "dom_freq_hz": 0.8108108108108106,
+    "peak": 0.7196,
+    "n": 111
+   },
+   "thighs": {
+    "rms": 0.1028,
+    "dom_freq_hz": 2.4657534246575343,
+    "peak": 0.5489,
+    "n": 73
+   },
+   "chest": {
+    "rms": 0.1537,
+    "dom_freq_hz": 0.9009009009009007,
+    "peak": 0.6985,
+    "n": 111
+   },
+   "belly_waist": {
+    "rms": 0.1482,
+    "dom_freq_hz": 0.9009009009009007,
+    "peak": 0.7015,
+    "n": 111
+   },
+   "hip_centre_y": {
+    "rms": 0.0436,
+    "dom_freq_hz": 1.0169491525423728,
+    "peak": 0.182,
+    "n": 118
+   }
+  }
+ },
+ "face_class": "PARTIAL face (>0%, <50%)",
+ "index_link_mismatch": false,
+ "backfill": "compiled report 2026-11-04 from original motion-notes record matched by video number; full-frame face mesh+blendshapes added only if face-rich (>=50%)"
+}

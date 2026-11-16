@@ -1,0 +1,2438 @@
+{
+  "source": "/home/hatch/workspace/finish-everything/blender/astra.blend",
+  "objects": [
+    {
+      "name": "Armature_Astra",
+      "type": "ARMATURE",
+      "bones": 1099
+    },
+    {
+      "name": "Astra",
+      "type": "MESH",
+      "verts": 16188,
+      "tris": 32314,
+      "materials": 6
+    },
+    {
+      "name": "Astra_Arm",
+      "type": "MESH",
+      "verts": 5660,
+      "tris": 11149,
+      "materials": 2
+    },
+    {
+      "name": "Astra_Bracelet",
+      "type": "MESH",
+      "verts": 214,
+      "tris": 428,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Earrings",
+      "type": "MESH",
+      "verts": 1092,
+      "tris": 2184,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Equipment",
+      "type": "MESH",
+      "verts": 2233,
+      "tris": 4334,
+      "materials": 2
+    },
+    {
+      "name": "Astra_Eyelashes1",
+      "type": "MESH",
+      "verts": 168,
+      "tris": 220,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Eyelashes2",
+      "type": "MESH",
+      "verts": 168,
+      "tris": 220,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Eyes",
+      "type": "MESH",
+      "verts": 604,
+      "tris": 1200,
+      "materials": 1
+    },
+    {
+      "name": "Astra_EyeShadow",
+      "type": "MESH",
+      "verts": 92,
+      "tris": 92,
+      "materials": 1
+    },
+    {
+      "name": "Astra_EyesReflect",
+      "type": "MESH",
+      "verts": 22,
+      "tris": 20,
+      "materials": 1
+    },
+    {
+      "name": "Astra_FaceThings",
+      "type": "MESH",
+      "verts": 267,
+      "tris": 504,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Glove",
+      "type": "MESH",
+      "verts": 794,
+      "tris": 1488,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Hair",
+      "type": "MESH",
+      "verts": 2282,
+      "tris": 3911,
+      "materials": 1
+    },
+    {
+      "name": "Astra_HairThings",
+      "type": "MESH",
+      "verts": 300,
+      "tris": 500,
+      "materials": 1
+    },
+    {
+      "name": "Astra_HandThing",
+      "type": "MESH",
+      "verts": 158,
+      "tris": 311,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Hood",
+      "type": "MESH",
+      "verts": 3167,
+      "tris": 6188,
+      "materials": 2
+    },
+    {
+      "name": "Astra_MouthParts",
+      "type": "MESH",
+      "verts": 1088,
+      "tris": 2096,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Pants",
+      "type": "MESH",
+      "verts": 2519,
+      "tris": 4966,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Shirt",
+      "type": "MESH",
+      "verts": 411,
+      "tris": 728,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Shoes",
+      "type": "MESH",
+      "verts": 1422,
+      "tris": 2828,
+      "materials": 1
+    },
+    {
+      "name": "Astra_Vest",
+      "type": "MESH",
+      "verts": 1534,
+      "tris": 2986,
+      "materials": 1
+    },
+    {
+      "name": "Camera",
+      "type": "CAMERA"
+    },
+    {
+      "name": "Carbine S0",
+      "type": "ARMATURE",
+      "bones": 15
+    },
+    {
+      "name": "Eevee Shadow Catcher",
+      "type": "EMPTY"
+    },
+    {
+      "name": "GN_Carbine_Magazine_S0_Staticmesh.mo",
+      "type": "MESH",
+      "verts": 479,
+      "tris": 676,
+      "materials": 1
+    },
+    {
+      "name": "GN_Carbine_S0_Skelmesh.mo",
+      "type": "MESH",
+      "verts": 5949,
+      "tris": 7557,
+      "materials": 2
+    },
+    {
+      "name": "Light",
+      "type": "LIGHT"
+    },
+    {
+      "name": "metarig",
+      "type": "ARMATURE",
+      "bones": 299
+    },
+    {
+      "name": "WGT-Armature_Astra_B_Cape_02",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_B_Cape_03",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_B_Hair",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_B_L_Jacket",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_B_R_Jacket",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_B_R_Sleeve",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_BigToe.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_BigToe.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_BigToe_2.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_BigToe_2.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_bottom.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_bottom.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_front.L",
+      "type": "MESH",
+      "verts": 33,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_front.R",
+      "type": "MESH",
+      "verts": 33,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_inside.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_inside.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_master.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_master.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_outside.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_outside.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_top.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_breast_top.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.L.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.L.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.L.004",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.R.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.R.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.B.R.004",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.T.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.T.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.T.L.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.T.L.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.T.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.T.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.T.R.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_brow.T.R.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_Bottom.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_Bottom.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_front.L",
+      "type": "MESH",
+      "verts": 33,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_front.R",
+      "type": "MESH",
+      "verts": 33,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_Inside.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_Inside.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_Outside.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_Outside.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_Top.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Butt_Top.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Cape_01",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Cape_02",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Cape_03",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_cheek.B.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_cheek.B.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_cheek.T.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_cheek.T.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_chest",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_chin",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_chin.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_chin.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_chin.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_chin.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Collar_Dangles",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Colon",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Dongle1",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Dongle2",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_ear.L",
+      "type": "MESH",
+      "verts": 24,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_ear.L.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_ear.L.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_ear.L.004",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_ear.R",
+      "type": "MESH",
+      "verts": 24,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_ear.R.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_ear.R.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_ear.R.004",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_eye.L",
+      "type": "MESH",
+      "verts": 24,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_eye.R",
+      "type": "MESH",
+      "verts": 24,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_eyes",
+      "type": "MESH",
+      "verts": 76,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_F_Cape_01",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_F_Collar",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_F_Hair",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.01.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.01.L.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.01.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.01.R.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.01_ik.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.01_ik.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.01_master.L",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.01_master.R",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.02.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.02.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.03.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_index.03.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_F_L_Jacket",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.01.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.01.L.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.01.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.01.R.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.01_ik.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.01_ik.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.01_master.L",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.01_master.R",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.02.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.02.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.03.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_middle.03.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.01.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.01.L.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.01.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.01.R.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.01_ik.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.01_ik.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.01_master.L",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.01_master.R",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.02.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.02.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.03.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_pinky.03.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_F_R_Jacket",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_F_R_Sleeve",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.01.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.01.L.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.01.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.01.R.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.01_ik.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.01_ik.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.01_master.L",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.01_master.R",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.02.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.02.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.03.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_f_ring.03.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_fk.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_fk.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_heel_ik.L",
+      "type": "MESH",
+      "verts": 52,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_heel_ik.R",
+      "type": "MESH",
+      "verts": 52,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_ik.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_ik.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_spin_ik.L",
+      "type": "MESH",
+      "verts": 52,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_spin_ik.R",
+      "type": "MESH",
+      "verts": 52,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_tweak.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_foot_tweak.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_forearm_fk.L",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_forearm_fk.R",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_forearm_tweak.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_forearm_tweak.L.001",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_forearm_tweak.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_forearm_tweak.R.001",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Genitals",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_hand_fk.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_hand_fk.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_hand_ik.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_hand_ik.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_hand_ik_wrist.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_hand_ik_wrist.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_hand_tweak.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_hand_tweak.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_head",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_hips",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Hood_Base",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_jaw",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_jaw.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_jaw.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_jaw.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_jaw.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_jaw_master",
+      "type": "MESH",
+      "verts": 20,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Collar",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Earring_1",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Earring_2",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Earring_3",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Hip_Pouch",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Hip_Upper_Pouch",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Hip_Upper_Pouch_Strap1",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Hip_Upper_Pouch_Strap2",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Hip_Upper_Pouch_Strap3",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Hip_Upper_Pouch_Strap4",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Hood",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_L_Knee",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.B.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.B.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.B.L.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.B.L.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.B.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.B.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.B.R.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.B.R.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.T.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.T.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.T.L.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.T.L.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.T.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.T.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.T.R.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lid.T.R.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lip.B",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lip.B.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lip.B.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lip.T",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lip.T.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lip.T.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lips.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_lips.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_M_Hair",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_M_Hood",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_M_R_Sleeve",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_master_eye.L",
+      "type": "MESH",
+      "verts": 4,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_master_eye.R",
+      "type": "MESH",
+      "verts": 4,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_neck",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose.004",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose.005",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose.L.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose.R.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_nose_master",
+      "type": "MESH",
+      "verts": 4,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Nose_Piercing",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_palm.L",
+      "type": "MESH",
+      "verts": 16,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_R_Collar",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_R_Earring_1",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_R_Earring_2",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_R_Earring_3",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_R_Glove_Flap",
+      "type": "MESH",
+      "verts": 16,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_R_Hood",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_R_Knee",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_R_Shoulder_Helper",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_R_Shoulder_Twst1",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_Rectum",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_root",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_shin_fk.L",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_shin_fk.R",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_shin_tweak.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_shin_tweak.L.001",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_shin_tweak.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_shin_tweak.R.001",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_shoulder.L",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_shoulder.R",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe1.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe1.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe1_2.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe1_2.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe2.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe2.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe2_2.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe2_2.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe3.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe3.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe3_2.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe3_2.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe4.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe4.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe4_2.L",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_SmallToe4_2.R",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_spine_fk",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_spine_fk.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_spine_fk.002",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_spine_fk.003",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_teeth.B",
+      "type": "MESH",
+      "verts": 26,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_teeth.T",
+      "type": "MESH",
+      "verts": 26,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_fk.L",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_fk.R",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_ik.L",
+      "type": "MESH",
+      "verts": 14,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_ik.R",
+      "type": "MESH",
+      "verts": 14,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_ik_target.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_ik_target.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_parent.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_parent.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_tweak.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_tweak.L.001",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_tweak.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thigh_tweak.R.001",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.01.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.01.L.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.01.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.01.R.001",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.01_ik.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.01_ik.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.01_master.L",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.01_master.R",
+      "type": "MESH",
+      "verts": 6,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.02.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.02.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.03.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_thumb.03.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_toe.L",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_toe.R",
+      "type": "MESH",
+      "verts": 32,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tongue",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tongue.001",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tongue.002",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tongue.003",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tongue_master",
+      "type": "MESH",
+      "verts": 20,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_torso",
+      "type": "MESH",
+      "verts": 8,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tweak_spine",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tweak_spine.001",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tweak_spine.002",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tweak_spine.003",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tweak_spine.004",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_tweak_spine.005",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_fk.L",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_fk.R",
+      "type": "MESH",
+      "verts": 34,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_ik.L",
+      "type": "MESH",
+      "verts": 14,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_ik.R",
+      "type": "MESH",
+      "verts": 14,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_ik_target.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_ik_target.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_parent.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_parent.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_tweak.L",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_tweak.L.001",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_tweak.R",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_upper_arm_tweak.R.001",
+      "type": "MESH",
+      "verts": 48,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_VIS_thigh_ik_pole.L",
+      "type": "MESH",
+      "verts": 2,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_VIS_thigh_ik_pole.R",
+      "type": "MESH",
+      "verts": 2,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_VIS_upper_arm_ik_pole.L",
+      "type": "MESH",
+      "verts": 2,
+      "tris": 0,
+      "materials": 0
+    },
+    {
+      "name": "WGT-Armature_Astra_VIS_upper_arm_ik_pole.R",
+      "type": "MESH",
+      "verts": 2,
+      "tris": 0,
+      "materials": 0
+    }
+  ],
+  "total_mesh_verts": 54379,
+  "total_mesh_tris": 86900,
+  "total_armature_bones": 1413,
+  "glb": "/home/hatch/workspace/finish-everything/blender/astra_out/astra.glb",
+  "glb_bytes": 16957316
+}

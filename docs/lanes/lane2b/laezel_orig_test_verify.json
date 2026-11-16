@@ -1,0 +1,284 @@
+{
+ "file": "/home/hatch/workspace/lane2b-work/laezel_orig_test.glb",
+ "size_bytes": 12123968,
+ "meshes": [
+  {
+   "name": "GTY_F_CLT_Githyanki_Underwear_A_Mesh",
+   "verts": 21705,
+   "prims": 1,
+   "mats": [
+    0
+   ]
+  },
+  {
+   "name": "GTY_F_CLT_Githyanki_Underwear_A_Mesh.001",
+   "verts": 21705,
+   "prims": 1,
+   "mats": [
+    0
+   ]
+  },
+  {
+   "name": "HUM_F_CLT_Footwear_High_C_Mesh",
+   "verts": 2376,
+   "prims": 1,
+   "mats": [
+    1
+   ]
+  },
+  {
+   "name": "HUM_F_CLT_Pants_A_Mesh",
+   "verts": 1280,
+   "prims": 1,
+   "mats": [
+    2
+   ]
+  },
+  {
+   "name": "BG3 Eye Moisture Mesh",
+   "verts": 1118,
+   "prims": 1,
+   "mats": [
+    3
+   ]
+  },
+  {
+   "name": "BG3 Female Mesh",
+   "verts": 26879,
+   "prims": 9,
+   "mats": [
+    4,
+    5,
+    6,
+    7,
+    3,
+    null,
+    8,
+    9,
+    9
+   ]
+  },
+  {
+   "name": "HAIR_GTY_F_Laezel_Accessories_Mesh",
+   "verts": 7209,
+   "prims": 1,
+   "mats": [
+    10
+   ]
+  },
+  {
+   "name": "HAIR_GTY_F_Laezel_Mesh",
+   "verts": 51222,
+   "prims": 1,
+   "mats": [
+    11
+   ]
+  }
+ ],
+ "materials": 12,
+ "textures": 0,
+ "images": 0,
+ "nodes": 593,
+ "skins": [
+  {
+   "name": "BG3 Female Clothing Rig",
+   "joints": 117,
+   "joint_names": [
+    "Ankle_L",
+    "Toes_L",
+    "Dummy_L_Foot_01",
+    "ToesEnd_L_endBone",
+    "Ankle_R",
+    "Toes_R",
+    "Dummy_R_Foot_01",
+    "ToesEnd_R_endBone"
+   ]
+  },
+  {
+   "name": "BG3 Female Rig",
+   "joints": 418,
+   "joint_names": [
+    "Dummy_Root",
+    "Eye.IK.Control",
+    "Eye.IK.Left",
+    "Eye.IK.Right",
+    "FaceRig",
+    "Brow.Control",
+    "Brow.Control.L",
+    "Brow.Control.R"
+   ]
+  },
+  {
+   "name": "Lae'zel Hair Rig",
+   "joints": 46,
+   "joint_names": [
+    "Chest_M",
+    "Socket_Hair_Chest1_L",
+    "Socket_Hair_Chest1_R",
+    "Socket_Hair_Chest2_L",
+    "Socket_Hair_Chest2_R",
+    "Socket_Hair_Scapula1_L",
+    "Socket_Hair_Scapula1_R",
+    "Socket_Hair_Scapula2_L"
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "name": "Clothing RigAction",
+   "channels": 354,
+   "samplers": 354,
+   "moving_samplers_gt2keys": 0,
+   "time_range_s": [
+    0.0416666679084301,
+    1.6666666269302368
+   ],
+   "frame_range_at_fps": [
+    1.3,
+    50.0
+   ],
+   "fps_assumed": 30.0,
+   "loop_max_first_last_diff": null,
+   "loop_supported": false,
+   "sample_channels": [
+    {
+     "target": {
+      "node": 3,
+      "path": "translation"
+     },
+     "keys": 2,
+     "t_range": [
+      0.0416666679084301,
+      1.6666666269302368
+     ]
+    },
+    {
+     "target": {
+      "node": 3,
+      "path": "rotation"
+     },
+     "keys": 2,
+     "t_range": [
+      0.0416666679084301,
+      1.6666666269302368
+     ]
+    },
+    {
+     "target": {
+      "node": 3,
+      "path": "scale"
+     },
+     "keys": 2,
+     "t_range": [
+      0.0416666679084301,
+      1.6666666269302368
+     ]
+    }
+   ]
+  },
+  {
+   "name": "HUM_F_CLT_Pants_A_MeshAction",
+   "channels": 3,
+   "samplers": 3,
+   "moving_samplers_gt2keys": 0,
+   "time_range_s": [
+    0.0416666679084301,
+    1.6666666269302368
+   ],
+   "frame_range_at_fps": [
+    1.3,
+    50.0
+   ],
+   "fps_assumed": 30.0,
+   "loop_max_first_last_diff": null,
+   "loop_supported": false,
+   "sample_channels": [
+    {
+     "target": {
+      "node": 120,
+      "path": "translation"
+     },
+     "keys": 2,
+     "t_range": [
+      0.0416666679084301,
+      1.6666666269302368
+     ]
+    },
+    {
+     "target": {
+      "node": 120,
+      "path": "rotation"
+     },
+     "keys": 2,
+     "t_range": [
+      0.0416666679084301,
+      1.6666666269302368
+     ]
+    },
+    {
+     "target": {
+      "node": 120,
+      "path": "scale"
+     },
+     "keys": 2,
+     "t_range": [
+      0.0416666679084301,
+      1.6666666269302368
+     ]
+    }
+   ]
+  },
+  {
+   "name": "BG3 Female Rig.001|Scene",
+   "channels": 1251,
+   "samplers": 1251,
+   "moving_samplers_gt2keys": 58,
+   "time_range_s": [
+    0.0416666679084301,
+    6.25
+   ],
+   "frame_range_at_fps": [
+    1.3,
+    187.5
+   ],
+   "fps_assumed": 30.0,
+   "loop_max_first_last_diff": 0.0024836063385009766,
+   "loop_supported": false,
+   "sample_channels": [
+    {
+     "target": {
+      "node": 122,
+      "path": "translation"
+     },
+     "keys": 2,
+     "t_range": [
+      0.0416666679084301,
+      6.25
+     ]
+    },
+    {
+     "target": {
+      "node": 122,
+      "path": "rotation"
+     },
+     "keys": 2,
+     "t_range": [
+      0.0416666679084301,
+      6.25
+     ]
+    },
+    {
+     "target": {
+      "node": 122,
+      "path": "scale"
+     },
+     "keys": 2,
+     "t_range": [
+      0.0416666679084301,
+      6.25
+     ]
+    }
+   ]
+  }
+ ]
+}

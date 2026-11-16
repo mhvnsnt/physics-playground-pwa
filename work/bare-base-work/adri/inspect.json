@@ -1,0 +1,2465 @@
+{
+ "file": "/home/hatch/workspace/real-model-demo-v2/_adri/Adrii_v5.2.blend",
+ "objects": [
+  {
+   "name": "Adri Mesh",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 20525,
+   "materials": [
+    "Torso-3",
+    "Face-2",
+    "Lips-2",
+    "Teeth-2.002",
+    "Ears-2",
+    "Legs-2",
+    "EyeSocket-2",
+    "Mouth-2.002",
+    "Arms-3",
+    "Pupils-2",
+    "EyeMoisture-3",
+    "Fingernails-2",
+    "Cornea-2",
+    "Irises-2",
+    "Sclera-2",
+    "Toenails-2",
+    "GP_Torso-1",
+    "GP_Torso_Back-1"
+   ],
+   "vgroups": 191,
+   "shapekeys": 557,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding"
+    ],
+    [
+     "SUBSURF",
+     "Subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "Adri Rig",
+   "type": "ARMATURE",
+   "hide_render": false,
+   "bones": 727
+  },
+  {
+   "name": "Area.001",
+   "type": "LIGHT",
+   "hide_render": false
+  },
+  {
+   "name": "Area.002",
+   "type": "LIGHT",
+   "hide_render": false
+  },
+  {
+   "name": "Area.003",
+   "type": "LIGHT",
+   "hide_render": false
+  },
+  {
+   "name": "Bottom",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6161,
+   "materials": [
+    "bikini-1.001"
+   ],
+   "vgroups": 17,
+   "shapekeys": 71,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding"
+    ]
+   ]
+  },
+  {
+   "name": "Bottom.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 2272,
+   "materials": [
+    "Pants.001"
+   ],
+   "vgroups": 95,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ],
+    [
+     "SURFACE_DEFORM",
+     "SurfaceDeform"
+    ]
+   ]
+  },
+  {
+   "name": "Bra",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 2422,
+   "materials": [
+    "top-1"
+   ],
+   "vgroups": 13,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding"
+    ],
+    [
+     "SUBSURF",
+     "Subsurf"
+    ],
+    [
+     "ARMATURE",
+     "Armature"
+    ],
+    [
+     "ARMATURE",
+     "Armature.001"
+    ]
+   ]
+  },
+  {
+   "name": "Close Cam",
+   "type": "CAMERA",
+   "hide_render": false
+  },
+  {
+   "name": "Dress",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 7213,
+   "materials": [
+    "Straps-1.001"
+   ],
+   "vgroups": 18,
+   "shapekeys": 151,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding"
+    ],
+    [
+     "SUBSURF",
+     "Subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "Eyelashes",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 464,
+   "materials": [
+    "EyeMoisture-4",
+    "Eyelashes-1"
+   ],
+   "vgroups": 16,
+   "shapekeys": 67,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding"
+    ],
+    [
+     "SUBSURF",
+     "Subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "GZM_Ball",
+   "type": "EMPTY",
+   "hide_render": false
+  },
+  {
+   "name": "GZM_Circle",
+   "type": "EMPTY",
+   "hide_render": false
+  },
+  {
+   "name": "GZM_Cone",
+   "type": "EMPTY",
+   "hide_render": false
+  },
+  {
+   "name": "GZM_Cube",
+   "type": "EMPTY",
+   "hide_render": false
+  },
+  {
+   "name": "GZM_Foot",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 16,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "GZM_Gaze",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "GZM_Knuckle",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 18,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "GZM_MJaw",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 16,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "GZM_MTongue",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "GZM_Pectoral",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 16,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "Hair 1",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 63720,
+   "materials": [
+    "Hair Bottom-12.002",
+    "Hair Bottom Roots-12.002",
+    "Hair Mid-12.002",
+    "Hair Mid Roots-12.002",
+    "Hair Mid 2-12.002",
+    "Hair Mid 2 Roots-12.002",
+    "Hair Top Roots-12.002",
+    "Hair Top-12.002",
+    "Hair Top Thin-12.002"
+   ],
+   "vgroups": 89,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature Hair"
+    ],
+    [
+     "SUBSURF",
+     "Subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "Hair 1 Rig",
+   "type": "ARMATURE",
+   "hide_render": false,
+   "bones": 89
+  },
+  {
+   "name": "Hair 2",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 86237,
+   "materials": [
+    "Hair Bottom Roots-4.001",
+    "Hair Bottom-4.001",
+    "Hair Top Roots-4.001",
+    "Hair Top-4.001",
+    "Hair Top Thin Roots-4.001",
+    "Hair Top Thin-4.001"
+   ],
+   "vgroups": 57,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature Hair"
+    ]
+   ]
+  },
+  {
+   "name": "Hair 2 Rig",
+   "type": "ARMATURE",
+   "hide_render": false,
+   "bones": 57
+  },
+  {
+   "name": "Lights and Camera",
+   "type": "EMPTY",
+   "hide_render": false
+  },
+  {
+   "name": "Necklace",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 2728,
+   "materials": [
+    "RockyShoo Necklace Ring-1"
+   ],
+   "vgroups": 3,
+   "shapekeys": 61,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding"
+    ]
+   ]
+  },
+  {
+   "name": "Pantie",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6329,
+   "materials": [
+    "Bikini-1"
+   ],
+   "vgroups": 7,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding"
+    ],
+    [
+     "ARMATURE",
+     "Armature"
+    ],
+    [
+     "ARMATURE",
+     "Armature.001"
+    ]
+   ]
+  },
+  {
+   "name": "Pastie",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 1264,
+   "materials": [
+    "Pastie"
+   ],
+   "vgroups": 191,
+   "shapekeys": 557,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature SkinBinding"
+    ],
+    [
+     "SUBSURF",
+     "Subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "Plane",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 4,
+   "materials": [
+    "Material.001"
+   ],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "Subdivision"
+    ]
+   ]
+  },
+  {
+   "name": "Plane ",
+   "type": "EMPTY",
+   "hide_render": false
+  },
+  {
+   "name": "Point",
+   "type": "LIGHT",
+   "hide_render": false
+  },
+  {
+   "name": "Point.001",
+   "type": "LIGHT",
+   "hide_render": false
+  },
+  {
+   "name": "Spot",
+   "type": "LIGHT",
+   "hide_render": false
+  },
+  {
+   "name": "Spot.001",
+   "type": "LIGHT",
+   "hide_render": false
+  },
+  {
+   "name": "Sun",
+   "type": "LIGHT",
+   "hide_render": false
+  },
+  {
+   "name": "Sun.001",
+   "type": "LIGHT",
+   "hide_render": false
+  },
+  {
+   "name": "Top",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 10247,
+   "materials": [
+    "Top"
+   ],
+   "vgroups": 193,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature"
+    ],
+    [
+     "SURFACE_DEFORM",
+     "SurfaceDeform"
+    ]
+   ]
+  },
+  {
+   "name": "WGT-rig_chest",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.01_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.01_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_index.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.01_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.01_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_middle.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_pinky.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.01_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.01_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_f_ring.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_foot_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_foot_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_foot_heel_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 52,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_foot_heel_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 52,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_foot_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "WGT-rig_foot_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "WGT-rig_foot_spin_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 52,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_foot_spin_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 52,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_foot_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_foot_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_forearm_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_forearm_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_hand_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_hand_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_hand_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "WGT-rig_hand_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "WGT-rig_hand_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_hand_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_head",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_hips",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_neck",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_palm.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 16,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "WGT-rig_palm.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 16,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf"
+    ]
+   ]
+  },
+  {
+   "name": "WGT-rig_root",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_shin_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_shin_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_shin_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_shin_tweak.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_shin_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_shin_tweak.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_shoulder.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_shoulder.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_spine_fk",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_spine_fk.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_spine_fk.002",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_spine_fk.003",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_spine_fk.004",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 14,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 14,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_ik_target.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_ik_target.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_parent.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_parent.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.01_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.01_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_thumb.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_toe_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_toe_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_toe_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_toe_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_torso",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_tweak_spine",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_tweak_spine.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_tweak_spine.002",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_tweak_spine.003",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_tweak_spine.004",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_tweak_spine.005",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_tweak_spine.006",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 14,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 14,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik_target.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik_target.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_parent.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_parent.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_VIS_thigh_ik_pole.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 2,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_VIS_thigh_ik_pole.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 2,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_VIS_upper_arm_ik_pole.L",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 2,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-rig_VIS_upper_arm_ik_pole.R",
+   "type": "MESH",
+   "hide_render": false,
+   "verts": 2,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "Wide Cam",
+   "type": "CAMERA",
+   "hide_render": false
+  }
+ ],
+ "armatures": [
+  {
+   "name": "Adri Rig",
+   "bones": 727
+  },
+  {
+   "name": "Hair 1 Rig",
+   "bones": 89
+  },
+  {
+   "name": "Hair 2 Rig",
+   "bones": 57
+  }
+ ],
+ "images": [
+  {
+   "name": "2000_watcher_gift2_displacement_maps_himiko_by_nec91_dde4nhh",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/NecDAZ91/Realistic Feet/2000_watcher_gift2___displacement_maps__himiko_by_necdaz91_dde4nhh.jpg"
+  },
+  {
+   "name": "Adria Head rgb fixed2.png",
+   "packed": true,
+   "filepath": "//../../../../../Desktop/Adria Head rgb fixed2.png"
+  },
+  {
+   "name": "Bimbofication_Face_B.jpg",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_B.jpg"
+  },
+  {
+   "name": "Bimbofication_Face_D.jpg",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_D.jpg"
+  },
+  {
+   "name": "Bimbofication_Face_N.jpg",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_N.jpg"
+  },
+  {
+   "name": "Bimbofication_Face_S.jpg",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/bigdreams/Bimbofication/Bimbofication_Face_S.jpg"
+  },
+  {
+   "name": "Blue_Arms_Bump",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Bump.jpg"
+  },
+  {
+   "name": "Blue_Arms_Diffuse",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Diffuse.jpg"
+  },
+  {
+   "name": "Blue_Arms_Specular",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Arms Specular.jpg"
+  },
+  {
+   "name": "Blue_Face_Bump",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Bump.jpg"
+  },
+  {
+   "name": "Blue_Face_Diffuse",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Diffuse.jpg"
+  },
+  {
+   "name": "Blue_Face_Specular",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Face Specular.jpg"
+  },
+  {
+   "name": "Blue_Legs_Bump",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Bump.jpg"
+  },
+  {
+   "name": "Blue_Legs_Diffuse",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Diffuse.jpg"
+  },
+  {
+   "name": "Blue_Legs_Specular",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Legs Specular.jpg"
+  },
+  {
+   "name": "Blue_Torso_Bump",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Bump.jpg"
+  },
+  {
+   "name": "Blue_Torso_Diffuse",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Diffuse.jpg"
+  },
+  {
+   "name": "Blue_Torso_Specular",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Blue Torso Specular.jpg"
+  },
+  {
+   "name": "color gradient.png",
+   "packed": true,
+   "filepath": "//../color gradient.png"
+  },
+  {
+   "name": "concrete-depths.exr.001",
+   "packed": true,
+   "filepath": "//../../../../../../AppData/Local/New textures/concrete-depths.exr"
+  },
+  {
+   "name": "dFCBH_Brown_Multi_05_SSS.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 05 SSS.jpg"
+  },
+  {
+   "name": "dFCBH_Brown_Multi_06.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06.jpg"
+  },
+  {
+   "name": "dFCBH_Brown_Multi_06_SSS.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Brown/dFCBH Brown Multi 06 SSS.jpg"
+  },
+  {
+   "name": "Dress D3.png",
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/Dress D3.png"
+  },
+  {
+   "name": "Dress T5.png",
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/Dress T5.png"
+  },
+  {
+   "name": "Dress_N",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Sveva/dForceLateNightsDress/dForce_LateNightsDress_N02.jpg"
+  },
+  {
+   "name": "dressmask.png",
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/dressmask.png"
+  },
+  {
+   "name": "Eyelashes",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Eyelashes.jpg"
+  },
+  {
+   "name": "Eyes02",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8Eyes02.jpg"
+  },
+  {
+   "name": "Eyes_Bump",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8Eyes Bump.jpg"
+  },
+  {
+   "name": "EyesNORMAL",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/G8EyesNORMAL.jpg"
+  },
+  {
+   "name": "Fishnet.png",
+   "packed": true,
+   "filepath": "//../Fishnet.png"
+  },
+  {
+   "name": "GoldenPalace_Color",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Color.jpg"
+  },
+  {
+   "name": "GoldenPalace_Displacement",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Displacement.jpg"
+  },
+  {
+   "name": "GoldenPalace_NormalMap",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_NormalMap.jpg"
+  },
+  {
+   "name": "GoldenPalace_Specularity",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Specularity.jpg"
+  },
+  {
+   "name": "GoldenPalace_Translucency",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Translucency.jpg"
+  },
+  {
+   "name": "GoldenPalace_Trasparency",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_Trasparency.jpg"
+  },
+  {
+   "name": "GoldenPalace_WetMap",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Meipex/M_GoldenPalace/GoldenPalace_WetMap.jpg"
+  },
+  {
+   "name": "Hair_Mid_A.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Mid A.jpg"
+  },
+  {
+   "name": "Hair_Mid_NRM.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Mid NRM.jpg"
+  },
+  {
+   "name": "Hair_Thin_01_A.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 01 A.jpg"
+  },
+  {
+   "name": "Hair_Thin_01_NRM.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 01 NRM.jpg"
+  },
+  {
+   "name": "Hair_Thin_02_A.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 02 A.jpg"
+  },
+  {
+   "name": "Hair_Thin_02_NRM.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 02 NRM.jpg"
+  },
+  {
+   "name": "Hair_Thin_03_A.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 03 A.jpg"
+  },
+  {
+   "name": "Hair_Thin_03_NRM.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 03 NRM.jpg"
+  },
+  {
+   "name": "Hair_Thin_04_A.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 04 A.jpg"
+  },
+  {
+   "name": "Hair_Thin_04_NRM.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 04 NRM.jpg"
+  },
+  {
+   "name": "Hair_Thin_05_A.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 05 A.jpg"
+  },
+  {
+   "name": "Hair_Thin_05_NRM.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Thin 05 NRM.jpg"
+  },
+  {
+   "name": "Hair_Top_01_A.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 01 A.jpg"
+  },
+  {
+   "name": "Hair_Top_01_NRM.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 01 NRM.jpg"
+  },
+  {
+   "name": "Hair_Top_02_A.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 A.jpg"
+  },
+  {
+   "name": "Hair_Top_02_NRM.002",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/Classic Blowout Hair/Base Maps/Hair Top 02 NRM.jpg"
+  },
+  {
+   "name": "Hand_Mask2.png",
+   "packed": true,
+   "filepath": "//Hand_Mask2.png"
+  },
+  {
+   "name": "little_bonus_gift_himiko_old_normal_maps_by_nec91_ddvtf1m",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/NecDAZ91/Realistic Feet/little_bonus_gift__himiko_old_normal_maps_by_necdaz91_ddvtf1m.jpg"
+  },
+  {
+   "name": "Mask Colours3.png",
+   "packed": true,
+   "filepath": "//Mask Colours4.png"
+  },
+  {
+   "name": "Mask3.png",
+   "packed": true,
+   "filepath": "//Mask3.png"
+  },
+  {
+   "name": "MicroDetail_Main",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Necdaz3D/NecFeet_2/MicroDetail_Main.png"
+  },
+  {
+   "name": "Mouth_D_2.png",
+   "packed": true,
+   "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_D_2.png"
+  },
+  {
+   "name": "Mouth_N_2.png",
+   "packed": true,
+   "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_N_2.png"
+  },
+  {
+   "name": "Mouth_R_2.png",
+   "packed": true,
+   "filepath": "//../../../../../../../Downloads/G9_Mouth_For_G8/Runtime/Textures/Zonegfx/G9_Mouth/Mouth_R_2.png"
+  },
+  {
+   "name": "Noise",
+   "packed": true,
+   "filepath": "//../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Mousso/Blue/Noise.jpg"
+  },
+  {
+   "name": "normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp",
+   "packed": true,
+   "filepath": "//../../../../../../Downloads/normal-map-fabric-modeled-cotton-texture-mapping-245532355.webp"
+  },
+  {
+   "name": "Pants_Color",
+   "packed": true,
+   "filepath": "//Pants_Color.png"
+  },
+  {
+   "name": "Pants_color_Mask2.png",
+   "packed": true,
+   "filepath": "//Adri V5.1/Pants_color_Mask2.png"
+  },
+  {
+   "name": "pants_Mask2.png.001",
+   "packed": true,
+   "filepath": "//Adri V5.1/pants_Mask2.png"
+  },
+  {
+   "name": "Pantsmask6.png",
+   "packed": true,
+   "filepath": "//Adri V5.1/Pantsmask6.png"
+  },
+  {
+   "name": "Pantsmask7.png",
+   "packed": true,
+   "filepath": "//Adri V5.1/Pantsmask7.png"
+  },
+  {
+   "name": "RCH_Hair_Roots_01-3_albedo.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Hair Roots 01-3_albedo.jpg"
+  },
+  {
+   "name": "RCH_Hair_Roots_01_depth.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Hair Roots 01_depth.jpg"
+  },
+  {
+   "name": "RCH_Hair_Roots_01_normal.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Hair Roots 01_normal.jpg"
+  },
+  {
+   "name": "RCH_Hair_Roots_01_translucency.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Hair Roots 01_translucency.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_01-3_albedo.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 01-3_albedo.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_01_depth.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 01_depth.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_01_normal.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 01_normal.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_01_translucency.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 01_translucency.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_02-3_albedo.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 02-3_albedo.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_02_depth.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 02_depth.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_02_normal.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 02_normal.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_02_translucency.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 02_translucency.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_03-3_albedo.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 03-3_albedo.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_03_depth.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 03_depth.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_03_normal.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 03_normal.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_03_translucency.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 03_translucency.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_04-3_albedo.004",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04-3_albedo.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_04_depth.004",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_depth.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_04_normal.004",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_normal.jpg"
+  },
+  {
+   "name": "RCH_Thin_Hair_04_translucency.004",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Thin Hair 04_translucency.jpg"
+  },
+  {
+   "name": "RCH_Top_Hair_01-3_albedo.004",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01-3_albedo.jpg"
+  },
+  {
+   "name": "RCH_Top_Hair_01_depth.004",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_depth.jpg"
+  },
+  {
+   "name": "RCH_Top_Hair_01_normal.004",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_normal.jpg"
+  },
+  {
+   "name": "RCH_Top_Hair_01_translucency.004",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 01_translucency.jpg"
+  },
+  {
+   "name": "RCH_Top_Hair_02-3_albedo.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 02-3_albedo.jpg"
+  },
+  {
+   "name": "RCH_Top_Hair_02_depth.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 02_depth.jpg"
+  },
+  {
+   "name": "RCH_Top_Hair_02_normal.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 02_normal.jpg"
+  },
+  {
+   "name": "RCH_Top_Hair_02_translucency.003",
+   "packed": true,
+   "filepath": "//../../../../../../../Public/Documents/My DAZ 3D Library/Runtime/Textures/Linday/dForce Romantic Curly Hair/Base Maps/RCH Top Hair 02_translucency.jpg"
+  },
+  {
+   "name": "Render Result",
+   "packed": false,
+   "filepath": ""
+  },
+  {
+   "name": "rIRp9.jpg",
+   "packed": true,
+   "filepath": "//../../../../../../Downloads/rIRp9.jpg"
+  },
+  {
+   "name": "rock_wall_16_nor_gl_4k.exr",
+   "packed": true,
+   "filepath": "//../../../../../../../Downloads/rock_wall_16_4k.blend/textures/rock_wall_16_nor_gl_4k.exr"
+  },
+  {
+   "name": "thong_D.png",
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/thong_D.png"
+  },
+  {
+   "name": "Top_Mask.png",
+   "packed": true,
+   "filepath": "//Top_Mask.png"
+  },
+  {
+   "name": "Torso Mask55.png.001",
+   "packed": true,
+   "filepath": "//../../../../../../Desktop/Torso Mask55.png"
+  },
+  {
+   "name": "Viewer Node",
+   "packed": false,
+   "filepath": ""
+  },
+  {
+   "name": "X-Fashion_Flora_s_Lingerie_Top_N",
+   "packed": true,
+   "filepath": "C:/Users/Public/Documents/My DAZ 3D Library/Runtime/Textures/xtrart-3d/X-Fashion_Flora's_Lingerie/X-Fashion_Flora's_Lingerie_Top_N.jpg"
+  }
+ ],
+ "actions": []
+}

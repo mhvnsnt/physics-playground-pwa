@@ -1,0 +1,211 @@
+{
+ "rig": "Rig.BloodySussy",
+ "parent_DEF-upper_arm.L": "ORG-shoulder.L",
+ "parent_upper_arm_tweak.L": "MCH-upper_arm_tweak.L",
+ "parent_ORG-upper_arm.L": "ORG-shoulder.L",
+ "parent_upper_arm_fk.L": "MCH-upper_arm_parent.L",
+ "parent_upper_arm_ik.L": "MCH-upper_arm_ik_swing.L",
+ "parent_DEF-thigh.L": "ORG-spine",
+ "parent_thigh_tweak.L": "MCH-thigh_tweak.L",
+ "parent_ORG-thigh.L": "ORG-spine",
+ "parent_thigh_fk.L": "MCH-thigh_parent.L",
+ "parent_DEF-spine": "root",
+ "parent_hips": "torso",
+ "parent_torso": "MCH-torso.parent",
+ "parent_chest": "torso",
+ "parent_root": null,
+ "arm_mods": [
+  {
+   "object": "Rig.BloodySussy",
+   "use_vertex_groups": true,
+   "use_bone_envelopes": false,
+   "show_viewport": true,
+   "show_render": true
+  }
+ ],
+ "base_mats": {
+  "DEF-upper_arm.L": [
+   0.083,
+   0.017,
+   0.95
+  ],
+  "upper_arm_tweak.L": [
+   0.083,
+   0.017,
+   0.95
+  ],
+  "ORG-upper_arm.L": [
+   0.083,
+   0.017,
+   0.95
+  ],
+  "upper_arm_fk.L": [
+   0.083,
+   0.017,
+   0.95
+  ],
+  "upper_arm_ik.L": [
+   0.083,
+   0.017,
+   0.95
+  ]
+ },
+ "base_mesh": [
+  -0.339,
+  0.306,
+  -0.322,
+  0.202,
+  0.049,
+  1.304
+ ],
+ "tests": {
+  "upper_arm_fk.L": {
+   "mats": {
+    "DEF-upper_arm.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_tweak.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "ORG-upper_arm.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_fk.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_ik.L": [
+     0.083,
+     0.017,
+     0.95
+    ]
+   },
+   "mesh_delta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "upper_arm_tweak.L": {
+   "mats": {
+    "DEF-upper_arm.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_tweak.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "ORG-upper_arm.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_fk.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_ik.L": [
+     0.083,
+     0.017,
+     0.95
+    ]
+   },
+   "mesh_delta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "DEF-upper_arm.L": {
+   "mats": {
+    "DEF-upper_arm.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_tweak.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "ORG-upper_arm.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_fk.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_ik.L": [
+     0.083,
+     0.017,
+     0.95
+    ]
+   },
+   "mesh_delta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "thigh_fk.L": {
+   "mats": {
+    "DEF-upper_arm.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_tweak.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "ORG-upper_arm.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_fk.L": [
+     0.083,
+     0.017,
+     0.95
+    ],
+    "upper_arm_ik.L": [
+     0.083,
+     0.017,
+     0.95
+    ]
+   },
+   "mesh_delta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

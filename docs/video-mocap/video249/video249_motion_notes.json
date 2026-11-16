@@ -1,0 +1,144 @@
+{
+ "video": 249,
+ "tile": 69,
+ "reel_id": "1816499582995022",
+ "canonical": "https://www.facebook.com/reel/1816499582995022/",
+ "profile": "Miss Anjela Facebook Reels grid, profile 61574768731891",
+ "status": "tracked",
+ "file": {
+  "bytes": 3256265,
+  "codec": "vp9",
+  "pixels": "720x1280",
+  "fps": 30.0,
+  "duration_s": 10.3,
+  "frames": 309,
+  "sha256": "cc4e89bff8f0107b60a34b79de4b9cd2d64cdbf3a12c3477440409fdebbd70e1"
+ },
+ "h264_copy": false,
+ "tracks": {
+  "pose": {
+   "rows": 309,
+   "detected": 233
+  },
+  "face_mesh": {
+   "rows": 309,
+   "detected": 11
+  },
+  "face_blendshapes": {
+   "rows": 309,
+   "detected": 11
+  },
+  "eyes_lips": {
+   "rows": 309,
+   "detected": 11
+  },
+  "hands": {
+   "rows": 309,
+   "detected": 266
+  },
+  "body_params": {
+   "rows": 309,
+   "pose_detected": 233,
+   "seg_detected": 309
+  }
+ },
+ "segments": [
+  {
+   "start": 0,
+   "end": 308,
+   "label": "FEMALE, single subject, shower hair-washing"
+  }
+ ],
+ "scene_cuts": [],
+ "honesty": [
+  "no retarget claimed",
+  "2D pixel projections only, never cm/anatomy",
+  "MediaPipe only, no ARKit/Rokoko",
+  "no tongue column in blendshapes",
+  "lead-subject-only if group",
+  "not-visible = NOT VISIBLE / NOT MEASURABLE"
+ ],
+ "content": "Single woman in shower, rear close-up, rinsing/working through long curly hair with both hands raised. One continuous take, no cuts.",
+ "lesson": "Arms-raised hair-washing reference with strong hand coverage; partial pose, near-no face; not a walk or poke reference.",
+ "body_regions": {
+  "video": "249",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 309,
+  "segments": {
+   "0": {
+    "n_frames": 309,
+    "breast_L_cy": {
+     "n_visible": 171,
+     "amp_norm": 0.0283,
+     "freq_hz": 3.243243243243243,
+     "bursts": [],
+     "peak_disp_frame": 268,
+     "peak_disp_norm": 0.0598,
+     "coverage": 0.553,
+     "mean_norm": 0.6384
+    },
+    "breast_R_cy": {
+     "n_visible": 171,
+     "amp_norm": 0.0286,
+     "freq_hz": 3.243243243243243,
+     "bursts": [],
+     "peak_disp_frame": 268,
+     "peak_disp_norm": 0.0613,
+     "coverage": 0.553,
+     "mean_norm": 0.6373
+    },
+    "breast_L_cx": {
+     "n_visible": 171,
+     "amp_norm": 0.0199,
+     "freq_hz": 1.6216216216216215,
+     "bursts": [],
+     "peak_disp_frame": 276,
+     "peak_disp_norm": 0.0631,
+     "coverage": 0.553,
+     "mean_norm": 0.2315
+    },
+    "breast_R_cx": {
+     "n_visible": 171,
+     "amp_norm": 0.0164,
+     "freq_hz": 1.6216216216216215,
+     "bursts": [],
+     "peak_disp_frame": 264,
+     "peak_disp_norm": 0.0427,
+     "coverage": 0.553,
+     "mean_norm": 0.6999
+    },
+    "hip_cy": {
+     "n_visible": 233,
+     "amp_norm": 0.0337,
+     "freq_hz": 3.243243243243243,
+     "bursts": [],
+     "peak_disp_frame": 269,
+     "peak_disp_norm": 0.0768,
+     "coverage": 0.754,
+     "mean_norm": 0.6751
+    },
+    "chest_cy": {
+     "n_visible": 171,
+     "amp_norm": 0.0283,
+     "freq_hz": 3.243243243243243,
+     "bursts": [],
+     "peak_disp_frame": 268,
+     "peak_disp_norm": 0.0605,
+     "coverage": 0.553,
+     "mean_norm": 0.6379
+    },
+    "hip_cx": {
+     "n_visible": 233,
+     "amp_norm": 0.0345,
+     "freq_hz": 1.6216216216216215,
+     "bursts": [],
+     "peak_disp_frame": 273,
+     "peak_disp_norm": 0.0999,
+     "coverage": 0.754,
+     "mean_norm": 0.4191
+    }
+   }
+  }
+ }
+}

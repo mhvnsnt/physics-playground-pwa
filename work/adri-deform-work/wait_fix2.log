@@ -1,0 +1,4 @@
+SLOT_CHECK try=30 avail=4598272KB 11:28:08
+SLOT_FREE avail=4598272KB try=30 11:28:08
+/home/hatch/workspace/adri-deform-work/wait_fix2.sh: line 3:  4071 Killed                  env -u LD_LIBRARY_PATH ~/workspace/blender/blender-5.2.0-linux-x64/blender -b -t 1 -noaudio --python ~/workspace/adri-deform-work/fix_v2.py > ~/workspace/adri-deform-work/fix2.log 2>&1
+BLENDER_EXIT:137

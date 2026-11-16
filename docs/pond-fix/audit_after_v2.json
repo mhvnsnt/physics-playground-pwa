@@ -1,0 +1,312 @@
+{
+ "input": "/home/hatch/workspace/pond-fix-work/Pond_fixed_v2.glb",
+ "bytes": 18208864,
+ "import_error": null,
+ "objects": [
+  {
+   "name": "Holo_001",
+   "type": "MESH",
+   "parent": "WH_Skeleton"
+  },
+  {
+   "name": "Icosphere",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "Mesh0000_003",
+   "type": "MESH",
+   "parent": "WH_Skeleton"
+  },
+  {
+   "name": "Plane_003",
+   "type": "MESH",
+   "parent": "WH_Skeleton"
+  },
+  {
+   "name": "Tsuyu",
+   "type": "MESH",
+   "parent": "WH_Skeleton"
+  },
+  {
+   "name": "Tsuyu_Asui_MHA_rstar_Tsuyu_Asui_Tsuyu_Asui_SFM_mdl_Belt_Body_be",
+   "type": "MESH",
+   "parent": "WH_Skeleton"
+  },
+  {
+   "name": "Tsuyu_Asui_MHA_rstar_Tsuyu_Asui_Tsuyu_Asui_SFM_mdl_Googles_Body",
+   "type": "MESH",
+   "parent": "WH_Skeleton"
+  },
+  {
+   "name": "Tsuyu_Asui_MHA_rstar_Tsuyu_Asui_Tsuyu_Asui_SFM_mdl_hair_BodyHai",
+   "type": "MESH",
+   "parent": "WH_Skeleton"
+  },
+  {
+   "name": "Tsuyu_Asui_MHA_rstar_Tsuyu_Asui_Tsuyu_Asui_SFM_mdl_Mask_Body_ma",
+   "type": "MESH",
+   "parent": "WH_Skeleton"
+  },
+  {
+   "name": "WH_Skeleton",
+   "type": "ARMATURE",
+   "parent": null
+  }
+ ],
+ "armatures": [
+  {
+   "name": "WH_Skeleton",
+   "bones": 52,
+   "bone_sample": [
+    "Hips",
+    "LeftUpLeg",
+    "LeftLeg",
+    "LeftFoot",
+    "LeftToeBase",
+    "RightUpLeg",
+    "RightLeg",
+    "RightFoot",
+    "RightToeBase",
+    "Spine",
+    "Spine1",
+    "Spine2",
+    "LeftShoulder",
+    "LeftArm",
+    "LeftForeArm",
+    "LeftHand",
+    "LeftHandIndex1",
+    "LeftHandIndex2",
+    "LeftHandIndex3",
+    "LeftHandMiddle1"
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Holo_001",
+   "verts": 73784,
+   "polys": 24610,
+   "materials": [
+    "suit"
+   ],
+   "shape_keys": [],
+   "vertex_groups": 52,
+   "verts_with_weights": 73784,
+   "modifiers": [
+    {
+     "type": "ARMATURE",
+     "object": "WH_Skeleton"
+    }
+   ]
+  },
+  {
+   "name": "Icosphere",
+   "verts": 42,
+   "polys": 80,
+   "materials": [],
+   "shape_keys": [],
+   "vertex_groups": 0,
+   "verts_with_weights": 0,
+   "modifiers": []
+  },
+  {
+   "name": "Mesh0000_003",
+   "verts": 24852,
+   "polys": 8284,
+   "materials": [
+    "boots"
+   ],
+   "shape_keys": [],
+   "vertex_groups": 52,
+   "verts_with_weights": 24852,
+   "modifiers": [
+    {
+     "type": "ARMATURE",
+     "object": "WH_Skeleton"
+    }
+   ]
+  },
+  {
+   "name": "Plane_003",
+   "verts": 24184,
+   "polys": 8096,
+   "materials": [
+    "suit"
+   ],
+   "shape_keys": [],
+   "vertex_groups": 52,
+   "verts_with_weights": 24184,
+   "modifiers": [
+    {
+     "type": "ARMATURE",
+     "object": "WH_Skeleton"
+    }
+   ]
+  },
+  {
+   "name": "Tsuyu",
+   "verts": 124296,
+   "polys": 41442,
+   "materials": [
+    "Material",
+    "eyes",
+    "skin_face"
+   ],
+   "shape_keys": [],
+   "vertex_groups": 52,
+   "verts_with_weights": 124296,
+   "modifiers": [
+    {
+     "type": "ARMATURE",
+     "object": "WH_Skeleton"
+    }
+   ]
+  },
+  {
+   "name": "Tsuyu_Asui_MHA_rstar_Tsuyu_Asui_Tsuyu_Asui_SFM_mdl_Belt_Body_be",
+   "verts": 4668,
+   "polys": 1556,
+   "materials": [
+    "outfit"
+   ],
+   "shape_keys": [],
+   "vertex_groups": 52,
+   "verts_with_weights": 4668,
+   "modifiers": [
+    {
+     "type": "ARMATURE",
+     "object": "WH_Skeleton"
+    }
+   ]
+  },
+  {
+   "name": "Tsuyu_Asui_MHA_rstar_Tsuyu_Asui_Tsuyu_Asui_SFM_mdl_Googles_Body",
+   "verts": 6864,
+   "polys": 2288,
+   "materials": [
+    "googles_mask"
+   ],
+   "shape_keys": [],
+   "vertex_groups": 52,
+   "verts_with_weights": 6864,
+   "modifiers": [
+    {
+     "type": "ARMATURE",
+     "object": "WH_Skeleton"
+    }
+   ]
+  },
+  {
+   "name": "Tsuyu_Asui_MHA_rstar_Tsuyu_Asui_Tsuyu_Asui_SFM_mdl_hair_BodyHai",
+   "verts": 6087,
+   "polys": 2029,
+   "materials": [
+    "hair"
+   ],
+   "shape_keys": [],
+   "vertex_groups": 52,
+   "verts_with_weights": 6087,
+   "modifiers": [
+    {
+     "type": "ARMATURE",
+     "object": "WH_Skeleton"
+    }
+   ]
+  },
+  {
+   "name": "Tsuyu_Asui_MHA_rstar_Tsuyu_Asui_Tsuyu_Asui_SFM_mdl_Mask_Body_ma",
+   "verts": 540,
+   "polys": 180,
+   "materials": [
+    "googles_mask"
+   ],
+   "shape_keys": [],
+   "vertex_groups": 52,
+   "verts_with_weights": 540,
+   "modifiers": [
+    {
+     "type": "ARMATURE",
+     "object": "WH_Skeleton"
+    }
+   ]
+  }
+ ],
+ "actions": [],
+ "images": [
+  {
+   "name": "boots_Base_color",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": true,
+   "filepath": "",
+   "has_data": true
+  },
+  {
+   "name": "skin_face",
+   "size": [
+    1024,
+    1024
+   ],
+   "packed": true,
+   "filepath": "",
+   "has_data": true
+  },
+  {
+   "name": "suit_Base_color",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": true,
+   "filepath": "",
+   "has_data": true
+  },
+  {
+   "name": "Tsuyu_skin",
+   "size": [
+    2048,
+    2048
+   ],
+   "packed": true,
+   "filepath": "",
+   "has_data": true
+  }
+ ],
+ "materials": [
+  {
+   "name": "boots",
+   "use_nodes": true
+  },
+  {
+   "name": "eyes",
+   "use_nodes": true
+  },
+  {
+   "name": "googles_mask",
+   "use_nodes": true
+  },
+  {
+   "name": "hair",
+   "use_nodes": true
+  },
+  {
+   "name": "Material",
+   "use_nodes": true
+  },
+  {
+   "name": "outfit",
+   "use_nodes": true
+  },
+  {
+   "name": "skin_face",
+   "use_nodes": true
+  },
+  {
+   "name": "suit",
+   "use_nodes": true
+  }
+ ]
+}

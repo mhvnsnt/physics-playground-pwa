@@ -1,0 +1,44 @@
+{
+  "frames": 319,
+  "pose_det": 319,
+  "face_det": 307,
+  "blend_det": 307,
+  "eyes_det": 307,
+  "hands_frames": 235,
+  "body_rows": 319,
+  "seg_det": 319,
+  "pose_medians": {
+    "shoulder_width_pose_norm_median": 0.3643,
+    "hip_width_pose_norm_median": 0.2642,
+    "hip_cx_median": 0.5775,
+    "hip_cy_median": 0.8813,
+    "hip_cx_range": [
+      0.5004,
+      0.7236
+    ],
+    "hip_cy_range": [
+      0.8482,
+      0.9282
+    ]
+  },
+  "silhouette_px_median": {
+    "shoulder_px": 340.0,
+    "hip_px": 302.0,
+    "waist_px": 283.0,
+    "chest_px": 276.0,
+    "thigh_px": 326.0,
+    "calf_px": null
+  },
+  "jiggle_proxies": {
+    "hip_width_sd": 0.0031,
+    "shoulder_width_sd": 0.0049,
+    "hip_cy_sd": 0.003
+  },
+  "knee_vis": {
+    "l_knee_ge05": 121,
+    "r_knee_ge05": 81
+  },
+  "upright_frames": 319,
+  "thigh_gap_px_median_raw": 0.0,
+  "thigh_gap_rows": 67
+}

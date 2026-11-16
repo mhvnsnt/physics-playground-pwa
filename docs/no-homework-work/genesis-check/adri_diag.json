@@ -1,0 +1,2600 @@
+{
+ "file": "/home/hatch/workspace/real-model-demo-v2/_adri/Adrii_v5.2.blend",
+ "objects": 181,
+ "meshes": [
+  {
+   "name": "Adri Mesh",
+   "verts": 20525,
+   "polys": 20346,
+   "shapekeys": 557,
+   "materials": [
+    "Torso-3",
+    "Face-2",
+    "Lips-2",
+    "Teeth-2.002",
+    "Ears-2",
+    "Legs-2",
+    "EyeSocket-2",
+    "Mouth-2.002",
+    "Arms-3",
+    "Pupils-2",
+    "EyeMoisture-3",
+    "Fingernails-2",
+    "Cornea-2",
+    "Irises-2",
+    "Sclera-2",
+    "Toenails-2",
+    "GP_Torso-1",
+    "GP_Torso_Back-1"
+   ],
+   "uv_layers": [
+    "Base Female",
+    "Golden Palace"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Adri Mesh",
+     "groups": 191,
+     "group_names_sample": [
+      "DEF-f_index.03.L",
+      "DEF-f_middle.03.L",
+      "DEF-f_ring.03.L",
+      "DEF-f_pinky.03.L",
+      "DEF-f_index.03.R"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature SkinBinding",
+       "Adri Rig"
+      ],
+      [
+       "SUBSURF",
+       "Subsurf",
+       null
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "Bottom",
+   "verts": 6161,
+   "polys": 6088,
+   "shapekeys": 71,
+   "materials": [
+    "bikini-1.001"
+   ],
+   "uv_layers": [
+    "Default UVs"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Bottom",
+     "groups": 17,
+     "group_names_sample": [
+      "DEF-upper_arm.L",
+      "DEF-upper_arm.R",
+      "DEF-spine.006",
+      "DEF-shoulder.L",
+      "DEF-shoulder.R"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature SkinBinding",
+       "Adri Rig"
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "Bottom.001",
+   "verts": 2272,
+   "polys": 2196,
+   "shapekeys": 0,
+   "materials": [
+    "Pants.001"
+   ],
+   "uv_layers": [
+    "Default UVs"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Bottom.001",
+     "groups": 95,
+     "group_names_sample": [
+      "DEF-f_index.03.L",
+      "DEF-f_middle.03.L",
+      "DEF-f_ring.03.L",
+      "DEF-f_pinky.03.L",
+      "DEF-f_index.03.R"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature",
+       "Adri Rig"
+      ],
+      [
+       "SURFACE_DEFORM",
+       "SurfaceDeform",
+       null
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "Bra",
+   "verts": 2422,
+   "polys": 2256,
+   "shapekeys": 0,
+   "materials": [
+    "top-1"
+   ],
+   "uv_layers": [
+    "Default UVs"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Bra",
+     "groups": 13,
+     "group_names_sample": [
+      "DEF-upper_arm.L.001",
+      "DEF-upper_arm.R.001",
+      "DEF-upper_arm.L",
+      "DEF-upper_arm.R",
+      "DEF-shoulder.L"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature SkinBinding",
+       null
+      ],
+      [
+       "SUBSURF",
+       "Subsurf",
+       null
+      ],
+      [
+       "ARMATURE",
+       "Armature",
+       null
+      ],
+      [
+       "ARMATURE",
+       "Armature.001",
+       "Adri Rig"
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "dForce Romantic Curly Hair.001",
+   "verts": 86237,
+   "polys": 84084,
+   "shapekeys": 0,
+   "materials": [
+    "Hair Bottom Roots-4.001",
+    "Hair Bottom-4.001",
+    "Hair Top Roots-4.001",
+    "Hair Top-4.001",
+    "Hair Top Thin Roots-4.001",
+    "Hair Top Thin-4.001"
+   ],
+   "uv_layers": [
+    "Default UVs"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Hair 2",
+     "groups": 57,
+     "group_names_sample": [
+      "head",
+      "Hair_3_0",
+      "Hair_3_1",
+      "Hair_3_2",
+      "Hair_3_3"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature Hair",
+       "Hair 2 Rig"
+      ]
+     ],
+     "parent": "Hair 2 Rig"
+    }
+   ]
+  },
+  {
+   "name": "Dress",
+   "verts": 7213,
+   "polys": 7081,
+   "shapekeys": 151,
+   "materials": [
+    "Straps-1.001"
+   ],
+   "uv_layers": [
+    "Default UVs"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Dress",
+     "groups": 18,
+     "group_names_sample": [
+      "DEF-upper_arm.L.001",
+      "DEF-upper_arm.R.001",
+      "DEF-upper_arm.L",
+      "DEF-upper_arm.R",
+      "DEF-spine.006"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature SkinBinding",
+       "Adri Rig"
+      ],
+      [
+       "SUBSURF",
+       "Subsurf",
+       null
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "Eyelashes",
+   "verts": 464,
+   "polys": 352,
+   "shapekeys": 67,
+   "materials": [
+    "EyeMoisture-4",
+    "Eyelashes-1"
+   ],
+   "uv_layers": [
+    "Basic Female"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Eyelashes",
+     "groups": 16,
+     "group_names_sample": [
+      "eyelidInner.L",
+      "eyelidUpperInner.L",
+      "eyelidUpper.L",
+      "eyelidUpperOuter.L",
+      "eyelidOuter.L"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature SkinBinding",
+       "Adri Rig"
+      ],
+      [
+       "SUBSURF",
+       "Subsurf",
+       null
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "GZM_Foot",
+   "verts": 16,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "GZM_Foot",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "GZM_Gaze",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "GZM_Gaze",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "GZM_Knuckle",
+   "verts": 18,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "GZM_Knuckle",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "GZM_MJaw",
+   "verts": 16,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "GZM_MJaw",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "GZM_MTongue",
+   "verts": 8,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "GZM_MTongue",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "GZM_Pectoral",
+   "verts": 16,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "GZM_Pectoral",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "Hair 1",
+   "verts": 63720,
+   "polys": 61596,
+   "shapekeys": 0,
+   "materials": [
+    "Hair Bottom-12.002",
+    "Hair Bottom Roots-12.002",
+    "Hair Mid-12.002",
+    "Hair Mid Roots-12.002",
+    "Hair Mid 2-12.002",
+    "Hair Mid 2 Roots-12.002",
+    "Hair Top Roots-12.002",
+    "Hair Top-12.002",
+    "Hair Top Thin-12.002"
+   ],
+   "uv_layers": [
+    "Default UVs"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Hair 1",
+     "groups": 89,
+     "group_names_sample": [
+      "head",
+      "Hair_5_0",
+      "Hair_5_1",
+      "Hair_5_2",
+      "Hair_5_3"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature Hair",
+       "Hair 1 Rig"
+      ],
+      [
+       "SUBSURF",
+       "Subsurf",
+       null
+      ]
+     ],
+     "parent": "Hair 1 Rig"
+    }
+   ]
+  },
+  {
+   "name": "Necklace",
+   "verts": 2728,
+   "polys": 2726,
+   "shapekeys": 61,
+   "materials": [
+    "RockyShoo Necklace Ring-1"
+   ],
+   "uv_layers": [
+    "Default UVs"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Necklace",
+     "groups": 3,
+     "group_names_sample": [
+      "Rigidity",
+      "DEF-spine.005",
+      "DEF-spine.004"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature SkinBinding",
+       "Adri Rig"
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "Pantie",
+   "verts": 6329,
+   "polys": 6108,
+   "shapekeys": 0,
+   "materials": [
+    "Bikini-1"
+   ],
+   "uv_layers": [
+    "Default UVs"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Pantie",
+     "groups": 7,
+     "group_names_sample": [
+      "DEF-thigh.L.001",
+      "DEF-thigh.R.001",
+      "DEF-thigh.L",
+      "DEF-thigh.R",
+      "DEF-spine.002"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature SkinBinding",
+       null
+      ],
+      [
+       "ARMATURE",
+       "Armature",
+       null
+      ],
+      [
+       "ARMATURE",
+       "Armature.001",
+       "Adri Rig"
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "PAstie",
+   "verts": 1264,
+   "polys": 1240,
+   "shapekeys": 557,
+   "materials": [
+    "Pastie"
+   ],
+   "uv_layers": [
+    "Base Female",
+    "Golden Palace"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Pastie",
+     "groups": 191,
+     "group_names_sample": [
+      "DEF-f_index.03.L",
+      "DEF-f_middle.03.L",
+      "DEF-f_ring.03.L",
+      "DEF-f_pinky.03.L",
+      "DEF-f_index.03.R"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature SkinBinding",
+       "Adri Rig"
+      ],
+      [
+       "SUBSURF",
+       "Subsurf",
+       null
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "Plane",
+   "verts": 4,
+   "polys": 1,
+   "shapekeys": 0,
+   "materials": [
+    "Material.001"
+   ],
+   "uv_layers": [
+    "UVMap"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Plane",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [
+      [
+       "SUBSURF",
+       "Subdivision",
+       null
+      ]
+     ],
+     "parent": "Plane "
+    }
+   ]
+  },
+  {
+   "name": "Top",
+   "verts": 10247,
+   "polys": 10176,
+   "shapekeys": 0,
+   "materials": [
+    "Top"
+   ],
+   "uv_layers": [
+    "Default UVs"
+   ],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "Top",
+     "groups": 193,
+     "group_names_sample": [
+      "DEF-spine",
+      "DEF-spine.001",
+      "DEF-spine.002",
+      "DEF-spine.003",
+      "DEF-spine.004"
+     ],
+     "modifiers": [
+      [
+       "ARMATURE",
+       "Armature",
+       "Adri Rig"
+      ],
+      [
+       "SURFACE_DEFORM",
+       "SurfaceDeform",
+       null
+      ]
+     ],
+     "parent": "Adri Rig"
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_chest",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_chest",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_index.01",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_index.01.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_index.01.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_index.01.001",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_index.01.L.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_index.01.R.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_index.01_ik",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_index.01_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_index.01_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_index.01_master",
+   "verts": 6,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_index.01_master.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_index.01_master.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_index.02",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_index.02.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_index.02.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_index.03",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_index.03.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_index.03.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_middle.01",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_middle.01.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_middle.01.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_middle.01.001",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_middle.01.L.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_middle.01.R.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_middle.01_ik",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_middle.01_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_middle.01_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_middle.01_master",
+   "verts": 6,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_middle.01_master.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_middle.01_master.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_middle.02",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_middle.02.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_middle.02.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_middle.03",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_middle.03.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_middle.03.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_pinky.01",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_pinky.01.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_pinky.01.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.001",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_pinky.01.L.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_pinky.01.R.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_ik",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_pinky.01_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_pinky.01_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_master",
+   "verts": 6,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_pinky.01_master.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_pinky.01_master.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_pinky.02",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_pinky.02.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_pinky.02.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_pinky.03",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_pinky.03.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_pinky.03.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_ring.01",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_ring.01.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_ring.01.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_ring.01.001",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_ring.01.L.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_ring.01.R.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_ring.01_ik",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_ring.01_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_ring.01_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_ring.01_master",
+   "verts": 6,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_ring.01_master.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_ring.01_master.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_ring.02",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_ring.02.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_ring.02.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_f_ring.03",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_f_ring.03.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_f_ring.03.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_foot_fk",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_foot_fk.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_foot_fk.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_foot_heel_ik",
+   "verts": 52,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_foot_heel_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_foot_heel_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_foot_ik",
+   "verts": 8,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_foot_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [
+      [
+       "SUBSURF",
+       "subsurf",
+       null
+      ]
+     ],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_foot_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [
+      [
+       "SUBSURF",
+       "subsurf",
+       null
+      ]
+     ],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_foot_spin_ik",
+   "verts": 52,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_foot_spin_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_foot_spin_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_foot_tweak",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_foot_tweak.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_foot_tweak.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_forearm_fk",
+   "verts": 34,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_forearm_fk.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_forearm_fk.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_forearm_tweak",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_forearm_tweak.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_forearm_tweak.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.001",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_forearm_tweak.L.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_forearm_tweak.R.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_hand_fk",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_hand_fk.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_hand_fk.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_hand_ik",
+   "verts": 8,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_hand_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [
+      [
+       "SUBSURF",
+       "subsurf",
+       null
+      ]
+     ],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_hand_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [
+      [
+       "SUBSURF",
+       "subsurf",
+       null
+      ]
+     ],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_hand_tweak",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_hand_tweak.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_hand_tweak.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_head",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_head",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_hips",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_hips",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_neck",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_neck",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_palm",
+   "verts": 16,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_palm.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [
+      [
+       "SUBSURF",
+       "subsurf",
+       null
+      ]
+     ],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_palm.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [
+      [
+       "SUBSURF",
+       "subsurf",
+       null
+      ]
+     ],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_root",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_root",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_shin_fk",
+   "verts": 34,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_shin_fk.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_shin_fk.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_shin_tweak",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_shin_tweak.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_shin_tweak.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_shin_tweak.001",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_shin_tweak.L.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_shin_tweak.R.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_shoulder",
+   "verts": 34,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_shoulder.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_shoulder.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_spine_fk",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_spine_fk",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_spine_fk.001",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_spine_fk.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_spine_fk.002",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_spine_fk.002",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_spine_fk.003",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_spine_fk.003",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_spine_fk.004",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_spine_fk.004",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thigh_fk",
+   "verts": 34,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thigh_fk.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thigh_fk.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thigh_ik",
+   "verts": 14,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thigh_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thigh_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thigh_ik_target",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thigh_ik_target.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thigh_ik_target.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thigh_parent",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thigh_parent.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thigh_parent.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thigh_tweak",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thigh_tweak.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thigh_tweak.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.001",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thigh_tweak.L.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thigh_tweak.R.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thumb.01",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thumb.01.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thumb.01.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thumb.01.001",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thumb.01.L.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thumb.01.R.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thumb.01_ik",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thumb.01_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thumb.01_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thumb.01_master",
+   "verts": 6,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thumb.01_master.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thumb.01_master.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thumb.02",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thumb.02.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thumb.02.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_thumb.03",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_thumb.03.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_thumb.03.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_toe_fk",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_toe_fk.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_toe_fk.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_toe_ik",
+   "verts": 32,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_toe_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_toe_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_torso",
+   "verts": 8,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_torso",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_tweak_spine",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_tweak_spine",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_tweak_spine.001",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_tweak_spine.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_tweak_spine.002",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_tweak_spine.002",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_tweak_spine.003",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_tweak_spine.003",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_tweak_spine.004",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_tweak_spine.004",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_tweak_spine.005",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_tweak_spine.005",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_tweak_spine.006",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_tweak_spine.006",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_upper_arm_fk",
+   "verts": 34,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_upper_arm_fk.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_upper_arm_fk.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik",
+   "verts": 14,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_upper_arm_ik.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_upper_arm_ik.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik_target",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_upper_arm_ik_target.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_upper_arm_ik_target.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_upper_arm_parent",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_upper_arm_parent.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_upper_arm_parent.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_upper_arm_tweak.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_upper_arm_tweak.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.001",
+   "verts": 48,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_upper_arm_tweak.L.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_upper_arm_tweak.R.001",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_VIS_thigh_ik_pole",
+   "verts": 2,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_VIS_thigh_ik_pole.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_VIS_thigh_ik_pole.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  },
+  {
+   "name": "WGT-rig_VIS_upper_arm_ik_pole",
+   "verts": 2,
+   "polys": 0,
+   "shapekeys": 0,
+   "materials": [],
+   "uv_layers": [],
+   "vertex_groups": null,
+   "objects": [
+    {
+     "obj": "WGT-rig_VIS_upper_arm_ik_pole.L",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    },
+    {
+     "obj": "WGT-rig_VIS_upper_arm_ik_pole.R",
+     "groups": 0,
+     "group_names_sample": [],
+     "modifiers": [],
+     "parent": null
+    }
+   ]
+  }
+ ],
+ "armatures": [
+  {
+   "obj": "Adri Rig",
+   "bones": 727,
+   "pose_bones": 727,
+   "copy_transforms": 261,
+   "constraints_total": 716,
+   "constraint_types": {
+    "COPY_TRANSFORMS": 261,
+    "STRETCH_TO": 64,
+    "LIMIT_LOCATION": 74,
+    "LIMIT_ROTATION": 150,
+    "COPY_LOCATION": 35,
+    "COPY_ROTATION": 31,
+    "DAMPED_TRACK": 19,
+    "ARMATURE": 19,
+    "COPY_SCALE": 41,
+    "IK": 18,
+    "LIMIT_DISTANCE": 4
+   },
+   "hidden": false
+  },
+  {
+   "obj": "Hair 1 Rig",
+   "bones": 89,
+   "pose_bones": 89,
+   "copy_transforms": 0,
+   "constraints_total": 0,
+   "constraint_types": {},
+   "hidden": false
+  },
+  {
+   "obj": "Hair 2 Rig",
+   "bones": 57,
+   "pose_bones": 57,
+   "copy_transforms": 0,
+   "constraints_total": 0,
+   "constraint_types": {},
+   "hidden": false
+  }
+ ],
+ "materials_principled": 42,
+ "materials_total": 44,
+ "images": 106,
+ "images_packed": 104,
+ "actions": [],
+ "addons_diffeo": null,
+ "addons_diffeo_error": "module 'io_anim_bvh' has no attribute 'module'",
+ "rigify_enabled": false
+}

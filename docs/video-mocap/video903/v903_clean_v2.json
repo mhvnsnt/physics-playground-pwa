@@ -1,0 +1,199 @@
+{
+ "segments": [
+  [
+   0,
+   1334
+  ]
+ ],
+ "pose": {
+  "frames": 1335,
+  "jump_rejected": 3095,
+  "bone_rejected": 3366,
+  "out_of_frame_rejected": 18146,
+  "mask_rejected": 800,
+  "mask_checked": true,
+  "joints_ok": 17629,
+  "joints_total": 44055,
+  "jump_after": [
+   [
+    "nose",
+    3.6,
+    20.2
+   ],
+   [
+    "l_eye_in",
+    3.6,
+    19.6
+   ],
+   [
+    "l_eye",
+    3.7,
+    21.2
+   ],
+   [
+    "l_eye_out",
+    3.8,
+    21.8
+   ],
+   [
+    "r_eye_in",
+    3.3,
+    17.0
+   ],
+   [
+    "r_eye",
+    3.3,
+    16.0
+   ],
+   [
+    "r_eye_out",
+    3.5,
+    15.0
+   ],
+   [
+    "l_ear",
+    3.5,
+    22.5
+   ],
+   [
+    "r_ear",
+    3.2,
+    14.5
+   ],
+   [
+    "l_mouth",
+    3.7,
+    22.1
+   ],
+   [
+    "r_mouth",
+    3.4,
+    18.5
+   ],
+   [
+    "l_shoulder",
+    3.4,
+    14.6
+   ],
+   [
+    "r_shoulder",
+    2.7,
+    10.9
+   ],
+   [
+    "l_elbow",
+    7.2,
+    23.5
+   ],
+   [
+    "r_wrist",
+    16.9,
+    19.1
+   ],
+   [
+    "l_pinky",
+    3.9,
+    15.4
+   ],
+   [
+    "r_pinky",
+    4.4,
+    14.6
+   ],
+   [
+    "l_index",
+    4.2,
+    10.9
+   ],
+   [
+    "r_index",
+    3.5,
+    10.4
+   ],
+   [
+    "l_thumb",
+    4.0,
+    18.3
+   ],
+   [
+    "r_thumb",
+    3.7,
+    12.9
+   ],
+   [
+    "l_heel",
+    3.0,
+    10.8
+   ],
+   [
+    "r_heel",
+    1.4,
+    4.8
+   ],
+   [
+    "l_foot",
+    1.6,
+    6.1
+   ],
+   [
+    "r_foot",
+    0.9,
+    3.9
+   ]
+  ],
+  "bone_rejected_smoothed": 0,
+  "min_run_dropped": 1219,
+  "min_run_frames": 10,
+  "jump_before_med": 59.3,
+  "jump_before_p95": 4216.9
+ },
+ "face": {
+  "face_nose_teleports": 30
+ },
+ "hands": {
+  "hands_dropped_wrist_gate": 98
+ },
+ "view_correction": {
+  "0-1334": {
+   "rule": "min-run 10, no segment forcing",
+   "reassigned": 1,
+   "detected": 1305,
+   "counts": {
+    "side": 296,
+    "front": 1009
+   },
+   "runs": [
+    [
+     "side",
+     0,
+     233
+    ],
+    [
+     "front",
+     235,
+     441
+    ],
+    [
+     "side",
+     443,
+     465
+    ],
+    [
+     "front",
+     467,
+     766
+    ],
+    [
+     "side",
+     768,
+     806
+    ],
+    [
+     "front",
+     808,
+     1334
+    ]
+   ]
+  }
+ }
+}

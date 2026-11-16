@@ -1,0 +1,132 @@
+{
+ "alignment": {
+  "anchor_swap": false,
+  "anchor_names": [
+   "eye_L",
+   "eye_R",
+   "nose",
+   "chin",
+   "mouth"
+  ],
+  "anchor_residual_procrustes_mm": [
+   3.36,
+   0.704,
+   3.996,
+   5.123,
+   3.467
+  ],
+  "anchor_residual_final_mm": [
+   5.014,
+   4.229,
+   2.317,
+   7.654,
+   1.777
+  ],
+  "surface_distance_mm": {
+   "mean": 11.514,
+   "p95": 49.845,
+   "note": "raw mean includes her eye-socket interior and prim-boundary points with no GNM shell counterpart; the trimmed ICP surface RMS (kept pairs) is printed in the run log"
+  },
+  "vertex_transfer_distance_mm": {
+   "mean": 4.935,
+   "p95": 16.844,
+   "max": 60.675
+  }
+ },
+ "region_source_means_rgb": {
+  "forehead": [
+   129.4,
+   90.98,
+   74.96
+  ],
+  "cheek_L": [
+   109.94,
+   75.0,
+   60.8
+  ],
+  "cheek_R": [
+   109.2,
+   73.83,
+   59.57
+  ],
+  "chin": [
+   111.96,
+   76.41,
+   62.51
+  ],
+  "lips": [
+   103.34,
+   66.1,
+   55.08
+  ],
+  "nose": [
+   108.73,
+   73.11,
+   61.02
+  ]
+ },
+ "region_bake_means_rgb": {
+  "forehead": [
+   136.66,
+   95.89,
+   78.96
+  ],
+  "cheek_L": [
+   115.98,
+   78.93,
+   63.89
+  ],
+  "cheek_R": [
+   115.21,
+   77.75,
+   62.62
+  ],
+  "chin": [
+   118.11,
+   80.45,
+   65.67
+  ],
+  "lips": [
+   102.99,
+   65.73,
+   54.71
+  ],
+  "nose": [
+   114.69,
+   76.91,
+   64.08
+  ]
+ },
+ "region_delta_bake_minus_source_rgb": {
+  "forehead": [
+   7.26,
+   4.9,
+   4.0
+  ],
+  "cheek_L": [
+   6.04,
+   3.93,
+   3.09
+  ],
+  "cheek_R": [
+   6.01,
+   3.92,
+   3.06
+  ],
+  "chin": [
+   6.15,
+   4.04,
+   3.16
+  ],
+  "lips": [
+   -0.36,
+   -0.37,
+   -0.37
+  ],
+  "nose": [
+   5.96,
+   3.8,
+   3.06
+  ]
+ }
+}

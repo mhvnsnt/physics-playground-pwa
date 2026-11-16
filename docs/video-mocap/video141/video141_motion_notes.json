@@ -1,0 +1,136 @@
+{
+ "video": 141,
+ "share_url": "https://www.facebook.com/share/r/1RwYJe9L4v/",
+ "canonical_url": "https://www.facebook.com/reel/1432313972142052",
+ "owner": "Krisavia Curry",
+ "caption": "\ud83c\udf6b\ud83c\udf82",
+ "file": "v141.mp4",
+ "bytes": 26741782,
+ "sha256": "bf5806dc2f28b13207cc0d3d4d022236d63ac7f09715a91d38d3147eef04318f",
+ "codec": "AV1",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration_s": 78.433,
+ "frames": 2353,
+ "pose_frames": 1783,
+ "face_frames": 1186,
+ "blendshape_frames": 1186,
+ "eyes_lips_frames": 1186,
+ "hand_frames": 1598,
+ "body_params_frames": 1783,
+ "filter": "upright: hip y >= 0.1 below shoulder y, visibility >= 0.5; 1388/2353 pass (full-body segments only)",
+ "notes": "Mixed baking video: hands close-ups + full-body kitchen segments. Hands lead (1598/2353). Shoulder median 0.4083, hip median 0.2474 normalised (wide ranges from mixed shots; extremes are mis-assigned close-up frames, not measurements). Thigh-gap rows 199 only. Buttock separation NOT VISIBLE. No poke/contact; not a belly-poke reference.",
+ "status": "tracked",
+ "body_regions": {
+  "video": "141",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 2353,
+  "segments": {
+   "0": {
+    "n_frames": 2353,
+    "breast_L_cy": {
+     "n_visible": 1497,
+     "amp_norm": 0.0045,
+     "freq_hz": 1.705685618729097,
+     "bursts": [],
+     "peak_disp_frame": 445,
+     "peak_disp_norm": 0.0229,
+     "coverage": 0.636,
+     "mean_norm": 0.516
+    },
+    "breast_R_cy": {
+     "n_visible": 1505,
+     "amp_norm": 0.0048,
+     "freq_hz": 1.705685618729097,
+     "bursts": [],
+     "peak_disp_frame": 445,
+     "peak_disp_norm": 0.0255,
+     "coverage": 0.64,
+     "mean_norm": 0.5192
+    },
+    "breast_L_cx": {
+     "n_visible": 1497,
+     "amp_norm": 0.0075,
+     "freq_hz": 0.9030100334448161,
+     "bursts": [],
+     "peak_disp_frame": 329,
+     "peak_disp_norm": 0.0481,
+     "coverage": 0.636,
+     "mean_norm": 0.3837
+    },
+    "breast_R_cx": {
+     "n_visible": 1505,
+     "amp_norm": 0.0021,
+     "freq_hz": 2.0066889632107023,
+     "bursts": [],
+     "peak_disp_frame": 352,
+     "peak_disp_norm": 0.0119,
+     "coverage": 0.64,
+     "mean_norm": 0.7291
+    },
+    "hip_L_cy": {
+     "n_visible": 1449,
+     "amp_norm": 0.008,
+     "freq_hz": 1.705685618729097,
+     "bursts": [],
+     "peak_disp_frame": 445,
+     "peak_disp_norm": 0.0432,
+     "coverage": 0.616,
+     "mean_norm": 0.6664
+    },
+    "hip_R_cy": {
+     "n_visible": 1462,
+     "amp_norm": 0.0081,
+     "freq_hz": 1.705685618729097,
+     "bursts": [],
+     "peak_disp_frame": 445,
+     "peak_disp_norm": 0.0458,
+     "coverage": 0.621,
+     "mean_norm": 0.6662
+    },
+    "mons_cy": {
+     "n_visible": 1315,
+     "amp_norm": 0.0074,
+     "freq_hz": 1.1739130434782608,
+     "bursts": [],
+     "peak_disp_frame": 2162,
+     "peak_disp_norm": 0.0687,
+     "coverage": 0.559,
+     "mean_norm": 0.6959
+    },
+    "hip_cy": {
+     "n_visible": 1783,
+     "amp_norm": 0.0081,
+     "freq_hz": 1.705685618729097,
+     "bursts": [],
+     "peak_disp_frame": 445,
+     "peak_disp_norm": 0.0458,
+     "coverage": 0.758,
+     "mean_norm": 0.6795
+    },
+    "chest_cy": {
+     "n_visible": 1512,
+     "amp_norm": 0.0046,
+     "freq_hz": 1.705685618729097,
+     "bursts": [],
+     "peak_disp_frame": 445,
+     "peak_disp_norm": 0.0242,
+     "coverage": 0.643,
+     "mean_norm": 0.5186
+    },
+    "hip_cx": {
+     "n_visible": 1783,
+     "amp_norm": 0.0051,
+     "freq_hz": 2.709030100334448,
+     "bursts": [],
+     "peak_disp_frame": 377,
+     "peak_disp_norm": 0.0321,
+     "coverage": 0.758,
+     "mean_norm": 0.5626
+    }
+   }
+  }
+ }
+}

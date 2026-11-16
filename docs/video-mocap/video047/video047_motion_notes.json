@@ -1,0 +1,69 @@
+{
+ "video": 47,
+ "share_url": "https://www.facebook.com/murdamurda.williams.2025/videos/1625948772130944/?mibextid=9drbnH&s=yWDuG2&fs=e",
+ "canonical_url": "https://www.facebook.com/murdamurda.williams.2025/videos/1625948772130944",
+ "owner": "unknown (no caption returned \u2014 not invented)",
+ "caption": "",
+ "bytes": 10594869,
+ "sha256": "01136331d9536053238e70d414c49c13f7c48c1efaa52e90592c21ca8a7f815a",
+ "codec": "VP9",
+ "resolution": "720x1280",
+ "fps": 29.97,
+ "duration_s": 31.33,
+ "frames": 939,
+ "tracks": {
+  "pose": 348,
+  "face_mesh": 1,
+  "blendshapes": 1,
+  "eyes_lips": 1,
+  "hands_frames": 450,
+  "body_params_rows": 939
+ },
+ "body_params_pose_norm_median": {
+  "shoulder_width_pose_norm_median_upright": 0.1366,
+  "hip_width_pose_norm_median_upright": 0.07,
+  "hip_cx_median_horiz": 0.5457,
+  "hip_cy_median_horiz": 0.4522,
+  "hip_cx_range_horiz": [
+   0.2072,
+   0.7554
+  ],
+  "hip_cy_range_horiz": [
+   0.1947,
+   0.632
+  ]
+ },
+ "silhouette_row_width_px_median": {
+  "shoulder_px": 268.0,
+  "hip_px": 669.5,
+  "waist_px": 552.5,
+  "chest_px": 475.0,
+  "thigh_px": 707.0,
+  "calf_px": 719.0
+ },
+ "jiggle_proxies_detrend_sd": {
+  "hip_width_sd": 0.035,
+  "shoulder_width_sd": 0.0601,
+  "hip_cy_sd": 0.049
+ },
+ "buttocks": "Visible from behind in the all-fours dance pose (clothed); no 3D depth claimed.",
+ "blender_lessons": [
+  "All-fours dance pose: the upright pose model struggles with this posture (348/939), so the track is partial \u2014 use it as an all-fours hip-rhythm reference, not a full-body trajectory.",
+  "Hand layer is comparatively strong (450/939, hands on the floor) and pairs with the hip rhythm for a hands-and-knees dance reference.",
+  "Face is absent (1/939, head down throughout); that layer must come from elsewhere.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing."
+ ],
+ "recovery": "yt-dlp cannot_parse_data, recovered via FDown browser download 2026-11-04, public link box only",
+ "notes": "Thigh gap NOT MEASURABLE as a standing figure (only 75/939 rows have a thigh row; the crouched all-fours stance foreshortens the legs \u2014 no gap figure reported). Knee visibility: left knee >=0.5 on 256/939 frames, right knee 82/939. Hands: 450/939 frames. Segmentation frames 939/939. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape.",
+ "body_regions": {
+  "video": "047",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 29.969679238257353,
+  "frames": 939,
+  "segments": {
+   "0": {
+    "n_frames": 939
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+START fix_v2d
+MEM startup 278824 kB
+OPEN /home/hatch/workspace/adri-deform-work/adri_deform_work3.blend
+00:01.121  blend            | Read blend: "/home/hatch/workspace/adri-deform-work/adri_deform_work3.blend"
+00:11.082  anim.driver      | WARNING Invalid driver on Armature 'rig' - ["__Blow Up_Anus(fin)"][0]
+00:11.082  anim.driver      | WARNING Invalid driver on Armature 'rig' - ["__Blow Up_Majora(fin)"][0]
+MEM after_open 1378984 kB
+OPENED
+COMPONENTS 37 sizes [2637, 206, 206, 142, 142, 52] ...
+KEEP 3333 DELETE 1258
+00:14.683  object.modifier  | WARNING Object: "Adri Mesh", Modifier: "SurfaceDeform_throat", Target vertices changed from 4591 to 3333
+00:14.705  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+00:14.986  object.modifier  | WARNING Object: "Adri Mesh", Modifier: "SurfaceDeform_throat", Target vertices changed from 4591 to 3333
+DELETED throat_sim verts now 3333
+MEM after_delete 1387124 kB
+SD_BEFORE remove is_bound True name SurfaceDeform_throat vg throat target Adri Mesh.throat_sim
+SD_REMOVED SurfaceDeform_throat
+SD_READDED name SurfaceDeform_throat vg throat target Adri Mesh.throat_sim is_bound False
+VIEW_LAYER_UPDATED
+BIND_OP_RETURN {'FINISHED'} is_bound True
+REBIND_OK
+MEM before_save 1417192 kB
+SAVING /home/hatch/workspace/adri-deform-work/adri_deform_work4.blend
+Info: Saved as "adri_deform_work4.blend"
+MEM after_save 1429560 kB
+FIX_V2D_DONE /home/hatch/workspace/adri-deform-work/adri_deform_work4.blend
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+scripts disabled for "/home/hatch/workspace/adri-deform-work/adri_deform_work3.blend", skipping 'rig_ui.py'
+scripts disabled for "/home/hatch/workspace/adri-deform-work/adri_deform_work3.blend", skipping 'rig_ui.py.001'
+
+Blender quit

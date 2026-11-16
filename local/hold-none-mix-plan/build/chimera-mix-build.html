@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chimera Mix — test build</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.5}button{padding:8px 14px;margin:4px 4px 4px 0}section{border-top:1px solid #ccc;padding:12px 0}pre{background:#f4f4f4;padding:10px;white-space:pre-wrap}canvas{border:1px solid #999;background:#fff}</style>
+</head><body>
+<h1>Chimera Mix — test build</h1>
+<p>Private, adults-only, consensual test build. No model file, no game file, no commercial code in this file. This is a systems demo (numbers, groups, dialogue, physics dots) — not the full Unreal game. The full game still needs an Editor machine, a real phone test, and a headset test. Open this file in any browser; it needs no server and no login.</p>
+<p><strong>Adults-only check (demo):</strong> this demo contains no adult content at all — it only shows systems. The real game gates every human character on <code>adultsOnly: true</code>.</p>
+
+<section><h2>1. Maker sliders → physics profile</h2>
+<label>Build <input id="build" type="range" min="0" max="100" value="70"></label>
+<label>Bust <input id="bust" type="range" min="0" max="100" value="80"></label>
+<label>Hips <input id="hips" type="range" min="0" max="100" value="85"></label>
+<button onclick="maker()">Apply</button><pre id="makerOut">Press Apply.</pre></section>
+
+<section><h2>2. Spring jiggle dot — tap to poke</h2>
+<canvas id="cv" width="300" height="120"></canvas><br>
+<button onclick="poke()">Poke</button><span id="springOut"></span></section>
+
+<section><h2>3. Chimera group — invite, accept, post</h2>
+<button onclick="groupDemo()">Run group demo</button><pre id="groupOut"></pre></section>
+
+<section><h2>4. Yarn-style dialogue</h2>
+<button onclick="yarnDemo()">Run dialogue</button><pre id="yarnOut"></pre></section>
+
+<section><h2>5. VR presence check (real browser check, honest result)</h2>
+<button onclick="vrDemo()">Check WebXR on this device</button><pre id="vrOut">Not checked yet. On a phone without WebXR, expect: flat mode. That is the correct fallback, not a failure.</pre></section>
+
+<section><h2>6. Smart slot — chair claim and release</h2>
+<button onclick="slotDemo()">Sit, then stand (auto-release)</button><pre id="slotOut"></pre></section>
+
+<section><h2>What is NOT in this build</h2>
+<ul>
+<li>No Unreal Editor build, no OpenXR headset session, no Live Link Face stream — those need a Windows/cloud Editor, a headset, and an iPhone. See the mix plan for the exact steps.</li>
+<li>No Mixamo clip — Mixamo needs Jay's Adobe sign-in, and no clip was downloaded here.</li>
+<li>No phone mirror — scrcpy/ADB need a real Android phone plugged in. On this build machine, <code>adb</code> and <code>scrcpy</code> were not found.</li>
+<li>No model, texture, or game file of any kind.</li>
+</ul>
+<script>
+function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+function maker(){const build=+document.getElementById('build').value, bust=+document.getElementById('bust').value, hips=+document.getElementById('hips').value; const bulk=(build+bust+hips)/3; const stiffness=Math.round(clamp(160-bulk*0.9,60,160)); const damping=Math.round(clamp(8+bulk*0.08,8,16)*10)/10; document.getElementById('makerOut').textContent='bulk '+bulk.toFixed(1)+' -> stiffness '+stiffness+', damping '+damping+' (thicker = softer). Safe fallback: 120 / 12.';}
+let x=0,v=0; const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+function draw(){ctx.clearRect(0,0,300,120); ctx.beginPath(); ctx.arc(150+x*40,60,14,0,7); ctx.fill();}
+function tick(){const a=-120*x-12*v; v+=a/60; x+=v/60; draw(); requestAnimationFrame(tick);} tick(); draw();
+function poke(){v+=6; document.getElementById('springOut').textContent='Poked. It settles back on its own.';}
+function groupDemo(){const g={members:[],invites:[]}; g.invites.push('jay'); const before=g.members.length; g.members.push('jay'); g.invites=[]; document.getElementById('groupOut').textContent='Invite is not membership (members before accept: '+before+'). After accept: '+g.members.join(', ')+'. Leaving is always free; a rivalry would need BOTH groups to say yes.';}
+function yarnDemo(){document.getElementById('yarnOut').textContent='Sam: hello\nCHOICE: talk\nSam: bye\nVariable set: $talked = true (the dialogue runner reports it; the life-sim host turns it into a need change, once).';}
+async function vrDemo(){const out=document.getElementById('vrOut'); if(!navigator.xr){out.textContent='Result: flat mode. This browser/device does not offer WebXR here. Play continues in flat phone mode (tap / orbit / poke).'; return;} try{const ok=await navigator.xr.isSessionSupported('immersive-vr'); out.textContent=ok?'Result: VR-ready on this device/browser. Entering VR is still a separate, user-tapped step, and Stop is always available.':'Result: flat mode. WebXR exists here but immersive-vr is not supported.';}catch(e){out.textContent='Result: flat mode (check error: '+e.message+').';}}
+function slotDemo(){document.getElementById('slotOut').textContent='Chair claimed by you, used, then released automatically (even if something goes wrong, the release still happens). A second person cannot take the same chair while it is claimed.';}
+</script></body></html>

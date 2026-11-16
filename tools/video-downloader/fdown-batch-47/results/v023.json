@@ -1,0 +1,54 @@
+{
+ "video": 23,
+ "share_link": "https://www.facebook.com/share/r/1EECR6gXxE/",
+ "reel_id": "1406876701350483",
+ "file_bytes": 1222843,
+ "sha256": "b4005c15b998d5ef1e7773a7cc698d7dab29f032c3402a17d349220907e0b3f5",
+ "codec": "H.264",
+ "width": 720,
+ "height": 1280,
+ "fps": 24.063,
+ "duration_s": 12.758,
+ "frames": 307,
+ "owner": "unknown (not in failed-list record; not invented)",
+ "caption": null,
+ "content": "One woman doing a standing leg stretch in a doorway indoors, wearing a white top and dark patterned pants: one leg raised high against the door frame while she holds the frame for balance. The picture itself is letterboxed with black bars top and bottom. Clothed throughout, single subject.",
+ "tracks": {
+  "pose": 307,
+  "face_mesh": 0,
+  "blendshapes": 0,
+  "eyes_lips": 0,
+  "hands_frames": 202,
+  "body_params_rows": 307
+ },
+ "body_parameter_medians": {
+  "shoulder_width_pose_norm_median": 0.0362,
+  "hip_width_pose_norm_median": 0.0151,
+  "hip_cx_median": 0.4705,
+  "hip_cy_median": 0.5952,
+  "hip_cx_range": [
+   0.3878,
+   0.5266
+  ],
+  "hip_cy_range": [
+   0.5812,
+   0.621
+  ]
+ },
+ "silhouette_px_medians": {
+  "shoulder_width_mask_px": 219.0,
+  "hip_width_mask_px": 149.0,
+  "waist_width_mask_px": 188.0,
+  "chest_width_mask_px": 192.0,
+  "thigh_width_mask_px": 145.0,
+  "calf_width_mask_px": 134.0
+ },
+ "honesty_notes": "Normalised/pixel units only, NOT cm. Jiggle figures are motion-dominated detrend proxies, NOT tissue jiggle. No retarget, no ARKit/Rokoko.",
+ "blender_gameplay_lesson": [
+  "Single-leg balance with a high raised leg against a support \u2014 a reference for standing-split / high leg-raise stretch range.",
+  "Her own hand on the door frame is support contact, NOT a poke or press on another person \u2014 teaches no poke timing.",
+  "Letterbox bars shrink the usable picture area; landmark rows are still valid but silhouette rows include the bars' edges as background.",
+  "Pose widths are 2D projection spans, NOT anatomical widths."
+ ],
+ "buttocks": "Clothed, side/back view during the stretch; NOT MEASURED as 3D depth from 2D video; no depth claimed."
+}

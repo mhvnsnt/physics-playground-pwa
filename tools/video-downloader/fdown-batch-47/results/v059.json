@@ -1,0 +1,57 @@
+{
+  "video": 59,
+  "share_url": "https://www.facebook.com/share/r/19e7Jx8LVQ/",
+  "reel_id": "1072109028837727",
+  "bytes": 2377822,
+  "sha256": "13bb4caec9c67f48b9dc7517f35b29a2bfbe9b95af4d1ae0dbefb71c9c8955eb",
+  "codec": "H.264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "duration_s": 15.13941,
+  "frames": 450,
+  "owner": null,
+  "caption": null,
+  "content": "One woman with long braids, in a light blue cropped zip top, pink shorts and red shoes, dancing in a living room \u2014 stepping, bending forward, swinging her hair and gesturing with her arms. Clothed throughout; no other person.",
+  "tracks": {
+    "pose": 450,
+    "face_mesh": 0,
+    "blendshapes": 0,
+    "eyes_lips": 0,
+    "hands_frames": 378,
+    "body_params_rows": 450
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width_pose_norm_median": 0.2138,
+    "hip_width_pose_norm_median": 0.1375,
+    "hip_cx_median": 0.5779,
+    "hip_cy_median": 0.5918,
+    "hip_cx_range": [
+      0.4971,
+      0.6279
+    ],
+    "hip_cy_range": [
+      0.5746,
+      0.6377
+    ]
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder_px": 243.0,
+    "hip_px": 255.0,
+    "waist_px": 252.0,
+    "chest_px": 265.0,
+    "thigh_px": 241.0,
+    "calf_px": 243.0
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0018,
+    "shoulder_width_sd": 0.0025,
+    "hip_cy_sd": 0.0026
+  },
+  "honesty_notes": "Upright filter: 450/450 pose-detected frames have shoulders above hips in image coords; medians below are over all pose-detected frames, not upright-only, so they include back-view/turning frames \u2014 projection, NOT anatomical widths. Thigh gap: no numeric figure (2D projection only). No cm, no retarget, no ARKit/Rokoko.",
+  "blender_lessons": [
+    "Casual living-room dance with hair/head swing on forward bends \u2014 a reference for hair-swing timing with head movement, NOT a walk or a poke reference.",
+    "Full body in frame, front view for most of the clip \u2014 a usable full-body dance reference at this batch's scale.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters."
+  ]
+}

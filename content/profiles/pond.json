@@ -1,0 +1,73 @@
+{
+  "name": "Pond",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/hold-none-work/src/Pond.glb",
+  "measurement_source_note": "",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "Mesh_0",
+    "Mesh_1",
+    "Mesh_2",
+    "Mesh_3",
+    "Mesh_4",
+    "Mesh_5",
+    "Mesh_6",
+    "Mesh_7",
+    "Mesh_8"
+  ],
+  "measurements": {
+    "height": {
+      "feet_inches": "5 ft 10.9 in",
+      "inches": 70.9,
+      "cm": 180.0,
+      "method": "Body mesh bounding height in the file, feet to top of head, in a standing rest pose."
+    },
+    "bust_circumference_inches": 34.8,
+    "hip_circumference_inches": 63.1,
+    "hip_to_ankle_inches": 32.7
+  },
+  "ratios": {},
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
+  },
+  "weight_estimate": {
+    "kg_central": 118.3,
+    "kg_range": [
+      114.1,
+      126.1
+    ],
+    "lb_central": 261,
+    "lb_range": [
+      252,
+      278
+    ],
+    "volume_m3": 0.1201
+  },
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "waist circumference",
+      "reason": "Waist slice did not give a clean torso-only loop, or the waist value was larger than bust/hip by more than expected, which points to a wrong landmark. Not guessed."
+    },
+    {
+      "measurement": "neck circumference",
+      "reason": "Neck slice did not give a clean loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "thigh circumference",
+      "reason": "Mid-thigh slice did not give a clean per-leg loop in this mesh (leg groups are merged with the pelvis in this file). Not guessed."
+    },
+    {
+      "measurement": "shoulder width",
+      "reason": "Shoulder bone heads in this file sit near the spine, so bone distance is not shoulder width, and the shoulder slice merges with the arms. Not guessed."
+    }
+  ],
+  "raw": {
+    "height_m": 1.8000001456894097,
+    "bust_m": 0.8827112512879473,
+    "waist_m": 0.9658776248160915,
+    "hip_m": 1.6017497469805595,
+    "volume_slice_m3": 0.12008505051599042
+  }
+}

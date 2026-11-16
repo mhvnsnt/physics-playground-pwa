@@ -1,0 +1,65 @@
+{
+  "video": 128,
+  "share_link": "https://www.facebook.com/share/r/1CuGqvmZoZ/",
+  "reel_id": "4601740230147509",
+  "file_bytes": 2275974,
+  "sha256": "c6fae8c783f9fec014f03fa6adc377fcac87c449aeccaa430171ae051b712356",
+  "codec": "H.264",
+  "width": 720,
+  "height": 1280,
+  "fps": 29.97,
+  "duration_s": 11.712,
+  "frames": 351,
+  "owner": null,
+  "caption": null,
+  "content": "One woman in a light t-shirt and light shorts dancing in a dim bedroom with shifting coloured LED lighting, turning between back view (hip dancing) and front view (facing the camera, smiling and gesturing). Low light with some motion blur. Clothed throughout, no other person.",
+  "tracks": {
+    "pose": 256,
+    "face_mesh": 135,
+    "blendshapes": 135,
+    "eyes_lips": 135,
+    "hands_frames": 33,
+    "body_params_rows": 351
+  },
+  "body_params_median": {
+    "shoulder_width": 0.6321,
+    "hip_width": 0.333,
+    "hip_cx": 0.5354,
+    "hip_cy": 0.7835,
+    "hip_cx_range": [
+      0.2116,
+      0.8887
+    ],
+    "hip_cy_range": [
+      0.4223,
+      1.0113
+    ]
+  },
+  "body_params_median_upright": {
+    "shoulder_width": 0.6334,
+    "hip_width": 0.3333,
+    "hip_cx": 0.5361,
+    "hip_cy": 0.7838
+  },
+  "silhouette_px_median": {
+    "shoulder": 569.0,
+    "hip": 548.0,
+    "waist": 598.0,
+    "chest": 612.0,
+    "thigh": 517.0,
+    "calf": null
+  },
+  "jiggle_proxies": {
+    "hip_width_sd": 0.0254,
+    "shoulder_width_sd": 0.0371,
+    "hip_cy_sd": 0.0248
+  },
+  "honesty_notes": "Thigh gap NOT MEASURABLE (dance framing varies front/rear; 52 mask thigh-gap rows, 0 nonzero, so no gap figure is reported). Visible in rear segments, clothed; no anatomical separation measured from 2D video; no 3D depth claimed.",
+  "blender_gameplay_lesson": [
+    "Low-light dance with back-to-front turns \u2014 a reference for hip-dance timing plus front-facing expressive segments, NOT a walk or a poke reference.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+    "Pose reads only 256/351 and hands only 33/351 \u2014 low light and motion blur drop tracking; face is partial (135/351, front segments only).",
+    "Pose widths are very wide (shoulder median 0.6321) \u2014 extreme close framing artefact, NOT anatomical widths.",
+    "Jiggle proxies are motion-dominated by dance turns and blur; do NOT use as tissue jiggle."
+  ]
+}

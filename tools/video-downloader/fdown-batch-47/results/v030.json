@@ -1,0 +1,49 @@
+{
+  "video": 30,
+  "share_url": "https://www.facebook.com/reel/723574550742664/?mibextid=9drbnH&s=yWDuG2&fs=e",
+  "reel_id": "723574550742664",
+  "file_bytes": 148957489,
+  "sha256": "d650e505efa2414a3ad647f1190da5ecbbdd6c70c7b1c47f3507c9f33c4b8d22",
+  "codec": "VP9",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_s": 234.33,
+  "frames": 7030,
+  "owner": null,
+  "caption": null,
+  "content": "One woman with braids in a black hoodie and pink patterned pants grocery shopping in a supermarket produce section, filmed in a handheld following shot (1080x1920). She walks the aisles pushing a red cart, stops to browse produce bins, holds avocados, bags potatoes, and walks on. Mostly back view, with front-view sections when she turns to the camera. Other shoppers appear in the background; the tracker follows her only.",
+  "tracks": {
+    "pose": 5836,
+    "face_mesh": 106,
+    "blendshapes": 106,
+    "eyes_lips": 106,
+    "hands_frames": 898,
+    "body_params_rows": 7030
+  },
+  "body_params_median": {
+    "shoulder_width_pose_norm_median_upright": 0.2644,
+    "hip_width_pose_norm_median_upright": 0.1596,
+    "hip_cx_median_horiz": 0.6252,
+    "hip_cy_median_horiz": 0.6621,
+    "hip_cx_range_horiz": [
+      -0.2299,
+      1.5154
+    ],
+    "hip_cy_range_horiz": [
+      -0.1036,
+      0.976
+    ]
+  },
+  "silhouette_px_median": {
+    "shoulder_px": 327.0,
+    "hip_px": 347.0,
+    "waist_px": 376.0,
+    "chest_px": 392.0,
+    "thigh_px": 462.0,
+    "calf_px": 434.0
+  },
+  "honesty_notes": "Thigh-gap rows 2313/7030, median 0 px; measured during walking/shopping, not a standing pose \u2014 not a standing gap figure. Visible from behind in the back-view walking sections (clothed); no 3D depth claimed.",
+  "blender_lesson": "Natural shopping locomotion: walking with a cart, stopping, browsing, reaching, bagging, carrying \u2014 the best everyday walk reference in this batch, unlike the dance clips. Lead-subject caveat: other shoppers pass through the frame; the single-pose track stays on her, so check hip continuity before reuse. Face layer is thin (106/7030, mostly back view) and hip landmarks run out of frame where she passes close to the camera (hip_cx up to 1.52) \u2014 clamp trajectories to frame bounds before reuse. No poke/press/contact appears \u2014 teaches no dent or press timing.",
+  "recovery": "yt-dlp timeout, recovered via FDown browser download 2026-11-04, public link box only"
+}

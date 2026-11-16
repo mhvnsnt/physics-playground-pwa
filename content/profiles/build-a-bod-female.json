@@ -1,0 +1,59 @@
+{
+  "name": "Build-A-Bod Female",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/real-model-demo-v2/_buildabod/BuildABod_Female_1_3.blend",
+  "measurement_source_note": "",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "G3F"
+  ],
+  "measurements": {
+    "height": {
+      "feet_inches": "5 ft 11.0 in",
+      "inches": 71.0,
+      "cm": 180.2,
+      "method": "Body mesh bounding height in the file, feet to top of head, in a standing rest pose."
+    },
+    "bust_circumference_inches": 28.3,
+    "waist_circumference_inches": 26.2,
+    "hip_circumference_inches": 37.0,
+    "neck_circumference_inches": 17.6,
+    "thigh_circumference_inches": 20.6,
+    "hip_to_ankle_inches": 34.0
+  },
+  "ratios": {
+    "bust_waist": 1.08,
+    "waist_hip": 0.71
+  },
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
+  },
+  "weight_estimate": {
+    "kg_central": 40.9,
+    "kg_range": [
+      39.4,
+      43.6
+    ],
+    "lb_central": 90,
+    "lb_range": [
+      87,
+      96
+    ],
+    "volume_m3": 0.0415
+  },
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "shoulder width",
+      "reason": "Shoulder bone heads in this file sit near the spine, so bone distance is not shoulder width, and the shoulder slice merges with the arms. Not guessed."
+    }
+  ],
+  "raw": {
+    "height_m": 1.8023437452502549,
+    "bust_m": 0.719232382826987,
+    "waist_m": 0.6642706844716676,
+    "hip_m": 0.9394475451746667,
+    "volume_slice_m3": 0.0414786961430506
+  }
+}

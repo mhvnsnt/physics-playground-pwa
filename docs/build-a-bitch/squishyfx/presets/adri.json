@@ -1,105 +1,141 @@
 {
- "schema": "squishyfx.preset/1",
- "model": "Adri",
- "glb": "examples/adri/Adri.glb (sha256 e717a9ae61768a2663bbf48024f59e163065aa8cc91032397c847e016bc13a70, 22,852v, 727-joint Rigify)",
- "maskThreshold": 0.08,
+ "model": "adri",
+ "note": "Preset numbers are OUR tuning derived from BEHAVIOR-SPEC.md name-character; no vendor numbers exist publicly. Per-model, never global. The five jiggle zones below are the SquishyFX-native lane's schema v1, carried verbatim; W7 (CEILING) EXTENDS the schema with the face/cheek zone \u2014 same file format, no second schema.",
+ "schema": "squishyfx-native-preset/v1",
  "zones": [
   {
-   "zone": "breasts",
-   "preset": "Soft Flesh",
-   "stiffness": 0.45,
    "damping": 0.55,
    "mass": 1.0,
-   "maxDispMm": 18,
-   "rippleSpeedMs": 1.2,
+   "maxDispMm": 28,
+   "preset": "Soft Flesh",
    "rippleDecay": 0.55,
+   "rippleSpeedMs": 1.2,
    "slapAmp": 1.0,
-   "source": [
-    "lBreast",
-    "rBreast",
-    "lAreola",
-    "rAreola",
-    "lNipple",
-    "rNipple"
-   ]
+   "source": "lBreast",
+   "stiffness": 0.5,
+   "zone": "breasts_L"
   },
   {
-   "zone": "thighs",
-   "preset": "Memory Foam",
-   "stiffness": 0.35,
-   "damping": 0.92,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 28,
+   "preset": "Soft Flesh",
+   "rippleDecay": 0.55,
+   "rippleSpeedMs": 1.2,
+   "slapAmp": 1.0,
+   "source": "rBreast",
+   "stiffness": 0.5,
+   "zone": "breasts_R"
+  },
+  {
+   "damping": 0.9,
    "mass": 1.2,
-   "maxDispMm": 14,
-   "rippleSpeedMs": 0.6,
-   "rippleDecay": 0.8,
+   "maxDispMm": 22,
+   "preset": "Memory Foam",
+   "rippleDecay": 0.7,
+   "rippleSpeedMs": 0.8,
    "slapAmp": 0.8,
-   "source": [
-    "DEF-thigh.L",
-    "DEF-thigh.R",
-    "DEF-thigh.L.001",
-    "DEF-thigh.R.001"
-   ]
+   "source": "DEF-thigh.L/R",
+   "stiffness": 0.45,
+   "zone": "thighs"
   },
   {
-   "zone": "belly",
-   "preset": "Heavy Fat",
-   "stiffness": 0.22,
    "damping": 0.5,
    "mass": 2.0,
-   "maxDispMm": 38,
-   "rippleSpeedMs": 0.7,
-   "rippleDecay": 0.45,
-   "slapAmp": 1.6,
-   "region": {
-    "anchors": [
-     "DEF-spine.002",
-     "DEF-spine.003",
-     "DEF-spine.004"
-    ],
-    "radius": 0.26
-   },
-   "notes": "Mid-spine anchors: belly verts are weighted to DEF-spine.002-.004, not the chain ends (measured 2026-11-16)."
+   "maxDispMm": 50,
+   "preset": "Heavy Fat",
+   "rippleDecay": 0.5,
+   "rippleSpeedMs": 0.9,
+   "slapAmp": 1.3,
+   "source": "abdomenLower/Upper region mask",
+   "stiffness": 0.22,
+   "zone": "belly"
   },
   {
-   "zone": "glutes",
-   "preset": "Glute Jiggle",
-   "stiffness": 0.3,
    "damping": 0.45,
    "mass": 1.6,
-   "maxDispMm": 30,
-   "rippleSpeedMs": 0.9,
-   "rippleDecay": 0.5,
-   "slapAmp": 1.4,
-   "region": {
-    "anchors": [
-     "pelvis",
-     "Hips",
-     "DEF-thigh.L",
-     "DEF-thigh.R"
-    ],
-    "radius": 0.24
+   "maxDispMm": 42,
+   "preset": "Glute Jiggle",
+   "rippleDecay": 0.45,
+   "rippleSpeedMs": 1.0,
+   "slapAmp": 1.2,
+   "source": "pelvis/thigh region mask",
+   "stiffness": 0.3,
+   "zone": "glutes"
+  },
+  {
+   "damping": 0.3,
+   "depthStiffness": 0.6,
+   "facs": {
+    "au13_cheekPuffer": "cheekTentAU13",
+    "au14_dimpler": "cheekTentAU14",
+    "note": "FACS codes for the cheek-tent defect (R8, CMU FACS table FETCH-VERIFIED): AU 13 cheek puffer (levator anguli oris) = the tent's lateral bulge; AU 14 dimpler (buccinator) = the rim + corner hold. The corrective layer is NAMED by these codes here so the W2 ARKit->557 mapping table can pick it up; the mapping table itself is W2's job."
    },
-   "kickGain": 4.9,
-   "tuningNote": "kickGain 4.9 (2026-11-16): Glute Jiggle bone gain 4.0 x REGION_BOOST 1.65 = 6.6 effective peaked only 24.7 mm on a hard apex slap (the apex hit lands on the region edge where the mask is thinner than the old centroid hit, which peaked 30). 4.9 x 1.65 = 8.1 effective targets the 30 mm glute clamp."
+   "febio": {
+    "fat": {
+     "c1_Pa": null,
+     "k_Pa": null,
+     "m1": 23,
+     "material": "Ogden",
+     "source": "R1 / PMC8654536, fat mu1=0.4 kPa alpha1=23 \u2014 CALIBRATION VARIABLE: literature disagrees ~10x (0.4 kPa vs 1,167 Pa and higher). Calibrated against the source hook video, own-eyes gated. See W7-REPORT.md calibration table."
+    },
+    "layers": {
+     "fat_mm": 2.8,
+     "skin_mm": 1.2
+    },
+    "licence": "FEBio MIT (>=v2.9), source built from github.com/febiosoftware/FEBio (v4.13); precompiled binaries are LOGIN-GATED at febio.org and were NOT used.",
+    "skin": {
+     "c1_Pa": 110000,
+     "k_Pa": 1100000,
+     "m1": 9,
+     "material": "Ogden",
+     "source": "R1 / PMC8654536, skin mu1=110 kPa alpha1=9; bulk k = c1 x 10 (1.1 MPa) \u2014 the k x 100 value made the Skyline solve ill-conditioned (see W7-REPORT.md)"
+    }
+   },
+   "febio_curves": "docs/build-a-bitch/ceiling/w7/febio-pull-curves.json",
+   "febio_model": "docs/build-a-bitch/ceiling/w7/adri-cheek.feb",
+   "fingerRadiusMm": 7,
+   "fixedDt": 0.008333333333333333,
+   "friction": {
+    "decision": "STICK at the hook point while pulling (grab: skin glued to the finger at its contact offset), slip allowed as the finger rides up the cheek (f351-390). DECISION from the source hook frames \u2014 the source skin travels with the finger and the corner drag tracks it \u2014 NOT a measured friction coefficient. FEBio fric_coeff 0.8 carries the same decision.",
+    "status": "DECISION-NOT-MEASURED"
+   },
+   "kind": "verlet-cheek-tent",
+   "localDistortion": 0.8,
+   "mass": 0.6,
+   "maxDispMm": 15,
+   "meshPressure": 0.35,
+   "module": "docs/build-a-bitch/ceiling/w7/cheek-tent-verlet.mjs",
+   "neighbourBlur": 1,
+   "preset": "Cheek Tent",
+   "rimAmp": 0.35,
+   "rimWidthMm": 6,
+   "rippleDecay": 0.5,
+   "rippleSpeedMs": 2.5,
+   "slapAmp": 1.0,
+   "source": "prim-1 dense cheek patch, right cheek (hook lane: 328 welded verts / 551 tris in the head-frame box x -80..-15, y -105..-5, z -60..30 mm \u2014 extended to y=-5 for the f371-390 re-contact near the eye; 1 midpoint subdivision -> 1205 verts / 2180 tris for the FEM mesh; native topology, never decimated)",
+   "status": "PROVISIONAL \u2014 lane-10b cheeks-row starting values; REPLACED by the FEBio-bake fit (fitVerletParams) once the bake lands. See W7-REPORT.md for the fit table.",
+   "stick": 0.85,
+   "stiffness": 0.7,
+   "v3_baseline": {
+    "corner_drag_mm": {
+     "f210": -3.4,
+     "f300": -5.0,
+     "f371": -4.0,
+     "f390": 0.0
+    },
+    "corner_target_mm": -8.0,
+    "metric": "hook-lane calibrate() definition: patch = dense-cheek verts within 25 mm of (tracked corner + [-8,0,0]) in the BASE frame head-frame; dp = mean hf-X displacement base->r4 pose; dc = tracked corner vert hf-X displacement; outward = negative X. FINAL-FILE values (measured by W7 measure_v3.py); the R2 report's -4.0/-5.9/-12.4/-13.7 are pre-fade calibrate-loop values.",
+    "patch_drag_mm": {
+     "f210": -4.3,
+     "f300": -6.4,
+     "f371": -7.7,
+     "f390": 0.0
+    },
+    "patch_target_mm": -11.0
+   },
+   "volumeCompensation": 1.0,
+   "zone": "face_cheek_R"
   }
- ],
- "trigger": {
-  "default": "sphere",
-  "modes": [
-   "sphere",
-   "plane"
-  ],
-  "duration": 1.2
- },
- "bone": {
-  "stiffness": 60,
-  "damping": 1.4,
-  "gravity": 1.0,
-  "sizes": {}
- },
- "tuning_note": "Numbers are OUR tuning from the named preset feel (BEHAVIOR-SPEC.md section 5) + headless-harness eye-tuning 2026-11-16. The vendor publishes no parameter values; nothing here is copied from the paid SquishyFX add-on.",
- "notes": [
-  "No glute/butt bone exists on Adri (inventory MODELS.md 2.1) \u2014 glutes are a REGION mask (pelvis/thigh weights x radial falloff), labelled as such.",
-  "Belly has no dedicated bone anywhere \u2014 region mask from DEF-spine weights x radial falloff."
  ]
 }

@@ -1,0 +1,2130 @@
+{
+ "blender_version": [
+  4,
+  2,
+  23
+ ],
+ "file": "/home/hatch/workspace/_megami-source-pull-20261116/source/Parvati(Commission).blend",
+ "objects": [
+  {
+   "name": "Triangle",
+   "type": "MESH"
+  },
+  {
+   "name": "Top",
+   "type": "MESH"
+  },
+  {
+   "name": "Stripe",
+   "type": "MESH"
+  },
+  {
+   "name": "Stocking.001",
+   "type": "MESH"
+  },
+  {
+   "name": "Stocking",
+   "type": "MESH"
+  },
+  {
+   "name": "Shoes",
+   "type": "MESH"
+  },
+  {
+   "name": "Plane",
+   "type": "MESH"
+  },
+  {
+   "name": "Parvati Mesh",
+   "type": "MESH"
+  },
+  {
+   "name": "Parvati",
+   "type": "ARMATURE"
+  },
+  {
+   "name": "Pantie 3",
+   "type": "MESH"
+  },
+  {
+   "name": "Pantie",
+   "type": "MESH"
+  },
+  {
+   "name": "Heels 3",
+   "type": "MESH"
+  },
+  {
+   "name": "Heels",
+   "type": "MESH"
+  },
+  {
+   "name": "Heel R",
+   "type": "MESH"
+  },
+  {
+   "name": "Hair.001",
+   "type": "MESH"
+  },
+  {
+   "name": "Hair",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_UpLid",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_ToeRev.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Toe.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Shoulder.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Root",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Pectoral.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_MTongue.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_MNeck.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_MJaw.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_MHead.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Master.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_LoLid",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Line.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Knuckle.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_HandIK.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Hand.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Gaze.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_FootRev.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_FootIK",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Foot.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_FaceJaw",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_FaceHead",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Cube.001",
+   "type": "EMPTY"
+  },
+  {
+   "name": "GZM_CrownHips.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Cone.001",
+   "type": "EMPTY"
+  },
+  {
+   "name": "GZM_CircleSpine.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_CircleHips.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_CircleChest.001",
+   "type": "MESH"
+  },
+  {
+   "name": "GZM_Circle.001",
+   "type": "EMPTY"
+  },
+  {
+   "name": "GZM_Ball.001",
+   "type": "EMPTY"
+  },
+  {
+   "name": "GZM_Arrows.001",
+   "type": "MESH"
+  },
+  {
+   "name": "Goggles",
+   "type": "MESH"
+  },
+  {
+   "name": "Glove R",
+   "type": "MESH"
+  },
+  {
+   "name": "Glove L",
+   "type": "MESH"
+  },
+  {
+   "name": "Gaunlet",
+   "type": "MESH"
+  },
+  {
+   "name": "Full",
+   "type": "MESH"
+  },
+  {
+   "name": "Eyelashes",
+   "type": "MESH"
+  },
+  {
+   "name": "Eyebrow",
+   "type": "MESH"
+  },
+  {
+   "name": "Choker",
+   "type": "MESH"
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA"
+  },
+  {
+   "name": "Bra (2)",
+   "type": "MESH"
+  },
+  {
+   "name": "Bra",
+   "type": "MESH"
+  },
+  {
+   "name": "Bottom",
+   "type": "MESH"
+  },
+  {
+   "name": "Body Suit",
+   "type": "MESH"
+  },
+  {
+   "name": "Belt",
+   "type": "MESH"
+  },
+  {
+   "name": "Area.004",
+   "type": "LIGHT"
+  },
+  {
+   "name": "Area.003",
+   "type": "LIGHT"
+  },
+  {
+   "name": "Area.002",
+   "type": "LIGHT"
+  },
+  {
+   "name": "Area.001",
+   "type": "LIGHT"
+  },
+  {
+   "name": "Area",
+   "type": "LIGHT"
+  }
+ ],
+ "armatures": [
+  {
+   "name": "Parvati",
+   "data_bones": 469,
+   "bone_names": [
+    "master",
+    "hip",
+    "DEF-spine",
+    "spine.twk",
+    "DEF-spine-1",
+    "spine-1.twk",
+    "DEF-chest",
+    "chest.twk",
+    "lPectoral(drv)",
+    "rPectoral(drv)",
+    "pectoral.L",
+    "lBreast",
+    "lAreola",
+    "lNipple",
+    "pectoral.R",
+    "rBreast",
+    "rAreola",
+    "rNipple",
+    "DEF-chest-1",
+    "chest-1.twk",
+    "clavicle.L",
+    "armSocket.L",
+    "elbowPoleA.L",
+    "clavicle.R",
+    "armSocket.R",
+    "elbowPoleA.R",
+    "neck",
+    "neck.twk",
+    "neck-1",
+    "neck-1.twk",
+    "head",
+    "upperTeeth",
+    "lowerJaw(drv)",
+    "upperFaceRig",
+    "rBrowInner(drv)",
+    "rBrowMid(drv)",
+    "rBrowOuter(drv)",
+    "lBrowInner(drv)",
+    "lBrowMid(drv)",
+    "lBrowOuter(drv)",
+    "CenterBrow(drv)",
+    "MidNoseBridge(drv)",
+    "lEyelidInner(drv)",
+    "lEyelidUpperInner(drv)",
+    "lEyelidUpper(drv)",
+    "lEyelidUpperOuter(drv)",
+    "lEyelidOuter(drv)",
+    "lEyelidLowerOuter(drv)",
+    "lEyelidLower(drv)",
+    "lEyelidLowerInner(drv)",
+    "rEyelidInner(drv)",
+    "rEyelidUpperInner(drv)",
+    "rEyelidUpper(drv)",
+    "rEyelidUpperOuter(drv)",
+    "rEyelidOuter(drv)",
+    "rEyelidLowerOuter(drv)",
+    "rEyelidLower(drv)",
+    "rEyelidLowerInner(drv)",
+    "lSquintInner(drv)",
+    "lSquintOuter(drv)",
+    "rSquintInner(drv)",
+    "rSquintOuter(drv)",
+    "lCheekUpper(drv)",
+    "rCheekUpper(drv)",
+    "Nose(drv)",
+    "lNostril(drv)",
+    "rNostril(drv)",
+    "lLipBelowNose(drv)",
+    "rLipBelowNose(drv)",
+    "lLipNasolabialCrease(drv)",
+    "rLipNasolabialCrease(drv)",
+    "lNasolabialUpper(drv)",
+    "rNasolabialUpper(drv)",
+    "lNasolabialMiddle(drv)",
+    "rNasolabialMiddle(drv)",
+    "LipUpperMiddle(drv)",
+    "lLipUpperOuter(drv)",
+    "lLipUpperInner(drv)",
+    "rLipUpperInner(drv)",
+    "rLipUpperOuter(drv)",
+    "eyelidInner.L",
+    "eyelidUpperInner.L",
+    "eyelidUpper.L",
+    "eyelidUpperOuter.L",
+    "eyelidOuter.L",
+    "eyelidLowerOuter.L",
+    "eyelidLower.L",
+    "eyelidLowerInner.L",
+    "eyelidInner.R",
+    "eyelidUpperInner.R",
+    "eyelidUpper.R",
+    "eyelidUpperOuter.R",
+    "eyelidOuter.R",
+    "eyelidLowerOuter.R",
+    "eyelidLower.R",
+    "eyelidLowerInner.R",
+    "browInner.R",
+    "browMid.R",
+    "browOuter.R",
+    "browInner.L",
+    "browMid.L",
+    "browOuter.L",
+    "centerBrow",
+    "midNoseBridge",
+    "squintInner.L",
+    "squintOuter.L",
+    "squintInner.R",
+    "squintOuter.R",
+    "cheekUpper.L",
+    "cheekUpper.R",
+    "nose",
+    "nostril.L",
+    "nostril.R",
+    "lipBelowNose.L",
+    "lipBelowNose.R",
+    "lipNasolabialCrease.L",
+    "lipNasolabialCrease.R",
+    "nasolabialUpper.L",
+    "nasolabialUpper.R",
+    "nasolabialMiddle.L",
+    "nasolabialMiddle.R",
+    "lipUpperMiddle",
+    "lipUpperOuter.L",
+    "lipUpperInner.L",
+    "lipUpperInner.R",
+    "lipUpperOuter.R",
+    "lEye(drv)",
+    "rEye(drv)",
+    "ear.L",
+    "ear.R",
+    "bangsF",
+    "back1",
+    "Back2",
+    "right1",
+    "Right2",
+    "left1",
+    "Left2",
+    "bangsR_B1",
+    "BangsR_B2",
+    "bangsR_A1",
+    "BangsR_A2",
+    "bangsR_C1",
+    "BangsR_C2",
+    "bangsL_A1",
+    "BangsL_A2",
+    "bangsL_B1",
+    "BangsL_B2",
+    "bangsL_C1",
+    "BangsL_C2",
+    "lowerJaw",
+    "lowerTeeth",
+    "tongue01(drv)",
+    "tongue01",
+    "tongue02(drv)",
+    "tongue02",
+    "tongue03(drv)",
+    "tongue03",
+    "tongue04(drv)",
+    "tongue04",
+    "ik_tongue01",
+    "ik_tongue02",
+    "ik_tongue03",
+    "ik_tongue04",
+    "tongue",
+    "lowerFaceRig",
+    "lNasolabialLower(drv)",
+    "rNasolabialLower(drv)",
+    "lNasolabialMouthCorner(drv)",
+    "rNasolabialMouthCorner(drv)",
+    "lLipCorner(drv)",
+    "lLipLowerOuter(drv)",
+    "lLipLowerInner(drv)",
+    "LipLowerMiddle(drv)",
+    "rLipLowerInner(drv)",
+    "rLipLowerOuter(drv)",
+    "rLipCorner(drv)",
+    "LipBelow(drv)",
+    "Chin(drv)",
+    "lCheekLower(drv)",
+    "rCheekLower(drv)",
+    "belowJaw",
+    "jawClench.L",
+    "jawClench.R",
+    "nasolabialLower.L",
+    "nasolabialLower.R",
+    "nasolabialMouthCorner.L",
+    "nasolabialMouthCorner.R",
+    "lipCorner.L",
+    "lipLowerOuter.L",
+    "lipLowerInner.L",
+    "lipLowerMiddle",
+    "lipLowerInner.R",
+    "lipLowerOuter.R",
+    "lipCorner.R",
+    "lipBelow",
+    "chin",
+    "cheekLower.L",
+    "cheekLower.R",
+    "eye.L",
+    "eye.R",
+    "eye.L(drv)",
+    "eye.R(drv)",
+    "gaze0",
+    "neckhead",
+    "pelvis",
+    "pelvis.twk",
+    "lLabiumMajora1(drv)",
+    "lLabiumMajora2(drv)",
+    "rLabiumMajora1(drv)",
+    "rLabiumMajora2(drv)",
+    "Clitoris(drv)",
+    "Right Small Labia1(drv)",
+    "Right Small Labia 2(drv)",
+    "Right Small Labia 3(drv)",
+    "Right Small Labia 4(drv)",
+    "Left Small Labia 1(drv)",
+    "Left Small Labia 2(drv)",
+    "Left Small Labia 3(drv)",
+    "Left Small Labia 4(drv)",
+    "Vagina(drv)",
+    "Rectum",
+    "Colon",
+    "lLabiumMajora1",
+    "lLabiumMajora2",
+    "rLabiumMajora1",
+    "rLabiumMajora2",
+    "Clitoris",
+    "Right Small Labia1",
+    "Right Small Labia 2",
+    "Right Small Labia 3",
+    "Right Small Labia 4",
+    "Left Small Labia 1",
+    "Left Small Labia 2",
+    "Left Small Labia 3",
+    "Left Small Labia 4",
+    "Vagina",
+    "legSocket.L",
+    "kneePoleA.L",
+    "legSocket.R",
+    "kneePoleA.R",
+    "MCH-back",
+    "back",
+    "REV-back",
+    "MCH-spine",
+    "spine",
+    "MCH-spine-1",
+    "spine-1",
+    "MCH-chest",
+    "chest",
+    "MCH-chest-1",
+    "chest-1",
+    "arm_parent.L",
+    "upper_arm.L",
+    "forearm.L",
+    "hand.L",
+    "hand0.L",
+    "hand.twk.L",
+    "thumb.01.L",
+    "thumb.02.L",
+    "thumb.03.L",
+    "palm_index.L",
+    "f_index.01.L",
+    "f_index.02.L",
+    "f_index.03.L",
+    "index.L",
+    "palm_middle.L",
+    "f_middle.01.L",
+    "f_middle.02.L",
+    "f_middle.03.L",
+    "middle.L",
+    "palm_ring.L",
+    "f_ring.01.L",
+    "f_ring.02.L",
+    "f_ring.03.L",
+    "ring.L",
+    "palm_pinky.L",
+    "f_pinky.01.L",
+    "f_pinky.02.L",
+    "f_pinky.03.L",
+    "pinky.L",
+    "thumb.L",
+    "fingers.L",
+    "thumb.ik.L",
+    "index.ik.L",
+    "middle.ik.L",
+    "ring.ik.L",
+    "pinky.ik.L",
+    "forearm.bend.L",
+    "forearm.twist.L",
+    "forearm.twist.twk.L",
+    "forearm.bend.twk.L",
+    "upper_arm.bend.L",
+    "upper_arm.twist.L",
+    "upper_arm.twist.twk.L",
+    "upper_arm.bend.twk.L",
+    "upper_arm.fk.L",
+    "forearm.fk.L",
+    "hand.fk.L",
+    "upper_arm.ik.L",
+    "forearm.ik.L",
+    "forearm.ik.twist.L",
+    "hand0.ik.L",
+    "upper_arm.ik.twist.L",
+    "elbow.link.L",
+    "elbowPoleP.L",
+    "elbow.pt.ik.L",
+    "leg_parent.L",
+    "thigh.bend.L",
+    "thigh.twist.L",
+    "thigh.twist.twk.L",
+    "thigh.bend.twk.L",
+    "thigh.L",
+    "shin.bend.L",
+    "shin.twist.L",
+    "shin.twist.twk.L",
+    "shin.bend.twk.L",
+    "shin.L",
+    "shin.twk.L",
+    "foot.L",
+    "foot.twk.L",
+    "tarsal.L",
+    "toe.L",
+    "small_toe_4.01.L",
+    "small_toe_4.02.L",
+    "small_toe_3.01.L",
+    "small_toe_3.02.L",
+    "small_toe_2.01.L",
+    "small_toe_2.02.L",
+    "small_toe_1.01.L",
+    "small_toe_1.02.L",
+    "big_toe.01.L",
+    "big_toe.02.L",
+    "toe.marker.L",
+    "ball.marker.L",
+    "heel.marker.L",
+    "thigh.fk.L",
+    "shin.fk.L",
+    "foot.fk.L",
+    "toe.fk.L",
+    "toe.inv.fk.L",
+    "foot.inv.fk.L",
+    "thigh.ik.L",
+    "shin.ik.L",
+    "shin.ik.twist.L",
+    "thigh.ik.twist.L",
+    "knee.link.L",
+    "kneePoleP.L",
+    "knee.pt.ik.L",
+    "arm_parent.R",
+    "upper_arm.R",
+    "forearm.R",
+    "hand.R",
+    "hand0.R",
+    "hand.twk.R",
+    "thumb.01.R",
+    "thumb.02.R",
+    "thumb.03.R",
+    "palm_index.R",
+    "f_index.01.R",
+    "f_index.02.R",
+    "f_index.03.R",
+    "index.R",
+    "palm_middle.R",
+    "f_middle.01.R",
+    "f_middle.02.R",
+    "f_middle.03.R",
+    "middle.R",
+    "palm_ring.R",
+    "f_ring.01.R",
+    "f_ring.02.R",
+    "f_ring.03.R",
+    "ring.R",
+    "palm_pinky.R",
+    "f_pinky.01.R",
+    "f_pinky.02.R",
+    "f_pinky.03.R",
+    "pinky.R",
+    "thumb.R",
+    "fingers.R",
+    "thumb.ik.R",
+    "index.ik.R",
+    "middle.ik.R",
+    "ring.ik.R",
+    "pinky.ik.R",
+    "forearm.bend.R",
+    "forearm.twist.R",
+    "forearm.twist.twk.R",
+    "forearm.bend.twk.R",
+    "upper_arm.bend.R",
+    "upper_arm.twist.R",
+    "upper_arm.twist.twk.R",
+    "upper_arm.bend.twk.R",
+    "upper_arm.fk.R",
+    "forearm.fk.R",
+    "hand.fk.R",
+    "upper_arm.ik.R",
+    "forearm.ik.R",
+    "forearm.ik.twist.R",
+    "hand0.ik.R",
+    "upper_arm.ik.twist.R",
+    "elbow.link.R",
+    "elbowPoleP.R",
+    "elbow.pt.ik.R",
+    "leg_parent.R",
+    "thigh.bend.R",
+    "thigh.twist.R",
+    "thigh.twist.twk.R",
+    "thigh.bend.twk.R",
+    "thigh.R",
+    "shin.bend.R",
+    "shin.twist.R",
+    "shin.twist.twk.R",
+    "shin.bend.twk.R",
+    "shin.R",
+    "shin.twk.R",
+    "foot.R",
+    "foot.twk.R",
+    "tarsal.R",
+    "toe.R",
+    "small_toe_4.01.R",
+    "small_toe_4.02.R",
+    "small_toe_3.01.R",
+    "small_toe_3.02.R",
+    "small_toe_2.01.R",
+    "small_toe_2.02.R",
+    "small_toe_1.01.R",
+    "small_toe_1.02.R",
+    "big_toe.01.R",
+    "big_toe.02.R",
+    "toe.marker.R",
+    "ball.marker.R",
+    "heel.marker.R",
+    "thigh.fk.R",
+    "shin.fk.R",
+    "foot.fk.R",
+    "toe.fk.R",
+    "toe.inv.fk.R",
+    "foot.inv.fk.R",
+    "thigh.ik.R",
+    "shin.ik.R",
+    "shin.ik.twist.R",
+    "thigh.ik.twist.R",
+    "knee.link.R",
+    "kneePoleP.R",
+    "knee.pt.ik.R",
+    "ik_back",
+    "REV-ik_back",
+    "hand.ik.L",
+    "foot.ik.L",
+    "toe.rev.L",
+    "foot.rev.L",
+    "ankle.ik.L",
+    "foot.inv.ik.L",
+    "toe.inv.ik.L",
+    "foot.2.L",
+    "toe.2.L",
+    "hand.ik.R",
+    "foot.ik.R",
+    "toe.rev.R",
+    "foot.rev.R",
+    "ankle.ik.R",
+    "foot.inv.ik.R",
+    "toe.inv.ik.R",
+    "foot.2.R",
+    "toe.2.R",
+    "gaze1",
+    "gaze",
+    "gaze.L",
+    "gaze.R"
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Top-1",
+   "shape_keys": 0
+  },
+  {
+   "name": "The Choker",
+   "shape_keys": 0
+  },
+  {
+   "name": "temp",
+   "shape_keys": 0
+  },
+  {
+   "name": "RenderStrandHairGeom-2",
+   "shape_keys": 0
+  },
+  {
+   "name": "RenderStrandHairGeom-1",
+   "shape_keys": 0
+  },
+  {
+   "name": "RenderStrandHairGeom",
+   "shape_keys": 0
+  },
+  {
+   "name": "Plane",
+   "shape_keys": 0
+  },
+  {
+   "name": "Lashes",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_UpLid",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_ToeRev",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Toe",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Shoulder",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Root",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Pectoral",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_MTongue",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_MNeck",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_MJaw",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_MHead",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Master",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_LoLid",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Line",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Knuckle",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_HandIK",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Hand",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Gaze",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_FootRev",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_FootIK",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Foot",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_FaceJaw",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_FaceHead",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_CrownHips",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_CircleSpine",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_CircleHips",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_CircleChest",
+   "shape_keys": 0
+  },
+  {
+   "name": "GZM_Arrows",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-9",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-8",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-5",
+   "shape_keys": 475
+  },
+  {
+   "name": "geometry-18",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-17",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-16",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-15",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-14",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-13",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-12",
+   "shape_keys": 0
+  },
+  {
+   "name": "geometry-11",
+   "shape_keys": 0
+  },
+  {
+   "name": "Flora Hair Genesis 8 Female",
+   "shape_keys": 0
+  },
+  {
+   "name": "brow10",
+   "shape_keys": 0
+  },
+  {
+   "name": "Bodystocking-1",
+   "shape_keys": 0
+  },
+  {
+   "name": "25_Material40_1_0_0",
+   "shape_keys": 0
+  },
+  {
+   "name": "24_Material44_0.25_0_0",
+   "shape_keys": 0
+  },
+  {
+   "name": "24_Material43_0.25_0_0.001",
+   "shape_keys": 0
+  },
+  {
+   "name": "24_Material43_0.25_0_0",
+   "shape_keys": 0
+  },
+  {
+   "name": "24_Material42_0.25_0_0",
+   "shape_keys": 0
+  },
+  {
+   "name": "24_+headgear.Material39_1_0_0.001",
+   "shape_keys": 0
+  }
+ ],
+ "shape_keys_total": 475,
+ "shape_keys_by_mesh": {
+  "Top-1": [],
+  "The Choker": [],
+  "temp": [],
+  "RenderStrandHairGeom-2": [],
+  "RenderStrandHairGeom-1": [],
+  "RenderStrandHairGeom": [],
+  "Plane": [],
+  "Lashes": [],
+  "GZM_UpLid": [],
+  "GZM_ToeRev": [],
+  "GZM_Toe": [],
+  "GZM_Shoulder": [],
+  "GZM_Root": [],
+  "GZM_Pectoral": [],
+  "GZM_MTongue": [],
+  "GZM_MNeck": [],
+  "GZM_MJaw": [],
+  "GZM_MHead": [],
+  "GZM_Master": [],
+  "GZM_LoLid": [],
+  "GZM_Line": [],
+  "GZM_Knuckle": [],
+  "GZM_HandIK": [],
+  "GZM_Hand": [],
+  "GZM_Gaze": [],
+  "GZM_FootRev": [],
+  "GZM_FootIK": [],
+  "GZM_Foot": [],
+  "GZM_FaceJaw": [],
+  "GZM_FaceHead": [],
+  "GZM_CrownHips": [],
+  "GZM_CircleSpine": [],
+  "GZM_CircleHips": [],
+  "GZM_CircleChest": [],
+  "GZM_Arrows": [],
+  "geometry-9": [],
+  "geometry-8": [],
+  "geometry-5": [
+   "Basic",
+   "AN_LipsG8FV7_01",
+   "AN_LipsG8FV7_02",
+   "AN_LipsG8FV7_03",
+   "AN_LipsG8FV7_04",
+   "AN_LipsG8FV7_05",
+   "AN_LipsG8FV7_06",
+   "AN_LipsG8FV7_07",
+   "AN_LipsG8FV7_08",
+   "AN_LipsG8FV7_09",
+   "AN_LipsG8FV7_10",
+   "1- NecFeet_Base",
+   "Anime",
+   "BigFeet",
+   "BigToe",
+   "BigToe_Detail",
+   "Exotic",
+   "Fantasy",
+   "FeetBig_Simple",
+   "Feet_Thin",
+   "Foot_Cute",
+   "Foot_FlattenLeft",
+   "Foot_FlattenRight",
+   "Foot_Shapely",
+   "Foot_Slender",
+   "Foot_TopSwoop",
+   "Greek (Legacy)",
+   "Heel_Smaller",
+   "HighArch",
+   "Index",
+   "Middle",
+   "Nails_LeftAdjust",
+   "Nails_LongTrimmed",
+   "Nails_Natural",
+   "Nails_RightAdjust",
+   "Nails_Stubby",
+   "Nails_Talons",
+   "Nails_Thicken",
+   "Nails_WidthAdjust",
+   "Nails_WidthAdjust2",
+   "Pinky",
+   "PinkyToe_TopArch",
+   "Ring",
+   "Sole_BallDetailed",
+   "Sole_BallPronounced",
+   "Soles_Padded",
+   "Soles_Plump",
+   "Tendons_1",
+   "Toes_Boney",
+   "Toes_Deflate",
+   "Toes_FlexLeft",
+   "Toes_FlexRight",
+   "Toes_Froggy",
+   "Toes_Irregular1",
+   "Toes_Irregular2",
+   "Toes_Irregular3",
+   "Toes_Longer",
+   "Toes_PointLeft",
+   "Toes_PointRight",
+   "Toes_Shorter",
+   "Toes_Straight",
+   "Toes_Widen",
+   "Jaw Lower InOut",
+   "Jaw Lower InOut Assist 1",
+   "Jaw Lower InOut Assist 2",
+   "Jaw Lower InOut Assist 3",
+   "Lips Out Bottom",
+   "Lips Bottom UpDown",
+   "Lips Out Top",
+   "Lips Top UpDown",
+   "Lips Top UpDown Assist",
+   "Lips Top UpDown Assist 2",
+   "Lip Corner InOut",
+   "Lip Corner InOut Assist",
+   "Lip Corner InOut&Wide Assist",
+   "Lip Corner Height",
+   "Lip Corner Height Assist",
+   "Lip Corner Height Assist 2",
+   "Mouth Corner UpDown Assist 2B",
+   "Mouth Corner UpDown Assist 3",
+   "open height 4",
+   "Mouth Open Height Assist",
+   "Mouth Open Wide",
+   "open wide 4",
+   "Mouth Open Width Assist",
+   "Mouth Open Wide&Height Assist",
+   "Mouth Open Width&Height Assist 2",
+   "MouthFull Both",
+   "MouthFull Left",
+   "MouthFull Right",
+   "Open Height Cheek Smoother",
+   "Open Width & Wide & Height  Assist",
+   "Open Width & Wide Assist",
+   "Real Details",
+   "Edge Lumps HD",
+   "Bump Detail HD",
+   "Fine Roughage",
+   "Rough hd1",
+   "Lumpy 2 Detail HD",
+   "Mouth Assist Open",
+   "Width All",
+   "daz width left",
+   "daz width Right",
+   "Mouth Width L+W",
+   "Mouth Width R+W",
+   "Rib Details HD",
+   "ZMouth Open Horizontal",
+   "ZMouth Open V&H Assist",
+   "ZMouth Open Vertical",
+   "ZTongue Base In Assist 1",
+   "ZTongue Base In Assist 2",
+   "ZTongue Base InOut",
+   "ZTongue Base In/Out",
+   "ZTongue Base In&Out Assist 2",
+   "ZTongue Base Raise/Lower",
+   "ZTongue Base Raise&Lower",
+   "ZTongue Curl All Down-Fork Assist",
+   "ZTongue Curl Assist",
+   "ZTongue Curl Assist Neg",
+   "ZTongue Forked Tip Bend Down Assist",
+   "ZTongue Forked Tip Bend Up Assist",
+   "ZTongue Horizontal+Width Assist",
+   "ZTongue L+W Assist",
+   "ZTongue Length",
+   "ZTongue Length Assist",
+   "ZTongue Lower Assist",
+   "ZTongue Out Assist",
+   "ZTongue Ridge Top",
+   "Ztongue Ridge Under",
+   "ZTongue Thickness",
+   "ZTongue Thickness Tip",
+   "forked",
+   "ZTongue Twist L",
+   "ZTongue Twist R",
+   "ZTongue Width",
+   "ZTongue Tip Width",
+   "ZTongue+Curl Down",
+   "ZTongue+Curl Up",
+   "ePHMCheekCreaseL",
+   "ePHMCheekCreaseR",
+   "PHMBrowCompression_HD_div2",
+   "PHMNoseCompression_HD_div2",
+   "PHMCheeksDimpleCreaseL_HD_div2",
+   "PHMCheeksDimpleCreaseR_HD_div2",
+   "ACLucy G8 Body",
+   "Aged Body 1 Shape HD",
+   "Aged Body 2 Assist",
+   "Aged Body 2 Assist HD",
+   "Aged Body 2 Shape HD",
+   "Ai Body",
+   "Albany Body",
+   "Anus Gape_Out",
+   "AnusGape_Height",
+   "AnusGape_Width",
+   "Anus_Blow Up",
+   "Anus_Blow Up More 2",
+   "Anus_Blow Up_More 1",
+   "Anus_Open1",
+   "Anus_Open2",
+   "Anus_Open3",
+   "Astra_Body_HD",
+   "Bridge_Forward",
+   "CB Liliana Body",
+   "CJ_India_Body_HD",
+   "COR_Vo3_Vfw",
+   "CTRLAuroreSize",
+   "Cameltoe 2_Insert",
+   "Cameltoe 2_Smooth Back",
+   "Cameltoe 2_Wider",
+   "Cameltoe2",
+   "Clitoris Inflate",
+   "Clitoris_Out",
+   "Clitoris_Out2",
+   "Clitoris_Out3",
+   "Ekaterina Body",
+   "FBM Karyssa 8 Body",
+   "FBM Kaylee 8 Body",
+   "FBM Ktarya Body",
+   "FBM Lara Body",
+   "FBM Mika 8 Body",
+   "FBM Sakura8Body",
+   "FBM Tika 8 Body",
+   "FBM-E3DCandida",
+   "FBM-E3DJulieta",
+   "FBM-E3DMckenzieYounger",
+   "FBM-E3DRowena",
+   "FBM-E3DRozy",
+   "FBM-FWSAKiara",
+   "FBM-FWSALavana",
+   "FBM-FWSARochelle",
+   "FBM-FWSAViola",
+   "FBM-ISTCaprice",
+   "FBM-ISTEmmanuelle",
+   "FBM-ISTHyuna",
+   "FBMAiko8",
+   "FBMAlexandra8",
+   "FBMAndrogyny_Male Shape",
+   "FBMAugust8_1BodyF",
+   "FBMAugust8_1MoreFeminineF",
+   "FBMAugust8_1MoreMasculineF",
+   "FBMAugust8_1SlimF",
+   "FBMAurore",
+   "FBMBabina8",
+   "FBMBodySize",
+   "FBMBodybuilderSize",
+   "FBMBonnie8_1",
+   "FBMBridget8",
+   "FBMCelani8",
+   "FBMCharlotte8",
+   "FBMCleopatraHD_lvl5",
+   "FBMDarcy8",
+   "FBMEllithia8",
+   "FBMErevan Airy",
+   "FBMEva8",
+   "FBMFitnessSize",
+   "FBMGabriela8",
+   "FBMGirl7",
+   "FBMGirl8",
+   "FBMHeavy",
+   "FBMHeight",
+   "FBMHinako",
+   "FBMJacqueline8_1",
+   "FBMJada8_1",
+   "FBMJosephene8",
+   "FBMKala8",
+   "FBMKanade8",
+   "FBMKeicy",
+   "FBMKiko8_1",
+   "FBMKiko8_1HD_div4",
+   "FBMLatonya8",
+   "FBMLeisa8",
+   "FBMMaleFigure",
+   "FBMMiriam",
+   "FBMMisha",
+   "FBMMisumi",
+   "FBMMonique8",
+   "FBMMurphy",
+   "FBMNeko",
+   "FBMOlympia8",
+   "FBMPearFigure",
+   "FBMQunBody",
+   "FBMStephanie8",
+   "FBMTasha8",
+   "FBMTilly",
+   "FBMTopsy8",
+   "FBMVictoria7",
+   "FBMVictoria8",
+   "FBMVictoria8_1",
+   "FBMVoluptuous",
+   "FBMZelara8",
+   "FBM_LY_Pinkie",
+   "FIX_PearFig",
+   "GP_G8M Shape build",
+   "GP_Penetration Bulge",
+   "Gen Scale X",
+   "Gen Scale Y",
+   "Gen Scale Z",
+   "GenMove_Forward",
+   "GenMove_SS1",
+   "GenMove_SS2",
+   "GenMove_SS3",
+   "Giseli Body",
+   "GlansClitoris_Expose",
+   "Glutes_Widen2",
+   "HH Sayble 8.1 Body",
+   "Helena Body HD",
+   "HoodRoot_Upper",
+   "Hood_Enlarge",
+   "Hood_Forward",
+   "Hood_Inflate",
+   "Hood_Length",
+   "Hood_Reduce1",
+   "Hood_Reduce2",
+   "Hood_Thin",
+   "Hood_Widen",
+   "Hood_Wrinkles",
+   "Hymen Forward",
+   "Hymen Relax",
+   "Hymen_Pinch Move",
+   "Hymen_Smooth",
+   "JPC_Alien_Girl_Sym",
+   "JingLing Body",
+   "Kallisto Body",
+   "Kande Body",
+   "KrashWerks - Carmela Body",
+   "KrashWerks - Sofiya Body",
+   "KrashWerks - Tegan Body",
+   "Labia Majora_Blow Up",
+   "Labia Majora_Blow Up More 1",
+   "Labia Majora_Blow Up More 2",
+   "Labia Majora_Front Fix",
+   "LabiaMajora_EdgeCrease1",
+   "LabiaMajora_EdgeCrease2",
+   "LabiaMajora_Enlarge",
+   "LabiaMajora_Flatten",
+   "LabiaMajora_Inflate",
+   "LabiaMajora_Length",
+   "LabiaMajora_Pinch1 Left",
+   "LabiaMajora_Pinch1Right",
+   "LabiaMajora_Pinch2 Left",
+   "LabiaMajora_Pinch2 Right",
+   "LabiaMajora_Push Back",
+   "LabiaMajora_Pinch3 Left",
+   "LabiaMajora_Pinch3 Right",
+   "LabiaMajora_Pinch4 Left",
+   "LabiaMajora_Pinch4 Right",
+   "LabiaMajora_Pinch5 Left",
+   "LabiaMajora_Pinch5 Right",
+   "LabiaMajora_Smooth Back",
+   "LabiaMajora_Straight",
+   "LabiaMinora_Deflate",
+   "LabiaMinora_Inflate",
+   "LabiaMinora_Inflate_Front",
+   "LabiaMinora_Length1",
+   "LabiaMinora_Length3",
+   "LabiaMinora_Length2",
+   "LabiaMinora_Length4",
+   "LabiaMinora_MoveLeft01",
+   "LabiaMinora_MoveLeft02",
+   "LabiaMinora_MoveLeft03",
+   "LabiaMinora_MoveLeft04",
+   "LabiaMinora_MoveLeft05",
+   "LabiaMinora_MoveLeft06",
+   "LabiaMinora_MoveLeft07",
+   "LabiaMinora_MoveLeft08",
+   "LabiaMinora_MoveLeft09",
+   "LabiaMinora_MoveLeft10",
+   "LabiaMinora_MoveLeft11",
+   "LabiaMinora_MoveRight01",
+   "LabiaMinora_MoveRight02",
+   "LabiaMinora_MoveRight03",
+   "LabiaMinora_MoveRight04",
+   "LabiaMinora_MoveRight05",
+   "LabiaMinora_MoveRight06",
+   "LabiaMinora_MoveRight07",
+   "LabiaMinora_MoveRight08",
+   "LabiaMinora_MoveRight09",
+   "LabiaMinora_MoveRight10",
+   "LabiaMinora_MoveRight11",
+   "LabiaMinora_Pinch1Left",
+   "LabiaMinora_Pinch1Right",
+   "LabiaMinora_Pinch2Left",
+   "LabiaMinora_Pinch2Right",
+   "LabiaMinora_Puffy",
+   "LabiaMinora_SmoothBack",
+   "LabiaMinora_Step",
+   "Mackenzie Body",
+   "Michiko Body",
+   "Michiko Body Alt",
+   "Mio Body",
+   "Miriam Body",
+   "MonsVeneris_Forward",
+   "Musoke Body",
+   "Naheve Body",
+   "Nico DMC5 TDS Body",
+   "Norah Body",
+   "Nylyssa Body",
+   "PBMGlutesLowerDepth",
+   "PBMLegsLength",
+   "PBMThighsSize",
+   "PBMThighsTone",
+   "PBMTorsoLength",
+   "Raw DarkElf HD",
+   "Raw_Cyclops-HD",
+   "Raw_G8FMassive_DetailHD",
+   "Raw_G8F_Satyr-HD",
+   "Raw_Lekku2_G8F-HD",
+   "Raw_MassiveHero_Proportions",
+   "Raw_Massive_HD",
+   "Raw_SheOrc-HD",
+   "Rectum_Deep",
+   "Reese Body",
+   "Rei Body",
+   "SC Chloe Body",
+   "SC Lauren Body",
+   "SC Marquita Body",
+   "Shangrila Body",
+   "SupremeIntelligencia",
+   "Toon Girl",
+   "Trinity Body",
+   "Uki Body",
+   "Urethra_Forward",
+   "Urethra_Open",
+   "Urethra_Wide Open 1",
+   "Urethra_Wide Open 2",
+   "Urethra_Wide Open 3",
+   "Urethra_Wide Open 4",
+   "Urethra_Wide Open_Clit Fix",
+   "VagOpen1_LongitudinalStretch",
+   "VagOpen2_LongitudinalStretch",
+   "VagOpen3_LongitudinalStretch",
+   "Vagina Gape_Out",
+   "Vagina Open_Bend Fix Left",
+   "Vagina Open_Bend Fix Right",
+   "Vagina Open_Bend Fix",
+   "Vagina Open_Bend Fix2",
+   "VaginaGape_Height",
+   "VaginaGape_Width",
+   "Vagina Open 1",
+   "Vagina_Open 1_MoveFW",
+   "Vagina_Open 2",
+   "Vagina_Open 3",
+   "Vagina_Open_SideStretch",
+   "Prolapse_Vag1",
+   "Prolapse_Vag1_More",
+   "Prolapse_Vag2",
+   "Prolapse_Vag2_More",
+   "Prolapse_Vag3",
+   "Prolapse_Vag3_More",
+   "Vagina_Shrink",
+   "Xia Body",
+   "pJCMThighFwd_115_L",
+   "pJCMThighFwd_115_R",
+   "pJCMThighFwd_57_L",
+   "pJCMThighFwd_57_R",
+   "pJCMThighSide_85_L",
+   "pJCMThighSide_85_R",
+   "pJCM_VO3_ThighSide_85_L",
+   "pJCM_VO3_ThighSide_85_R",
+   "Clitoris_Cleavage",
+   "Clitoris_Front-Back",
+   "Clitoris_Pinch",
+   "Clitoris_Side-Side",
+   "Hood Root_Flatten",
+   "Hood Top_Flatten",
+   "Hood_Flatten",
+   "Hood_Flatten2e",
+   "Hood_Inflate 2",
+   "Hood_Inflate 3",
+   "Hood_Inflate 4",
+   "Hood_Pinch",
+   "Hood_Pinch 2",
+   "Hood_Pinch 3",
+   "Hood_Pinch 4",
+   "Hood_Pinch 5",
+   "Hood_Pinch 6",
+   "Hood_Pinch More",
+   "Hood_Side Crease",
+   "Hood_Side Crease_More",
+   "Hood_Wrinkles 2",
+   "Hymen_Bump",
+   "Hymen_Bump2",
+   "Hymen_Pinch",
+   "LabiaMajora_PushBack2",
+   "LabiaMajora_Spread",
+   "LabiaMinora_InflateInside",
+   "LabiaMinora_Length10",
+   "LabiaMinora_Length11",
+   "LabiaMinora_Length12",
+   "LabiaMinora_Length5",
+   "LabiaMinora_Length6",
+   "LabiaMinora_Length7",
+   "LabiaMinora_Length8",
+   "LabiaMinora_Length9",
+   "LabiaMinora_Pinch3",
+   "LabiaMinora_Puffy2",
+   "LabiaMinora_Rounder Back",
+   "Majora Adj_Back",
+   "Majora Adj_Side 1",
+   "Majora Adj_Side 2",
+   "Majora Adj_Side 3",
+   "Minora Adj_Back",
+   "Minora Adj_Side 1",
+   "Minora Adj_Side 2",
+   "Minora Adj_Side 3",
+   "Minora Adj_Side 4",
+   "Minora Back V-Shaped",
+   "Minora Front V-Shaped",
+   "Vagina_ Side-Side",
+   "Vagina_Front-Back",
+   "Vagina_Open 4",
+   "Vagina_Shrink 2",
+   "Vagina_Shrink 3",
+   "Vagina_Shrink 4",
+   "Vagina_Smooth"
+  ],
+  "geometry-18": [],
+  "geometry-17": [],
+  "geometry-16": [],
+  "geometry-15": [],
+  "geometry-14": [],
+  "geometry-13": [],
+  "geometry-12": [],
+  "geometry-11": [],
+  "Flora Hair Genesis 8 Female": [],
+  "brow10": [],
+  "Bodystocking-1": [],
+  "25_Material40_1_0_0": [],
+  "24_Material44_0.25_0_0": [],
+  "24_Material43_0.25_0_0.001": [],
+  "24_Material43_0.25_0_0": [],
+  "24_Material42_0.25_0_0": [],
+  "24_+headgear.Material39_1_0_0.001": []
+ },
+ "images": [
+  {
+   "name": "YF02_02_Roughness",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Ergou\\Pretty Lingerie for Genesis 8 Females\\YF02_02_Roughness.jpg"
+  },
+  {
+   "name": "YF02_02_Opacity",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Ergou\\Pretty Lingerie for Genesis 8 Females\\YF02_02_Opacity.jpg"
+  },
+  {
+   "name": "YF02_02_Normal_OpenGL",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Ergou\\Pretty Lingerie for Genesis 8 Females\\YF02_02_Normal_OpenGL.jpg"
+  },
+  {
+   "name": "YF02_02_Metallic",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Ergou\\Pretty Lingerie for Genesis 8 Females\\YF02_02_Metallic.jpg"
+  },
+  {
+   "name": "YF02_02_Base_Color",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Ergou\\Pretty Lingerie for Genesis 8 Females\\YF02_02_Base_Color.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Top_R",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Top_R.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Top_O",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Top_O.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Top_N",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Top_N.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Top_D01",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Top_D01.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Top_B",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Top_B.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Stocking_R",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Stocking_R.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Stocking_O",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Stocking_O.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Stocking_N",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Stocking_N.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Stocking_D01",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Stocking_D01.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Stocking_B",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Stocking_B.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Garter_R",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Garter_R.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Garter_O",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Garter_O.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Garter_N",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Garter_N.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Garter_D01",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Garter_D01.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Garter_B",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Garter_B.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Bottom_R",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Bottom_R.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Bottom_O",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Bottom_O.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Bottom_N",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Bottom_N.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Bottom_D01",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Bottom_D01.jpg"
+  },
+  {
+   "name": "XF_Roses_Bows_Bottom_B",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\XF_Roses_Bows_Lingerie_G9\\XF_Roses_Bows_Bottom_B.jpg"
+  },
+  {
+   "name": "XF-Sugar_ChokerM_N",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\X-Fashion Sugar Lingerie G8F\\XF-Sugar ChokerM_N.jpg"
+  },
+  {
+   "name": "XF-Sugar_ChokerM_D01",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\X-Fashion Sugar Lingerie G8F\\XF-Sugar ChokerM_D01.jpg"
+  },
+  {
+   "name": "XF-Sugar_ChokerM_B",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\X-Fashion Sugar Lingerie G8F\\XF-Sugar ChokerM_B.jpg"
+  },
+  {
+   "name": "XF-Sugar_Choker_R",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\X-Fashion Sugar Lingerie G8F\\XF-Sugar Choker_R.jpg"
+  },
+  {
+   "name": "XF-Sugar_Choker_N",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\X-Fashion Sugar Lingerie G8F\\XF-Sugar Choker_N.jpg"
+  },
+  {
+   "name": "XF-Sugar_Choker_M",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\X-Fashion Sugar Lingerie G8F\\XF-Sugar Choker_M.jpg"
+  },
+  {
+   "name": "XF-Sugar_Choker_D01",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\X-Fashion Sugar Lingerie G8F\\XF-Sugar Choker_D01.jpg"
+  },
+  {
+   "name": "XF-Sugar_Choker_B",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\xtrart-3d\\X-Fashion Sugar Lingerie G8F\\XF-Sugar Choker_B.jpg"
+  },
+  {
+   "name": "WFFloraHairT",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\WindField\\Hair\\Flora\\WFFloraHairT.jpg"
+  },
+  {
+   "name": "WFFloraHairSP4",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\WindField\\Hair\\Flora\\WFFloraHairSP4.jpg"
+  },
+  {
+   "name": "WFFloraHairSP3",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\WindField\\Hair\\Flora\\WFFloraHairSP3.jpg"
+  },
+  {
+   "name": "WFFloraHairSP2",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\WindField\\Hair\\Flora\\WFFloraHairSP2.jpg"
+  },
+  {
+   "name": "WFFloraCapT",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\WindField\\Hair\\Flora\\WFFloraCapT.jpg"
+  },
+  {
+   "name": "WFFloraCapN",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\WindField\\Hair\\Flora\\WFFloraCapN.jpg"
+  },
+  {
+   "name": "V2_BLK_RN_1002",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.RN.1002.jpg"
+  },
+  {
+   "name": "V2_BLK_RN_1001",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.RN.1001.jpg"
+  },
+  {
+   "name": "V2_BLK_OP_1002",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.OP.1002.jpg"
+  },
+  {
+   "name": "V2_BLK_OP_1001",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.OP.1001.jpg"
+  },
+  {
+   "name": "V2_BLK_NM_1002",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.NM.1002.jpg"
+  },
+  {
+   "name": "V2_BLK_NM_1001",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.NM.1001.jpg"
+  },
+  {
+   "name": "V2_BLK_ML_1002",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.ML.1002.jpg"
+  },
+  {
+   "name": "V2_BLK_ML_1001",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.ML.1001.jpg"
+  },
+  {
+   "name": "V2_BLK_BC_1002",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.BC.1002.jpg"
+  },
+  {
+   "name": "V2_BLK_BC_1001",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\yukatanhouse\\StreetMagMagLingerie\\V2.BLK.BC.1001.jpg"
+  },
+  {
+   "name": "Tracy_tx_In_Roughness",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Arryn\\Tracy_Heels_G8F\\Tracy_tx_In_Roughness.jpg"
+  },
+  {
+   "name": "Tracy_tx_In_Color",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Arryn\\Tracy_Heels_G8F\\Tracy_tx_In_Color.jpg"
+  },
+  {
+   "name": "Tracy_tx_BCW_4k",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Arryn\\Tracy_Heels_G8F\\Tracy_tx_BCW_4k.jpg"
+  },
+  {
+   "name": "Tracy_tx_B_4k",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Arryn\\Tracy_Heels_G8F\\Tracy_tx_B_4k.jpg"
+  },
+  {
+   "name": "t_char_hair_parvati_f_haircap_mm.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_hair_parvati_f_haircap_mm.dds"
+  },
+  {
+   "name": "t_char_hair_parvati_f_clumps_nogog_d.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_hair_parvati_f_clumps_nogog_d.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_upper_s.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_upper_s.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_upper_n.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_upper_n.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_upper_l.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_upper_l.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_lower_s.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_lower_s.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_lower_n.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_lower_n.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_lower_l.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_lower_l.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_headgear_s.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_headgear_s.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_headgear_n.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_headgear_n.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_headgear_l.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_headgear_l.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_headgear_d.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_headgear_d.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_gear_s.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_gear_s.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_gear_n.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_gear_n.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_gear_l.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_gear_l.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_arms_s.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_arms_s.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_arms_n.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_arms_n.dds"
+  },
+  {
+   "name": "t_char_comp_parvati_f_arms_l.dds",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\t_char_comp_parvati_f_arms_l.dds"
+  },
+  {
+   "name": "spec.png",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\spec.png"
+  },
+  {
+   "name": "Render Result",
+   "packed": false,
+   "filepath": ""
+  },
+  {
+   "name": "Parvati_Torso",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\Desktop\\Parvati_Torso.png"
+  },
+  {
+   "name": "Parvati_Leg",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\Desktop\\Parvati_Leg.png"
+  },
+  {
+   "name": "Parvati_Arm",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\Desktop\\Parvati_Arm.png"
+  },
+  {
+   "name": "Parvati",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\Desktop\\Parvati.png"
+  },
+  {
+   "name": "norm.png",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\norm.png"
+  },
+  {
+   "name": "MTT_IO_SHP_00N",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Libraries\\Textures\\MTT_IO\\SHEER ROBE\\MTT_IO SHP 00N.jpg"
+  },
+  {
+   "name": "Logo_BM",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Immersive-DreamWorld\\Kayla High Heels\\Logo BM.jpg"
+  },
+  {
+   "name": "lmap.png",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\parvati\\lmap.png"
+  },
+  {
+   "name": "Kayla_HH_Velvet_NM",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Immersive-DreamWorld\\Kayla High Heels\\Kayla HH Velvet NM.jpg"
+  },
+  {
+   "name": "Kayla_HH_Seams_NM",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Immersive-DreamWorld\\Kayla High Heels\\Kayla HH Seams NM.jpg"
+  },
+  {
+   "name": "Kayla_HH_Metal_BM",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Immersive-DreamWorld\\Kayla High Heels\\Kayla HH Metal BM.jpg"
+  },
+  {
+   "name": "Kayla_HH_Inside_NM",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Immersive-DreamWorld\\Kayla High Heels\\Kayla HH Inside NM.jpg"
+  },
+  {
+   "name": "Kayla_HH_Inside_CM",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Immersive-DreamWorld\\Kayla High Heels\\Kayla HH Inside CM.jpg"
+  },
+  {
+   "name": "image-upscaled (5).jpeg",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\image-upscaled (5).jpeg"
+  },
+  {
+   "name": "image-upscaled (3).jpeg",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\image-upscaled (3).jpeg"
+  },
+  {
+   "name": "image-upscaled (2).jpeg",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\image-upscaled (2).jpeg"
+  },
+  {
+   "name": "image-upscaled (1).jpeg",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\AppData\\Local\\Downloads\\image-upscaled (1).jpeg"
+  },
+  {
+   "name": "GoldenPalace_WetMap",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Meipex\\M_GoldenPalace\\GoldenPalace_WetMap.jpg"
+  },
+  {
+   "name": "GoldenPalace_Trasparency",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Meipex\\M_GoldenPalace\\GoldenPalace_Trasparency.jpg"
+  },
+  {
+   "name": "GoldenPalace_Translucency",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Meipex\\M_GoldenPalace\\GoldenPalace_Translucency.jpg"
+  },
+  {
+   "name": "GoldenPalace_Specularity",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Meipex\\M_GoldenPalace\\GoldenPalace_Specularity.jpg"
+  },
+  {
+   "name": "GoldenPalace_NormalMap",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Meipex\\M_GoldenPalace\\GoldenPalace_NormalMap.jpg"
+  },
+  {
+   "name": "GoldenPalace_Displacement",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Meipex\\M_GoldenPalace\\GoldenPalace_Displacement.jpg"
+  },
+  {
+   "name": "GoldenPalace_Color",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Meipex\\M_GoldenPalace\\GoldenPalace_Color.jpg"
+  },
+  {
+   "name": "G8FBaseTorsoMapSSS_1002",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseTorsoMapSSS_1002.jpg"
+  },
+  {
+   "name": "G8FBaseTorsoMapS_1002",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseTorsoMapS_1002.jpg"
+  },
+  {
+   "name": "G8FBaseTorsoMapB_1002",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseTorsoMapB_1002.jpg"
+  },
+  {
+   "name": "G8FBaseMouthMapD_1005",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseMouthMapD_1005.jpg"
+  },
+  {
+   "name": "G8FBaseMouthMapB_1005",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseMouthMapB_1005.jpg"
+  },
+  {
+   "name": "G8FBaseLegsMapSSS_1003",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseLegsMapSSS_1003.jpg"
+  },
+  {
+   "name": "G8FBaseLegsMapS_1003",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseLegsMapS_1003.jpg"
+  },
+  {
+   "name": "G8FBaseLegsMapB_1003",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseLegsMapB_1003.jpg"
+  },
+  {
+   "name": "G8FBaseFaceMapSSS_1001",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseFaceMapSSS_1001.jpg"
+  },
+  {
+   "name": "G8FBaseFaceMapS_1001",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseFaceMapS_1001.jpg"
+  },
+  {
+   "name": "G8FBaseFaceMapB_1001",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseFaceMapB_1001.jpg"
+  },
+  {
+   "name": "G8FBaseEyesB_1007",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseEyesB_1007.jpg"
+  },
+  {
+   "name": "G8FBaseEyes01_1007",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseEyes01_1007.jpg"
+  },
+  {
+   "name": "G8FBaseEyelashes_1006",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseEyelashes_1006.jpg"
+  },
+  {
+   "name": "G8FBaseArmsMapSSS_1004",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseArmsMapSSS_1004.jpg"
+  },
+  {
+   "name": "G8FBaseArmsMapS_1004.001",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseArmsMapS_1004.jpg"
+  },
+  {
+   "name": "G8FBaseArmsMapS_1004",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseArmsMapS_1004.jpg"
+  },
+  {
+   "name": "G8FBaseArmsMapB_1004",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\DAZ\\Characters\\Genesis8\\FemaleBase\\G8FBaseArmsMapB_1004.jpg"
+  },
+  {
+   "name": "cgi0422_nadia_Glove_Normal",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Color Galeria\\CGI 0422 Nadia Bodysuit\\cgi0422_nadia_Glove_Normal.png"
+  },
+  {
+   "name": "cgi0422_nadia_Glove_Diffuse",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Color Galeria\\CGI 0422 Nadia Bodysuit\\cgi0422_nadia_Glove_Diffuse.jpg"
+  },
+  {
+   "name": "cgi0422_multi_wllcoat",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\Color Galeria\\CGI 0422 Nadia Bodysuit\\cgi0422_multi_wllcoat.jpg"
+  },
+  {
+   "name": "Bodystocking_tran03_obsessive03",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\RainbowLight\\Bodystocking(G8F)\\Bodystocking_tran03_obsessive03.jpg"
+  },
+  {
+   "name": "AGD--Sofie8FullMats--e8 eye 1.jpg",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\A Glass Darkly\\AGD Sofie 8\\Iray\\AGD--Sofie8FullMats--e8 eye 1.jpg"
+  },
+  {
+   "name": "20WFFloraHairSSS",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\WindField\\Hair\\Flora\\SSS\\20WFFloraHairSSS.jpg"
+  },
+  {
+   "name": "20WFFloraHairS",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\WindField\\Hair\\Flora\\20WFFloraHairS.jpg"
+  },
+  {
+   "name": "20WFFloraHair",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\..\\Public\\Documents\\My DAZ 3D Library\\Runtime\\Textures\\WindField\\Hair\\Flora\\20WFFloraHair.jpg"
+  },
+  {
+   "name": "1K-walllpaper_27-normal.webp",
+   "packed": true,
+   "filepath": "//..\\..\\..\\..\\..\\..\\Downloads\\1K-walllpaper_27-normal.webp"
+  }
+ ],
+ "actions": []
+}

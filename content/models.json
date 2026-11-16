@@ -73,7 +73,7 @@
       "license": "SmutBase intake via Western Heart (roster/parvati) — see western-heart intake records",
       "profile": "megami",
       "tekkenBase": "Jun Kazama",
-      "notes": "Western Heart fighter Megami (source model: Parvati). 52-bone rig, 65 embedded textures, ~311K tris. Meshopt-packed 30.9MB -> 19.5MB (textures/skin preserved, verified parse). Owner flag: clothing textures incomplete in source — WH fix lane; refresh pending. Moves: content/movesets/megami.json (real WH data, Jun Kazama/TTT2)."
+      "notes": "Western Heart fighter Megami (source model: Parvati). Served build: 52-bone rig, 65 embedded textures, ~311K tris. Meshopt-packed 30.9MB -> 19.5MB (textures/skin preserved, verified parse). SOURCE (release megami-source-parvati-20261116, 2026-11-16): Parvati(Commission).blend 595,860,144 B sha cfc9864a15b03989b9dcb559e5fffc02bde8075f26472eeb4308500f01a8612a — armature Parvati 469 bones, 474 morphs (475 key blocks incl. base Basic on mesh geometry-5), 55 meshes, 123 packed textures, 0 actions; clothing textures ARE in the source (packed XF/YF02/Tracy/Kayla/GoldenPalace sets) — the old 'incomplete' flag described the stripped conversion, closed 2026-11-16. Full census: docs/build-a-bitch/models/megami/CENSUS.json. Moves: content/movesets/megami.json (real WH data, Jun Kazama/TTT2)."
     },
     {
       "name": "Chatur",

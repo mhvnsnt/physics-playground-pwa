@@ -442,9 +442,23 @@ Integration path: offline bake of paired clips (retarget SMPL-X/SMPL → GLB pai
 - **Softbody PRO download attachment** — page + $0 price verified; whether the file downloads without login/follow not confirmed.
 - **Faceit (paid, 52 ARKit shape keys + iPhone/webcam mocap)** and **KeenTools FaceBuilder (15-day trial, then subscription)** — noted as paid face options, not ranked; the free face path is Diffeomorphic FACS + Rigify face rig + BlenRig 6.
 
-## 10. REAL ROOMS + PROPS — PENDING (lane (7) running)
+## 10. REAL ROOMS + PROPS — ROOMS DONE (lane (7), 2026-11-16)
 
-Save all the film's rooms first — dining, gym, bathroom, car, reststop, lab from the life-cut workdirs (`~/workspace/_adri-biofilm-20261108/life-cut/www/` + `life-cut-v2/www/`) — as reusable repo assets, not code locked in a film page. Then pull REAL prop models: real food, real plates, real tables, real toilets, real bathroom fixtures. Top free sources (Sketchfab, Poly Haven, Quixel, archive.org first for game pulls). No primitives, no hand-tooled props, ever. Lane (7) is extracting the 6 rooms to standalone GLBs; prop pulls follow.
+**5 of 6 film rooms extracted as standalone GLBs from the real film scenes — own-eyes verified, no numbers-only sign-off.** Method (real export, no rebuild): loaded the actual Life Cut v2 film page headless (headless Chromium), waited for `__ready`, exported each `SETS[<name>].group` — the group the page's own `buildSets()` built — with the stock three.js r147 `GLTFExporter` (from the `three@0.147.0` npm tarball; unpkg 404'd and jsDelivr 503'd on direct file URLs, the tarball path worked). Options `{binary:true, onlyVisible:false}`, textures embedded. Film files/frames untouched.
+
+| Room | File | Size | Meshes | Bbox (m) |
+|---|---|---|---|---|
+| Dining | `rooms/room-dining.glb` | 76,028 B | 17 | 9.0 × 3.4 × 9.0 |
+| Gym | `rooms/room-gym.glb` | 68,452 B | 16 | 10.0 × 3.4 × 10.0 |
+| Bathroom | `rooms/room-bathroom.glb` | 38,480 B | 12 | 8.0 × 3.2 × 8.0 |
+| Car | `rooms/room-car.glb` | 63,060 B | 18 | 70 × 16 × 63.1 (road/sky dominate; cabin ~2×2×3 m) |
+| Reststop | `rooms/room-reststop.glb` | 45,704 B | 13 | 14.0 × 2.71 × 14.0 |
+
+**Verification, all three ways:** (1) GLB parse — mesh counts match the source scene exactly, texture repeats preserved (dining 4,4; bathroom 3,2; car 1,3), car tri-count audit confirms the 560-tri steering-wheel torus; (2) GLTFLoader load-back, 0 errors, counts/bboxes identical; (3) **own-eyes renders vs reference renders of the real film page** (rig hidden, frames 100/400/700/1100/1245) — every pair checked. Contents match in all five: dining counter/plates/glass/pendant/art; gym mirror/mat/dumbbells/kettlebell/bench; bathroom tile/vanity/sink/mirror/towel/mat; car dash/seats/wheel/pillars/road/sky; reststop door/legible REST STOP sign/parked car. Pixel spot-check with film-matched lighting: gym floor film (130,133,138) vs GLB render (129,132,137) — identical. Two scares chased down and cleared: gym floor looking light was viewer lighting, not the GLB; first car "wheel" view was blocked by the camera sitting behind the seatback — re-shot over the seat, wheel torus + column + dash + road all visible.
+**Lab — no GLB.** The lab is not a 3D set at all: it's a 2D DOM overlay (`#lab` + `<canvas id="labCv">`, `drawLab` 2D instrument panel). No substitute was improvised. Real alternative, for the coordinator's call: preserve the lab as a standalone 2D canvas module (port `drawLab` + its data feed) or a baked screenshot texture — not a GLB room. Documented in the manifest.
+**Named notes (seen with own eyes, not defects in the GLBs):** the film's own bathroom and car cameras are the known bad angles (owner complaint) — the GLBs hold the full rooms and render better than the film's framing. Mirrors render near-black in a viewer with no environment map (same as the film, which also has no envmap); a game scene with an envmap will show them properly. Dining pendant bulb emissive 1.4 was clamped to 1.0 by the stock exporter — bulb slightly less hot than in the film. **Honest scope:** the film's rooms as authored ARE primitive-built sets (boxes/cylinders/spheres + canvas textures). The GLBs faithfully preserve that construction — they are not high-poly real-asset rooms. Pulling REAL food/plates/tables/toilets is separate realism-stack work; this lane did not fake it.
+**Landed in this repo:** `rooms/room-{dining,gym,bathroom,car,reststop}.glb` + `rooms/ROOMS-MANIFEST.md` (per-room source, dimensions, contents, method, verification, lab note). Scripts + proof renders stay in the workdir (`~/workspace/_realism-stack-20261116/rooms/`): `export-rooms.py`, `verify-rooms.py`, `verify.html`, `source-inventory.json`, `verify-*.png` / `verify2-*.png` (GLB renders), `ref-*.png` (film-page references).
+**Props — next:** pull REAL prop models: real food, real plates, real tables, real toilets, real bathroom fixtures. Top free sources (Sketchfab, Poly Haven, Quixel, archive.org first for game pulls). No primitives, no hand-tooled props, ever.
 
 ---
 
@@ -497,7 +511,9 @@ Save all the film's rooms first — dining, gym, bathroom, car, reststop, lab fr
 | (12) | Rapier + three-mesh-bvh two-body contact rig | RUNNING |
 | (10b) | SquishyFX videos + free-tools evaluation + clean-room own-build spec | DONE 2026-11-16 (folded into §4) |
 | (6) | Per-model base/author audit + native packs | DONE 2026-11-16 (folded into §9; count correction 62 entries / 51 unique characters) |
-| (7) | Rooms extraction (6 film rooms → standalone GLBs) | RUNNING |
+| (7) | Rooms extraction (6 film rooms → standalone GLBs) | DONE 2026-11-16 (folded into §10; 5 GLBs landed, lab is 2D — no GLB) |
+| (S2) | Source-backfill audit — per-model source inventory (where every model's .blend/base/textures live, what to pull) | LAUNCHED 2026-11-16 (coordinator lane; research only) |
+| — | Real prop pulls — food/plates/tables/toilets/bathroom fixtures (Sketchfab, Poly Haven, Quixel, archive.org first) | QUEUED |
 | (P1–P9) | PULL-100% pull lanes — MetaHuman, DAZ Studio + Diffeomorphic, Character Creator, VRoid, MakeHuman/MPFB2, FACS, Audio2Face, SexLab + LoversLab frameworks, top sextech sweep | QUEUED (owner order 2026-11-16 ~09:30 EST; artifacts, not lists) |
 | (S1) | Megami source pull — actual bones/joints/morphs/keys from the Parvati source into the PP repo (closes the morph-count gap) | LAUNCHED 2026-11-16 ~09:37 EST (parent lane) |
 | — | OpenFaceFX + three-mediapipe-rig wiring | QUEUED (next) |
@@ -517,7 +533,8 @@ Save all the film's rooms first — dining, gym, bathroom, car, reststop, lab fr
 - Primary peer-reviewed orgasm physiology source not yet fetched — do not hardcode 0.8 s / HR / oxytocin numbers.
 - Mixamo + SOFA + HRA CDN need browser-lane / direct verification before they can be ranked or built on.
 - The served (PR #160 meshopt) GLB files' vertex density in contact/jiggle zones is unmeasured — integration lanes must report required-vs-served numbers per model, per the topology-floor rule, rather than proxying.
-- Most served models' source files are NOT in the repo (owner order 2026-11-16 ~09:31 EST: source comes with the model from the start). Backfill audit owed for all 51 unique characters before any pack-fit claim that depends on a source .blend is final.
+- Most served models' source files are NOT in the repo (owner order 2026-11-16 ~09:31 EST: source comes with the model from the start). Backfill audit owed for all 51 unique characters before any pack-fit claim that depends on a source .blend is final. (Audit lane S2 launched 2026-11-16; Megami/Parvati pull lane S1 launched by parent 2026-11-16 ~09:37 EST.)
+- Rooms: 5 of 6 film rooms extracted as GLBs (lab is a 2D DOM overlay, not a 3D set — preserve as a 2D canvas module or baked texture, not a GLB). The film's rooms as authored are primitive-built sets; REAL food/plates/tables/toilets/bathroom fixtures are still to pull (Sketchfab, Poly Haven, Quixel, archive.org first for game pulls).
 
 ---
-*Living log: append new owner orders here with dates, in his words where it matters. Next update: lanes (7), (11), (12) results + PULL-100% lanes (P1–P9) + ritual findings.*
+*Living log: append new owner orders here with dates, in his words where it matters. Next update: lanes (11), (12) results + PULL-100% lanes (P1–P9) + source-backfill audit (S2) + ritual findings.*

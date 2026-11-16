@@ -1,0 +1,310 @@
+{
+ "lane": "W11 LAFAN1 -> Adri",
+ "date": "2026-11-16",
+ "licence": "LAFAN1 CC BY-NC-ND 4.0 \u2014 internal motion-matching DB / proof ONLY, not shipped commercial clips without owner decision",
+ "source_clips": {
+  "walk1": {
+   "bvh": "LAFAN1_walk1_subject1_f6030-6209.bvh",
+   "frames": "6030-6209",
+   "duration_s": 6.0,
+   "source_root_speed_m_s": 1.01
+  },
+  "run1": {
+   "bvh": "LAFAN1_run1_subject2_f3390-3569.bvh",
+   "frames": "3390-3569",
+   "duration_s": 6.0,
+   "source_root_speed_m_s": 2.53
+  },
+  "sprint1": {
+   "bvh": "LAFAN1_sprint1_subject2_f2235-2324.bvh",
+   "frames": "2235-2324",
+   "duration_s": 3.0,
+   "source_root_speed_m_s": 4.92
+  },
+  "dance1": {
+   "bvh": "LAFAN1_dance1_subject1_f1770-1949.bvh",
+   "frames": "1770-1949",
+   "duration_s": 6.0,
+   "source_root_speed_m_s": 1.07
+  }
+ },
+ "target": {
+  "glb": "_three-bodies-20261109/glb/Adri.glb",
+  "bytes": 14509328,
+  "joints": 727,
+  "verts": 22852,
+  "morphs": 0,
+  "mapped": {
+   "hips": "hips",
+   "spine1": "DEF-spine.001",
+   "spine2": "DEF-spine.002",
+   "chest": "DEF-spine.003",
+   "neck": "DEF-spine.004",
+   "head": "DEF-spine.006",
+   "shoulder.L": "DEF-shoulder.L",
+   "upperarm.L": "DEF-upper_arm.L",
+   "forearm.L": "DEF-forearm.L",
+   "hand.L": "DEF-hand.L",
+   "thigh.L": "DEF-thigh.L",
+   "shin.L": "DEF-shin.L",
+   "foot.L": "DEF-foot.L",
+   "shoulder.R": "DEF-shoulder.R",
+   "upperarm.R": "DEF-upper_arm.R",
+   "forearm.R": "DEF-forearm.R",
+   "hand.R": "DEF-hand.R",
+   "thigh.R": "DEF-thigh.R",
+   "shin.R": "DEF-shin.R",
+   "foot.R": "DEF-foot.R"
+  }
+ },
+ "retarget": {
+  "tool": "docs/build-a-bitch/tools/mocap-cleanup/retarget_noamp.py (W5, PR #203 \u2014 no AMP code path exists; primaries only, 0 secondaries)",
+  "mapped_bones": "20/20",
+  "channels": 20,
+  "secondaries": 0,
+  "note": "Fingers ship STILL: LAFAN1 is a 22-joint skeleton with no finger data (W6 rule \u2014 real finger joints exist only where a take carries hand data; nothing invented). Adri's DEF finger bones carry no animation in these clips."
+ },
+ "gate_W5": {
+  "walk1": {
+   "skate_raw_m_s": [
+    0.045,
+    0.048
+   ],
+   "skate_cleaned_m_s": [
+    0.0,
+    0.0
+   ],
+   "head_jerk": [
+    3787,
+    978
+   ],
+   "wrist_p95_mm_raw": [
+    61.2,
+    55.5
+   ],
+   "wrist_p95_mm_cleaned": [
+    61.6,
+    55.6
+   ],
+   "amplitude_root": 0.9997,
+   "pop_repair_flagged_frames": {
+    "wristL": 69,
+    "wristR": 70
+   }
+  },
+  "run1": {
+   "skate_raw_m_s": [
+    0.081,
+    0.067
+   ],
+   "skate_cleaned_m_s": [
+    0.0,
+    0.0
+   ],
+   "head_jerk": [
+    19875,
+    2821
+   ],
+   "wrist_p95_mm_raw": [
+    128.5,
+    151.6
+   ],
+   "wrist_p95_mm_cleaned": [
+    128.9,
+    151.6
+   ],
+   "amplitude_root": 1.0056,
+   "pop_repair_flagged_frames": {
+    "wristL": 52,
+    "wristR": 32
+   }
+  },
+  "sprint1": {
+   "skate_raw_m_s": [
+    null,
+    null
+   ],
+   "skate_cleaned_m_s": [
+    null,
+    null
+   ],
+   "head_jerk": [
+    15769,
+    3237
+   ],
+   "wrist_p95_mm_raw": [
+    262.4,
+    315.9
+   ],
+   "wrist_p95_mm_cleaned": [
+    262.4,
+    315.9
+   ],
+   "amplitude_root": 0.9952,
+   "pop_repair_flagged_frames": {
+    "wristL": 3,
+    "wristR": 3
+   }
+  },
+  "dance1": {
+   "skate_raw_m_s": [
+    0.039,
+    0.034
+   ],
+   "skate_cleaned_m_s": [
+    0.0,
+    0.0
+   ],
+   "head_jerk": [
+    25811,
+    4338
+   ],
+   "wrist_p95_mm_raw": [
+    137.6,
+    151.8
+   ],
+   "wrist_p95_mm_cleaned": [
+    137.9,
+    152.0
+   ],
+   "amplitude_root": 0.995,
+   "pop_repair_flagged_frames": {
+    "wristL": 28,
+    "wristR": 30
+   }
+  }
+ },
+ "gate_overall": "pass:false SOLELY on wrist-p95 hook bar (free-swinging clips, genuine 55-316 mm/frame swing) + sprint skate null (flight phase, 2-3% plant). Skate + amplitude checks all pass. Same honest-gate framing as W5 PROOF.md section 3 \u2014 not fudged.",
+ "gait_fft_Hz": {
+  "walk1": {
+   "source": 0.66,
+   "adri": 0.66
+  },
+  "run1": {
+   "source": 1.33,
+   "adri": 1.33
+  },
+  "sprint1": {
+   "source": 1.98,
+   "adri": 1.98
+  },
+  "dance1": {
+   "source": 0.99,
+   "adri": 0.99
+  }
+ },
+ "world_delta_deg_max_per_frame": {
+  "walk1": 0.042401,
+  "run1": 0.042401,
+  "sprint1": 0.042401,
+  "dance1": 0.042401,
+  "note": "Constant offset, identical every frame (max == mean) on the spine/leg chain; arms/head 0.000. Rest-pose alignment residual, not motion error \u2014 the motion itself is identical."
+ },
+ "foot_drive_speeds_m_s_L_R": {
+  "walk1": [
+   0.97,
+   1.04
+  ],
+  "run1": [
+   1.84,
+   1.7
+  ],
+  "sprint1": [
+   4.02,
+   4.37
+  ],
+  "dance1": [
+   1.37,
+   1.45
+  ],
+  "note": "In-place retarget: drive the character at these foot-derived speeds, NOT source root speeds, or feet slide. Source root speeds: walk 1.01, run 2.53, sprint 4.92 m/s."
+ },
+ "ankle_min_height_m": {
+  "walk1": {
+   "source": [
+    0.104,
+    0.109
+   ],
+   "adri": [
+    0.099,
+    0.109
+   ]
+  },
+  "run1": {
+   "source": [
+    0.095,
+    0.091
+   ],
+   "adri": [
+    0.128,
+    0.129
+   ]
+  },
+  "sprint1": {
+   "source": [
+    0.195,
+    0.237
+   ],
+   "adri": [
+    0.223,
+    0.217
+   ]
+  },
+  "dance1": {
+   "source": [
+    0.065,
+    0.075
+   ],
+   "adri": [
+    0.092,
+    0.093
+   ]
+  },
+  "note": "Adri's ankle rides ~3 cm higher at stance bottom in run (0.128 vs 0.095 m) \u2014 in-place limb-length effect, measured not hidden; walk matches within 5 mm."
+ },
+ "outputs": {
+  "walk1": {
+   "file": "LAFAN1_walk1_Adri.glb",
+   "bytes": 14573604,
+   "sha256": "1efda1159223923550ff059d916263ffd61c007ad3b5de5952fab2f34d0d5dc3",
+   "animations": [
+    "LAFAN1_walk1 (20 ch, new)",
+    "AUTHORED_idle_60 (2183 ch, carried over from source Adri.glb)"
+   ]
+  },
+  "run1": {
+   "file": "LAFAN1_run1_Adri.glb",
+   "bytes": 14573604,
+   "sha256": "ab4230369831b97bf2b35ccdfc62608bf4540ea186f1757de300fcaeb7c15826",
+   "animations": [
+    "LAFAN1_run1 (20 ch, new)",
+    "AUTHORED_idle_60 (2183 ch, carried over from source Adri.glb)"
+   ]
+  },
+  "sprint1": {
+   "file": "LAFAN1_sprint1_Adri.glb",
+   "bytes": 14544428,
+   "sha256": "b4db1fb61a013a9207e0c92c4256636885dad5ff3930239fdc62e0157cf3c8a1",
+   "animations": [
+    "LAFAN1_sprint1 (20 ch, new)",
+    "AUTHORED_idle_60 (2183 ch, carried over from source Adri.glb)"
+   ]
+  },
+  "dance1": {
+   "file": "LAFAN1_dance1_Adri.glb",
+   "bytes": 14573608,
+   "sha256": "35c7b43e95bfba6bf85482692e42024afab4980d40a0e698158e1239e0dcebbd",
+   "animations": [
+    "LAFAN1_dance1 (20 ch, new)",
+    "AUTHORED_idle_60 (2183 ch, carried over from source Adri.glb)"
+   ]
+  }
+ },
+ "proof_video": {
+  "file": "your_files/adri-lafan1-w11-sbs-20261116.mp4",
+  "bytes": 607617,
+  "duration_s": 27.97,
+  "sha256": "99aa4461b3ef8bad18774402f6860e85d3a9235faa1d5bacff932f2ad134e55c",
+  "size": "1280x720 h264"
+ }
+}

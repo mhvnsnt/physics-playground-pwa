@@ -1,6 +1,6 @@
 # W18C — SPEC C TOOL 1 BUILD REPORT (`corrective_keys`)
 
-**Lane:** Spec C Tool 1 · **Date:** 2026-11-16 · **Status:** LANDED (PR #___ — filled on merge)
+**Lane:** Spec C Tool 1 · **Date:** 2026-11-16 · **Status:** LANDED (PR #215)
 **Spec:** `docs/build-a-bitch/ceiling/w18/NATIVE-PACKS-CLEAN-ROOM-SPEC.md` §C (Tool 1 only)
 **Proof model:** Adri (workhorse GLB) — knee (4 stages) + elbow (2 stages)
 **Proof video:** `~/workspace/your_files/adri-knee-corrective-w18c-tool1-20261116.mp4`

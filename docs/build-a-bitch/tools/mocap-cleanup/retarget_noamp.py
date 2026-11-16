@@ -27,15 +27,66 @@ strip_secondary.py. This module removes both defects structurally:
     -> filter -> plant/IK -> this retargeter. The conversion that caused
     the wrist teleports is dead; pop_repair is its replacement.
 
-Method (same documented world-space rest-delta retarget as the upstream
-tool, FK chain mode):
-  Q_target_world(t) = Q_src_world(t) * inv(Q_src_rest_world) * A *
-                      Q_target_rest_world
-where A swings the target's rest bone direction onto the source's rest
-bone direction (fixes A-pose vs T-pose). Local rotation =
-inv(parent_world(t)) * Q_target_world(t). Root translation is not
-transferred (in-place clip — drive the character at foot-derived speeds,
-not source root speeds, or feet slide).
+Method (FK chain mode). Two frames, selected by --frame:
+  world (default, stock behaviour — Adri/Kiriko/W11 validated):
+    Q_target_world(t) = Q_src_world(t) * inv(Q_src_rest_world) * A *
+                        Q_target_rest_world
+    where A swings the target's rest bone direction onto the source's
+    rest bone direction (fixes A-pose vs T-pose).
+  mean (added W16, Mae Okyra): mean-pose-reference transfer:
+    Q_target_world(t) = Q_target_rest_world *
+                        inv(mean_t(Q_src_world(t))) * Q_src_world(t)
+    The per-bone frame map M = Rt * inv(Wmean) maps the source's MEAN
+    pose over the clip (sign-aligned quaternion average) onto the
+    target's rest pose, and the clip's deviations from its mean transfer
+    through it. This is the correct form when the source's rest pose is
+    degenerate and cannot serve as the reference.
+    WHY IT EXISTS (W16, measured 2026-11-16): the LAFAN1->Mixamo source
+    GLB's rest skeleton is degenerate in POSITION space — every rest
+    bone direction (hips->spine, thigh, upperarm, ...) is +X in world
+    space, so the position-based A aligns every target bone to +X and
+    the world-frame delta is applied in the wrong frame. Adri survived
+    it (her rest world orientations happen to absorb it); Mae Okyra did
+    not — stock world-frame retarget laid her skeleton ~90 deg on its
+    side (stick figure + mesh render, foot world Y 1.58 m vs 0.07 m
+    rest). A rest-frame relative transfer (Q = Rt * inv(Rs) * Ws) was
+    tried first and FAILED: torso upright but limbs in a full split
+    (foot Y 1.37-1.66 m) — the source's rest-to-first-frame delta
+    carries a ~90-126 deg "uncollapse" rotation that must not be
+    transferred. The mean reference fixes the base orientation AND the
+    swing axes: Mae feet land at 0.07-0.37 m (source 0.07-0.25 m),
+    hips->foot angular swing 30.2 deg vs source 30.1 deg, and the same
+    mode reproduces Adri's validated walk (feet 0.07-0.29 m).
+    MEASURED FIDELITY (walk1): bone-orientation excursion from the clip
+    mean matches the source to 0.0 deg on all 20 mapped bones — the mean
+    frame preserves the angular motion exactly. Segment-direction swings
+    differ slightly by proportion (shin segment 28.5 deg vs source
+    34.1 deg) because Mae's leg proportions differ, not from lost
+    rotation. Gait FFT 0.66 Hz = source; foot min heights 0.072/0.074 m;
+    drive speed 1.91 m/s vs source 1.08 m/s — the scale effect of her
+    2.26 m frame at the same angular swing, not an error.
+    Default stays world so every validated Adri/Kiriko lane reproduces
+    bit-identical output unless --frame mean is passed.
+Local rotation = inv(parent_world(t)) * Q_target_world(t). Root
+translation is not transferred (in-place clip — drive the character at
+foot-derived speeds, not source root speeds, or feet slide).
+
+Twin drive (--twins FILE): some Rigify rigs (Mae Okyra) deform through
+PARALLEL mechanism branches — the mapped stretch bone (thigh_stretch.l)
+carries the mesh weights but the FK chain the foot/hand hangs from
+(c_thigh_fk.l / c_leg_fk.l / foot.l, arm.l / forearm.l / hand.l) is a
+separate branch that the stock retarget never animates, so feet/hands
+stay at rest while the limbs swing. A twins file maps a primary role to
+the parallel-branch nodes that must receive the SAME source world-delta:
+  {"upperarm.L": ["arm.l"], "forearm.L": ["forearm.l"],
+   "thigh.L": ["c_thigh_fk.l"], "shin.L": ["c_leg_fk.l"], ...}
+Each twin's local track is computed from the same source world-delta
+with the twin's OWN rest orientation, inside the existing per-frame
+loop, in role order — so a twin's parent world is already animated when
+a later twin/primary needs it (hand.l's parent forearm.l is a twin
+computed earlier in the same frame). Twins are recorded in the
+animation extras. No --twins file -> identical behaviour to stock.
+Twins receive no invented motion: same delta, own rest frame.
 
 Optional hand-plant IK (--plants FILE): for planted frame ranges the
 wrist is pinned to its anchor and the elbow is re-solved with the
@@ -46,7 +97,7 @@ with anchors in the TARGET model's space. No plants file -> no IK pass.
 Usage:
   retarget_noamp.py <source.glb> <clip name> <target.glb> <out.glb>
       [--fps 30] [--name NAME] [--allow-twist-follow] [--plants FILE]
-      [--drop-frozen]
+      [--drop-frozen] [--frame {world,mean}] [--twins FILE]
 """
 import json
 import re
@@ -421,6 +472,17 @@ def main():
     ap.add_argument("--plants", default=None,
                     help="JSON file of hand-plant ranges + anchors "
                          "for the two-bone IK pass")
+    ap.add_argument("--frame", choices=["world", "mean"], default="world",
+                    help="retarget frame: world = stock world-space rest-delta "
+                         "(Adri/Kiriko validated default); mean = mean-pose "
+                         "reference transfer (required when the source rest "
+                         "pose is degenerate / the target rest does not "
+                         "coincide with the source rest in world space — "
+                         "Mae Okyra)")
+    ap.add_argument("--twins", default=None,
+                    help="JSON file mapping a primary role to parallel-branch "
+                         "node names that receive the same source world-delta "
+                         "(Rigify FK branches, e.g. Mae Okyra arm.l/c_thigh_fk.l)")
     a = ap.parse_args()
     sj, sb = load(a.src)
     tj, tb_ = load(a.tgt)
@@ -435,6 +497,26 @@ def main():
     if len(keys) < 12:
         raise SystemExit(f"BLOCKED: only {len(keys)} of {len(ORDER)} body "
                          f"bones map on {a.tgt}: {keys}")
+    # -- Twin drive: parallel Rigify branches receiving the same delta.
+    twins = {}
+    if a.twins:
+        twins_raw = json.load(open(a.twins))
+        tname = {n.get("name"): i for i, n in enumerate(tj["nodes"])}
+        for role, names in twins_raw.items():
+            if role not in tm:
+                raise SystemExit(f"BLOCKED: --twins role {role!r} has no "
+                                 f"mapped primary on {a.tgt}")
+            for nm in names:
+                if nm not in tname:
+                    raise SystemExit(f"BLOCKED: --twins node {nm!r} not "
+                                     f"found in {a.tgt}")
+                if tname[nm] in tm.values():
+                    raise SystemExit(f"BLOCKED: --twins node {nm!r} is "
+                                     f"already a mapped primary")
+            twins[role] = [tname[nm] for nm in names]
+        print(f"twin drive: {sum(len(v) for v in twins.values())} twin "
+              f"nodes on {len(twins)} roles: "
+              f"{ {r: [tj['nodes'][i].get('name') for i in ns] for r, ns in twins.items()} }")
     anim = next(x for x in sj["animations"] if x.get("name") == a.clip)
     T, srot = sample(sj, sb, anim, set(sm.values()), a.fps)
 
@@ -446,26 +528,83 @@ def main():
             return R.world(m[ck])[0] - R.world(i)[0]
         return None
 
+    def twin_restdir(tn):
+        # Rest direction of a twin node from its first hierarchy child
+        # (the role-child direction is meaningless for a parallel branch).
+        kids = Tg.js["nodes"][tn].get("children") or []
+        if kids:
+            return Tg.world(kids[0])[0] - Tg.world(tn)[0]
+        return None
+
+    def qmean(arr):
+        # Sign-aligned quaternion average (double cover: flip signs to
+        # match frame 0 before averaging).
+        ref = arr[0]
+        a = arr.copy()
+        a[np.einsum("ij,j->i", a, ref) < 0] *= -1
+        m = a.mean(axis=0)
+        return m / np.linalg.norm(m)
+
+    # Mean-pose reference: source world orientations for every frame,
+    # per mapped bone, averaged. Computed once here (the main loop
+    # recomputes Ws per frame; this pass only builds the reference).
+    Wmean = {}
+    if a.frame == "mean":
+        for k in keys:
+            si = sm[k]
+            arr = np.empty((len(T), 4))
+            for f in range(len(T)):
+                sover = {n: srot[n][f] for n in srot}
+                arr[f] = S.world(si, sover)[1]
+            Wmean[k] = qmean(arr)
+
     pre = {}
     for k in keys:
         si, ti = sm[k], tm[k]
         Rs = S.world(si)[1]
         Rt = Tg.world(ti)[1]
-        ds, dt = restdir(S, sm, k, si), restdir(Tg, tm, k, ti)
-        A = qbetween(dt, ds) if ds is not None and dt is not None and \
-            np.linalg.norm(ds) > 1e-6 and np.linalg.norm(dt) > 1e-6 \
-            else np.array([0, 0, 0, 1.0])
-        pre[k] = (Rs, A, Rt)
-    tnodes = [tm[k] for k in keys]
+        if a.frame == "mean":
+            # Frame map M = Rt * inv(Wmean); A unused (identity).
+            A = np.array([0, 0, 0, 1.0])
+            M = qmul(Rt, qinv(Wmean[k]))
+        else:
+            ds, dt = restdir(S, sm, k, si), restdir(Tg, tm, k, ti)
+            A = qbetween(dt, ds) if ds is not None and dt is not None and \
+                np.linalg.norm(ds) > 1e-6 and np.linalg.norm(dt) > 1e-6 \
+                else np.array([0, 0, 0, 1.0])
+            M = None
+        tw = []
+        for tn in twins.get(k, []):
+            Rt_t = Tg.world(tn)[1]
+            if a.frame == "mean":
+                A_t = np.array([0, 0, 0, 1.0])
+                M_t = qmul(Rt_t, qinv(Wmean[k]))
+            else:
+                ds = restdir(S, sm, k, si)
+                dt_t = twin_restdir(tn)
+                A_t = qbetween(dt_t, ds) if ds is not None and \
+                    dt_t is not None and np.linalg.norm(ds) > 1e-6 and \
+                    np.linalg.norm(dt_t) > 1e-6 \
+                    else np.array([0, 0, 0, 1.0])
+                M_t = None
+            tw.append((tn, A_t, Rt_t, M_t))
+        pre[k] = (Rs, A, Rt, M, tw)
+    tnodes = []
+    for k in keys:
+        tnodes.append(tm[k])
+        tnodes.extend(tn for tn, _, _, _ in pre[k][4])
     out = {n: np.empty((len(T), 4)) for n in tnodes}
     for f in range(len(T)):
         sover = {n: srot[n][f] for n in srot}
         tover = {}
         for k in keys:  # ORDER is parent-first
             si, ti = sm[k], tm[k]
-            Rs, A, Rt = pre[k]
+            Rs, A, Rt, M, tw = pre[k]
             Ws = S.world(si, sover)[1]
-            Q = qmul(qmul(qmul(Ws, qinv(Rs)), A), Rt)
+            if a.frame == "mean":
+                Q = qmul(M, Ws)
+            else:
+                Q = qmul(qmul(qmul(Ws, qinv(Rs)), A), Rt)
             par = Tg.parent.get(ti)
             Pw = Tg.world(par, tover)[1] if par is not None else \
                 np.array([0, 0, 0, 1.0])
@@ -475,6 +614,24 @@ def main():
                 L = -L
             tover[ti] = L
             out[ti][f] = L
+            # Twin drive: same source world-delta, twin's own rest frame.
+            # Twins are computed in role order, so a twin's parent world
+            # already includes any earlier twin/primary (e.g. hand.l's
+            # parent forearm.l is a twin computed earlier this frame).
+            for tn, A_t, Rt_t, M_t in tw:
+                if a.frame == "mean":
+                    Q_t = qmul(M_t, Ws)
+                else:
+                    Q_t = qmul(qmul(qmul(Ws, qinv(Rs)), A_t), Rt_t)
+                par_t = Tg.parent.get(tn)
+                Pw_t = Tg.world(par_t, tover)[1] if par_t is not None else \
+                    np.array([0, 0, 0, 1.0])
+                L_t = qmul(qinv(Pw_t), Q_t)
+                L_t /= np.linalg.norm(L_t)
+                if f and np.dot(L_t, out[tn][f - 1]) < 0:
+                    L_t = -L_t
+                tover[tn] = L_t
+                out[tn][f] = L_t
 
     extras_secondary = {"secondary": 0, "secondary_modes": [],
                         "amp": "OFF (no amplification code path exists "
@@ -583,8 +740,13 @@ def main():
           "channels": [], "samplers": [],
           "extras": {"source": f"{a.src}#{a.clip}",
                      "method": "docs/build-a-bitch/tools/mocap-cleanup/"
-                               "retarget_noamp.py world-space rest-delta, "
-                               "AMP OFF, primary-only",
+                               "retarget_noamp.py " +
+                               ("world-space rest-delta" if a.frame == "world"
+                                else "mean-pose-reference transfer") +
+                               ", AMP OFF, primary-only",
+                     "frame": a.frame,
+                     "twins": {k: [tj["nodes"][i].get("name") for i in ns]
+                               for k, ns in twins.items()},
                      "mapped": {k: tj["nodes"][tm[k]].get("name")
                                 for k in keys},
                      "secondary": extras_secondary}}
@@ -614,7 +776,9 @@ def main():
         f.write(binb)
     print("RETARGET-NOAMP", a.tgt, "->", a.out, "mapped", len(keys), "/",
           len(ORDER), "channels", len(tnodes),
-          "secondary", extras_secondary["secondary"])
+          "secondary", extras_secondary["secondary"],
+          "frame", a.frame,
+          "twins", sum(len(v) for v in twins.values()))
 
 
 if __name__ == "__main__":

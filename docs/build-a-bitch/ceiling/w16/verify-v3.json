@@ -1,0 +1,98 @@
+{
+ "clip": "LAFAN1_walk1_MaeOkyra",
+ "source": "LAFAN1_walk1_subject1_f6030-6209 (180f @ 30fps, 6.0 s), via LAFAN1_walk1_mixamo.glb STUDY_v5_bvh",
+ "target_glb": "out/LAFAN1_walk1_MaeOkyra_v3.glb",
+ "target_sha256": "0c9525eb75fc211a69dd3ffc9ec4e2d75f12e4232c7821b65f0938c750e09db2",
+ "target_bytes": 6654552,
+ "frame": "mean",
+ "twins": {
+  "upperarm.L": [
+   "arm.l"
+  ],
+  "upperarm.R": [
+   "arm.r"
+  ],
+  "forearm.L": [
+   "forearm.l"
+  ],
+  "forearm.R": [
+   "forearm.r"
+  ],
+  "thigh.L": [
+   "c_thigh_fk.l"
+  ],
+  "thigh.R": [
+   "c_thigh_fk.r"
+  ],
+  "shin.L": [
+   "c_leg_fk.l"
+  ],
+  "shin.R": [
+   "c_leg_fk.r"
+  ]
+ },
+ "channels": 28,
+ "mapped": 20,
+ "secondary": 0,
+ "amp": "OFF",
+ "duration_s": {
+  "source": 6.0,
+  "target": 6.0
+ },
+ "gait_fft_peak_hz": {
+  "source": 0.66,
+  "target": 0.66
+ },
+ "foot_min_height_m": {
+  "foot.l": 0.072,
+  "foot.r": 0.074
+ },
+ "foot_height_range_m": {
+  "foot.l": [
+   0.07,
+   0.37
+  ],
+  "foot.r": [
+   0.07,
+   0.35
+  ],
+  "source_l": [
+   0.07,
+   0.24
+  ],
+  "source_r": [
+   0.07,
+   0.25
+  ]
+ },
+ "foot_plant_pct": {
+  "foot.l": 22,
+  "foot.r": 25
+ },
+ "bone_orientation_excursion_from_clip_mean_deg_max_diff_source_vs_target": 0.0,
+ "hips_to_foot_angular_swing_deg": {
+  "source": 30.1,
+  "target": 30.2
+ },
+ "shin_segment_swing_deg": {
+  "source": 34.1,
+  "target": 28.5,
+  "note": "proportion effect, not rotation loss (bone rotations match to 0.0 deg)"
+ },
+ "drive_speed_m_per_s_at_1.32_steps_per_s": {
+  "source": 1.08,
+  "target": 1.91,
+  "note": "scale effect of her 2.26 m frame / 1.53 m legs at the same angular swing"
+ },
+ "gate": {
+  "foot_skate_raw_to_cleaned_m_per_s": "0.045/0.048 -> 0.0/0.0",
+  "root_amplitude": 0.9997,
+  "wrist_p95_mm_vs_18mm_hook_bar": 61.6,
+  "wrist_note": "free-swinging walk arm; hook bar does not apply (W5 PROOF.md s3 / W11 framing)"
+ },
+ "proof_video": {
+  "path": "~/workspace/your_files/mae-okyra-walk1-proof-w16-20261116.mp4",
+  "duration_s": 23.0,
+  "sha256": "b3eeddf65f96635e6f515399846d126a0cb1e93adc1d439dc1e137708116293a"
+ }
+}

@@ -1,0 +1,536 @@
+{
+ "source": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v3an.blend",
+ "dest": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v4an.blend",
+ "target_f63_world": [
+  0.0099,
+  0.2032,
+  0.8851
+ ],
+ "anus_f63_world": [
+  0.0105,
+  0.1126,
+  0.8994
+ ],
+ "shift_world_m": [
+  -0.00061,
+  0.09056,
+  -0.01427
+ ],
+ "shift_world_mm": 91.7,
+ "shift_world_components_mm": {
+  "x": -0.6,
+  "y_backward": 90.6,
+  "z_down": 14.3
+ },
+ "rest_trunk_axis_U_world": [
+  -0.0128,
+  0.1045,
+  0.9944
+ ],
+ "anus_centroid_before_local": [
+  0.0,
+  0.0308,
+  0.9401
+ ],
+ "anus_centroid_after_local": [
+  -0.0006,
+  0.1213,
+  0.9258
+ ],
+ "anus_up_before_mm": -179.0,
+ "anus_up_after_mm": -183.8,
+ "moved_objects": {
+  "ANUS_BONE_CoccyxTip": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.0404,
+    -0.1229,
+    0.9424
+   ],
+   "world_after": [
+    0.0398,
+    -0.0323,
+    0.9282
+   ],
+   "keys_shifted": 48,
+   "world_error_mm": 0.0
+  },
+  "ANUS_BONE_Isch_L": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.076,
+    -0.0952,
+    0.9326
+   ],
+   "world_after": [
+    0.0754,
+    -0.0046,
+    0.9183
+   ],
+   "keys_shifted": 0,
+   "world_error_mm": 0.0
+  },
+  "ANUS_BONE_Isch_R": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.005,
+    -0.0952,
+    0.9326
+   ],
+   "world_after": [
+    0.0044,
+    -0.0046,
+    0.9183
+   ],
+   "keys_shifted": 0,
+   "world_error_mm": 0.0
+  },
+  "ANUS_BONE_PerinealBody": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.0404,
+    -0.038,
+    0.938
+   ],
+   "world_after": [
+    0.0398,
+    0.0526,
+    0.9237
+   ],
+   "keys_shifted": 0,
+   "world_error_mm": 0.0
+  },
+  "ANUS_BONE_PubicSymph": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.0404,
+    -0.1425,
+    0.9789
+   ],
+   "world_after": [
+    0.0398,
+    -0.0519,
+    0.9646
+   ],
+   "keys_shifted": 0,
+   "world_error_mm": 0.0
+  },
+  "ANUS_BONE_SacrumTip": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.0404,
+    -0.1309,
+    0.9717
+   ],
+   "world_after": [
+    0.0398,
+    -0.0403,
+    0.9574
+   ],
+   "keys_shifted": 0,
+   "world_error_mm": 0.0
+  },
+  "ANUS_CollisionProxy": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.0001,
+    -0.0019,
+    -0.0009
+   ],
+   "world_after": [
+    -0.0005,
+    0.0887,
+    -0.0152
+   ],
+   "keys_shifted": 102,
+   "world_error_mm": 0.0
+  },
+  "ANUS_Lattice": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.0405,
+    -0.0121,
+    0.9401
+   ],
+   "world_after": [
+    0.0399,
+    0.0784,
+    0.9258
+   ],
+   "keys_shifted": 102,
+   "world_error_mm": 0.0
+  },
+  "ANUS_LatticeSmall": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.0405,
+    -0.0121,
+    0.9401
+   ],
+   "world_after": [
+    0.0399,
+    0.0784,
+    0.9258
+   ],
+   "keys_shifted": 102,
+   "world_error_mm": 0.0
+  },
+  "ANUS_CanalTube": {
+   "delta_world": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "loc_delta": [
+    -0.00061,
+    0.09056,
+    -0.01427
+   ],
+   "world_before": [
+    0.0405,
+    -0.0448,
+    -0.0009
+   ],
+   "world_after": [
+    0.0399,
+    0.0457,
+    -0.0152
+   ],
+   "keys_shifted": 102,
+   "world_error_mm": 0.0
+  }
+ },
+ "assembly_moved": {
+  "ANUS_BONE_CoccyxTip": 48,
+  "ANUS_BONE_Isch_L": 0,
+  "ANUS_BONE_Isch_R": 0,
+  "ANUS_BONE_PerinealBody": 0,
+  "ANUS_BONE_PubicSymph": 0,
+  "ANUS_BONE_SacrumTip": 0,
+  "ANUS_CollisionProxy": 102,
+  "ANUS_Lattice": 102,
+  "ANUS_LatticeSmall": 102
+ },
+ "boundary_loops_found": 33,
+ "old_hole_loop_edges": 22,
+ "old_hole_faces_filled": 1,
+ "new_hole_cut": null,
+ "new_hole_note": "no cut: new spot is in the open cleft (no floor skin there); tube/rim sit in the gap, lattices push the walls apart",
+ "verts_after_hole_edit": 20516,
+ "faces_after_hole_edit": 20309,
+ "shape_keys_bad_vert_count": [],
+ "surface_deform_before": [
+  [
+   2,
+   "SurfaceDeform_belly",
+   "Kiriko Mesh.belly_sim",
+   1.0
+  ],
+  [
+   3,
+   "SurfaceDeform_breast_L",
+   "Kiriko Mesh.breast_L_sim",
+   1.0
+  ],
+  [
+   4,
+   "SurfaceDeform_breast_R",
+   "Kiriko Mesh.breast_R_sim",
+   1.0
+  ],
+  [
+   5,
+   "SurfaceDeform_pelvis_rear",
+   "Kiriko Mesh.pelvis_rear_sim",
+   1.0
+  ],
+  [
+   6,
+   "SurfaceDeform_thigh_L",
+   "Kiriko Mesh.thigh_L_sim",
+   1.0
+  ],
+  [
+   7,
+   "SurfaceDeform_thigh_R",
+   "Kiriko Mesh.thigh_R_sim",
+   1.0
+  ]
+ ],
+ "surface_deform_rebound": {
+  "SurfaceDeform_belly": {
+   "bind_result": "{'FINISHED'}",
+   "is_bound": true,
+   "target": "Kiriko Mesh.belly_sim"
+  },
+  "SurfaceDeform_breast_L": {
+   "bind_result": "{'FINISHED'}",
+   "is_bound": true,
+   "target": "Kiriko Mesh.breast_L_sim"
+  },
+  "SurfaceDeform_breast_R": {
+   "bind_result": "{'FINISHED'}",
+   "is_bound": true,
+   "target": "Kiriko Mesh.breast_R_sim"
+  },
+  "SurfaceDeform_pelvis_rear": {
+   "bind_result": "{'FINISHED'}",
+   "is_bound": true,
+   "target": "Kiriko Mesh.pelvis_rear_sim"
+  },
+  "SurfaceDeform_thigh_L": {
+   "bind_result": "{'FINISHED'}",
+   "is_bound": true,
+   "target": "Kiriko Mesh.thigh_L_sim"
+  },
+  "SurfaceDeform_thigh_R": {
+   "bind_result": "{'FINISHED'}",
+   "is_bound": true,
+   "target": "Kiriko Mesh.thigh_R_sim"
+  }
+ },
+ "modifier_stack_after_rebind": [
+  "Armature SkinBinding",
+  "Subsurf",
+  "SurfaceDeform_belly",
+  "SurfaceDeform_breast_L",
+  "SurfaceDeform_breast_R",
+  "SurfaceDeform_pelvis_rear",
+  "SurfaceDeform_thigh_L",
+  "SurfaceDeform_thigh_R",
+  "ANUS_Lattice",
+  "ANUS_LatticeSmall"
+ ],
+ "canal_axis_new": [
+  -0.0001,
+  -0.2138,
+  0.9769
+ ],
+ "canal_forward_tilt_deg": 12.3,
+ "mucosa_improved": true,
+ "rings_rebuilt_double_wall": {
+  "ANUS_EAS_Ring": {
+   "stations": 4,
+   "verts": 256
+  },
+  "ANUS_IAS_Ring": {
+   "stations": 4,
+   "verts": 256
+  }
+ },
+ "rim_torus": {
+  "verts": 384,
+  "major_m": 0.0115,
+  "minor_m": 0.002
+ },
+ "drivers_added": [
+  "ANUS_IAS_Ring ANUS_OPEN",
+  "ANUS_EAS_Ring ANUS_OPEN",
+  "ANUS_RimTorus ANUS_OPEN"
+ ],
+ "bone_frame_remeasured_rest_mm": {
+  "Isch_L": {
+   "up_mm": -190.0,
+   "fwd_mm": -34.0,
+   "right_mm": 46.4
+  },
+  "Isch_R": {
+   "up_mm": -199.8,
+   "fwd_mm": -34.7,
+   "right_mm": -43.1
+  },
+  "CoccyxTip": {
+   "up_mm": -149.6,
+   "fwd_mm": 3.3,
+   "right_mm": 0.1
+  },
+  "VulvaPosteriorEdge": {
+   "up_mm": -181.9,
+   "fwd_mm": 8.7,
+   "right_mm": -9.9
+  }
+ },
+ "anus_verge_new_anat_mm": {
+  "up_mm": -171.6,
+  "fwd_mm": 149.3,
+  "right_mm": -0.6
+ },
+ "anus_verge_new_world": [
+  0.0399,
+  0.0785,
+  0.9258
+ ],
+ "anus_up_vs_ischial_tuberosity_mm": 28.2,
+ "verify": {
+  "tube_rim_diameter_m": {
+   "f1_rest": 0.0074,
+   "peak_frame_63": 0.023,
+   "f160_rest": 0.006
+  },
+  "rim_torus_diameter_m": {
+   "f1_rest": 0.0013,
+   "peak_frame_63": 0.004,
+   "f160_rest": 0.001
+  },
+  "driver_eval": {
+   "1": {
+    "anus_relax": 0.083,
+    "tube_open": 0.083,
+    "ias_open": 0.083,
+    "eas_open": 0.083,
+    "rim_open": 0.083
+   },
+   "63": {
+    "anus_relax": 1.0,
+    "tube_open": 1.0,
+    "ias_open": 1.0,
+    "eas_open": 1.0,
+    "rim_open": 1.0
+   },
+   "160": {
+    "anus_relax": 0.0,
+    "tube_open": 0.0,
+    "ias_open": 0.0,
+    "eas_open": 0.0,
+    "rim_open": 0.0
+   }
+  },
+  "ring_normals": {
+   "ANUS_IAS_Ring": {
+    "faces": 256,
+    "non_radial_faces": 28
+   },
+   "ANUS_EAS_Ring": {
+    "faces": 256,
+    "non_radial_faces": 27
+   },
+   "ANUS_RimTorus": {
+    "faces": 384,
+    "non_radial_faces": 32
+   }
+  },
+  "surface_deform_bound": {
+   "SurfaceDeform_belly": true,
+   "SurfaceDeform_breast_L": true,
+   "SurfaceDeform_breast_R": true,
+   "SurfaceDeform_pelvis_rear": true,
+   "SurfaceDeform_thigh_L": true,
+   "SurfaceDeform_thigh_R": true
+  },
+  "spread_keys_at_frames": {
+   "1": {
+    "APR_ButtSpread01_Left": 0.0,
+    "APR_ButtSpread01_Right": 0.0,
+    "APR_AnusSpread01_Left": 0.0,
+    "APR_AnusSpread01_Right": 0.0,
+    "APR_AnusSpread05": 0.0,
+    "AP_Shape_AnusWiden": 0.0,
+    "Anus Gape": 0.0
+   },
+   "63": {
+    "APR_ButtSpread01_Left": 0.0,
+    "APR_ButtSpread01_Right": 0.0,
+    "APR_AnusSpread01_Left": 0.0,
+    "APR_AnusSpread01_Right": 0.0,
+    "APR_AnusSpread05": 0.0,
+    "AP_Shape_AnusWiden": 0.0,
+    "Anus Gape": 0.0
+   },
+   "160": {
+    "APR_ButtSpread01_Left": 0.0,
+    "APR_ButtSpread01_Right": 0.0,
+    "APR_AnusSpread01_Left": 0.0,
+    "APR_AnusSpread01_Right": 0.0,
+    "APR_AnusSpread05": 0.0,
+    "AP_Shape_AnusWiden": 0.0,
+    "Anus Gape": 0.0
+   }
+  },
+  "tube_verge_f1_world": [
+   0.0399,
+   0.0789,
+   0.9239
+  ]
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "body_parameters": "NOT MEASURABLE below shoulders (head-and-shoulders close-up; hips out of frame). Mask shoulder row median 1053 px is a cropped pixel span, not a shoulder width. Thigh gap NOT MEASURABLE. Buttocks NOT VISIBLE. Tissue jiggle NOT MEASURED.",
+ "canonical_url": "https://www.facebook.com/reel/1613820493564318",
+ "caption": "Good boy #goviral #explorepage #teasers #reelsviral",
+ "codec": "AV1",
+ "duration_s": 7.708,
+ "face_medians": {
+  "browInnerUp": 0.7835,
+  "eye_open_l": 0.2586,
+  "eye_open_r": 0.2727,
+  "jawOpen": 0.3927,
+  "mouthPucker": 0.0827,
+  "mouthSmileLeft": 0.2906,
+  "mouthSmileRight": 0.2615
+ },
+ "file": "v149.mp4",
+ "fps": 30,
+ "frames": 231,
+ "height": 1920,
+ "lesson": "Talking, smiling, eye-contact face layer: sustained brow raise + smile + talking jaw + direct gaze with small side glances. Pairs with 143 (wide jaw + pucker) and 147 (held closed-mouth pout). NOT a body/walk/poke reference. No poke, press, or dent appears.",
+ "limits": "No retarget claimed. No cm measurements. No ARKit/Rokoko claims. Tongue has no track channel here.",
+ "owner": "SexyBaka Cosplays",
+ "sha256": "a4e0057aa78b7476e6c3e77821fd5c9166660fd602049acc98c07cde4546800f",
+ "share_url": "https://www.facebook.com/reel/1613820493564318?mibextid=9drbnH&s=yWDuG2&fs=e",
+ "size_bytes": 1580639,
+ "status": "TRACKED",
+ "track_counts": {
+  "body_params": "231 rows",
+  "eyes_lips": "231/231",
+  "face_blendshapes_52": "231/231 (no tongue column in this tracker output)",
+  "face_mesh_478": "231/231",
+  "hands_2x21": "74/231 frames, all 1 hand",
+  "pose_33": "231/231 (below-shoulder landmarks are extrapolations, hips/knees visibility 0/231)"
+ },
+ "video": 149,
+ "width": 1080,
+ "working_copy": "v149-h264.mp4 (H.264, required: OpenCV reads 0 frames from AV1 here)",
+ "body_regions": {
+  "video": "149",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 231,
+  "segments": {
+   "0": {
+    "n_frames": 231,
+    "breast_L_cy": {
+     "n_visible": 230,
+     "amp_norm": 0.0066,
+     "freq_hz": 2.0,
+     "bursts": [],
+     "peak_disp_frame": 81,
+     "peak_disp_norm": 0.0216,
+     "coverage": 0.996,
+     "mean_norm": 0.9787
+    },
+    "breast_R_cy": {
+     "n_visible": 230,
+     "amp_norm": 0.0066,
+     "freq_hz": 2.0,
+     "bursts": [],
+     "peak_disp_frame": 81,
+     "peak_disp_norm": 0.0217,
+     "coverage": 0.996,
+     "mean_norm": 0.9787
+    },
+    "breast_L_cx": {
+     "n_visible": 230,
+     "amp_norm": 0.0125,
+     "freq_hz": 4.0,
+     "bursts": [],
+     "peak_disp_frame": 108,
+     "peak_disp_norm": 0.0403,
+     "coverage": 0.996,
+     "mean_norm": 0.2775
+    },
+    "breast_R_cx": {
+     "n_visible": 230,
+     "amp_norm": 0.0124,
+     "freq_hz": 2.0,
+     "bursts": [],
+     "peak_disp_frame": 108,
+     "peak_disp_norm": 0.0403,
+     "coverage": 0.996,
+     "mean_norm": 0.7773
+    },
+    "hip_cy": {
+     "n_visible": 231,
+     "amp_norm": 0.0312,
+     "freq_hz": 2.0779220779220777,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.1686,
+     "coverage": 1.0,
+     "mean_norm": 1.4696
+    },
+    "chest_cy": {
+     "n_visible": 230,
+     "amp_norm": 0.0066,
+     "freq_hz": 2.0,
+     "bursts": [],
+     "peak_disp_frame": 81,
+     "peak_disp_norm": 0.0216,
+     "coverage": 0.996,
+     "mean_norm": 0.9787
+    },
+    "hip_cx": {
+     "n_visible": 231,
+     "amp_norm": 0.0325,
+     "freq_hz": 4.025974025974025,
+     "bursts": [],
+     "peak_disp_frame": 71,
+     "peak_disp_norm": 0.0958,
+     "coverage": 1.0,
+     "mean_norm": 0.5886
+    }
+   }
+  }
+ }
+}

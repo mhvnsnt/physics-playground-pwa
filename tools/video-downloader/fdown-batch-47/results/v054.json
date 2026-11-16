@@ -1,0 +1,57 @@
+{
+  "video": 54,
+  "share_url": "https://www.facebook.com/share/r/1DfGBXvD34/",
+  "reel_id": "2545098445947587",
+  "bytes": 2015851,
+  "sha256": "8c30de84b378e97f046524685cd9879ed9623ad3b8a52f228e1b826a1015031f",
+  "codec": "H.264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "duration_s": 15.138005,
+  "frames": 450,
+  "owner": null,
+  "caption": null,
+  "content": "One woman in light-coloured swimwear, bent forward at the waist with hands on the floor in a hallway in front of a blue door and brick wall, moving her hips. Wide shot \u2014 the subject is small in the frame. A TikTok watermark is visible but its handle is not legible in the frame checks, so no handle is claimed. Clothed throughout; no other person.",
+  "tracks": {
+    "pose": 448,
+    "face_mesh": 0,
+    "blendshapes": 0,
+    "eyes_lips": 0,
+    "hands_frames": 48,
+    "body_params_rows": 450
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width_pose_norm_median": 0.2125,
+    "hip_width_pose_norm_median": 0.1172,
+    "hip_cx_median": 0.5613,
+    "hip_cy_median": 0.7316,
+    "hip_cx_range": [
+      0.4968,
+      0.6033
+    ],
+    "hip_cy_range": [
+      0.6578,
+      0.8321
+    ]
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder_px": 227.0,
+    "hip_px": 171.5,
+    "waist_px": 194.0,
+    "chest_px": 201.0,
+    "thigh_px": 196.0,
+    "calf_px": 322.0
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0034,
+    "shoulder_width_sd": 0.0063,
+    "hip_cy_sd": 0.0036
+  },
+  "honesty_notes": "Upright filter: 28/448 pose-detected frames have shoulders above hips in image coords; medians below are over all pose-detected frames, not upright-only, so they include back-view/turning frames \u2014 projection, NOT anatomical widths. Thigh gap: no numeric figure (2D projection only). No cm, no retarget, no ARKit/Rokoko.",
+  "blender_lessons": [
+    "Bent-forward hip movement in a wide hallway shot \u2014 a reference for bent-forward hip motion, NOT a walk or a poke reference.",
+    "Subject is small in the frame, so pose resolution is low \u2014 do NOT use this clip for fine detail (hands, face, small joints).",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters."
+  ]
+}

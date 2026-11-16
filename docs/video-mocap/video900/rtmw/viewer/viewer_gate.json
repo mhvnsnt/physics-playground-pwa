@@ -1,0 +1,55 @@
+{
+ "viewer_verdict": "FAIL",
+ "viewer_fail_reasons": [
+  "flicker: r_elbow toggles ok 14 times (limit 12, 253 frames)"
+ ],
+ "viewer_bone_list": "current",
+ "viewer_flicker_worst": [
+  {
+   "joint": "r_elbow",
+   "toggles": 14
+  },
+  {
+   "joint": "r_wrist",
+   "toggles": 10
+  },
+  {
+   "joint": "r_thumb",
+   "toggles": 9
+  },
+  {
+   "joint": "r_knee",
+   "toggles": 9
+  },
+  {
+   "joint": "l_eye",
+   "toggles": 7
+  },
+  {
+   "joint": "l_shoulder",
+   "toggles": 5
+  },
+  {
+   "joint": "r_shoulder",
+   "toggles": 5
+  },
+  {
+   "joint": "l_elbow",
+   "toggles": 5
+  },
+  {
+   "joint": "l_wrist",
+   "toggles": 5
+  },
+  {
+   "joint": "r_index",
+   "toggles": 5
+  }
+ ],
+ "viewer_flicker_total_toggles": 120,
+ "viewer_chest_line_frames": 111,
+ "viewer_chest_line_csv_frames": 0,
+ "viewer_face_zigzag_frames": 0,
+ "viewer_face_zigzag_csv_frames": 0,
+ "viewer_frames_decoded": 253
+}

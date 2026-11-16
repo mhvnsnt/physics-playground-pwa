@@ -1,0 +1,155 @@
+{
+ "body_notes": "Pixel/normalised units only, NOT cm. Thigh/calf columns absent from this run's body_params: thigh gap and calf widths NOT MEASURABLE, nothing estimated. Buttock separation recorded NOT VISIBLE by the tracker on all frames. Jiggle NOT MEASURED. No poke/contact \u2014 not a belly-poke reference.",
+ "bytes": 1340951,
+ "canonical_reel": "https://www.facebook.com/reel/2825968561133402/",
+ "codec": "VP9",
+ "duration_s": 3.067,
+ "face_medians": {
+  "browDownLeft": 0.0005,
+  "browDownRight": 0.0008,
+  "browInnerUp": 0.58,
+  "jawOpen": 0.0004,
+  "mouthPucker": 0.0822,
+  "mouthSmileLeft": 0.136,
+  "mouthSmileRight": 0.0469
+ },
+ "file": "v295.mp4",
+ "fps": 30,
+ "frames": 92,
+ "height_px": 1280,
+ "lesson": "Boat-deck posing reference: over-shoulder look, arm raised overhead, hip sway in place, raised brows, slight smile. NOT walk/dance/stretch/frontal-face/poke.",
+ "owner": null,
+ "segments": [
+  {
+   "description": "woman posing and swaying in place on a boat, over-shoulder looks, arm raised",
+   "frames": "0-91",
+   "label": "female",
+   "subjects": "single"
+  }
+ ],
+ "sha256": "2e04e1202ea4404211f3ed0b0bb6f0bb6bca951f0026ff05d167b6835d751a48",
+ "status": "TRACKED",
+ "tile": 114,
+ "tongue_column": false,
+ "tracks": {
+  "body_params": "92 rows",
+  "eyes_lips": "92/92",
+  "face_blendshapes_52": "92/92",
+  "face_mesh_478": "92/92",
+  "hands_2x21": "76/92",
+  "pose_33": "92/92"
+ },
+ "video": 295,
+ "width_px": 720,
+ "body_regions": {
+  "video": "295",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 92,
+  "segments": {
+   "0": {
+    "n_frames": 92,
+    "breast_L_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0052,
+     "freq_hz": 2.282608695652174,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0186,
+     "coverage": 1.0,
+     "mean_norm": 0.587
+    },
+    "breast_R_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0103,
+     "freq_hz": 1.6304347826086958,
+     "bursts": [],
+     "peak_disp_frame": 86,
+     "peak_disp_norm": 0.0475,
+     "coverage": 1.0,
+     "mean_norm": 0.5832
+    },
+    "breast_L_cx": {
+     "n_visible": 92,
+     "amp_norm": 0.0445,
+     "freq_hz": 1.9565217391304348,
+     "bursts": [],
+     "peak_disp_frame": 81,
+     "peak_disp_norm": 0.1721,
+     "coverage": 1.0,
+     "mean_norm": 0.4822
+    },
+    "breast_R_cx": {
+     "n_visible": 92,
+     "amp_norm": 0.0098,
+     "freq_hz": 1.3043478260869565,
+     "bursts": [],
+     "peak_disp_frame": 3,
+     "peak_disp_norm": 0.0448,
+     "coverage": 1.0,
+     "mean_norm": 0.6835
+    },
+    "hip_L_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0091,
+     "freq_hz": 1.6304347826086958,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.033,
+     "coverage": 1.0,
+     "mean_norm": 0.7673
+    },
+    "hip_R_cy": {
+     "n_visible": 84,
+     "amp_norm": 0.0071,
+     "freq_hz": 2.380952380952381,
+     "bursts": [],
+     "peak_disp_frame": 81,
+     "peak_disp_norm": 0.022,
+     "coverage": 0.913,
+     "mean_norm": 0.7684
+    },
+    "mons_cy": {
+     "n_visible": 64,
+     "amp_norm": 0.0073,
+     "freq_hz": 1.7647058823529411,
+     "bursts": [],
+     "peak_disp_frame": 42,
+     "peak_disp_norm": 0.016,
+     "coverage": 0.696,
+     "mean_norm": 0.7907
+    },
+    "hip_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0088,
+     "freq_hz": 1.6304347826086958,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0319,
+     "coverage": 1.0,
+     "mean_norm": 0.7674
+    },
+    "chest_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0069,
+     "freq_hz": 0.6521739130434783,
+     "bursts": [],
+     "peak_disp_frame": 15,
+     "peak_disp_norm": 0.0236,
+     "coverage": 1.0,
+     "mean_norm": 0.5851
+    },
+    "hip_cx": {
+     "n_visible": 92,
+     "amp_norm": 0.0118,
+     "freq_hz": 1.3043478260869565,
+     "bursts": [],
+     "peak_disp_frame": 82,
+     "peak_disp_norm": 0.0434,
+     "coverage": 1.0,
+     "mean_norm": 0.6217
+    }
+   }
+  }
+ }
+}

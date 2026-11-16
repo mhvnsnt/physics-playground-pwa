@@ -1,0 +1,4091 @@
+{
+ "audit_date": "2026-11-05",
+ "counting_rule": "A URL counts as \"sent\" only if it appears verbatim in a user message in the chat history (mined from runtime.messages, 2026-11-02 12:54 CST to 2026-11-05 07:37 CST) or is recorded verbatim in a workspace record with a named source. Deduped by exact URL. Names are never invented: untitled URLs are listed with \"name not recorded\".",
+ "chat_mined": {
+  "coverage": "runtime.messages user rows: first 2026-11-02T18:54:16Z (12:54 CST Nov 2), last 2026-11-05T13:38:17Z. 87 user messages contain http(s) URLs. No Nov 1 messages exist in the DB, in memory files, or in the workspace: the conversation starts Nov 2.",
+  "nov_1": {
+   "smutbase_urls": 0,
+   "note": "No record found anywhere. No 2026-11-01 daily memory file, no DB messages before Nov 2 12:54 CST, no Nov 1 URLs in any workspace file. If Jay sent links Nov 1, they are in no record this audit can reach."
+  },
+  "nov_2": {
+   "smutbase_unique": 186,
+   "sketchfab": 1,
+   "terabox": 2,
+   "share_google": 1,
+   "facebook_video_ids": null
+  },
+  "nov_3": {
+   "smutbase_unique": 0,
+   "share_google": 5,
+   "note": "Nov 3 chat links are FDown (1), G2A + LEWDzone game-list research (4). No model/toy/environment URLs sent Nov 3 in chat."
+  },
+  "nov_4": {
+   "smutbase_unique": 0,
+   "share_google": 1,
+   "terabox": 1,
+   "note": "Nov 4: FDown share.google link + TeraBox 16-file share (1bWVz_Nf2ZDGYeRg3zXAhLw). No SmutBase URLs."
+  },
+  "nov_5": {
+   "smutbase_unique": 0,
+   "x_link": 1,
+   "note": "Nov 5: X bedras link (video 463, FAILED). No SmutBase URLs."
+  },
+  "smutbase_unique_total": 186,
+  "facebook_video_identifiers_unique": 219,
+  "terabox_shares": [
+   "https://1024terabox.com/s/1OzAuisCmjj4nrYzd61dfXQ (2026-11-02 16:17)",
+   "https://1024terabox.com/s/1zsJWKg3jrTFw_4tSeKbi7A (2026-11-02 16:23)",
+   "https://1024terabox.com/s/1bWVz_Nf2ZDGYeRg3zXAhLw (2026-11-04 21:47; 16 files, 31.1 MB: 5 mp4, 3 gif, 8 jpeg; 0/16 downloaded, both routes failed)"
+  ],
+  "sketchfab": [
+   "https://sketchfab.com/3d-models/the-wolf-rig-blender-womens-version-35c8a811537a4969860f2629357100f8 (2026-11-02 15:00; served in models.json as Wolf womens / Wolf werewolf)"
+  ],
+  "share_google": [
+   "https://share.google/zsGhk3Hfx6n0ytYI4 (2026-11-02 15:00, with the Sketchfab wolf link)",
+   "https://share.google/HsrLA9siqQ56ZGxjI (2026-11-03 07:55, FDown)",
+   "https://share.google/xFXsJdTlzhmOLhLKu (2026-11-03 11:45, G2A game list)",
+   "https://share.google/UsizqHpIJHQOlIa5u (2026-11-03 11:45, LEWDzone game list)",
+   "https://share.google/GYZ8NT13LzHDMKGSQ (2026-11-03 11:45, game-list research)",
+   "https://share.google/nBBwjXG8ZcmH4gIDw (2026-11-03 11:45, game-list research)",
+   "https://share.google/XA6JJZkCsu8GttZic (2026-11-04 08:49, FDown)"
+  ],
+  "other_links": [
+   "https://x.com/bedras/status/2118032735096787387 (2026-11-05, video 463, FAILED)",
+   "https://www.masturhub.com/videos/109026/cute-girl-gets-turned-on-by-a-cucumber-and-giving-it-a-blowjob-like-it-s-your-dick/ (cucumber object mocap, TRACKED)",
+   "https://www.youtube.com/watch?v=6Ubmg-NUPaU (Honey Select 2 / Koikatsu modding video, research link inside a pasted research dump, 2026-11-02)"
+  ]
+ },
+ "smutbase_totals": {
+  "chat_sent_unique": 186,
+  "repo_queue_only_urls": 33,
+  "workspace_only_urls_agent_found": 28,
+  "distinct_known_total": 247,
+  "workspace_grep_note": "A workspace-wide grep for full SmutBase UUIDs returns 247 unique project URLs (this audit, .md/.json/.txt/.js/.py files). An earlier queue.md note cites 498 unique smutba.se strings - that count included partial/short URLs and non-UUID strings; 247 is the full-UUID count.",
+  "titles_known_186": 184,
+  "titles_unknown_186": [
+   "https://smutba.se/project/8dee9a2f-5bbd-4c5d-aa8c-2b05d794a609/",
+   "https://smutba.se/project/db4a9a52-926c-4b29-a4f1-ae0b3e734528/"
+  ],
+  "category_by_title_186": {
+   "model (character)": 103,
+   "tool/shader": 9,
+   "prop/other": 8,
+   "unknown (no title)": 2,
+   "toy/prop": 64
+  },
+  "visited_in_browser_186": 180,
+  "never_visited_186": [
+   "https://smutba.se/project/dbcad576-a02a-4573-ae7e-6ae8558d6c80/ (Chun-li Summer Outfit - already downloaded via queue overlap)",
+   "https://smutba.se/project/8dee9a2f-5bbd-4c5d-aa8c-2b05d794a609/ (no title)",
+   "https://smutba.se/project/b9ddbbbd-93f6-4664-a3b6-863cd5fe4e31/ (Filled Condom Rig 1.6 for Blender)",
+   "https://smutba.se/project/db4a9a52-926c-4b29-a4f1-ae0b3e734528/ (no title)",
+   "https://smutba.se/project/a3f502c0-9faa-4a1d-b71d-fd6c2f5c2558/ (Rigged Vulva and Anus)",
+   "https://smutba.se/project/d441579f-a611-42d9-bfa8-40f50984387d/ (Lae'zel - already downloaded via queue overlap)"
+  ],
+  "dead_pages_genuinely": [
+   "https://smutba.se/project/a3f502c0-9faa-4f82-b71d-fd6c2f5c2558/ (Rigged Vulva and Anus - Page not Found in browser manifest; NOT in the 186, near-duplicate of 186 URL ...4a1d, which was never visited)",
+   "https://smutba.se/project/b9ddbbbd-93f6-4664-a6e3-a93b72ed8a79/ (Filled Condom Rig 1.6 - Page not Found in browser manifest; NOT in the 186, near-duplicate of 186 URL ...a3b6, which was never visited)"
+  ],
+  "mistranscribed_dead_strings": [
+   "Batch L recorded efb8cb06-90ac-419b-b70d-733abdf3ae5 (35 chars, truncated) as dead; the 186 lists efb8cb06-90ac-419b-b70d-733abdf3ae5c (Monster dildo), which is LIVE and was visited.",
+   "Batch L recorded a1c29e71-581f-4f86-8c76-c50bdfa90833 as dead; the 186 lists a1c29e71-581f-4b93-b356-3d386558a253 (Inflatable Anal Beads), which is LIVE and was visited.",
+   "Memory 2026-11-03 says \"cumulative dead pages in the 186-URL set is now 4\" - on re-check, 2 of the 4 are these mistranscriptions (live pages), and the other 2 (4f82, a6e3) are not in the 186 at all. So the 186 itself has ZERO confirmed dead pages; the 2 genuinely dead pages sit outside it."
+  ],
+  "uuid_near_miss_warning": "Two genuinely dead pages (a3f502c0-4f82, b9ddbbbd-a6e3) are near-duplicates of live 186 URLs (a3f502c0-4a1d, b9ddbbbd-a3b6) differing only in UUID group 3. The browser sessions visited the dead variants and never opened the 186-listed variants. Do not delete or re-download on the dead variants alone: open the 186-listed URLs first.",
+  "browser_downloads_on_disk": "214 files, 6,670,210,840 B (6.67 GB) in ~/workspace/browser_downloads across 14 sessions (largest: sess-1547372171 with 78 files, sess-2053880685 with 55, sess-3468999567 with 28, sess-1454347494 with 19). No per-URL download ledger ties each file to its project URL, so per-URL \"downloaded\" is only claimed where a queue record or memory entry ties the file to the URL."
+ },
+ "entries_186": [
+  {
+   "url": "https://smutba.se/project/01c24748-92fd-41c1-ae98-c2b91e7f7390/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Celebrator Vibe",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/01c9a46d-dd73-4706-a861-fb5294a48a84/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "HorseCock Dildo Flared",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/03898b72-fad1-47ff-b3ec-87217bf7d543/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Monster Dildos Pack",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/042f1e40-d6e5-40e5-ba28-966258c46442/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Baloonyboi Teeth And Tongue Mesh Pack",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/0936a6d4-4ffc-4084-b795-0fd2ae819fda/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "PeaBlaze - OC (PVZ)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/0c1b08e8-253c-4f72-bb3f-2b0d21f29f46/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "RE2 Themed Butt Plugs",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/0d5b3cad-db29-4192-a80c-6665afded931/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "All Cyberpunk Adult Toys",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/0d7bf5c2-f0b3-40c7-ab53-905be03f156b/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Double Dildo (Splined)",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/0ec79a2c-f2b6-4906-80f9-ca0b7ae2c90b/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "T-series Droid Lady - Full Collection",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/0fbcdf31-83bb-4fcf-bc06-bccca41029dd/",
+   "first_sent_utc": "2026-11-03T00:46:43.628412352+00:00",
+   "title": "Razzle",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/10667cda-7627-43cc-90d3-04fc23f5ab80/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Tinky Winky - Slendytubbies - [Buhonero]",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/1303358b-3070-4643-a1f5-e79436b83566/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "TwistingToxic's Desert Gobbo",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/15252643-74d2-4b11-a683-17f362059678/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Fist Dildo",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/19424922-d1c7-411f-913f-86cbd42f8ce9/",
+   "first_sent_utc": "2026-11-03T00:15:11.631653109+00:00",
+   "title": "[Judgment series Model Duo] Mikiko Sadamoto (and Masaharu Kaito) Remake",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/19f91fe5-c0d3-40e3-a6cb-4029197266e1/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Widowmaker's buttplug",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/19facdd1-c536-4c51-a679-2fc4aff7b757/",
+   "first_sent_utc": "2026-11-03T00:15:11.631653109+00:00",
+   "title": "Hobkobbo's Restraints Props",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/1bda9513-f405-4a1c-b975-d39a3a287245/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "Sugar by Vibinz_Art",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/1d8355fa-d8cb-4f41-9414-94a3f9568407/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Thicc Miss Circle (Blender 4.3)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/1f55f80d-1dce-41af-b255-208eb9edb8fa/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "Allay (Minecraft)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/1fdf479c-82ac-46e0-9f27-7c0091d10f4e/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Barbell - Animal Junk Pack (For Blender)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/2098bb65-aefa-41ee-93f2-f95dd1f593fd/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "Halloween Themed Sex Toys",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Halloween toys (HTST) (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/22968842-8e37-460c-a3b6-223f1c34a6bd/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Tsuyu asui IK+rigify",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Pond/Tsuyu asui IK+rigify - URL in 186 BUT served Pond GLB came from Western Heart intake, not this URL",
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/22e11cea-6850-46b6-8f44-736f3ef7eb32/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Roku - God of Nothing (V2.0)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/234b3298-c0ff-441d-890e-fd18ab31120c/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "Anal Candle Holder",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/240b051f-11c2-4f1f-bbf3-4591c6fe745b/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Magical handcuffs/Cock ring",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/27646c65-24e0-4fb6-a3b7-128ba9ea319d/",
+   "first_sent_utc": "2026-11-03T00:46:43.628412352+00:00",
+   "title": "[Subverse] OrgasMachine",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/2a51679a-bf1d-459b-b602-0d4f9607c282/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Ready-to-Serve Nipple Pack in 7 Flavors for Blender 2.8",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/2c85c19f-1a4d-45a5-a631-34ac88ff226d/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Dipsy - Slendytubbies - [Buhonero]",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/2e516c02-665e-4f8e-86af-4094670bf4de/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Bag Of Baginas - Cloud Rigged",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/2ea643ca-9b5f-4a7b-8d87-0178e4cd50ce/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Cum launcher (Geometry nodes)",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/2f45c38d-6d60-4990-9be9-9c414423d147/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "Hellraiser BDSM props",
+   "category_by_title": "prop/other",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/30afe1f3-dacb-4923-9ded-5cd352c32641/",
+   "first_sent_utc": "2026-11-03T00:15:11.631653109+00:00",
+   "title": "Grussy",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/36fdff29-b2b0-498a-b774-740bc0d7ac15/",
+   "first_sent_utc": "2026-11-03T00:25:58.223881284+00:00",
+   "title": "Quick Sticky Strings",
+   "category_by_title": "tool/shader",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/371f85f7-005c-4049-8908-8dcc1b3c4bfa/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Gwen Stacy (Marvel)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/372dd045-4ba9-459e-8373-1f8f468cabd6/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Bowling Pin",
+   "category_by_title": "prop/other",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/39361394-c1c5-4470-8d03-8e78d93ba4af/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Vags Retopo",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/3b60c2cb-19b6-405c-aea1-7f1c447dcc57/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Rumi Usagiyama IK+rigify",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/3de0f87d-f222-4087-b0ce-75123fcec635/",
+   "first_sent_utc": "2026-11-03T00:25:58.223881284+00:00",
+   "title": "Particle: fluid with metaball & Dynamic paint",
+   "category_by_title": "tool/shader",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/3eb9aebe-064c-4402-b719-291c4e8665df/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "JawSFM - Edith Up (Rayman origins) (Fixed)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/3f699c38-8633-43cc-bfa9-405edb816ef8/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Fox Tail Butt Plug",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/3ff4ef1b-ffd4-42e5-b633-106b5c2bd59d/",
+   "first_sent_utc": "2026-11-03T00:46:43.628412352+00:00",
+   "title": "Gwendolyn",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/423a6de8-9bdd-4821-81ac-037f53ca64a2/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "rouge the bat",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/43f42334-24fa-48c5-8105-329bd7f0e778/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "Human Cage",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/443f9681-3448-4eb0-aa6f-ad5bdf533461/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Laa Laa - Slendytubbies - [Buhonero]",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/46004756-3467-4e8d-ae07-7bebacb2f435/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "dildo bat",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/462f0b4d-f7d9-479a-abc4-1625b5e47302/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Rigged IK/FK Dildo",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/4705d664-fb1a-46d2-a5d6-e257af0d3188/",
+   "first_sent_utc": "2026-11-03T00:25:58.223881284+00:00",
+   "title": "Tristana",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/47db3ed6-3b3d-4813-8d17-cd0a43992d5d/",
+   "first_sent_utc": "2026-11-03T00:46:43.628412352+00:00",
+   "title": "Lestya",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Lestya (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/47f89590-ae69-420a-a6ea-d4991ab71b10/",
+   "first_sent_utc": "2026-11-03T00:06:42.466941072+00:00",
+   "title": "Mei - Overwatch(10 skins)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/49b2203b-5ba2-4898-92b9-d5a9ce1dc742/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Venus 5000",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/4b4c4dc4-34aa-4b50-b93e-2c28a770a5c9/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Servant-Chan - Helldivers 2",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/4bf26af3-7be6-4b6b-a426-d148ff6d69ee/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Charmcaster (ben 10 omniverse)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/4c275aa6-02e7-471d-a252-df5c6d06b0a0/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Halloween Props",
+   "category_by_title": "prop/other",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/4cea0a3f-61b9-432a-92b2-bbb141c2db35/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "X-ray vagina",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/4e25feb8-1105-423d-9c0f-b3fd53b9ea28/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Ultimate Cum Pack By YudaJuda",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/4eb0463c-c129-4f86-a1af-415996c3c01a/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "[Subverse] Dildos and Dicks pack",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/51a7c620-f75f-4de0-b1d2-4dc873098699/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Dolphin Dildo",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/54057f53-aff0-447a-aa81-2a414966effc/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Vibro Egg V2",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/57e9921b-aaf7-46c4-aff2-850e5c5c3e48/",
+   "first_sent_utc": "2026-11-03T00:06:42.466941072+00:00",
+   "title": "male utimate \"Kirill Volkov\" WHITEBULL project (OC)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Kirill Volkov (models.json entry, male - keep only)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/580481b1-b4fa-4e20-98ad-4b84cd78f11a/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Ultimate Plug",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/5854307d-c397-4f33-b5f4-28514d4e0df4/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Rumi Usagiyama (Mirko)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/5893adc6-32af-49d5-a246-ef0ac1aebddc/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Cum Geometry - Fill your tank or spread with cum (Geometry Nodes)",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Cum Geometry v3 (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/58e13114-abb4-414e-997c-9645b2620dd6/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Chel v1.1",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/5e6c2f0d-612d-49ad-9517-4deea68164ff/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "The Boss (Metal Gear) Model Remake + 1 Custom Outfit",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/60df5075-1809-4768-9c25-1b578c99270e/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Cheelai",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/623b84b7-7fe0-4a74-92b1-e28b1695fbbc/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "Ultimate Cum Library v2",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "Ultimate Cum Library v2",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/6359722a-b57a-44ce-a12d-030db79f5162/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "Amy rose",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/63c7a656-fea0-4f92-bd4e-a7150293674e/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "Hornet (Seytunu)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/655695c1-fc3b-4bec-ac32-cdf76a0ddede/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Android sex toy",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/65d03072-feaa-4e0a-9fa5-8be8b45db2db/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Horse Cock (add another one to the pile)",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/66512a86-c3c9-4760-8a75-6fa5ec5605a0/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Mina Ashido IK+rigify",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/678586ae-f5b9-40f4-8af2-d97f3c1d911a/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "KM Rouge (eXcito Proportions Mod)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/6879ef52-462c-4a98-be17-17cdebc09a56/",
+   "first_sent_utc": "2026-11-03T00:06:42.466941072+00:00",
+   "title": "She Hulk Futa+Female [NinNinja]",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/68d21f89-f51a-4940-9bc3-33014da57ca1/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "The Biker Couple",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/69ba5c81-9caa-46fd-9302-71001800a118/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Wetness Shader",
+   "category_by_title": "tool/shader",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/6a0a36a4-84a5-4fdb-ba40-ed7e2384cbe3/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Nipple Clamp (Vice Style)",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/6c7054c3-37bc-45df-9533-3e0d6c1ce7ff/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "KabalMystic-Styled King Spade",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/70abed17-ad86-44ef-ba8f-55a6384ab0a9/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "momo yaoyorozu IK+rigify",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/7219066e-6545-462a-af20-e9e8b8cf8ea1/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "KM Eve and Evan Probe",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/736d2598-5184-4386-8e73-5c1e5a7f8af7/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "Overwatch models used in D.va does Overwatch - 12 futas, 1 female all with particle hair",
+   "category_by_title": "tool/shader",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "D.va set (Overwatch models used in D.va does Overwatch)",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/7489dd1c-7a98-4bfd-9827-bf2ca1f29ddd/",
+   "first_sent_utc": "2026-11-03T00:06:42.466941072+00:00",
+   "title": "Meggy Spletzer(SMG4)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/7596ab76-08a6-4502-b832-b94f786c587d/",
+   "first_sent_utc": "2026-11-03T00:06:42.466941072+00:00",
+   "title": "Android 18",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/759a5d7f-9671-4bc9-995e-1fcbcdfbc4c6/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "anal prolapse V2",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/792dc32c-5150-4b21-8de6-15aabb5c672f/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "Rouge the Bat",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/79f4c7e1-6692-44df-bb65-1191f32c02d5/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Pear of Anguish",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/7a1d75b9-1607-4ad1-a22b-b13a88b59394/",
+   "first_sent_utc": "2026-11-03T00:25:58.223881284+00:00",
+   "title": "Nidalee (Wild Rift)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/7c9c31e9-3a81-476d-b167-0fb1a021991b/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Turanga Leela (Futurama)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/7d67b259-0d6a-4d8e-97bd-e1ca4fad61ac/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "O'Pai",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/7e08f456-ff8a-482e-8325-32eff11f10c9/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "Lien-Da",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/7e6e6c47-40ea-4bcf-b839-9d94b5f0fcd5/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "Core Chan (Chernobyl)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/80a1c99e-9ec7-43fc-90d8-b1b8c6eec861/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "Domina 1.0 - Overwatch (by Dzooworks & Memz)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "Domina 1.0",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/83f56b6f-65ac-4e7f-a105-8548dbac271f/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Marl Baroque - M Series",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/864de61e-e81f-406e-8922-018106660026/",
+   "first_sent_utc": "2026-11-03T00:15:11.631653109+00:00",
+   "title": "Dara-San",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "Dara-San",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/8911f734-f969-45b4-b157-d6c2159dab35/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "K3RF: An NSFW Edit",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/89aa2e17-ddda-48bc-b6fb-69a697bfbe20/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Kyoka Jiro IK+rigify",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/8a9fa8d0-72c0-4848-b359-7b82016bf73f/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "Toru Hagakure IK+rigify",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/8dee9a2f-5bbd-4c5d-aa8c-2b05d794a609/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": null,
+   "category_by_title": "unknown (no title)",
+   "page_visited_in_browser": false,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/8fe5624b-66f0-4eef-9e71-9a93cde58781/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "KinoPeach/Wii-fit trainer",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "KinoPeach / Wii-fit trainer",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/91fca296-c230-459e-b745-00ae0fed1684/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "Fluid Painter NSFW",
+   "category_by_title": "tool/shader",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "Fluid Painter NSFW",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/924aaee0-cf3d-414e-a3c0-7d9e39d68768/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "Amy the Hedgehog [v2 Revision]",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/92af050d-a6fe-40d4-a441-ca9e104f8b52/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "K'Ino",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/92e60645-c90b-4737-8a94-98bf8f004147/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "Yeah!-Chan",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Yeah!-Chan (gal) (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/9335aace-ceb0-4e77-806d-affdce784036/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "CLAYTON BAD DRAGON TOY",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/943ca25b-3240-4bb8-94a9-06056a5853a7/",
+   "first_sent_utc": "2026-11-03T00:15:11.631653109+00:00",
+   "title": "Nyanlathotep (Sucker for Love)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/9502b782-0944-4e67-b97a-1342fc6e1ff9/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "Kabal Penis",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/95921ac6-1333-4254-bf4f-7679b2a214ac/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "coyote box",
+   "category_by_title": "prop/other",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/97ea688c-a86f-4400-ba4f-533647056ed7/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Simple Syringe",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/999ed454-a12a-40e2-a181-10a2f3558930/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Procedural Semen for Eevee",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/9baf37b5-42c6-4650-b083-65ae352277f2/",
+   "first_sent_utc": "2026-11-03T00:06:42.466941072+00:00",
+   "title": "KM Gengar",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/9bb5d6c2-ad1d-47e4-88f7-f9890428302e/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Batarian dual donger",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/9cae32e6-eba9-4474-803d-b247100d7c44/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "Rouge The Onahole",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/9d4a4ad2-f778-41ed-9804-5a81379b821b/",
+   "first_sent_utc": "2026-11-02T23:48:29.475516503+00:00",
+   "title": "Amy Wong (Futurama)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/9e2e97b7-e4a7-43cc-ac97-fd357ba81019/",
+   "first_sent_utc": "2026-11-03T00:46:43.628412352+00:00",
+   "title": "Roe",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/9fd30523-f438-498c-80c5-56d03f432250/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Silicone sex toys",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/a1c29e71-581f-4b93-b356-3d386558a253/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Inflatable Anal Beads",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/a3f502c0-9faa-4a1d-b71d-fd6c2f5c2558/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Rigged Vulva and Anus",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": false,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/a3fa38f3-0a37-40c6-a6e3-a93b72ed8a79/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Po - Slendytubbies - [Buhonero]",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/a5729604-86e4-4cb4-9093-d162a2aca0f3/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "[NULL] 2.0",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/a668c913-6ddc-4cc0-9bc8-471012984dd8/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "BDSM Vinny Collection",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Fusta (from BDSM Vinny Collection; models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/a6b1430c-b76c-4aa7-bc69-e67f4f67450c/",
+   "first_sent_utc": "2026-11-03T00:15:11.631653109+00:00",
+   "title": "Grave The Day Bundle | Fortnite",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/aa7f63bd-81c7-4f86-8c76-c50bdfa90833/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Micro-Portals",
+   "category_by_title": "prop/other",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/aabb9494-e7b3-452c-98bd-6eac61ca5a63/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "KaiRouge",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/aad883f6-ac49-4fff-815e-9459206b55d9/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Magicum Vibrator (HXMc400) + Audio Pack",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/aca6f201-01da-4916-82d1-8bbdb6330653/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Glass sex toys",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/af030cfb-cad9-44e4-8329-a63065def798/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "CandyShop - Procedural Sweets",
+   "category_by_title": "tool/shader",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "CandyShop candycorn (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/af750653-20af-4872-b3cb-e132b6464b1e/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "Rahkasa (darkcoconutx) [V1.1]",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Rahkasa (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/b2d88909-3268-45ae-ae6a-fee833dd8548/",
+   "first_sent_utc": "2026-11-02T23:48:29.475516503+00:00",
+   "title": "Colette Tatou 2.0 by Gladiatus13 (HWM)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b3265047-0507-48bc-a204-ae9c25f7d50d/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Inflating Plug/Dildo",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b3c4a569-79e4-444b-bf8d-8edae2bfe3f8/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Ghostface Female (Fortnite Style) by Vibinz_Art",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b3e778e5-1d17-4387-9219-38d09d996545/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Mass Effect Lube Pack",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b40098d6-9b7f-4adc-9ab3-fb817fc9dc76/",
+   "first_sent_utc": "2026-11-03T00:06:42.466941072+00:00",
+   "title": "Summer Festival V1.5",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b47d2b44-c636-4732-814d-dadd49dfb65a/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "Widowmaker - Spider v4.6",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "Widowmaker Spider v4.6",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b4e15718-f3fe-46ed-b65b-7adad4ef992c/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Oh my toy",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b67a5222-b684-4166-81c3-d52a69fa1e10/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Sprite Plushie",
+   "category_by_title": "prop/other",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b7c6a094-c84d-46d4-9f61-d7a713f2b841/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Mortal Kombat 11 - Mileena V1.1.3",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b9a68c99-ebb6-4932-9dd6-1f03bf8f634f/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "spikeDk",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/b9ddbbbd-93f6-4664-a3b6-863cd5fe4e31/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Filled Condom Rig 1.6 for Blender",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": false,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/bb104c9f-243a-46e9-a582-1e7cb61a24ea/",
+   "first_sent_utc": "2026-11-03T00:06:42.466941072+00:00",
+   "title": "Naoe Fujibayashi",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/bc72dec4-49c2-4c1a-b448-8c639955dd18/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Hara - OC",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/bcbffb69-d0d3-4ed2-b8b4-c21f1c56c94d/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Saliva&Sticky Stuff 2",
+   "category_by_title": "tool/shader",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/bdcabd2f-57cf-4b20-83a9-ead947590061/",
+   "first_sent_utc": "2026-11-03T00:15:11.631653109+00:00",
+   "title": "Princess Peach Touring Outfit - Mario Kart World",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/be7546e2-0aff-4ae5-8aef-87b19cf85c87/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Genshin Impact elemental buttplugs",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/c0c7b602-ea0a-46e0-9aed-32c6d8e1111a/",
+   "first_sent_utc": "2026-11-02T23:48:29.475516503+00:00",
+   "title": "NEW VERSION! Bulma and Maron - Dragon Ball Z",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/c278fcf4-1ab6-4ceb-be57-8231a4e7fad7/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "NaughTyRig (Penetrator update)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "NaughTyRig",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/c2db0595-c3e5-40c7-83a6-6a6991c5787c/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Sex Machines",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/c50247d8-8b95-427d-9c31-cd5e2db622df/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "[Updated] Green Onahole",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/c7470967-94a7-4baf-aa28-22b050038334/",
+   "first_sent_utc": "2026-11-03T00:15:11.631653109+00:00",
+   "title": "Sugar by Dr. Drigg",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/c81af644-9867-4749-9afe-5aa8ce1c41b8/",
+   "first_sent_utc": "2026-11-02T23:48:29.475516503+00:00",
+   "title": "Thog (Futurama)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/cad83fc7-9b64-4ca8-9555-3e49b281049c/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "Sonic The Fighters - Honey The Cat (Stylized)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/cc036eb5-c08e-4e54-be2e-07dc831aa530/",
+   "first_sent_utc": "2026-11-03T00:46:43.628412352+00:00",
+   "title": "Vaginal Speculum",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Speculum (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/ccb16f76-48eb-4525-92f7-8ac1a0bbc743/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Illuminate Crusher (Helldivers 2)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/d12b7390-43a3-4e47-af41-50739d9fbcd5/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Carnage - Marvel Tokon",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/d32a1f86-4d26-48fd-a581-e707764bfb4a/",
+   "first_sent_utc": "2026-11-03T00:06:42.466941072+00:00",
+   "title": "Miasma by BlueRender3D",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/d3e1d40c-69be-4242-9047-4d9e7e5505ca/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Tickle Chair",
+   "category_by_title": "prop/other",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/d4202291-c3b9-488c-bc81-6d05795923d1/",
+   "first_sent_utc": "2026-11-02T23:48:29.475516503+00:00",
+   "title": "Dragon Ball - Chi-Chi and Videl REMAKE - BF version",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/d441579f-a611-42d9-bfa8-40f50984387d/",
+   "first_sent_utc": "2026-11-03T03:29:29.074885849+00:00",
+   "title": "Lae'zel - (Baldur's Gate 3)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": false,
+   "queue_v2_name": "Lae'zel (BG3)",
+   "queue_v2_status": "DOWNLOADED",
+   "served_or_landed": "Lae'zel (models.json entry; file from original blend)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/d4c21fc2-11ab-443a-837b-1041c57bc9a9/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "ROKMC-Chan",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/d5571a7a-452e-4889-800f-43f94f87dd6c/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "A Bag Of Baginas: Animatable Vaginas",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/d7203d91-522b-4f9c-a8cc-0124ad33a0c5/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Saliva&Sticky stuff",
+   "category_by_title": "tool/shader",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/d97102bc-f55b-4ff4-abef-fda120463ea5/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "Toybox: Rigged Insertables",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "Toybox: Rigged Insertables",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": "Toybox: Rigged Insertables - 13 phone GLBs landed in repo, NOT registered in models.json (not on site menu)",
+   "status": "LANDED IN REPO (Toybox GLBs, not in models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/d9bb21fc-0408-42c5-b43d-55b67087a556/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "Nyotengu v1.2",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "Nyotengu v1.2",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/da6448eb-9c95-4f60-9fa7-cf459efc2a29/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "PVZ PeaBlaze - 3D Model (18+)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/db4a9a52-926c-4b29-a4f1-ae0b3e734528/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": null,
+   "category_by_title": "unknown (no title)",
+   "page_visited_in_browser": false,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/dbcad576-a02a-4573-ae7e-6ae8558d6c80/",
+   "first_sent_utc": "2026-11-02T21:17:46.845640022+00:00",
+   "title": "Chun-li Summer Outfit",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": false,
+   "queue_v2_name": "Chun-li Summer",
+   "queue_v2_status": "DOWNLOADED",
+   "served_or_landed": "Chun-li Summer (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/dc96c23d-d46b-4b41-a9d2-2230fe104624/",
+   "first_sent_utc": "2026-11-03T00:32:17.174637066+00:00",
+   "title": "Cream The Rabbit W/ Rouge Suit",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/e03e0eda-ff91-4f38-88ee-30820113218e/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Wartenberg Neuro Pin Wheel",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/e0b8cfdb-c09e-4187-aad4-c8db2e5a7bbc/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "OneBarPrison",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/e1a47946-56fc-46b6-80b3-185673bcd12b/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Sybian",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/e39d9aa1-005c-4a5a-9a85-a936939f2df8/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Strapless Strap-On Dildos",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/e487e6fc-c5fe-416e-b0be-c8280ef4d93e/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "Overwatch Themed Butt Plugs",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Overwatch themed plugs (OWTBP) (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/e4cdfda3-3805-4cb6-85ca-2002e70ed9f2/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Cum Bucket Semen Shader Cumpilation",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/e4d981a7-d7a5-48a9-9f96-6b6bd28130db/",
+   "first_sent_utc": "2026-11-03T00:05:17.763614569+00:00",
+   "title": "Procedural Material Fishnet with Deformation - Public Release",
+   "category_by_title": "tool/shader",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/e97931ae-456b-4447-ab8d-3c72575b549e/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Dynamesh Vaginas",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/eadd3e3c-0672-4e32-bb84-fc0c6945bec2/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Cock Insert Brush",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/ebbb89a8-c75b-4370-b8e0-4e4273b661f7/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Punishment Pack 1",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/ef1e3c65-af73-4ade-b710-c0f071aba470/",
+   "first_sent_utc": "2026-11-03T00:21:32.273702680+00:00",
+   "title": "[Overwatch] Pharah v2.0 for Blender 2.79",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": "Pharah v2.0",
+   "queue_v2_status": "NOT DOWNLOADED",
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/efb8cb06-90ac-419b-b70d-733abdf3ae5c/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Monster dildo",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/f01604d8-0204-4c12-a15b-584f0032b723/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Fitness ball [v.0.1.2025]",
+   "category_by_title": "prop/other",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/f0804c60-946b-4be2-8192-1e33f950d3c2/",
+   "first_sent_utc": "2026-11-03T00:00:34.059517069+00:00",
+   "title": "Kefla (Scrag Style)",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/f2a325e4-c37e-4ab7-a75a-079497a6cd16/",
+   "first_sent_utc": "2026-11-03T00:09:36.061541688+00:00",
+   "title": "Miss Danger",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/f4edeaaa-9ac2-415f-9317-ba99fc938f4e/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Glassy Dildo by NightySix3D",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/f5b82366-3977-4c2d-9228-a99089f330ec/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Yozik anal balls",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/f708291d-f53d-4c70-9b31-709caa20b22a/",
+   "first_sent_utc": "2026-11-03T00:46:43.628412352+00:00",
+   "title": "Interrupting Octopus' Milking Machine",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": "Milking machine v1.03 (models.json entry)",
+   "status": "SERVED (models.json)"
+  },
+  {
+   "url": "https://smutba.se/project/f7c22e2a-06bb-410f-9bc2-93e7fb073b8c/",
+   "first_sent_utc": "2026-11-03T00:24:12.640048674+00:00",
+   "title": "Auto-Dick Penis Cock Rigging Tool",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/fd342d64-bd10-4930-92af-a2d324a992ff/",
+   "first_sent_utc": "2026-11-03T00:11:54.061763507+00:00",
+   "title": "Ahsoka Tano",
+   "category_by_title": "model (character)",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  },
+  {
+   "url": "https://smutba.se/project/fe292788-de09-4461-8f19-1da0afe4adb3/",
+   "first_sent_utc": "2026-11-03T00:43:12.092125500+00:00",
+   "title": "Uterus and Vaginal Canal from NightySix3D",
+   "category_by_title": "toy/prop",
+   "page_visited_in_browser": true,
+   "queue_v2_name": null,
+   "queue_v2_status": null,
+   "served_or_landed": null,
+   "status": "NOT DOWNLOADED (no file on disk tied to this URL in any record)"
+  }
+ ],
+ "entries_queue_only_33": [
+  {
+   "name": "Nico Robin",
+   "url": "https://smutba.se/project/6aeadf7a-9be6-4285-ad47-a0c1abfeb6f6/",
+   "queue_section": "Replacement 4 (also 16-file job, first)",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Build-A-Bod Female only",
+   "url": "https://smutba.se/project/0b8ceb43-a258-4dbf-b867-e07d500f2d70/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "DOWNLOADED",
+   "served": true
+  },
+  {
+   "name": "Astra (Valorant)",
+   "url": "https://smutba.se/project/eac7dd0a-873b-4f16-9da0-b7cdac399445/",
+   "queue_section": "Melanie-like 4",
+   "queue_status": "DOWNLOADED",
+   "served": true
+  },
+  {
+   "name": "Jessy 2.0",
+   "url": "https://smutba.se/project/19f608d9-7740-4659-9043-8a2d323db8a5/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "DOWNLOADED",
+   "served": true
+  },
+  {
+   "name": "Roxanne Wolf",
+   "url": "https://smutba.se/project/1a2773b7-8d58-49a7-aece-a250b74238d1/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Helen Parr",
+   "url": "https://smutba.se/project/26ac3ae3-33a2-4501-b425-e4b2413e9de6/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Farnese thicc (small file only)",
+   "url": "https://smutba.se/project/a83f70d2-5efc-478d-ab74-3a784458437d/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Lifeline (Apex)",
+   "url": "https://smutba.se/project/f3e9b667-04e6-4907-bdb0-79e2c5ba7262/",
+   "queue_section": "Melanie-like 4",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Torin (Thicc Torin + IK Rig)",
+   "url": "https://smutba.se/project/678fb578-0c8e-4c37-935e-4ff38901d52f/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Thicc Videl",
+   "url": "https://smutba.se/project/99d607a4-5c19-4c2d-b033-16734171a7f0/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Daldri 2.0",
+   "url": "https://smutba.se/project/4c4e873f-ffe1-4322-bd23-b671b06ac848/",
+   "queue_section": "Taste board (rank 4)",
+   "queue_status": "DOWNLOADED",
+   "served": true
+  },
+  {
+   "name": "Qhala Blender Upgrade 1.1",
+   "url": "https://smutba.se/project/4c7cfba9-6c9e-47ac-a450-8bd7cda0a52e/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "DOWNLOADED",
+   "served": true
+  },
+  {
+   "name": "Amazon (Dragon's Crown)",
+   "url": "https://smutba.se/project/4b1f26cb-2c7a-471b-89cb-6aaeb51019fc/",
+   "queue_section": "Amazon group",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Sheva Alomar (main file only)",
+   "url": "https://smutba.se/project/affd62a4-5c29-4603-b579-f98a7c91e8c0/",
+   "queue_section": "Melanie-like 4",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Hilde",
+   "url": "https://smutba.se/project/967ea55c-9d51-44a6-a829-994d2dc2bc01/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Kiriko, original (SultryRenders)",
+   "url": "https://smutba.se/project/7ab30c08-4df9-446f-a256-db30c6bfe71e/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null,
+   "note": "Queue status is NOT DOWNLOADED, but Kiriko IS served in models.json (Kiriko + Kiriko full rows). Queue note: its file may duplicate #189 Kiriko Blacked - check before any re-download."
+  },
+  {
+   "name": "Halloween Special",
+   "url": "https://smutba.se/project/ead15e47-2bc7-4a25-8fd2-39fbc724cbba/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Ultimate Kiriko, curvy file only",
+   "url": "https://smutba.se/project/5c11fba8-1a0f-4b8e-a132-1ed48f64382a/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Minthara",
+   "url": "https://smutba.se/project/d9f8b457-16b7-4206-bd88-1700603b3ea8/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Nxyara",
+   "url": "https://smutba.se/project/0f45faeb-d1c5-4d01-be68-08f12d3ca1a7/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Blue Diamond",
+   "url": "https://smutba.se/project/f8436d7e-ada1-4b5f-bd0d-c06288ac0021/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Da'ree",
+   "url": "https://smutba.se/project/f4d5b5ea-6366-47b3-a410-484784a69e2f/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Bangalore (Apex)",
+   "url": "https://smutba.se/project/e09f74b3-a9c8-4b6e-8e26-c4f7763829cc/",
+   "queue_section": "Melanie-like 4",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Adri",
+   "url": "https://smutba.se/project/e371196e-c8ac-4c48-b9ee-a73450bc474e/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "DOWNLOADED",
+   "served": true
+  },
+  {
+   "name": "Kasumi",
+   "url": "https://smutba.se/project/f608229b-c1c6-4ee5-bfdd-1181774fd04e/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "DOWNLOADED",
+   "served": true
+  },
+  {
+   "name": "Melanie Hazelton",
+   "url": "https://smutba.se/project/53d11e6b-83c5-4113-a923-3caed1ff571b/",
+   "queue_section": "Taste board (rank 6)",
+   "queue_status": "DOWNLOADED",
+   "served": true
+  },
+  {
+   "name": "Nasira",
+   "url": "https://smutba.se/project/980f9590-6251-4f90-a5b7-639544b674b0/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Junker Queen (latest only)",
+   "url": "https://smutba.se/project/82e52f32-fa21-409e-a88d-58533264095c/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Bulma (lacoux3d)",
+   "url": "https://smutba.se/project/ebcb24ea-390e-4603-841d-10340977180c/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Conduit",
+   "url": "https://smutba.se/project/a575b642-a674-4afe-936b-e2cba9fdc7d7/",
+   "queue_section": "Taste board (rank 5)",
+   "queue_status": "DOWNLOADED",
+   "served": true
+  },
+  {
+   "name": "Valkyrie",
+   "url": "https://smutba.se/project/d8436093-950b-4671-b29d-13a607067340/",
+   "queue_section": "Batch 3",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Vo",
+   "url": "https://smutba.se/project/20bf8157-3e5d-4770-ad60-a96c9629d3f3/",
+   "queue_section": "Replacement 4",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  },
+  {
+   "name": "Lily",
+   "url": "https://smutba.se/project/e81f0dce-95c0-48b1-a7c3-b1d3d4438799/",
+   "queue_section": "SmutBase 13",
+   "queue_status": "NOT DOWNLOADED",
+   "served": null
+  }
+ ],
+ "entries_workspace_only_28": [
+  {
+   "url": "https://smutba.se/project/0c334c57-f442-4f72-8fa0-969bac18a790/",
+   "name": "Hachishakusama",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/11766c7f-a4d0-4671-b155-9dc3c062da88/",
+   "name": "Grace",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/16a55ae3-966f-4d3f-aee3-f3b3f946b8b9/",
+   "name": "Quiet [Metal Gear Solid V: The Phantom Pain]",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/28cddf28-acbe-4b4f-8dab-9af05b71fe5a/",
+   "name": "Roku, God of Nothing (original, gifdoozer) - DOWNLOADED 2026-11-04, 662,500,365 B, hash-unverified vs site",
+   "found_in": "memory/2026-11-04.md (browser task 562e1295, SmutBase search find)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/4108c4d8-a969-427a-be10-2b98a8ccbf4b/",
+   "name": "Rupee - Nikke",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/41ebe010-c0a1-4722-b2e0-2e153f8e378c/",
+   "name": "Ashley Graham Customized - Resident Evil 4",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/4e40f585-9568-49d2-abbf-f6aa2f6bb6de/",
+   "name": "Robin ZZZ - Blender 3.6/4.2+",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/69f7b6db-7e04-4d2d-8841-2df8840ecc63/",
+   "name": "[Final Fantasy VII Remake] Tifa Lockhart - Version 4",
+   "found_in": "snapshot-titles.json; memory 2026-11-02 (Bulma+proportions search, NOT downloaded - job stopped at Kyoko)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/73b2c4e3-b9e8-4f21-a23e-81303171f125/",
+   "name": "Haley (in progress)",
+   "found_in": "snapshot-titles.json (animations search 2026-11-03)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/740b9db9-aa30-475b-a4ae-8a791fc15267/",
+   "name": "Amethyst (OctoStash, Steven Universe gem, pink) - Jay said \"get that pink one there too\" 2026-11-02 while looking at the batch-1 browser tab",
+   "found_in": "memory/2026-11-02.md",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/82dde8ec-ed2f-422d-b9d4-12611c373a83/",
+   "name": "Kyoko Katana",
+   "found_in": "snapshot-titles.json; memory 2026-11-02 (Bulma+proportions search - download BLOCKED at CAPTCHA/CDN, not on disk)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/922aff2c-37fe-4d6a-9dad-01cdbe6f39d2/",
+   "name": "Lara Croft - Survivor (G8, Diffeomorphic, Blender 5.1+)",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/9973a9da-c315-4695-aa1e-1a03a0bc5c59/",
+   "name": "Gadget base (Octostash Gwen Martin lineage) - provenance-only reference, not downloaded",
+   "found_in": "nsfw-physics-animation-library.md",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/a1c29e71-581f-4f86-8c76-c50bdfa90833/",
+   "name": "Batch L dead-page string - almost certainly a MISTRANSCRIPTION: the 186 lists the near-identical a1c29e71-581f-4b93-b356-3d386558a253, which is LIVE (Inflatable Anal Beads, visited in a browser manifest). Do not treat the 4f86 string as a separate dead project without a browser check.",
+   "found_in": "memory/2026-11-02.md (Batch L job 7f77393b)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/a3f502c0-9faa-4f82-b71d-fd6c2f5c2558/",
+   "name": "Rigged Vulva and Anus - DEAD, \"Page not Found\" in browser manifest (near-duplicate of 186 URL a3f502c0-9faa-4a1d-...)",
+   "found_in": "browser manifest + memory/2026-11-03.md",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/a8294404-5b31-4d76-87ef-499e37421a3f/",
+   "name": "Ultimate D.Va - Overwatch",
+   "found_in": "snapshot-titles.json (animations search 2026-11-03)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/a8401aba-669a-466e-9422-2522c40e75e3/",
+   "name": "Dame Aylin the Nightsong - (Baldur's gate 3)",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/b5bfefd3-6bb1-4291-b2a9-4f68a8006ed4/",
+   "name": "Female rig used in an animation loop (RuRu / RuRu3DX) - provenance-only reference, not downloaded",
+   "found_in": "nsfw-physics-animation-library.md",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/b6a58440-7b80-4c28-9cff-7b510cb5c19d/",
+   "name": "Spooki The Busty Ghost Aunt [Hyper Breast Model] (GuacamoleMuffler OC) - DOWNLOADED 2026-11-02, 8.9 MB; served in models.json as Spooki",
+   "found_in": "memory/2026-11-02.md (Bulma+proportions retry)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/b9ddbbbd-93f6-4664-a6e3-a93b72ed8a79/",
+   "name": "Filled Condom Rig 1.6 for Blender - DEAD, \"Page not Found\" in browser manifest (near-duplicate of 186 URL b9ddbbbd-93f6-4664-a3b6-...)",
+   "found_in": "browser manifest + memory/2026-11-03.md",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/c4d17798-d24b-48dc-b4c6-5f1fe2ec4912/",
+   "name": "Cissia",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/c53057b4-0ec1-45fd-8969-a5534dcbcbc5/",
+   "name": "Gadriel (BG3 Angel)",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/ccd7daf7-eb93-400e-a0df-4e67d874e58e/",
+   "name": "Ayane",
+   "found_in": "snapshot-titles.json (animations search 2026-11-03)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/d68000c1-6782-4329-b515-0784d28218cc/",
+   "name": "Melusine - FGO",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/de721ed2-e9df-40e1-b683-7e3cf6242268/",
+   "name": "Megan Fox (TheDirtDen, CC BY-NC-ND 4.0, 527 MB) - found by rapper search, NOT downloaded, not a rapper",
+   "found_in": "memory/2026-11-02.md (rapper search)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/e4930e84-76ab-4974-8543-4b1a37d7465f/",
+   "name": "She-Hulk",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/e7428115-a5ec-4ee3-b86c-ebe2cb47804a/",
+   "name": "Definitive Arcee - Transformers Prime (V1.4)",
+   "found_in": "snapshot-titles.json (agent page visit)",
+   "sent_by_jay_in_chat": false
+  },
+  {
+   "url": "https://smutba.se/project/f1e809ef-be7b-49e2-bf4e-592f01436e4e/",
+   "name": "Lady Annalie (My Dystopian Robot Girlfriend) - DOWNLOADED 2026-11-02, 43.7 MB; NOT in models.json (downloaded only, never served)",
+   "found_in": "memory/2026-11-02.md (Bulma+proportions retry)",
+   "sent_by_jay_in_chat": false
+  }
+ ],
+ "queue_v2_200": {
+  "counts": {
+   "total": 200,
+   "downloaded": 32,
+   "not_downloaded": 168,
+   "url_recovered": 49,
+   "url_not_recovered": 151
+  },
+  "entries": [
+   {
+    "name": "Grussy rig_tools",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "G"
+   },
+   {
+    "name": "Wetness Shader node group only",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Batch not reported"
+   },
+   {
+    "name": "CandyShop candycorn",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Cum Geometry v3",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Batch I (per on-disk-models.json)"
+   },
+   {
+    "name": "Fishnet Material",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "CandyShop lollipop",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Toybox: Rigged Insertables",
+    "url": "https://smutba.se/project/d97102bc-f55b-4ff4-abef-fda120463ea5/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "NaughTyRig",
+    "url": "https://smutba.se/project/c278fcf4-1ab6-4ceb-be57-8231a4e7fad7/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "Speculum",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Batch M (per on-disk-models.json)"
+   },
+   {
+    "name": "CandyShop candycane",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "CandyShop popsicle",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "GoldenThumbs Feminine Humanoid Base Mesh",
+    "url": "https://opengameart.org/content/feminine-humanoid-base-mesh",
+    "status": "DOWNLOADED",
+    "section": "Primaries"
+   },
+   {
+    "name": "[NULL] 2.0",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Fusta",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Batch I (per on-disk-models.json)"
+   },
+   {
+    "name": "Yeah!-Chan gal",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Overwatch Themed Butt Plugs (OWTBP)",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Yeah!-Chan boy file",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Laa Laa (Slendytubbies)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Metaball Squirt (metaballFluid_Squirt_v1.01)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "J"
+   },
+   {
+    "name": "Nyotengu v1.2",
+    "url": "https://smutba.se/project/d9bb21fc-0408-42c5-b43d-55b67087a556/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "Dipsy (Slendytubbies)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Rouge The Onahole",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Tinky Winky (Slendytubbies)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Nico Robin",
+    "url": "https://smutba.se/project/6aeadf7a-9be6-4285-ad47-a0c1abfeb6f6/",
+    "status": "NOT DOWNLOADED",
+    "section": "Replacement 4 (also 16-file job, first)"
+   },
+   {
+    "name": "K3RF (extra textures landed; main file missing)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Build-A-Bod Female only",
+    "url": "https://smutba.se/project/0b8ceb43-a258-4dbf-b867-e07d500f2d70/",
+    "status": "DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Metaball cum",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "J"
+   },
+   {
+    "name": "Teeth and Tongue Mesh Pack",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Kabal Penis",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Po (Slendytubbies)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Amy rose (leonite)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Widowmaker Spider v4.6",
+    "url": "https://smutba.se/project/b47d2b44-c636-4732-814d-dadd49dfb65a/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "Rumi Usagiyama IK+Rigify (leonite)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Fluid Painter NSFW",
+    "url": "https://smutba.se/project/91fca296-c230-459e-b745-00ae0fed1684/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "Core Chan",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Spooki",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Bulma + proportions 10"
+   },
+   {
+    "name": "Allay Minecraft",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Dr. Drigg Fortnite Female Base",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "Halloween Themed Sex Toys (HTST)",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Halloween Themed Sex Toys 2 (HTST2)",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Rahkasa",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Halloween Themed Sex Toys 3 (HTST3)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "rouge the bat (leonite)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Thicc Miss Circle",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Astra (Valorant)",
+    "url": "https://smutba.se/project/eac7dd0a-873b-4f16-9da0-b7cdac399445/",
+    "status": "DOWNLOADED",
+    "section": "Melanie-like 4"
+   },
+   {
+    "name": "Human Cage",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Mina Ashido",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Charmcaster",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C (also D duplicate)"
+   },
+   {
+    "name": "Edith Up",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Ultimate Cum Library v2",
+    "url": "https://smutba.se/project/623b84b7-7fe0-4a74-92b1-e28b1695fbbc/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "Honey The Cat Stylized",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Halloween Themed Sex Toys 4 (HTST4)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "KM Eve and Evan Probe",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Nicole (thick hourglass)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "King Spade",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Domina 1.0",
+    "url": "https://smutba.se/project/80a1c99e-9ec7-43fc-90d8-b1b8c6eec861/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "Jessy 2.0",
+    "url": "https://smutba.se/project/19f608d9-7740-4659-9043-8a2d323db8a5/",
+    "status": "DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Tsunade",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Roxanne Wolf",
+    "url": "https://smutba.se/project/1a2773b7-8d58-49a7-aece-a250b74238d1/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "Tsuyu Asui",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "The Wolf + Rig, Werewolf version (GLB)",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Sketchfab / separate GLB download"
+   },
+   {
+    "name": "The Wolf + Rig, Women's version",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Sketchfab approved set (also TeraBox Wolf job)"
+   },
+   {
+    "name": "Milking machine v1.03",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Batch not reported"
+   },
+   {
+    "name": "Milking machine v1.02",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Batch not reported"
+   },
+   {
+    "name": "Kyoko",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Bulma + proportions 10"
+   },
+   {
+    "name": "Lady Annalie (Ann v1.11 Public)",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Bulma + proportions 10"
+   },
+   {
+    "name": "KM Gengar",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "D"
+   },
+   {
+    "name": "Kyoka Jiro",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Blender Studio Human Base Meshes (female only)",
+    "url": "https://www.blender.org/download/demo-files/#assets",
+    "status": "DOWNLOADED",
+    "section": "Primaries"
+   },
+   {
+    "name": "Rumi Usagiyama / Mirko (kirigame_5)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Carnage Marvel Tokon",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Amy the Hedgehog v2",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Harley Quinn G&M",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Danica",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "Helen Parr",
+    "url": "https://smutba.se/project/26ac3ae3-33a2-4501-b425-e4b2413e9de6/",
+    "status": "NOT DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Momo Yaoyorozu IK+Rigify",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Cheelai",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Yor Forger + Bond",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Meggy Spletzer",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "D"
+   },
+   {
+    "name": "Cream The Rabbit W/ Rouge Suit",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Farnese thicc (small file only)",
+    "url": "https://smutba.se/project/a83f70d2-5efc-478d-ab74-3a784458437d/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "Miasma",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "D"
+   },
+   {
+    "name": "KM Rouge Proportions Mod",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Kirill Volkov",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "D"
+   },
+   {
+    "name": "Lifeline (Apex)",
+    "url": "https://smutba.se/project/f3e9b667-04e6-4907-bdb0-79e2c5ba7262/",
+    "status": "NOT DOWNLOADED",
+    "section": "Melanie-like 4"
+   },
+   {
+    "name": "Torin (Thicc Torin + IK Rig)",
+    "url": "https://smutba.se/project/678fb578-0c8e-4c37-935e-4ff38901d52f/",
+    "status": "NOT DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Android 18",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "D"
+   },
+   {
+    "name": "PVZ PeaBlaze",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Servant-Chan",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Tickle Chair",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Makima",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Marge Simpson",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Thicc Videl",
+    "url": "https://smutba.se/project/99d607a4-5c19-4c2d-b033-16734171a7f0/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "Daldri 2.0",
+    "url": "https://smutba.se/project/4c4e873f-ffe1-4322-bd23-b671b06ac848/",
+    "status": "DOWNLOADED",
+    "section": "Taste board (rank 4)"
+   },
+   {
+    "name": "Qhala Blender Upgrade 1.1",
+    "url": "https://smutba.se/project/4c7cfba9-6c9e-47ac-a450-8bd7cda0a52e/",
+    "status": "DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Robot Policewoman",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Bulma + proportions 10"
+   },
+   {
+    "name": "KaiRouge",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Amazon (Dragon's Crown)",
+    "url": "https://smutba.se/project/4b1f26cb-2c7a-471b-89cb-6aaeb51019fc/",
+    "status": "NOT DOWNLOADED",
+    "section": "Amazon group"
+   },
+   {
+    "name": "O'Pai",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Roku God of Nothing",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Amethyst (the pink one, v1.0.1)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Amethyst alone"
+   },
+   {
+    "name": "Sheva Alomar (main file only)",
+    "url": "https://smutba.se/project/affd62a4-5c29-4603-b579-f98a7c91e8c0/",
+    "status": "NOT DOWNLOADED",
+    "section": "Melanie-like 4"
+   },
+   {
+    "name": "KinoPeach / Wii-fit trainer",
+    "url": "https://smutba.se/project/8fe5624b-66f0-4eef-9e71-9a93cde58781/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "spikeDk",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Ghostface Female",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "C"
+   },
+   {
+    "name": "Shego",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Meriem",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Bulma + proportions 10"
+   },
+   {
+    "name": "Hilde",
+    "url": "https://smutba.se/project/967ea55c-9d51-44a6-a829-994d2dc2bc01/",
+    "status": "NOT DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Kiriko, original (SultryRenders)",
+    "url": "https://smutba.se/project/7ab30c08-4df9-446f-a256-db30c6bfe71e/",
+    "status": "NOT DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Kiriko Blacked",
+    "url": "URL NOT RECOVERED",
+    "status": "DOWNLOADED",
+    "section": "Downloaded via another job (NOT SmutBase 13)"
+   },
+   {
+    "name": "Halloween Special",
+    "url": "https://smutba.se/project/ead15e47-2bc7-4a25-8fd2-39fbc724cbba/",
+    "status": "NOT DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Naoe Fujibayashi",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "D"
+   },
+   {
+    "name": "Ultimate Kiriko, curvy file only",
+    "url": "https://smutba.se/project/5c11fba8-1a0f-4b8e-a132-1ed48f64382a/",
+    "status": "NOT DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Sigrid",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "Sable Ward (main only)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "Minthara",
+    "url": "https://smutba.se/project/d9f8b457-16b7-4206-bd88-1700603b3ea8/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "She Hulk Futa+Female (NinNinja)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "D"
+   },
+   {
+    "name": "Rouge the Bat (nottanj)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Nxyara",
+    "url": "https://smutba.se/project/0f45faeb-d1c5-4d01-be68-08f12d3ca1a7/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "Pharah v2.0",
+    "url": "https://smutba.se/project/ef1e3c65-af73-4ade-b710-c0f071aba470/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "MPFB system assets",
+    "url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "status": "DOWNLOADED",
+    "section": "Primaries"
+   },
+   {
+    "name": "Anal Candle Holder",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Blue Diamond",
+    "url": "https://smutba.se/project/f8436d7e-ada1-4b5f-bd0d-c06288ac0021/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "Da'ree",
+    "url": "https://smutba.se/project/f4d5b5ea-6366-47b3-a410-484784a69e2f/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "K/DA Ahri",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "Cydney",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "Tifa (main file only)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Bulma + proportions 10"
+   },
+   {
+    "name": "D.va set (Overwatch models used in D.va does Overwatch)",
+    "url": "https://smutba.se/project/736d2598-5184-4386-8e73-5c1e5a7f8af7/",
+    "status": "NOT DOWNLOADED",
+    "section": "H"
+   },
+   {
+    "name": "Colette Tatou 2.0",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "A (also G duplicate)"
+   },
+   {
+    "name": "Summer Festival Sombra",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "D"
+   },
+   {
+    "name": "Bangalore (Apex)",
+    "url": "https://smutba.se/project/e09f74b3-a9c8-4b6e-8e26-c4f7763829cc/",
+    "status": "NOT DOWNLOADED",
+    "section": "Melanie-like 4"
+   },
+   {
+    "name": "Thog",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "A"
+   },
+   {
+    "name": "K'Ino",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Bellara",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Bulma + proportions 10"
+   },
+   {
+    "name": "Adri",
+    "url": "https://smutba.se/project/e371196e-c8ac-4c48-b9ee-a73450bc474e/",
+    "status": "DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Kasumi",
+    "url": "https://smutba.se/project/f608229b-c1c6-4ee5-bfdd-1181774fd04e/",
+    "status": "DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Melanie Hazelton",
+    "url": "https://smutba.se/project/53d11e6b-83c5-4113-a923-3caed1ff571b/",
+    "status": "DOWNLOADED",
+    "section": "Taste board (rank 6)"
+   },
+   {
+    "name": "Lien-Da",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "K"
+   },
+   {
+    "name": "Lae'zel (BG3)",
+    "url": "https://smutba.se/project/d441579f-a611-42d9-bfa8-40f50984387d/",
+    "status": "DOWNLOADED",
+    "section": "Replacement 4"
+   },
+   {
+    "name": "Follie",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "Leifang",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Bulma + proportions 10"
+   },
+   {
+    "name": "Mesa Heirloom",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "Dame Aylin, normal ONLY",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Amazon group"
+   },
+   {
+    "name": "Ashe",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Nasira",
+    "url": "https://smutba.se/project/980f9590-6251-4f90-a5b7-639544b674b0/",
+    "status": "NOT DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Dara-San",
+    "url": "https://smutba.se/project/864de61e-e81f-406e-8922-018106660026/",
+    "status": "NOT DOWNLOADED",
+    "section": "G (also Replacement 4)"
+   },
+   {
+    "name": "Junker Queen (latest only)",
+    "url": "https://smutba.se/project/82e52f32-fa21-409e-a88d-58533264095c/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "Bulma (lacoux3d)",
+    "url": "https://smutba.se/project/ebcb24ea-390e-4603-841d-10340977180c/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "Elsa Firebox",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Hong Meiling BF",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Areola / body-type 10"
+   },
+   {
+    "name": "Chun-li Summer",
+    "url": "https://smutba.se/project/dbcad576-a02a-4573-ae7e-6ae8558d6c80/",
+    "status": "DOWNLOADED",
+    "section": "Taste board (honorary mention)"
+   },
+   {
+    "name": "Bulma NEW V2 + Old (banchouforte)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "A; Bulma + proportions 10"
+   },
+   {
+    "name": "Nicole Watterson",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Chi-Chi and Videl REMAKE",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "A"
+   },
+   {
+    "name": "Conduit",
+    "url": "https://smutba.se/project/a575b642-a674-4afe-936b-e2cba9fdc7d7/",
+    "status": "DOWNLOADED",
+    "section": "Taste board (rank 5)"
+   },
+   {
+    "name": "Valkyrie",
+    "url": "https://smutba.se/project/d8436093-950b-4671-b29d-13a607067340/",
+    "status": "NOT DOWNLOADED",
+    "section": "Batch 3"
+   },
+   {
+    "name": "Amy Wong",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "A"
+   },
+   {
+    "name": "Mei (Overwatch)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job (also D duplicate note)"
+   },
+   {
+    "name": "She-Hulk (Digital Hell)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Amazon group"
+   },
+   {
+    "name": "Vo",
+    "url": "https://smutba.se/project/20bf8157-3e5d-4770-ad60-a96c9629d3f3/",
+    "status": "NOT DOWNLOADED",
+    "section": "Replacement 4"
+   },
+   {
+    "name": "Yennefer",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Bulma + proportions 10"
+   },
+   {
+    "name": "Mileena",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Widowmaker All-in-One",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Mercy All-in-One",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Symmetra",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Yoruichi",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Jessica Rabbit",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "16-file job"
+   },
+   {
+    "name": "Ahsoka Tano",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "F"
+   },
+   {
+    "name": "Lily",
+    "url": "https://smutba.se/project/e81f0dce-95c0-48b1-a7c3-b1d3d4438799/",
+    "status": "NOT DOWNLOADED",
+    "section": "SmutBase 13"
+   },
+   {
+    "name": "Crusher",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Hara",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Droid Lady",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Marl",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "PeaBlaze (Batch B)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Leela",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Kefla",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "B"
+   },
+   {
+    "name": "Biker Couple",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Miss Danger",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Hornet",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "The Boss Remake",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "ROKMC-Chan",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Slaanesh prop",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Desert Gobbo",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Sugar (Batch E)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Toru Hagakure",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Hellraiser props",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "E"
+   },
+   {
+    "name": "Grave bundle",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "G"
+   },
+   {
+    "name": "Nyanlathotep",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "G"
+   },
+   {
+    "name": "Hobkobbo props",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "G"
+   },
+   {
+    "name": "Princess Peach Touring",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "G"
+   },
+   {
+    "name": "Mikiko/Kaito Duo",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "G"
+   },
+   {
+    "name": "Sugar Dr. Drigg",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "G"
+   },
+   {
+    "name": "Quick Sticky Strings",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "J"
+   },
+   {
+    "name": "Tristana",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "J"
+   },
+   {
+    "name": "Nidalee",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "J"
+   },
+   {
+    "name": "Thick Female base (Sketchfab)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Sketchfab approved set"
+   },
+   {
+    "name": "Thick females base (Sketchfab)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Sketchfab approved set"
+   },
+   {
+    "name": "Low Poly Female (Sketchfab)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Sketchfab approved set"
+   },
+   {
+    "name": "Nicki Minaj (Sketchfab)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Sketchfab approved set"
+   },
+   {
+    "name": "Megan Thee Stallion Avatar (Sketchfab)",
+    "url": "URL NOT RECOVERED",
+    "status": "NOT DOWNLOADED",
+    "section": "Sketchfab approved set"
+   }
+  ]
+ },
+ "toys_35": [
+  {
+   "lane": "T1",
+   "name": "Simple Dildo / Vibrator (item 22)",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T2",
+   "name": "Hitachi Magic Wand (item 20)",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T3",
+   "name": "dildo bat (item 29)",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T4",
+   "name": "Just Handcuffs (item 11)",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T5",
+   "name": "Rigged IK/FK Dildo (item 26)",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T6",
+   "name": "Toybox: Rigged Insertables",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T7",
+   "name": "The Collective Fleshlight",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T8",
+   "name": "BDSM Vinny Collection",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T9",
+   "name": "Good Dragon Dongers",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T10",
+   "name": "Rectal Trifecta: Rigged Anal Insertables",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T11",
+   "name": "Demon Dildo and Onahole",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T12",
+   "name": "Interrupting Octopus' Milking Machine",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T13",
+   "name": "Real Fake Vagina V1.1.3 - Rigged",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T14",
+   "name": "Sex Toys",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T15",
+   "name": "Overwatch Buttplug for Blender",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T16",
+   "name": "Just Handcuffs",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T17",
+   "name": "Cyberpunk 2077 Fleshlight",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T18",
+   "name": "Lewd Toys Pack",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T19",
+   "name": "Rigged Spreader bar (Updated by Crute)",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T20",
+   "name": "alice chastity devices - captus.",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T21",
+   "name": "Lara's butt plug",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T22",
+   "name": "IK/FK Hybrid Dildo Rig",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T23",
+   "name": "All Cyberpunk Adult Toys",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T24",
+   "name": "Glass sex toys",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T25",
+   "name": "Hitachi Magic Wand",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T26",
+   "name": "Magicum Vibrator (HXMc400) + Audio Pack",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T27",
+   "name": "Simple Dildo / Vibrator",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T28",
+   "name": "Halloween Themed Sex Toys",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T29",
+   "name": "Sex Machine",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T30",
+   "name": "Silicone sex toys",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T31",
+   "name": "Rigged IK/FK Dildo",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T32",
+   "name": "Sex Machines",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T33",
+   "name": "Mercy Dildo Broom",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T34",
+   "name": "dildo bat",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "T35",
+   "name": "Monster Dildos Pack",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  }
+ ],
+ "environments_10": [
+  {
+   "lane": "E1",
+   "name": "Infected_Heart \u2014 Boxing Ring",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "E2",
+   "name": "Infected_Heart \u2014 Concert Stage",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "E3",
+   "name": "Infected_Heart \u2014 Sandy Beach",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "E4",
+   "name": "Infected_Heart \u2014 Stony Beach",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "E5",
+   "name": "Mucki's House",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "E6",
+   "name": "NOT RECOVERED",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "E7",
+   "name": "NOT RECOVERED",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "E8",
+   "name": "NOT RECOVERED",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "E9",
+   "name": "NOT RECOVERED",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  },
+  {
+   "lane": "E10",
+   "name": "NOT RECOVERED",
+   "url": "URL NOT RECOVERED",
+   "status": "NOT DOWNLOADED"
+  }
+ ],
+ "toybox": {
+  "url": "https://smutba.se/project/d97102bc-f55b-4ff4-abef-fda120463ea5/",
+  "note": "Toybox: Rigged Insertables, creator crute, CC BY-SA 4.0 (per 2026-11-03 search note). 14 source .blend files; 13 work blends in ~/workspace/gap-fill-work/work/toybox/ (BaseballBat, BenWa, CokeBottle, CokeCan, Corncob, DoggyDong, DoubleEnder, FloorDildo, HairBrush, HorseDilder, LubeTube, MagicWand, Sharpie); 13 phone GLBs landed in repo (13,269,396 B) but NOT registered in content/models.json, so not on the site menu.",
+  "items": [
+   "BaseballBat",
+   "BenWa",
+   "CokeBottle",
+   "CokeCan",
+   "Corncob",
+   "DoggyDong",
+   "DoubleEnder",
+   "FloorDildo",
+   "HairBrush",
+   "HorseDilder",
+   "LubeTube",
+   "MagicWand",
+   "Sharpie"
+  ]
+ },
+ "the_38": {
+  "where_it_comes_from": "content/models.json at remote HEAD e008a96190ab6180e3fdf32576808572823411eb has 52 entries. 40 are character rows; 2 of those are duplicate-variant rows (Kiriko full, Qhala complete), leaving 38 UNIQUE characters. That is the \"38\" Jay sees.",
+  "models_json_52_breakdown": {
+   "character_rows": 40,
+   "unique_characters": 38,
+   "toys_props": 8,
+   "animation_rigs": 3,
+   "environments": 1,
+   "total": 52
+  },
+  "models_json_history": "40 entries before commit 213b77196a2f529b01c1e999ed1e769f9d958d0a (2026-11-04 12:51 UTC \"12 newly landed GLBs (40 to 52 entries)\"); the 12 added were Adri, Kiriko, Kiriko full, Qhala complete, Daldri, Astra, Rahkasa, Milking machine v1.03, Conduit, Melanie Hazelton, Kasumi, Chun-li Summer.",
+  "served_from_186_count": 13,
+  "served_from_queue33_count": 9,
+  "served_from_ws28_count": 1,
+  "funnel": {
+   "distinct_smutbase_urls_known": 247,
+   "named_items_in_queues": "200 (queue v2) + 35 toys + 10 env slots = 245 named rows (overlap: 13 of the 186 are also queue-v2 rows; Toybox is in both the 186 and the toys queue)",
+   "downloaded_per_queue_v2": 32,
+   "audited_all_models_fix": 31,
+   "full_bones_audit_rows": 37,
+   "landed_in_models_json": 52,
+   "unique_characters_served": 38
+  }
+ },
+ "sources": [
+  "runtime.messages (PostgreSQL) - user messages 2026-11-02 12:54 CST to 2026-11-05 07:37 CST",
+  "~/workspace/failed-unverified-2026-11-03/smutbase-user-sent.json",
+  "~/workspace/get-all-in-work/smutbase-download-queue.json + smutbase-inventory.md",
+  "~/workspace/get-them-all-100-queue-v2/queue.json + queue.md",
+  "~/workspace/toys-environments-queue-2026-11-03/queue.json",
+  "~/workspace/failed-unverified-2026-11-03/snapshot-titles.json",
+  "~/workspace/.hatch-browser/snapshots/*/manifest.json (1,944 manifests)",
+  "~/memory/2026-11-02.md, 2026-11-03.md, 2026-11-04.md, ~/memory/bank/world.md",
+  "GitHub mhvnsnt/physics-playground-pwa content/models.json @ e008a96 and @ 96aef375",
+  "~/workspace/browser_downloads (14 sessions, 214 files)",
+  "~/workspace/all-models-fix/audit/full-bones-skin-texture-audit.json (37 rows)",
+  "~/workspace/nsfw-physics-animation-library.md"
+ ]
+}

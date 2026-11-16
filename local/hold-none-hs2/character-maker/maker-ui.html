@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Physique Lab character maker UI PATTERN (not wired to a live app yet).
+     Plain HTML pattern: one slider row per schema entry, one row per clothing
+     slot, tap-friendly range inputs for phone use. Wire it to maker.js by
+     generating rows from schema.json instead of hard-coding them. -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physique Lab — Character Maker (pattern)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px}
+label{display:block;margin:12px 0}input[type=range]{width:100%}
+.slot{border:1px solid #ccc;border-radius:8px;padding:12px;margin:12px 0}</style>
+</head><body>
+<h1>Character Maker</h1>
+<p>Adults only. Sliders from <code>schema.json</code>. Locked clothing shows as locked — it is never forced on.</p>
+<section id="sliders"><h2>Body &amp; face</h2>
+<!-- Pattern row (repeat per slider): -->
+<label>Build (slim to thick) <input type="range" min="0" max="100" value="60"></label>
+<label>Hips <input type="range" min="0" max="100" value="55"></label>
+</section>
+<section><h2>Clothing — mix any unlocked pieces</h2>
+<div class="slot"><h3>Top</h3><select><option>Base top (unlocked)</option></select></div>
+<div class="slot"><h3>Bottom</h3><select><option>Base bottom (unlocked)</option></select></div>
+</section>
+<button type="button">Save as Physique Lab card (physique-lab-card-v1)</button>
+<script>
+/* Wiring note: fetch schema.json, build one range input per slider,
+   call createCharacter() on change, call applyClothing() on slot change,
+   and save with toCard(). No game maker code is used here. */
+</script>
+</body></html>

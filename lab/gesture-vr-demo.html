@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Physique Lab — Gesture + Almost-VR Demo</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#14171f;color:#f2f2f2}
+  header,footer{padding:12px 14px}
+  h1{font-size:19px;margin:0 0 6px}
+  .warn{background:#3d2a12;border:1px solid #b97f2a;border-radius:10px;padding:10px;font-size:14px}
+  #stageWrap{position:relative;margin:0 12px;border:1px solid #444;border-radius:12px;overflow:hidden;background:#20242e;touch-action:none}
+  canvas{display:block;width:100%;height:62vh;min-height:340px;touch-action:none}
+  #gesture{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.72);padding:8px 10px;border-radius:8px;font-size:14px;max-width:92%}
+  #readout{padding:10px 12px;font-size:14px;line-height:1.55;color:#d8d8d8}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}
+  button{font-size:15px;padding:10px 13px;border-radius:10px;border:1px solid #666;background:#2c3242;color:#fff}
+  button[aria-pressed="true"]{background:#3f6fb5;border-color:#8ab4ff}
+  #menu{display:none;margin:0 12px 12px;border:1px solid #666;border-radius:12px;padding:12px;background:#232838}
+  #menu.open{display:block}
+  label{display:block;margin:8px 0;font-size:14px}
+  select,input[type=range]{width:100%}
+  code{word-break:break-word}
+  .small{font-size:13px;color:#bdbdbd}
+</style>
+</head>
+<body>
+<header>
+  <h1>Physique Lab — Gesture + Almost-VR Demo</h1>
+  <div class="warn"><b>NOT a real downloaded model yet.</b> This is a stand-in figure drawn on a canvas, in the same style as the earlier stand-in scene. It is here so the gestures can be tested before a real model (Adri, Kiriko, Qhala, etc.) is wired in. No Prisma 3D code was used, and no paid or proprietary VR game code was copied.</div>
+</header>
+
+<div id="stageWrap">
+  <canvas id="stage" width="720" height="440" aria-label="Gesture demo stage. Drag to spin, pinch to zoom, tap a body part to select its jiggle chain."></canvas>
+  <div id="gesture">Gesture: — &nbsp;|&nbsp; Try: drag, pinch, tap, double-tap, long-press, swipe, flick</div>
+</div>
+
+<div id="readout">
+  <div id="state">Pose: walk &nbsp;|&nbsp; Stand-in slot: 1 of 3 &nbsp;|&nbsp; Selected chain: breast &nbsp;|&nbsp; Camera: azimuth 0°, elevation 8°, distance 2.4</div>
+  <div id="chainInfo">Chain breast — stiffness 60, damping 1.4 (Physique Lab jiggle defaults). Tap a chain on the figure to change this.</div>
+  <div id="xrStatus">WebXR: checking… &nbsp;|&nbsp; Gyroscope: off / not started &nbsp;|&nbsp; Cardboard split-screen: off</div>
+  <div class="small">Gesture rules, copied as a pattern from Jay's own ragdoll-wrestler app.js, not from Prisma: double-tap is checked by hand in a 320 ms window (Hammer's built-in double-tap was not used there either). One finger = rotate, two fingers = pinch zoom + pan — the same defaults as Three.js OrbitControls in ragdoll-wrestler/model-viewer.js.</div>
+</div>
+
+<div class="btns" role="group" aria-label="Demo controls">
+  <button type="button" id="btnPose">Next pose (same as swipe)</button>
+  <button type="button" id="btnSlot">Next stand-in slot (same as swipe)</button>
+  <button type="button" id="btnReset">Reset camera (same as double-tap)</button>
+  <button type="button" id="btnMenu" aria-pressed="false">Menu (same as long-press)</button>
+  <button type="button" id="btnGyro" aria-pressed="false">Gyro look-around: off</button>
+  <button type="button" id="btnCardboard" aria-pressed="false">Cardboard split-screen: off</button>
+  <button type="button" id="btnVR">Check / try WebXR VR</button>
+  <button type="button" id="btnAR">Check / try WebXR AR</button>
+</div>
+
+<div id="menu" aria-label="Long-press menu">
+  <b>Long-press menu</b>
+  <label>Selected jiggle chain
+    <select id="chainSelect">
+      <option value="breast">breast</option><option value="butt">butt</option><option value="thigh">thigh</option>
+      <option value="belly">belly</option><option value="hair">hair</option><option value="tail">tail</option><option value="skirt">skirt</option>
+    </select>
+  </label>
+  <label>Pose
+    <select id="poseSelect"><option>walk</option><option>dance</option><option>idle</option><option>jump</option></select>
+  </label>
+  <label>Stiffness <span id="stiffVal">60</span>
+    <input type="range" id="stiff" min="10" max="200" step="1" value="60">
+  </label>
+  <label>Damping <span id="dampVal">1.4</span>
+    <input type="range" id="damp" min="0.2" max="4" step="0.1" value="1.4">
+  </label>
+  <p class="small">These sliders are a starting profile only. In the real lab, a physics profile is not saved until Jay confirms it in a preview — that rule is unchanged.</p>
+</div>
+
+<footer class="small">
+  <p><b>How to test on a phone:</b> open this file on your phone, drag with one finger, pinch with two, tap a coloured jiggle dot, double-tap to reset, hold for the menu, swipe sideways for the next pose, flick fast for a physics kick. Turn on Gyro look-around, then tilt the phone. The WebXR buttons only open a real VR/AR session if the phone and browser support it; otherwise they show a plain fallback message and stay in normal phone view.</p>
+  <p><b>Not tested here:</b> real phone touch, a real headset, real WebXR, and a real downloaded model. This Linux VM has no phone sensors and no headset, so those parts are code-complete but untested until Jay tries them on his phone. See the wiring doc for the full list.</p>
+</footer>
+
+<script>
+'use strict';
+/*
+ * Gesture + almost-VR demo for Physique Lab.
+ * Industry-standard patterns used (public docs / MIT code, not copied verbatim):
+ *  - Three.js OrbitControls touch defaults: 1 finger rotate, 2 fingers dolly+pan.
+ *    Implemented here by hand as azimuth/elevation/distance/pan, so the demo
+ *    needs no network download and no build step — same idea, own code.
+ *  - Hammer.js-style gesture names (tap, press, pinch, swipe, pan) as used in
+ *    mhvnsnt/ragdoll-wrestler app.js, including its manual 320 ms double-tap
+ *    window. No Hammer file is bundled here; Pointer Events do the work.
+ *  - WebXR Device API (navigator.xr.isSessionSupported) and
+ *    DeviceOrientationEvent for gyro look-around, both with graceful fallback.
+ * Jay's own repo patterns combined in:
+ *  - ragdoll-wrestler/model-viewer.js: OrbitControls owns the camera;
+ *    1-finger rotate, 2-finger dolly+pan; model-viewer hint bar.
+ *  - ragdoll-wrestler/app.js lines ~307-493: pinch enabled, horizontal swipe,
+ *    2-finger pan recogniser, manual double-tap, pointer trail for fling
+ *    velocity, press-grab released on pointerup/pointercancel.
+ *  - physics-playground-pwa lab/lab.js (via GitHub connector): labs register
+ *    in Lab.order, OrbitControls owns the camera, a lab claims a gesture by
+ *    returning true from onPointerDown; jiggle chains are the same set used
+ *    below. Funnel is also in that lab order, but is not part of this demo.
+ *  - physics-playground-pwa jiggle lab defaults (from prior repo reading):
+ *    stiffness 60, damping 1.4, gravity -9.8, chains breast/butt/thigh/belly/
+ *    hair/tail/skirt. Those defaults are the starting values here only.
+ */
+var cv = document.getElementById('stage');
+var ctx = cv.getContext('2d');
+var gestureEl = document.getElementById('gesture');
+var stateEl = document.getElementById('state');
+var chainEl = document.getElementById('chainInfo');
+var xrEl = document.getElementById('xrStatus');
+var menuEl = document.getElementById('menu');
+
+var poses = ['walk', 'dance', 'idle', 'jump'];
+var poseIndex = 0, slot = 1;
+var chains = {
+  breast: { stiff: 60, damp: 1.4, x: 0, v: 0, label: 'breast' },
+  butt:   { stiff: 60, damp: 1.4, x: 0, v: 0, label: 'butt' },
+  thigh:  { stiff: 60, damp: 1.4, x: 0, v: 0, label: 'thigh' },
+  belly:  { stiff: 60, damp: 1.4, x: 0, v: 0, label: 'belly' },
+  hair:   { stiff: 60, damp: 1.4, x: 0, v: 0, label: 'hair' },
+  tail:   { stiff: 60, damp: 1.4, x: 0, v: 0, label: 'tail' },
+  skirt:  { stiff: 60, damp: 1.4, x: 0, v: 0, label: 'skirt' }
+};
+var selected = 'breast';
+var cam = { azimuth: 0, elevation: 8, dist: 2.4, panX: 0, panY: 0 };
+var gyro = { on: false, az: 0, el: 0 };
+var cardboard = false;
+var bounce = 0, bounceV = 0, spinV = 0, t = 0, last = performance.now();
+
+function showGesture(text) {
+  gestureEl.textContent = 'Gesture: ' + text;
+}
+function refresh() {
+  stateEl.textContent = 'Pose: ' + poses[poseIndex] + '  |  Stand-in slot: ' + slot + ' of 3  |  Selected chain: ' + selected +
+    '  |  Camera: azimuth ' + Math.round(cam.azimuth) + '°, elevation ' + Math.round(cam.elevation) +
+    '°, distance ' + cam.dist.toFixed(2) + (gyro.on ? '  |  Gyro on' : '') + (cardboard ? '  |  Cardboard on' : '');
+  var c = chains[selected];
+  chainEl.textContent = 'Chain ' + selected + ' — stiffness ' + c.stiff + ', damping ' + c.damp +
+    ' (Physique Lab jiggle defaults: 60 / 1.4). Tap a chain on the figure to change this.';
+  document.getElementById('chainSelect').value = selected;
+  document.getElementById('poseSelect').value = poses[poseIndex];
+}
+function selectChain(name) {
+  if (!chains[name]) return;
+  selected = name;
+  var c = chains[name];
+  document.getElementById('stiff').value = c.stiff;
+  document.getElementById('damp').value = c.damp;
+  document.getElementById('stiffVal').textContent = c.stiff;
+  document.getElementById('dampVal').textContent = c.damp;
+  refresh();
+}
+function impulse(name, power) {
+  chains[name].v += power;
+}
+function nextPose(dir) {
+  poseIndex = (poseIndex + dir + poses.length) % poses.length;
+  showGesture('Swipe — pose: ' + poses[poseIndex]);
+  refresh();
+}
+function nextSlot(dir) {
+  slot = ((slot - 1 + dir + 3) % 3) + 1;
+  showGesture('Swipe — stand-in slot: ' + slot + ' of 3 (NOT a real model)');
+  refresh();
+}
+function resetCamera() {
+  cam = { azimuth: 0, elevation: 8, dist: 2.4, panX: 0, panY: 0 };
+  gyro.az = 0; gyro.el = 0;
+  showGesture('Double-tap — camera reset');
+  refresh();
+}
+function toggleMenu(force) {
+  var open = (typeof force === 'boolean') ? force : !menuEl.classList.contains('open');
+  menuEl.classList.toggle('open', open);
+  document.getElementById('btnMenu').setAttribute('aria-pressed', String(open));
+  if (open) showGesture('Long-press — menu opened');
+}
+
+/* ---- pointer gesture engine (Pointer Events; mouse works as 1 pointer) ---- */
+var pointers = new Map();
+var dragStart = null, lastPinch = 0, lastMid = null, trail = [];
+var longTimer = 0, longFired = false;
+var lastTap = { t: 0, x: 0, y: 0 }, pendingTap = 0;
+
+function canvasPos(e) {
+  var r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (cv.width / r.width), y: (e.clientY - r.top) * (cv.height / r.height) };
+}
+function trackTrail(p) {
+  var now = performance.now();
+  trail.push({ x: p.x, y: p.y, t: now });
+  while (trail.length > 2 && now - trail[0].t > 120) trail.shift();
+}
+function chainAt(p) {
+  // Zones are measured around the drawn jiggle dots for the current frame.
+  // Recomputed each tap from the same layout math as drawFigure().
+  var fig = figureLayout();
+  var best = null, bestD = 42;
+  Object.keys(fig.dots).forEach(function (k) {
+    var d = fig.dots[k], dx = p.x - d.x, dy = p.y - d.y, dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < bestD) { bestD = dist; best = k; }
+  });
+  return best;
+}
+cv.addEventListener('pointerdown', function (e) {
+  cv.setPointerCapture(e.pointerId);
+  var p = canvasPos(e);
+  pointers.set(e.pointerId, p);
+  trackTrail(p);
+  if (pointers.size === 1) {
+    dragStart = { x: p.x, y: p.y, t: performance.now(), az: cam.azimuth, el: cam.elevation };
+    longFired = false;
+    clearTimeout(longTimer);
+    longTimer = setTimeout(function () {
+      if (pointers.size === 1 && !longFired) { longFired = true; toggleMenu(true); }
+    }, 550);
+  } else if (pointers.size === 2) {
+    clearTimeout(longTimer);
+    var pts = Array.from(pointers.values());
+    lastPinch = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+    lastMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+    showGesture('Pinch / 2-finger pan — zoom + move');
+  }
+});
+cv.addEventListener('pointermove', function (e) {
+  if (!pointers.has(e.pointerId)) return;
+  var p = canvasPos(e);
+  var prev = pointers.get(e.pointerId);
+  pointers.set(e.pointerId, p);
+  trackTrail(p);
+  if (dragStart && Math.hypot(p.x - dragStart.x, p.y - dragStart.y) > 12) clearTimeout(longTimer);
+  if (pointers.size === 1) {
+    // OrbitControls pattern: drag rotates the camera around the figure.
+    cam.azimuth = dragStart.az + (p.x - dragStart.x) * 0.35;
+    cam.elevation = Math.max(-20, Math.min(70, dragStart.el + (dragStart.y - p.y) * 0.25));
+    if (Math.abs(p.x - dragStart.x) > 5) showGesture('Drag — orbit: azimuth ' + Math.round(cam.azimuth) + '°');
+    refresh();
+  } else if (pointers.size === 2) {
+    var pts = Array.from(pointers.values());
+    var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+    var mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+    if (lastPinch) {
+      cam.dist = Math.max(1.0, Math.min(4.5, cam.dist * (lastPinch / d)));
+      showGesture('Pinch — zoom, distance ' + cam.dist.toFixed(2));
+    }
+    if (lastMid) { cam.panX += (mid.x - lastMid.x) * 0.6; cam.panY += (mid.y - lastMid.y) * 0.6; }
+    lastPinch = d; lastMid = mid;
+    refresh();
+  }
+});
+function endPointer(e) {
+  clearTimeout(longTimer);
+  var p = canvasPos(e);
+  var wasTwo = pointers.size >= 2;
+  pointers.delete(e.pointerId);
+  if (wasTwo) { lastPinch = 0; lastMid = null; return; }
+  if (longFired) { longFired = false; dragStart = null; return; }
+  if (!dragStart) return;
+  var dx = p.x - dragStart.x, dy = p.y - dragStart.y;
+  var dt = Math.max(1, performance.now() - dragStart.t);
+  var dist = Math.hypot(dx, dy);
+  // Fling velocity from the recent trail, same idea as ragdoll-wrestler app.js.
+  var vx = 0, vy = 0;
+  if (trail.length >= 2) {
+    var a = trail[0], b = trail[trail.length - 1], td = Math.max(1, b.t - a.t);
+    vx = (b.x - a.x) / td; vy = (b.y - a.y) / td;
+  }
+  var speed = Math.hypot(vx, vy);
+  dragStart = null; trail = [];
+  if (dist < 12 && dt < 400) {
+    // Tap, with manual double-tap disambiguation (320 ms window).
+    var now = performance.now();
+    if (now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 25) {
+      clearTimeout(pendingTap); pendingTap = 0; lastTap.t = 0;
+      resetCamera(); return;
+    }
+    lastTap = { t: now, x: p.x, y: p.y };
+    clearTimeout(pendingTap);
+    pendingTap = setTimeout(function () {
+      pendingTap = 0;
+      var hit = chainAt(p);
+      if (hit) {
+        selectChain(hit);
+        impulse(hit, 140);
+        showGesture('Tap — selected chain: ' + hit + ' (+ impulse)');
+      } else {
+        bounceV = -520; impulse(selected, 160);
+        showGesture('Tap — bounce on selected chain: ' + selected);
+      }
+    }, 320);
+    return;
+  }
+  if (Math.abs(dx) > 80 && dt < 600 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    // Horizontal swipe: left = next, right = previous. Pose on plain swipe.
+    nextPose(dx < 0 ? 1 : -1);
+    return;
+  }
+  if (speed > 0.8 && dist > 60) {
+    // Flick (non-horizontal fast release): physics impulse + spin velocity.
+    spinV = vx * 2.2;
+    impulse(selected, 220 * (vy < 0 ? 1 : 0.6));
+    showGesture('Flick — impulse to ' + selected + ', spin velocity set');
+    refresh();
+  }
+}
+cv.addEventListener('pointerup', endPointer);
+cv.addEventListener('pointercancel', function (e) {
+  clearTimeout(longTimer); pointers.delete(e.pointerId);
+  lastPinch = 0; lastMid = null; dragStart = null; trail = [];
+});
+cv.addEventListener('wheel', function (e) {
+  e.preventDefault();
+  cam.dist = Math.max(1.0, Math.min(4.5, cam.dist + (e.deltaY > 0 ? 0.15 : -0.15)));
+  showGesture('Scroll / pinch — zoom, distance ' + cam.dist.toFixed(2));
+  refresh();
+}, { passive: false });
+
+/* ---- buttons (same actions as gestures, for desktop / accessibility) ---- */
+document.getElementById('btnPose').addEventListener('click', function () { nextPose(1); });
+document.getElementById('btnSlot').addEventListener('click', function () { nextSlot(1); });
+document.getElementById('btnReset').addEventListener('click', resetCamera);
+document.getElementById('btnMenu').addEventListener('click', function () { toggleMenu(); });
+document.getElementById('chainSelect').addEventListener('change', function (e) { selectChain(e.target.value); });
+document.getElementById('poseSelect').addEventListener('change', function (e) {
+  poseIndex = poses.indexOf(e.target.value); refresh();
+});
+document.getElementById('stiff').addEventListener('input', function (e) {
+  chains[selected].stiff = parseFloat(e.target.value);
+  document.getElementById('stiffVal').textContent = e.target.value; refresh();
+});
+document.getElementById('damp').addEventListener('input', function (e) {
+  chains[selected].damp = parseFloat(e.target.value);
+  document.getElementById('dampVal').textContent = e.target.value; refresh();
+});
+
+/* ---- gyro look-around ---- */
+document.getElementById('btnGyro').addEventListener('click', async function (ev) {
+  var btn = ev.target;
+  if (gyro.on) {
+    gyro.on = false; window.removeEventListener('deviceorientation', onGyro);
+    btn.textContent = 'Gyro look-around: off'; btn.setAttribute('aria-pressed', 'false');
+    showGesture('Gyro look-around — off'); updateXRStatus(); return;
+  }
+  try {
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      var res = await DeviceOrientationEvent.requestPermission();
+      if (res !== 'granted') { showGesture('Gyro — permission denied, staying in normal view'); updateXRStatus('gyro permission denied'); return; }
+    }
+    if (!('DeviceOrientationEvent' in window)) { showGesture('Gyro — not supported on this device/browser, staying in normal view'); updateXRStatus('gyro not supported'); return; }
+    gyro.on = true; window.addEventListener('deviceorientation', onGyro);
+    btn.textContent = 'Gyro look-around: on'; btn.setAttribute('aria-pressed', 'true');
+    showGesture('Gyro look-around — on: tilt the phone to look around');
+  } catch (err) {
+    showGesture('Gyro — could not start (' + err.message + '), staying in normal view');
+  }
+  updateXRStatus();
+});
+function onGyro(e) {
+  if (!gyro.on) return;
+  // gamma = left/right tilt, beta = front/back tilt. Smoothed, clamped.
+  if (typeof e.gamma === 'number') gyro.az = Math.max(-60, Math.min(60, e.gamma));
+  if (typeof e.beta === 'number') gyro.el = Math.max(-30, Math.min(30, e.beta - 45));
+}
+
+/* ---- cardboard split-screen ---- */
+document.getElementById('btnCardboard').addEventListener('click', function (ev) {
+  cardboard = !cardboard;
+  ev.target.textContent = 'Cardboard split-screen: ' + (cardboard ? 'on' : 'off');
+  ev.target.setAttribute('aria-pressed', String(cardboard));
+  showGesture('Cardboard split-screen — ' + (cardboard ? 'on (two eyes, same scene)' : 'off'));
+  updateXRStatus();
+});
+
+/* ---- WebXR: check only, graceful fallback, no headset claimed ---- */
+var xrSupport = { vr: null, ar: null };
+function updateXRStatus(extra) {
+  xrEl.textContent = 'WebXR: VR ' + (xrSupport.vr === null ? 'checking…' : (xrSupport.vr ? 'supported' : 'not available here')) +
+    ', AR ' + (xrSupport.ar === null ? 'checking…' : (xrSupport.ar ? 'supported' : 'not available here')) +
+    '  |  Gyroscope: ' + (gyro.on ? 'on' : 'off / not started') +
+    '  |  Cardboard split-screen: ' + (cardboard ? 'on' : 'off') + (extra ? '  |  ' + extra : '');
+}
+async function checkXR() {
+  if (!('xr' in navigator)) { xrSupport = { vr: false, ar: false }; updateXRStatus('no navigator.xr in this browser — normal phone view'); return; }
+  try { xrSupport.vr = await navigator.xr.isSessionSupported('immersive-vr'); } catch (e) { xrSupport.vr = false; }
+  try { xrSupport.ar = await navigator.xr.isSessionSupported('immersive-ar'); } catch (e) { xrSupport.ar = false; }
+  updateXRStatus();
+}
+async function tryXR(mode) {
+  // Check-only on purpose. This is a 2D canvas stand-in demo: it has no
+  // WebXR frame loop, so opening a real headset session here would show a
+  // blank session and that would be fake progress. The real session entry
+  // belongs in the Three.js lab (renderer.xr), using this same check.
+  if (!('xr' in navigator)) { showGesture('WebXR — not available in this browser, staying in normal phone view'); return; }
+  try {
+    var ok = await navigator.xr.isSessionSupported(mode === 'vr' ? 'immersive-vr' : 'immersive-ar');
+    showGesture('WebXR ' + mode.toUpperCase() + ' — ' + (ok ? 'supported on this device/browser; real session entry goes in the Three.js lab, not this 2D demo' : 'not supported here, staying in normal phone view'));
+    if (mode === 'vr') xrSupport.vr = ok; else xrSupport.ar = ok;
+    updateXRStatus();
+  } catch (err) {
+    showGesture('WebXR ' + mode.toUpperCase() + ' — check failed (' + err.message + '), staying in normal phone view');
+  }
+}
+document.getElementById('btnVR').addEventListener('click', function () { tryXR('vr'); });
+document.getElementById('btnAR').addEventListener('click', function () { tryXR('ar'); });
+checkXR();
+
+/* ---- drawing: stand-in figure, camera = azimuth/elevation/distance/pan ---- */
+var eyeCenter = null; // set only while drawing a cardboard eye
+function figureLayout(eyeOffset) {
+  var scale = 1.05 * (2.4 / cam.dist);
+  var cx = (eyeCenter !== null ? eyeCenter : cv.width / 2) + cam.panX + Math.sin((cam.azimuth + gyro.az) * Math.PI / 180) * 30 + (eyeOffset || 0);
+  var ground = 380 + cam.panY + bounce * 0.22;
+  var s = scale;
+  return {
+    cx: cx, ground: ground, s: s,
+    dots: {
+      hair:   { x: cx + 34 * s, y: ground - 250 * s },
+      breast: { x: cx - 20 * s, y: ground - 175 * s },
+      belly:  { x: cx, y: ground - 145 * s },
+      butt:   { x: cx + 30 * s, y: ground - 150 * s },
+      thigh:  { x: cx - 16 * s, y: ground - 80 * s },
+      tail:   { x: cx + 58 * s, y: ground - 120 * s },
+      skirt:  { x: cx, y: ground - 105 * s }
+    }
+  };
+}
+function drawFigure(eyeOffset) {
+  var f = figureLayout(eyeOffset);
+  var cx = f.cx, ground = f.ground, s = f.s;
+  var pose = poses[poseIndex];
+  var walk = pose === 'walk' ? Math.sin(t * 6) * 18 : pose === 'dance' ? Math.sin(t * 9) * 28 : 0;
+  var effAz = cam.azimuth + gyro.az, effEl = cam.elevation + gyro.el;
+  var lean = Math.sin(effAz * Math.PI / 180) * 0.18;
+  ctx.save();
+  ctx.translate(cx, ground);
+  ctx.scale(s * (1 + lean * 0.3), s);
+  ctx.fillStyle = '#2a2f3d'; ctx.fillRect(-360, 0, 720, 60);
+  // legs, torso, head — a plain stand-in, not a downloaded character.
+  ctx.strokeStyle = '#e8e8e8'; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.moveTo(0, -110); ctx.lineTo(-18 + walk, -10);
+  ctx.moveTo(0, -110); ctx.lineTo(18 - walk, -10); ctx.stroke();
+  ctx.fillStyle = slot === 2 ? '#7f6fc9' : slot === 3 ? '#6fc98a' : '#c96f8a';
+  ctx.beginPath(); ctx.ellipse(0, -170, 42, 62, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#f0c8a0'; ctx.beginPath(); ctx.arc(0, -255, 26, 0, 7); ctx.fill();
+  ctx.fillStyle = '#333'; ctx.beginPath(); ctx.arc(0, -262, 28, Math.PI, 0); ctx.fill();
+  ctx.strokeStyle = '#e8e8e8'; ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.moveTo(-38, -200); ctx.lineTo(-55, -150 - walk * 0.5);
+  ctx.moveTo(38, -200); ctx.lineTo(55, -150 + walk * 0.5); ctx.stroke();
+  // Jiggle dots: spring-lagged, not glued to the body. Colours are labels only.
+  var dots = {
+    breast: [-24, -190, '#d98aa0'], butt: [30, -150, '#d98aa0'], thigh: [-16, -80, '#e8b86f'],
+    belly: [0, -145, '#e8b86f'], hair: [34, -250, '#8a6fd9'], tail: [58, -120, '#6fb5c9'], skirt: [0, -105, '#9fc96f']
+  };
+  Object.keys(dots).forEach(function (k) {
+    var d = dots[k], c = chains[k];
+    var target = (k === 'breast' ? walk * 0.6 : k === 'butt' ? -walk * 0.8 : k === 'hair' ? Math.sin(t * 7) * 12 : walk * 0.3) + bounce * 0.25;
+    var dt = 1 / 60;
+    // Spring-damper, same form as the lab jiggle: accel = -k*(x-target) - c*v.
+    // k here is scaled down for a 60 fps canvas demo; the lab's 60 is the
+    // starting profile value shown in the readout, not this demo constant.
+    var kk = c.stiff * 0.45, cc = c.damp * 3.2;
+    c.v += (-kk * (c.x - target) - cc * c.v) * dt; c.x += c.v * dt;
+    ctx.fillStyle = d[2];
+    ctx.globalAlpha = (selected === k) ? 1 : 0.75;
+    ctx.beginPath(); ctx.arc(d[0] + c.x * 0.3, d[1] + c.x, selected === k ? 20 : 15, 0, 7); ctx.fill();
+    ctx.globalAlpha = 1;
+    if (selected === k) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(d[0] + c.x * 0.3, d[1] + c.x, 24, 0, 7); ctx.stroke(); }
+  });
+  ctx.restore();
+  ctx.fillStyle = '#fff'; ctx.font = '15px sans-serif';
+  ctx.fillText(pose + '  |  stand-in ' + slot + '  |  az ' + Math.round(effAz) + '° el ' + Math.round(effEl) + '°', 16, 26);
+}
+function frame(now) {
+  var dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+  bounceV += 1400 * dt; bounce += bounceV * dt;
+  if (bounce > 0) { bounce = 0; bounceV *= -0.55; }
+  cam.azimuth += spinV * dt; spinV *= Math.pow(0.5, dt);
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (cardboard) {
+    // Two half-width eyes, same scene, centred in each half, small offset per eye.
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, cv.width / 2, cv.height); ctx.clip(); eyeCenter = cv.width / 4; drawFigure(-14); eyeCenter = null; ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(cv.width / 2, 0, cv.width / 2, cv.height); ctx.clip(); eyeCenter = cv.width * 3 / 4; drawFigure(14); eyeCenter = null; ctx.restore();
+    ctx.fillStyle = '#fff'; ctx.fillRect(cv.width / 2 - 1, 0, 2, cv.height);
+  } else {
+    drawFigure(0);
+  }
+  requestAnimationFrame(frame);
+}
+refresh(); updateXRStatus(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>

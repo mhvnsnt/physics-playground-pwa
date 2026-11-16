@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physique Lab — Real-model demo v2: Lae'zel (REAL clip) + Astra (AUTHORED)</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#14171f;color:#f2f2f2}header,footer{padding:14px 16px;max-width:900px;margin:0 auto}.real{background:#1d3a1d;border:1px solid #5cb85c;border-radius:10px;padding:12px}.auth{background:#3a2a1d;border:1px solid #c9a227;border-radius:10px;padding:12px}.note{background:#232838;border:1px solid #666;border-radius:10px;padding:12px}canvas{display:block;width:100%;height:70vh;background:#20242e}button{font-size:15px;padding:10px 14px;border-radius:10px;border:1px solid #666;background:#2c3242;color:#fff;margin:4px}a{color:#8ab4ff}</style></head>
+<body><header>
+<h1>Real-model demo v2 — all verified models, only real clips called real</h1>
+<div class="real"><b>REAL CLIP — Lae'zel:</b> embedded skeletal action <code>BG3 Female Rig.001|Scene</code>,
+frames 1–150 of 1–501 (excerpt, 30 fps), 329 bones, pelvis scale 0.739–1.1 over 63 keys.
+Measured in Blender 5.2 from the downloaded Lae'zel.blend. The clip's content type
+(walk/dance/etc.) is NOT named in the file, so it is not named here. Clay render —
+101 of 119 texture paths are missing from the zip, so no textures.</div>
+<div class="auth"><b>AUTHORED, NOT REAL — Astra:</b> keyframes authored in Blender and timed to
+Western Heart Tobi u+1,2 frame data (startup 0.183s, active 0.05s, recovery 0.667s).
+NOT original Western Heart skeletal data. Shown so you can compare, never labelled real.</div>
+<p><b>Other verified rigged models with NO clip — shown in the inventory only, NOT faked as moving:</b>
+Jessy (525-bone Rigify, 0 clips), Adri (727-bone rig, 0 clips, 204k polys),
+Kiriko Blacked (624-bone Rigify, 0 clips, 184k polys), Build-A-Bod Female (174 bones, 0 clips).
+GoldenThumbs and Blender Studio bases are UNRIGGED (0 bones) — rigging route is in INVENTORY.md.
+Full inventory: <code>INVENTORY.md</code> in this folder.</p>
+<p><button id="btnLaezel">Show Lae'zel — REAL clip</button><button id="btnAstra">Show Astra — AUTHORED</button>
+<button id="play">Play / pause</button><span id="status">Loading… (needs internet for Three.js, and the .glb files next to this page)</span></p>
+</header><div id="stage"></div>
+<footer><p>Files in this folder: <code>laezel_real.glb</code> (4.6 MB, body 25,367 polys + eyes, morphs stripped,
+single Scene clip) and <code>astra_animated.glb</code> (29 MB, v1 authored clip).
+<code>laezel_scene.glb</code> (82 MB, all 18 actions) is a workspace intermediate, NOT the demo file.
+Controls: drag to spin, scroll / pinch to zoom.</p></footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const status=document.getElementById('status');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x20242e);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/(innerHeight*0.7),0.1,100); camera.position.set(0,1.6,5);
+const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setSize(innerWidth,innerHeight*0.7);
+document.getElementById('stage').appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,1.0,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x444444,1.2));
+const dl=new THREE.DirectionalLight(0xffffff,1.5); dl.position.set(3,5,4); scene.add(dl);
+let mixer=null,clock=new THREE.Clock(),playing=true,current=null;
+document.getElementById('play').onclick=()=>{playing=!playing;};
+function load(file,clipName){
+  status.textContent='Loading '+file+'…';
+  if(current){scene.remove(current);}
+  new GLTFLoader().load(file,gltf=>{
+    current=gltf.scene; scene.add(current);
+    status.textContent=file+' loaded. Animations: '+gltf.animations.map(a=>a.name).join(', ');
+    if(gltf.animations.length){mixer=new THREE.AnimationMixer(current);const clip=gltf.animations.find(a=>a.name===clipName)||gltf.animations[0];const act=mixer.clipAction(clip);act.setLoop(THREE.LoopRepeat);act.play();status.textContent+=' Playing: '+clip.name+'.';}
+  },undefined,err=>{status.textContent='FAILED to load '+file+': '+err.message;});
+}
+document.getElementById('btnLaezel').onclick=()=>load('laezel_real.glb','BG3 Female Rig.001|Scene');
+document.getElementById('btnAstra').onclick=()=>load('astra_animated.glb','TOBI_u_1_2_WHtimed');
+load('laezel_real.glb','BG3 Female Rig.001|Scene');
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),0.05);if(mixer&&playing)mixer.update(dt);controls.update();renderer.render(scene,camera);}
+animate();
+</script></body></html>

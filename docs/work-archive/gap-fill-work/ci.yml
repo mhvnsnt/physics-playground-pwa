@@ -1,0 +1,63 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  public-dist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and checksum-verify the exact public allowlist
+        run: bash scripts/build-public-dist.sh dist
+      - name: Assert repository internals are absent
+        run: |
+          for item in docs local tools e2e tests .github; do
+            test ! -e "dist/$item" || { echo "::error::$item leaked into dist"; exit 1; }
+          done
+          test -s dist/index.html
+          test -s dist/lab/lab-menus-v6-world.js
+          test -s dist/examples/qhala/Qhala.glb
+      - name: Upload verified public dist artifact (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-dist-preflight
+          path: |
+            dist/
+            dist.sha256
+          if-no-files-found: error
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Unit + syntax tests
+        run: node --test tests/
+      - name: No deletions vs base (PRs)
+        if: github.event_name == 'pull_request'
+        run: |
+          D=$(git diff --diff-filter=D --name-only origin/${{ github.base_ref }}...HEAD)
+          if [ -n "$D" ]; then echo "Deleted files:"; echo "$D"; exit 1; fi
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Install Playwright Chromium (Apache-2.0)
+        run: |
+          npm i --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Headless browser smoke test (all labs, both models)
+        run: |
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 1
+          node e2e/smoke.mjs http://127.0.0.1:8123/ e2e-shots
+          node e2e/nav.mjs e2e-shots
+          node e2e/local.mjs e2e-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: e2e-screenshots, path: e2e-shots }

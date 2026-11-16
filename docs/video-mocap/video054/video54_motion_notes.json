@@ -1,0 +1,88 @@
+{
+ "video": 54,
+ "share_url": "https://www.facebook.com/share/r/1DfGBXvD34/",
+ "canonical_url": "https://www.facebook.com/reel/2545098445947587",
+ "owner": null,
+ "caption": null,
+ "bytes": 2015851,
+ "sha256": "8c30de84b378e97f046524685cd9879ed9623ad3b8a52f228e1b826a1015031f",
+ "codec": "H.264",
+ "resolution": "720x1280",
+ "fps": 30.0,
+ "duration_s": 15.138005,
+ "frames": 450,
+ "tracks": {
+  "pose": 448,
+  "face_mesh": 0,
+  "blendshapes": 0,
+  "eyes_lips": 0,
+  "hands_frames": 48,
+  "body_params_rows": 450
+ },
+ "body_params_pose_norm_median": {
+  "shoulder_width_pose_norm_median": 0.2125,
+  "hip_width_pose_norm_median": 0.1172,
+  "hip_cx_median": 0.5613,
+  "hip_cy_median": 0.7316,
+  "hip_cx_range": [
+   0.4968,
+   0.6033
+  ],
+  "hip_cy_range": [
+   0.6578,
+   0.8321
+  ]
+ },
+ "silhouette_row_width_px_median": {
+  "shoulder_px": 227.0,
+  "hip_px": 171.5,
+  "waist_px": 194.0,
+  "chest_px": 201.0,
+  "thigh_px": 196.0,
+  "calf_px": 322.0
+ },
+ "jiggle_proxies_detrend_sd": {
+  "hip_width_sd": 0.0034,
+  "shoulder_width_sd": 0.0063,
+  "hip_cy_sd": 0.0036
+ },
+ "buttocks": "Visible in bent-forward back view, clothed (swimwear); any central line is clothing, NOT a measured anatomical separation; no 3D depth claimed.",
+ "blender_lessons": [
+  "Bent-forward hip movement in a wide hallway shot \u2014 a reference for bent-forward hip motion, NOT a walk or a poke reference.",
+  "Subject is small in the frame, so pose resolution is low \u2014 do NOT use this clip for fine detail (hands, face, small joints).",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters."
+ ],
+ "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
+ "notes": "Downloaded once only \u2014 the source list noted a duplicate row for video 54 (same link/error in two result files); it is counted once in this batch. Tracker ran on the original H.264 file. Upright filter: 28/448 pose-detected frames have shoulders above hips in image coords; medians below are over all pose-detected frames, not upright-only, so they include back-view/turning frames \u2014 projection, NOT anatomical widths.",
+ "body_regions": {
+  "video": "054",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 450,
+  "segments": {
+   "0": {
+    "n_frames": 450,
+    "hip_cy": {
+     "n_visible": 448,
+     "amp_norm": 0.0042,
+     "freq_hz": 4.212765957446809,
+     "bursts": [],
+     "peak_disp_frame": 232,
+     "peak_disp_norm": 0.0216,
+     "coverage": 0.996,
+     "mean_norm": 0.7319
+    },
+    "hip_cx": {
+     "n_visible": 448,
+     "amp_norm": 0.0037,
+     "freq_hz": 0.8936170212765959,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0196,
+     "coverage": 0.996,
+     "mean_norm": 0.5635
+    }
+   }
+  }
+ }
+}

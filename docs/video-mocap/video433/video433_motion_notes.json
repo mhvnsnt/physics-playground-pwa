@@ -1,0 +1,60 @@
+{
+ "video": 433,
+ "category": "fisting",
+ "status": "TRACKED",
+ "source_kind": "XVideos public free video page",
+ "xv_id": "oltilec0d02",
+ "segment": {
+  "start_s": 300.0,
+  "length_s": 20.0,
+  "file": "v433_seg.mp4",
+  "sampling": "every 2nd frame (15 fps)"
+ },
+ "track_counts": {
+  "frames": 300,
+  "pose": "44/300",
+  "face_mesh": "0/300",
+  "blendshapes": "0/300",
+  "eyes_lips": "0/300",
+  "hands": "0/300 (0 one-hand, 0 two-hand)",
+  "body_params": "300 rows",
+  "seg_detected": "300/300"
+ },
+ "blendshape_maxima": {},
+ "jiggle_proxy": {
+  "hip_cy": {
+   "n": 4,
+   "note": "NOT COMPUTABLE \u2014 too few in-frame landmark values (close crop / extrapolated landmarks dropped, never proxied)."
+  },
+  "sh_cy": {
+   "n": 0,
+   "note": "NOT COMPUTABLE \u2014 too few in-frame landmark values (close crop / extrapolated landmarks dropped, never proxied)."
+  }
+ },
+ "volume_proxy_widths": {},
+ "landmark_visibility_median": {
+  "l_hip": 0.562,
+  "r_hip": 0.416,
+  "l_shoulder": 0.969,
+  "r_shoulder": 0.765,
+  "l_knee": 0.137,
+  "r_knee": 0.11
+ },
+ "extrapolation_note": "Hip landmarks are EXTRAPOLATED in this crop (median hip visibility 0.416) \u2014 no hip/body track is claimed from them.",
+ "scene_cuts_in_segment": [],
+ "overlay_stills_frames": [
+  150
+ ],
+ "notes": "System-level notes only: timing, posture, rhythm, hold/release, proxies. No cm, no mass from pixels, no tongue column, not-visible recorded never invented, occlusion never filled. Group clips: single-pose tracker = lead subject only, never averaged.",
+ "body_regions": {
+  "video": "433",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 19109,
+  "segments": {
+   "0": {
+    "n_frames": 19109
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+textures downscaled+packed
+front belly verts 1597 faces 1476 bone head [0.0001, 0.0132, 1.1185]
+belly_front bind op: {'FINISHED'} is_bound: True
+stripped old modifier SurfaceDeform_belly
+stripped old modifier SurfaceDeform_breast_L
+stripped old modifier SurfaceDeform_breast_R
+stripped old modifier SurfaceDeform_pelvis_rear
+stripped old modifier SurfaceDeform_thigh_L
+stripped old modifier SurfaceDeform_thigh_R
+stripped old object Cam_Belly
+stripped old sim Kiriko Mesh.belly_sim
+stripped old sim Kiriko Mesh.breast_L_sim
+stripped old sim Kiriko Mesh.breast_R_sim
+stripped old sim Kiriko Mesh.pelvis_rear_sim
+stripped old sim Kiriko Mesh.thigh_L_sim
+stripped old sim Kiriko Mesh.thigh_R_sim
+stripped old object Poker_Belly
+stripped old object Poker_PelvisRear
+body subsurf before: 1 2
+body subsurf after: 1 1
+front belly centroid Z 1.0876 surface vertex 7815 surface point [-0.041, -0.1532, 1.0691]
+poker frame 1 [0.0, -0.4532, 1.0691]
+poker frame 20 [0.0, -0.0932, 1.0691]
+poker frame 35 [0.0, -0.0932, 1.0691]
+poker frame 50 [0.0, -0.4532, 1.0691]
+poker frame 60 [0.0, -0.4532, 1.0691]
+3/4 FRONT-SIDE camera [0.65, -0.8032, 1.3191] target [0.0, -0.1532, 1.0691]
+DISPLACEMENT front belly frame20 vs frame1: max 0.137 mean 0.0523 n 1597
+surface vertex Y rest->poke: -0.1523 -> -0.1024
+SAVED /home/hatch/workspace/deformation-work/kiriko/v2_side/kiriko_belly_front.blend
+TEST_FRAME_DONE 21

@@ -1,0 +1,104 @@
+{
+ "source": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v3an.blend",
+ "sag_mm": {
+  "f1": [
+   0.1,
+   -1.9,
+   -0.9
+  ],
+  "f63": [
+   -1.8,
+   7.4,
+   -33.3
+  ],
+  "f160": [
+   -3.7,
+   6.6,
+   -31.6
+  ]
+ },
+ "sag_keyframes_per_object": 34,
+ "sim_tissue_key": {
+  "verts_moved": 557,
+  "radius_m": 0.03,
+  "amp_m": 0.0075,
+  "of_verts": 1296
+ },
+ "bake_done": true,
+ "verify": {
+  "frame_1": {
+   "tube_rim_centre": [
+    0.0405,
+    -0.0117,
+    0.9381
+   ],
+   "tube_rim_diameter_m": 0.0074,
+   "anus_centroid_eval": [
+    0.0404,
+    -0.0121,
+    0.9401
+   ],
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0085,
+    "y_extent_m": 0.0095,
+    "boundary_verts": 44
+   },
+   "sim_tissue_open": 0.083
+  },
+  "frame_63": {
+   "tube_rim_centre": [
+    0.0056,
+    0.119,
+    0.9058
+   ],
+   "tube_rim_diameter_m": 0.023,
+   "anus_centroid_eval": [
+    0.0055,
+    0.1186,
+    0.9077
+   ],
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0024,
+    "y_extent_m": 0.0091,
+    "boundary_verts": 44
+   },
+   "sim_tissue_open": 1.0
+  },
+  "frame_160": {
+   "tube_rim_centre": [
+    -0.0518,
+    -0.015,
+    0.9075
+   ],
+   "tube_rim_diameter_m": 0.006,
+   "anus_centroid_eval": [
+    -0.0519,
+    -0.0155,
+    0.9095
+   ],
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0038,
+    "y_extent_m": 0.0093,
+    "boundary_verts": 44
+   },
+   "sim_tissue_open": 0.0
+  },
+  "driver_eval": {
+   "1": {
+    "anus_relax": 0.083,
+    "tube_open": 0.083
+   },
+   "63": {
+    "anus_relax": 1.0,
+    "tube_open": 1.0
+   },
+   "160": {
+    "anus_relax": 0.0,
+    "tube_open": 0.0
+   }
+  }
+ }
+}

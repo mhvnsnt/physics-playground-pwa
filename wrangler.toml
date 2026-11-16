@@ -1,0 +1,5 @@
+# Cloudflare Pages config (static, no build step). Deploy:
+#   npx wrangler pages deploy . --project-name physics-playground-pwa
+name = "physics-playground-pwa"
+pages_build_output_dir = "."
+compatibility_date = "2026-10-01"

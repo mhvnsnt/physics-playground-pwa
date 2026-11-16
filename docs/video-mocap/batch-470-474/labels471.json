@@ -1,0 +1,37 @@
+{
+ "share_url": "https://www.facebook.com/share/v/1FSxqyQKdS/",
+ "canonical_url": "https://www.facebook.com/reel/644323771692117/",
+ "owner": "Jazmen Walker",
+ "caption": "A killer workout",
+ "label": "FEMALE-led gym workout at JERA FITNESS CLUB \u2014 Jazmen Walker, pink sports bra + pink shorts, big curly hair, tattoos, step platform; on-screen text \"A killer workout\". Ten cut segments: step-ups/lunges, bent-over hands-on-platform, hip thrusts, seated knee tucks, deep squats on the platform, breath-catch, step lunges, talk/banter with her trainer (\"I DON'T GIVAAA DAMN\"), standing talk to camera. Male trainer (UCLA 2 jersey) is present in several shots but is never the tracked lead \u2014 tracker is lead-subject-only (female).",
+ "short": "GYM WORKOUT - JERA FITNESS CLUB",
+ "motion_type": "gym_workout_step",
+ "stills": [
+  0,
+  905,
+  1810,
+  2715,
+  3583
+ ],
+ "extra": "FEMALE-led gym workout at JERA FITNESS CLUB \u2014 Jazmen Walker, pink sports bra + pink shorts, big curly hair, tattoos, step platform; on-screen text \"A killer workout\". 10 cut segments: step-ups/lunges, bent over hands on platform, hip thrusts, seated knee tucks / V-sit, deep squats, bent over catching breath/laughing, step lunges, talk/banter with trainer (\"I DON\u2019T GIVAAA DAMN\"), standing talk. SWAP-FIX APPLIED: the first track\u2019s single-subject landmarker locked onto the male trainer in the two-shot segment 8 (f2837\u20132925) \u2014 all 89 pose rows there were his (shoulder-x median 0.375). Re-tracked segment 8 with a right-side lead (num_poses=2, num_faces=2, mutual-consistency gate 0.15); her pose now found on 87/89 frames. Her seg-8 hands are a recorded GAP (0/89 \u2014 the hand landmarker never warmed up on the 89-frame window and her hands sit at the frame edge; the original mixed hands were dropped, not replaced). CORRECTED coverage: pose 3615/3621, face 13/3621, hands 1439/3621 (1138 one-hand, 301 two-hand). Face peaks (true frames, 13 detected frames only, all in segments where she is alone): pucker 0.9486 @f1916, eyeLookUpRight 0.9885 @f1916, smile 0.5953 @f2319 \u2014 do NOT treat as a face-expression clip; this is a body-motion (gym) clip. Body regions: view front 3487, side 128, unknown 6; breast 3509/3621, mons 2807/3621, hips 3509/3621 (clothed proxies); buttocks 0/3621 per module flag \u2014 MODULE GAP: bent-over frames (seg 1, f1490\u20131800) show her backside to camera in stills but the flag stayed 0; recorded as reported, never invented; cleavage flag fired 3/3621 frames only \u2014 essentially not visible; ZERO oscillation bursts in the whole clip.",
+ "body_lines": [
+  "View: front 3487/3621, side 128, unknown 6.",
+  "Breast region: 3509/3621 flagged visible (clothed \u2014 pink sports bra; silhouette proxy, never bare anatomy under clothing). Hips: 3509/3621. Mons: 2807/3621 flagged visible (clothed silhouette proxy \u2014 pink shorts).",
+  "Buttocks: 0/3621 per module flag \u2014 MODULE GAP: bent-over frames (seg 1, f1490\u20131800) show her backside to camera in stills but the flag stayed 0; recorded as reported, never invented.",
+  "Cleavage: module flag fired on 3/3621 frames only \u2014 essentially not visible.",
+  "Oscillation: ZERO bursts in the whole clip."
+ ],
+ "download": {
+  "file": "v471.mp4",
+  "size": 29489622,
+  "sha256": "71907fab7606c3cd072bc859b7e4520361a0798883b0c5e73fc248bc2cf67d70",
+  "codec": "h264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "duration_s": 120.8,
+  "nominal_frames": 3621
+ },
+ "tracking_source": "v471.mp4",
+ "lockon": "PASS both channels \u2014 pose 30/30 opening (clip 3617/3621), face 0/30 opening with clip 13/3621 (expected 0.11, drop 0.11). Face is genuinely absent through almost the whole clip (looking down/sideways during exercise); the opening 0 is consistent, not a lock failure."
+}

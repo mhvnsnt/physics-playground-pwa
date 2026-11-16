@@ -1,0 +1,2 @@
+# Index entry — video 383 (reconcile against current MASTER-INDEX.json, do not append blindly)
+{"video": 383, "share": "https://www.facebook.com/share/r/1DtpbERPqZ/", "share_code": "1DtpbERPqZ", "reel": "1983113892608936", "canonical_url": "https://www.facebook.com/reel/1983113892608936/", "status": "tracked", "frames": 184, "pose": "184/184", "face": "0/184", "hands": "0/184", "teaches": "rear-view banded squat/lunge cycle", "batch": "batch15"}

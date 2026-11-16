@@ -1,0 +1,64 @@
+{
+ "front_axis": "-y",
+ "front_sign": -1,
+ "front_vec": [
+  -0.0003,
+  -1.0,
+  0.0
+ ],
+ "head": [
+  -0.0001,
+  0.0188,
+  1.6245
+ ],
+ "pelvis": [
+  -0.0001,
+  -0.0124,
+  0.8891
+ ],
+ "throat_surface": [
+  0.0005,
+  -0.117,
+  1.6475
+ ],
+ "neck_surface": [
+  0.0001,
+  -0.0896,
+  1.5692
+ ],
+ "rear_surface": [
+  -0.0193,
+  0.1882,
+  0.9105
+ ],
+ "areas": [
+  {
+   "name": "throat",
+   "centre": [
+    0.0003,
+    -0.1033,
+    1.6084
+   ],
+   "radius": 0.13,
+   "side": "front"
+  },
+  {
+   "name": "rear",
+   "centre": [
+    -0.0193,
+    0.1882,
+    0.9105
+   ],
+   "radius": 0.16,
+   "side": "rear"
+  }
+ ],
+ "jaw_open_key": "facs_cbs_JawOpen_div2",
+ "pucker_key": "facs_bs_MouthPucker_div2",
+ "brow_key": "facs_bs_BrowInnerUpLeft_div2",
+ "brow_key_r": "facs_bs_BrowInnerUpRight_div2",
+ "blink_key_l": "facs_cbs_EyeBlinkLeft_div2",
+ "blink_key_r": "facs_cbs_EyeBlinkRight_div2",
+ "lowerjaw_bone": "lowerJaw",
+ "spine_bone": "spine"
+}

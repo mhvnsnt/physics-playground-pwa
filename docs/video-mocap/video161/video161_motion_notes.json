@@ -1,0 +1,170 @@
+{
+ "body_params_medians": {
+  "hip_cx_sd": 0.0539,
+  "hip_cy_sd": 0.0239,
+  "mask_calf_width_px": 276,
+  "mask_chest_width_px": 437.5,
+  "mask_hip_width_px": 486.5,
+  "mask_shoulder_width_px": 478.5,
+  "mask_thigh_width_px": 457,
+  "mask_waist_width_px": 367.5,
+  "pose_hip_width_norm": 0.1143,
+  "pose_shoulder_width_norm": 0.1819
+ },
+ "canonical_url": "https://www.facebook.com/reel/4357878797796944/",
+ "caption": "La mejor vitamina D3 del sol para tu piel",
+ "content": "Single woman outdoors on a sunny patio, full body, black sports top, grey leggings, trainers; sun-posing, turning, hands to shoulders/chest with eyes closed to the sun, walking toward camera at the end. No poke/contact.",
+ "face_frames_detected": 163,
+ "face_frames_first": 157,
+ "face_frames_last": 797,
+ "file": {
+  "codec": "AV1",
+  "duration_s": 26.609,
+  "fps": 30,
+  "frames": 798,
+  "height": 2560,
+  "name": "v161.mp4",
+  "sha256": "d63c083f5a99aac45437dfa3da79e9d06884a58b99fcc351b2211082527c01cd",
+  "size_bytes": 10778739,
+  "width": 1440,
+  "working_copy": "v161-h264.mp4"
+ },
+ "honesty": {
+  "buttocks": "visible clothed in three-quarter view at times; no lobe-separation measurement claimed",
+  "face": "163/798 frames only, intermittent (small face in full-body framing, turned/squinting into sun); nothing filled in",
+  "hands": "733/798 frames with >=1 hand, 334 with two",
+  "jiggle": "NOT MEASURED - hip centre/width variation is turning, stepping, and walking toward camera, not tissue displacement",
+  "poke_contact": "none appears; do not use for belly-poke parameters",
+  "thigh_gap": "NOT MEASURABLE as a frontal gap (766/796 thigh rows gap value 0 = single mask interval)",
+  "tongue": "no tongue column in tracker blendshape output; tongue motion not in any CSV",
+  "torso_lean_median_deg": 175.1,
+  "torso_lean_note": "tracker formula returns near +/-180 for an upright subject (image y runs downward); NOT a lean angle in everyday terms",
+  "units": "normalised/pixels only, NOT cm; no 3D depth",
+  "view": "frontal/three-quarter view - pose widths are projections that shift as she turns, not frontal anatomical widths"
+ },
+ "lesson": "Sunny outdoor posing idle: sun-facing, turning three-quarter to frontal, hands to shoulders/chest, eyes closed/squinting in sun, short walk toward camera. Full-body pose reference (798/798) but face reference only for 163 detected frames. NOT a dance, walk-cycle, full-face, or poke reference. Label any clip LEAD-SUBJECT-ONLY and FRONTAL/THREE-QUARTER-VIEW.",
+ "owner": "Canelita",
+ "retarget_claimed": false,
+ "share_url": "https://www.facebook.com/share/r/14vjQLtcvMc/",
+ "status": "TRACKED",
+ "track_counts": {
+  "blendshapes": 163,
+  "body_params_rows": 798,
+  "eyes_lips": 163,
+  "face_mesh": 163,
+  "hands_frames": 733,
+  "pose": 798
+ },
+ "video": 161,
+ "body_regions": {
+  "video": "161",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 798,
+  "segments": {
+   "0": {
+    "n_frames": 798,
+    "breast_L_cy": {
+     "n_visible": 798,
+     "amp_norm": 0.0011,
+     "freq_hz": 2.4060150375939853,
+     "bursts": [],
+     "peak_disp_frame": 797,
+     "peak_disp_norm": 0.0103,
+     "coverage": 1.0,
+     "mean_norm": 0.5276
+    },
+    "breast_R_cy": {
+     "n_visible": 798,
+     "amp_norm": 0.0011,
+     "freq_hz": 1.5413533834586468,
+     "bursts": [],
+     "peak_disp_frame": 797,
+     "peak_disp_norm": 0.0105,
+     "coverage": 1.0,
+     "mean_norm": 0.5282
+    },
+    "breast_L_cx": {
+     "n_visible": 798,
+     "amp_norm": 0.0033,
+     "freq_hz": 2.105263157894737,
+     "bursts": [],
+     "peak_disp_frame": 339,
+     "peak_disp_norm": 0.029,
+     "coverage": 1.0,
+     "mean_norm": 0.4432
+    },
+    "breast_R_cx": {
+     "n_visible": 798,
+     "amp_norm": 0.0058,
+     "freq_hz": 0.7518796992481204,
+     "bursts": [],
+     "peak_disp_frame": 730,
+     "peak_disp_norm": 0.0919,
+     "coverage": 1.0,
+     "mean_norm": 0.613
+    },
+    "hip_L_cy": {
+     "n_visible": 798,
+     "amp_norm": 0.0013,
+     "freq_hz": 2.4436090225563913,
+     "bursts": [],
+     "peak_disp_frame": 797,
+     "peak_disp_norm": 0.0186,
+     "coverage": 1.0,
+     "mean_norm": 0.6545
+    },
+    "hip_R_cy": {
+     "n_visible": 798,
+     "amp_norm": 0.0013,
+     "freq_hz": 2.4060150375939853,
+     "bursts": [],
+     "peak_disp_frame": 797,
+     "peak_disp_norm": 0.0189,
+     "coverage": 1.0,
+     "mean_norm": 0.6545
+    },
+    "mons_cy": {
+     "n_visible": 730,
+     "amp_norm": 0.0013,
+     "freq_hz": 1.9760479041916168,
+     "bursts": [],
+     "peak_disp_frame": 41,
+     "peak_disp_norm": 0.0055,
+     "coverage": 0.915,
+     "mean_norm": 0.6778
+    },
+    "hip_cy": {
+     "n_visible": 798,
+     "amp_norm": 0.0013,
+     "freq_hz": 1.5037593984962407,
+     "bursts": [],
+     "peak_disp_frame": 797,
+     "peak_disp_norm": 0.0188,
+     "coverage": 1.0,
+     "mean_norm": 0.6548
+    },
+    "chest_cy": {
+     "n_visible": 798,
+     "amp_norm": 0.0009,
+     "freq_hz": 1.5037593984962407,
+     "bursts": [],
+     "peak_disp_frame": 797,
+     "peak_disp_norm": 0.0105,
+     "coverage": 1.0,
+     "mean_norm": 0.5279
+    },
+    "hip_cx": {
+     "n_visible": 798,
+     "amp_norm": 0.0019,
+     "freq_hz": 0.9774436090225566,
+     "bursts": [],
+     "peak_disp_frame": 796,
+     "peak_disp_norm": 0.0132,
+     "coverage": 1.0,
+     "mean_norm": 0.5169
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,305 @@
+START diag_rear2 (work4)
+MEM startup 281228 kB
+00:00.659  blend            | Read blend: "/home/hatch/workspace/adri-deform-work/adri_deform_work4.blend"
+00:03.165  anim.driver      | WARNING Invalid driver on Armature 'rig' - ["__Blow Up_Anus(fin)"][0]
+00:03.165  anim.driver      | WARNING Invalid driver on Armature 'rig' - ["__Blow Up_Majora(fin)"][0]
+00:03.366  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+MEM after_open 1381940 kB
+== ACTION STRUCTURE ==
+anim_data action Prop_DoubleEnderAction slot 929201142 drivers 0
+ACTION Prop_DoubleEnderAction is_legacy? n/a layers 1 slots 1
+ SLOT handle 929201142
+ LAYER 0 Layer strips 1
+  STRIP 0 KEYFRAME
+   channelbag slot 929201142 n_fcurves 6
+   FCURVE location 0 [(1, 0.0), (48, 0.0), (84, 0.0), (120, 0.0), (121, -0.019), (168, -0.019), (204, -0.019), (240, -0.019)]
+   FCURVE location 1 [(1, -0.653), (48, -0.203), (84, -0.203), (120, -0.653), (121, 0.738), (168, 0.328), (204, 0.328), (240, 0.738)]
+   FCURVE location 2 [(1, 1.608), (48, 1.608), (84, 1.608), (120, 1.608), (121, 0.91), (168, 0.91), (204, 0.91), (240, 0.91)]
+   FCURVE rotation_euler 0 [(1, 0.0), (48, 0.0), (84, 0.0), (120, 0.0), (121, 0.0), (168, 0.0), (204, 0.0), (240, 0.0)]
+   FCURVE rotation_euler 1 [(1, 0.0), (48, 0.0), (84, 0.0), (120, 0.0), (121, 0.0), (168, 0.0), (204, 0.0), (240, 0.0)]
+   FCURVE rotation_euler 2 [(1, -1.571), (48, -1.571), (84, -1.571), (120, -1.571), (121, 1.571), (168, 1.571), (204, 1.571), (240, 1.571)]
+   channelbag() no-arg FAIL TypeError('ActionKeyframeStrip.channelbag(): required parameter "slot" not specified')
+PROP rotation_mode QUATERNION rot_euler_deg [0.0, 0.0, 90.0] scale [1.0, 1.0, 1.0]
+== PROP EVAL ORIENTATION ==
+PROP_ORIENT fr 1 loc [0.0, -0.653, 1.608] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.156, -0.653, 1.608] tip+X [0.188, -0.653, 1.608]
+00:03.893  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 48 loc [0.0, -0.203, 1.608] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.156, -0.203, 1.608] tip+X [0.188, -0.203, 1.608]
+00:04.089  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 84 loc [0.0, -0.203, 1.608] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.156, -0.203, 1.608] tip+X [0.188, -0.203, 1.608]
+00:04.287  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 120 loc [0.0, -0.653, 1.608] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.156, -0.653, 1.608] tip+X [0.188, -0.653, 1.608]
+00:04.486  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 121 loc [-0.019, 0.738, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.738, 0.91] tip+X [0.168, 0.738, 0.91]
+00:04.685  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 140 loc [-0.019, 0.591, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.591, 0.91] tip+X [0.168, 0.591, 0.91]
+00:04.880  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 168 loc [-0.019, 0.328, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.328, 0.91] tip+X [0.168, 0.328, 0.91]
+00:05.080  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 186 loc [-0.019, 0.328, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.328, 0.91] tip+X [0.168, 0.328, 0.91]
+00:05.285  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 204 loc [-0.019, 0.328, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.328, 0.91] tip+X [0.168, 0.328, 0.91]
+00:05.496  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 220 loc [-0.019, 0.499, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.499, 0.91] tip+X [0.168, 0.499, 0.91]
+00:05.697  object.modifier  | WARNING Object: "Adri Mesh.throat_sim", Modifier: "Cloth", Number of points in cache does not match mesh
+PROP_ORIENT fr 240 loc [-0.019, 0.738, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.738, 0.91] tip+X [0.168, 0.738, 0.91]
+REBAKING cloth 1-240 ...
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+scripts disabled for "/home/hatch/workspace/adri-deform-work/adri_deform_work4.blend", skipping 'rig_ui.py'
+scripts disabled for "/home/hatch/workspace/adri-deform-work/adri_deform_work4.blend", skipping 'rig_ui.py.001'
+bake: frame 1 :: 240
+bake: frame 2 :: 240
+bake: frame 3 :: 240
+bake: frame 4 :: 240
+bake: frame 5 :: 240
+bake: frame 6 :: 240
+bake: frame 7 :: 240
+bake: frame 8 :: 240
+bake: frame 9 :: 240
+bake: frame 10 :: 240
+bake: frame 11 :: 240
+bake: frame 12 :: 240
+bake: frame 13 :: 240
+bake: frame 14 :: 240
+bake: frame 15 :: 240
+bake: frame 16 :: 240
+bake: frame 17 :: 240
+bake: frame 18 :: 240
+bake: frame 19 :: 240
+bake: frame 20 :: 240
+bake: frame 21 :: 240
+bake: frame 22 :: 240
+bake: frame 23 :: 240
+bake: frame 24 :: 240
+bake: frame 25 :: 240
+bake: frame 26 :: 240
+bake: frame 27 :: 240
+bake: frame 28 :: 240
+bake: frame 29 :: 240
+bake: frame 30 :: 240
+bake: frame 31 :: 240
+bake: frame 32 :: 240
+bake: frame 33 :: 240
+bake: frame 34 :: 240
+bake: frame 35 :: 240
+bake: frame 36 :: 240
+bake: frame 37 :: 240
+bake: frame 38 :: 240
+bake: frame 39 :: 240
+bake: frame 40 :: 240
+bake: frame 41 :: 240
+bake: frame 42 :: 240
+bake: frame 43 :: 240
+bake: frame 44 :: 240
+bake: frame 45 :: 240
+bake: frame 46 :: 240
+bake: frame 47 :: 240
+bake: frame 48 :: 240
+bake: frame 49 :: 240
+bake: frame 50 :: 240
+bake: frame 51 :: 240
+bake: frame 52 :: 240
+bake: frame 53 :: 240
+bake: frame 54 :: 240
+bake: frame 55 :: 240
+bake: frame 56 :: 240
+bake: frame 57 :: 240
+bake: frame 58 :: 240
+bake: frame 59 :: 240
+bake: frame 60 :: 240
+bake: frame 61 :: 240
+bake: frame 62 :: 240
+bake: frame 63 :: 240
+bake: frame 64 :: 240
+bake: frame 65 :: 240
+bake: frame 66 :: 240
+bake: frame 67 :: 240
+bake: frame 68 :: 240
+bake: frame 69 :: 240
+bake: frame 70 :: 240
+bake: frame 71 :: 240
+bake: frame 72 :: 240
+bake: frame 73 :: 240
+bake: frame 74 :: 240
+bake: frame 75 :: 240
+bake: frame 76 :: 240
+bake: frame 77 :: 240
+bake: frame 78 :: 240
+bake: frame 79 :: 240
+bake: frame 80 :: 240
+bake: frame 81 :: 240
+bake: frame 82 :: 240
+bake: frame 83 :: 240
+bake: frame 84 :: 240
+bake: frame 85 :: 240
+bake: frame 86 :: 240
+bake: frame 87 :: 240
+bake: frame 88 :: 240
+bake: frame 89 :: 240
+bake: frame 90 :: 240
+bake: frame 91 :: 240
+bake: frame 92 :: 240
+bake: frame 93 :: 240
+bake: frame 94 :: 240
+bake: frame 95 :: 240
+bake: frame 96 :: 240
+bake: frame 97 :: 240
+bake: frame 98 :: 240
+bake: frame 99 :: 240
+bake: frame 100 :: 240
+bake: frame 101 :: 240
+bake: frame 102 :: 240
+bake: frame 103 :: 240
+bake: frame 104 :: 240
+bake: frame 105 :: 240
+bake: frame 106 :: 240
+bake: frame 107 :: 240
+bake: frame 108 :: 240
+bake: frame 109 :: 240
+bake: frame 110 :: 240
+bake: frame 111 :: 240
+bake: frame 112 :: 240
+bake: frame 113 :: 240
+bake: frame 114 :: 240
+bake: frame 115 :: 240
+bake: frame 116 :: 240
+bake: frame 117 :: 240
+bake: frame 118 :: 240
+bake: frame 119 :: 240
+bake: frame 120 :: 240
+bake: frame 121 :: 240
+bake: frame 122 :: 240
+bake: frame 123 :: 240
+bake: frame 124 :: 240
+bake: frame 125 :: 240
+bake: frame 126 :: 240
+bake: frame 127 :: 240
+bake: frame 128 :: 240
+bake: frame 129 :: 240
+bake: frame 130 :: 240
+bake: frame 131 :: 240
+bake: frame 132 :: 240
+bake: frame 133 :: 240
+bake: frame 134 :: 240
+bake: frame 135 :: 240
+bake: frame 136 :: 240
+bake: frame 137 :: 240
+bake: frame 138 :: 240
+bake: frame 139 :: 240
+bake: frame 140 :: 240
+bake: frame 141 :: 240
+bake: frame 142 :: 240
+bake: frame 143 :: 240
+bake: frame 144 :: 240
+bake: frame 145 :: 240
+bake: frame 146 :: 240
+bake: frame 147 :: 240
+bake: frame 148 :: 240
+bake: frame 149 :: 240
+bake: frame 150 :: 240
+bake: frame 151 :: 240
+bake: frame 152 :: 240
+bake: frame 153 :: 240
+bake: frame 154 :: 240
+bake: frame 155 :: 240
+bake: frame 156 :: 240
+bake: frame 157 :: 240
+bake: frame 158 :: 240
+bake: frame 159 :: 240
+bake: frame 160 :: 240
+bake: frame 161 :: 240
+bake: frame 162 :: 240
+bake: frame 163 :: 240
+bake: frame 164 :: 240
+bake: frame 165 :: 240
+bake: frame 166 :: 240
+bake: frame 167 :: 240
+bake: frame 168 :: 240
+bake: frame 169 :: 240
+bake: frame 170 :: 240
+bake: framMEM after_bake 1368384 kB
+BAKE_DONE
+DISP_VEC throat fr 84 max_mag 0.0703 max_vec [-0.0037, 0.0364, -0.06] mean_vec [-0.0003, 0.0066, -0.0102] mean_mag 0.0132
+  TOP throat idx 1271 mag 0.0703 vec [-0.0037, 0.0364, -0.06] pin_w 0.0 rest [0.006, -0.088, 1.61]
+  TOP throat idx 833 mag 0.0696 vec [-0.0031, 0.0347, -0.0603] pin_w 0.0 rest [0.0, -0.089, 1.611]
+  TOP throat idx 829 mag 0.0694 vec [-0.0043, 0.0372, -0.0584] pin_w 0.0 rest [0.009, -0.086, 1.61]
+  TOP throat idx 1272 mag 0.069 vec [-0.0049, 0.0381, -0.0574] pin_w 0.0 rest [0.006, -0.087, 1.608]
+  TOP throat idx 832 mag 0.0685 vec [-0.0043, 0.0365, -0.0578] pin_w 0.0 rest [0.0, -0.088, 1.608]
+DISP_VEC rear fr 204 max_mag 0.0001 max_vec [-0.0, -0.0001, -0.0001] mean_vec [-0.0, -0.0, -0.0] mean_mag 0.0
+  TOP rear idx 139 mag 0.0001 vec [-0.0, -0.0001, -0.0001] pin_w 0.0 rest [-0.02, 0.184, 0.979]
+  TOP rear idx 147 mag 0.0001 vec [-0.0001, -0.0001, -0.0001] pin_w 0.532 rest [-0.024, 0.172, 1.01]
+  TOP rear idx 144 mag 0.0001 vec [-0.0, -0.0001, -0.0001] pin_w 0.0 rest [-0.043, 0.199, 0.983]
+  TOP rear idx 125 mag 0.0001 vec [-0.0001, -0.0001, -0.0001] pin_w 0.512 rest [-0.01, 0.16, 1.006]
+  TOP rear idx 56 mag 0.0001 vec [0.0, -0.0001, -0.0001] pin_w 0.0 rest [0.02, 0.184, 0.979]
+DIAG_REAR2_DONE
+e 171 :: 240
+bake: frame 172 :: 240
+bake: frame 173 :: 240
+bake: frame 174 :: 240
+bake: frame 175 :: 240
+bake: frame 176 :: 240
+bake: frame 177 :: 240
+bake: frame 178 :: 240
+bake: frame 179 :: 240
+bake: frame 180 :: 240
+bake: frame 181 :: 240
+bake: frame 182 :: 240
+bake: frame 183 :: 240
+bake: frame 184 :: 240
+bake: frame 185 :: 240
+bake: frame 186 :: 240
+bake: frame 187 :: 240
+bake: frame 188 :: 240
+bake: frame 189 :: 240
+bake: frame 190 :: 240
+bake: frame 191 :: 240
+bake: frame 192 :: 240
+bake: frame 193 :: 240
+bake: frame 194 :: 240
+bake: frame 195 :: 240
+bake: frame 196 :: 240
+bake: frame 197 :: 240
+bake: frame 198 :: 240
+bake: frame 199 :: 240
+bake: frame 200 :: 240
+bake: frame 201 :: 240
+bake: frame 202 :: 240
+bake: frame 203 :: 240
+bake: frame 204 :: 240
+bake: frame 205 :: 240
+bake: frame 206 :: 240
+bake: frame 207 :: 240
+bake: frame 208 :: 240
+bake: frame 209 :: 240
+bake: frame 210 :: 240
+bake: frame 211 :: 240
+bake: frame 212 :: 240
+bake: frame 213 :: 240
+bake: frame 214 :: 240
+bake: frame 215 :: 240
+bake: frame 216 :: 240
+bake: frame 217 :: 240
+bake: frame 218 :: 240
+bake: frame 219 :: 240
+bake: frame 220 :: 240
+bake: frame 221 :: 240
+bake: frame 222 :: 240
+bake: frame 223 :: 240
+bake: frame 224 :: 240
+bake: frame 225 :: 240
+bake: frame 226 :: 240
+bake: frame 227 :: 240
+bake: frame 228 :: 240
+bake: frame 229 :: 240
+bake: frame 230 :: 240
+bake: frame 231 :: 240
+bake: frame 232 :: 240
+bake: frame 233 :: 240
+bake: frame 234 :: 240
+bake: frame 235 :: 240
+bake: frame 236 :: 240
+bake: frame 237 :: 240
+bake: frame 238 :: 240
+bake: frame 239 :: 240
+bake: frame 240 :: 240
+
+Blender quit

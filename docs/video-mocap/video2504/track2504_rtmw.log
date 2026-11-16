@@ -1,0 +1,29 @@
+[0;93m2026-11-08 07:10:19.911865306 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1701'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-08 07:10:19.914325749 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1706'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-11-08 07:10:19.914401813 [W:onnxruntime:, graph.cc:5777 CleanUnusedInitializersAndNodeArgs] Removing initializer '1709'. It is not used by any node and should be removed from the model.[m
+video /home/hatch/workspace/video-mocap/video2504/v2504_h264.mp4 720x1280 1971f @30.0fps mode=performance
+load /home/hatch/.cache/rtmlib/hub/checkpoints/yolox_m_8xb8-300e_humanart-c2c7a14a.onnx with onnxruntime backend
+load /home/hatch/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-384x288_20231122.onnx with onnxruntime backend
+Wholebody loaded (mode=performance)
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794121822.814536    2104 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794121822.843428    2109 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794121822.882081    2110 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794121822.983730    2114 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794121823.042953    2114 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794121823.083596    2119 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794121830.969720    2114 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 30/1971 (535s, 17.84s/f) det={'P1': True, 'P2': False, 'P3': True, 'P4': False}
+checkpoint frame 30 -> /home/hatch/workspace/video-mocap/video2504/rtmw/checkpoint
+frame 60/1971 (1381s, 23.01s/f) det={'P1': True, 'P2': False, 'P3': True, 'P4': False}
+checkpoint frame 60 -> /home/hatch/workspace/video-mocap/video2504/rtmw/checkpoint
+frame 90/1971 (2094s, 23.26s/f) det={'P1': True, 'P2': True, 'P3': True, 'P4': False}
+checkpoint frame 90 -> /home/hatch/workspace/video-mocap/video2504/rtmw/checkpoint
+frame 120/1971 (2708s, 22.56s/f) det={'P1': True, 'P2': True, 'P3': True, 'P4': False}
+checkpoint frame 120 -> /home/hatch/workspace/video-mocap/video2504/rtmw/checkpoint
+frame 150/1971 (3422s, 22.81s/f) det={'P1': True, 'P2': True, 'P3': False, 'P4': True}
+checkpoint frame 150 -> /home/hatch/workspace/video-mocap/video2504/rtmw/checkpoint
+frame 180/1971 (4076s, 22.64s/f) det={'P1': True, 'P2': True, 'P3': False, 'P4': True}
+checkpoint frame 180 -> /home/hatch/workspace/video-mocap/video2504/rtmw/checkpoint
+frame 210/1971 (4780s, 22.76s/f) det={'P1': True, 'P2': True, 'P3': True, 'P4': True}

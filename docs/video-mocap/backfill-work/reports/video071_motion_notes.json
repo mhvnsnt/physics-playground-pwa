@@ -1,0 +1,72 @@
+{
+ "video": 71,
+ "owner": "Bounce Back Body",
+ "share_url": "https://www.facebook.com/share/r/183frjCBah/",
+ "canonical_url": "https://www.facebook.com/reel/1453764726896775",
+ "label": "Video Physics Motion Study (09:12/09:14/09:18 batches)",
+ "caption": "It\u2019s Monday! Let\u2019s Work! \n\nAll gas no EXCUSES! \n\nDay 1 is TODAY. Auntie With The Abs \u2014 let's work.\n\nDAY 1: Weighted Core + Stability\n3 sets of each. Rest 45\u201360 seconds between sets. Controlled reps, brace your core the whole time.\n\n\u2022 Weighted standing marches \u2014 20 alternating\n\u2022 Sit-up to dumbbell press \u2014 15\u201320\n\u2022 Weighted crunches \u2014 20\u201325\n\u2022 Plank to press \u2014 15\u201320\n\u2022 Dumbbell oblique raises \u2014 15\u201320 each side\n\u2022 Weighted dead bugs \u2014 15 each side\n\u2022 Hollow hold \u2014 20\u201345 seconds\n\nDay 1 eats (from the meal plan):\nBreakfast: 2 eggs + egg whites, turkey sausage, spinach, peppers, berries\n\nStrong core. Fed body. We ain't starving for abs \u2014 we building them.\n\nAuntie With The Abs is $5, instant download \u2014 4 core days (Mon, Tue, Thu, Sat) + the full 7-day high-protein meal plan. Grab yours:\n\n #fyp\u30b7 #explorepage #abs #mealplanning #coreworkout",
+ "motion": "hip centre x 0.185-0.7567 (sd 0.0995) \u2014 lateral travel hip centre y 0.4906-0.8866 (sd 0.1188) \u2014 vertical bounce shoulder-minus-hip vertical -0.378 to 0.095 (sd 0.1083) \u2014 torso length in frame changes as the torso bends/leans hip width 0.0003-0.3165 (sd 0.0566) \u2014 stance width in frame Jiggle note: hip-centre oscillation only \u2014 skeleton joints do NOT measure soft-tissue jiggle in mm; drive butt/thigh jiggle chains from hip-centre oscillation with lag/settle on retarget. Retarget: 2D-proxy, rotations for spine/chest/neck/head and leg bones, location only for hips/root, baked, labelled RETARGETED; arm bones are NOT driven in these clips because the pose CSVs have no elbow/wrist columns (see track.py keys) \u2014 arms stay near rest pose unless a later full-landmark re-track is done.",
+ "duration_s": 62.785011,
+ "fps": 30,
+ "file": "v71.mp4",
+ "pose_rows_sampled": 942,
+ "face_sampled": {
+  "sampled_frames": 628,
+  "source_fps": 30.0,
+  "sampled_fps": 10.0,
+  "face_detect_rate": 0.0,
+  "hands_any_rate": 0.689,
+  "pose_detect_rate": 0.998,
+  "seg_detect_rate": 1.0,
+  "mean_shoulder_w_norm": 0.1309,
+  "mean_chest_w_norm": 0.5591,
+  "mean_waist_w_norm": 0.5668,
+  "mean_hip_w_norm": 0.6061,
+  "mean_butt_w_norm": 0.6061,
+  "mean_thigh_w_L": 0.4314,
+  "mean_thigh_w_R": 0.4064,
+  "mean_calf_w_L": 0.2914,
+  "mean_calf_w_R": 0.3018,
+  "mean_thigh_gap_norm": 0.0464,
+  "butt_lobes_visible_frames": 309,
+  "mean_blink_L": null,
+  "mean_blink_R": null,
+  "mean_jaw_open": null,
+  "mean_mouth_width_norm": null,
+  "jiggle_proxies": {
+   "buttocks": {
+    "rms": 0.1063,
+    "dom_freq_hz": 0.9424920127795526,
+    "peak": 0.7409,
+    "n": 626
+   },
+   "thighs": {
+    "rms": 0.1029,
+    "dom_freq_hz": 0.9375,
+    "peak": 0.4047,
+    "n": 576
+   },
+   "chest": {
+    "rms": 0.1397,
+    "dom_freq_hz": 0.9424920127795526,
+    "peak": 0.7114,
+    "n": 626
+   },
+   "belly_waist": {
+    "rms": 0.1171,
+    "dom_freq_hz": 0.9440000000000001,
+    "peak": 0.5685,
+    "n": 625
+   },
+   "hip_centre_y": {
+    "rms": 0.0197,
+    "dom_freq_hz": 0.6698564593301435,
+    "peak": 0.1366,
+    "n": 627
+   }
+  }
+ },
+ "face_class": "NO face frames (face not visible in sampled frames \u2014 not a missing file)",
+ "index_link_mismatch": false,
+ "backfill": "compiled report 2026-11-04 from original motion-notes record matched by video number; full-frame face mesh+blendshapes added only if face-rich (>=50%)"
+}

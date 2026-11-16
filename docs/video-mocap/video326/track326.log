@@ -1,0 +1,24 @@
+frame 60 pose=True face=False hands=2
+frame 120 pose=True face=False hands=0
+frame 180 pose=True face=False hands=0
+frame 240 pose=True face=False hands=2
+frame 300 pose=True face=False hands=1
+v326_pose.csv 313 rows
+v326_face_mesh.csv 313 rows
+v326_face_blendshapes.csv 313 rows
+v326_eyes_lips.csv 313 rows
+v326_hands.csv 313 rows
+v326_body_params.csv 313 rows
+{"frames": 313, "fps": 30.0, "pose_det": 313, "face_det": 27, "hand_frames": 245}
+
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793838074.674352   40660 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793838075.976572   40660 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793838076.173450   40693 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1793838076.365397   40699 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793838076.764937   40699 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793838077.649014   40706 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793838078.182348   40706 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793838078.449419   40712 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793838079.460671   40659 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.

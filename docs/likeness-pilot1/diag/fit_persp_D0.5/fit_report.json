@@ -1,0 +1,127 @@
+{
+ "source": "/home/hatch/workspace/likeness-pilot1/diag/persp_daldri_D0.5.json",
+ "frame": "image_2d_plus_depth",
+ "n_components": 13,
+ "lambda": 0.05,
+ "coefficients": [
+  -1.21572,
+  0.65947,
+  -0.28839,
+  -0.24719,
+  0.3557,
+  0.27073,
+  0.05494,
+  0.01969,
+  0.17863,
+  0.05401,
+  0.10021,
+  -0.03128,
+  0.01065
+ ],
+ "coefficients_sigma": [
+  -1.031,
+  1.058,
+  -0.694,
+  -0.795,
+  1.225,
+  1.064,
+  0.245,
+  0.104,
+  1.035,
+  0.333,
+  0.745,
+  -0.317,
+  0.121
+ ],
+ "clamped": false,
+ "occluded_downweighted_n": 0,
+ "occluded_downweighted": [],
+ "mean_err": 2.635,
+ "median_err": 2.01,
+ "max_err": 19.762,
+ "err_units": "% of face width (2D)",
+ "per_region": {
+  "brows": {
+   "n": 20,
+   "mean_err": 2.697,
+   "max_err": 4.853
+  },
+  "eyes": {
+   "n": 32,
+   "mean_err": 1.699,
+   "max_err": 2.47
+  },
+  "face_other": {
+   "n": 327,
+   "mean_err": 2.292,
+   "max_err": 10.933
+  },
+  "jaw_outline": {
+   "n": 36,
+   "mean_err": 7.094,
+   "max_err": 19.762
+  },
+  "lips": {
+   "n": 40,
+   "mean_err": 2.405,
+   "max_err": 9.799
+  },
+  "nose": {
+   "n": 13,
+   "mean_err": 1.831,
+   "max_err": 3.369
+  }
+ },
+ "worst_landmarks": [
+  {
+   "landmark": 148,
+   "region": "jaw_outline",
+   "err": 19.762
+  },
+  {
+   "landmark": 152,
+   "region": "jaw_outline",
+   "err": 19.622
+  },
+  {
+   "landmark": 176,
+   "region": "jaw_outline",
+   "err": 18.931
+  },
+  {
+   "landmark": 377,
+   "region": "jaw_outline",
+   "err": 17.686
+  },
+  {
+   "landmark": 400,
+   "region": "jaw_outline",
+   "err": 17.612
+  },
+  {
+   "landmark": 149,
+   "region": "jaw_outline",
+   "err": 16.368
+  },
+  {
+   "landmark": 378,
+   "region": "jaw_outline",
+   "err": 15.385
+  },
+  {
+   "landmark": 150,
+   "region": "jaw_outline",
+   "err": 13.701
+  },
+  {
+   "landmark": 365,
+   "region": "jaw_outline",
+   "err": 12.436
+  },
+  {
+   "landmark": 136,
+   "region": "jaw_outline",
+   "err": 12.014
+  }
+ ]
+}

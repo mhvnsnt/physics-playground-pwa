@@ -1,0 +1,134 @@
+{
+ "segments": [
+  [
+   0,
+   25
+  ]
+ ],
+ "pose": {
+  "frames": 26,
+  "jump_rejected": 4,
+  "bone_rejected": 44,
+  "out_of_frame_rejected": 0,
+  "mask_rejected": 0,
+  "mask_checked": false,
+  "joints_ok": 464,
+  "joints_total": 858,
+  "jump_after": [
+   [
+    "nose",
+    2.5,
+    4.6
+   ],
+   [
+    "l_eye",
+    2.2,
+    4.0
+   ],
+   [
+    "r_eye",
+    2.7,
+    5.3
+   ],
+   [
+    "l_ear",
+    3.0,
+    5.5
+   ],
+   [
+    "r_ear",
+    2.5,
+    7.7
+   ],
+   [
+    "r_elbow",
+    6.7,
+    10.0
+   ],
+   [
+    "r_wrist",
+    5.1,
+    5.8
+   ],
+   [
+    "l_hip",
+    2.5,
+    3.9
+   ],
+   [
+    "l_knee",
+    4.2,
+    9.2
+   ],
+   [
+    "r_knee",
+    3.5,
+    6.6
+   ],
+   [
+    "l_ankle",
+    3.6,
+    5.3
+   ],
+   [
+    "r_ankle",
+    3.2,
+    8.6
+   ],
+   [
+    "l_heel",
+    2.9,
+    6.9
+   ],
+   [
+    "r_heel",
+    3.6,
+    11.2
+   ],
+   [
+    "l_foot",
+    2.0,
+    4.0
+   ],
+   [
+    "r_foot",
+    2.1,
+    5.0
+   ]
+  ],
+  "bone_rejected_smoothed": 24,
+  "min_run_dropped": 48,
+  "min_run_frames": 10,
+  "jump_before_med": 6.3,
+  "jump_before_p95": 66.8
+ },
+ "face": {
+  "face_nose_teleports": 0
+ },
+ "hands": {
+  "hands_dropped_wrist_gate": 33
+ },
+ "view_correction": {
+  "0-25": {
+   "rule": "min-run 10, no segment forcing",
+   "reassigned": 3,
+   "detected": 26,
+   "counts": {
+    "side": 4,
+    "back": 22
+   },
+   "runs": [
+    [
+     "side",
+     0,
+     3
+    ],
+    [
+     "back",
+     4,
+     25
+    ]
+   ]
+  }
+ }
+}

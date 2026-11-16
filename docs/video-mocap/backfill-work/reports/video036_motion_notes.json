@@ -1,0 +1,72 @@
+{
+ "video": 36,
+ "owner": "Princess Ahkeebha Ali",
+ "share_url": "https://www.facebook.com/reel/4662834820705628/?mibextid=9drbnH&s=yWDuG2&fs=e",
+ "canonical_url": "https://www.facebook.com/reel/4662834820705628",
+ "label": "Video Physics Motion Study (15-58 batch)",
+ "caption": "#Pole  #poledancing  #poledance  #polechallenge  #poletricks  #poledancenation  #poledancelove",
+ "motion": "hip centre x 0.2003-0.8152 (sd 0.1619) \u2014 lateral travel hip centre y 0.1738-0.7903 (sd 0.1271) \u2014 vertical bounce shoulder-minus-hip vertical -0.2246 to 0.1217 (sd 0.1054) \u2014 torso length in frame changes as the torso bends/leans hip width 0.0001-0.1802 (sd 0.0405) \u2014 stance width in frame Jiggle note: hip-centre oscillation only \u2014 skeleton joints do NOT measure soft-tissue jiggle in mm; drive butt/thigh jiggle chains from hip-centre oscillation with lag/settle on retarget. Retarget: 2D-proxy, rotations for spine/chest/neck/head and leg bones, location only for hips/root, baked, labelled RETARGETED; arm bones are NOT driven in these clips because the pose CSVs have no elbow/wrist columns (see track.py keys) \u2014 arms stay near rest pose unless a later full-landmark re-track is done.",
+ "duration_s": 36.969131,
+ "fps": 30,
+ "file": "v36.mp4",
+ "pose_rows_sampled": 555,
+ "face_sampled": {
+  "sampled_frames": 370,
+  "source_fps": 29.998,
+  "sampled_fps": 9.999333333333334,
+  "face_detect_rate": 0.0,
+  "hands_any_rate": 0.0,
+  "pose_detect_rate": 0.954,
+  "seg_detect_rate": 1.0,
+  "mean_shoulder_w_norm": 0.0727,
+  "mean_chest_w_norm": 0.2064,
+  "mean_waist_w_norm": 0.2246,
+  "mean_hip_w_norm": 0.2448,
+  "mean_butt_w_norm": 0.2448,
+  "mean_thigh_w_L": 0.1863,
+  "mean_thigh_w_R": 0.1813,
+  "mean_calf_w_L": 0.1446,
+  "mean_calf_w_R": 0.1378,
+  "mean_thigh_gap_norm": 0.0148,
+  "butt_lobes_visible_frames": 86,
+  "mean_blink_L": null,
+  "mean_blink_R": null,
+  "mean_jaw_open": null,
+  "mean_mouth_width_norm": null,
+  "jiggle_proxies": {
+   "buttocks": {
+    "rms": 0.0695,
+    "dom_freq_hz": 0.6208736383442267,
+    "peak": 0.3878,
+    "n": 306
+   },
+   "thighs": {
+    "rms": 0.0638,
+    "dom_freq_hz": 1.079928,
+    "peak": 0.2623,
+    "n": 250
+   },
+   "chest": {
+    "rms": 0.064,
+    "dom_freq_hz": 0.6514223669923996,
+    "peak": 0.2836,
+    "n": 307
+   },
+   "belly_waist": {
+    "rms": 0.0703,
+    "dom_freq_hz": 0.6839934853420196,
+    "peak": 0.2909,
+    "n": 307
+   },
+   "hip_centre_y": {
+    "rms": 0.0144,
+    "dom_freq_hz": 0.6515146364494808,
+    "peak": 0.0641,
+    "n": 353
+   }
+  }
+ },
+ "face_class": "NO face frames (face not visible in sampled frames \u2014 not a missing file)",
+ "index_link_mismatch": false,
+ "backfill": "compiled report 2026-11-04 from original motion-notes record matched by video number; full-frame face mesh+blendshapes added only if face-rich (>=50%)"
+}

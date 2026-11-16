@@ -1,0 +1,240 @@
+{
+ "buttocks": "Clothed, side and back views at end of clip; lobe separation / crack line NOT MEASURED from 2D video; no 3D depth claimed.",
+ "canonical_reel": "https://www.facebook.com/reel/1742646736838695",
+ "caption": null,
+ "caption_note": "no separate caption returned \u2014 none invented",
+ "content": "Two women, clothed, in a hotel bedroom: one seated on the bed edge, then standing, turning and posing with her back to camera; the other standing in the foreground talking and gesturing. Group video \u2014 pose/face single-subject, lead subject only (foreground woman on the left; hip_cx range 0.1139-0.2852, no subject switch). Second person NOT tracked separately.",
+ "face_frames": [
+  185,
+  191,
+  192
+ ],
+ "face_note": "Lead subject in side profile most of the clip; face found only when she turns to camera at the end. 3 frames too few for an expression sequence.",
+ "files": [
+  "v145.mp4",
+  "v145-h264.mp4",
+  "track145.py",
+  "face_landmarker.task",
+  "hand_landmarker.task",
+  "selfie_segmenter.tflite",
+  "v145_pose.csv",
+  "v145_face_mesh.csv",
+  "v145_face_blendshapes.csv",
+  "v145_eyes_lips.csv",
+  "v145_hands.csv",
+  "v145_body_params.csv",
+  "frames/check_1.jpg",
+  "frames/check_2.jpg",
+  "frames/check_3.jpg",
+  "frames/check_4.jpg",
+  "frames/check_5.jpg",
+  "REPORT.md",
+  "video145_motion_notes.json"
+ ],
+ "filter": {
+  "definition": "pose detected, shoulder and hip visibility >= 0.5, shoulder centre above hip centre (sh_cy < hip_cy)",
+  "note": "torso_lean_deg in the tracker is ~+/-180 deg for an upright person, so it was NOT used as a filter (a |lean|<60 filter would wrongly give 0/193). No horizontal-adapted filter needed: nobody is lying/kneeling/horizontal.",
+  "pass": "193/193",
+  "used": "upright"
+ },
+ "honesty_notes": [
+  "No retarget claimed (tracking CSVs are not playable clips).",
+  "No cm measurements; normalised/pixel units only.",
+  "No ARKit/Rokoko claims.",
+  "NOT VISIBLE / NOT MEASURABLE where applicable; no missing values filled in."
+ ],
+ "jiggle_proxies_detrend_sd_normalised": {
+  "hip_cy": 0.0041,
+  "hip_width": 0.0126,
+  "note": "Motion-dominated by turning/gesturing; do NOT use as tissue jiggle. Tissue displacement NOT MEASURED.",
+  "shoulder_width": 0.0214
+ },
+ "knee_visibility_ge_0.5_of_193": {
+  "left_knee": 143,
+  "right_knee": 193
+ },
+ "lessons": [
+  "Sit-to-stand plus turn-to-back-pose transition and upright talking/gesturing reference (hands on hips, arm gestures, head turns).",
+  "NOT a walk and NOT a poke reference: no poke, press or dent appears; do not use for belly-poke parameters.",
+  "Face layer must come from another source (only 3 face frames, at the very end).",
+  "Second person's motion is NOT in these tracks; a two-person scene needs a multi-person tracker."
+ ],
+ "mask_warning": "Selfie-segmentation mask covers BOTH women as one blob, so mask row widths (shoulder 899 px, hip 953 px, waist 984 px, chest 856 px medians of 1080 px frame) are two-person spans, NOT single-person widths. Use pose-landmark widths only. thigh_gap_px is NOT an anatomical thigh gap in this group video \u2014 no thigh-gap figure reported.",
+ "original_file": {
+  "bytes": 2892810,
+  "codec": "VP9",
+  "duration_s": 6.455,
+  "fps": 30,
+  "height": 1920,
+  "name": "v145.mp4",
+  "sha256": "4b9a7f3a9f452c1b0f441c3a0b845234015e60d9297312b2cb2cddf20d26dc21",
+  "width": 1080
+ },
+ "owner": "jaylapage",
+ "pose_medians_normalised_not_cm": {
+  "hip_cx": {
+   "max": 0.2852,
+   "median": 0.1875,
+   "min": 0.1139
+  },
+  "hip_cy": {
+   "max": 0.7367,
+   "median": 0.6765,
+   "min": 0.6316
+  },
+  "hip_width": {
+   "max": 0.1462,
+   "median": 0.0611,
+   "min": 0.0
+  },
+  "shoulder_cx": {
+   "max": 0.2661,
+   "median": 0.1579,
+   "min": 0.0552
+  },
+  "shoulder_cy": {
+   "max": 0.467,
+   "median": 0.4187,
+   "min": 0.3932
+  },
+  "shoulder_width": {
+   "max": 0.2649,
+   "median": 0.1288,
+   "min": 0.0214
+  }
+ },
+ "projection_caveat": "Wide shoulder/hip width ranges are the subject turning side-on (width collapses toward zero in side view). Medians mix front, side and back views; 2D screen widths only, NOT body measurements.",
+ "share_url": "https://www.facebook.com/share/r/1efxkCsx4e/",
+ "title_field": "40 reactions | jaylapage on Reels",
+ "tracked_file": {
+  "bytes": 4421796,
+  "codec": "H.264",
+  "frames": 193,
+  "name": "v145-h264.mp4"
+ },
+ "tracker": "track145.py (copied from track142.py, v142->v145, input v145-h264.mp4; MediaPipe Tasks API; video-mocap venv with LD_LIBRARY_PATH=video-mocap/lib)",
+ "tracks_detected_of_193": {
+  "body_params_rows": 193,
+  "eyes_lips": 3,
+  "face_blendshapes_52": 3,
+  "face_mesh_478": 3,
+  "hands_any": 186,
+  "hands_none": 7,
+  "hands_one": 85,
+  "hands_two": 101,
+  "pose_33": 193,
+  "segmentation": 193
+ },
+ "video": 145,
+ "body_regions": {
+  "video": "145",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 193,
+  "segments": {
+   "0": {
+    "n_frames": 193,
+    "breast_L_cy": {
+     "n_visible": 192,
+     "amp_norm": 0.0095,
+     "freq_hz": 0.8181818181818183,
+     "bursts": [],
+     "peak_disp_frame": 83,
+     "peak_disp_norm": 0.0594,
+     "coverage": 0.995,
+     "mean_norm": 0.549
+    },
+    "breast_R_cy": {
+     "n_visible": 193,
+     "amp_norm": 0.0032,
+     "freq_hz": 0.7772020725388601,
+     "bursts": [],
+     "peak_disp_frame": 189,
+     "peak_disp_norm": 0.0143,
+     "coverage": 1.0,
+     "mean_norm": 0.5505
+    },
+    "breast_L_cx": {
+     "n_visible": 192,
+     "amp_norm": 0.0089,
+     "freq_hz": 1.3636363636363638,
+     "bursts": [],
+     "peak_disp_frame": 85,
+     "peak_disp_norm": 0.0397,
+     "coverage": 0.995,
+     "mean_norm": 0.0969
+    },
+    "breast_R_cx": {
+     "n_visible": 193,
+     "amp_norm": 0.0118,
+     "freq_hz": 1.088082901554404,
+     "bursts": [],
+     "peak_disp_frame": 86,
+     "peak_disp_norm": 0.0625,
+     "coverage": 1.0,
+     "mean_norm": 0.548
+    },
+    "hip_L_cy": {
+     "n_visible": 183,
+     "amp_norm": 0.0053,
+     "freq_hz": 2.830188679245283,
+     "bursts": [],
+     "peak_disp_frame": 87,
+     "peak_disp_norm": 0.03,
+     "coverage": 0.948,
+     "mean_norm": 0.6835
+    },
+    "hip_R_cy": {
+     "n_visible": 193,
+     "amp_norm": 0.0042,
+     "freq_hz": 0.7772020725388601,
+     "bursts": [],
+     "peak_disp_frame": 79,
+     "peak_disp_norm": 0.018,
+     "coverage": 1.0,
+     "mean_norm": 0.6817
+    },
+    "mons_cy": {
+     "n_visible": 192,
+     "amp_norm": 0.004,
+     "freq_hz": 0.6666666666666666,
+     "bursts": [],
+     "peak_disp_frame": 79,
+     "peak_disp_norm": 0.0215,
+     "coverage": 0.995,
+     "mean_norm": 0.7018
+    },
+    "hip_cy": {
+     "n_visible": 193,
+     "amp_norm": 0.0041,
+     "freq_hz": 0.7772020725388601,
+     "bursts": [],
+     "peak_disp_frame": 79,
+     "peak_disp_norm": 0.0177,
+     "coverage": 1.0,
+     "mean_norm": 0.6825
+    },
+    "chest_cy": {
+     "n_visible": 193,
+     "amp_norm": 0.0041,
+     "freq_hz": 0.9326424870466321,
+     "bursts": [],
+     "peak_disp_frame": 80,
+     "peak_disp_norm": 0.024,
+     "coverage": 1.0,
+     "mean_norm": 0.5497
+    },
+    "hip_cx": {
+     "n_visible": 193,
+     "amp_norm": 0.0077,
+     "freq_hz": 0.6217616580310881,
+     "bursts": [],
+     "peak_disp_frame": 135,
+     "peak_disp_norm": 0.034,
+     "coverage": 1.0,
+     "mean_norm": 0.1907
+    }
+   }
+  }
+ }
+}

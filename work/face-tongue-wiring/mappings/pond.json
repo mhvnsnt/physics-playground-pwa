@@ -1,0 +1,707 @@
+{
+ "model": "Pond",
+ "slug": "pond",
+ "control_type": "bone (224-bone original rig, rebuilt boots file)",
+ "source_file": "pond-boots-work/pond_boots.glb (skin: tsuyu rig, 224 joints). NOT the shipped hold-none-work/src/Pond.glb, which carries only the 52-bone Western Heart skeleton with 0 face bones.",
+ "verification": "VERIFIED from file (GLB JSON-chunk parse of pond_boots.glb)",
+ "face_bones": 101,
+ "mouth_bones": 24,
+ "tongue": {
+  "count": 17,
+  "main_chain": [
+   "Tongue1",
+   "Tongue1B",
+   "Tongue2",
+   "Tongue2B",
+   "Tongue3"
+  ],
+  "second_chain": [
+   "Tuyutongue_A",
+   "Tuyutongue_B",
+   "Tuyutongue_C",
+   "Tuyutongue_D",
+   "Tuyutongue_E",
+   "Tuyutongue_F",
+   "Tuyutongue_G",
+   "Tuyutongue_H",
+   "Tuyutongue_I",
+   "Tuyutongue_J",
+   "Tuyutongue_K",
+   "Tuyutongue_L"
+  ],
+  "all_tongue_bone_names": [
+   "Tongue1",
+   "Tongue1B",
+   "Tongue2",
+   "Tongue2B",
+   "Tongue3",
+   "Tuyutongue_A",
+   "Tuyutongue_B",
+   "Tuyutongue_C",
+   "Tuyutongue_D",
+   "Tuyutongue_E",
+   "Tuyutongue_F",
+   "Tuyutongue_G",
+   "Tuyutongue_H",
+   "Tuyutongue_I",
+   "Tuyutongue_J",
+   "Tuyutongue_K",
+   "Tuyutongue_L"
+  ],
+  "note": "Two tongue systems coexist in one rig; the mapping drives the Tongue1 chain first and lists Tuyutongue_A-L as the second system to test, not as a merged chain."
+ },
+ "mouth": {
+  "upper_lip": [
+   "Head_lip_upper1a.L",
+   "Head_lip_upper1b.L",
+   "Head_lip_upper1c.L",
+   "Head_lip_upper1a.R",
+   "Head_lip_upper1b.R",
+   "Head_lip_upper1c.R",
+   "Head_lip_upper_middle",
+   "toplip"
+  ],
+  "lower_lip": [
+   "Head_lip_lower1a.L",
+   "Head_lip_lower1b.L",
+   "Head_lip_lower1c.L",
+   "Head_lip_lower1a.R",
+   "Head_lip_lower1b.R",
+   "Head_lip_lower1c.R",
+   "Head_lip_lower_middle",
+   "bottomlip"
+  ],
+  "corners": [
+   "Head_lip_corner_left",
+   "Head_lip_corner_right",
+   "cornermouth.L",
+   "cornermouth.R"
+  ],
+  "jaw": [
+   "Jaw"
+  ],
+  "chin": [],
+  "teeth": [
+   "Head_teeth_upper",
+   "Head_teeth_lower"
+  ],
+  "extra": [
+   "mouth_template"
+  ],
+  "note": "toplip/bottomlip and mouth_template are alternate/older lip names in the same rig; Head_lip_* is the primary set."
+ },
+ "brows": {
+  "inner": [
+   "browinner.L",
+   "browinner.R"
+  ],
+  "mid": [
+   "browmid.L",
+   "browmid.R"
+  ],
+  "outer": [
+   "browouter.L",
+   "browouter.R"
+  ],
+  "segments_L": [
+   "Head_eyebrow_left_1a",
+   "Head_eyebrow_left_1b",
+   "Head_eyebrow_left_1c",
+   "Head_eyebrow_left_1d",
+   "Head_eyebrow_left_1e"
+  ],
+  "segments_R": [
+   "Head_eyebrow_right_1a",
+   "Head_eyebrow_right_1b",
+   "Head_eyebrow_right_1c",
+   "Head_eyebrow_right_1d",
+   "Head_eyebrow_right_1e"
+  ],
+  "adjust_L": [
+   "Head_eyebrow_left_adj_1a",
+   "Head_eyebrow_left_adj_1b",
+   "Head_eyebrow_left_adj_1c",
+   "Head_eyebrow_left_adj_1d",
+   "Head_eyebrow_left_adj_1e"
+  ],
+  "adjust_R": [
+   "Head_eyebrow_right_adj_1a",
+   "Head_eyebrow_right_adj_1b",
+   "Head_eyebrow_right_adj_1c",
+   "Head_eyebrow_right_adj_1d",
+   "Head_eyebrow_right_adj_1e"
+  ]
+ },
+ "eyes": {
+  "eyeballs": [
+   "Eye_L",
+   "Eye_R"
+  ],
+  "control": [
+   "Eye-ctrl"
+  ],
+  "eyelid_upper_L": [
+   "Head_eyelid_left_upper_1a",
+   "Head_eyelid_left_upper_1b",
+   "Head_eyelid_left_upper_1c",
+   "Head_eyelid_left_upper_1d"
+  ],
+  "eyelid_upper_R": [
+   "Head_eyelid_right_upper_1a",
+   "Head_eyelid_right_upper_1b",
+   "Head_eyelid_right_upper_1c",
+   "Head_eyelid_right_upper_1d"
+  ],
+  "eyelid_lower_L": [
+   "Head_eyelid_left_lower_1a",
+   "Head_eyelid_left_lower_1b",
+   "Head_eyelid_left_lower_1c",
+   "Head_eyelid_left_lower_1d"
+  ],
+  "eyelid_lower_R": [
+   "Head_eyelid_right_lower_1a",
+   "Head_eyelid_right_lower_1b",
+   "Head_eyelid_right_lower_1c",
+   "Head_eyelid_right_lower_1d"
+  ]
+ },
+ "cheeks": {
+  "left": [
+   "Head_cheek_left_1a",
+   "Head_cheek_left_1b",
+   "Head_cheek_left_1c",
+   "Head_cheek_left_1d"
+  ],
+  "right": [
+   "Head_cheek_right_1a",
+   "Head_cheek_right_1b",
+   "Head_cheek_right_1c",
+   "Head_cheek_right_1d"
+  ]
+ },
+ "nose": {
+  "single": [
+   "Head_nose"
+  ]
+ },
+ "forehead": {
+  "single": [
+   "Head_forehead"
+  ]
+ },
+ "morphs": {
+  "count_in_glb_body": 66,
+  "note": "Body morphs (66 on Tsuyu, 9 on the suit per the audit) are body morphs; face mapping here is bone-driven and does not use them."
+ },
+ "mapping": {
+  "jawOpen": {
+   "targets": [
+    "Jaw"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "jawForward": {
+   "targets": [
+    "Jaw"
+   ],
+   "kind": "candidate",
+   "note": "No dedicated protrusion bone."
+  },
+  "jawLeft": {
+   "targets": [
+    "Jaw"
+   ],
+   "kind": "candidate",
+   "note": "No dedicated lateral jaw bone."
+  },
+  "jawRight": {
+   "targets": [
+    "Jaw"
+   ],
+   "kind": "candidate",
+   "note": "No dedicated lateral jaw bone."
+  },
+  "mouthClose": {
+   "targets": [
+    "toplip",
+    "bottomlip",
+    "Jaw"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthFunnel": {
+   "targets": [
+    "Head_lip_corner_left",
+    "Head_lip_corner_right",
+    "Head_lip_upper_middle",
+    "Head_lip_lower_middle"
+   ],
+   "kind": "candidate",
+   "note": "No *_out lip bones; funnel shares the pucker controls."
+  },
+  "mouthPucker": {
+   "targets": [
+    "Head_lip_corner_left",
+    "Head_lip_corner_right",
+    "Head_lip_upper_middle",
+    "Head_lip_lower_middle"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthLeft": {
+   "targets": [
+    "Head_lip_corner_left",
+    "cornermouth.L",
+    "Head_lip_upper1a.L",
+    "Head_lip_upper1b.L",
+    "Head_lip_upper1c.L",
+    "Head_lip_lower1a.L",
+    "Head_lip_lower1b.L",
+    "Head_lip_lower1c.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthRight": {
+   "targets": [
+    "Head_lip_corner_right",
+    "cornermouth.R",
+    "Head_lip_upper1a.R",
+    "Head_lip_upper1b.R",
+    "Head_lip_upper1c.R",
+    "Head_lip_lower1a.R",
+    "Head_lip_lower1b.R",
+    "Head_lip_lower1c.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthSmileLeft": {
+   "targets": [
+    "Head_lip_corner_left",
+    "cornermouth.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthSmileRight": {
+   "targets": [
+    "Head_lip_corner_right",
+    "cornermouth.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthFrownLeft": {
+   "targets": [
+    "Head_lip_corner_left",
+    "cornermouth.L"
+   ],
+   "kind": "mapped",
+   "note": "Same corner bones as smile; direction is opposite and unverified here."
+  },
+  "mouthFrownRight": {
+   "targets": [
+    "Head_lip_corner_right",
+    "cornermouth.R"
+   ],
+   "kind": "mapped",
+   "note": "Same corner bones as smile; direction is opposite and unverified here."
+  },
+  "mouthDimpleLeft": {
+   "targets": [
+    "Head_lip_corner_left",
+    "Head_cheek_left_1a",
+    "Head_cheek_left_1b",
+    "Head_cheek_left_1c",
+    "Head_cheek_left_1d"
+   ],
+   "kind": "candidate",
+   "note": "Dimple is approximate; no dedicated dimple bone."
+  },
+  "mouthDimpleRight": {
+   "targets": [
+    "Head_lip_corner_right",
+    "Head_cheek_right_1a",
+    "Head_cheek_right_1b",
+    "Head_cheek_right_1c",
+    "Head_cheek_right_1d"
+   ],
+   "kind": "candidate",
+   "note": "Dimple is approximate; no dedicated dimple bone."
+  },
+  "mouthStretchLeft": {
+   "targets": [
+    "Head_lip_corner_left",
+    "Head_lip_upper1a.L",
+    "Head_lip_upper1b.L",
+    "Head_lip_upper1c.L",
+    "Head_lip_lower1a.L",
+    "Head_lip_lower1b.L",
+    "Head_lip_lower1c.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthStretchRight": {
+   "targets": [
+    "Head_lip_corner_right",
+    "Head_lip_upper1a.R",
+    "Head_lip_upper1b.R",
+    "Head_lip_upper1c.R",
+    "Head_lip_lower1a.R",
+    "Head_lip_lower1b.R",
+    "Head_lip_lower1c.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthRollLower": {
+   "targets": [
+    "Head_lip_lower1a.L",
+    "Head_lip_lower1b.L",
+    "Head_lip_lower1c.L",
+    "Head_lip_lower_middle"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthRollUpper": {
+   "targets": [
+    "Head_lip_upper1a.L",
+    "Head_lip_upper1b.L",
+    "Head_lip_upper1c.L",
+    "Head_lip_upper_middle"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthShrugLower": {
+   "targets": [
+    "Head_lip_lower_middle",
+    "Head_lip_lower1a.L",
+    "Head_lip_lower1b.L",
+    "Head_lip_lower1c.L"
+   ],
+   "kind": "mapped",
+   "note": "Shrug direction unverified here."
+  },
+  "mouthShrugUpper": {
+   "targets": [
+    "Head_lip_upper_middle",
+    "Head_lip_upper1a.L",
+    "Head_lip_upper1b.L",
+    "Head_lip_upper1c.L"
+   ],
+   "kind": "mapped",
+   "note": "Shrug direction unverified here."
+  },
+  "mouthPressLeft": {
+   "targets": [
+    "Head_lip_corner_left",
+    "Head_lip_upper1a.L",
+    "Head_lip_upper1b.L",
+    "Head_lip_upper1c.L",
+    "Head_lip_lower1a.L",
+    "Head_lip_lower1b.L",
+    "Head_lip_lower1c.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthPressRight": {
+   "targets": [
+    "Head_lip_corner_right",
+    "Head_lip_upper1a.R",
+    "Head_lip_upper1b.R",
+    "Head_lip_upper1c.R",
+    "Head_lip_lower1a.R",
+    "Head_lip_lower1b.R",
+    "Head_lip_lower1c.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthLowerDownLeft": {
+   "targets": [
+    "Head_lip_lower1a.L",
+    "Head_lip_lower1b.L",
+    "Head_lip_lower1c.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthLowerDownRight": {
+   "targets": [
+    "Head_lip_lower1a.R",
+    "Head_lip_lower1b.R",
+    "Head_lip_lower1c.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthUpperUpLeft": {
+   "targets": [
+    "Head_lip_upper1a.L",
+    "Head_lip_upper1b.L",
+    "Head_lip_upper1c.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthUpperUpRight": {
+   "targets": [
+    "Head_lip_upper1a.R",
+    "Head_lip_upper1b.R",
+    "Head_lip_upper1c.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browDownLeft": {
+   "targets": [
+    "browinner.L",
+    "browmid.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browDownRight": {
+   "targets": [
+    "browinner.R",
+    "browmid.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browInnerUp": {
+   "targets": [
+    "browinner.L",
+    "browinner.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browOuterUpLeft": {
+   "targets": [
+    "browouter.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browOuterUpRight": {
+   "targets": [
+    "browouter.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "cheekPuff": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "Cheek segment bones exist (Head_cheek_*_1a-1d) but no forward/puff control by name."
+  },
+  "cheekSquintLeft": {
+   "targets": [
+    "Head_cheek_left_1a",
+    "Head_cheek_left_1b",
+    "Head_cheek_left_1c",
+    "Head_cheek_left_1d"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "cheekSquintRight": {
+   "targets": [
+    "Head_cheek_right_1a",
+    "Head_cheek_right_1b",
+    "Head_cheek_right_1c",
+    "Head_cheek_right_1d"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeBlinkLeft": {
+   "targets": [
+    "Head_eyelid_left_upper_1a",
+    "Head_eyelid_left_upper_1b",
+    "Head_eyelid_left_upper_1c",
+    "Head_eyelid_left_upper_1d",
+    "Head_eyelid_left_lower_1a",
+    "Head_eyelid_left_lower_1b",
+    "Head_eyelid_left_lower_1c",
+    "Head_eyelid_left_lower_1d",
+    "Head_eyelid_left_inner",
+    "Head_eyelid_left_outer"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeBlinkRight": {
+   "targets": [
+    "Head_eyelid_right_upper_1a",
+    "Head_eyelid_right_upper_1b",
+    "Head_eyelid_right_upper_1c",
+    "Head_eyelid_right_upper_1d",
+    "Head_eyelid_right_lower_1a",
+    "Head_eyelid_right_lower_1b",
+    "Head_eyelid_right_lower_1c",
+    "Head_eyelid_right_lower_1d",
+    "Head_eyelid_right_inner",
+    "Head_eyelid_right_outer"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeSquintLeft": {
+   "targets": [
+    "Head_eyelid_left_lower_1a",
+    "Head_eyelid_left_lower_1b",
+    "Head_eyelid_left_lower_1c",
+    "Head_eyelid_left_lower_1d",
+    "Head_cheek_left_1a",
+    "Head_cheek_left_1b",
+    "Head_cheek_left_1c",
+    "Head_cheek_left_1d"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeSquintRight": {
+   "targets": [
+    "Head_eyelid_right_lower_1a",
+    "Head_eyelid_right_lower_1b",
+    "Head_eyelid_right_lower_1c",
+    "Head_eyelid_right_lower_1d",
+    "Head_cheek_right_1a",
+    "Head_cheek_right_1b",
+    "Head_cheek_right_1c",
+    "Head_cheek_right_1d"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeWideLeft": {
+   "targets": [
+    "Head_eyelid_left_upper_1a",
+    "Head_eyelid_left_upper_1b",
+    "Head_eyelid_left_upper_1c",
+    "Head_eyelid_left_upper_1d"
+   ],
+   "kind": "mapped",
+   "note": "Same upper-lid bones as blink; direction is opposite and unverified here."
+  },
+  "eyeWideRight": {
+   "targets": [
+    "Head_eyelid_right_upper_1a",
+    "Head_eyelid_right_upper_1b",
+    "Head_eyelid_right_upper_1c",
+    "Head_eyelid_right_upper_1d"
+   ],
+   "kind": "mapped",
+   "note": "Same upper-lid bones as blink; direction is opposite and unverified here."
+  },
+  "eyeLookDownLeft": {
+   "targets": [
+    "Eye_L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookDownRight": {
+   "targets": [
+    "Eye_R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookInLeft": {
+   "targets": [
+    "Eye_L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookInRight": {
+   "targets": [
+    "Eye_R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookOutLeft": {
+   "targets": [
+    "Eye_L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookOutRight": {
+   "targets": [
+    "Eye_R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookUpLeft": {
+   "targets": [
+    "Eye_L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookUpRight": {
+   "targets": [
+    "Eye_R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "noseSneerLeft": {
+   "targets": [
+    "Head_nose"
+   ],
+   "kind": "candidate",
+   "note": "Only one nose bone exists; there is no per-side nostril bone."
+  },
+  "noseSneerRight": {
+   "targets": [
+    "Head_nose"
+   ],
+   "kind": "candidate",
+   "note": "Only one nose bone exists; there is no per-side nostril bone."
+  },
+  "tongueOut": {
+   "targets": [
+    "Tongue1",
+    "Tongue1B",
+    "Tongue2",
+    "Tongue2B",
+    "Tongue3"
+   ],
+   "kind": "mapped",
+   "note": "Main chain. A second tongue system, Tuyutongue_A-L, is also in the rig (see tongue section); test which chain deforms the tongue mesh before driving both."
+  }
+ },
+ "counts": {
+  "mapped": 43,
+  "candidate": 8,
+  "unmapped": 1
+ },
+ "unmapped": [
+  "cheekPuff"
+ ],
+ "candidates": [
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "mouthFunnel",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "noseSneerLeft",
+  "noseSneerRight"
+ ]
+}

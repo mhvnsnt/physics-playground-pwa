@@ -1,0 +1,212 @@
+{
+ "video": 341,
+ "tile": 160,
+ "reel": "2178885306397359",
+ "canonical_reel": "https://www.facebook.com/reel/2178885306397359/",
+ "file": "v341.mp4",
+ "bytes": 6084928,
+ "codec": "vp9",
+ "pixels": "720x1280",
+ "fps": 30.0,
+ "duration_s": 34.53,
+ "frames": 1035,
+ "sha256": "a0b3bc97709e2a588d53d2b5891d7680b1f150c1b3f0f13c38932e88c6d2be34",
+ "counts": {
+  "pose": {
+   "rows": 1035,
+   "detected": 1035
+  },
+  "face_mesh": {
+   "rows": 1035,
+   "detected": 817
+  },
+  "face_blendshapes": {
+   "rows": 1035,
+   "detected": 817
+  },
+  "eyes_lips": {
+   "rows": 1035,
+   "detected": 817
+  },
+  "hands": {
+   "rows": 1035,
+   "detected": 1035
+  },
+  "body_params": {
+   "rows": 1035,
+   "detected": 0
+  }
+ },
+ "body_params": {
+  "rows": 1035,
+  "pose_detected": 1035,
+  "seg_detected": 1035
+ },
+ "segments": [
+  {
+   "frames": [
+    0,
+    1034
+   ],
+   "label": "FEMALE single subject"
+  }
+ ],
+ "scene_cut_frames_gt0.4": [],
+ "blendshape_columns": 54,
+ "has_tongue_column": false,
+ "top_blendshape_medians": [
+  [
+   "t",
+   17.233
+  ],
+  [
+   "detected",
+   1.0
+  ],
+  [
+   "browOuterUpLeft",
+   0.5377
+  ],
+  [
+   "eyeSquintRight",
+   0.3897
+  ],
+  [
+   "browInnerUp",
+   0.3687
+  ],
+  [
+   "eyeSquintLeft",
+   0.3464
+  ],
+  [
+   "mouthStretchRight",
+   0.3241
+  ],
+  [
+   "eyeBlinkLeft",
+   0.3238
+  ]
+ ],
+ "content": "Single woman indoors, bathroom mirror selfie, cap, olive top, grey leggings, phone in hand. Posing, small dance moves in place, adjusting her cap.",
+ "lesson": "Indoor mirror posing + small in-place dance reference. NOT a walk and NOT a poke reference.",
+ "notes": "Pixel/normalised units only, NOT cm. No tongue column. No retarget. No poke/contact.",
+ "body_regions": {
+  "video": "341",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 1035,
+  "segments": {
+   "0": {
+    "n_frames": 1035,
+    "breast_L_cy": {
+     "n_visible": 1035,
+     "amp_norm": 0.0018,
+     "freq_hz": 2.869565217391304,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0308,
+     "coverage": 1.0,
+     "mean_norm": 0.6722
+    },
+    "breast_R_cy": {
+     "n_visible": 1035,
+     "amp_norm": 0.0017,
+     "freq_hz": 1.7681159420289856,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0302,
+     "coverage": 1.0,
+     "mean_norm": 0.6736
+    },
+    "breast_L_cx": {
+     "n_visible": 1035,
+     "amp_norm": 0.0049,
+     "freq_hz": 2.2318840579710146,
+     "bursts": [],
+     "peak_disp_frame": 254,
+     "peak_disp_norm": 0.0738,
+     "coverage": 1.0,
+     "mean_norm": 0.2025
+    },
+    "breast_R_cx": {
+     "n_visible": 1035,
+     "amp_norm": 0.0155,
+     "freq_hz": 4.405797101449275,
+     "bursts": [
+      {
+       "start_frame": 29,
+       "peak_frame": 37,
+       "amp_norm": 0.0767,
+       "len_frames": 9
+      }
+     ],
+     "peak_disp_frame": 50,
+     "peak_disp_norm": 0.1158,
+     "coverage": 1.0,
+     "mean_norm": 0.4814
+    },
+    "hip_L_cy": {
+     "n_visible": 1035,
+     "amp_norm": 0.0033,
+     "freq_hz": 1.7681159420289856,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0658,
+     "coverage": 1.0,
+     "mean_norm": 0.8175
+    },
+    "hip_R_cy": {
+     "n_visible": 1035,
+     "amp_norm": 0.0033,
+     "freq_hz": 1.7681159420289856,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0664,
+     "coverage": 1.0,
+     "mean_norm": 0.8175
+    },
+    "mons_cy": {
+     "n_visible": 1010,
+     "amp_norm": 0.0021,
+     "freq_hz": 2.8865979381443303,
+     "bursts": [],
+     "peak_disp_frame": 869,
+     "peak_disp_norm": 0.0114,
+     "coverage": 0.976,
+     "mean_norm": 0.835
+    },
+    "hip_cy": {
+     "n_visible": 1035,
+     "amp_norm": 0.0033,
+     "freq_hz": 1.7681159420289856,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0656,
+     "coverage": 1.0,
+     "mean_norm": 0.8188
+    },
+    "chest_cy": {
+     "n_visible": 1035,
+     "amp_norm": 0.0017,
+     "freq_hz": 1.7391304347826086,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0304,
+     "coverage": 1.0,
+     "mean_norm": 0.6729
+    },
+    "hip_cx": {
+     "n_visible": 1035,
+     "amp_norm": 0.0024,
+     "freq_hz": 1.391304347826087,
+     "bursts": [],
+     "peak_disp_frame": 1033,
+     "peak_disp_norm": 0.0249,
+     "coverage": 1.0,
+     "mean_norm": 0.3192
+    }
+   }
+  }
+ }
+}

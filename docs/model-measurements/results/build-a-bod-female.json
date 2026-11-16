@@ -1,0 +1,69 @@
+{
+  "label": "Build-A-Bod Female",
+  "source": "/home/hatch/workspace/real-model-demo-v2/_buildabod/BuildABod_Female_1_3.blend",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "G3F"
+  ],
+  "all_mesh": [
+    [
+      "G3F",
+      22008,
+      true
+    ]
+  ],
+  "height_m": 1.8023437452502549,
+  "raw_height_units": 1.8023437452502549,
+  "landmarks_z_raw": {
+    "bust_z": 1.2299988269805908,
+    "waist_z": 1.097385941450484,
+    "hip_z": 0.9310521483421326,
+    "neck_z": 1.5433235168457031,
+    "ankle_z": 0.06819072365760803,
+    "shoulder_z": 1.4758781279530375
+  },
+  "bust": {
+    "perimeter_m": 0.719232382826987,
+    "area_m2": 0.03951513475199999,
+    "points": 200,
+    "width_m": 0.2539308076193385,
+    "slice_z_m": 1.2299988269805908
+  },
+  "waist": {
+    "perimeter_m": 0.6642706844716676,
+    "area_m2": 0.033339800556,
+    "points": 180,
+    "width_m": 0.23993178364457904,
+    "slice_z_m": 1.1612865228671583
+  },
+  "hip": {
+    "perimeter_m": 0.9394475451746667,
+    "area_m2": 0.06385181095499999,
+    "points": 264,
+    "width_m": 0.3445485341717338,
+    "slice_z_m": 0.9752396479621531
+  },
+  "neck": {
+    "perimeter_m": 0.44782276289408984,
+    "area_m2": 0.015063291865999997,
+    "points": 518,
+    "width_m": 0.11444713896701278,
+    "slice_z_m": 1.6033235168457032
+  },
+  "thigh_mid": {
+    "perimeter_m": 0.5238019386944512,
+    "legs": [
+      0.5238019386944512,
+      0.5238019386944514
+    ]
+  },
+  "shoulder_width_m": 0.8307452703193048,
+  "arm_length_m": null,
+  "leg_length_m": null,
+  "inseam_m": 0.8628614246845245,
+  "volume_slice_m3": 0.0414786961430506,
+  "weight_kg_slice": 40.85651570090484,
+  "armature_bone_counts": {
+    "armature": 174
+  }
+}

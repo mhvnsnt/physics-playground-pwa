@@ -1,0 +1,139 @@
+{
+ "blender_gameplay_lesson": "Tilted-camera face-expression reference: held pout -> long tongue-out -> pout/smile, with eye glances. Joins face family 143/147/149/168. NOT a body/walk/dance/poke reference. No poke/press/dent \u2014 do not use for belly-poke parameters.",
+ "body_params": {
+  "buttocks": "NOT VISIBLE",
+  "jiggle": "NOT MEASURED",
+  "note": "Body below chest NOT in frame. Pose/mask shoulder widths are tilted close-up crop spans, never anatomy.",
+  "thigh_gap": "NOT MEASURABLE"
+ },
+ "content": "Single woman in a car, head-and-shoulders selfie, camera held TILTED: held pout, long tongue-out (check frame 82), back to pout/smile. Collared work shirt with name badge. No second person, no body below chest in frame.",
+ "download_route": "pinned yt-dlp route by the 9-link batch job (file already on disk); resume job ran the existing tracker only, no re-download",
+ "face_medians_detected_frames": {
+  "browInnerUp": 0.9421,
+  "browInnerUp_note": "close-up saturation, treat cautiously",
+  "jawOpen": 0.1045,
+  "jawOpen_max": 0.7322,
+  "jawOpen_max_frame": 72,
+  "mouthPucker": 0.177,
+  "mouthPucker_max": 0.9544,
+  "mouthPucker_max_frame": 131,
+  "mouthSmileLeft_max": 0.5936,
+  "mouthSmileRight_max": 0.8021,
+  "tongue": "VISIBLE in video, NOT TRACKED \u2014 no tongue column in this tracker version"
+ },
+ "file": {
+  "bytes": 2621379,
+  "codec": "AV1",
+  "duration_s": 5.505,
+  "fps": 30,
+  "frames": 165,
+  "height": 2560,
+  "mp4": "v211.mp4",
+  "sha256": "e96296b1393e9bc13a56d7d61b760d214e8f864fe7caf26790d50d95bc9f69d5",
+  "width": 1440,
+  "working_copy": "v211-h264.mp4 (H.264, 1440x2560, 4460445 B, tracking source)"
+ },
+ "limits": [
+  "Tracking CSVs are not playable clips; no retarget claimed.",
+  "No cm measurements.",
+  "No ARKit/Rokoko claims.",
+  "No tongue column invented.",
+  "Nothing pushed."
+ ],
+ "segments": [
+  {
+   "frames": "0-164",
+   "label": "FEMALE single-subject, tilted-camera face close-up, pout -> tongue-out -> pout/smile"
+  }
+ ],
+ "share": "https://www.facebook.com/share/r/1F3uY7URAf/",
+ "tracks": {
+  "eyes_lips": "165/165",
+  "face_blendshapes": "165/165 (no tongue column)",
+  "face_mesh": "165/165",
+  "hands": "0/165 (out of frame, real result)",
+  "pose": "165/165 (head/shoulders only in frame)",
+  "silhouette_body_params": "165 rows (crop span only)"
+ },
+ "body_regions": {
+  "video": "211",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 165,
+  "segments": {
+   "0": {
+    "n_frames": 165,
+    "breast_L_cy": {
+     "n_visible": 165,
+     "amp_norm": 0.0124,
+     "freq_hz": 1.0909090909090908,
+     "bursts": [],
+     "peak_disp_frame": 157,
+     "peak_disp_norm": 0.0448,
+     "coverage": 1.0,
+     "mean_norm": 0.7872
+    },
+    "breast_R_cy": {
+     "n_visible": 165,
+     "amp_norm": 0.0122,
+     "freq_hz": 2.3636363636363638,
+     "bursts": [],
+     "peak_disp_frame": 157,
+     "peak_disp_norm": 0.0465,
+     "coverage": 1.0,
+     "mean_norm": 0.7975
+    },
+    "breast_L_cx": {
+     "n_visible": 165,
+     "amp_norm": 0.0067,
+     "freq_hz": 1.0909090909090908,
+     "bursts": [],
+     "peak_disp_frame": 114,
+     "peak_disp_norm": 0.0331,
+     "coverage": 1.0,
+     "mean_norm": 0.1083
+    },
+    "breast_R_cx": {
+     "n_visible": 165,
+     "amp_norm": 0.0081,
+     "freq_hz": 1.0909090909090908,
+     "bursts": [],
+     "peak_disp_frame": 114,
+     "peak_disp_norm": 0.0303,
+     "coverage": 1.0,
+     "mean_norm": 0.5022
+    },
+    "hip_cy": {
+     "n_visible": 165,
+     "amp_norm": 0.021,
+     "freq_hz": 2.3636363636363638,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0787,
+     "coverage": 1.0,
+     "mean_norm": 1.0811
+    },
+    "chest_cy": {
+     "n_visible": 165,
+     "amp_norm": 0.0123,
+     "freq_hz": 2.3636363636363638,
+     "bursts": [],
+     "peak_disp_frame": 157,
+     "peak_disp_norm": 0.0454,
+     "coverage": 1.0,
+     "mean_norm": 0.7923
+    },
+    "hip_cx": {
+     "n_visible": 165,
+     "amp_norm": 0.0221,
+     "freq_hz": 1.0909090909090908,
+     "bursts": [],
+     "peak_disp_frame": 114,
+     "peak_disp_norm": 0.109,
+     "coverage": 1.0,
+     "mean_norm": 0.0436
+    }
+   }
+  }
+ }
+}

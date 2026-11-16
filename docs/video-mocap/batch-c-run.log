@@ -1,0 +1,192 @@
+===== START video159 Sat Nov  7 01:18:01 UTC 2026 =====
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794014437.198989    7563 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794014437.355613    7571 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794014437.432355    7571 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794014491.728990    7778 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+h264 copy: 555 frames (matches source)
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=side
+regions frame 120 view=side
+regions frame 180 view=side
+regions frame 240 view=side
+regions frame 300 view=side
+regions frame 360 view=side
+regions frame 420 view=
+regions frame 480 view=
+regions frame 540 view=side
+== stage overlay ==
+== stage gate ==
+GATE: PASS []
+pipeline log: /home/hatch/workspace/video-mocap/video159/v159_pipeline_v2.json
+===== END video159 exit=0 Sat Nov  7 01:25:35 UTC 2026 =====
+===== START video047 Sat Nov  7 01:25:35 UTC 2026 =====
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794014936.805158    8531 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794014937.390685    8540 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794014937.410723    8540 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794014993.403579    8689 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+h264 copy: 939 frames (matches source)
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=
+regions frame 120 view=side
+regions frame 180 view=
+regions frame 240 view=
+regions frame 300 view=side
+regions frame 360 view=
+regions frame 420 view=
+regions frame 480 view=
+regions frame 540 view=
+regions frame 600 view=
+regions frame 660 view=front
+regions frame 720 view=front
+regions frame 780 view=
+regions frame 840 view=
+regions frame 900 view=front
+== stage overlay ==
+== stage gate ==
+GATE: FAIL ['pose ok-rate 0.115 < 0.60']
+pipeline log: /home/hatch/workspace/video-mocap/video047/v047_pipeline_v2.json
+===== END video047 exit=0 Sat Nov  7 01:32:23 UTC 2026 =====
+===== START video146 Sat Nov  7 01:32:23 UTC 2026 =====
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794015365.695556    9623 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794015365.830140    9627 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794015365.927149    9627 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794015518.111753   10051 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+h264 copy: 1223 frames (matches source)
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=front
+regions frame 120 view=back
+regions frame 180 view=back
+regions frame 240 view=back
+regions frame 300 view=back
+regions frame 360 view=
+regions frame 420 view=
+regions frame 480 view=
+regions frame 540 view=side
+regions frame 600 view=side
+regions frame 660 view=side
+regions frame 720 view=side
+regions frame 780 view=
+regions frame 840 view=
+regions frame 900 view=side
+regions frame 960 view=side
+regions frame 1020 view=
+regions frame 1080 view=side
+regions frame 1140 view=side
+regions frame 1200 view=side
+== stage overlay ==
+== stage gate ==
+GATE: FAIL ['pose ok-rate 0.383 < 0.60']
+pipeline log: /home/hatch/workspace/video-mocap/video146/v146_pipeline_v2.json
+===== END video146 exit=0 Sat Nov  7 01:42:17 UTC 2026 =====
+===== START video035 Sat Nov  7 01:42:18 UTC 2026 =====
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794015999.915643   11246 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794016000.105825   11250 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794016000.308066   11250 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794016217.690017   11726 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+h264 copy: 1240 frames (matches source)
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=
+regions frame 120 view=side
+regions frame 180 view=side
+regions frame 240 view=
+regions frame 300 view=side
+regions frame 360 view=side
+regions frame 420 view=side
+regions frame 480 view=back
+regions frame 540 view=
+regions frame 600 view=back
+regions frame 660 view=
+regions frame 720 view=
+regions frame 780 view=back
+regions frame 840 view=side
+regions frame 900 view=
+regions frame 960 view=side
+regions frame 1020 view=side
+regions frame 1080 view=side
+regions frame 1140 view=side
+regions frame 1200 view=side
+== stage overlay ==
+== stage gate ==
+GATE: FAIL ['pose ok-rate 0.382 < 0.60']
+pipeline log: /home/hatch/workspace/video-mocap/video035/v035_pipeline_v2.json
+===== END video035 exit=0 Sat Nov  7 01:54:45 UTC 2026 =====
+===== START video119 Sat Nov  7 01:54:45 UTC 2026 =====
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794016521.610206   12425 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794016521.925613   12434 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794016522.917466   12434 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794016531.125572   12464 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+h264 copy: 300 frames (matches source)
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=
+regions frame 120 view=
+regions frame 180 view=front
+regions frame 240 view=front
+regions frame 300 view=front
+== stage overlay ==
+== stage gate ==
+GATE: FAIL ['pose ok-rate 0.323 < 0.60']
+pipeline log: /home/hatch/workspace/video-mocap/video119/v119_pipeline_v2.json
+===== END video119 exit=0 Sat Nov  7 01:56:18 UTC 2026 =====
+===== START video134 Sat Nov  7 01:56:18 UTC 2026 =====
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794016847.901110   13204 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794016848.027449   13208 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794016848.206437   13208 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794016968.593879   13462 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+h264 copy: 1617 frames (matches source)
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=front
+regions frame 120 view=
+regions frame 180 view=
+regions frame 240 view=
+regions frame 300 view=
+regions frame 360 view=
+regions frame 420 view=
+regions frame 480 view=
+regions frame 540 view=front
+regions frame 600 view=
+regions frame 660 view=
+regions frame 720 view=
+regions frame 780 view=
+regions frame 840 view=
+regions frame 900 view=
+regions frame 960 view=
+regions frame 1020 view=
+regions frame 1080 view=
+regions frame 1140 view=
+regions frame 1200 view=
+regions frame 1260 view=
+regions frame 1320 view=
+regions frame 1380 view=
+regions frame 1440 view=side
+regions frame 1500 view=
+regions frame 1560 view=
+== stage overlay ==
+== stage gate ==
+GATE: FAIL ['pose ok-rate 0.415 < 0.60']
+pipeline log: /home/hatch/workspace/video-mocap/video134/v134_pipeline_v2.json
+===== END video134 exit=0 Sat Nov  7 02:07:45 UTC 2026 =====
+===== START video139 Sat Nov  7 02:07:45 UTC 2026 =====

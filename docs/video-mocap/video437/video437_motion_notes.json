@@ -1,0 +1,203 @@
+{
+ "video": 437,
+ "category": "rimming-anilingus",
+ "status": "TRACKED",
+ "source_kind": "XVideos public free video page",
+ "xv_id": "omdpffcea41",
+ "segment": {
+  "start_s": 370.0,
+  "length_s": 20.0,
+  "file": "v437_seg.mp4",
+  "sampling": "every 2nd frame (15 fps)"
+ },
+ "track_counts": {
+  "frames": 250,
+  "pose": "240/250",
+  "face_mesh": "199/250",
+  "blendshapes": "199/250",
+  "eyes_lips": "199/250",
+  "hands": "217/250 (143 one-hand, 74 two-hand)",
+  "body_params": "250 rows",
+  "seg_detected": "250/250"
+ },
+ "blendshape_maxima": {
+  "mouthPucker": {
+   "max": 0.8721,
+   "frame": 100,
+   "median": 0.0487
+  },
+  "mouthFunnel": {
+   "max": 0.6919,
+   "frame": 97,
+   "median": 0.0364
+  },
+  "jawOpen": {
+   "max": 0.6034,
+   "frame": 166,
+   "median": 0.0019
+  },
+  "browInnerUp": {
+   "max": 0.7335,
+   "frame": 42,
+   "median": 0.0526
+  },
+  "browDownLeft": {
+   "max": 0.8577,
+   "frame": 97,
+   "median": 0.062
+  },
+  "browDownRight": {
+   "max": 0.7753,
+   "frame": 88,
+   "median": 0.0449
+  },
+  "eyeBlinkLeft": {
+   "max": 0.939,
+   "frame": 94,
+   "median": 0.682
+  },
+  "eyeBlinkRight": {
+   "max": 0.9888,
+   "frame": 105,
+   "median": 0.3168
+  },
+  "eyeLookUpLeft": {
+   "max": 0.9882,
+   "frame": 94,
+   "median": 0.0041
+  },
+  "eyeLookUpRight": {
+   "max": 0.9901,
+   "frame": 96,
+   "median": 0.034
+  },
+  "mouthSmileLeft": {
+   "max": 0.8837,
+   "frame": 100,
+   "median": 0.0125
+  },
+  "mouthSmileRight": {
+   "max": 0.5936,
+   "frame": 97,
+   "median": 0.0097
+  },
+  "mouthFrownLeft": {
+   "max": 0.0683,
+   "frame": 105,
+   "median": 0.001
+  },
+  "mouthFrownRight": {
+   "max": 0.0753,
+   "frame": 126,
+   "median": 0.0014
+  },
+  "cheekPuff": {
+   "max": 0.0056,
+   "frame": 99,
+   "median": 0.0001
+  },
+  "noseSneerLeft": {
+   "max": 0.0078,
+   "frame": 105,
+   "median": 0.0
+  },
+  "noseSneerRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  }
+ },
+ "jiggle_proxy": {
+  "hip_width_mask_norm": {
+   "n": 216,
+   "median": 0.8571,
+   "iqr": 0.1435,
+   "std": 0.1087,
+   "iqr_pct_of_median": 16.74,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "shoulder_width_mask_norm": {
+   "n": 240,
+   "median": 0.966,
+   "iqr": 0.1118,
+   "std": 0.1136,
+   "iqr_pct_of_median": 11.57,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "waist_width_mask_norm": {
+   "n": 237,
+   "median": 0.8888,
+   "iqr": 0.1394,
+   "std": 0.1146,
+   "iqr_pct_of_median": 15.68,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "chest_width_mask_norm": {
+   "n": 239,
+   "median": 0.9274,
+   "iqr": 0.1428,
+   "std": 0.109,
+   "iqr_pct_of_median": 15.4,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "hip_cy": {
+   "n": 240,
+   "median": 0.719,
+   "iqr": 0.1073,
+   "std": 0.1643,
+   "iqr_pct_of_median": 14.92,
+   "note": "PROXY from 2D mask/landmark width oscillation only; NOT tissue displacement."
+  },
+  "sh_cy": {
+   "n": 0,
+   "note": "NOT COMPUTABLE \u2014 too few in-frame landmark values (close crop / extrapolated landmarks dropped, never proxied)."
+  }
+ },
+ "volume_proxy_widths": {
+  "chest_width_mask_norm": {
+   "n": 239,
+   "mean": 0.889
+  },
+  "waist_width_mask_norm": {
+   "n": 237,
+   "mean": 0.8672
+  },
+  "hip_width_mask_norm": {
+   "n": 216,
+   "mean": 0.8577
+  }
+ },
+ "landmark_visibility_median": {
+  "l_hip": 0.993,
+  "r_hip": 0.991,
+  "l_shoulder": 0.997,
+  "r_shoulder": 0.998,
+  "l_knee": 0.754,
+  "r_knee": 0.473
+ },
+ "extrapolation_note": "",
+ "scene_cuts_in_segment": [],
+ "overlay_stills_frames": [
+  42,
+  94,
+  100,
+  125,
+  166,
+  172,
+  200,
+  216,
+  220
+ ],
+ "notes": "System-level notes only: timing, posture, rhythm, hold/release, proxies. No cm, no mass from pixels, no tongue column, not-visible recorded never invented, occlusion never filled. Group clips: single-pose tracker = lead subject only, never averaged. RE-TRACK 2026-11-05 (track437_fix.py): pose num_poses=2 with face-anchor lead selection; swap to male subject at f194-232 fixed; pose undetected f178-194 + f306; scrunched-body rows f164-172 must not be retargeted; hands unattributed. See REPORT.md.",
+ "body_regions": {
+  "video": "437",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 25.0,
+  "frames": 23623,
+  "segments": {
+   "0": {
+    "n_frames": 23623
+   }
+  }
+ }
+}

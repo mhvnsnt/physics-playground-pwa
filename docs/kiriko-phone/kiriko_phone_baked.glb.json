@@ -1,0 +1,263 @@
+{
+  "file": "/home/hatch/workspace/kiriko-phone-local/kiriko_phone_baked.glb",
+  "size_bytes": 37048932,
+  "size_mb": 35.33,
+  "version": 2,
+  "meshes": [
+    {
+      "name": "Genesis8FemaleEyelashes",
+      "primitives": 2,
+      "morph_targets": [
+        0,
+        0
+      ],
+      "material_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Kiriko Eyebrowns_18680",
+      "primitives": 2,
+      "morph_targets": [
+        0,
+        0
+      ],
+      "material_indices": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Kiriko FInal Hair_217516",
+      "primitives": 4,
+      "morph_targets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "material_indices": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Genesis8Female",
+      "primitives": 1,
+      "morph_targets": [
+        0
+      ],
+      "material_indices": [
+        8
+      ]
+    }
+  ],
+  "mesh_count": 4,
+  "materials": [
+    {
+      "name": "PHONE_EyeMoisture-5",
+      "alphaMode": null,
+      "alphaCutoff": null,
+      "baseColorTex": null,
+      "metallicRoughTex": null,
+      "normalTex": null,
+      "roughness": 0.05000000074505806,
+      "metallic": 0
+    },
+    {
+      "name": "PHONE_Eyelashes-1",
+      "alphaMode": null,
+      "alphaCutoff": null,
+      "baseColorTex": 0,
+      "metallicRoughTex": null,
+      "normalTex": null,
+      "roughness": 0.5,
+      "metallic": 0
+    },
+    {
+      "name": "PHONE_Layer1-1",
+      "alphaMode": null,
+      "alphaCutoff": null,
+      "baseColorTex": null,
+      "metallicRoughTex": null,
+      "normalTex": null,
+      "roughness": 0.6000000238418579,
+      "metallic": 0
+    },
+    {
+      "name": "PHONE_Layer2-1",
+      "alphaMode": null,
+      "alphaCutoff": null,
+      "baseColorTex": null,
+      "metallicRoughTex": null,
+      "normalTex": null,
+      "roughness": 0.6000000238418579,
+      "metallic": 0
+    },
+    {
+      "name": "PHONE_Main-1",
+      "alphaMode": null,
+      "alphaCutoff": null,
+      "baseColorTex": 2,
+      "metallicRoughTex": null,
+      "normalTex": 1,
+      "roughness": 0.5,
+      "metallic": 0
+    },
+    {
+      "name": "PHONE_Bow-1",
+      "alphaMode": null,
+      "alphaCutoff": null,
+      "baseColorTex": 4,
+      "metallicRoughTex": null,
+      "normalTex": 3,
+      "roughness": 0.5,
+      "metallic": 0
+    },
+    {
+      "name": "PHONE_HairA-1",
+      "alphaMode": "BLEND",
+      "alphaCutoff": null,
+      "baseColorTex": 6,
+      "metallicRoughTex": null,
+      "normalTex": 5,
+      "roughness": 0.5,
+      "metallic": 0
+    },
+    {
+      "name": "PHONE_HairB-1",
+      "alphaMode": "BLEND",
+      "alphaCutoff": null,
+      "baseColorTex": 8,
+      "metallicRoughTex": null,
+      "normalTex": 7,
+      "roughness": 0.5,
+      "metallic": 0
+    },
+    {
+      "name": "BAKED_Body",
+      "alphaMode": null,
+      "alphaCutoff": null,
+      "baseColorTex": 9,
+      "metallicRoughTex": null,
+      "normalTex": null,
+      "roughness": 0.6000000238418579,
+      "metallic": 0
+    }
+  ],
+  "material_count": 9,
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 3
+    },
+    {
+      "sampler": 0,
+      "source": 4
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 5
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 6
+    },
+    {
+      "sampler": 0,
+      "source": 7
+    }
+  ],
+  "texture_count": 10,
+  "images": [
+    {
+      "index": 0,
+      "mimeType": "image/jpeg",
+      "name": "eyelashes_D",
+      "bufferView_bytes": 564950
+    },
+    {
+      "index": 1,
+      "mimeType": "image/png",
+      "name": "hair_N",
+      "bufferView_bytes": 3340921
+    },
+    {
+      "index": 2,
+      "mimeType": "image/jpeg",
+      "name": "hair_D",
+      "bufferView_bytes": 267132
+    },
+    {
+      "index": 3,
+      "mimeType": "image/png",
+      "name": "base_N",
+      "bufferView_bytes": 2966197
+    },
+    {
+      "index": 4,
+      "mimeType": "image/jpeg",
+      "name": "base_D",
+      "bufferView_bytes": 461568
+    },
+    {
+      "index": 5,
+      "mimeType": "image/png",
+      "name": "hairA_RGBA",
+      "bufferView_bytes": 5130676
+    },
+    {
+      "index": 6,
+      "mimeType": "image/png",
+      "name": "hairB_RGBA",
+      "bufferView_bytes": 5474929
+    },
+    {
+      "index": 7,
+      "mimeType": "image/png",
+      "name": "kiriko_body_baked_1024",
+      "bufferView_bytes": 887773
+    }
+  ],
+  "image_count": 8,
+  "node_count": 251,
+  "skin_count": 1,
+  "animation_count": 0,
+  "accessor_count": 57,
+  "extensionsUsed": null,
+  "extensionsRequired": null,
+  "chunks": [
+    [
+      1313821514,
+      74224
+    ],
+    [
+      5130562,
+      36974680
+    ]
+  ],
+  "bin_bytes": 36974680
+}

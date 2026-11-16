@@ -1,0 +1,43 @@
+{
+  "schema": "physique-lab.laezel-modes/1",
+  "character": "Lae'zel",
+  "default_mode": "female",
+  "saved_on": "device only, localStorage physique-lab.laezel-mode/1",
+  "physics_shared": {
+    "jiggle": { "stiffness": 60, "damping": 1.4, "gravity": -9.8 },
+    "xpbd": { "stiffness": 12, "damping": 0.12, "pressure": 0.8 }
+  },
+  "modes": {
+    "female": {
+      "label": "Female",
+      "source_zip": "Laezel.zip (340.65 MB, on disk)",
+      "source_blend": "Lae'zel.blend (675,653,991 B, on disk)",
+      "device_glb": "laezel_real.glb (4,756,452 B, device-only)",
+      "rig": "BG3 Female Rig, 417 bones in blend, 418 joints in phone GLB",
+      "clip": "BG3 Female Rig.001|Scene, frames 1-501, REAL",
+      "status": "available",
+      "jiggle_chains_measured": ["Pectoral.L", "Pectoral.R", "Butt.L", "Butt.R", "abdomenLower", "abdomenUpper", "ThighBend.L", "ThighBend.R", "Tail0-Tail15"]
+    },
+    "futa": {
+      "label": "Futa",
+      "source_page": "https://smutba.se/project/d441579f-a611-42d9-bfa8-40f50984387d/",
+      "creator": "MuscleWomanEnjoyer",
+      "licence": "CC BY-NC-ND 4.0",
+      "source_zip": "Laezel_FUTA.zip (437.31 MB, NOT on disk at build time)",
+      "source_blend": "Lae'zel FUTA.blend (NOT on disk at build time)",
+      "device_glb": "not yet built",
+      "rig": "NOT MEASURED — do not assume same as female rig",
+      "clip": "NOT MEASURED — same clip only if 21-job bone map matches, otherwise AUTHORED idle",
+      "status": "not-on-disk",
+      "jiggle_chains_measured": null
+    }
+  },
+  "switch_rules": [
+    "Default on load is female, always.",
+    "Futa applies only after a real FUTA GLB is loaded from the device.",
+    "If futa is requested but not loaded, the switch stays on female and says so plainly.",
+    "Switching back to female is always available and restores the female file, rig, and clip.",
+    "Futa jiggle chains are NOT copied from female chains — they are measured from the FUTA file when it arrives.",
+    "System labels only in docs and code: mode female / futa. No graphic detail."
+  ]
+}

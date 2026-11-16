@@ -1,0 +1,17 @@
+{
+  "file": "/home/hatch/workspace/video-mocap/video250/v250.mp4",
+  "fps": 30.0,
+  "frames": 325,
+  "threshold": 0.4,
+  "cuts_frames": [],
+  "segments": [
+    {
+      "start_frame": 0,
+      "end_frame": 324,
+      "label": "FEMALE single-subject, indoor rear/side posing with over-shoulder look, turn to front at end",
+      "start_s": 0.0,
+      "end_s": 10.8
+    }
+  ],
+  "method": "ffmpeg scene detection, select='gt(scene,0.4)', cut frame = round(pts_time*fps) from showinfo; labels from frame checks / folder REPORT (171 seg boundary corrected: see note)"
+}

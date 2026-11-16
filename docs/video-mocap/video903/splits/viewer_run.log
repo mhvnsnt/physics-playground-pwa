@@ -1,0 +1,34 @@
+== viewer 903_B1 ==
+Traceback (most recent call last):
+  File "/home/hatch/workspace/video-viewer/viewer.py", line 786, in <module>
+    main()
+  File "/home/hatch/workspace/video-viewer/viewer.py", line 760, in main
+    rep = analyze(args.video, args.pose_csv, args.face_csv, args.out_dir,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-viewer/viewer.py", line 626, in analyze
+    pose_rows, joints = (load_pose_csv(pose_csv) if pose_csv
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-viewer/viewer.py", line 211, in load_pose_csv
+    for r in mp.load_csv(path):
+             ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 98, in load_csv
+    with open(path, newline="") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'v903_B1_pose_cleaned.csv'
+== viewer 903_B2 ==
+Traceback (most recent call last):
+  File "/home/hatch/workspace/video-viewer/viewer.py", line 786, in <module>
+    main()
+  File "/home/hatch/workspace/video-viewer/viewer.py", line 760, in main
+    rep = analyze(args.video, args.pose_csv, args.face_csv, args.out_dir,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-viewer/viewer.py", line 626, in analyze
+    pose_rows, joints = (load_pose_csv(pose_csv) if pose_csv
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-viewer/viewer.py", line 211, in load_pose_csv
+    for r in mp.load_csv(path):
+             ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 98, in load_csv
+    with open(path, newline="") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'v903_B2_pose_cleaned.csv'

@@ -1,0 +1,36 @@
+{
+  "share_url": "https://www.facebook.com/share/r/1FoAgXton2/",
+  "canonical_url": "https://www.facebook.com/reel/1130403036004524/",
+  "owner": "zoeycakezz",
+  "caption": "",
+  "label": "FEMALE single-subject, indoors in a hallway/bathroom doorway \u2014 jumps in place and turns, on-screen text \"Jumping daily can help reduce osteoporosis\"; pink off-shoulder top, patterned wide pants, glasses, long brown hair. Starts back-to-camera, turns to face camera (first face lock f35), ends in side profile.",
+  "short": "JUMPING DAILY - OSTEOPOROSIS",
+  "motion_type": "jumping_in_place",
+  "stills": [
+    0,
+    63,
+    126,
+    189,
+    249
+  ],
+  "extra": "One continuous take, no cuts. Face 111/253 \u2014 detected f35\u2013f145 only (when she faces the camera); back-to-camera at the start and side profile at the end are genuinely not visible. Lock-on: pose PASS 30/30; face FLAG-RETRACKED (backward warm-start re-track of frames 0\u201329: before 0, after 0 \u2014 face genuinely absent in the opening, recorded, do not re-track). Face peaks are modest: pucker 0.8804 @f141, browInnerUp 0.7302 @f142, jawOpen 0.3009 @f119 \u2014 a talking/explaining face, not a strong expression clip. Body-regions pass found ZERO oscillation bursts by the module burst rule (dominant FFT ~2.92 Hz on the vertical channels \u2014 the jumping cadence \u2014 amp_norm ~0.013\u20130.017); the jump motion is real but the module records no jiggle burst \u2014 proxy only, never claimed as tissue displacement.",
+  "body_lines": [
+    "View: front 248/253, side 3, unknown 2 (she turns through the take).",
+    "Breast region: 245/253 flagged visible (clothed \u2014 pink off-shoulder top; silhouette proxy, never bare anatomy under clothing). Hips: 245/253. Mons: 242/253 flagged visible (clothed silhouette proxy \u2014 patterned pants).",
+    "Buttocks: 0/253 \u2014 NOT VISIBLE (no back-view frames with buttocks in frame; the opening back view shows her back/shoulders only; recorded, never inferred). Cleavage: 0/253 \u2014 module flag never fired; recorded as the module reports it, never inferred.",
+    "Oscillation: ZERO bursts in the single segment by the module burst rule \u2014 jumping cadence ~2.92 Hz present in the vertical channels, no jiggle proxy burst."
+  ],
+  "download": {
+    "file": "v473.mp4",
+    "size": 280553,
+    "sha256": "c4a2c9f8ef9168fedf7bb657a50e83a06c5c83f5a2256f546b840bc7c65d0fe2",
+    "codec": "av1",
+    "width": 540,
+    "height": 960,
+    "fps": 30.0,
+    "duration_s": 8.433,
+    "nominal_frames": 253
+  },
+  "tracking_source": "v473_h264.mp4",
+  "lockon": "Pose PASS 30/30. Face FLAG-RETRACKED: opening 0/30 vs clip 111/253 \u2014 backward warm-start re-track of frames 0\u201329 recovered 0 (before 0, after 0). Face genuinely absent in the opening (back to camera; first face lock f35). Recorded, never filled."
+}

@@ -1,0 +1,69 @@
+{
+ "shoulder_width_mask_norm": {
+  "n": 408,
+  "median": 0.7764,
+  "iqr": 0.1583,
+  "osc": {
+   "median_abs": null,
+   "iqr_pct": 209.1,
+   "dom_freq_hz": 0.147,
+   "dom_power": 17.0
+  }
+ },
+ "chest_width_mask_norm": {
+  "n": 408,
+  "median": 0.9264,
+  "iqr": 0.1042,
+  "osc": {
+   "median_abs": null,
+   "iqr_pct": 234.4,
+   "dom_freq_hz": 0.294,
+   "dom_power": 10.3
+  }
+ },
+ "waist_width_mask_norm": {
+  "n": 408,
+  "median": 0.9403,
+  "iqr": 0.0958,
+  "osc": {
+   "median_abs": null,
+   "iqr_pct": 189.0,
+   "dom_freq_hz": 0.368,
+   "dom_power": 8.6
+  }
+ },
+ "hip_width_mask_norm": {
+  "n": 408,
+  "median": 0.8861,
+  "iqr": 0.1083,
+  "osc": {
+   "median_abs": null,
+   "iqr_pct": 247.8,
+   "dom_freq_hz": 0.074,
+   "dom_power": 7.3
+  }
+ },
+ "torso_sway_x_norm": {
+  "n": 408,
+  "median": 0.47,
+  "iqr": 0.0233,
+  "osc": {
+   "median_abs": null,
+   "iqr_pct": 204.3,
+   "dom_freq_hz": 0.588,
+   "dom_power": 2.9
+  }
+ },
+ "wrist_excursion_l": {
+  "n": 408,
+  "median": 0.1612,
+  "p90": 0.387,
+  "max": 0.5217
+ },
+ "wrist_excursion_r": {
+  "n": 408,
+  "median": 0.042,
+  "p90": 0.3057,
+  "max": 0.4278
+ }
+}

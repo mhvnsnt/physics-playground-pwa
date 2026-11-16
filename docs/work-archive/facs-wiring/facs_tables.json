@@ -1,0 +1,1114 @@
+{
+ "version": "1.0",
+ "source_note": "AU definitions: Ekman & Friesen FACS (2002). Blendshape names: ARKit 52 / MediaPipe Face Landmarker. AU3 and AU40 have no AU assigned in FACS.",
+ "unassigned_numbers": [
+  3,
+  40
+ ],
+ "intensity_scale": {
+  "A": "trace (0, 0.2]",
+  "B": "slight (0.2, 0.4]",
+  "C": "marked/pronounced (0.4, 0.6]",
+  "D": "severe (0.6, 0.8]",
+  "E": "maximum (0.8, 1.0]",
+  "note": "Bands are a working convention for 0-1 blendshape values, not Ekman-certified thresholds. 0 = absent."
+ },
+ "aus": {
+  "AU1": {
+   "number": 1,
+   "name": "Inner Brow Raiser",
+   "region": "upper",
+   "description": "Inner brow corners lift; forehead wrinkles centre.",
+   "blendshape_sources": [
+    {
+     "channel": "browInnerUp",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU2": {
+   "number": 2,
+   "name": "Outer Brow Raiser",
+   "region": "upper",
+   "description": "Outer brow corners lift.",
+   "blendshape_sources": [
+    {
+     "channel": "browOuterUpLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "browOuterUpRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU4": {
+   "number": 4,
+   "name": "Brow Lowerer",
+   "region": "upper",
+   "description": "Brows lower and draw together (corrugator).",
+   "blendshape_sources": [
+    {
+     "channel": "browDownLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "browDownRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU5": {
+   "number": 5,
+   "name": "Upper Lid Raiser",
+   "region": "upper",
+   "description": "Upper eyelid raises, more sclera shows.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeWideLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeWideRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU6": {
+   "number": 6,
+   "name": "Cheek Raiser",
+   "region": "upper",
+   "description": "Cheek lifts, eye corners crinkle (Duchenne marker).",
+   "blendshape_sources": [
+    {
+     "channel": "cheekSquintLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "cheekSquintRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU7": {
+   "number": 7,
+   "name": "Lid Tightener",
+   "region": "upper",
+   "description": "Eyelids tighten, eye aperture narrows.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeSquintLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeSquintRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU8": {
+   "number": 8,
+   "name": "Lips Toward Each Other",
+   "region": "lower",
+   "description": "Lips move toward each other without pressing.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthClose",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU9": {
+   "number": 9,
+   "name": "Nose Wrinkler",
+   "region": "lower",
+   "description": "Nose bridge wrinkles, nostrils flare.",
+   "blendshape_sources": [
+    {
+     "channel": "noseSneerLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "noseSneerRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU10": {
+   "number": 10,
+   "name": "Upper Lip Raiser",
+   "region": "lower",
+   "description": "Upper lip lifts, upper teeth/gum show.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthUpperUpLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "mouthUpperUpRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU11": {
+   "number": 11,
+   "name": "Nasolabial Deepener",
+   "region": "lower",
+   "description": "Nasolabial furrow deepens.",
+   "blendshape_sources": [
+    {
+     "channel": "noseSneerLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "noseSneerRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU12": {
+   "number": 12,
+   "name": "Lip Corner Puller",
+   "region": "lower",
+   "description": "Lip corners pull up and out (smile).",
+   "blendshape_sources": [
+    {
+     "channel": "mouthSmileLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "mouthSmileRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU13": {
+   "number": 13,
+   "name": "Sharp Lip Puller",
+   "region": "lower",
+   "description": "Lip corners pull sharply up/back.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU14": {
+   "number": 14,
+   "name": "Dimpler",
+   "region": "lower",
+   "description": "Dimples form at lip corners.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthDimpleLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "mouthDimpleRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU15": {
+   "number": 15,
+   "name": "Lip Corner Depressor",
+   "region": "lower",
+   "description": "Lip corners pull down (frown).",
+   "blendshape_sources": [
+    {
+     "channel": "mouthFrownLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "mouthFrownRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU16": {
+   "number": 16,
+   "name": "Lower Lip Depressor",
+   "region": "lower",
+   "description": "Lower lip pulls down.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthLowerDownLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "mouthLowerDownRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU17": {
+   "number": 17,
+   "name": "Chin Raiser",
+   "region": "lower",
+   "description": "Chin boss pushes up, lower lip pushes up.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthShrugLower",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU18": {
+   "number": 18,
+   "name": "Lip Puckerer",
+   "region": "lower",
+   "description": "Lips pucker forward.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthPucker",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU19": {
+   "number": 19,
+   "name": "Tongue Show",
+   "region": "lower",
+   "description": "Tongue protrudes past the lips. NOT a blendshape AU: ARKit tongueOut is an out-vs-not proxy (1 channel, no shape/direction/curl); tongue shape comes from tongue bones only.",
+   "blendshape_sources": [
+    {
+     "channel": "tongueOut",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU20": {
+   "number": 20,
+   "name": "Lip Stretcher",
+   "region": "lower",
+   "description": "Lips stretch horizontally.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthStretchLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "mouthStretchRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU21": {
+   "number": 21,
+   "name": "Neck Tightener",
+   "region": "lower",
+   "description": "Neck (platysma) tightens. No face channel.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU22": {
+   "number": 22,
+   "name": "Lip Funneler",
+   "region": "lower",
+   "description": "Lips funnel forward into a tube.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthFunnel",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU23": {
+   "number": 23,
+   "name": "Lip Tightener",
+   "region": "lower",
+   "description": "Lips tighten. Shares the mouthPress channel with AU24; the 52-set cannot separate tighten from press.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthPressLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "mouthPressRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU24": {
+   "number": 24,
+   "name": "Lip Pressor",
+   "region": "lower",
+   "description": "Lips press together. Shares mouthPress with AU23.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthPressLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "mouthPressRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU25": {
+   "number": 25,
+   "name": "Lips Part",
+   "region": "lower",
+   "description": "Lips separate without jaw drop. Magnitude-split from jawOpen with AU26/AU27 (see notes in facs_map.py).",
+   "blendshape_sources": [
+    {
+     "channel": "jawOpen",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU26": {
+   "number": 26,
+   "name": "Jaw Drop",
+   "region": "lower",
+   "description": "Jaw drops open (relaxed masseter).",
+   "blendshape_sources": [
+    {
+     "channel": "jawOpen",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU27": {
+   "number": 27,
+   "name": "Mouth Stretch",
+   "region": "lower",
+   "description": "Mouth stretches wide open.",
+   "blendshape_sources": [
+    {
+     "channel": "jawOpen",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU28": {
+   "number": 28,
+   "name": "Lip Suck",
+   "region": "lower",
+   "description": "Lips suck inward over teeth.",
+   "blendshape_sources": [
+    {
+     "channel": "mouthRollLower",
+     "weight": 1.0
+    },
+    {
+     "channel": "mouthRollUpper",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU29": {
+   "number": 29,
+   "name": "Jaw Thrust",
+   "region": "lower",
+   "description": "Jaw thrusts forward.",
+   "blendshape_sources": [
+    {
+     "channel": "jawForward",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU30": {
+   "number": 30,
+   "name": "Jaw Sideways",
+   "region": "lower",
+   "description": "Jaw moves sideways.",
+   "blendshape_sources": [
+    {
+     "channel": "jawLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "jawRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU31": {
+   "number": 31,
+   "name": "Jaw Clencher",
+   "region": "lower",
+   "description": "Jaw clenches. No channel in the 52-set.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU32": {
+   "number": 32,
+   "name": "Lip Bite",
+   "region": "lower",
+   "description": "Lip bitten. No channel in the 52-set.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU33": {
+   "number": 33,
+   "name": "Cheek Blow",
+   "region": "lower",
+   "description": "Cheek blows out. Shares cheekPuff with AU34.",
+   "blendshape_sources": [
+    {
+     "channel": "cheekPuff",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU34": {
+   "number": 34,
+   "name": "Cheek Puff",
+   "region": "lower",
+   "description": "Cheek puffs out.",
+   "blendshape_sources": [
+    {
+     "channel": "cheekPuff",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU35": {
+   "number": 35,
+   "name": "Cheek Suck",
+   "region": "lower",
+   "description": "Cheek sucks in. No channel in the 52-set.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU36": {
+   "number": 36,
+   "name": "Tongue Bulge",
+   "region": "lower",
+   "description": "Tongue bulges in the cheek. No channel; tongueOut does NOT encode bulge.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU37": {
+   "number": 37,
+   "name": "Lip Wipe",
+   "region": "lower",
+   "description": "Tongue wipes the lips. No channel.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU38": {
+   "number": 38,
+   "name": "Nostril Dilator",
+   "region": "lower",
+   "description": "Nostrils dilate. No channel.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU39": {
+   "number": 39,
+   "name": "Nostril Compressor",
+   "region": "lower",
+   "description": "Nostrils compress. No channel.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU41": {
+   "number": 41,
+   "name": "Lid Droop",
+   "region": "upper",
+   "description": "Upper lid droops. No channel (blink/wide are not droop).",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU42": {
+   "number": 42,
+   "name": "Slit",
+   "region": "upper",
+   "description": "Eyes narrow to a slit. No channel.",
+   "blendshape_sources": [],
+   "confidence_from_blendshapes": "unobserved"
+  },
+  "AU43": {
+   "number": 43,
+   "name": "Eyes Closed",
+   "region": "upper",
+   "description": "Eyes held closed. Single-frame blink values cannot separate AU43 from AU45; AU43 needs sustained closure over frames.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeBlinkLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeBlinkRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "sequence"
+  },
+  "AU44": {
+   "number": 44,
+   "name": "Squint",
+   "region": "upper",
+   "description": "Eyes squint. Covered by eyeSquint in practice but FACS AU44 is a distinct squint action; recorded as eyeSquint-derived.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeSquintLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeSquintRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "partial"
+  },
+  "AU45": {
+   "number": 45,
+   "name": "Blink",
+   "region": "upper",
+   "description": "Eyelids close and reopen briefly.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeBlinkLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeBlinkRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  },
+  "AU46": {
+   "number": 46,
+   "name": "Wink",
+   "region": "upper",
+   "description": "One eye closes while the other stays open.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeBlinkLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeBlinkRight",
+     "weight": 1.0
+    }
+   ],
+   "confidence_from_blendshapes": "direct"
+  }
+ },
+ "gaze_codes": {
+  "G61": {
+   "name": "Eyes Left",
+   "description": "Gaze code, NOT an AU: eyes turn left.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeLookOutLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeLookInRight",
+     "weight": 1.0
+    }
+   ]
+  },
+  "G62": {
+   "name": "Eyes Right",
+   "description": "Gaze code, NOT an AU: eyes turn right.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeLookInLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeLookOutRight",
+     "weight": 1.0
+    }
+   ]
+  },
+  "G63": {
+   "name": "Eyes Up",
+   "description": "Gaze code, NOT an AU: eyes turn up.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeLookUpLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeLookUpRight",
+     "weight": 1.0
+    }
+   ]
+  },
+  "G64": {
+   "name": "Eyes Down",
+   "description": "Gaze code, NOT an AU: eyes turn down.",
+   "blendshape_sources": [
+    {
+     "channel": "eyeLookDownLeft",
+     "weight": 1.0
+    },
+    {
+     "channel": "eyeLookDownRight",
+     "weight": 1.0
+    }
+   ]
+  }
+ },
+ "head_codes": [
+  {
+   "code": "H51",
+   "name": "Head Turn Left",
+   "source": "head pose only; NOT observable from blendshapes"
+  },
+  {
+   "code": "H52",
+   "name": "Head Turn Right",
+   "source": "head pose only; NOT observable from blendshapes"
+  },
+  {
+   "code": "H53",
+   "name": "Head Up",
+   "source": "head pose only; NOT observable from blendshapes"
+  },
+  {
+   "code": "H54",
+   "name": "Head Down",
+   "source": "head pose only; NOT observable from blendshapes"
+  },
+  {
+   "code": "H55",
+   "name": "Head Tilt Left",
+   "source": "head pose only; NOT observable from blendshapes"
+  },
+  {
+   "code": "H56",
+   "name": "Head Tilt Right",
+   "source": "head pose only; NOT observable from blendshapes"
+  },
+  {
+   "code": "H57",
+   "name": "Head Forward",
+   "source": "head pose only; NOT observable from blendshapes"
+  },
+  {
+   "code": "H58",
+   "name": "Head Back",
+   "source": "head pose only; NOT observable from blendshapes"
+  },
+  {
+   "code": "H59",
+   "name": "Head Shake",
+   "source": "head pose only; NOT observable from blendshapes"
+  },
+  {
+   "code": "H60",
+   "name": "Head Nod",
+   "source": "head pose only; NOT observable from blendshapes"
+  }
+ ],
+ "arkit_52": [
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeLookDownLeft",
+  "eyeLookDownRight",
+  "eyeLookInLeft",
+  "eyeLookInRight",
+  "eyeLookOutLeft",
+  "eyeLookOutRight",
+  "eyeLookUpLeft",
+  "eyeLookUpRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "jawForward",
+  "jawLeft",
+  "jawOpen",
+  "jawRight",
+  "mouthClose",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthFunnel",
+  "mouthLeft",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthPucker",
+  "mouthRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "cheekPuff",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "tongueOut"
+ ],
+ "mediapipe_52_installed_tracker": [
+  "_neutral",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekPuff",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "eyeBlinkLeft",
+  "eyeBlinkRight",
+  "eyeLookDownLeft",
+  "eyeLookDownRight",
+  "eyeLookInLeft",
+  "eyeLookInRight",
+  "eyeLookOutLeft",
+  "eyeLookOutRight",
+  "eyeLookUpLeft",
+  "eyeLookUpRight",
+  "eyeSquintLeft",
+  "eyeSquintRight",
+  "eyeWideLeft",
+  "eyeWideRight",
+  "jawForward",
+  "jawLeft",
+  "jawOpen",
+  "jawRight",
+  "mouthClose",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthFunnel",
+  "mouthLeft",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthPucker",
+  "mouthRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "noseSneerLeft",
+  "noseSneerRight"
+ ],
+ "arkit_vs_mediapipe": {
+  "shared": "51 channels share identical names in ARKit and in our installed MediaPipe tracker output.",
+  "arkit_only": [
+   "tongueOut"
+  ],
+  "mediapipe_tracker_only": [
+   "_neutral (always 0.0 in video 143; a neutral placeholder, not a movement)"
+  ],
+  "version_note": "Current MediaPipe Face Landmarker docs list tongueOut among its 52 categories. OUR installed tracker version outputs _neutral instead and has NO tongue column \u2014 verified on video 143 and every tracked video since. Never claim tongueOut from our tracker CSVs. ARKit's full specification is 61 values (52 blendshapes + 9 head/eye rotation values); the 9 rotations are transforms, not blendshapes."
+ },
+ "tracker_csv_observability": {
+  "observable_direct": [
+   "AU1",
+   "AU2",
+   "AU4",
+   "AU7",
+   "AU9",
+   "AU10",
+   "AU12",
+   "AU14",
+   "AU15",
+   "AU16",
+   "AU18",
+   "AU20",
+   "AU22",
+   "AU24",
+   "AU29",
+   "AU30",
+   "AU34",
+   "AU45",
+   "AU46",
+   "G61",
+   "G62",
+   "G63",
+   "G64"
+  ],
+  "observable_partial": [
+   "AU5",
+   "AU6",
+   "AU8",
+   "AU11",
+   "AU17",
+   "AU23",
+   "AU25",
+   "AU26",
+   "AU27",
+   "AU28",
+   "AU33",
+   "AU44"
+  ],
+  "observable_sequence_only": [
+   "AU43"
+  ],
+  "not_observable": [
+   "AU13",
+   "AU19",
+   "AU21",
+   "AU31",
+   "AU32",
+   "AU35",
+   "AU36",
+   "AU37",
+   "AU38",
+   "AU39",
+   "AU41",
+   "AU42"
+  ],
+  "notes": [
+   "AU19 tongue show is NOT observable from our tracker (no tongue column). ARKit tongueOut is an out-vs-not proxy only.",
+   "AU25/26/27 share jawOpen and are separated by magnitude only (see facs_map.py); they are not three independent measurements.",
+   "AU23 and AU24 share mouthPress and cannot be separated in the 52-set.",
+   "AU33 and AU34 share cheekPuff and cannot be separated in the 52-set.",
+   "Eye rolls in video 143 are G61-G64 gaze codes, NOT AUs.",
+   "Head codes H51-H60 need head pose; the 143 clip is face-only and carries no head pose."
+  ]
+ },
+ "adri_channel_to_keys": {
+  "browDownLeft": [
+   "facs_BrowDownLeft"
+  ],
+  "browDownRight": [
+   "facs_BrowDownRight"
+  ],
+  "browInnerUp": [
+   "facs_bs_BrowInnerUpLeft_div2",
+   "facs_bs_BrowInnerUpRight_div2"
+  ],
+  "browOuterUpLeft": [
+   "facs_BrowOuterUpLeft"
+  ],
+  "browOuterUpRight": [
+   "facs_BrowOuterUpRight"
+  ],
+  "cheekPuff": [
+   "facs_bs_CheekPuffLeft_div2",
+   "facs_bs_CheekPuffRight_div2"
+  ],
+  "cheekSquintLeft": [
+   "facs_bs_CheekSquintLeft_div2"
+  ],
+  "cheekSquintRight": [
+   "facs_bs_CheekSquintRight_div2"
+  ],
+  "eyeBlinkLeft": [
+   "facs_cbs_EyeBlinkLeft_div2"
+  ],
+  "eyeBlinkRight": [
+   "facs_cbs_EyeBlinkRight_div2"
+  ],
+  "eyeLookDownLeft": [
+   "facs_cbs_EyeLookDownLeft_div2"
+  ],
+  "eyeLookDownRight": [
+   "facs_cbs_EyeLookDownRight_div2"
+  ],
+  "eyeLookInLeft": [
+   "facs_bs_EyeLookInLeft_div2"
+  ],
+  "eyeLookInRight": [
+   "facs_bs_EyeLookInRight_div2"
+  ],
+  "eyeLookOutLeft": [
+   "facs_bs_EyeLookOutLeft_div2"
+  ],
+  "eyeLookOutRight": [
+   "facs_bs_EyeLookOutRight_div2"
+  ],
+  "eyeLookUpLeft": [
+   "facs_cbs_EyeLookUpLeft_div2"
+  ],
+  "eyeLookUpRight": [
+   "facs_cbs_EyeLookUpRight_div2"
+  ],
+  "eyeSquintLeft": [
+   "facs_bs_EyeSquintLeft_div2"
+  ],
+  "eyeSquintRight": [
+   "facs_bs_EyeSquintRight_div2"
+  ],
+  "jawForward": [
+   "facs_cbs_JawForward_div2"
+  ],
+  "jawLeft": [
+   "facs_cbs_JawLeft_div2"
+  ],
+  "jawOpen": [
+   "facs_cbs_JawOpen_div2"
+  ],
+  "jawRight": [
+   "facs_cbs_JawRight_div2"
+  ],
+  "mouthClose": [
+   "facs_bs_MouthClose_div2"
+  ],
+  "mouthDimpleLeft": [
+   "facs_bs_MouthDimpleLeft_div2"
+  ],
+  "mouthDimpleRight": [
+   "facs_bs_MouthDimpleRight_div2"
+  ],
+  "mouthFrownLeft": [
+   "facs_bs_MouthFrownLeft_div2"
+  ],
+  "mouthFrownRight": [
+   "facs_bs_MouthFrownRight_div2"
+  ],
+  "mouthFunnel": [
+   "facs_bs_MouthFunnel_div2"
+  ],
+  "mouthLeft": [
+   "facs_bs_MouthLeft_div2"
+  ],
+  "mouthLowerDownLeft": [
+   "facs_bs_MouthLowerDownLeft_div2"
+  ],
+  "mouthLowerDownRight": [
+   "facs_bs_MouthLowerDownRight_div2"
+  ],
+  "mouthPressLeft": [
+   "facs_bs_MouthPressLeft_div2"
+  ],
+  "mouthPressRight": [
+   "facs_bs_MouthPressRight_div2"
+  ],
+  "mouthPucker": [
+   "facs_bs_MouthPucker_div2"
+  ],
+  "mouthRight": [
+   "facs_bs_MouthRight_div2"
+  ],
+  "mouthRollLower": [
+   "facs_bs_MouthRollLower_div2"
+  ],
+  "mouthRollUpper": [
+   "facs_bs_MouthRollUpper_div2"
+  ],
+  "mouthShrugLower": [
+   "facs_bs_MouthShrugLower_div2"
+  ],
+  "mouthShrugUpper": [
+   "facs_bs_MouthShrugUpper_div2"
+  ],
+  "mouthSmileLeft": [
+   "facs_bs_MouthSmileLeft_div2"
+  ],
+  "mouthSmileRight": [
+   "facs_bs_MouthSmileRight_div2"
+  ],
+  "mouthStretchLeft": [
+   "facs_bs_MouthStretchLeft_div2"
+  ],
+  "mouthStretchRight": [
+   "facs_bs_MouthStretchRight_div2"
+  ],
+  "mouthUpperUpLeft": [
+   "facs_bs_MouthUpperUpLeft_div2"
+  ],
+  "mouthUpperUpRight": [
+   "facs_bs_MouthUpperUpRight_div2"
+  ],
+  "noseSneerLeft": [
+   "facs_bs_NoseSneerLeft_div2"
+  ],
+  "noseSneerRight": [
+   "facs_bs_NoseSneerRight_div2"
+  ],
+  "eyeWideLeft": [
+   "facs_cbs_EyesWideLeft_div2"
+  ],
+  "eyeWideRight": [
+   "facs_cbs_EyesWideRight_div2"
+  ]
+ },
+ "qhala_channel_to_keys": {
+  "browInnerUp": "eyebrow up",
+  "browOuterUpLeft": "eyebrow up",
+  "browOuterUpRight": "eyebrow up",
+  "browDownLeft": "eyebrow down",
+  "browDownRight": "eyebrow down",
+  "eyeBlinkLeft": "blink",
+  "eyeBlinkRight": "blink",
+  "eyeWideLeft": "eyes open",
+  "eyeWideRight": "eyes open",
+  "mouthSmileLeft": "smile",
+  "mouthSmileRight": "smile",
+  "mouthPucker": "pucker",
+  "jawOpen": "lips part",
+  "cheekPuff": "cheeks puff",
+  "mouthFrownLeft": "frown",
+  "mouthFrownRight": "frown"
+ },
+ "kiriko_bone_formulas": {
+  "note": "Calibrated approximations from apply_face_bones.py (143 job); signs must be judged from test stills, which were lost in a VM restart and are owed. Tongue bones receive no keys.",
+  "jawOpen": "lowerJaw rotation X = -jawOpen * 0.7",
+  "eyeLook": "eye.L/R yaw = (lookOut - lookIn) * 0.4 (sign flipped per side); pitch = (lookUp - lookDown) * 0.3",
+  "eyeBlink": "eyelidUpper rotation X = blink * 0.6; eyelidLower = -blink * 0.3",
+  "brow": "browInner/Mid/Outer rotation X = -browUp * 0.3/0.2/0.3 + browDown * 0.3/0.2/0.3",
+  "mouthPucker": "lipCorner.L/R location X = +/-pucker * 0.012; lipUpperMiddle/lipLowerMiddle Y = -pucker * 0.010",
+  "mouthSmile": "lipCorner.L/R location X = -/+smile * 0.010, Z = smile * 0.008",
+  "jawOpen_lip": "lipLowerMiddle Z = -jawOpen * 0.010",
+  "unmapped": [
+   "jawForward",
+   "jawLeft",
+   "jawRight",
+   "mouthStretch",
+   "mouthFunnel",
+   "mouthPress",
+   "mouthRoll",
+   "mouthShrug",
+   "mouthDimple",
+   "cheekSquint",
+   "noseSneer",
+   "mouthLeft",
+   "mouthRight",
+   "cheekPuff"
+  ]
+ }
+}

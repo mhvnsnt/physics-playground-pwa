@@ -1,0 +1,177 @@
+{
+ "body_params_medians": {
+  "buttocks": "visible in rear view; lobe separation visible in frame checks; NO separation measurement claimed, no 3D depth",
+  "hip_centre_x_range": [
+   0.2783,
+   0.4421
+  ],
+  "hip_width_pose_norm": 0.2223,
+  "mask_caution": "Hip/waist rows fill the frame in rear view and may merge adjacent couch/teddy pixels; medians only, do not quote as body measurements.",
+  "mask_px": {
+   "chest": 467.5,
+   "hip": 658,
+   "shoulder": 273,
+   "waist": 551
+  },
+  "shoulder_width_pose_norm": 0.2024,
+  "thigh_gap": "NOT MEASURABLE (no thigh rows; legs folded/kneeling, largely below frame)",
+  "tissue_jiggle": "NOT MEASURED (variation is pose sway/framing, motion-dominated)",
+  "units": "normalised (pose) / pixels (mask) only, NOT cm, no 3D depth"
+ },
+ "content": "Single woman kneeling/posing on a bed/couch, back and side to camera, looking over shoulder at camera. Bright pink outfit, long dark braids, large teddy bear beside her, purple wall, white blinds. Held rear-view pose with small sway, head turns, pout early, smile late. No poke/press/dent.",
+ "face_medians": {
+  "browInnerUp": 0.6526,
+  "eye_open_l": 0.2041,
+  "eye_open_r": 0.3386,
+  "gaze_dx_l": -0.1767,
+  "gaze_dx_r": -0.1515,
+  "jawOpen": 0.0043,
+  "mouthPucker": 0.0424,
+  "mouthSmileLeft": 0.249,
+  "mouthSmileRight": 0.7126,
+  "note": "Left/right smile and eye-open gaps are 3/4 over-shoulder angle artefacts, not anatomy."
+ },
+ "file": {
+  "bytes": 735155,
+  "codec": "H.264",
+  "duration_s": 3.203,
+  "fps": 30,
+  "frames": 92,
+  "height_px": 1280,
+  "name": "v44.mp4",
+  "sha256": "25d35c55d2ca369fd310c907702beb0553bc184b5012ba7acdefdddcc59bf842",
+  "width_px": 720
+ },
+ "identity_note": "Jay's direct upload, 2026-11-04; Jay believes it is 'probably' video 44. NOT proven by reel ID. Video 44's reel ID is 3269914576536422; no reel-ID match proven for this file. Do not describe as certainly video 44.",
+ "lesson": "Rear-view held-pose / over-shoulder-look reference: kneeling pose, small hip sway, head turns, pout-to-smile face change, raised brows, side glance. NOT a walk/dance/stretch, NOT a frontal-face reference, NOT a hand reference, NOT a poke/contact reference. Label any clip USER-UPLOAD-CANDIDATE-FOR-44 and REAR-VIEW.",
+ "limits": [
+  "No retarget claimed",
+  "No cm measurements",
+  "No ARKit/Rokoko claims",
+  "Nothing pushed",
+  "Identity candidate only, unconfirmed by reel ID"
+ ],
+ "source": "user upload (original untouched at ~/workspace/user/media_library/video/25/25d35c55d2ca369fd310c907702beb0553bc184b5012ba7acdefdddcc59bf842.mp4)",
+ "status": "user_uploaded_candidate_identity_unconfirmed",
+ "tracks": {
+  "body_params": "92 rows, mask 92/92",
+  "eyes_lips": "92/92",
+  "face_blendshapes_52": "92/92 (no tongue column in this tracker's output)",
+  "face_mesh_478": "92/92",
+  "frames": 92,
+  "hands_2x21": "0/92 (hands occluded/out of frame in rear-view pose; framing, not proof of no hands)",
+  "pose_33": "92/92"
+ },
+ "video": 44,
+ "body_regions": {
+  "video": "173",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 92,
+  "segments": {
+   "0": {
+    "n_frames": 92,
+    "breast_L_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0031,
+     "freq_hz": 3.2608695652173916,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0099,
+     "coverage": 1.0,
+     "mean_norm": 0.4857
+    },
+    "breast_R_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0029,
+     "freq_hz": 3.2608695652173916,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0105,
+     "coverage": 1.0,
+     "mean_norm": 0.4891
+    },
+    "breast_L_cx": {
+     "n_visible": 92,
+     "amp_norm": 0.0159,
+     "freq_hz": 3.2608695652173916,
+     "bursts": [],
+     "peak_disp_frame": 18,
+     "peak_disp_norm": 0.0475,
+     "coverage": 1.0,
+     "mean_norm": 0.2786
+    },
+    "breast_R_cx": {
+     "n_visible": 92,
+     "amp_norm": 0.0037,
+     "freq_hz": 2.9347826086956523,
+     "bursts": [],
+     "peak_disp_frame": 3,
+     "peak_disp_norm": 0.0185,
+     "coverage": 1.0,
+     "mean_norm": 0.5951
+    },
+    "hip_L_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0048,
+     "freq_hz": 3.2608695652173916,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0214,
+     "coverage": 1.0,
+     "mean_norm": 0.6642
+    },
+    "hip_R_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.005,
+     "freq_hz": 3.2608695652173916,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.022,
+     "coverage": 1.0,
+     "mean_norm": 0.6658
+    },
+    "mons_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0048,
+     "freq_hz": 3.2608695652173916,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0268,
+     "coverage": 1.0,
+     "mean_norm": 0.6776
+    },
+    "hip_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0048,
+     "freq_hz": 3.2608695652173916,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.022,
+     "coverage": 1.0,
+     "mean_norm": 0.6653
+    },
+    "chest_cy": {
+     "n_visible": 92,
+     "amp_norm": 0.0029,
+     "freq_hz": 3.2608695652173916,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0103,
+     "coverage": 1.0,
+     "mean_norm": 0.4874
+    },
+    "hip_cx": {
+     "n_visible": 92,
+     "amp_norm": 0.0151,
+     "freq_hz": 2.608695652173913,
+     "bursts": [],
+     "peak_disp_frame": 3,
+     "peak_disp_norm": 0.0761,
+     "coverage": 1.0,
+     "mean_norm": 0.3225
+    }
+   }
+  }
+ }
+}

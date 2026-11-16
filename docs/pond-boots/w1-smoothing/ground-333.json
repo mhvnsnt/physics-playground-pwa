@@ -1,0 +1,43 @@
+{
+ "source": "/home/hatch/workspace/video-mocap/video333/v333_pose.csv",
+ "fps": 30.0,
+ "size": [
+  1080.0,
+  1920.0
+ ],
+ "v_floor_px_s": 7.0,
+ "h_min_norm": 0.02,
+ "min_contact_frames": 3,
+ "note": "V_ENTER = max(7 px/s Sports2D default, 3 x measured smoothed-speed noise floor). H_thresh = max(0.02, 3 x MAD(heel y)). Multipliers and MIN_DUR are TUNING, not published numbers (see FOOT-GROUND-SYSTEM.md).",
+ "segments": [
+  {
+   "frames": [
+    0,
+    101
+   ],
+   "surfaces": {},
+   "feet": {
+    "l": {
+     "frames_in_segment": 102,
+     "heel_ok_frames": 0,
+     "heel_ok_fraction": 0.0,
+     "floor_method": "ankle_fallback",
+     "ankle_ok_fraction": 1.0,
+     "ankle_heel_offset_norm": 0.0132,
+     "floor_y_est": 1.0797,
+     "note": "heels below frame / low visibility; floor estimated from ankle p95 + offset. No contact states measured \u2014 feet held at rest in the render (correct for a waist-up clip)."
+    },
+    "r": {
+     "frames_in_segment": 102,
+     "heel_ok_frames": 0,
+     "heel_ok_fraction": 0.0,
+     "floor_method": "ankle_fallback",
+     "ankle_ok_fraction": 1.0,
+     "ankle_heel_offset_norm": 0.0132,
+     "floor_y_est": 1.0657,
+     "note": "heels below frame / low visibility; floor estimated from ankle p95 + offset. No contact states measured \u2014 feet held at rest in the render (correct for a waist-up clip)."
+    }
+   }
+  }
+ ]
+}

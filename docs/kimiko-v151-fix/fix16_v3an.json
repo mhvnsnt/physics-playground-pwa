@@ -1,0 +1,56 @@
+{
+ "source": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v3an.blend",
+ "old_lattice_removed": true,
+ "lattice_corner_world": [
+  -0.045,
+  -0.0123,
+  0.896
+ ],
+ "lattice_centre_world": [
+  0.0,
+  0.0327,
+  0.941
+ ],
+ "lattice": {
+  "points": 64,
+  "moved": 24,
+  "half_size_m": 0.045,
+  "amp_m": 0.014,
+  "unit_m": 0.03
+ },
+ "lattice_modifier_index": 8,
+ "lattice_parented": "pelvis",
+ "lattice_sag_keyframes_copied": true,
+ "verify": {
+  "frame_1": {
+   "tube_rim_diameter_m": 0.0074,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0087,
+    "y_extent_m": 0.0097,
+    "boundary_verts": 44
+   },
+   "lattice_open": 0.083
+  },
+  "frame_63": {
+   "tube_rim_diameter_m": 0.023,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.005,
+    "y_extent_m": 0.0119,
+    "boundary_verts": 44
+   },
+   "lattice_open": 1.0
+  },
+  "frame_160": {
+   "tube_rim_diameter_m": 0.006,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0053,
+    "y_extent_m": 0.0156,
+    "boundary_verts": 44
+   },
+   "lattice_open": 0.0
+  }
+ }
+}

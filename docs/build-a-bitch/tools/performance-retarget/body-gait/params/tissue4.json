@@ -1,0 +1,34 @@
+{
+ "model": "Per-anchor point mass on a spring/damper, world-space integration (tissue3.js engine, unchanged in v4). V4 changes PARAMETERS + DRIVE, not the integrator: the v4 audit (src/drive_audit.py, src/drive_diag.py) proved the v3 integrator reproduces its analytic phasors while the rendered tissue was starved by the drive level reaching the anchors.",
+ "version": "v4-2026-11-09",
+ "cheek": {
+  "c_Ns_m": 30.28,
+  "fn_hz": 1.92,
+  "k_N_m": 335.1,
+  "m_kg_per_side": 2.3025,
+  "zeta": 0.545,
+  "gravityScale": 1.48,
+  "impulseKappa": 0.0,
+  "maxOffset_m": 0.16,
+  "provenance": "PARAMETERS UNCHANGED from the v3 constrained fit (fn 1.92 Hz, zeta 0.545; phasors 0.94 Hz gain 1.220 lagZ 104 ms, 1.88 Hz gain 1.369 lagZ 130 ms \u2014 in band). The v4 widened-target refit (Z/Y >= 0.45 at 0.94 Hz) is PROVEN INFEASIBLE jointly with gain 1.20-1.45 + lagZ 80-133 ms at both gait frequencies (single-DOF transfer bound, fit_tissue4.py grid) \u2014 recorded, not shipped around. The v3 render's starved cheeks (offsets 0.10-0.26 cm) are a DRIVE defect, fixed in solve4 (image-plane roll + giration injection + DRIVE_GAIN time-domain fit), not a spring defect."
+ },
+ "breast": {
+  "c_Ns_m": 32.81,
+  "fn_hz": 1.92,
+  "k_N_m": 359.8,
+  "m_kg_per_side": 2.4725,
+  "zeta": 0.55,
+  "carrierShare": 0.663,
+  "contactAxisLocal": [
+   0,
+   0,
+   -1
+  ],
+  "contactC_Ns_m": 2.07,
+  "contactGap_m": 0.01,
+  "contactK_N_m": 658.0,
+  "gravityScale": 1.0,
+  "maxOffset_m": 0.16,
+  "provenance": "RE-FIT at Adri's MEASURED per-breast mass (full ellipsoid volume x 945 kg/m^3, breast_measure.json: L 2.60 kg / R 2.35 kg, mean 2.47 kg \u2014 v3 used a core-cropped 1.22 kg). Cai 2018 (k 73.5, c 1.83) at her mass gives fn 0.87 Hz / zeta 0.068: phasors 0.94 Hz gain 4.44 lagZ 413 ms; 1.88 Hz gain 0.28 lagZ 259 ms \u2014 the owner's 'too late and dragging' in numbers. V4 grid-fits (fn, zeta) at m = 2.47 kg to the same band as her other tissue (surface gain 1.20-1.45, lagZ 80-133 ms at 0.94 + 1.88 Hz): fn 1.92 Hz, zeta 0.55 -> k 359.8 N/m, c 32.8 N s/m; phasors 0.94 Hz gain 1.219 lagZ 104 ms, 1.88 Hz gain 1.364 lagZ 130 ms. Cai retained as literature anchor + contact spring (658 / 2.07, one-sided). Dense-flow breast fits (of_dense.json) cannot adjudicate between parameter sets (amps 0.05-0.28 cm vs residuals 0.01-0.11, garment-covered) \u2014 stated, not hidden."
+ }
+}

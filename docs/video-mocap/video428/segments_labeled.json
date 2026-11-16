@@ -1,0 +1,20 @@
+{"video": 428, "source": "scenecuts.json (ffmpeg scene 0.4) + frame checks viewed",
+ "segments": [
+  {"frames": "0-94", "label": "non-person", "note": "intro card (REC on black)"},
+  {"frames": "95-412", "label": "female (lead)", "note": "seated frontal, face/upper body; male partner partly in frame (POV), lead subject female"},
+  {"frames": "413-1053", "label": "female (lead)", "note": "rear close-up; aperture hold episode E1"},
+  {"frames": "1054-1386", "label": "female (lead)", "note": "extreme rear close-up; aperture hold episode E2"},
+  {"frames": "1387-1729", "label": "female (lead)", "note": "reclined frontal, face visible"},
+  {"frames": "1730-1798", "label": "female (lead)", "note": "reclined face close"},
+  {"frames": "1799-2089", "label": "female (lead)", "note": "rear/side, on all fours then side rear; hold episode E3"},
+  {"frames": "2090-2188", "label": "female (lead)", "note": "legs-up rear view; hold episode E3 cont."},
+  {"frames": "2189-2907", "label": "female (lead)", "note": "mixed rear close-up (wide hold peak ~f2400) then reclined spread then face; one scene-detection segment, angles change inside it"},
+  {"frames": "2908-2972", "label": "female (lead)", "note": "face close"},
+  {"frames": "2973-3162", "label": "female (lead)", "note": "face close"},
+  {"frames": "3163-3694", "label": "female (lead)", "note": "face close (f3300 viewed; f3428-3694 same framing per f3300, not individually viewed)"}],
+ "aperture_episodes": [
+  {"id": "E1", "frames": "600-1053", "t_s": "20.0-35.1", "state": "partial to wide hold", "peak_frame": 900},
+  {"id": "E2", "frames": "1054-1386", "t_s": "35.1-46.2", "state": "partial hold, extreme close-up", "peak_frame": 1220},
+  {"id": "E3", "frames": "1799-2188", "t_s": "60.0-72.9", "state": "partial to wide hold", "peak_frame": 1944},
+  {"id": "E4", "frames": "2189-2548", "t_s": "73.0-84.9", "state": "wide hold peak then partial", "peak_frame": 2400}],
+ "aperture_note": "Ordinal proxy only (0 not visible, 1 partial, 2 wide hold), sampled every 10 s + segment mids from viewed frames. Release = aperture leaves frame / framing change to frontal/face; no continuous width measurement exists and no closure is measured from these framings. Never cm."}

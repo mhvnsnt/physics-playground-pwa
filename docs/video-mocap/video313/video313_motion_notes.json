@@ -1,0 +1,212 @@
+{
+ "video": 313,
+ "tile": 132,
+ "reel": "1690898059749037",
+ "canonical_reel": "https://www.facebook.com/reel/1690898059749037/",
+ "file": "v313.mp4",
+ "bytes": 3031128,
+ "codec": "vp9",
+ "pixels": "720x1280",
+ "fps": 30.0,
+ "duration_s": 12.833,
+ "frames": 385,
+ "sha256": "aa68c5ddb9e67fe0ea80fed8321388829d04f16877cf72e02cf53945822b6c06",
+ "counts": {
+  "pose": {
+   "rows": 385,
+   "detected": 385
+  },
+  "face_mesh": {
+   "rows": 385,
+   "detected": 14
+  },
+  "face_blendshapes": {
+   "rows": 385,
+   "detected": 14
+  },
+  "eyes_lips": {
+   "rows": 385,
+   "detected": 14
+  },
+  "hands": {
+   "rows": 385,
+   "detected": 20
+  },
+  "body_params": {
+   "rows": 385,
+   "detected": 0
+  }
+ },
+ "body_params": {
+  "rows": 385,
+  "pose_detected": 385,
+  "seg_detected": 385
+ },
+ "segments": [
+  {
+   "frames": [
+    0,
+    384
+   ],
+   "label": "FEMALE single subject"
+  }
+ ],
+ "scene_cut_frames_gt0.4": [],
+ "blendshape_columns": 54,
+ "has_tongue_column": false,
+ "top_blendshape_medians": [
+  [
+   "t",
+   6.4
+  ],
+  [
+   "eyeLookOutLeft",
+   0.9652
+  ],
+  [
+   "eyeLookInRight",
+   0.9603
+  ],
+  [
+   "browInnerUp",
+   0.704
+  ],
+  [
+   "browOuterUpRight",
+   0.5967
+  ],
+  [
+   "browOuterUpLeft",
+   0.3348
+  ],
+  [
+   "eyeWideRight",
+   0.2891
+  ],
+  [
+   "eyeLookDownLeft",
+   0.2002
+  ]
+ ],
+ "content": "Single woman outdoors at night in a parking area, pink knit two-piece, long dark hair. Over-shoulder look at the camera, then she walks away, rear view.",
+ "lesson": "Rear-view night outdoor walk; walk reference. NOT a face reference (face 14/385) and NOT a poke reference.",
+ "notes": "Pixel/normalised units only, NOT cm. No tongue column. No retarget. No poke/contact.",
+ "body_regions": {
+  "video": "313",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 385,
+  "segments": {
+   "0": {
+    "n_frames": 385,
+    "breast_L_cy": {
+     "n_visible": 385,
+     "amp_norm": 0.0049,
+     "freq_hz": 1.7922077922077921,
+     "bursts": [],
+     "peak_disp_frame": 334,
+     "peak_disp_norm": 0.0218,
+     "coverage": 1.0,
+     "mean_norm": 0.4458
+    },
+    "breast_R_cy": {
+     "n_visible": 385,
+     "amp_norm": 0.0051,
+     "freq_hz": 1.7922077922077921,
+     "bursts": [],
+     "peak_disp_frame": 334,
+     "peak_disp_norm": 0.0205,
+     "coverage": 1.0,
+     "mean_norm": 0.4459
+    },
+    "breast_L_cx": {
+     "n_visible": 385,
+     "amp_norm": 0.0061,
+     "freq_hz": 1.7142857142857142,
+     "bursts": [
+      {
+       "start_frame": 77,
+       "peak_frame": 79,
+       "amp_norm": 0.0329,
+       "len_frames": 9
+      }
+     ],
+     "peak_disp_frame": 79,
+     "peak_disp_norm": 0.0329,
+     "coverage": 1.0,
+     "mean_norm": 0.3797
+    },
+    "breast_R_cx": {
+     "n_visible": 385,
+     "amp_norm": 0.0041,
+     "freq_hz": 1.2467532467532467,
+     "bursts": [],
+     "peak_disp_frame": 271,
+     "peak_disp_norm": 0.0324,
+     "coverage": 1.0,
+     "mean_norm": 0.6525
+    },
+    "hip_L_cy": {
+     "n_visible": 385,
+     "amp_norm": 0.0052,
+     "freq_hz": 1.7922077922077921,
+     "bursts": [],
+     "peak_disp_frame": 79,
+     "peak_disp_norm": 0.0262,
+     "coverage": 1.0,
+     "mean_norm": 0.5956
+    },
+    "hip_R_cy": {
+     "n_visible": 385,
+     "amp_norm": 0.0052,
+     "freq_hz": 1.7922077922077921,
+     "bursts": [],
+     "peak_disp_frame": 79,
+     "peak_disp_norm": 0.0258,
+     "coverage": 1.0,
+     "mean_norm": 0.5953
+    },
+    "mons_cy": {
+     "n_visible": 381,
+     "amp_norm": 0.0051,
+     "freq_hz": 1.7368421052631582,
+     "bursts": [],
+     "peak_disp_frame": 79,
+     "peak_disp_norm": 0.0238,
+     "coverage": 0.99,
+     "mean_norm": 0.6205
+    },
+    "hip_cy": {
+     "n_visible": 385,
+     "amp_norm": 0.0052,
+     "freq_hz": 1.7922077922077921,
+     "bursts": [],
+     "peak_disp_frame": 79,
+     "peak_disp_norm": 0.0262,
+     "coverage": 1.0,
+     "mean_norm": 0.5961
+    },
+    "chest_cy": {
+     "n_visible": 385,
+     "amp_norm": 0.0051,
+     "freq_hz": 1.7922077922077921,
+     "bursts": [],
+     "peak_disp_frame": 334,
+     "peak_disp_norm": 0.022,
+     "coverage": 1.0,
+     "mean_norm": 0.4458
+    },
+    "hip_cx": {
+     "n_visible": 385,
+     "amp_norm": 0.0049,
+     "freq_hz": 0.8571428571428571,
+     "bursts": [],
+     "peak_disp_frame": 372,
+     "peak_disp_norm": 0.018,
+     "coverage": 1.0,
+     "mean_norm": 0.5308
+    }
+   }
+  }
+ }
+}

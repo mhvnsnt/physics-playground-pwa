@@ -1,0 +1,8960 @@
+{
+ "file": "/home/hatch/workspace/bare-base-work/qhala/qhala_bare.blend",
+ "rig": "qhala_rig",
+ "bone_count": 1463,
+ "bones_present": {
+  "bip_hand_ik_l": true,
+  "bip_hand_ik_r": true,
+  "bip_foot_ik_l": true,
+  "bip_foot_ik_r": true,
+  "bip_foot_heel_ik_l": true,
+  "bip_foot_heel_ik_r": true,
+  "bip_foot_spin_ik_l": true,
+  "bip_foot_spin_ik_r": true,
+  "bip_UpperArm_ik_target_l": true,
+  "bip_UpperArm_ik_target_r": true,
+  "MCH-bip_UpperArm_ik_target.parent_l": true,
+  "MCH-bip_UpperArm_ik_target.parent_r": true,
+  "bip_hip_ik_l": true,
+  "bip_hip_ik_r": true,
+  "bip_hip_ik_target_l": true,
+  "bip_hip_ik_target_r": true,
+  "hips": true,
+  "root": true,
+  "torso": true,
+  "chest": true,
+  "head": true,
+  "neck": true,
+  "bip_UpperArm_fk_l": true,
+  "bip_UpperArm_fk_r": true,
+  "bip_hand_fk_l": true,
+  "bip_hand_fk_r": true,
+  "bip_foot_fk_l": true,
+  "bip_foot_fk_r": true,
+  "bip_thumb_0_l": true,
+  "bip_index_0_l": true,
+  "bip_middle_0_l": true,
+  "bip_ring_0_l": true,
+  "bip_pinky_0_l": true,
+  "bip_thumb_0_r": true,
+  "bip_index_0_r": true,
+  "bip_middle_0_r": true,
+  "bip_ring_0_r": true,
+  "bip_pinky_0_r": true,
+  "bip_toe_l": true,
+  "bip_toe_r": true,
+  "eye.l": true,
+  "eye.r": true,
+  "eyetarget.l": true,
+  "eyetarget.r": true,
+  "jaw": true,
+  "tongue00": true,
+  "tongue14": true,
+  "tongue.base": true,
+  "tongue00-master": true
+ },
+ "bones_missing": [],
+ "constraints": {
+  "MCH-eyetarget_parent": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "DEF-bip_head"
+   ]
+  ],
+  "DEF-hip_adj_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hip_adj_l"
+   ]
+  ],
+  "DEF-hip_adj_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hip_adj_r"
+   ]
+  ],
+  "DEF-bip_pelvis": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bip_pelvis"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bip_spine_0"
+   ]
+  ],
+  "DEF-bip_spine_0": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bip_spine_0"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bip_spine_1"
+   ]
+  ],
+  "DEF-bip_spine_1": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bip_spine_1"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bip_spine_2"
+   ]
+  ],
+  "DEF-bip_spine_2": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bip_spine_2"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bip_spine_2.001"
+   ]
+  ],
+  "VIS_bip_hip_ik_pole_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-bip_knee_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_hip_ik_target_l"
+   ]
+  ],
+  "VIS_bip_hip_ik_pole_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-bip_knee_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_hip_ik_target_r"
+   ]
+  ],
+  "VIS_bip_UpperArm_ik_pole_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-bip_lowerArm_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_UpperArm_ik_target_l"
+   ]
+  ],
+  "VIS_bip_UpperArm_ik_pole_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-bip_lowerArm_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_UpperArm_ik_target_r"
+   ]
+  ],
+  "MCH-lip_upper_01.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_upper_02.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_upper_03.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_upper_04.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.l"
+   ]
+  ],
+  "MCH-lip_upper_05.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.l"
+   ]
+  ],
+  "MCH-lip_lower_01.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_lower_02.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_lower_03.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_lower_04.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_lower_midpoint_02.l"
+   ]
+  ],
+  "MCH-lip_lower_05.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_lower_midpoint_02.l"
+   ]
+  ],
+  "MCH-lip_upper_01.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_upper_02.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_upper_03.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_upper_04.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.r"
+   ]
+  ],
+  "MCH-lip_upper_05.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.r"
+   ]
+  ],
+  "MCH-lip_lower_01.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_lower_02.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_lower_03.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_lower_04.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_lower_midpoint_02.r"
+   ]
+  ],
+  "MCH-lip_lower_05.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_lower_midpoint_02.r"
+   ]
+  ],
+  "MCH-lip_upper_midpoint_02.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_upper_bendy_out.l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_upper_bendy_end.l"
+   ]
+  ],
+  "MCH-lip_lower_midpoint_02.l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_lower_bendy_out.l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_lower_bendy_end.l"
+   ]
+  ],
+  "MCH-lip_upper_midpoint_02.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_upper_bendy_out.r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_upper_bendy_end.r"
+   ]
+  ],
+  "MCH-lip_lower_midpoint_02.r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-lip_lower_bendy_out.r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_lower_bendy_end.r"
+   ]
+  ],
+  "MCH-torso.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_spine_0": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hips"
+   ]
+  ],
+  "MCH-bip_pelvis": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hips"
+   ]
+  ],
+  "ORG-vagina": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "vagina"
+   ]
+  ],
+  "pussy.shapekey.push/pull": [
+   [
+    "LIMIT_LOCATION",
+    null,
+    null
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ],
+   [
+    "LIMIT_SCALE",
+    null,
+    null
+   ]
+  ],
+  "pussy.shapekey.open": [
+   [
+    "LIMIT_SCALE",
+    null,
+    null
+   ],
+   [
+    "LIMIT_LOCATION",
+    null,
+    null
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "ORG-bip_hip_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_fk_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_ik_r"
+   ]
+  ],
+  "ORG-bip_knee_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_fk_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_knee_ik_r"
+   ]
+  ],
+  "ORG-bip_foot_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_foot_fk_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_hip_ik_target_r"
+   ]
+  ],
+  "ORG-bip_toe_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_toe_r"
+   ]
+  ],
+  "ORG-bigToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bigToe_1_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bigToe_2_R"
+   ]
+  ],
+  "ORG-bigToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bigToe_2_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bigToe_2_R.001"
+   ]
+  ],
+  "ORG-indexToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_indexToe_1_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_indexToe_2_R"
+   ]
+  ],
+  "ORG-indexToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_indexToe_2_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_indexToe_3_R"
+   ]
+  ],
+  "ORG-indexToe_3_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_indexToe_3_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_indexToe_3_R.001"
+   ]
+  ],
+  "ORG-midToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_midToe_1_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_midToe_2_R"
+   ]
+  ],
+  "ORG-midToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_midToe_2_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_midToe_3_R"
+   ]
+  ],
+  "ORG-midToe_3_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_midToe_3_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_midToe_3_R.001"
+   ]
+  ],
+  "ORG-ringToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_ringToe_1_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_ringToe_2_R"
+   ]
+  ],
+  "ORG-ringToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_ringToe_2_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_ringToe_3_R"
+   ]
+  ],
+  "ORG-ringToe_3_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_ringToe_3_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_ringToe_3_R.001"
+   ]
+  ],
+  "ORG-pinkyToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_pinkyToe_1_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_pinkyToe_2_R"
+   ]
+  ],
+  "ORG-pinkyToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_pinkyToe_2_R"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_pinkyToe_2_R.001"
+   ]
+  ],
+  "bigToe_2_R": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bigToe_1_R"
+   ]
+  ],
+  "DEF-bigToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bigToe_1_R"
+   ]
+  ],
+  "DEF-bigToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bigToe_2_R"
+   ]
+  ],
+  "indexToe_2_R": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "indexToe_1_R"
+   ]
+  ],
+  "indexToe_3_R": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "indexToe_2_R"
+   ]
+  ],
+  "DEF-indexToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-indexToe_1_R"
+   ]
+  ],
+  "DEF-indexToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-indexToe_2_R"
+   ]
+  ],
+  "DEF-indexToe_3_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-indexToe_3_R"
+   ]
+  ],
+  "midToe_2_R": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "midToe_1_R"
+   ]
+  ],
+  "midToe_3_R": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "midToe_2_R"
+   ]
+  ],
+  "DEF-midToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-midToe_1_R"
+   ]
+  ],
+  "DEF-midToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-midToe_2_R"
+   ]
+  ],
+  "DEF-midToe_3_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-midToe_3_R"
+   ]
+  ],
+  "pinkyToe_2_R": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "pinkyToe_1_R"
+   ]
+  ],
+  "DEF-pinkyToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-pinkyToe_1_R"
+   ]
+  ],
+  "DEF-pinkyToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-pinkyToe_2_R"
+   ]
+  ],
+  "ringToe_2_R": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "ringToe_1_R"
+   ]
+  ],
+  "ringToe_3_R": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "ringToe_2_R"
+   ]
+  ],
+  "DEF-ringToe_1_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-ringToe_1_R"
+   ]
+  ],
+  "DEF-ringToe_2_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-ringToe_2_R"
+   ]
+  ],
+  "DEF-ringToe_3_R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-ringToe_3_R"
+   ]
+  ],
+  "MCH-bip_toe_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-heel_roll3.r"
+   ]
+  ],
+  "MCH-bip_knee_tweak_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_hip_parent_r"
+   ]
+  ],
+  "MCH-bip_knee_tweak_r.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_tweak_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_foot_tweak_r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "bip_foot_tweak_r"
+   ]
+  ],
+  "MCH-bip_hip_parent_widget_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-bip_hip_tweak_r.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_tweak_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_tweak_r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "bip_knee_tweak_r"
+   ]
+  ],
+  "ORG-bip_hip_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_fk_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_ik_l"
+   ]
+  ],
+  "ORG-bip_knee_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_fk_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_knee_ik_l"
+   ]
+  ],
+  "ORG-bip_foot_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_foot_fk_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_hip_ik_target_l"
+   ]
+  ],
+  "ORG-bip_toe_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_toe_l"
+   ]
+  ],
+  "ORG-bigToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bigToe_1_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bigToe_2_L"
+   ]
+  ],
+  "ORG-bigToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bigToe_2_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bigToe_2_L.001"
+   ]
+  ],
+  "ORG-indexToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_indexToe_1_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_indexToe_2_L"
+   ]
+  ],
+  "ORG-indexToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_indexToe_2_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_indexToe_3_L"
+   ]
+  ],
+  "ORG-indexToe_3_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_indexToe_3_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_indexToe_3_L.001"
+   ]
+  ],
+  "ORG-midToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_midToe_1_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_midToe_2_L"
+   ]
+  ],
+  "ORG-midToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_midToe_2_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_midToe_3_L"
+   ]
+  ],
+  "ORG-midToe_3_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_midToe_3_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_midToe_3_L.001"
+   ]
+  ],
+  "ORG-ringToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_ringToe_1_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_ringToe_2_L"
+   ]
+  ],
+  "ORG-ringToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_ringToe_2_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_ringToe_3_L"
+   ]
+  ],
+  "ORG-ringToe_3_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_ringToe_3_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_ringToe_3_L.001"
+   ]
+  ],
+  "ORG-pinkyToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_pinkyToe_1_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_pinkyToe_2_L"
+   ]
+  ],
+  "ORG-pinkyToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_pinkyToe_2_L"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_pinkyToe_2_L.001"
+   ]
+  ],
+  "bigToe_2_L": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bigToe_1_L"
+   ]
+  ],
+  "DEF-bigToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bigToe_1_L"
+   ]
+  ],
+  "DEF-bigToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bigToe_2_L"
+   ]
+  ],
+  "indexToe_2_L": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "indexToe_1_L"
+   ]
+  ],
+  "indexToe_3_L": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "indexToe_2_L"
+   ]
+  ],
+  "DEF-indexToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-indexToe_1_L"
+   ]
+  ],
+  "DEF-indexToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-indexToe_2_L"
+   ]
+  ],
+  "DEF-indexToe_3_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-indexToe_3_L"
+   ]
+  ],
+  "midToe_2_L": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "midToe_1_L"
+   ]
+  ],
+  "midToe_3_L": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "midToe_2_L"
+   ]
+  ],
+  "DEF-midToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-midToe_1_L"
+   ]
+  ],
+  "DEF-midToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-midToe_2_L"
+   ]
+  ],
+  "DEF-midToe_3_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-midToe_3_L"
+   ]
+  ],
+  "pinkyToe_2_L": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "pinkyToe_1_L"
+   ]
+  ],
+  "DEF-pinkyToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-pinkyToe_1_L"
+   ]
+  ],
+  "DEF-pinkyToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-pinkyToe_2_L"
+   ]
+  ],
+  "ringToe_2_L": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "ringToe_1_L"
+   ]
+  ],
+  "ringToe_3_L": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "ringToe_2_L"
+   ]
+  ],
+  "DEF-ringToe_1_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-ringToe_1_L"
+   ]
+  ],
+  "DEF-ringToe_2_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-ringToe_2_L"
+   ]
+  ],
+  "DEF-ringToe_3_L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-ringToe_3_L"
+   ]
+  ],
+  "MCH-bip_toe_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-heel_roll2.l"
+   ]
+  ],
+  "MCH-bip_knee_tweak_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_hip_parent_l"
+   ]
+  ],
+  "MCH-bip_knee_tweak_l.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_tweak_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_foot_tweak_l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "bip_foot_tweak_l"
+   ]
+  ],
+  "MCH-bip_hip_parent_widget_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-bip_hip_tweak_l.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_tweak_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_tweak_l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "bip_knee_tweak_l"
+   ]
+  ],
+  "ORG-bip_butt_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_butt_r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "ORG-bip_hip_r"
+   ]
+  ],
+  "ORG-bip_butt_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_butt_l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "ORG-bip_hip_l"
+   ]
+  ],
+  "ORG-bip_tail00": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail00"
+   ]
+  ],
+  "DEF-bip_tail01": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail01"
+   ]
+  ],
+  "DEF-bip_tail02": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail02"
+   ]
+  ],
+  "DEF-bip_tail03": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail03"
+   ]
+  ],
+  "DEF-bip_tail04": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail04"
+   ]
+  ],
+  "DEF-bip_tail05": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail05"
+   ]
+  ],
+  "DEF-bip_tail06": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail06"
+   ]
+  ],
+  "DEF-bip_tail07": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail07"
+   ]
+  ],
+  "DEF-bip_tail08": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail08"
+   ]
+  ],
+  "DEF-bip_tail09": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail09"
+   ]
+  ],
+  "DEF-bip_tail010": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail010"
+   ]
+  ],
+  "DEF-bip_tail011": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail011"
+   ]
+  ],
+  "DEF-bip_tail012": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail012"
+   ]
+  ],
+  "DEF-bip_tail013": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail013"
+   ]
+  ],
+  "DEF-bip_tail014": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail014"
+   ]
+  ],
+  "DEF-bip_tail015": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail015"
+   ]
+  ],
+  "DEF-bip_tail016": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail016"
+   ]
+  ],
+  "DEF-bip_tail017": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail017"
+   ]
+  ],
+  "DEF-bip_tail018": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail018"
+   ]
+  ],
+  "DEF-bip_tail019": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail019"
+   ]
+  ],
+  "DEF-bip_tail020": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail020"
+   ]
+  ],
+  "DEF-bip_tail021": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail021"
+   ]
+  ],
+  "DEF-bip_tail022": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail022"
+   ]
+  ],
+  "DEF-bip_tail023": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail023"
+   ]
+  ],
+  "DEF-bip_tail024": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail024"
+   ]
+  ],
+  "DEF-bip_tail025": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_tail025"
+   ]
+  ],
+  "ORG-bip_tail01": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail01.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail01"
+   ]
+  ],
+  "ORG-bip_tail02": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail02.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail02"
+   ]
+  ],
+  "ORG-bip_tail03": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail03.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail03"
+   ]
+  ],
+  "ORG-bip_tail04": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail04.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail04"
+   ]
+  ],
+  "ORG-bip_tail05": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail05.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail05"
+   ]
+  ],
+  "ORG-bip_tail06": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail06.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail06"
+   ]
+  ],
+  "ORG-bip_tail07": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail07.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail07"
+   ]
+  ],
+  "ORG-bip_tail08": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail08.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail08"
+   ]
+  ],
+  "ORG-bip_tail09": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail09.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail09"
+   ]
+  ],
+  "ORG-bip_tail010": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail010.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail010"
+   ]
+  ],
+  "ORG-bip_tail011": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail011.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail011"
+   ]
+  ],
+  "ORG-bip_tail012": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail012.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail012"
+   ]
+  ],
+  "ORG-bip_tail013": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail013.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail013"
+   ]
+  ],
+  "ORG-bip_tail014": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail014.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail014"
+   ]
+  ],
+  "ORG-bip_tail015": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail015.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail015"
+   ]
+  ],
+  "ORG-bip_tail016": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail016.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail016"
+   ]
+  ],
+  "ORG-bip_tail017": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail017.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail017"
+   ]
+  ],
+  "ORG-bip_tail018": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail018.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail018"
+   ]
+  ],
+  "ORG-bip_tail019": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail019.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail019"
+   ]
+  ],
+  "ORG-bip_tail020": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail020.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail020"
+   ]
+  ],
+  "ORG-bip_tail021": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail021.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail021"
+   ]
+  ],
+  "ORG-bip_tail022": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail022.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail022"
+   ]
+  ],
+  "ORG-bip_tail023": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail023.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail023"
+   ]
+  ],
+  "ORG-bip_tail024": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail024.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail024"
+   ]
+  ],
+  "ORG-bip_tail025": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_tail025.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_tail025"
+   ]
+  ],
+  "bip_tail01-end-twist": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-bip_tail025"
+   ]
+  ],
+  "MCH-bip_tail01-end-twist.stretch": [
+   [
+    "MAINTAIN_VOLUME",
+    null,
+    null
+   ]
+  ],
+  "bip_tail01-start": [
+   [
+    "MAINTAIN_VOLUME",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail02.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail03.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail04.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail05.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail06.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail07.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail08.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail09.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail010.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail011.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail012.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail013.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail014.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail015.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail016.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail017.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail018.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail019.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail020.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail021.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail022.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail023.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail024.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ]
+  ],
+  "MCH-bip_tail025.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_tail01-end-twist.stretch"
+   ],
+   [
+    "SPLINE_IK",
+    "qhala_rig:bip_tail01:spline",
+    null
+   ]
+  ],
+  "MCH-bip_tail01-start.psocket": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-start"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_tail01-start"
+   ]
+  ],
+  "MCH-bip_tail01-start01.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-start01"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start01"
+   ]
+  ],
+  "MCH-bip_tail01-start02.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-start02"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start02"
+   ]
+  ],
+  "MCH-bip_tail01-start03.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-start03"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start03"
+   ]
+  ],
+  "MCH-bip_tail01-start04.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-start04"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-start04"
+   ]
+  ],
+  "MCH-bip_tail01-end.psocket": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-end"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_tail01-end"
+   ]
+  ],
+  "MCH-bip_tail01-end01.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-end01"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-end01"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-end"
+   ]
+  ],
+  "MCH-bip_tail01-end02.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-end02"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-end02"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-end"
+   ]
+  ],
+  "MCH-bip_tail01-end03.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-end03"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-end03"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-end"
+   ]
+  ],
+  "MCH-bip_tail01-end04.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_tail01-end04"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-end04"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_tail01-end"
+   ]
+  ],
+  "hip_adj_l": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "DEF-bip_hip_l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "DEF-bip_hip_l"
+   ]
+  ],
+  "hip_adj_r": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "DEF-bip_hip_r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "DEF-bip_hip_r"
+   ]
+  ],
+  "ORG-anus": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "anus"
+   ]
+  ],
+  "anus.shapekey.pull": [
+   [
+    "LIMIT_LOCATION",
+    null,
+    null
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ],
+   [
+    "LIMIT_SCALE",
+    null,
+    null
+   ]
+  ],
+  "anus.shapekey.open": [
+   [
+    "LIMIT_SCALE",
+    null,
+    null
+   ],
+   [
+    "LIMIT_LOCATION",
+    null,
+    null
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_hip_parent_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-bip_foot_fk_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_hip_parent_l"
+   ]
+  ],
+  "MCH-bip_hip_ik_swing_l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "MCH-bip_hip_ik_target_l"
+   ]
+  ],
+  "MCH-bip_knee_ik_l": [
+   [
+    "IK",
+    "qhala_rig",
+    "MCH-bip_hip_ik_target_l"
+   ],
+   [
+    "IK",
+    "qhala_rig",
+    "MCH-bip_hip_ik_target_l"
+   ]
+  ],
+  "MCH-bip_hip_tweak_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_hip_parent_l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-bip_hip_l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "ORG-bip_hip_l"
+   ]
+  ],
+  "DEF-bip_hip_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_tweak_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_hip_tweak_l.001"
+   ]
+  ],
+  "DEF-bip_hip_l.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_tweak_l.001"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_knee_tweak_l"
+   ]
+  ],
+  "DEF-bip_knee_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_tweak_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_knee_tweak_l.001"
+   ]
+  ],
+  "DEF-bip_knee_l.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_tweak_l.001"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_foot_tweak_l"
+   ]
+  ],
+  "DEF-bip_foot_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_foot_tweak_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "ORG-bip_toe_l"
+   ]
+  ],
+  "DEF-bip_toe_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_toe_l"
+   ]
+  ],
+  "MCH-bip_hip_parent_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-bip_foot_fk_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_hip_parent_r"
+   ]
+  ],
+  "MCH-bip_hip_ik_swing_r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "MCH-bip_hip_ik_target_r"
+   ]
+  ],
+  "MCH-bip_knee_ik_r": [
+   [
+    "IK",
+    "qhala_rig",
+    "MCH-bip_hip_ik_target_r"
+   ],
+   [
+    "IK",
+    "qhala_rig",
+    "MCH-bip_hip_ik_target_r"
+   ]
+  ],
+  "MCH-bip_hip_tweak_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_hip_parent_r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-bip_hip_r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "ORG-bip_hip_r"
+   ]
+  ],
+  "DEF-bip_hip_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_tweak_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_hip_tweak_r.001"
+   ]
+  ],
+  "DEF-bip_hip_r.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hip_tweak_r.001"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_knee_tweak_r"
+   ]
+  ],
+  "DEF-bip_knee_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_tweak_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_knee_tweak_r.001"
+   ]
+  ],
+  "DEF-bip_knee_r.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_knee_tweak_r.001"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_foot_tweak_r"
+   ]
+  ],
+  "DEF-bip_foot_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_foot_tweak_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "ORG-bip_toe_r"
+   ]
+  ],
+  "DEF-bip_toe_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_toe_r"
+   ]
+  ],
+  "MCH-bip_spine_1": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "chest"
+   ]
+  ],
+  "MCH-pivot": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_spine_0_fk"
+   ]
+  ],
+  "MCH-bip_spine_2": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "chest"
+   ]
+  ],
+  "ORG-bip_spine_3": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_spine_3"
+   ]
+  ],
+  "ORG-bip_neck": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bip_neck"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bip_neck_2"
+   ]
+  ],
+  "ORG-bip_neck_2": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bip_neck_2"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "tweak_bip_neck_3"
+   ]
+  ],
+  "ORG-bip_neck_3": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tweak_bip_neck_3"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "head"
+   ]
+  ],
+  "ORG-bip_head": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "head"
+   ]
+  ],
+  "ORG-tongue.base": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue.base"
+   ]
+  ],
+  "DEF-tongue00": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue00"
+   ]
+  ],
+  "DEF-tongue01": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue01"
+   ]
+  ],
+  "DEF-tongue02": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue02"
+   ]
+  ],
+  "DEF-tongue03": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue03"
+   ]
+  ],
+  "DEF-tongue04": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue04"
+   ]
+  ],
+  "DEF-tongue05": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue05"
+   ]
+  ],
+  "DEF-tongue06": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue06"
+   ]
+  ],
+  "DEF-tongue07": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue07"
+   ]
+  ],
+  "DEF-tongue08": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue08"
+   ]
+  ],
+  "DEF-tongue09": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue09"
+   ]
+  ],
+  "DEF-tongue10": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue10"
+   ]
+  ],
+  "DEF-tongue11": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue11"
+   ]
+  ],
+  "DEF-tongue12": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue12"
+   ]
+  ],
+  "DEF-tongue13": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue13"
+   ]
+  ],
+  "DEF-tongue14": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-tongue14"
+   ]
+  ],
+  "ORG-tongue00": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue00.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue00"
+   ]
+  ],
+  "ORG-tongue01": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue01.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue01"
+   ]
+  ],
+  "ORG-tongue02": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue02.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue02"
+   ]
+  ],
+  "ORG-tongue03": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue03.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue03"
+   ]
+  ],
+  "ORG-tongue04": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue04.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue04"
+   ]
+  ],
+  "ORG-tongue05": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue05.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue05"
+   ]
+  ],
+  "ORG-tongue06": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue06.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue06"
+   ]
+  ],
+  "ORG-tongue07": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue07.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue07"
+   ]
+  ],
+  "ORG-tongue08": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue08.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue08"
+   ]
+  ],
+  "ORG-tongue09": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue09.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue09"
+   ]
+  ],
+  "ORG-tongue10": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue10.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue10"
+   ]
+  ],
+  "ORG-tongue11": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue11.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue11"
+   ]
+  ],
+  "ORG-tongue12": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue12.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue12"
+   ]
+  ],
+  "ORG-tongue13": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue13.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue13"
+   ]
+  ],
+  "ORG-tongue14": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-tongue14.ik"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "tongue14"
+   ]
+  ],
+  "tongue00-end-twist": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-tongue14"
+   ]
+  ],
+  "MCH-tongue00-end-twist.stretch": [
+   [
+    "MAINTAIN_VOLUME",
+    null,
+    null
+   ]
+  ],
+  "tongue00-start": [
+   [
+    "MAINTAIN_VOLUME",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue01.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue02.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue03.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue04.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue05.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue06.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue07.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue08.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue09.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue10.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue11.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue12.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue13.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ]
+  ],
+  "MCH-tongue14.ik": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-tongue00-end-twist.stretch"
+   ],
+   [
+    "SPLINE_IK",
+    "qhala_rig:tongue00:spline",
+    null
+   ]
+  ],
+  "MCH-tongue00-start.psocket": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "tongue00-start"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "tongue00-start"
+   ]
+  ],
+  "MCH-tongue00-start01.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "tongue00-start01"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start01"
+   ]
+  ],
+  "MCH-tongue00-start02.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "tongue00-start02"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start02"
+   ]
+  ],
+  "MCH-tongue00-start03.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "tongue00-start03"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-start03"
+   ]
+  ],
+  "MCH-tongue00-end.psocket": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "tongue00-end"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "tongue00-end"
+   ]
+  ],
+  "MCH-tongue00-end01.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "tongue00-end01"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-end01"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-end"
+   ]
+  ],
+  "MCH-tongue00-end02.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "tongue00-end02"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-end02"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-end"
+   ]
+  ],
+  "MCH-tongue00-end03.hook": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "tongue00-end03"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-end03"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "tongue00-end"
+   ]
+  ],
+  "ORG-lip_corner.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_corner.l"
+   ]
+  ],
+  "ORG-lip_corner.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_corner.r"
+   ]
+  ],
+  "MCH-lip_lower": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_master"
+   ]
+  ],
+  "MCH-lip_lower_bendy_in.l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_lower_midhandle_out.l"
+   ]
+  ],
+  "MCH-lip_lower_bendy_in.r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_lower_midhandle_out.r"
+   ]
+  ],
+  "MCH-ref_lip_lower_01.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_01.l"
+   ]
+  ],
+  "MCH-ref_lip_lower_02.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_02.l"
+   ]
+  ],
+  "MCH-ref_lip_lower_03.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_03.l"
+   ]
+  ],
+  "MCH-ref_lip_lower_04.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_04.l"
+   ]
+  ],
+  "MCH-ref_lip_lower_05.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_05.l"
+   ]
+  ],
+  "MCH-ref_lip_lower_01.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_01.r"
+   ]
+  ],
+  "MCH-ref_lip_lower_02.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_02.r"
+   ]
+  ],
+  "MCH-ref_lip_lower_03.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_03.r"
+   ]
+  ],
+  "MCH-ref_lip_lower_04.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_04.r"
+   ]
+  ],
+  "MCH-ref_lip_lower_05.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_lower_05.r"
+   ]
+  ],
+  "MCH-ref_lip_lower": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower"
+   ]
+  ],
+  "MCH-ref_lip_corner.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_corner.l"
+   ]
+  ],
+  "MCH-ref_lip_corner.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_corner.r"
+   ]
+  ],
+  "MCH-lip_lower_out": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower"
+   ]
+  ],
+  "MCH-lip_lower_out_01.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_01.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_02.l"
+   ]
+  ],
+  "MCH-lip_lower_out_02.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_03.l"
+   ]
+  ],
+  "MCH-lip_lower_out_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_lip_lower_out_03.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_04.l"
+   ]
+  ],
+  "MCH-lip_lower_out_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_lip_lower_out_04.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_05.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_corner.l"
+   ]
+  ],
+  "MCH-lip_lower_out_01.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_01.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_02.r"
+   ]
+  ],
+  "MCH-lip_lower_out_02.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_03.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_02.r"
+   ]
+  ],
+  "MCH-lip_lower_out_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_lip_lower_out_03.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_04.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_05.r"
+   ]
+  ],
+  "MCH-lip_lower_out_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_lip_lower_out_04.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_lower_05.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_corner.r"
+   ]
+  ],
+  "DEF-lip_upper": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper"
+   ]
+  ],
+  "DEF-lip_upper_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_01.l"
+   ]
+  ],
+  "DEF-lip_upper_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_02.l"
+   ]
+  ],
+  "DEF-lip_upper_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_03.l"
+   ]
+  ],
+  "DEF-lip_upper_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_04.l"
+   ]
+  ],
+  "DEF-lip_upper_05.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_05.l"
+   ]
+  ],
+  "DEF-lip_upper_out": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out"
+   ]
+  ],
+  "DEF-lip_upper_out_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_01.l"
+   ]
+  ],
+  "DEF-nose_base": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_base"
+   ]
+  ],
+  "DEF-nose_tip": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_tip"
+   ]
+  ],
+  "DEF-nose_tip.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_tip.l"
+   ]
+  ],
+  "DEF-nose_side.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_side.l"
+   ]
+  ],
+  "DEF-lip_upper_out_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_02.l"
+   ]
+  ],
+  "DEF-lip_upper_out_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_04.l"
+   ]
+  ],
+  "DEF-lip_upper_out_05.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_05.l"
+   ]
+  ],
+  "DEF-cheek_forward_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_forward_01.l"
+   ]
+  ],
+  "DEF-cheek_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_01.l"
+   ]
+  ],
+  "DEF-nose_bone": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_bone"
+   ]
+  ],
+  "DEF-eyebrow_lower": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_lower"
+   ]
+  ],
+  "DEF-eyebrow_upper": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_upper"
+   ]
+  ],
+  "DEF-jaw": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "jaw"
+   ]
+  ],
+  "DEF-lip_lower": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower"
+   ]
+  ],
+  "DEF-lip_lower_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_01.l"
+   ]
+  ],
+  "DEF-lip_lower_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_02.l"
+   ]
+  ],
+  "DEF-lip_lower_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_03.l"
+   ]
+  ],
+  "DEF-lip_lower_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_04.l"
+   ]
+  ],
+  "DEF-lip_lower_05.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_05.l"
+   ]
+  ],
+  "DEF-lip_corner.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-lip_corner.l"
+   ]
+  ],
+  "DEF-lip_corner_out.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_corner_out.l"
+   ]
+  ],
+  "DEF-lip_lower_out": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_out"
+   ]
+  ],
+  "DEF-lip_lower_out_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_out_01.l"
+   ]
+  ],
+  "DEF-lip_lower_out_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_out_02.l"
+   ]
+  ],
+  "DEF-lip_lower_out_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_out_03.l"
+   ]
+  ],
+  "DEF-lip_lower_out_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_out_04.l"
+   ]
+  ],
+  "DEF-lip_lower_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_01.r"
+   ]
+  ],
+  "DEF-lip_lower_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_02.r"
+   ]
+  ],
+  "DEF-lip_lower_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_03.r"
+   ]
+  ],
+  "DEF-lip_lower_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_04.r"
+   ]
+  ],
+  "DEF-lip_lower_05.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_05.r"
+   ]
+  ],
+  "DEF-lip_corner.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-lip_corner.r"
+   ]
+  ],
+  "DEF-lip_corner_out.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_corner_out.r"
+   ]
+  ],
+  "DEF-lip_lower_out_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_out_01.r"
+   ]
+  ],
+  "DEF-lip_lower_out_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_out_02.r"
+   ]
+  ],
+  "DEF-lip_lower_out_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_out_03.r"
+   ]
+  ],
+  "DEF-lip_lower_out_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_out_04.r"
+   ]
+  ],
+  "MCH-cheek_05.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_05.l"
+   ]
+  ],
+  "MCH-cheek_05.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_05.r"
+   ]
+  ],
+  "DEF-cheek_05.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_05.l"
+   ]
+  ],
+  "DEF-eyebrow_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_01.l"
+   ]
+  ],
+  "DEF-eyebrow_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_02.l"
+   ]
+  ],
+  "DEF-eyebrow_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_03.l"
+   ]
+  ],
+  "DEF-eyebrow_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_04.l"
+   ]
+  ],
+  "DEF-cheek_bone_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_bone_01.l"
+   ]
+  ],
+  "DEF-cheek_bone_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_bone_02.l"
+   ]
+  ],
+  "DEF-cheek_bone_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-cheek_bone_03.l"
+   ]
+  ],
+  "DEF-nose_side_upper.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_side_upper.l"
+   ]
+  ],
+  "DEF-eyelid_corner_in.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_corner_in.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_lower_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_lower_01.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_upper_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_upper_01.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_lower_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_lower_02.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_upper_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_upper_02.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_upper_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyelid_upper_03.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_lower_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyelid_lower_03.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_upper_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_upper_04.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_lower_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_lower_04.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_upper_05.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_upper_05.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_lower_05.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_lower_05.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyelid_corner_out.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyelid_corner_tweak.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eyebrow_outer.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_outer.l"
+   ]
+  ],
+  "DEF-cheek_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_02.l"
+   ]
+  ],
+  "DEF-cheek_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_03.l"
+   ]
+  ],
+  "DEF-lip_upper_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_01.r"
+   ]
+  ],
+  "DEF-lip_upper_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_02.r"
+   ]
+  ],
+  "DEF-lip_upper_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_03.r"
+   ]
+  ],
+  "DEF-lip_upper_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_04.r"
+   ]
+  ],
+  "DEF-lip_upper_05.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_05.r"
+   ]
+  ],
+  "DEF-lip_upper_out_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_01.r"
+   ]
+  ],
+  "DEF-nose_tip.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_tip.r"
+   ]
+  ],
+  "DEF-nose_side.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_side.r"
+   ]
+  ],
+  "DEF-lip_upper_out_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_02.r"
+   ]
+  ],
+  "DEF-lip_upper_out_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_04.r"
+   ]
+  ],
+  "DEF-lip_upper_out_05.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_05.r"
+   ]
+  ],
+  "DEF-cheek_forward_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_forward_01.r"
+   ]
+  ],
+  "DEF-cheek_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_01.r"
+   ]
+  ],
+  "DEF-eyebrow_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_01.r"
+   ]
+  ],
+  "DEF-eyebrow_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_02.r"
+   ]
+  ],
+  "DEF-eyebrow_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_03.r"
+   ]
+  ],
+  "DEF-eyebrow_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_04.r"
+   ]
+  ],
+  "DEF-cheek_bone_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_bone_01.r"
+   ]
+  ],
+  "DEF-cheek_bone_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_bone_02.r"
+   ]
+  ],
+  "DEF-cheek_bone_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-cheek_bone_03.r"
+   ]
+  ],
+  "DEF-nose_side_upper.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_side_upper.r"
+   ]
+  ],
+  "DEF-eyelid_corner_in.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_corner_in.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_lower_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_lower_01.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_upper_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_upper_01.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_lower_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_lower_02.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_upper_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_upper_02.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_upper_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyelid_upper_03.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_lower_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyelid_lower_03.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_upper_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_upper_04.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_lower_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_lower_04.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_upper_05.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_upper_05.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_lower_05.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-eyelid_lower_05.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyelid_corner_out.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyelid_corner_tweak.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-eyebrow_outer.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_outer.r"
+   ]
+  ],
+  "DEF-cheek_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_02.r"
+   ]
+  ],
+  "DEF-cheek_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_03.r"
+   ]
+  ],
+  "DEF-eyebag_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_01.l"
+   ]
+  ],
+  "DEF-eyebag_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_02.l"
+   ]
+  ],
+  "DEF-eyebag_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_03.l"
+   ]
+  ],
+  "DEF-eyebag_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_04.l"
+   ]
+  ],
+  "DEF-eyebag_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_01.r"
+   ]
+  ],
+  "DEF-eyebag_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_02.r"
+   ]
+  ],
+  "DEF-eyebag_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_03.r"
+   ]
+  ],
+  "DEF-eyebag_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_04.r"
+   ]
+  ],
+  "DEF-eyebag_05.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_05.l"
+   ]
+  ],
+  "DEF-eyebag_05.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebag_05.r"
+   ]
+  ],
+  "MCH-jaw_mid": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "jaw"
+   ]
+  ],
+  "MCH-lip_corner.l": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-mouth_ref_lip_corner.l"
+   ]
+  ],
+  "MCH-lip_lower_bendy_end.l": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_bend_end.l"
+   ]
+  ],
+  "ORG-MCH-lip_lower_bendy_sub_end.l": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_lower_midpoint_02.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_lower_midpoint_02.l"
+   ]
+  ],
+  "MCH-lip_upper_bendy_end.l": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_bend_end.l"
+   ]
+  ],
+  "MCH-lip_upper_bendy_sub_end.l": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.l"
+   ]
+  ],
+  "lip_lower_bend_end.l": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ]
+  ],
+  "lip_upper_bend_end.l": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ]
+  ],
+  "MCH-lip_corner.r": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-mouth_ref_lip_corner.r"
+   ]
+  ],
+  "MCH-lip_lower_bendy_end.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_lower_bend_end.r"
+   ]
+  ],
+  "ORG-MCH-lip_lower_bendy_sub_end.r": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_lower_midpoint_02.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_lower_midpoint_02.r"
+   ]
+  ],
+  "MCH-lip_upper_bendy_end.r": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_bend_end.r"
+   ]
+  ],
+  "MCH-lip_upper_bendy_sub_end.r": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "lip_upper_midpoint_02.r"
+   ]
+  ],
+  "lip_lower_bend_end.r": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ]
+  ],
+  "lip_upper_bend_end.r": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "MCH-jaw_low"
+   ]
+  ],
+  "MCH-jaw_low": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "jaw"
+   ]
+  ],
+  "MCH-lip_lower_master": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-mouth_ref_lip_lower_master"
+   ]
+  ],
+  "MCH-lip_lower_bendy.l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_lower_bendy_end.l"
+   ]
+  ],
+  "MCH-lip_lower_bendy.r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_lower_bendy_end.r"
+   ]
+  ],
+  "DEF-eye.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "DEF-eye.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eye.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eyetarget.l"
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "MCH-eyelid_upper_02.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_upper_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_in.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_upper_02.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "MCH_COR_TGT-eyelid_upper_02.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_upper_04.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_upper_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_upper_04.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "MCH_COR_TGT-eyelid_upper_04.l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_upper_01.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_upper_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_in.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_upper_01.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_upper_05.l": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_upper_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_upper_05.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_lower_01.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_lower_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_in.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_lower_01.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_lower_02.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_lower_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_in.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_lower_02.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_lower_04.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_lower_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_lower_04.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_lower_05.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.l"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_lower_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_lower_05.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_corner_in.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_corner_in.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_upper_03.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "eyelid_upper_03.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_lower_03.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "eyelid_lower_03.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyelid_corner_out.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.l"
+   ]
+  ],
+  "ORG-eyelid_corner_out.l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-ref_eye.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-int_eye.l"
+   ]
+  ],
+  "MCH-ref_location_eye.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eye.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eye.l"
+   ]
+  ],
+  "MCH-eyelid_upper_02.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_upper_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_in.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_upper_02.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "MCH_COR_TGT-eyelid_upper_02.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_upper_04.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_upper_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_upper_04.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "MCH_COR_TGT-eyelid_upper_04.r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_upper_01.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_upper_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_in.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_upper_01.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_upper_05.r": [
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_upper_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_upper_05.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_lower_01.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_lower_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_in.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_lower_01.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_lower_02.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_lower_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_in.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_lower_02.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_lower_04.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_lower_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_lower_04.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_lower_05.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.r"
+   ],
+   [
+    "TRANSFORM",
+    "qhala_rig",
+    "eyelid_lower_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_lower_05.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eye.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eyetarget.r"
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "MCH-ref_eye.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-int_eye.r"
+   ]
+  ],
+  "MCH-ref_location_eye.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eye.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eye.r"
+   ]
+  ],
+  "MCH-eyelid_corner_in.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_corner_in.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_upper_03.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "eyelid_upper_03.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_lower_03.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "eyelid_lower_03.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "MCH-eyelid_corner_out.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_location_eye.r"
+   ]
+  ],
+  "ORG-eyelid_corner_out.r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "eye.r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.r"
+   ]
+  ],
+  "DEF-cheek_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_04.l"
+   ]
+  ],
+  "DEF-cheek_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_04.r"
+   ]
+  ],
+  "DEF-eyebrow_upper.L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_upper.L"
+   ]
+  ],
+  "DEF-eyebrow_upper.R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_upper.R"
+   ]
+  ],
+  "DEF-eyebrow_lower.L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_lower.L"
+   ]
+  ],
+  "DEF-eyebrow_lower.R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "eyebrow_lower.R"
+   ]
+  ],
+  "DEF-nose_bone.L": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_bone.L"
+   ]
+  ],
+  "DEF-nose_bone.R": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_bone.R"
+   ]
+  ],
+  "DEF-lip_upper_out_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_03.l"
+   ]
+  ],
+  "DEF-lip_upper_out_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_out_03.r"
+   ]
+  ],
+  "DEF-cheek_05.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "cheek_05.r"
+   ]
+  ],
+  "MCH-eyebrow_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebrow_01.l"
+   ]
+  ],
+  "MCH-eyebrow_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebrow_04.l"
+   ]
+  ],
+  "MCH-eyebrow_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebrow_01.r"
+   ]
+  ],
+  "MCH-eyebrow_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebrow_04.r"
+   ]
+  ],
+  "MCH-eyebag_master.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_master.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.l"
+   ]
+  ],
+  "MCH-eyebag_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebag_01.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_01.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_upper_01.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_corner_in.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyebag_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebag_02.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_01.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_upper_02.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_upper_01.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyebag_03.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_02.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_upper_02.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_upper_03.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyebag_04.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebag_04.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_03.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_upper_04.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_upper_03.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-eyebag_05.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebag_05.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_04.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_corner_out.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_upper_05.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-reparent_eyebag_04.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_05.l"
+   ]
+  ],
+  "MCH-eyebag_master.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_master.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_master.r"
+   ]
+  ],
+  "MCH-eyebag_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebag_02.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_01.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_02.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_01.r"
+   ]
+  ],
+  "MCH-eyebag_03.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_02.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_02.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_03.r"
+   ]
+  ],
+  "MCH-eyebag_04.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebag_04.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_03.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_04.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_03.r"
+   ]
+  ],
+  "MCH-eyebag_05.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_eyebag_05.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyebrow_04.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_05.r"
+   ]
+  ],
+  "MCH-reparent_eyebag_04.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_05.r"
+   ]
+  ],
+  "MCH-cheek_bone_master.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.l"
+   ]
+  ],
+  "MCH-cheek_bone_01.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_bone_01.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_lower_03.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_lower_02.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-cheek_bone_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_bone_02.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_corner_out.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_lower_05.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_lower_04.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-cheek_bone_03.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_bone_03.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_corner_out.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-nose_side_upper.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_nose_side_upper.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_eyelid_lower_01.l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "eye.l"
+   ]
+  ],
+  "MCH-cheek_bone_master.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_master.r"
+   ]
+  ],
+  "MCH-cheek_bone_01.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_bone_01.r"
+   ]
+  ],
+  "MCH-cheek_bone_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_bone_02.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_05.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_04.r"
+   ]
+  ],
+  "MCH-cheek_bone_03.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_bone_03.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.r"
+   ]
+  ],
+  "MCH-nose_side_upper.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_nose_side_upper.r"
+   ]
+  ],
+  "MCH-lip_upper": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper_master"
+   ]
+  ],
+  "MCH-reparent_lip_upper_out": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_nose_base"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_01.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_01.r"
+   ]
+  ],
+  "MCH-lip_upper_bendy_in.l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_upper_mid_handle_out.l"
+   ]
+  ],
+  "MCH-lip_upper_bendy_in.r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_upper_mid_handle_out.r"
+   ]
+  ],
+  "MCH-lip_upper_out": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_lip_upper_out"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_nose_base"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_01.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_01.r"
+   ]
+  ],
+  "MCH-ref_nose_base": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "nose_base"
+   ]
+  ],
+  "MCH-ref_lip_upper_01.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_01.l"
+   ]
+  ],
+  "MCH-ref_lip_upper_02.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_02.l"
+   ]
+  ],
+  "MCH-ref_lip_upper_03.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_03.l"
+   ]
+  ],
+  "MCH-ref_lip_upper_04.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_04.l"
+   ]
+  ],
+  "MCH-ref_lip_upper_05.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_05.l"
+   ]
+  ],
+  "MCH-ref_lip_upper_01.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_01.r"
+   ]
+  ],
+  "MCH-ref_lip_upper_02.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_02.r"
+   ]
+  ],
+  "MCH-ref_lip_upper_03.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_03.r"
+   ]
+  ],
+  "MCH-ref_lip_upper_04.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_04.r"
+   ]
+  ],
+  "MCH-ref_lip_upper_05.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "lip_upper_05.r"
+   ]
+  ],
+  "MCH-ref_lip_upper": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_upper"
+   ]
+  ],
+  "MCH-ref_lip_corner_out.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_corner_out.l"
+   ]
+  ],
+  "MCH-ref_lip_corner_out.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "lip_corner_out.r"
+   ]
+  ],
+  "MCH-lip_upper_out_01.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_02.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_01.l"
+   ]
+  ],
+  "MCH-lip_upper_out_02.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_03.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_02.l"
+   ]
+  ],
+  "MCH-lip_upper_out_04.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_corner.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_05.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_04.l"
+   ]
+  ],
+  "MCH-lip_upper_out_05.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_corner_out.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_corner.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_05.l"
+   ]
+  ],
+  "MCH-lip_upper_out_01.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_02.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_01.r"
+   ]
+  ],
+  "MCH-lip_upper_out_02.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_03.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_02.r"
+   ]
+  ],
+  "MCH-lip_upper_out_04.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_corner.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_05.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_04.r"
+   ]
+  ],
+  "MCH-lip_upper_out_05.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_corner_out.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_corner.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_05.r"
+   ]
+  ],
+  "MCH-lip_upper_out_03.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_04.l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_03.l"
+   ]
+  ],
+  "MCH-lip_upper_out_03.r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_04.r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-ref_lip_upper_03.r"
+   ]
+  ],
+  "MCH-cheek_forward_master.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "cheek_bone_master.l"
+   ]
+  ],
+  "MCH-nose_side.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_nose_side.l"
+   ]
+  ],
+  "MCH-cheek_forward_02.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_forward_02.l"
+   ]
+  ],
+  "MCH-nose_side.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_nose_side.r"
+   ]
+  ],
+  "MCH-cheek_forward_02.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-reparent_cheek_forward_02.r"
+   ]
+  ],
+  "MCH-jaw_lock": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "jaw"
+   ]
+  ],
+  "MCH-mouth_ref_lip_upper_master": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-mouth_lip_upper_master"
+   ]
+  ],
+  "MCH-mouth_ref_lip_corner.l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-mouth_lip_corner.l"
+   ]
+  ],
+  "MCH-mouth_ref_lip_corner.r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-mouth_lip_corner.r"
+   ]
+  ],
+  "MCH-mouth_ref_lip_lower_master": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-mouth_lip_lower_master"
+   ]
+  ],
+  "MCH-lip_upper_master": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-mouth_ref_lip_upper_master"
+   ]
+  ],
+  "MCH-lip_upper_bendy.l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_upper_bendy_end.l"
+   ]
+  ],
+  "MCH-lip_upper_bendy.r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "MCH-lip_upper_bendy_end.r"
+   ]
+  ],
+  "MCH-ref_eyelid_upper_02.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_02.l"
+   ]
+  ],
+  "MCH-ref_eyelid_upper_04.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_04.l"
+   ]
+  ],
+  "MCH-ref_eyelid_upper_01.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_01.l"
+   ]
+  ],
+  "MCH-ref_eyelid_upper_05.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_05.l"
+   ]
+  ],
+  "MCH-ref_eyelid_lower_01.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_01.l"
+   ]
+  ],
+  "MCH-ref_eyelid_lower_02.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_02.l"
+   ]
+  ],
+  "MCH-ref_eyelid_lower_04.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_04.l"
+   ]
+  ],
+  "MCH-ref_eyelid_lower_05.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_05.l"
+   ]
+  ],
+  "MCH-ref_eyelid_corner_in.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_in.l"
+   ]
+  ],
+  "MCH-ref_eyelid_upper_03.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_upper_03.l"
+   ]
+  ],
+  "MCH-ref_eyelid_lower_03.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_lower_03.l"
+   ]
+  ],
+  "MCH-ref_eyelid_corner_out.l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "eyelid_corner_out.l"
+   ]
+  ],
+  "ORG-hood_temple_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hood_temple_l"
+   ]
+  ],
+  "ORG-hood_temple_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hood_temple_r"
+   ]
+  ],
+  "DEF-fang_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "fang_l"
+   ]
+  ],
+  "DEF-fang_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "fang_r"
+   ]
+  ],
+  "ORG-hood01_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hood01_l"
+   ]
+  ],
+  "ORG-hood01_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hood01_r"
+   ]
+  ],
+  "ORG-hood02_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hood02_l"
+   ]
+  ],
+  "ORG-hood02_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hood02_r"
+   ]
+  ],
+  "ORG-bip_collar_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_collar_l"
+   ]
+  ],
+  "ORG-bip_UpperArm_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_fk_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_ik_l"
+   ]
+  ],
+  "ORG-bip_lowerArm_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_fk_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_lowerArm_ik_l"
+   ]
+  ],
+  "ORG-bip_hand_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hand_fk_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_UpperArm_ik_target_l"
+   ]
+  ],
+  "ORG-bip_thumb_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_thumb_0_l"
+   ]
+  ],
+  "ORG-bip_thumb_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_thumb_1_l"
+   ]
+  ],
+  "ORG-bip_thumb_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_thumb_2_l"
+   ]
+  ],
+  "DEF-bip_thumb_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_thumb_0_l"
+   ]
+  ],
+  "DEF-bip_thumb_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_thumb_1_l"
+   ]
+  ],
+  "DEF-bip_thumb_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_thumb_2_l"
+   ]
+  ],
+  "MCH-bip_thumb_0_drv_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_thumb_0_master_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_thumb_0_master_l"
+   ]
+  ],
+  "MCH-bip_thumb_2_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_thumb_0_l.001"
+   ]
+  ],
+  "MCH-bip_thumb_1_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_thumb_2_l"
+   ]
+  ],
+  "MCH-bip_thumb_0_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_thumb_0_l"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_thumb_0_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_thumb_1_l"
+   ]
+  ],
+  "MCH-bip_lowerArm_tweak_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_UpperArm_parent_l"
+   ]
+  ],
+  "MCH-bip_lowerArm_tweak_l.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_tweak_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hand_tweak_l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "bip_hand_tweak_l"
+   ]
+  ],
+  "MCH-bip_UpperArm_parent_widget_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-bip_UpperArm_tweak_l.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_tweak_l"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_tweak_l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "bip_lowerArm_tweak_l"
+   ]
+  ],
+  "ORG-hoodCollar_01_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hoodCollar_01_l"
+   ]
+  ],
+  "MCH-bip_UpperArm_parent_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-bip_hand_fk_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_UpperArm_parent_l"
+   ]
+  ],
+  "MCH-bip_UpperArm_ik_swing_l": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "MCH-bip_UpperArm_ik_target_l"
+   ]
+  ],
+  "MCH-bip_lowerArm_ik_l": [
+   [
+    "IK",
+    "qhala_rig",
+    "MCH-bip_UpperArm_ik_target_l"
+   ],
+   [
+    "IK",
+    "qhala_rig",
+    "MCH-bip_UpperArm_ik_target_l"
+   ]
+  ],
+  "MCH-bip_UpperArm_tweak_l": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_UpperArm_parent_l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-bip_UpperArm_l"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "ORG-bip_UpperArm_l"
+   ]
+  ],
+  "DEF-bip_UpperArm_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_tweak_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_UpperArm_tweak_l.001"
+   ]
+  ],
+  "DEF-bip_UpperArm_l.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_tweak_l.001"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_lowerArm_tweak_l"
+   ]
+  ],
+  "DEF-bip_lowerArm_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_tweak_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_lowerArm_tweak_l.001"
+   ]
+  ],
+  "DEF-bip_lowerArm_l.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_tweak_l.001"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_hand_tweak_l"
+   ]
+  ],
+  "DEF-bip_hand_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hand_tweak_l"
+   ]
+  ],
+  "MCH-carpal_1_fk_parent_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "carpal_1_l"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "DEF-bip_hand_l"
+   ]
+  ],
+  "ORG-bip_index_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_index_0_l"
+   ]
+  ],
+  "ORG-bip_index_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_index_1_l"
+   ]
+  ],
+  "ORG-bip_index_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_index_2_l"
+   ]
+  ],
+  "DEF-bip_index_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_index_0_l"
+   ]
+  ],
+  "DEF-bip_index_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_index_1_l"
+   ]
+  ],
+  "DEF-bip_index_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_index_2_l"
+   ]
+  ],
+  "MCH-bip_index_0_drv_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_index_0_master_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_index_0_master_l"
+   ]
+  ],
+  "MCH-bip_index_2_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_index_0_l.001"
+   ]
+  ],
+  "MCH-bip_index_1_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_index_2_l"
+   ]
+  ],
+  "MCH-bip_index_0_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_index_0_l"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_index_0_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_index_1_l"
+   ]
+  ],
+  "MCH-carpal_2_fk_parent_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "carpal_4_l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "carpal_1_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_1_l"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "DEF-bip_hand_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_4_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_1_l"
+   ]
+  ],
+  "ORG-bip_middle_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_middle_0_l"
+   ]
+  ],
+  "ORG-bip_middle_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_middle_1_l"
+   ]
+  ],
+  "ORG-bip_middle_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_middle_2_l"
+   ]
+  ],
+  "DEF-bip_middle_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_middle_0_l"
+   ]
+  ],
+  "DEF-bip_middle_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_middle_1_l"
+   ]
+  ],
+  "DEF-bip_middle_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_middle_2_l"
+   ]
+  ],
+  "MCH-bip_middle_0_drv_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_middle_0_master_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_middle_0_master_l"
+   ]
+  ],
+  "MCH-bip_middle_2_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_middle_0_l.001"
+   ]
+  ],
+  "MCH-bip_middle_1_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_middle_2_l"
+   ]
+  ],
+  "MCH-bip_middle_0_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_middle_0_l"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_middle_0_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_middle_1_l"
+   ]
+  ],
+  "MCH-carpal_3_fk_parent_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "carpal_4_l"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "carpal_1_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_1_l"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "DEF-bip_hand_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_4_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_1_l"
+   ]
+  ],
+  "ORG-bip_ring_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_ring_0_l"
+   ]
+  ],
+  "ORG-bip_ring_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_ring_1_l"
+   ]
+  ],
+  "ORG-bip_ring_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_ring_2_l"
+   ]
+  ],
+  "DEF-bip_ring_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_ring_0_l"
+   ]
+  ],
+  "DEF-bip_ring_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_ring_1_l"
+   ]
+  ],
+  "DEF-bip_ring_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_ring_2_l"
+   ]
+  ],
+  "MCH-bip_ring_0_drv_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_ring_0_master_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_ring_0_master_l"
+   ]
+  ],
+  "MCH-bip_ring_2_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_ring_0_l.001"
+   ]
+  ],
+  "MCH-bip_ring_1_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_ring_2_l"
+   ]
+  ],
+  "MCH-bip_ring_0_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_ring_0_l"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_ring_0_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_ring_1_l"
+   ]
+  ],
+  "MCH-carpal_4_fk_parent_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "carpal_4_l"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "DEF-bip_hand_l"
+   ]
+  ],
+  "ORG-bip_pinky_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_pinky_0_l"
+   ]
+  ],
+  "ORG-bip_pinky_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_pinky_1_l"
+   ]
+  ],
+  "ORG-bip_pinky_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_pinky_2_l"
+   ]
+  ],
+  "DEF-bip_pinky_0_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_pinky_0_l"
+   ]
+  ],
+  "DEF-bip_pinky_1_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_pinky_1_l"
+   ]
+  ],
+  "DEF-bip_pinky_2_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_pinky_2_l"
+   ]
+  ],
+  "MCH-bip_pinky_0_drv_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_pinky_0_master_l"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_pinky_0_master_l"
+   ]
+  ],
+  "MCH-bip_pinky_2_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_pinky_0_l.001"
+   ]
+  ],
+  "MCH-bip_pinky_1_l": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_pinky_2_l"
+   ]
+  ],
+  "MCH-bip_pinky_0_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_pinky_0_l"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_pinky_0_l"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_pinky_1_l"
+   ]
+  ],
+  "ORG-hoodCollar_00_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hoodCollar_00_l"
+   ]
+  ],
+  "ORG-bip_collar_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_collar_r"
+   ]
+  ],
+  "ORG-bip_UpperArm_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_fk_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_ik_r"
+   ]
+  ],
+  "ORG-bip_lowerArm_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_fk_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_lowerArm_ik_r"
+   ]
+  ],
+  "ORG-bip_hand_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hand_fk_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_UpperArm_ik_target_r"
+   ]
+  ],
+  "ORG-bip_thumb_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_thumb_0_r"
+   ]
+  ],
+  "ORG-bip_thumb_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_thumb_1_r"
+   ]
+  ],
+  "ORG-bip_thumb_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_thumb_2_r"
+   ]
+  ],
+  "DEF-bip_thumb_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_thumb_0_r"
+   ]
+  ],
+  "DEF-bip_thumb_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_thumb_1_r"
+   ]
+  ],
+  "DEF-bip_thumb_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_thumb_2_r"
+   ]
+  ],
+  "MCH-bip_thumb_0_drv_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_thumb_0_master_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_thumb_0_master_r"
+   ]
+  ],
+  "MCH-bip_thumb_2_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_thumb_0_r.001"
+   ]
+  ],
+  "MCH-bip_thumb_1_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_thumb_2_r"
+   ]
+  ],
+  "MCH-bip_thumb_0_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_thumb_0_r"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_thumb_0_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_thumb_1_r"
+   ]
+  ],
+  "MCH-bip_lowerArm_tweak_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_UpperArm_parent_r"
+   ]
+  ],
+  "MCH-bip_lowerArm_tweak_r.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_tweak_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hand_tweak_r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "bip_hand_tweak_r"
+   ]
+  ],
+  "MCH-bip_UpperArm_parent_widget_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-bip_UpperArm_tweak_r.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_tweak_r"
+   ],
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_tweak_r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "bip_lowerArm_tweak_r"
+   ]
+  ],
+  "ORG-hoodCollar_01_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hoodCollar_01_r"
+   ]
+  ],
+  "MCH-bip_UpperArm_parent_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-bip_hand_fk_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_UpperArm_parent_r"
+   ]
+  ],
+  "MCH-bip_UpperArm_ik_swing_r": [
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "MCH-bip_UpperArm_ik_target_r"
+   ]
+  ],
+  "MCH-bip_lowerArm_ik_r": [
+   [
+    "IK",
+    "qhala_rig",
+    "MCH-bip_UpperArm_ik_target_r"
+   ],
+   [
+    "IK",
+    "qhala_rig",
+    "MCH-bip_UpperArm_ik_target_r"
+   ]
+  ],
+  "MCH-bip_UpperArm_tweak_r": [
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "MCH-bip_UpperArm_parent_r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "ORG-bip_UpperArm_r"
+   ],
+   [
+    "DAMPED_TRACK",
+    "qhala_rig",
+    "ORG-bip_UpperArm_r"
+   ]
+  ],
+  "DEF-bip_UpperArm_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_tweak_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_UpperArm_tweak_r.001"
+   ]
+  ],
+  "DEF-bip_UpperArm_r.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_UpperArm_tweak_r.001"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_lowerArm_tweak_r"
+   ]
+  ],
+  "DEF-bip_lowerArm_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_tweak_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_lowerArm_tweak_r.001"
+   ]
+  ],
+  "DEF-bip_lowerArm_r.001": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_lowerArm_tweak_r.001"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_hand_tweak_r"
+   ]
+  ],
+  "DEF-bip_hand_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_hand_tweak_r"
+   ]
+  ],
+  "MCH-carpal_1_fk_parent_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "carpal_1_r"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "DEF-bip_hand_r"
+   ]
+  ],
+  "ORG-bip_index_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_index_0_r"
+   ]
+  ],
+  "ORG-bip_index_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_index_1_r"
+   ]
+  ],
+  "ORG-bip_index_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_index_2_r"
+   ]
+  ],
+  "DEF-bip_index_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_index_0_r"
+   ]
+  ],
+  "DEF-bip_index_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_index_1_r"
+   ]
+  ],
+  "DEF-bip_index_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_index_2_r"
+   ]
+  ],
+  "MCH-bip_index_0_drv_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_index_0_master_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_index_0_master_r"
+   ]
+  ],
+  "MCH-bip_index_2_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_index_0_r.001"
+   ]
+  ],
+  "MCH-bip_index_1_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_index_2_r"
+   ]
+  ],
+  "MCH-bip_index_0_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_index_0_r"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_index_0_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_index_1_r"
+   ]
+  ],
+  "MCH-carpal_2_fk_parent_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "carpal_4_r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "carpal_1_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_1_r"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "DEF-bip_hand_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_4_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_1_r"
+   ]
+  ],
+  "ORG-bip_middle_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_middle_0_r"
+   ]
+  ],
+  "ORG-bip_middle_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_middle_1_r"
+   ]
+  ],
+  "ORG-bip_middle_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_middle_2_r"
+   ]
+  ],
+  "DEF-bip_middle_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_middle_0_r"
+   ]
+  ],
+  "DEF-bip_middle_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_middle_1_r"
+   ]
+  ],
+  "DEF-bip_middle_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_middle_2_r"
+   ]
+  ],
+  "MCH-bip_middle_0_drv_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_middle_0_master_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_middle_0_master_r"
+   ]
+  ],
+  "MCH-bip_middle_2_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_middle_0_r.001"
+   ]
+  ],
+  "MCH-bip_middle_1_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_middle_2_r"
+   ]
+  ],
+  "MCH-bip_middle_0_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_middle_0_r"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_middle_0_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_middle_1_r"
+   ]
+  ],
+  "MCH-carpal_3_fk_parent_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "carpal_4_r"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "carpal_1_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_1_r"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "DEF-bip_hand_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_4_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "carpal_1_r"
+   ]
+  ],
+  "ORG-bip_ring_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_ring_0_r"
+   ]
+  ],
+  "ORG-bip_ring_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_ring_1_r"
+   ]
+  ],
+  "ORG-bip_ring_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_ring_2_r"
+   ]
+  ],
+  "DEF-bip_ring_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_ring_0_r"
+   ]
+  ],
+  "DEF-bip_ring_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_ring_1_r"
+   ]
+  ],
+  "DEF-bip_ring_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_ring_2_r"
+   ]
+  ],
+  "MCH-bip_ring_0_drv_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_ring_0_master_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_ring_0_master_r"
+   ]
+  ],
+  "MCH-bip_ring_2_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_ring_0_r.001"
+   ]
+  ],
+  "MCH-bip_ring_1_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_ring_2_r"
+   ]
+  ],
+  "MCH-bip_ring_0_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_ring_0_r"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_ring_0_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_ring_1_r"
+   ]
+  ],
+  "MCH-carpal_4_fk_parent_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "carpal_4_r"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "DEF-bip_hand_r"
+   ]
+  ],
+  "ORG-bip_pinky_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_pinky_0_r"
+   ]
+  ],
+  "ORG-bip_pinky_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_pinky_1_r"
+   ]
+  ],
+  "ORG-bip_pinky_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "MCH-bip_pinky_2_r"
+   ]
+  ],
+  "DEF-bip_pinky_0_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_pinky_0_r"
+   ]
+  ],
+  "DEF-bip_pinky_1_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_pinky_1_r"
+   ]
+  ],
+  "DEF-bip_pinky_2_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_pinky_2_r"
+   ]
+  ],
+  "MCH-bip_pinky_0_drv_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_pinky_0_master_r"
+   ],
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_pinky_0_master_r"
+   ]
+  ],
+  "MCH-bip_pinky_2_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_pinky_0_r.001"
+   ]
+  ],
+  "MCH-bip_pinky_1_r": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_pinky_2_r"
+   ]
+  ],
+  "MCH-bip_pinky_0_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_pinky_0_r"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "bip_pinky_0_r"
+   ],
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "bip_pinky_1_r"
+   ]
+  ],
+  "ORG-hoodCollar_00_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "hoodCollar_00_r"
+   ]
+  ],
+  "DEF-bip_neck": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_neck"
+   ]
+  ],
+  "DEF-bip_neck_2": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_neck_2"
+   ]
+  ],
+  "DEF-bip_neck_3": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_neck_3"
+   ]
+  ],
+  "DEF-bip_head": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "ORG-bip_head"
+   ]
+  ],
+  "MCH-ROT-neck": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "root"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-ROT-head": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "root"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "root"
+   ]
+  ],
+  "MCH-bip_neck_3_ik": [
+   [
+    "IK",
+    "qhala_rig",
+    "head"
+   ]
+  ],
+  "MCH-STR-neck": [
+   [
+    "STRETCH_TO",
+    "qhala_rig",
+    "head"
+   ]
+  ],
+  "MCH-bip_neck_2": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-bip_neck_2_ik"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "neck_bend"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "neck"
+   ]
+  ],
+  "MCH-bip_neck_3": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-bip_neck_3_ik"
+   ],
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "neck_bend"
+   ],
+   [
+    "COPY_SCALE",
+    "qhala_rig",
+    "neck"
+   ]
+  ],
+  "ORG-bip_breast_01_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_breast_01_l"
+   ]
+  ],
+  "ORG-bip_breast_02_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_breast_02_l"
+   ]
+  ],
+  "ORG-bip_breast_03_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_breast_03_l"
+   ]
+  ],
+  "ORG-bip_breast_04_l": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_breast_04_l"
+   ]
+  ],
+  "ORG-bip_breast_01_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_breast_01_r"
+   ]
+  ],
+  "ORG-bip_breast_02_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_breast_02_r"
+   ]
+  ],
+  "ORG-bip_breast_03_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_breast_03_r"
+   ]
+  ],
+  "ORG-bip_breast_04_r": [
+   [
+    "COPY_TRANSFORMS",
+    "qhala_rig",
+    "bip_breast_04_r"
+   ]
+  ],
+  "MCH-bip_foot_ik.parent_l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-heel_rock2.l": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_foot_heel_ik_l"
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "MCH-heel_rock1.l": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_foot_heel_ik_l"
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "MCH-heel_roll2.l": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_foot_heel_ik_l"
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "MCH-heel_roll1.l": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_foot_heel_ik_l"
+   ]
+  ],
+  "MCH-bip_hip_ik_target_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-bip_foot_roll_l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "MCH-bip_hip_parent_l"
+   ]
+  ],
+  "MCH-bip_hip_ik_target.parent_l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_foot_ik.parent_r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-heel_rock2.r": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_foot_heel_ik_r"
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "MCH-heel_rock1.r": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_foot_heel_ik_r"
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "MCH-heel_roll2.r": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_foot_heel_ik_r"
+   ],
+   [
+    "LIMIT_ROTATION",
+    null,
+    null
+   ]
+  ],
+  "MCH-heel_roll1.r": [
+   [
+    "COPY_ROTATION",
+    "qhala_rig",
+    "bip_foot_heel_ik_r"
+   ]
+  ],
+  "MCH-bip_hip_ik_target_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "MCH-bip_foot_roll_r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "MCH-bip_hip_parent_r"
+   ]
+  ],
+  "MCH-bip_hip_ik_target.parent_r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_hand_ik.parent_l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_UpperArm_ik_target_l": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_hand_ik_l"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "MCH-bip_UpperArm_parent_l"
+   ]
+  ],
+  "MCH-bip_UpperArm_ik_target.parent_l": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_hand_ik.parent_r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_UpperArm_ik_target_r": [
+   [
+    "COPY_LOCATION",
+    "qhala_rig",
+    "bip_hand_ik_r"
+   ],
+   [
+    "LIMIT_DISTANCE",
+    "qhala_rig",
+    "MCH-bip_UpperArm_parent_r"
+   ]
+  ],
+  "MCH-bip_UpperArm_ik_target.parent_r": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-start03.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-start02.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-start01.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-mid01.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-mid02.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-mid03.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-end01.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-end02.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-end03.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-tongue00-end.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-start04.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-start03.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-start02.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-start01.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-mid01.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-mid02.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-mid03.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-mid04.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-end01.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-end02.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-end03.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-end04.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ],
+  "MCH-bip_tail01-end.parent": [
+   [
+    "ARMATURE",
+    null,
+    null
+   ]
+  ]
+ },
+ "ik_constraint_targets": [
+  "qhala_rig",
+  "qhala_rig:bip_tail01:spline",
+  "qhala_rig:tongue00:spline"
+ ],
+ "face_targets_total": 108,
+ "face_targets_present": [
+  "cheek_01.l",
+  "cheek_01.r",
+  "cheek_02.l",
+  "cheek_02.r",
+  "cheek_03.l",
+  "cheek_03.r",
+  "cheek_04.l",
+  "cheek_04.r",
+  "cheek_05.l",
+  "cheek_05.r",
+  "cheek_bone_01.l",
+  "cheek_bone_01.r",
+  "cheek_bone_02.l",
+  "cheek_bone_02.r",
+  "cheek_bone_03.l",
+  "cheek_bone_03.r",
+  "cheek_bone_master.l",
+  "cheek_bone_master.r",
+  "cheek_forward_master.l",
+  "cheek_forward_master.r",
+  "cheek_master.l",
+  "cheek_master.r",
+  "eye.l",
+  "eye.r",
+  "eyebrow_01.l",
+  "eyebrow_01.r",
+  "eyebrow_04.l",
+  "eyebrow_04.r",
+  "eyebrow_lower.L",
+  "eyebrow_lower.R",
+  "eyebrow_outer.l",
+  "eyebrow_outer.r",
+  "eyelid_lower_01.l",
+  "eyelid_lower_01.r",
+  "eyelid_lower_02.l",
+  "eyelid_lower_02.r",
+  "eyelid_lower_03.l",
+  "eyelid_lower_03.r",
+  "eyelid_lower_04.l",
+  "eyelid_lower_04.r",
+  "eyelid_lower_05.l",
+  "eyelid_lower_05.r",
+  "eyelid_lower_master.l",
+  "eyelid_lower_master.r",
+  "eyelid_upper_01.l",
+  "eyelid_upper_01.r",
+  "eyelid_upper_02.l",
+  "eyelid_upper_02.r",
+  "eyelid_upper_03.l",
+  "eyelid_upper_03.r",
+  "eyelid_upper_04.l",
+  "eyelid_upper_04.r",
+  "eyelid_upper_05.l",
+  "eyelid_upper_05.r",
+  "eyelid_upper_master.l",
+  "eyelid_upper_master.r",
+  "jaw",
+  "lip_corner.l",
+  "lip_corner.r",
+  "lip_corner_out.l",
+  "lip_corner_out.r",
+  "lip_lower_01.l",
+  "lip_lower_01.r",
+  "lip_lower_02.l",
+  "lip_lower_02.r",
+  "lip_lower_03.l",
+  "lip_lower_03.r",
+  "lip_lower_04.l",
+  "lip_lower_04.r",
+  "lip_lower_05.l",
+  "lip_lower_05.r",
+  "lip_lower_master",
+  "lip_lower_out",
+  "lip_upper_01.l",
+  "lip_upper_01.r",
+  "lip_upper_02.l",
+  "lip_upper_02.r",
+  "lip_upper_03.l",
+  "lip_upper_03.r",
+  "lip_upper_04.l",
+  "lip_upper_04.r",
+  "lip_upper_05.l",
+  "lip_upper_05.r",
+  "lip_upper_master",
+  "lip_upper_out",
+  "nose_side.l",
+  "nose_side.r",
+  "nose_tip.l",
+  "nose_tip.r",
+  "tongue.base",
+  "tongue00",
+  "tongue00-end-twist",
+  "tongue00-master",
+  "tongue00-start",
+  "tongue01",
+  "tongue02",
+  "tongue03",
+  "tongue04",
+  "tongue05",
+  "tongue06",
+  "tongue07",
+  "tongue08",
+  "tongue09",
+  "tongue10",
+  "tongue11",
+  "tongue12",
+  "tongue13",
+  "tongue14"
+ ],
+ "face_targets_missing": [],
+ "shapekeys": {
+  "qhala_head": [
+   "base",
+   "eyebrow up",
+   "eyebrow down",
+   "eyebrow sad",
+   "eyebrow angry",
+   "upper surpirse",
+   "upper angry",
+   "blink",
+   "eyes open",
+   "upper lid down",
+   "upper lid up",
+   "lower lid down",
+   "lower lid up",
+   "lids sad",
+   "lids angry",
+   "smile",
+   "smile open",
+   "grin",
+   "pucker",
+   "pucker small",
+   "frown",
+   "mouth angry",
+   "mouth wavy",
+   "mouth raise",
+   "mouth narrow",
+   "mouth cat",
+   "lips part",
+   "suck",
+   "suck in",
+   "suck out",
+   "suck wide",
+   "cheeks puff",
+   "fangs large",
+   "nostril enlarge",
+   "boop",
+   "Fang L",
+   "Fang R"
+  ],
+  "qhala_body": [
+   "base",
+   "thicc",
+   "belly size",
+   "waist slim",
+   "abs",
+   "hips big",
+   "thighs big",
+   "arms big",
+   "butt big",
+   "legs big",
+   "tail thickness",
+   "boobs big1",
+   "boobs big2",
+   "boobs small",
+   "breasts together",
+   "breasts out",
+   "breasts pull",
+   "boobs shapeA",
+   "boobs shapeB",
+   "nipples flat",
+   "nipples big",
+   "areolae big",
+   "vag open",
+   "vag in",
+   "vag out",
+   "anus open",
+   "anus pull",
+   "butt spread",
+   "ab def1",
+   "ab def2",
+   "pregnant",
+   "CORR-KneeBend140-back-R",
+   "CORR-KneeBend140-back-L",
+   "CORR-KneeBend140-front-R",
+   "CORR-KneeBend140-front-L"
+  ],
+  "qhala_eyebrows": [
+   "Basis",
+   "eyebrow up",
+   "eyebrow down",
+   "eyebrow sad",
+   "eyebrow angry",
+   "upper surprise",
+   "eyes open"
+  ],
+  "qhala_eyelashes": [
+   "Basis",
+   "eyebrow down",
+   "eyebrow sad",
+   "eyebrow angry",
+   "upper surprise",
+   "upper angry",
+   "blink",
+   "eyes open",
+   "upper lid down",
+   "upper lid up",
+   "lower lid down",
+   "lower lid up",
+   "lids sad",
+   "lids angry",
+   "base",
+   "eyebrow up",
+   "upper surpirse",
+   "smile",
+   "smile open",
+   "grin",
+   "pucker",
+   "pucker small",
+   "frown",
+   "mouth angry",
+   "mouth wavy",
+   "mouth raise",
+   "mouth narrow",
+   "mouth cat",
+   "lips part",
+   "suck",
+   "suck in",
+   "suck out",
+   "suck wide",
+   "cheeks puff",
+   "fangs large",
+   "nostril enlarge",
+   "boop",
+   "Fang L",
+   "Fang R",
+   "Key 39"
+  ]
+ },
+ "rest_world": {
+  "hips": [
+   0.0,
+   -0.0085,
+   1.1631
+  ],
+  "torso": [
+   0.0,
+   0.004,
+   1.0177
+  ],
+  "chest": [
+   0.0,
+   -0.0085,
+   1.1631
+  ],
+  "head": [
+   0.0002,
+   0.0328,
+   1.6577
+  ],
+  "neck": [
+   0.0002,
+   0.0474,
+   1.526
+  ],
+  "bip_hand_ik_l": [
+   0.6444,
+   -0.0216,
+   1.4546
+  ],
+  "bip_hand_ik_r": [
+   -0.6444,
+   -0.0216,
+   1.4546
+  ],
+  "bip_foot_ik_l": [
+   0.1115,
+   0.0548,
+   0.0624
+  ],
+  "bip_foot_ik_r": [
+   -0.1115,
+   0.0548,
+   0.0624
+  ],
+  "bip_UpperArm_ik_target_l": [
+   0.46,
+   0.4733,
+   1.2044
+  ],
+  "bip_UpperArm_ik_target_r": [
+   -0.46,
+   0.4733,
+   1.2044
+  ],
+  "ORG-bip_UpperArm_l": [
+   0.1592,
+   0.05,
+   1.4754
+  ],
+  "ORG-bip_UpperArm_r": [
+   -0.1592,
+   0.05,
+   1.4754
+  ],
+  "bip_hip_ik_target_l": [
+   0.0735,
+   -0.8841,
+   0.4941
+  ],
+  "bip_hip_ik_target_r": [
+   -0.0735,
+   -0.8841,
+   0.4941
+  ]
+ },
+ "rest_measurements": {
+  "shoulder_width_m": 0.3184,
+  "hip_width_m": 0.147,
+  "head_height_m": 1.6577,
+  "pelvis_height_m": 1.1631
+ },
+ "cameras": [
+  "BareCam"
+ ],
+ "lights": [
+  [
+   "BareFill",
+   "POINT"
+  ],
+  [
+   "BareKey",
+   "POINT"
+  ],
+  [
+   "BareRim",
+   "POINT"
+  ]
+ ],
+ "world": "World",
+ "scene_camera": "BareCam",
+ "render_engine": "CYCLES",
+ "fps": 24,
+ "csv": {
+  "153": {
+   "pose": {
+    "exists": true,
+    "rows": 1917,
+    "detected": 1905,
+    "ncols": 143,
+    "has_tongue": false
+   },
+   "face_bs": {
+    "exists": true,
+    "rows": 1917,
+    "detected": 1324,
+    "ncols": 55,
+    "has_tongue": false
+   },
+   "face_mesh": {
+    "exists": true,
+    "rows": 1917,
+    "detected": 1324,
+    "ncols": 1437,
+    "has_tongue": false
+   },
+   "hands": {
+    "exists": true,
+    "rows": 1917,
+    "detected": 1284,
+    "ncols": 132,
+    "has_tongue": false
+   },
+   "body_params": {
+    "exists": true,
+    "rows": 1917,
+    "detected": 1905,
+    "ncols": 35,
+    "has_tongue": false
+   }
+  },
+  "052": {
+   "pose": {
+    "exists": true,
+    "rows": 2154,
+    "detected": 2047,
+    "ncols": 143,
+    "has_tongue": false
+   },
+   "face_bs": {
+    "exists": true,
+    "rows": 2154,
+    "detected": 1276,
+    "ncols": 55,
+    "has_tongue": false
+   },
+   "face_mesh": {
+    "exists": true,
+    "rows": 2154,
+    "detected": 1276,
+    "ncols": 1437,
+    "has_tongue": false
+   },
+   "hands": {
+    "exists": true,
+    "rows": 2154,
+    "detected": 1565,
+    "ncols": 132,
+    "has_tongue": false
+   },
+   "body_params": {
+    "exists": true,
+    "rows": 2154,
+    "detected": 2047,
+    "ncols": 35,
+    "has_tongue": false
+   }
+  },
+  "331": {
+   "pose": {
+    "exists": true,
+    "rows": 321,
+    "detected": 321,
+    "ncols": 143,
+    "has_tongue": false
+   },
+   "face_bs": {
+    "exists": true,
+    "rows": 321,
+    "detected": 300,
+    "ncols": 55,
+    "has_tongue": false
+   },
+   "face_mesh": {
+    "exists": true,
+    "rows": 321,
+    "detected": 300,
+    "ncols": 1437,
+    "has_tongue": false
+   },
+   "hands": {
+    "exists": true,
+    "rows": 321,
+    "detected": 281,
+    "ncols": 132,
+    "has_tongue": false
+   },
+   "body_params": {
+    "exists": true,
+    "rows": 321,
+    "detected": 321,
+    "ncols": 35,
+    "has_tongue": false
+   }
+  },
+  "160": {
+   "pose": {
+    "exists": true,
+    "rows": 254,
+    "detected": 254,
+    "ncols": 143,
+    "has_tongue": false
+   },
+   "face_bs": {
+    "exists": true,
+    "rows": 254,
+    "detected": 253,
+    "ncols": 55,
+    "has_tongue": false
+   },
+   "face_mesh": {
+    "exists": true,
+    "rows": 254,
+    "detected": 253,
+    "ncols": 1437,
+    "has_tongue": false
+   },
+   "hands": {
+    "exists": true,
+    "rows": 254,
+    "detected": 133,
+    "ncols": 132,
+    "has_tongue": false
+   },
+   "body_params": {
+    "exists": true,
+    "rows": 254,
+    "detected": 254,
+    "ncols": 35,
+    "has_tongue": false
+   }
+  },
+  "367": {
+   "pose": {
+    "exists": true,
+    "rows": 578,
+    "detected": 578,
+    "ncols": 143,
+    "has_tongue": false
+   },
+   "face_bs": {
+    "exists": true,
+    "rows": 578,
+    "detected": 576,
+    "ncols": 55,
+    "has_tongue": false
+   },
+   "face_mesh": {
+    "exists": true,
+    "rows": 578,
+    "detected": 576,
+    "ncols": 1437,
+    "has_tongue": false
+   },
+   "hands": {
+    "exists": true,
+    "rows": 578,
+    "detected": 578,
+    "ncols": 132,
+    "has_tongue": false
+   },
+   "body_params": {
+    "exists": true,
+    "rows": 578,
+    "detected": 578,
+    "ncols": 25,
+    "has_tongue": false
+   }
+  }
+ }
+}

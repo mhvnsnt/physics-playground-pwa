@@ -1,0 +1,48 @@
+=== finish run started 2026-11-05T00:42:22Z ===
+codec_name=vp9
+width=720
+height=1280
+r_frame_rate=30/1
+nb_frames=308
+codec_name=aac
+r_frame_rate=0/0
+nb_frames=224
+duration=10.288005
+size=5685639
+65490fe2c266bb13db9fc4140ba6eb912979dbf1eaf2bf111270ccefd054ae2c  video306/v306.mp4
+--- tracking 313 ---
+313 tracker exit: 0
+v313_hands.csv 385 rows
+v313_body_params.csv 385 rows
+{"frames": 385, "fps": 30.0, "pose_det": 385, "face_det": 14, "hand_frames": 20}
+v313_pose 386
+v313_face_mesh 386
+v313_face_blendshapes 386
+v313_eyes_lips 386
+v313_hands 386
+v313_body_params 386
+tile 133 video 314: FAILED
+=== finish run started 2026-11-05T00:54:34Z ===
+codec_name=vp9
+width=720
+height=1280
+r_frame_rate=30/1
+nb_frames=308
+codec_name=aac
+r_frame_rate=0/0
+nb_frames=224
+duration=10.288005
+size=5685639
+65490fe2c266bb13db9fc4140ba6eb912979dbf1eaf2bf111270ccefd054ae2c  video306/v306.mp4
+313 already tracked, skipping
+tile 133 video 314: FAILED (recorded in earlier run, not retried)
+tile 134 video 315: FAILED
+tile 135 video 316: downloaded, tracking...
+tile 135 video 316: {'tile': 135, 'reel': '1651222303384844', 'video': 316, 'status': 'downloaded-needs-track'}
+tile 136 video 317: FAILED
+tile 137 video 318: FAILED
+tile 138 video 319: FAILED
+tile 139 video 320: downloaded, tracking...
+tile 139 video 320: {'tile': 139, 'reel': '1473214901291983', 'video': 320, 'status': 'downloaded-needs-track'}
+downloads phase done
+=== finish downloads phase ended 2026-11-05T00:57:46Z ===

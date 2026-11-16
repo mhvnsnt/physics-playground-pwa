@@ -1,0 +1,56 @@
+# Vendored: NAVER Anny (slim source pull — native topology only)
+
+- **Upstream:** github.com/naver/anny
+- **Pinned commit:** `8f35dc2df1c4062fd2fae86734f9705de50c0c2b` (main, fetched 2026-11-08)
+- **Licence verdict (read from primary texts, 2026-11-08):**
+  - GitHub's API reports the repo licence as `NOASSERTION` ("Other"), which is why this pull waited for a text-level read. The texts are unambiguous:
+  - **Code: Apache-2.0.** Root `LICENSE` (vendored alongside) is the full Apache License 2.0 text headed "Anny, Copyright (C) 2025 NAVER Corporation".
+  - **Bundled MPFB2-derived data: CC0 1.0** — `src/anny/data/mpfb2/LICENSE.md` (vendored alongside) is the full CC0 text; the upstream README credits those "functional asset packs" (Mika Suominen) as CC0 1.0.
+  - **SOMA data: Apache-2.0** — upstream README: the `data/soma` topology is adapted from NVlabs/SOMA-X under Apache 2.0.
+  - **SMPL-X topology: NON-COMMERCIAL, external, EXCLUDED.** Upstream README: a "smplx" topology "can be downloaded for non-commercial use only" from a separate `noncommercial.zip` (download.europe.naverlabs.com) with its own LICENSE.txt/NOTICE.txt. Nothing of it is in the upstream git repo and nothing of it is vendored here. SMPL/SMPL-X are banned in this chain regardless (TOP-20 row 15).
+- **Files vendored byte-identical** (sha256): the Python package source under `src/anny/` (35 modules), plus root `LICENSE`, `README.md`, `pyproject.toml`, and the CC0 evidence file `src/anny/data/mpfb2/LICENSE.md`.
+  - `LICENSE` — 1d459b13c9650c763d6351ce21ad3b02433c80131195cf9d908de4fbc213cf27
+  - `README.md` — 3808201dd3df891ba7f008ed7bdc879ca722c1e0f7a7d3e73d2621236d6c9303
+  - `pyproject.toml` — 9b2ae10c4e7eec09c08009e53bcc849bd9a091c5dc9b1c2fc85b074e5f2ed693
+  - `src/anny/__init__.py` — 53bb45b948878314c25df0c5eaad695f655a42e6f388c0b3dbb1068d288ac068
+  - `src/anny/anny_inverter.py` — 5b437f94b89bf1be63f1e141ffe2e2ab08d46fde03da2e67eba21a0a812fb0eb
+  - `src/anny/anthropometry.py` — e529e0e9961444dd7b1a31569e3e70c0f2ded02b6a5423ef0641eb779456d3f3
+  - `src/anny/face_segmentation.py` — 73a1763f4a0c1cae726602c6f5da9baedd7c38dab484a2b235e2210e298ed9eb
+  - `src/anny/keypoints.py` — 532ec769aa7880abe76159984719ed718ddca5d31e78ebacb6dd6cee6d696135
+  - `src/anny/paths.py` — c5688b9f7fa4a228fac93d7169210f623c1cff2b562c66452c5959ad81586713
+  - `src/anny/shape_distribution.py` — 34631868c7f180085d9dfc00e74e559d8b894bea909647425662c305f11fab4e
+  - `src/anny/torch_compat.py` — e8dba40ecc4d12c9ad0807a688d72fa04cffbb2400558086017d23ef4c3fca73
+  - `src/anny/typing.py` — a60c91023ffb19844b8c7256a529d7450fcd0afa967907c0d0f6b8b3bf52bf45
+  - `src/anny/data/mpfb2/LICENSE.md` — f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c
+  - `src/anny/examples/benchmark.py` — 048d25e1c4f9239d251c9ed3e700923846d9eb26acd4884c6d7362065d6d8a37
+  - `src/anny/examples/interactive_demo.py` — 975df0984e622a85fb3c01d47539c7e16464aa632f3ef089fba2a8a67733a80b
+  - `src/anny/examples/mesh_to_params.py` — d64e175b11743ad90cb411eb9d84f9aa76a9051ca9298228d75d7aa572ebac6e
+  - `src/anny/examples/soma_comparison.py` — 7c5f49e0c620a87adf72cb854551afcd221cb7bac4b53598b43007e422801ead
+  - `src/anny/models/__init__.py` — 61cef7add3a55317d54dea94fb38626fe9957b1de3f0074ed83a0e56df914357
+  - `src/anny/models/facial_actions.py` — 3c623dc335adbe100b54f0e6a4f8c1336f40dc10a7739c40fc74dca26aa7b493
+  - `src/anny/models/full_model.py` — 862a436dd310a54018281513da5db57d98f16973d24d35d0d0e2f617110f7201
+  - `src/anny/models/legacy.py` — 6c5faced8377b97bb7957416582e6b6112f98b833daad46eee25f87264952303
+  - `src/anny/models/model_data.py` — c289a7ac35dcc2ad058014f9f266dd6aed9f02a219620570b276bd931cd767f0
+  - `src/anny/models/model_transforms.py` — b9216597b2ded0c5baf17630672e28cc28afc528d4cb7421b128cbc92c2df48a
+  - `src/anny/models/orientation_refinement.py` — 9aa27120598e25a32578a49fc35552addca66ef80443ad1daa59a3dd181d68a8
+  - `src/anny/models/phenotype.py` — c368f1a101cb05f4fb27616e55ddafaa523f6a0d5cbe066b316643adc1683f14
+  - `src/anny/models/retopology.py` — 3adf6711e6882d65c01b38765ba2e05124078f831628a7777585f68f921d463e
+  - `src/anny/models/rigged_model.py` — a4da3e3c1f6e7528ab1cef484200d913d90d7c2ab5655d2bcfd0b27636b4c70e
+  - `src/anny/models/soma.py` — 82c84e1ae55b13c7b16759f16df3cd9fa50a8c657fec1435a33d3d627058f195
+  - `src/anny/skinning/__init__.py` — 43b1594ee043fde29accc440f4bbc8d7b8431135698c118087bfb7218aeb251c
+  - `src/anny/skinning/skinning.py` — fffa0b78e18f061701b0dad0bbf89f86b04379b24afcb9695d5072d16df9484f
+  - `src/anny/skinning/warp_skinning.py` — 457e6d13290c51b4ee6a461da78151a4141b9629a0539f0c31457458bfd230b6
+  - `src/anny/utils/__init__.py` — 43b1594ee043fde29accc440f4bbc8d7b8431135698c118087bfb7218aeb251c
+  - `src/anny/utils/collision.py` — 0b1690d48bc32e2943372d3344b78d58d3ea77b9b1c2204c478d6e706149c508
+  - `src/anny/utils/interpolation.py` — ee7a3857f590b5237bdf7a440720c855449f277069a11a7d88aac0215c317f0e
+  - `src/anny/utils/kinematics.py` — a7553681f8e876f1fe0f15fbf820312bd748fd180df9860ff9bebd65b9daf7d2
+  - `src/anny/utils/mesh_utils.py` — 8f20a1205196fb0355d27a4e44d0305d870a104266144d376694d2845c3b80a2
+  - `src/anny/utils/obj_utils.py` — 151cfc1b1bb08a041ff7f9ee4e3f4e007b6eb974075bc8c68987e8b817ba661b
+  - `src/anny/utils/pose.py` — ae0f2e825cc0d878278ce504fb5fa0297f20331cec150757f4c0c808d0d7731b
+  - `src/anny/utils/warp_mesh_utils.py` — bb3bca74c97c40d167b398f587067a88588d32b458b665259076c4468b207a50
+- **Deliberately NOT vendored:**
+  - `src/anny/models/smpl.py`, `src/anny/examples/smpl_comparison.py`, `src/anny/examples/smplx_comparison.py`, `src/anny/examples/amass_to_anny.py` — SMPL/SMPL-X/AMASS-facing modules; banned chain (TOP-20 row 15). Note: vendored core files mention the smpl/smplx topology names (`typing.py`, `paths.py` — whose data paths point into a `noncommercial/` cache dir — and the dispatch branches in `models/__init__.py` / `models/retopology.py`). Those branches are data-gated on the non-commercial download that is excluded here; the native MPFB2 and SOMA paths do not need them.
+  - All data/weights (datasets excluded from this pull): model caches `src/anny/data/cached/anny.pth`, `src/anny/data/cached/soma.pth`; topology/data dirs `src/anny/data/{mpfb2, soma, topology, faceunits01, keypoints, segmentation, shape_calibration}` and `src/anny/data/template_mesh_internal_cavities.pth`. Fetch path: the same paths in github.com/naver/anny at the pinned commit, or the PyPI `anny` package (the wheel ships the data dir; `pyproject.toml` vendored above carries the package metadata). Licence split for the data is recorded in the verdict above (MPFB2-derived = CC0, SOMA = Apache-2.0).
+  - Repo tooling/docs (`docs/`, `tutorials/`, `test/`, `scripts/`, `uv.lock`, devcontainer/CI files) — not part of the runtime source pull.
+- **Parse check:** all 35 vendored Python modules pass `ast.parse`.
+- **Status: VENDORED, NOT YET WIRED.** Anny runs in the OFFLINE BAKE only (ARCHITECTURE §1): at bake time it is installed with its data from the fetch paths above, driven on the native (MPFB2) topology, and its phenotype parameters are baked to GLB morph targets + the params sidecar. Nothing in the app imports these files yet; no behaviour changes.

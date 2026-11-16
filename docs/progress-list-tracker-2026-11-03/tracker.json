@@ -1,0 +1,457 @@
+{
+  "source": "~/workspace/progress-list-2026-11-03.md (11:20 CST snapshot, 2026-11-03)",
+  "generated": "2026-11-03 (Lane 9 tracker)",
+  "method": "See tracker.md",
+  "rows": [
+    {
+      "n": 1,
+      "item": "Windowed menus (all menus as windows over the live game, never full screens)",
+      "pct_11_20": 5,
+      "owner": "Menus v4 job (running on v3 HEAD d1befb79 / cache v41) — track only",
+      "status": "running",
+      "next_step": "v4 job delivers true windowed system + live world behind every menu; headed live-browser check + phone test after",
+      "who": "Parent (live-browser check) / Jay (phone test)"
+    },
+    {
+      "n": 2,
+      "item": "Live world preview window, always active, game playing before character select",
+      "pct_11_20": 10,
+      "owner": "Menus v4 job — track only",
+      "status": "running",
+      "next_step": "v4 job delivers always-on live world; verify it stays live through character select",
+      "who": "Parent (live-browser check)"
+    },
+    {
+      "n": 3,
+      "item": "GTA 5 style character bounce (pick a character, camera smoothly moves to them in the same world, no reload)",
+      "pct_11_20": 10,
+      "owner": "Menus v4 job — track only",
+      "status": "running",
+      "next_step": "v4 job delivers live bounce camera (no reload); verify smooth move in same world",
+      "who": "Parent (live-browser check)"
+    },
+    {
+      "n": 4,
+      "item": "Invisible god mode (omniscient, invisible, free god camera, direct the world, not a character)",
+      "pct_11_20": 0,
+      "owner": "Menus v4 job (briefed) — track only",
+      "status": "running",
+      "next_step": "v4 job writes first god-mode code (distinct from first-person, not merged); then headed check",
+      "who": "Parent (live-browser check)"
+    },
+    {
+      "n": 5,
+      "item": "First-person mode",
+      "pct_11_20": 10,
+      "owner": "Menus v4 job — track only",
+      "status": "running",
+      "next_step": "v4 job delivers a playable first-person mode from existing camera patterns; then headed + phone test",
+      "who": "Parent (live-browser check) / Jay (phone test)"
+    },
+    {
+      "n": 6,
+      "item": "Tomodachi / Sims-style life-sim play",
+      "pct_11_20": 40,
+      "owner": "Get-all life-sim lane (no active build job)",
+      "status": "not started",
+      "next_step": "Stage build order first (houses, then town, then full dialogue/relationships play); no houses claimed built",
+      "who": "Muse-side (stage plan)"
+    },
+    {
+      "n": 7,
+      "item": "VR play",
+      "pct_11_20": 5,
+      "owner": "Future lane only (documented, not a working lane)",
+      "status": "not started",
+      "next_step": "Keep as documented future lane only; no VR work, no phone VR claim, until a VR lane is ordered",
+      "who": "Muse-side (documentation only)"
+    },
+    {
+      "n": 8,
+      "item": "Menus v3 code (art-led overlays, 24 immersive + 8 scaling menus, cache v41) — 75% as code, 55% as a finished system",
+      "pct_11_20": 55,
+      "owner": "Menus v4 job on top of v3 — track only; do NOT rebuild menus in this lane",
+      "status": "running",
+      "next_step": "Headed live-browser check of v3 + phone test still owed; v4 supersedes as it lands",
+      "who": "Parent (live-browser check) / Jay (phone test)"
+    },
+    {
+      "n": 9,
+      "item": "Adri (favorite)",
+      "pct_11_20": 65,
+      "owner": "Walk-fix job + bare-base variants job (both running); jiggle tuning unowned",
+      "status": "running",
+      "next_step": "Walk-fix retargets real mocap walk to Adri first (arms opposite legs, no zombie arms); bare-base proof render; per-character jiggle tuning only with Jay confirmation, never auto-applied",
+      "who": "Muse-side (walk/bare-base) / Jay (jiggle approval + preview)"
+    },
+    {
+      "n": 10,
+      "item": "Original Kiriko (favorite)",
+      "pct_11_20": 70,
+      "owner": "Bare-base variants job (running); get-all favorites wiring",
+      "status": "running",
+      "next_step": "Bare-base proof render; add served entry; replace authored idle with a real clip; jiggle chains measured (currently null); phone proof",
+      "who": "Muse-side / Jay (phone test + preview)"
+    },
+    {
+      "n": 11,
+      "item": "Qhala (favorite)",
+      "pct_11_20": 35,
+      "owner": "Qhala fix job (running) — track only, do not duplicate",
+      "status": "running",
+      "next_step": "Fix job: lights, camera, glow fix, rig fix, fresh phone copy; then Pass 1 re-render + Pass 2 motion; original untouched",
+      "who": "Muse-side (fix job) / Jay (preview)"
+    },
+    {
+      "n": 12,
+      "item": "Daldri (favorite)",
+      "pct_11_20": 20,
+      "owner": "Get-all favorites wiring (no active wiring job)",
+      "status": "not started",
+      "next_step": "Load as-is → textured Pass 1 → Pass 2 motion → phone GLB → live mini → Jay preview",
+      "who": "Muse-side"
+    },
+    {
+      "n": 13,
+      "item": "Conduit (favorite)",
+      "pct_11_20": 20,
+      "owner": "Daldri full-wiring job (running, ordered 2026-11-03 ~11:39) + get-all favorites wiring",
+      "status": "running",
+      "next_step": "Daldri job: rig from her own rig + textures, moving out of T-pose, research-based jiggle chain (numbers only in docs); then phone GLB → live mini → Jay preview",
+      "who": "Muse-side (Daldri job) / Jay (preview; jiggle approval)"
+    },
+    {
+      "n": 14,
+      "item": "Melanie Hazelton (favorite)",
+      "pct_11_20": 20,
+      "owner": "Get-all favorites wiring (no active wiring job)",
+      "status": "not started",
+      "next_step": "Load as-is → textured Pass 1 → Pass 2 motion → phone GLB → live mini → Jay preview",
+      "who": "Muse-side"
+    },
+    {
+      "n": 15,
+      "item": "Jessy 2.0 (favorite)",
+      "pct_11_20": 75,
+      "owner": "Bare-base variants job (running); walk-fix queue (after Adri)",
+      "status": "running",
+      "next_step": "Bare-base proof render; retarget real mocap walk after Adri; real/retargeted clip into phone GLB; phone proof",
+      "who": "Muse-side / Jay (phone test + preview)"
+    },
+    {
+      "n": 16,
+      "item": "Kasumi (favorite)",
+      "pct_11_20": 20,
+      "owner": "Get-all favorites wiring (no active wiring job)",
+      "status": "not started",
+      "next_step": "Load as-is → textured Pass 1 → Pass 2 motion → phone GLB → live mini → Jay preview",
+      "who": "Muse-side"
+    },
+    {
+      "n": 17,
+      "item": "Chun-li Summer (favorite)",
+      "pct_11_20": 20,
+      "owner": "Get-all favorites wiring (no active wiring job)",
+      "status": "not started",
+      "next_step": "Extract Chunli_Summer.rar → load as-is → Pass 1 → Pass 2 → phone GLB → mini → Jay preview (Summer only, not Thick)",
+      "who": "Muse-side"
+    },
+    {
+      "n": 18,
+      "item": "Lae'zel female (favorite)",
+      "pct_11_20": 60,
+      "owner": "Get-all favorites wiring",
+      "status": "not started",
+      "next_step": "Fix phone copy: replace clay (0 textures) with textured copy; add frames 151-501 to phone GLB; textured showcase; phone proof",
+      "who": "Muse-side / Jay (phone test)"
+    },
+    {
+      "n": 19,
+      "item": "Lae'zel FUTA mode (switchable mode, female is default)",
+      "pct_11_20": 5,
+      "owner": "Parent live-browser download (second file only; female file NOT re-downloaded) + get-all wiring",
+      "status": "running",
+      "next_step": "Finish FUTA download → verify size/hash → extract → real FUTA GLB → gate the switch on that GLB; female default unchanged",
+      "who": "Parent (live-browser download) / Muse-side (wiring after download)"
+    },
+    {
+      "n": 20,
+      "item": "Astra",
+      "pct_11_20": 40,
+      "owner": "Get-all other-models wiring (no active job)",
+      "status": "not started",
+      "next_step": "Re-download texture pack (44/45 pictures missing) via legitimate route; then re-render (blend renders black until then); real clip",
+      "who": "Parent (live-browser download if needed) / Muse-side"
+    },
+    {
+      "n": 21,
+      "item": "GoldenThumbs",
+      "pct_11_20": 50,
+      "owner": "Get-all other-models wiring (no active job)",
+      "status": "not started",
+      "next_step": "Add served entry; replace authored idle with a real clip; phone proof",
+      "who": "Muse-side / Jay (phone test)"
+    },
+    {
+      "n": 22,
+      "item": "Blender Studio female",
+      "pct_11_20": 45,
+      "owner": "Get-all other-models wiring (no active job)",
+      "status": "not started",
+      "next_step": "Replace plain material pass with textured showcase; real clip; phone proof",
+      "who": "Muse-side / Jay (phone test)"
+    },
+    {
+      "n": 23,
+      "item": "Build-A-Bod Female",
+      "pct_11_20": 45,
+      "owner": "Get-all other-models wiring (no active job)",
+      "status": "not started",
+      "next_step": "Replace authored idle with a real clip; served entry; phone proof",
+      "who": "Muse-side / Jay (phone test)"
+    },
+    {
+      "n": 24,
+      "item": "Wolf werewolf",
+      "pct_11_20": 50,
+      "owner": "Get-all other-models wiring (no active job)",
+      "status": "not started",
+      "next_step": "Lighter phone version; jiggle measurement (Jay-confirmed before any tuning is applied)",
+      "who": "Muse-side / Jay (jiggle approval)"
+    },
+    {
+      "n": 25,
+      "item": "Wolf women's",
+      "pct_11_20": 25,
+      "owner": "Get-all other-models wiring (no active job)",
+      "status": "not started",
+      "next_step": "Unzip → measure inner GLB → skinned phone copy → Pass 1 → Pass 2 → mini",
+      "who": "Muse-side"
+    },
+    {
+      "n": 26,
+      "item": "Western Heart 8 (Scarlett, Madelyn, Pond, Ryusan, Tobi, Menajerii, Megami, Chatur) — 60% served",
+      "pct_11_20": 60,
+      "owner": "Get-all Western Heart wiring (no active job)",
+      "status": "not started",
+      "next_step": "Replace default profiles with measured profiles per character; fix Scarlett card distortion on import; phone proof",
+      "who": "Muse-side / Jay (preview)"
+    },
+    {
+      "n": 27,
+      "item": "Animation library",
+      "pct_11_20": 45,
+      "owner": "Get-all animation lane; this lane verified the count (see checks note)",
+      "status": "not started",
+      "next_step": "Count stays 10: Adri AUTHORED_idle_60 already counted; Jessy Pass 2 is a rendered mp4 demo, NOT a GLB clip, so it cannot be added until a Jessy GLB clip is exported. Then add real/retargeted full-body clips; root-bob idles alone are not full-body clips",
+      "who": "Muse-side (export Jessy GLB clip first)"
+    },
+    {
+      "n": 28,
+      "item": "Walk animation",
+      "pct_11_20": 15,
+      "owner": "Walk-fix job (running) — track only, do not duplicate",
+      "status": "running",
+      "next_step": "Retarget real mocap walks + open-licensed community packs to Adri first, then Jessy, Kiriko, Qhala; arms opposite legs, relaxed elbows, hip sway, weight shift; AUTHORED_LIFE walk is NOT a finished walk",
+      "who": "Muse-side (walk-fix job) / Jay (preview of new walk)"
+    },
+    {
+      "n": 29,
+      "item": "Bare-base variants (Jessy, Kiriko, Adri, Qhala)",
+      "pct_11_20": 10,
+      "owner": "Bare-base variants job (running) — track only, do not duplicate",
+      "status": "running",
+      "next_step": "Working-copy variants only (originals untouched, clothes removed/hidden only in variant); proof render owed per character",
+      "who": "Muse-side (variants job) / Jay (preview)"
+    },
+    {
+      "n": 30,
+      "item": "Portraits and poses",
+      "pct_11_20": 70,
+      "owner": "Get-all portraits lane; this lane verified the files (see checks note)",
+      "status": "not started",
+      "next_step": "Document + stage the binary-upload route for the 32 PNGs (device-only in portraits-library-work/cards + poses); do NOT claim them served until the repo actually serves them; then full cards + 5 poses for remaining 8",
+      "who": "Muse-side (stage route) / Parent (repo landing check)"
+    },
+    {
+      "n": 31,
+      "item": "Video tracking 1-58",
+      "pct_11_20": 47,
+      "owner": "Video umbrella job (running)",
+      "status": "running",
+      "next_step": "Umbrella job final tally; pose CSVs stay labelled tracking data, never presented as playable clips",
+      "who": "Muse-side (umbrella job)"
+    },
+    {
+      "n": 32,
+      "item": "Video retargets to models",
+      "pct_11_20": 15,
+      "owner": "Video umbrella / retarget lane",
+      "status": "blocked",
+      "next_step": "Only 1 retarget baked (Kiriko spine stretch, spine/hips/legs only, arms not done). Failed videos need a Jay-uploaded file or a live-browser download — NOT a yt-dlp retry",
+      "who": "Jay (upload file) / Parent (live-browser download)"
+    },
+    {
+      "n": 33,
+      "item": "New video batches 09:12 / 09:14 / 09:18",
+      "pct_11_20": null,
+      "owner": "Video umbrella job (running)",
+      "status": "running",
+      "next_step": "Umbrella job publishes a result file with final tally; that tally then moves the two video counts above; no tally claimed before the file exists",
+      "who": "Muse-side (umbrella job)"
+    },
+    {
+      "n": 34,
+      "item": "Props on disk (milking machine, HTST, speculum, cum geometry, Fusta, Spooki, candycorn)",
+      "pct_11_20": 35,
+      "owner": "Get-all props lane (no active job)",
+      "status": "not started",
+      "next_step": "Measure attach points for every prop (none measured yet); wire as collection items; phone proof",
+      "who": "Muse-side"
+    },
+    {
+      "n": 35,
+      "item": "SmutBase toys (30 listed)",
+      "pct_11_20": 0,
+      "owner": "Get-all props lane (no active job; SmutBase one-at-a-time rule)",
+      "status": "blocked",
+      "next_step": "Toybox update 11:39: SmutBase search found exactly 1 project 'Toybox: Rigged Insertables' (creator crute, CC BY-SA 4.0) but NO single main file — 14 separate .blend files. Browser task waits on Jay's choice: first file now then rest one at a time, or all 14 as one set one at a time. No Toybox file downloaded yet. Other 29 toys still unstarted; downloads one at a time, never parallel, exact-name match only, never guessed",
+      "who": "Jay-only (Toybox choice) / Parent (downloads after choice)"
+    },
+    {
+      "n": 36,
+      "item": "Environments",
+      "pct_11_20": 5,
+      "owner": "Get-all environments lane (no active job)",
+      "status": "not started",
+      "next_step": "Get named maps only: Boxing Ring, Concert Stage, Sandy Beach, Stony Beach; nothing on disk yet, nothing claimed",
+      "who": "Parent (live-browser download) / Muse-side (wiring)"
+    },
+    {
+      "n": 37,
+      "item": "Cinema 4D conversion (Mucki's House and any other C4D parts)",
+      "pct_11_20": 0,
+      "owner": "C4D conversion research (starting)",
+      "status": "running",
+      "next_step": "Publish research + conversion route (industry-standard tools); convert Mucki's House first; nothing dropped for being C4D",
+      "who": "Muse-side (research/route)"
+    },
+    {
+      "n": 38,
+      "item": "Kenney UI pictures",
+      "pct_11_20": 0,
+      "owner": "Get-all assets lane",
+      "status": "blocked",
+      "next_step": "Page confirms CC0 but direct zip blocked with 403. Do NOT fake the download; SVG system stays in use until another legitimate route works",
+      "who": "Parent (live-browser / alternate legitimate route)"
+    },
+    {
+      "n": 39,
+      "item": "MPFB thick female",
+      "pct_11_20": 10,
+      "owner": "Get-all generation lane (no active generation run)",
+      "status": "not started",
+      "next_step": "Run a generation from the verified system-assets zip (268 MB on disk) → thick female → full chain (Pass 1, Pass 2, phone, mini)",
+      "who": "Muse-side"
+    },
+    {
+      "n": 40,
+      "item": "AnatomyTOOL June 2025 zips",
+      "pct_11_20": 0,
+      "owner": "Get-all anatomy lane (layers lab exists)",
+      "status": "not started",
+      "next_step": "Download zips via legitimate route → wire female proxies to a model; layers lab alone is not a wired model",
+      "who": "Parent (live-browser download) / Muse-side (wiring)"
+    },
+    {
+      "n": 41,
+      "item": "Adult / mature scaling layers — 70% as code, 40% as a finished system",
+      "pct_11_20": 40,
+      "owner": "Get-all systems lane (code landed)",
+      "status": "not started",
+      "next_step": "Per-character tuning + phone proof; vehicles direction stays HELD; consent bar + Stop control already in code",
+      "who": "Muse-side / Jay (phone test + tuning approval)"
+    },
+    {
+      "n": 42,
+      "item": "Physics: jiggle / softbody defaults",
+      "pct_11_20": 45,
+      "owner": "Get-all physics lane",
+      "status": "not started",
+      "next_step": "Per-character jiggle measurement + tuning for every favorite; tuning NEVER auto-applied — Jay confirms each one first",
+      "who": "Muse-side (measurement) / Jay (approval per character)"
+    },
+    {
+      "n": 43,
+      "item": "Face and voice",
+      "pct_11_20": 35,
+      "owner": "Get-all face/voice lane",
+      "status": "not started",
+      "next_step": "Stage the real-model clipping test plan (no real-model clipping test data found on disk in this lane, so no test is claimed); live phone-camera face tracking stays on/off + sliders only until a real test exists",
+      "who": "Muse-side (stage test plan)"
+    },
+    {
+      "n": 44,
+      "item": "Life-sim wiring",
+      "pct_11_20": 40,
+      "owner": "Get-all life-sim lane (systems + wiring order exist)",
+      "status": "not started",
+      "next_step": "Build in order: houses → town → full dialogue/relationships play; systems code alone is not playable life-sim",
+      "who": "Muse-side"
+    },
+    {
+      "n": 45,
+      "item": "Save and collection — 60% as code",
+      "pct_11_20": 60,
+      "owner": "Get-all systems lane (code landed, device-local only)",
+      "status": "not started",
+      "next_step": "Phone proof of save/load + collection on a real phone via a verified live link; device-local labs alone are not finished",
+      "who": "Jay (phone test, after deploy unblocks)"
+    },
+    {
+      "n": 46,
+      "item": "Lyra / Unreal 5.8",
+      "pct_11_20": 20,
+      "owner": "Unreal lane (most recent Unreal, NOT Unity)",
+      "status": "blocked",
+      "next_step": "Skeletons only. Editor NOT run on this VM: 7.7 GB RAM vs 16 GB minimum, no GPU — stated plainly, no Editor run faked. Next: a machine that can run the Editor, or a free headless GPU route first; Lyra Content is not in the PWA lane",
+      "who": "Jay (capable machine / GPU route decision)"
+    },
+    {
+      "n": 47,
+      "item": "All-URLs collection queue",
+      "pct_11_20": 17,
+      "owner": "Get-all coordinator (running)",
+      "status": "running",
+      "next_step": "Continue one-at-a-time legitimate downloads; about 166 of 200 still not downloaded plus 77 uncounted batch slots; model files never into a public repo",
+      "who": "Parent (live-browser downloads) / Muse-side (wiring)"
+    },
+    {
+      "n": 48,
+      "item": "URL recovery",
+      "pct_11_20": 25,
+      "owner": "Get-all coordinator (running)",
+      "status": "running",
+      "next_step": "Re-recover remaining 151 of 200 verbatim from everything Jay sent, with context for any truly unfindable; never guessed, never substituted",
+      "who": "Muse-side"
+    },
+    {
+      "n": 49,
+      "item": "Deploy / live phone test",
+      "pct_11_20": 0,
+      "owner": "Vercel deploy job — BLOCKED, do not touch the sign-in",
+      "status": "blocked",
+      "next_step": "BLOCK: Vercel is connected but the live link waits on Jay's GitHub code approval for the Vercel GitHub app, which he has not yet tapped. No URL is claimed until a deployment is verified and the page is checked loading. Do NOT retry the failed 2026-11-03 ~11:27 import the same way without Jay's go-ahead + a finished GitHub sign-in",
+      "who": "Jay-only (tap GitHub code approval + go-ahead for a fresh import)"
+    },
+    {
+      "n": 50,
+      "item": "Odd-named files — rule, not a percentage",
+      "pct_11_20": null,
+      "owner": "Standing rule for all lanes",
+      "status": "not started",
+      "next_step": "Apply everywhere: explicit/off-kilter names are gotten anyway; neutral local alias ONLY if a filename itself blocks handling, original preserved verbatim; never to bypass a gate",
+      "who": "Muse-side (all lanes)"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+START diag_rear2 (work4)
+MEM startup 281228 kB
+MEM after_open 1381940 kB
+== ACTION STRUCTURE ==
+anim_data action Prop_DoubleEnderAction slot 929201142 drivers 0
+ACTION Prop_DoubleEnderAction is_legacy? n/a layers 1 slots 1
+ SLOT handle 929201142
+ LAYER 0 Layer strips 1
+  STRIP 0 KEYFRAME
+   channelbag slot 929201142 n_fcurves 6
+   FCURVE location 0 [(1, 0.0), (48, 0.0), (84, 0.0), (120, 0.0), (121, -0.019), (168, -0.019), (204, -0.019), (240, -0.019)]
+   FCURVE location 1 [(1, -0.653), (48, -0.203), (84, -0.203), (120, -0.653), (121, 0.738), (168, 0.328), (204, 0.328), (240, 0.738)]
+   FCURVE location 2 [(1, 1.608), (48, 1.608), (84, 1.608), (120, 1.608), (121, 0.91), (168, 0.91), (204, 0.91), (240, 0.91)]
+   FCURVE rotation_euler 0 [(1, 0.0), (48, 0.0), (84, 0.0), (120, 0.0), (121, 0.0), (168, 0.0), (204, 0.0), (240, 0.0)]
+   FCURVE rotation_euler 1 [(1, 0.0), (48, 0.0), (84, 0.0), (120, 0.0), (121, 0.0), (168, 0.0), (204, 0.0), (240, 0.0)]
+   FCURVE rotation_euler 2 [(1, -1.571), (48, -1.571), (84, -1.571), (120, -1.571), (121, 1.571), (168, 1.571), (204, 1.571), (240, 1.571)]
+   channelbag() no-arg FAIL TypeError('ActionKeyframeStrip.channelbag(): required parameter "slot" not specified')
+PROP rotation_mode QUATERNION rot_euler_deg [0.0, 0.0, 90.0] scale [1.0, 1.0, 1.0]
+== PROP EVAL ORIENTATION ==
+PROP_ORIENT fr 1 loc [0.0, -0.653, 1.608] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.156, -0.653, 1.608] tip+X [0.188, -0.653, 1.608]
+PROP_ORIENT fr 48 loc [0.0, -0.203, 1.608] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.156, -0.203, 1.608] tip+X [0.188, -0.203, 1.608]
+PROP_ORIENT fr 84 loc [0.0, -0.203, 1.608] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.156, -0.203, 1.608] tip+X [0.188, -0.203, 1.608]
+PROP_ORIENT fr 120 loc [0.0, -0.653, 1.608] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.156, -0.653, 1.608] tip+X [0.188, -0.653, 1.608]
+PROP_ORIENT fr 121 loc [-0.019, 0.738, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.738, 0.91] tip+X [0.168, 0.738, 0.91]
+PROP_ORIENT fr 140 loc [-0.019, 0.591, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.591, 0.91] tip+X [0.168, 0.591, 0.91]
+PROP_ORIENT fr 168 loc [-0.019, 0.328, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.328, 0.91] tip+X [0.168, 0.328, 0.91]
+PROP_ORIENT fr 186 loc [-0.019, 0.328, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.328, 0.91] tip+X [0.168, 0.328, 0.91]
+PROP_ORIENT fr 204 loc [-0.019, 0.328, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.328, 0.91] tip+X [0.168, 0.328, 0.91]
+PROP_ORIENT fr 220 loc [-0.019, 0.499, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.499, 0.91] tip+X [0.168, 0.499, 0.91]
+PROP_ORIENT fr 240 loc [-0.019, 0.738, 0.91] localX->world [1.0, 0.0, 0.0] localY->world [0.0, 1.0, 0.0] tip-X [-0.176, 0.738, 0.91] tip+X [0.168, 0.738, 0.91]
+REBAKING cloth 1-240 ...
+MEM after_bake 1368384 kB
+BAKE_DONE
+DISP_VEC throat fr 84 max_mag 0.0703 max_vec [-0.0037, 0.0364, -0.06] mean_vec [-0.0003, 0.0066, -0.0102] mean_mag 0.0132
+  TOP throat idx 1271 mag 0.0703 vec [-0.0037, 0.0364, -0.06] pin_w 0.0 rest [0.006, -0.088, 1.61]
+  TOP throat idx 833 mag 0.0696 vec [-0.0031, 0.0347, -0.0603] pin_w 0.0 rest [0.0, -0.089, 1.611]
+  TOP throat idx 829 mag 0.0694 vec [-0.0043, 0.0372, -0.0584] pin_w 0.0 rest [0.009, -0.086, 1.61]
+  TOP throat idx 1272 mag 0.069 vec [-0.0049, 0.0381, -0.0574] pin_w 0.0 rest [0.006, -0.087, 1.608]
+  TOP throat idx 832 mag 0.0685 vec [-0.0043, 0.0365, -0.0578] pin_w 0.0 rest [0.0, -0.088, 1.608]
+DISP_VEC rear fr 204 max_mag 0.0001 max_vec [-0.0, -0.0001, -0.0001] mean_vec [-0.0, -0.0, -0.0] mean_mag 0.0
+  TOP rear idx 139 mag 0.0001 vec [-0.0, -0.0001, -0.0001] pin_w 0.0 rest [-0.02, 0.184, 0.979]
+  TOP rear idx 147 mag 0.0001 vec [-0.0001, -0.0001, -0.0001] pin_w 0.532 rest [-0.024, 0.172, 1.01]
+  TOP rear idx 144 mag 0.0001 vec [-0.0, -0.0001, -0.0001] pin_w 0.0 rest [-0.043, 0.199, 0.983]
+  TOP rear idx 125 mag 0.0001 vec [-0.0001, -0.0001, -0.0001] pin_w 0.512 rest [-0.01, 0.16, 1.006]
+  TOP rear idx 56 mag 0.0001 vec [0.0, -0.0001, -0.0001] pin_w 0.0 rest [0.02, 0.184, 0.979]
+DIAG_REAR2_DONE

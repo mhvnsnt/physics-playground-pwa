@@ -1,0 +1,42 @@
+{
+ "source": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v3an.blend",
+ "testA_cloth_off_key_1.0": {
+  "x_extent_m": 0.0014,
+  "boundary_verts": 44
+ },
+ "testA_cloth_off_key_0.0": {
+  "x_extent_m": 0.0013,
+  "boundary_verts": 44
+ },
+ "testA_driver_restored": true,
+ "diagnosis": "binding does not map the hole edge to the sim anus region; re-binding with the key at 1.0",
+ "rebind_unbind_error": "Calling operator \"bpy.ops.object.surfacedeform_unbind\" error, could not be found",
+ "rebound_pelvis_rear": false,
+ "bake_done": true,
+ "verify": {
+  "frame_1": {
+   "tube_rim_diameter_m": 0.0074,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0084,
+    "boundary_verts": 44
+   }
+  },
+  "frame_63": {
+   "tube_rim_diameter_m": 0.023,
+   "rim_to_anus_mm": 13.83,
+   "skin_opening": {
+    "x_extent_m": 0.0013,
+    "boundary_verts": 44
+   }
+  },
+  "frame_160": {
+   "tube_rim_diameter_m": 0.006,
+   "rim_to_anus_mm": 13.46,
+   "skin_opening": {
+    "x_extent_m": 0.0025,
+    "boundary_verts": 44
+   }
+  }
+ }
+}

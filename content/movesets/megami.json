@@ -1,0 +1,3310 @@
+{
+ "name": "MEGAMI \u2014 Jun Kazama (Tekken Tag Tournament 2) (Western Heart data)",
+ "_meta": {
+  "fighter": "megami",
+  "tekkenBase": "Jun Kazama (Tekken Tag Tournament 2)",
+  "source": "western-heart game/assets/movesets/megami.json (converted: damage/startup/active/recovery seconds + props; 250 of 304 moves had startup data)",
+  "movesWithRealActive": 149,
+  "movesWithRealRecovery": 149,
+  "note": "Frame data is real Western Heart data. Animation clips for these moves live in WH's T3/T7 motbin banks, not in the PWA; the two embedded GLB clips (ryusan/tobi: CMU135_04_boxing) are in the character GLBs."
+ },
+ "moves": {
+  "1_3": {
+   "name": "Jab Low Kick",
+   "dmg": 12,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "1,3"
+  },
+  "2_4": {
+   "name": "Katanuki",
+   "dmg": 35,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "2+4"
+  },
+  "1_3_l": {
+   "name": "Cloud Taste",
+   "dmg": 40,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "1+3"
+  },
+  "2_4_r": {
+   "name": "Wind Wheel",
+   "dmg": 40,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "2+4"
+  },
+  "bt_1_3": {
+   "name": "Twisted Limbs",
+   "dmg": 50,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "1+3"
+  },
+  "d_f_1_2": {
+   "name": "Aya Stitch",
+   "dmg": 22,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "d/f+1,2"
+  },
+  "d_f_2_3": {
+   "name": "White Mountain",
+   "dmg": 40,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw"
+   ],
+   "input": "d/f+2+3"
+  },
+  "fc_d_f_d_d_f_1_2": {
+   "name": "Falling Rain",
+   "dmg": 45,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw",
+    "knockdown"
+   ],
+   "input": "FC,d/f,d,d/f+1+2"
+  },
+  "izu_1_4": {
+   "name": "Izumo to Haraede Kariashi",
+   "dmg": 15,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "IZU 1,4"
+  },
+  "b_1_3": {
+   "name": "Attack Reversal",
+   "dmg": 35,
+   "startup": 0.017,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "reversal",
+    "throw"
+   ],
+   "input": "b+1+3"
+  },
+  "1": {
+   "name": "Jab",
+   "dmg": 7,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "1"
+  },
+  "1_1": {
+   "name": "Whiplash",
+   "dmg": 15,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "1,1"
+  },
+  "1_2": {
+   "name": "Shunkei (Inner Strength)",
+   "dmg": 18,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1+2"
+  },
+  "1_2_4": {
+   "name": "Jab Uppercut Spin Kick",
+   "dmg": 21,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1,2,4"
+  },
+  "1_4": {
+   "name": "Shrine Path",
+   "dmg": 13,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike"
+   ],
+   "input": "1+4"
+  },
+  "2": {
+   "name": "Right Punch",
+   "dmg": 8,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "2"
+  },
+  "2_1": {
+   "name": "Byakuren Start",
+   "dmg": 13,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "2,1"
+  },
+  "2_1_4": {
+   "name": "Byakuren Tsukinuki mid",
+   "dmg": 13,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "2,1,4"
+  },
+  "2_1_4_1": {
+   "name": "Byakuren Tsukinuki",
+   "dmg": 30,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "2,1,4,1"
+  },
+  "2_1_4_3": {
+   "name": "Byakuren Tamasudare",
+   "dmg": 21,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "2,1,4,3"
+  },
+  "2_1_1_2": {
+   "name": "Byakuren Misogi",
+   "dmg": 21,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "2,1,1+2"
+  },
+  "3_4": {
+   "name": "Saiuntsui",
+   "dmg": 21,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "3+4"
+  },
+  "2_3": {
+   "name": "Wheel Kick",
+   "dmg": 21,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "2+3"
+  },
+  "1_4_2_1": {
+   "name": "Blizzard Combo",
+   "dmg": 12,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "1+4,2,1"
+  },
+  "1_4_2_4": {
+   "name": "White Heron Dance",
+   "dmg": 23,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1+4,2,4"
+  },
+  "1_4_2_d_4": {
+   "name": "White Heron Lower Dance",
+   "dmg": 18,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "1+4,2,d+4"
+  },
+  "1_4_3": {
+   "name": "White Heron Spinning Heel Drop",
+   "dmg": 30,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+4,3"
+  },
+  "f_2": {
+   "name": "Demon Slayer",
+   "dmg": 20,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+2"
+  },
+  "f_3": {
+   "name": "Kanbashira",
+   "dmg": 13,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "f+3"
+  },
+  "f_4": {
+   "name": "Getsukankyaku",
+   "dmg": 21,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+4"
+  },
+  "f_1_2": {
+   "name": "Izumo (stance)",
+   "dmg": 12,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "stance"
+   ],
+   "input": "f+1+2"
+  },
+  "d_f_1_1": {
+   "name": "Habotan",
+   "dmg": 15,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/f+1,1"
+  },
+  "d_f_2_2": {
+   "name": "Jippensha",
+   "dmg": 20,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/f+2,2"
+  },
+  "d_f_3": {
+   "name": "Minazuki",
+   "dmg": 22,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+3"
+  },
+  "d_2": {
+   "name": "Narumi",
+   "dmg": 18,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d+2"
+  },
+  "d_4_4": {
+   "name": "Suminagashi",
+   "dmg": 23,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+4,4"
+  },
+  "d_3_4": {
+   "name": "Double Lift Kicks",
+   "dmg": 20,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+3+4"
+  },
+  "d_b_1_2": {
+   "name": "Sealed Door",
+   "dmg": 30,
+   "startup": 0.567,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "unblockable",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b+1+2"
+  },
+  "d_b_1_4": {
+   "name": "Shizukutsuki",
+   "dmg": 23,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+1,4"
+  },
+  "d_b_2": {
+   "name": "Ayame",
+   "dmg": 15,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "d/b+2"
+  },
+  "d_b_3": {
+   "name": "Kanamegaeshi",
+   "dmg": 17,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "d/b+3"
+  },
+  "d_b_4": {
+   "name": "Leg Cutter",
+   "dmg": 13,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "d/b+4"
+  },
+  "d_b_4_4_4": {
+   "name": "Leg Cutter x3",
+   "dmg": 16,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "d/b+4,4,4"
+  },
+  "d_b_4_4_4_3": {
+   "name": "Leg Cutter Thunder Fall Kick",
+   "dmg": 21,
+   "startup": 0.5,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b+4,4,4,3"
+  },
+  "b_1": {
+   "name": "Violet",
+   "dmg": 18,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "b+1"
+  },
+  "b_1_2": {
+   "name": "Genjitsu (stance)",
+   "dmg": 0,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "none",
+    "stance"
+   ],
+   "input": "b+1+2"
+  },
+  "b_2": {
+   "name": "Ryuen",
+   "dmg": 10,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "b+2"
+  },
+  "b_2_1": {
+   "name": "Ryuen to Elbow",
+   "dmg": 7,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "b+2,1"
+  },
+  "b_2_1_1": {
+   "name": "Ryuen to Saika Shikei",
+   "dmg": 20,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+2,1,1"
+  },
+  "b_2_1_4": {
+   "name": "Ryuen to Saigetsukankyaku",
+   "dmg": 21,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+2,1,4"
+  },
+  "b_2_3": {
+   "name": "Shinki",
+   "dmg": 35,
+   "startup": 0.667,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "unblockable",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+2+3"
+  },
+  "b_2_4": {
+   "name": "Ryuen to Leg Cutter",
+   "dmg": 13,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "b+2,4"
+  },
+  "b_3": {
+   "name": "Dragon Wheel Kick",
+   "dmg": 20,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+3"
+  },
+  "b_3_2": {
+   "name": "Dragon Wheel Kick Demon Slayer",
+   "dmg": 20,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+3,2"
+  },
+  "b_3_4": {
+   "name": "Wisdom's Shoulder",
+   "dmg": 25,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+3+4"
+  },
+  "b_4_2": {
+   "name": "Shirabyoushi",
+   "dmg": 17,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+4,2"
+  },
+  "u_4": {
+   "name": "Chikura",
+   "dmg": 21,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "u+4"
+  },
+  "u_3": {
+   "name": "Iwato",
+   "dmg": 17,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "u+3"
+  },
+  "u_f_4_3": {
+   "name": "Housenka",
+   "dmg": 20,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/f+4,3"
+  },
+  "u_b_b_3": {
+   "name": "Back Handspring Spinning Jump Kick",
+   "dmg": 32,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/b,b+3"
+  },
+  "f_f_f_3": {
+   "name": "Dawn Dance Charge",
+   "dmg": 28,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f,f,F+3"
+  },
+  "f_f_2_2": {
+   "name": "Suiei Ura Saika",
+   "dmg": 12,
+   "startup": 0.35,
+   "active": 0.3,
+   "recovery": 0.617,
+   "props": [
+    ",m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,F+2,2"
+  },
+  "f_f_2_3": {
+   "name": "Suiei Kagetsu",
+   "dmg": 12,
+   "startup": 0.333,
+   "active": 0.317,
+   "recovery": 0.583,
+   "props": [
+    ",h",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,F+2,3"
+  },
+  "f_f_3": {
+   "name": "MEGAMI f,F+3",
+   "dmg": 13,
+   "startup": 0.3,
+   "active": 0.033,
+   "recovery": 0.533,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,F+3"
+  },
+  "f_f_4": {
+   "name": "Katabami",
+   "dmg": 22,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "f,f+4"
+  },
+  "f_f_1_2": {
+   "name": "Misogi Charge",
+   "dmg": 32,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f,F+1+2"
+  },
+  "f_1": {
+   "name": "Lunging Mist Thrust",
+   "dmg": 17,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "f+1"
+  },
+  "f_1_3": {
+   "name": "Whiplash to Toe Kick",
+   "dmg": 16,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "f+1,3"
+  },
+  "f_1_3_1": {
+   "name": "Whiplash Combo",
+   "dmg": 13,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "f+1,3,1"
+  },
+  "f_1_4": {
+   "name": "Whiplash Double Lift Upper",
+   "dmg": 20,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+1,4"
+  },
+  "f_1_d_4": {
+   "name": "Whiplash Sacred Blade",
+   "dmg": 22,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "f+1,d+4"
+  },
+  "ws_1_4_2": {
+   "name": "Tomoezakura",
+   "dmg": 9,
+   "startup": 0.383,
+   "active": 0.683,
+   "recovery": 0.567,
+   "props": [
+    ",L",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.1,4,2"
+  },
+  "ws_1_4_1_2": {
+   "name": "Tomoefuji",
+   "dmg": 16,
+   "startup": 0.417,
+   "active": 0.683,
+   "recovery": 0.65,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.1,4,1+2"
+  },
+  "ws_2_1": {
+   "name": "Hyakkaou",
+   "dmg": 11,
+   "startup": 0.367,
+   "active": 0.267,
+   "recovery": 0.5,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.2,1"
+  },
+  "ws_3": {
+   "name": "Gioh",
+   "dmg": 9,
+   "startup": 0.233,
+   "active": 0.033,
+   "recovery": 0.633,
+   "props": [
+    "M",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.3"
+  },
+  "ws_1_2": {
+   "name": "Sudare Nagashi",
+   "dmg": 11,
+   "startup": 0.35,
+   "active": 0.017,
+   "recovery": 0.45,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.1+2"
+  },
+  "fc_3_4_3": {
+   "name": "Twin Cloud Kicks",
+   "dmg": 10,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "FC+3+4,3"
+  },
+  "fc_d_f_2": {
+   "name": "Grace",
+   "dmg": 7,
+   "startup": 0.267,
+   "active": 0.033,
+   "recovery": 0.483,
+   "props": [
+    "L",
+    "special",
+    "knockdown"
+   ],
+   "input": "FC.d/f+2"
+  },
+  "ss_2": {
+   "name": "Kasanegasumi",
+   "dmg": 15,
+   "startup": 0.267,
+   "active": 0.017,
+   "recovery": 0.517,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "SS.2"
+  },
+  "ss_4": {
+   "name": "Kagura",
+   "dmg": 11,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.45,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "SS.4"
+  },
+  "gen_1": {
+   "name": "Rurikoukai",
+   "dmg": 12,
+   "startup": 0.333,
+   "active": 0.033,
+   "recovery": 0.517,
+   "props": [
+    "L",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "GEN.1"
+  },
+  "gen_2": {
+   "name": "Kazama Style Spirit",
+   "dmg": 27,
+   "startup": 0.267,
+   "active": 0.033,
+   "recovery": 0.567,
+   "props": [
+    "m,t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "GEN.2"
+  },
+  "gen_3": {
+   "name": "MEGAMI GEN.3",
+   "dmg": 8,
+   "startup": 0.283,
+   "active": 0.067,
+   "recovery": 0.467,
+   "props": [
+    "M",
+    "special",
+    "knockdown"
+   ],
+   "input": "GEN.3"
+  },
+  "gen_4": {
+   "name": "Nichiun",
+   "dmg": 13,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.367,
+   "props": [
+    "h",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "GEN.4"
+  },
+  "izu_1": {
+   "name": "MEGAMI IZU.1",
+   "dmg": 4,
+   "startup": 0.217,
+   "active": 0.033,
+   "recovery": 0.417,
+   "props": [
+    "h",
+    "special",
+    "knockdown"
+   ],
+   "input": "IZU.1"
+  },
+  "izu_1_2": {
+   "name": "Haraede Musubi",
+   "dmg": 11,
+   "startup": 0.4,
+   "active": 0.25,
+   "recovery": 0.567,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "IZU.1,2"
+  },
+  "izu_2": {
+   "name": "Setsurinbu - Misogi",
+   "dmg": 13,
+   "startup": 0.383,
+   "active": 0.05,
+   "recovery": 0.567,
+   "props": [
+    "M",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "IZU.2"
+  },
+  "izu_3": {
+   "name": "Zuiun Renkyaku",
+   "dmg": 14,
+   "startup": 0.267,
+   "active": 0.4,
+   "recovery": 0.533,
+   "props": [
+    "m,h",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "IZU.3"
+  },
+  "izu_4_1": {
+   "name": "Wakeikazuchi - Misogi",
+   "dmg": 12,
+   "startup": 0.317,
+   "active": 0.45,
+   "recovery": 0.617,
+   "props": [
+    ",M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "IZU.4,1"
+  },
+  "izu_3_4": {
+   "name": "Izumo to Double Lift Kicks",
+   "dmg": 20,
+   "startup": 0.4,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "IZU 3+4"
+  },
+  "10hit": {
+   "name": "Tenstring (10-hit)",
+   "dmg": 85,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike",
+    "knockdown"
+   ],
+   "input": "WS+1,1,1+4,2,1,1+2,4,4,3"
+  },
+  "b_1_2_b": {
+   "name": "Threshold Keeper",
+   "dmg": 0,
+   "startup": 0.3,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "none",
+    "stance"
+   ],
+   "input": "b+1+2~b"
+  },
+  "gen_1_2": {
+   "name": "Kaimon (Opening)",
+   "dmg": 24,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "GEN 1+2"
+  },
+  "b_1_3_p": {
+   "name": "Gateward's Answer",
+   "dmg": 25,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+1+3,P"
+  },
+  "gen_p_low": {
+   "name": "Rootward Seal",
+   "dmg": 20,
+   "startup": 0.017,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "reversal",
+    "throw"
+   ],
+   "input": "GEN P (Low)"
+  },
+  "gen_p_throw": {
+   "name": "Threshold Grasp",
+   "dmg": 40,
+   "startup": 0.017,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "reversal",
+    "throw"
+   ],
+   "input": "GEN P (Throw)"
+  },
+  "h_f_1_2_p": {
+   "name": "Falling Sleeve Ward",
+   "dmg": 0,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "reversal",
+    "strike"
+   ],
+   "input": "H,f+1+2,P"
+  },
+  "izu_1_3": {
+   "name": "Tsukuyomi",
+   "dmg": 19,
+   "startup": 0.233,
+   "active": 0.017,
+   "recovery": 0.417,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "IZU.1+3"
+  },
+  "fc_d_b_1_2": {
+   "name": "Falling Rain",
+   "dmg": 25,
+   "startup": 0.233,
+   "active": 0.033,
+   "recovery": 0.433,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "FC.d/b+1+2"
+  },
+  "bt_2_4": {
+   "name": "Twisted Limbs",
+   "dmg": 50,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "throw",
+    "throw",
+    "knockdown"
+   ],
+   "input": "BT 2+4"
+  },
+  "rage_d_f_1_2": {
+   "name": "Seal of the Shrine",
+   "dmg": 55,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "RAGE,d/f+1+2"
+  },
+  "4": {
+   "name": "Magic Four",
+   "dmg": 17,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike"
+   ],
+   "input": "4"
+  },
+  "b_4": {
+   "name": "Warding Turn",
+   "dmg": 14,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "b+4"
+  },
+  "d_f_1": {
+   "name": "Middle Gate Palm",
+   "dmg": 10,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/f+1"
+  },
+  "ws_1": {
+   "name": "MEGAMI WS.1",
+   "dmg": 8,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.4,
+   "props": [
+    "h",
+    "special",
+    "knockdown"
+   ],
+   "input": "WS.1"
+  },
+  "ws_4": {
+   "name": "Ichikaku",
+   "dmg": 12,
+   "startup": 0.183,
+   "active": 0.033,
+   "recovery": 0.517,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.4"
+  },
+  "ws_2": {
+   "name": "MEGAMI WS.2",
+   "dmg": 7,
+   "startup": 0.217,
+   "active": 0.033,
+   "recovery": 0.433,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.2"
+  },
+  "d_f_2": {
+   "name": "Still Water Palm",
+   "dmg": 14,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+2"
+  },
+  "u_f_3": {
+   "name": "Iwato",
+   "dmg": 17,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/f+3"
+  },
+  "3": {
+   "name": "Shion",
+   "dmg": 14,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "3"
+  },
+  "d_f_4": {
+   "name": "Katabami",
+   "dmg": 22,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+4"
+  },
+  "d_4": {
+   "name": "Threshold Dust",
+   "dmg": 10,
+   "startup": 0.25,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "d+4"
+  },
+  "f_2_3": {
+   "name": "Wheel Kick",
+   "dmg": 21,
+   "startup": 0.467,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+2+3"
+  },
+  "d_1_2": {
+   "name": "Sacred Sword Palm",
+   "dmg": 28,
+   "startup": 0.433,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+1+2"
+  },
+  "u_f_2": {
+   "name": "Sky Sword Palm",
+   "dmg": 24,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/f+2"
+  },
+  "fc_d_f_1": {
+   "name": "Divine Exile - Earth",
+   "dmg": 20,
+   "startup": 0.167,
+   "active": 0.017,
+   "recovery": 0.567,
+   "props": [
+    "sl,m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "FC.d/f+1"
+  },
+  "gen_3_2": {
+   "name": "Getsuun Renken",
+   "dmg": 9,
+   "startup": 0.4,
+   "active": 0.35,
+   "recovery": 0.533,
+   "props": [
+    ",M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "GEN.3,2"
+  },
+  "f_3_4": {
+   "name": "Twin Pillar",
+   "dmg": 35,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+3,4"
+  },
+  "1_2_2": {
+   "name": "Spear Step Strike",
+   "dmg": 25,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1,2,2"
+  },
+  "3_1": {
+   "name": "Shion Kannagi",
+   "dmg": 34,
+   "startup": 0.233,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "3,1"
+  },
+  "d_f_2_1_2": {
+   "name": "Gathering Clouds",
+   "dmg": 26,
+   "startup": 0.417,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+2,1+2"
+  },
+  "f_2_1_2": {
+   "name": "Habakiri Palm",
+   "dmg": 40,
+   "startup": 0.483,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+2,1+2"
+  },
+  "f_3_2": {
+   "name": "Pillar Strike",
+   "dmg": 30,
+   "startup": 0.333,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+3,2"
+  },
+  "b_2_2": {
+   "name": "Willow Flow",
+   "dmg": 20,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "b+2,2"
+  },
+  "b_2_1_2": {
+   "name": "Willow Blossom Chain",
+   "dmg": 39,
+   "startup": 0.383,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+2,1,2"
+  },
+  "d_b_1_1": {
+   "name": "Low Gate Tap",
+   "dmg": 15,
+   "startup": 0.35,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike"
+   ],
+   "input": "d/b+1,1"
+  },
+  "d_b_1_1_1_2": {
+   "name": "Hourai's Dance",
+   "dmg": 45,
+   "startup": 0.283,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+1,1,1+2"
+  },
+  "ws_1_4": {
+   "name": "MEGAMI WS.1,4",
+   "dmg": 9,
+   "startup": 0.367,
+   "active": 0.283,
+   "recovery": 0.483,
+   "props": [
+    ",m",
+    "string",
+    "knockdown"
+   ],
+   "input": "WS.1,4"
+  },
+  "1_4_2": {
+   "name": "Shrine Path Follow",
+   "dmg": 23,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1+4,2"
+  },
+  "ws_3_4": {
+   "name": "Flowing Moon Scent",
+   "dmg": 13,
+   "startup": 0.3,
+   "active": 0.033,
+   "recovery": 0.65,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.3+4"
+  },
+  "ss_1_2": {
+   "name": "Sankouchou",
+   "dmg": 19,
+   "startup": 0.267,
+   "active": 0.6,
+   "recovery": 0.417,
+   "props": [
+    "h,h,m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "SS.1+2"
+  },
+  "u_f_1": {
+   "name": "Heavenward Exile",
+   "dmg": 36,
+   "startup": 0.167,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "high",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/f+1"
+  },
+  "d_f_1_4": {
+   "name": "Incense Wood Strike",
+   "dmg": 32,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+1,4"
+  },
+  "d_b_4_4": {
+   "name": "Low Wheel Turn",
+   "dmg": 29,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "low",
+    "strike"
+   ],
+   "input": "d/b+4,4"
+  },
+  "fc_d_f_3": {
+   "name": "Kanamegaeshi",
+   "dmg": 7,
+   "startup": 0.35,
+   "active": 0.017,
+   "recovery": 0.633,
+   "props": [
+    "L",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "FC.d/f+3"
+  },
+  "b_1_4": {
+   "name": "Twin Narcissus",
+   "dmg": 23,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mixed",
+    "strike"
+   ],
+   "input": "b+1+4"
+  },
+  "fc_3_4": {
+   "name": "Cloud Kicks",
+   "dmg": 20,
+   "startup": 0.217,
+   "active": 0.05,
+   "recovery": 0.4,
+   "props": [
+    "mid",
+    "strike",
+    "knockdown"
+   ],
+   "input": "FC+3+4"
+  },
+  "1_t8_jun": {
+   "name": "Jab",
+   "dmg": 3,
+   "startup": 0.167,
+   "active": 0.017,
+   "recovery": 0.317,
+   "props": [
+    "h",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1"
+  },
+  "1_1_t8_jun": {
+   "name": "Suikei &gt; Izumo Smash",
+   "dmg": 8,
+   "startup": 0.417,
+   "active": 0.2,
+   "recovery": 0.333,
+   "props": [
+    ",m",
+    "string",
+    "knockdown"
+   ],
+   "input": "1,1"
+  },
+  "1_2_t8_jun": {
+   "name": "Spear Step",
+   "dmg": 4,
+   "startup": 0.267,
+   "active": 0.217,
+   "recovery": 0.4,
+   "props": [
+    ",h",
+    "string",
+    "knockdown"
+   ],
+   "input": "1,2"
+  },
+  "1_2_2_t8_jun": {
+   "name": "Spear Step &gt; Izumo Strike",
+   "dmg": 7,
+   "startup": 0.267,
+   "active": 0.567,
+   "recovery": 0.65,
+   "props": [
+    ",h",
+    "string",
+    "knockdown"
+   ],
+   "input": "1,2,2"
+  },
+  "1_2_3_4": {
+   "name": "Ki Charge",
+   "dmg": 0,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.917,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "1+2+3+4"
+  },
+  "1_2_4_t8_jun": {
+   "name": "Spear Step &gt; Spin Kick",
+   "dmg": 9,
+   "startup": 0.45,
+   "active": 0.5,
+   "recovery": 0.567,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1,2,4"
+  },
+  "1_3_t8_jun": {
+   "name": "Suiren Leg Scythe",
+   "dmg": 7,
+   "startup": 0.383,
+   "active": 0.2,
+   "recovery": 0.517,
+   "props": [
+    ",L",
+    "string",
+    "knockdown"
+   ],
+   "input": "1,3"
+  },
+  "1_4_t8_jun": {
+   "name": "MEGAMI 1+4",
+   "dmg": 7,
+   "startup": 0.233,
+   "active": 0.3,
+   "recovery": 0.35,
+   "props": [
+    "SL,h",
+    "strike",
+    "knockdown"
+   ],
+   "input": "1+4"
+  },
+  "1_4_2_t8_jun": {
+   "name": "MEGAMI 1+4,2",
+   "dmg": 6,
+   "startup": 0.317,
+   "active": 0.533,
+   "recovery": 0.35,
+   "props": [
+    ",h",
+    "string",
+    "knockdown"
+   ],
+   "input": "1+4,2"
+  },
+  "1_4_2_4_t8_jun": {
+   "name": "White Heron Dance",
+   "dmg": 13,
+   "startup": 0.4,
+   "active": 0.85,
+   "recovery": 0.567,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+4,2,4"
+  },
+  "1_4_2_d_4_t8_jun": {
+   "name": "White Heron Lower Dance",
+   "dmg": 8,
+   "startup": 0.4,
+   "active": 0.867,
+   "recovery": 0.5,
+   "props": [
+    ",L",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+4,2,d+4"
+  },
+  "1_4_3_t8_jun": {
+   "name": "MEGAMI 1+4,3",
+   "dmg": 8,
+   "startup": 0.4,
+   "active": 0.55,
+   "recovery": 0.483,
+   "props": [
+    ",m",
+    "string",
+    "knockdown"
+   ],
+   "input": "1+4,3"
+  },
+  "1_4_3_1": {
+   "name": "White Heron Sun Palm",
+   "dmg": 11,
+   "startup": 0.55,
+   "active": 0.933,
+   "recovery": 0.533,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+4,3,1"
+  },
+  "1_4_3_4": {
+   "name": "White Heron Moon Kick",
+   "dmg": 9,
+   "startup": 0.417,
+   "active": 0.933,
+   "recovery": 0.517,
+   "props": [
+    ",L",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "1+4,3,4"
+  },
+  "2_t8_jun": {
+   "name": "Right Jab",
+   "dmg": 4,
+   "startup": 0.2,
+   "active": 0.017,
+   "recovery": 0.383,
+   "props": [
+    "h",
+    "strike",
+    "knockdown"
+   ],
+   "input": "2"
+  },
+  "2_1_t8_jun": {
+   "name": "MEGAMI 2,1",
+   "dmg": 5,
+   "startup": 0.35,
+   "active": 0.217,
+   "recovery": 0.417,
+   "props": [
+    ",m",
+    "string",
+    "knockdown"
+   ],
+   "input": "2,1"
+  },
+  "2_1_1_2_t8_jun": {
+   "name": "Byakuren Misogi",
+   "dmg": 12,
+   "startup": 0.367,
+   "active": 0.633,
+   "recovery": 0.433,
+   "props": [
+    ",h",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "2,1,1+2"
+  },
+  "2_1_4_t8_jun": {
+   "name": "MEGAMI 2,1,4",
+   "dmg": 7,
+   "startup": 0.167,
+   "active": 0.567,
+   "recovery": 0.517,
+   "props": [
+    ",m",
+    "string",
+    "knockdown"
+   ],
+   "input": "2,1,4"
+  },
+  "2_1_4_1_t8_jun": {
+   "name": "Byakuren Tsukinuki",
+   "dmg": 17,
+   "startup": 0.5,
+   "active": 0.733,
+   "recovery": 0.567,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "2,1,4,1"
+  },
+  "2_1_4_3_t8_jun": {
+   "name": "Byakuren Tamasudare",
+   "dmg": 12,
+   "startup": 0.417,
+   "active": 0.733,
+   "recovery": 0.617,
+   "props": [
+    ",h",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "2,1,4,3"
+  },
+  "2_3_t8_jun": {
+   "name": "Heat Burst",
+   "dmg": 0,
+   "startup": 0.267,
+   "active": 0.783,
+   "recovery": 0.5,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "2+3"
+  },
+  "2_4_t8_jun": {
+   "name": "Katanuki",
+   "dmg": 19,
+   "startup": 0.2,
+   "active": 0.05,
+   "recovery": 0.517,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "2+4"
+  },
+  "3_t8_jun": {
+   "name": "Shion",
+   "dmg": 8,
+   "startup": 0.233,
+   "active": 0.033,
+   "recovery": 0.517,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "3"
+  },
+  "3_1_t8_jun": {
+   "name": "Shion Kannagi",
+   "dmg": 11,
+   "startup": 0.233,
+   "active": 0.483,
+   "recovery": 0.483,
+   "props": [
+    ",h",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "3,1"
+  },
+  "3_4_t8_jun": {
+   "name": "Ryuuntsui - Misogi",
+   "dmg": 24,
+   "startup": 0.383,
+   "active": 0.15,
+   "recovery": 0.4,
+   "props": [
+    "m,M,M",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "3+4"
+  },
+  "4_t8_jun": {
+   "name": "Magic Four",
+   "dmg": 9,
+   "startup": 0.2,
+   "active": 0.017,
+   "recovery": 0.467,
+   "props": [
+    "h",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "4"
+  },
+  "b_1_t8_jun": {
+   "name": "Violet",
+   "dmg": 11,
+   "startup": 0.483,
+   "active": 0.033,
+   "recovery": 0.467,
+   "props": [
+    "L",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+1"
+  },
+  "b_1_2_t8_jun": {
+   "name": "Miare",
+   "dmg": 0,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.167,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+1+2"
+  },
+  "b_1_3_t8_jun": {
+   "name": "Attack Reversal",
+   "dmg": 0,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+1+3"
+  },
+  "t8_jun_b_1_3_p": {
+   "name": "MEGAMI b+1+3,P",
+   "dmg": 14,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+1+3,P"
+  },
+  "b_2_t8_jun": {
+   "name": "MEGAMI b+2",
+   "dmg": 6,
+   "startup": 0.233,
+   "active": 0.033,
+   "recovery": 0.483,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+2"
+  },
+  "b_2_1_t8_jun": {
+   "name": "MEGAMI b+2,1",
+   "dmg": 4,
+   "startup": 0.25,
+   "active": 0.45,
+   "recovery": 0.45,
+   "props": [
+    ",h",
+    "string",
+    "knockdown"
+   ],
+   "input": "b+2,1"
+  },
+  "b_2_1_1_t8_jun": {
+   "name": "Ryuen Saika Shikei",
+   "dmg": 11,
+   "startup": 0.417,
+   "active": 0.7,
+   "recovery": 0.533,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+2,1,1"
+  },
+  "b_2_1_2_t8_jun": {
+   "name": "Ryuen Saika Renken",
+   "dmg": 12,
+   "startup": 0.383,
+   "active": 0.7,
+   "recovery": 0.583,
+   "props": [
+    ",M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+2,1,2"
+  },
+  "b_2_1_4_t8_jun": {
+   "name": "Ryuen Saika Renshuu",
+   "dmg": 13,
+   "startup": 0.383,
+   "active": 0.733,
+   "recovery": 0.5,
+   "props": [
+    ",h",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+2,1,4"
+  },
+  "b_2_2_t8_jun": {
+   "name": "Ryuen Magushi",
+   "dmg": 6,
+   "startup": 0.267,
+   "active": 0.033,
+   "recovery": 0.45,
+   "props": [
+    ",m",
+    "string",
+    "knockdown"
+   ],
+   "input": "b+2,2"
+  },
+  "b_3_t8_jun": {
+   "name": "Dragon Wheel Kick",
+   "dmg": 11,
+   "startup": 0.267,
+   "active": 0.033,
+   "recovery": 0.617,
+   "props": [
+    "m",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+3"
+  },
+  "b_3_2_t8_jun": {
+   "name": "Ryuusha Renken",
+   "dmg": 21,
+   "startup": 0.333,
+   "active": 0.717,
+   "recovery": 0.583,
+   "props": [
+    ",M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+3,2"
+  },
+  "b_3_4_t8_jun": {
+   "name": "Dragon Wheel Leg Cutter",
+   "dmg": 8,
+   "startup": 0.333,
+   "active": 0.75,
+   "recovery": 0.467,
+   "props": [
+    ",L",
+    "string",
+    "knockdown"
+   ],
+   "input": "b+3,4"
+  },
+  "b_4_t8_jun": {
+   "name": "MEGAMI b+4",
+   "dmg": 8,
+   "startup": 0.217,
+   "active": 0.033,
+   "recovery": 0.467,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "b+4"
+  },
+  "b_4_2_t8_jun": {
+   "name": "Shirabyoushi",
+   "dmg": 9,
+   "startup": 0.367,
+   "active": 0.267,
+   "recovery": 0.517,
+   "props": [
+    ",M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "b+4,2"
+  },
+  "back_1_3": {
+   "name": "Twisted Limbs",
+   "dmg": 28,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "BACK.1+3"
+  },
+  "wall_b_b_u_b": {
+   "name": "[[Wall Jump Attack]]",
+   "dmg": 12,
+   "startup": 0.65,
+   "active": 0.05,
+   "recovery": 0.433,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WALL.b,b,U/B"
+  },
+  "d_1_2_t8_jun": {
+   "name": "Kamudo-no-Tsurugi",
+   "dmg": 16,
+   "startup": 0.433,
+   "active": 0.017,
+   "recovery": 0.533,
+   "props": [
+    "M",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d+1+2"
+  },
+  "d_2_t8_jun": {
+   "name": "Narumi",
+   "dmg": 10,
+   "startup": 0.333,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "m",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d+2"
+  },
+  "d_3_4_t8_jun": {
+   "name": "Double Lift Kicks",
+   "dmg": 11,
+   "startup": 0.233,
+   "active": 0.233,
+   "recovery": 0.517,
+   "props": [
+    "l,h",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d+3+4"
+  },
+  "d_4_t8_jun": {
+   "name": "MEGAMI d+4",
+   "dmg": 6,
+   "startup": 0.25,
+   "active": 0.017,
+   "recovery": 0.517,
+   "props": [
+    "L",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d+4"
+  },
+  "d_4_4_t8_jun": {
+   "name": "Suminagashi",
+   "dmg": 11,
+   "startup": 0.417,
+   "active": 0.3,
+   "recovery": 0.6,
+   "props": [
+    ",h",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d+4,4"
+  },
+  "d_b_1": {
+   "name": "MEGAMI d/b+1",
+   "dmg": 4,
+   "startup": 0.25,
+   "active": 0.033,
+   "recovery": 0.467,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+1"
+  },
+  "d_b_1_1_t8_jun": {
+   "name": "MEGAMI d/b+1,1",
+   "dmg": 4,
+   "startup": 0.35,
+   "active": 0.267,
+   "recovery": 0.5,
+   "props": [
+    ",m",
+    "string",
+    "knockdown"
+   ],
+   "input": "d/b+1,1"
+  },
+  "d_b_1_1_1_2_t8_jun": {
+   "name": "Hourai&#039;s Dance",
+   "dmg": 17,
+   "startup": 0.283,
+   "active": 1.183,
+   "recovery": 0.567,
+   "props": [
+    ",m,m,m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b+1,1,1+2"
+  },
+  "d_b_2_t8_jun": {
+   "name": "Ayame",
+   "dmg": 9,
+   "startup": 0.383,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "L",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+2"
+  },
+  "d_b_3_t8_jun": {
+   "name": "Leg Scythe",
+   "dmg": 8,
+   "startup": 0.3,
+   "active": 0.017,
+   "recovery": 0.517,
+   "props": [
+    "L",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+3"
+  },
+  "d_b_4_t8_jun": {
+   "name": "MEGAMI d/b+4",
+   "dmg": 8,
+   "startup": 0.367,
+   "active": 0.05,
+   "recovery": 0.467,
+   "props": [
+    "L",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/b+4"
+  },
+  "d_b_4_1_4": {
+   "name": "Kariashi Hakuro",
+   "dmg": 11,
+   "startup": 0.367,
+   "active": 1.117,
+   "recovery": 0.35,
+   "props": [
+    ",sl,h",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b+4,1+4"
+  },
+  "d_b_4_4_t8_jun": {
+   "name": "MEGAMI d/b+4,4",
+   "dmg": 8,
+   "startup": 0.517,
+   "active": 0.433,
+   "recovery": 0.4,
+   "props": [
+    ",L",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b+4,4"
+  },
+  "d_b_4_4_4_t8_jun": {
+   "name": "Kariashi",
+   "dmg": 15,
+   "startup": 0.517,
+   "active": 0.967,
+   "recovery": 0.4,
+   "props": [
+    ",L",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/b+4,4,4"
+  },
+  "d_f_1_t8_jun": {
+   "name": "Mid Check",
+   "dmg": 6,
+   "startup": 0.217,
+   "active": 0.033,
+   "recovery": 0.35,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+1"
+  },
+  "d_f_1_1_t8_jun": {
+   "name": "Habotan",
+   "dmg": 9,
+   "startup": 0.4,
+   "active": 0.267,
+   "recovery": 0.483,
+   "props": [
+    ",m",
+    "string",
+    "knockdown"
+   ],
+   "input": "d/f+1,1"
+  },
+  "d_f_1_2_t8_jun": {
+   "name": "Aya Stitch",
+   "dmg": 7,
+   "startup": 0.367,
+   "active": 0.283,
+   "recovery": 0.383,
+   "props": [
+    ",h",
+    "string",
+    "knockdown"
+   ],
+   "input": "d/f+1,2"
+  },
+  "d_f_2_t8_jun": {
+   "name": "Mizuho",
+   "dmg": 8,
+   "startup": 0.267,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "m",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+2"
+  },
+  "d_f_2_1_2_t8_jun": {
+   "name": "Ame-no-Murakumo",
+   "dmg": 7,
+   "startup": 0.417,
+   "active": 0.317,
+   "recovery": 0.517,
+   "props": [
+    ",M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+2,1+2"
+  },
+  "d_f_2_3_t8_jun": {
+   "name": "White Mountain",
+   "dmg": 22,
+   "startup": 0.2,
+   "active": 0.017,
+   "recovery": 0.45,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+2+3"
+  },
+  "d_f_3_t8_jun": {
+   "name": "Kazakiri",
+   "dmg": 12,
+   "startup": 0.283,
+   "active": 0.017,
+   "recovery": 0.517,
+   "props": [
+    "m",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+3"
+  },
+  "d_f_3_4": {
+   "name": "MEGAMI d/f+3+4",
+   "dmg": 9,
+   "startup": 0.4,
+   "active": 0.033,
+   "recovery": 0.517,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "d/f+3+4"
+  },
+  "d_f_3_4_1": {
+   "name": "Heavenly Sun Palm",
+   "dmg": 11,
+   "startup": 0.55,
+   "active": 0.45,
+   "recovery": 0.533,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+3+4,1"
+  },
+  "d_f_3_4_4": {
+   "name": "Heavenly Moon Kick",
+   "dmg": 9,
+   "startup": 0.417,
+   "active": 0.45,
+   "recovery": 0.517,
+   "props": [
+    ",L",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+3+4,4"
+  },
+  "d_f_4_t8_jun": {
+   "name": "Katabami",
+   "dmg": 12,
+   "startup": 0.25,
+   "active": 0.017,
+   "recovery": 0.633,
+   "props": [
+    "m",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "d/f+4"
+  },
+  "f_1_t8_jun": {
+   "name": "Izumo Smash",
+   "dmg": 8,
+   "startup": 0.333,
+   "active": 0.017,
+   "recovery": 0.317,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+1"
+  },
+  "f_1_2_t8_jun": {
+   "name": "Inner Peace",
+   "dmg": 3,
+   "startup": 0.2,
+   "active": 0.017,
+   "recovery": 0.4,
+   "props": [
+    "h",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+1+2"
+  },
+  "f_2_t8_jun": {
+   "name": "Demon Slayer",
+   "dmg": 11,
+   "startup": 0.283,
+   "active": 0.033,
+   "recovery": 0.6,
+   "props": [
+    "M",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+2"
+  },
+  "f_2_1_2_t8_jun": {
+   "name": "Ame-no-Habakiri",
+   "dmg": 11,
+   "startup": 0.483,
+   "active": 0.367,
+   "recovery": 0.5,
+   "props": [
+    ",M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+2,1+2"
+  },
+  "f_2_3_t8_jun": {
+   "name": "Wheel Kick",
+   "dmg": 12,
+   "startup": 0.467,
+   "active": 0.033,
+   "recovery": 0.45,
+   "props": [
+    "h",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+2+3"
+  },
+  "f_3_t8_jun": {
+   "name": "MEGAMI f+3",
+   "dmg": 7,
+   "startup": 0.267,
+   "active": 0.017,
+   "recovery": 0.467,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "f+3"
+  },
+  "f_3_2_t8_jun": {
+   "name": "Kanbashira &gt; Izumo Strike",
+   "dmg": 9,
+   "startup": 0.333,
+   "active": 0.383,
+   "recovery": 0.65,
+   "props": [
+    ",h",
+    "string",
+    "knockdown"
+   ],
+   "input": "f+3,2"
+  },
+  "f_3_4_t8_jun": {
+   "name": "Double Kanbashira",
+   "dmg": 12,
+   "startup": 0.333,
+   "active": 0.4,
+   "recovery": 0.583,
+   "props": [
+    ",M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+3,4"
+  },
+  "f_4_t8_jun": {
+   "name": "Getsukankyaku",
+   "dmg": 12,
+   "startup": 0.317,
+   "active": 0.05,
+   "recovery": 0.383,
+   "props": [
+    "h",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f+4"
+  },
+  "f_f_1_2_t8_jun": {
+   "name": "Tokkei - Misogi",
+   "dmg": 18,
+   "startup": 0.367,
+   "active": 0.017,
+   "recovery": 0.533,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,F+1+2"
+  },
+  "f_f_2": {
+   "name": "MEGAMI f,F+2",
+   "dmg": 9,
+   "startup": 0.267,
+   "active": 0.033,
+   "recovery": 0.517,
+   "props": [
+    "m",
+    "special",
+    "knockdown"
+   ],
+   "input": "f,F+2"
+  },
+  "f_f_3_3_4": {
+   "name": "Yukimiguruma",
+   "dmg": 15,
+   "startup": 0.583,
+   "active": 0.45,
+   "recovery": 0.417,
+   "props": [
+    ",m,m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,F+3,3+4"
+  },
+  "f_f_f_3_t8_jun": {
+   "name": "Ame-no-Uzume",
+   "dmg": 16,
+   "startup": 0.4,
+   "active": 0.083,
+   "recovery": 0.45,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "f,f,F+3"
+  },
+  "t8_jun_gen_p_low": {
+   "name": "Amaterasu",
+   "dmg": 11,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "Gen.P (Low)"
+  },
+  "t8_jun_gen_p_throw": {
+   "name": "Throw Reversal",
+   "dmg": 22,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "GEN.P (Throw)"
+  },
+  "h_2_3": {
+   "name": "Yomotsu Ooyumi",
+   "dmg": 28,
+   "startup": 0.217,
+   "active": 1.05,
+   "recovery": 0.017,
+   "props": [
+    "m,m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "H.2+3"
+  },
+  "t8_jun_h_f_1_2_p": {
+   "name": "MEGAMI H.f+1+2,P",
+   "dmg": 0,
+   "startup": 0.2,
+   "active": 0.017,
+   "recovery": 0.5,
+   "props": [
+    "h",
+    "special",
+    "knockdown"
+   ],
+   "input": "H.f+1+2,P"
+  },
+  "hfc_3_4": {
+   "name": "MEGAMI hFC.3+4",
+   "dmg": 11,
+   "startup": 0.35,
+   "active": 0.067,
+   "recovery": 0.4,
+   "props": [
+    "m,m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "hFC.3+4"
+  },
+  "hfc_3_4_3": {
+   "name": "Twin Cloud Kicks",
+   "dmg": 11,
+   "startup": 0.517,
+   "active": 0.717,
+   "recovery": 0.4,
+   "props": [
+    ",m,m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "hFC.3+4,3"
+  },
+  "h_gen_1_1_2": {
+   "name": "Yomotsu Mihashira",
+   "dmg": 32,
+   "startup": 0.333,
+   "active": 0.717,
+   "recovery": 0.417,
+   "props": [
+    "L,M",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "H.GEN.1,1+2"
+  },
+  "izu_1_1": {
+   "name": "Haraede Kannagi",
+   "dmg": 14,
+   "startup": 0.383,
+   "active": 0.267,
+   "recovery": 0.417,
+   "props": [
+    ",h",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "IZU.1,1"
+  },
+  "izu_4": {
+   "name": "MEGAMI IZU.4",
+   "dmg": 6,
+   "startup": 0.317,
+   "active": 0.067,
+   "recovery": 0.617,
+   "props": [
+    "L",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "IZU.4"
+  },
+  "izu_f_1_2": {
+   "name": "Dianthus Garden",
+   "dmg": 12,
+   "startup": 0.267,
+   "active": 0.033,
+   "recovery": 0.533,
+   "props": [
+    "m",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "IZU.f+1+2"
+  },
+  "side_l_1_3": {
+   "name": "Cloud Taste",
+   "dmg": 22,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "SIDE_L.1+3"
+  },
+  "mia_1": {
+   "name": "Ame-no-Sakahoko",
+   "dmg": 17,
+   "startup": 0.4,
+   "active": 0.033,
+   "recovery": 0.517,
+   "props": [
+    "M",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "MIA.1"
+  },
+  "mia_1_2": {
+   "name": "Yakumodachi",
+   "dmg": 9,
+   "startup": 0.333,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "m",
+    "special",
+    "knockdown"
+   ],
+   "input": "MIA.1+2"
+  },
+  "mia_2": {
+   "name": "Ame-no-Nuboko",
+   "dmg": 16,
+   "startup": 0.267,
+   "active": 0.017,
+   "recovery": 0.667,
+   "props": [
+    "sm",
+    "special",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "MIA.2"
+  },
+  "mia_f": {
+   "name": "Genjitsu",
+   "dmg": 0,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.267,
+   "props": [
+    "special",
+    "knockdown"
+   ],
+   "input": "MIA.F"
+  },
+  "r_d_f_1_2": {
+   "name": "Amatsu Izanami",
+   "dmg": 31,
+   "startup": 0.333,
+   "active": 0.033,
+   "recovery": 0.65,
+   "props": [
+    "m,t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "R.d/f+1+2"
+  },
+  "side_r_2_4": {
+   "name": "Wind Wheel",
+   "dmg": 22,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "SIDE_R.2+4"
+  },
+  "u_2": {
+   "name": "Izumo Strike",
+   "dmg": 9,
+   "startup": 0.383,
+   "active": 0.033,
+   "recovery": 0.267,
+   "props": [
+    "h",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u+2"
+  },
+  "u_4_t8_jun": {
+   "name": "Chikura",
+   "dmg": 12,
+   "startup": 0.367,
+   "active": 0.033,
+   "recovery": 0.5,
+   "props": [
+    "m",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u+4"
+  },
+  "u_b_1_2": {
+   "name": "Shinki",
+   "dmg": 28,
+   "startup": 0.95,
+   "active": 0.033,
+   "recovery": 0.617,
+   "props": [
+    "m!",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/b+1+2"
+  },
+  "u_b_b": {
+   "name": "Back Handspring",
+   "dmg": 0,
+   "startup": 0.2,
+   "active": 0.033,
+   "recovery": 0.817,
+   "props": [
+    "sp",
+    "special",
+    "knockdown"
+   ],
+   "input": "U/B,b"
+  },
+  "u_f_1_t8_jun": {
+   "name": "Divine Exile - Heaven",
+   "dmg": 20,
+   "startup": 0.167,
+   "active": 0.017,
+   "recovery": 0.567,
+   "props": [
+    "h,h",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/f+1"
+  },
+  "u_f_1_2": {
+   "name": "Riai",
+   "dmg": 22,
+   "startup": 0.2,
+   "active": 0.017,
+   "recovery": 0.45,
+   "props": [
+    "t",
+    "throw",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/f+1+2"
+  },
+  "u_f_2_t8_jun": {
+   "name": "Totsuka-no-Tsurugi",
+   "dmg": 13,
+   "startup": 0.317,
+   "active": 0.017,
+   "recovery": 0.583,
+   "props": [
+    "M",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/f+2"
+  },
+  "u_f_3_t8_jun": {
+   "name": "Iwato",
+   "dmg": 9,
+   "startup": 0.333,
+   "active": 0.033,
+   "recovery": 0.4,
+   "props": [
+    "m",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/f+3"
+  },
+  "u_f_3_4": {
+   "name": "Saiuntsui",
+   "dmg": 14,
+   "startup": 0.333,
+   "active": 0.183,
+   "recovery": 0.467,
+   "props": [
+    "m,M",
+    "strike",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/f+3+4"
+  },
+  "u_f_4": {
+   "name": "MEGAMI u/f+4",
+   "dmg": 6,
+   "startup": 0.267,
+   "active": 0.05,
+   "recovery": 0.7,
+   "props": [
+    "m",
+    "strike",
+    "knockdown"
+   ],
+   "input": "u/f+4"
+  },
+  "u_f_4_3_t8_jun": {
+   "name": "Housenka - Misogi",
+   "dmg": 16,
+   "startup": 0.483,
+   "active": 0.35,
+   "recovery": 0.517,
+   "props": [
+    ",m,M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "u/f+4,3"
+  },
+  "ws_1_1": {
+   "name": "MEGAMI WS.1,1",
+   "dmg": 4,
+   "startup": 0.25,
+   "active": 0.317,
+   "recovery": 0.45,
+   "props": [
+    ",h",
+    "string",
+    "knockdown"
+   ],
+   "input": "WS.1,1"
+  },
+  "ws_1_1_1": {
+   "name": "Tenkan Saika Shikei",
+   "dmg": 11,
+   "startup": 0.417,
+   "active": 0.567,
+   "recovery": 0.533,
+   "props": [
+    ",m",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.1,1,1"
+  },
+  "ws_1_1_2": {
+   "name": "Tenkan Saika Renken",
+   "dmg": 12,
+   "startup": 0.383,
+   "active": 0.567,
+   "recovery": 0.583,
+   "props": [
+    ",M",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.1,1,2"
+  },
+  "ws_1_1_4": {
+   "name": "Tenkan Saika Renshuu",
+   "dmg": 13,
+   "startup": 0.383,
+   "active": 0.6,
+   "recovery": 0.5,
+   "props": [
+    ",h",
+    "string",
+    "knockdown",
+    "heavy"
+   ],
+   "input": "WS.1,1,4"
+  }
+ }
+}

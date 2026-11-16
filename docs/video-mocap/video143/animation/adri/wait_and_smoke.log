@@ -1,0 +1,66 @@
+=== waiter started Thu Nov  5 04:03:20 UTC 2026 ===
+waiting for slot (1/180): 10552 
+waiting for slot (2/180): 10552 
+waiting for slot (3/180): 10552 
+waiting for slot (4/180): 10552 
+waiting for slot (5/180): 10552 
+waiting for slot (6/180): 10552 
+waiting for slot (7/180): 10552 
+waiting for slot (8/180): 10552 
+waiting for slot (9/180): 10552 
+waiting for slot (10/180): 10552 
+waiting for slot (11/180): 10552 
+waiting for slot (12/180): 10552 
+waiting for slot (13/180): 10552 
+waiting for slot (14/180): 10552 
+waiting for slot (15/180): 10552 
+waiting for slot (16/180): 10552 
+waiting for slot (17/180): 10552 
+waiting for slot (18/180): 10552 
+waiting for slot (19/180): 10552 
+waiting for slot (20/180): 10552 
+waiting for slot (21/180): 10552 
+waiting for slot (22/180): 10552 
+waiting for slot (23/180): 10552 
+waiting for slot (24/180): 10552 
+waiting for slot (25/180): 10552 
+waiting for slot (26/180): 10552 
+waiting for slot (27/180): 10552 
+waiting for slot (28/180): 10552 
+waiting for slot (29/180): 10552 
+waiting for slot (30/180): 10552 
+waiting for slot (31/180): 10552 
+waiting for slot (32/180): 10552 
+waiting for slot (33/180): 10552 
+waiting for slot (34/180): 10552 
+waiting for slot (35/180): 10552 
+waiting for slot (36/180): 10552 
+waiting for slot (37/180): 10552 
+waiting for slot (38/180): 10552 
+waiting for slot (39/180): 10552 
+waiting for slot (40/180): 10552 
+waiting for slot (41/180): 10552 
+waiting for slot (42/180): 10552 
+waiting for slot (43/180): 10552 
+waiting for slot (44/180): 10552 
+waiting for slot (45/180): 10552 
+waiting for slot (46/180): 10552 
+waiting for slot (47/180): 10552 
+waiting for slot (48/180): 10552 
+waiting for slot (49/180): 10552 
+waiting for slot (50/180): 10552 
+waiting for slot (51/180): 10552 
+waiting for slot (52/180): 10552 
+waiting for slot (53/180): 10552 
+slot free after 54 checks
+=== smoke frame 1 Thu Nov  5 04:56:34 UTC 2026 ===
+00:02.689  blend            | Read blend: "/home/hatch/workspace/video-mocap/video143/animation/adri/adri_face.blend"
+00:06.092  anim.driver      | WARNING Invalid driver on Armature 'rig' - ["__Blow Up_Anus(fin)"][0]
+00:06.092  anim.driver      | WARNING Invalid driver on Armature 'rig' - ["__Blow Up_Majora(fin)"][0]
+SCENE_CAM Wide Cam RES 640 640 WORLD World
+USING_CAM Close Cam
+Couldn't open libEGL.so.1: libEGL.so.1: cannot open shared object file: No such file or directory
+/home/hatch/workspace/video-mocap/video143/animation/adri/wait_and_smoke.sh: line 24: 31219 Aborted                 "$BLENDER" -b -t 2 -noaudio "$BLEND" --python "$SCRIPT" -- "$OUTDIR" 1 1 1 480 24
+smoke exit 134
+ls: cannot access '/home/hatch/workspace/video-mocap/video143/animation/adri/video_frames/f0001.png': No such file or directory
+=== waiter done Thu Nov  5 04:56:42 UTC 2026 ===

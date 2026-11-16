@@ -1,0 +1,25 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793832518.459305    8066 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832518.682499    8066 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832519.357417    8070 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1793832519.981712    8075 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832520.269038    8075 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832533.097303    8099 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832534.163097    8101 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832540.068002    8121 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[ WARN:0@100.878] global cap_ffmpeg_impl.hpp:453 _opencv_ffmpeg_interrupt_callback Stream timeout triggered after 49881.602922 ms
+[NULL @ 0x383ac400] Invalid NAL unit size (15058 > 6988).
+[NULL @ 0x383ac400] missing picture in access unit with size 6992
+[h264 @ 0x38558640] Invalid NAL unit size (15058 > 6988).
+[h264 @ 0x38558640] Error splitting the input into NAL units.
+W0000 00:00:1793832601.075684    8356 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x38395100] stream 1, offset 0x1b73a: partial file
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x38395100] stream 0, offset 0x1b93c: partial file
+v041_pose.csv 3 rows
+v041_face_mesh.csv 3 rows
+v041_face_blendshapes.csv 3 rows
+v041_eyes_lips.csv 3 rows
+v041_hands.csv 3 rows
+v041_body_params.csv 3 rows
+{"frames": 3, "fps": 30.0, "pose_det": 2, "face_det": 0, "hand_frames": 0}

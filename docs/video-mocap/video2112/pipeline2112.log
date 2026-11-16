@@ -1,0 +1,47 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794113592.963429   41684 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113594.273231   41684 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113594.557586   41708 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794113594.761946   41716 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113595.079321   41716 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113595.660668   41725 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113595.882304   41725 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113596.071783   41739 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113597.672763   41684 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+h264 copy: 278 frames (matches source)
+== stage track ==
+frame 60 pose=True face=False hands=0
+frame 120 pose=True face=False hands=0
+frame 180 pose=True face=False hands=0
+frame 240 pose=True face=False hands=0
+W0000 00:00:1794113979.497066   43699 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1794113979.776846   43702 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794113980.196096   43702 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114194.948373   44618 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== stage pose_recover ==
+== stage clean ==
+== stage recover ==
+== stage regions ==
+regions frame 60 view=front
+regions frame 120 view=back
+regions frame 180 view=side
+regions frame 240 view=front
+Traceback (most recent call last):
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 1486, in <module>
+    main()
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 1471, in main
+    log["stages"]["regions"] = stage_regions(d, vid, W, H)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 940, in stage_regions
+    write_csv(out_p, rows)
+  File "/home/hatch/workspace/video-mocap/mocap_pipeline.py", line 108, in write_csv
+    with open(path, "w", newline="") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/hatch/workspace/video-mocap/video2112/v2112_body_regions.csv'
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794114514.660512   45475 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794114514.864410   45479 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114514.998250   45479 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794114576.699077   45605 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.

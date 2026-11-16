@@ -1,0 +1,2 @@
+# Index entry — video 382 (reconcile against current MASTER-INDEX.json, do not append blindly)
+{"video": 382, "share": "https://www.facebook.com/share/r/1CVbFBADy3/", "share_code": "1CVbFBADy3", "reel": "1421948686271666", "canonical_url": "https://www.facebook.com/reel/1421948686271666/", "status": "tracked", "frames": 660, "pose": "659/660", "face": "101/660", "hands": "186/660", "teaches": "frontal face + dumbbell squat cycle", "batch": "batch15"}

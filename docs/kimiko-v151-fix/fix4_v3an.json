@@ -1,0 +1,87 @@
+{
+ "source": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v3an.blend",
+ "flipped_outward": [
+  "ANUS_IAS_Ring",
+  "ANUS_EAS_Ring"
+ ],
+ "tube_collision_removed": true,
+ "surface_deform_on_anatomy": {
+  "ANUS_CanalTube": true,
+  "ANUS_IAS_Ring": true,
+  "ANUS_EAS_Ring": true
+ },
+ "bake_done": true,
+ "verify": {
+  "frame_1": {
+   "tube_rim_centre": [
+    0.0404,
+    -0.0098,
+    0.9391
+   ],
+   "tube_rim_diameter_m": 0.0074,
+   "anus_centroid_eval": [
+    0.0404,
+    -0.0121,
+    0.9401
+   ],
+   "rim_to_anus_mm": 2.54,
+   "skin_opening": {
+    "x_extent_m": 0.0084,
+    "y_extent_m": 0.0094,
+    "boundary_verts": 44
+   }
+  },
+  "frame_63": {
+   "tube_rim_centre": [
+    -0.0481,
+    0.3269,
+    0.843
+   ],
+   "tube_rim_diameter_m": 0.0039,
+   "anus_centroid_eval": [
+    0.0055,
+    0.1186,
+    0.9077
+   ],
+   "rim_to_anus_mm": 224.65,
+   "skin_opening": {
+    "x_extent_m": 0.0024,
+    "y_extent_m": 0.0091,
+    "boundary_verts": 44
+   }
+  },
+  "frame_160": {
+   "tube_rim_centre": [
+    -0.167,
+    0.0549,
+    0.8458
+   ],
+   "tube_rim_diameter_m": 0.0054,
+   "anus_centroid_eval": [
+    -0.0519,
+    -0.0155,
+    0.9095
+   ],
+   "rim_to_anus_mm": 149.18,
+   "skin_opening": {
+    "x_extent_m": 0.0038,
+    "y_extent_m": 0.0093,
+    "boundary_verts": 44
+   }
+  },
+  "driver_eval": {
+   "1": {
+    "anus_relax": 0.083,
+    "tube_open": 0.083
+   },
+   "63": {
+    "anus_relax": 1.0,
+    "tube_open": 1.0
+   },
+   "160": {
+    "anus_relax": 0.0,
+    "tube_open": 0.0
+   }
+  }
+ }
+}

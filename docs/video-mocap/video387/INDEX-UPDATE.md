@@ -1,0 +1,2 @@
+# Index entry — video 387 (reconcile against current MASTER-INDEX.json, do not append blindly)
+{"video": 387, "share": "https://www.facebook.com/share/r/1CG2onGcaX/", "share_code": "1CG2onGcaX", "reel": "1557688869716926", "canonical_url": "https://www.facebook.com/reel/1557688869716926/", "status": "tracked", "frames": 538, "pose": "536/538", "face": "538/538", "hands": "0/538", "teaches": "extreme face performance + tongue-out reference", "batch": "batch15"}

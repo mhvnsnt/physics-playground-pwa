@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Physique Lab</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.svg">
+<link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="vendor/lil-gui/lil-gui.min.css">
+<style>
+/* Perf patch v44: bright first paint, never a black blank page. */
+html,body{background:#e8eef6;color:#16202e}
+#plBootShell{position:fixed;inset:0;z-index:10000;background:#e8eef6;color:#16202e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:system-ui,sans-serif}
+#plBootShell.is-hidden{display:none}
+#plBootShell .pl-bar{width:min(280px,80vw);height:10px;border-radius:6px;background:#c7d3e2;overflow:hidden}
+#plBootShell .pl-fill{height:100%;width:40%;background:#2f7fe0;border-radius:6px;animation:plload 1.2s ease-in-out infinite alternate}
+@keyframes plload{from{width:20%}to{width:80%}}
+#plError{position:fixed;inset:0;z-index:10001;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(232,238,246,.92)}
+#plError.is-hidden{display:none}
+.pl-error-card{background:#fff;border:2px solid #c0392b;border-radius:12px;padding:20px;max-width:420px;text-align:center;font-family:system-ui,sans-serif;color:#16202e}
+.pl-error-card button{padding:12px 18px;margin:6px;border-radius:8px;border:1px solid #2f7fe0;background:#2f7fe0;color:#fff;font-size:16px}
+.canvas-wrap{background:#dfe8f2 !important}
+</style>
+<script src="lab/lab-perf-boot.js"></script>
+</head>
+<body>
+<div id="plBootShell" role="status" aria-live="polite">
+<h1 style="margin:0">Physique Lab</h1>
+<p style="margin:0">Loading the fast way&hellip; only the main screen loads first.</p>
+<div class="pl-bar"><div class="pl-fill"></div></div>
+<p style="margin:0;font-size:14px">Nothing big downloads until you pick it. If this stays, tap Retry on any message that appears.</p>
+<noscript><p>Physique Lab needs JavaScript turned on.</p></noscript>
+</div>
+
+<header class="app-header">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="4" fill="#58a6ff"/>
+      <ellipse cx="16" cy="16" rx="13" ry="6" fill="none" stroke="#58a6ff" stroke-width="2" transform="rotate(-24 16 16)"/>
+      <circle cx="27" cy="10" r="2.4" fill="#f778ba"/>
+    </svg>
+    <span class="brand-name">Physique Lab</span>
+  </div>
+  <div class="scene-name" id="sceneName">Models</div>
+</header>
+
+<main class="app-main">
+  <!-- DEMOS -->
+  <section id="tab-demos" class="tab-panel" aria-label="Demos">
+    <div class="archive-bar"><button class="btn btn-back" type="button" data-goto="tab-archive">‹ Archive</button><span>2D demos (legacy)</span></div>
+    <div class="demo-layout">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="world"></canvas>
+        <div class="toast" id="toast" aria-live="polite"></div>
+      </div>
+      <div class="demo-side">
+        <div class="hint-bar" id="hintBar"></div>
+        <div class="demo-controls">
+          <div class="scene-dots" id="sceneDots" role="tablist" aria-label="Demo scenes"></div>
+          <div class="control-row">
+            <button class="btn" id="btnReset" type="button">Reset</button>
+            <button class="btn" id="btnGravity" type="button" aria-pressed="true">Gravity: on</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section id="tab-models" class="tab-panel is-active" aria-label="3D Models">
+    <div class="demo-layout">
+      <div class="canvas-wrap" id="viewerWrap">
+        <canvas id="viewer"></canvas>
+        <div class="model-loading is-hidden" id="modelLoading" aria-live="polite">
+          <div class="ml-bar"><div class="ml-fill" id="modelLoadBar"></div></div>
+          <div class="ml-pct" id="modelLoadPct">0%</div>
+        </div>
+        <div class="terabox-card is-hidden" id="teraboxCard">
+          <div class="tb-title" id="teraboxName"></div>
+          <p class="tb-notes" id="teraboxNotes"></p>
+          <button class="btn" id="btnTerabox" type="button">Open TeraBox</button>
+        </div>
+        <div class="toast" id="modelToast" aria-live="polite"></div>
+      </div>
+      <div class="demo-side">
+        <div class="hint-bar"><b>1 finger</b> rotate &middot; <b>2 fingers</b> pinch zoom + pan</div>
+        <div class="viewer-name" id="viewerName">Models</div>
+        <div class="local-load" id="localLoad">
+          <div class="ll-head"><b>Load from this device</b><span class="ll-priv">Stays on your device · never uploaded</span></div>
+          <div class="ll-actions">
+            <button class="btn btn-primary" id="llFiles" type="button">Open files…</button>
+            <button class="btn" id="llFolder" type="button">Open folder…</button>
+          </div>
+          <div class="ll-drop" id="llDrop">or drop .glb / .gltf / .fbx (+ textures) here</div>
+          <input type="file" id="llInput" multiple accept=".glb,.gltf,.fbx,.bin,.png,.jpg,.jpeg,.webp,.ktx2,.tga" hidden>
+          <input type="file" id="llDirInput" webkitdirectory multiple hidden>
+          <div class="ll-current is-hidden" id="llCurrent">
+            <span id="llCurName"></span>
+            <button class="btn" id="llToLab" type="button">Test in Lab ›</button>
+            <button class="btn btn-danger" id="llForget" type="button">Remove</button>
+          </div>
+        </div>
+        <div class="model-list" id="modelList" role="listbox" aria-label="Models"></div>
+        <div class="control-row">
+          <select class="clip-select" id="clipSelect" aria-label="Animation clip" disabled></select>
+          <button class="btn" id="btnModelPlay" type="button" aria-pressed="true">Pause</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section id="tab-lab" class="tab-panel" aria-label="Physics Lab">
+    <div class="demo-layout">
+      <div class="canvas-wrap" id="labWrap">
+        <canvas id="labCanvas"></canvas>
+        <div class="model-loading is-hidden" id="labLoading" aria-live="polite">
+          <div class="ml-bar"><div class="ml-fill" id="labLoadBar"></div></div>
+          <div class="ml-pct" id="labLoadPct">0%</div>
+        </div>
+        <div class="toast" id="labToast" aria-live="polite"></div>
+      </div>
+      <div class="demo-side lab-side">
+        <div class="hint-bar" id="labHint">Pick a model, then a lab to begin.</div>
+        <div class="model-list" id="labModelList" role="listbox" aria-label="Lab model"></div>
+        <div id="labPicker" class="lab-picker" role="listbox" aria-label="Physics labs"></div>
+        <div id="labActive" class="is-hidden">
+          <div class="lab-bar">
+            <button class="btn btn-back" id="labBack" type="button">‹ Labs</button>
+            <span class="lab-title" id="labTitle"></span>
+          </div>
+          <div id="labControls" class="lab-controls"></div>
+          <div id="labView" class="lab-controls"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="tab-library" class="tab-panel" aria-label="Library">
+    <div class="library-body">
+      <h1>Library</h1>
+      <p>Everything in the physics sandbox, one hop away.</p>
+      <h2>GitHub repos</h2>
+      <p class="fine">This app lives in mhvnsnt/physics-playground-pwa. Cards marked "separate Blender repo" point to mhvnsnt/blend-physics-playground, where that Blender content actually lives — they are not this app's repo.</p>
+      <div class="lib-list">
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/addons"><span class="t">addons/ (separate Blender repo)</span><span class="d">Wiggle 2 (x2), Ragdoll Kitten, Molecular+, BlenRig, VRM spring bones</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/tools/physics-engines"><span class="t">tools/physics-engines/ (separate Blender repo)</span><span class="d">MuJoCo, PyBullet, Pymunk ragdoll demos + install</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/tools/character-gen"><span class="t">tools/character-gen/ (separate Blender repo)</span><span class="d">MB-Lab parametric character generator</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/physics-playground-pwa/tree/main/examples/quaternius"><span class="t">examples/quaternius/ (this app)</span><span class="d">6 CC0 rigged practice bodies (also viewable in MODELS)</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/examples/pantera-tail"><span class="t">examples/pantera-tail/ (separate Blender repo)</span><span class="d">Tail jiggle rig scripts + proof video</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/practice"><span class="t">practice/ (separate Blender repo)</span><span class="d">7 drill docs: posing, jiggle, cloth, ragdoll, binding, rigging, soft-body</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/scenes"><span class="t">scenes/ (separate Blender repo)</span><span class="d">demo_playground.blend + scarlett_playground.blend stages</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/blend-physics-playground/tree/main/scripts"><span class="t">scripts/ (separate Blender repo)</span><span class="d">Jiggle-bone setup, demo scene builders</span></a>
+        <a class="lib-card" href="https://github.com/mhvnsnt/physics-playground-pwa/tree/main/docs"><span class="t">docs/ (this app)</span><span class="d">Grey-area source leads (labeled by pull purpose)</span></a>
+      </div>
+      <h2>TeraBox</h2>
+      <div class="lib-list">
+        <a class="lib-card" href="https://www.terabox.com"><span class="t">/blend-physics-playground/grey-area/wrestling-moves/</span><span class="d">28 wrestling-move files (27 FBX + 1 GLB) — open in the TeraBox app/site, navigate to this folder</span></a>
+        <a class="lib-card" href="https://www.terabox.com"><span class="t">Scarlett_tqZQxXx.blend</span><span class="d">514 MB practice model — All Files root on TeraBox</span></a>
+      </div>
+      <h2>Sources &amp; licenses</h2>
+      <p class="fine">three.js r147 + fflate (MIT), matter-js (MIT), hammer.js (MIT), marked (MIT) — vendored in <code>vendor/</code> with licenses. Quaternius models CC0. Addons GPL-3.0 (see their SOURCE.md files).</p>
+    </div>
+  </section>
+
+  <!-- DRILLS -->
+  <section id="tab-drills" class="tab-panel" aria-label="Drills">
+    <div class="archive-bar"><button class="btn btn-back" type="button" data-goto="tab-archive">‹ Archive</button><span>Practice drills (legacy)</span></div>
+    <div class="drill-list" id="drillList"></div>
+    <article class="drill-reader is-hidden" id="drillReader">
+      <button class="btn btn-back" id="drillBack" type="button">← All drills</button>
+      <div class="drill-body" id="drillBody"></div>
+    </article>
+  </section>
+
+  <!-- ARCHIVE: legacy 2D prototype content, kept intact but out of the main flow -->
+  <section id="tab-archive" class="tab-panel" aria-label="Archive">
+    <div class="archive-body">
+      <div class="archive-bar"><button class="btn btn-back" type="button" data-goto="tab-models">‹ Models</button><span>Archive</span></div>
+      <p class="fine">Earlier 2D prototypes, kept for reference. The sandbox itself is 3D and built around real models: use <b>Models</b> and <b>Lab</b>.</p>
+      <button class="archive-card" type="button" data-goto="tab-demos"><b>2D physics demos</b><span>Matter.js ragdoll, jiggle tower, zero-g orbit</span></button>
+      <button class="archive-card" type="button" data-goto="tab-drills"><b>Practice drills</b><span>Markdown drill notes</span></button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="tab-about" class="tab-panel" aria-label="About">
+    <div class="about-body">
+      <h1>Physique Lab</h1>
+      <p>Physique Lab is a mobile-first 3D character physics sandbox. Inspect
+      real rigged models, tune jiggle, soft-body (XPBD), ragdoll (Rapier), face and visemes,
+      foot IK, and moveset frame data, and run two-model fights with an AI test harness.
+      Roster includes the Western Heart fighters Pond, Ryusan, Tobi, Menajerii, Megami and
+      Chatur with their real Western Heart movesets and per-character physics profiles.
+      Stills and video can be captured from any lab. The older 2D demos and drills are under <b>Archive</b>.</p>
+      <h2>Gestures</h2>
+      <ul class="gesture-list">
+        <li><b>Tap</b> — spawn a ball (or select a body)</li>
+        <li><b>Double-tap</b> — shockwave blast</li>
+        <li><b>Press &amp; hold</b> — grab a body, release to fling it</li>
+        <li><b>Drag</b> — pull bodies around on a spring</li>
+        <li><b>Pinch</b> — zoom the camera</li>
+        <li><b>Two-finger drag</b> — pan the camera</li>
+        <li><b>Swipe ←/→</b> — switch demo scenes</li>
+      </ul>
+      <h2>Open-source stack</h2>
+      <ul class="stack-list">
+        <li><b>matter-js</b> — 2D physics engine (MIT)</li>
+        <li><b>hammer.js</b> — touch gesture recognition (MIT)</li>
+        <li><b>marked</b> — markdown rendering (MIT)</li>
+      </ul>
+      <p class="fine">Vendored dist files + licenses live in <code>vendor/</code>.
+      Works offline once loaded (service worker).</p>
+      <a class="btn btn-link" href="https://github.com/mhvnsnt/physics-playground-pwa">GitHub repo →</a>
+    </div>
+  </section>
+</main>
+
+<nav class="tab-bar" aria-label="Main tabs">
+  <button class="tab-btn archive-tab" data-tab="tab-demos" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-24 12 12)"/></svg>
+    <span>Demos</span>
+  </button>
+  <button class="tab-btn is-active" data-tab="tab-models" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 2v10m0 0l9-5m-9 5L3 7" stroke="currentColor" stroke-width="1.8"/></svg>
+    <span>Models</span>
+  </button>
+  <button class="tab-btn" data-tab="tab-lab" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5.2L4.6 17.6a2 2 0 0 0 1.8 2.9h11.2a2 2 0 0 0 1.8-2.9L14 8.2V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 14.5h8.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Lab</span>
+  </button>
+  <button class="tab-btn archive-tab" data-tab="tab-drills" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Drills</span>
+  </button>
+  <button class="tab-btn" data-tab="tab-library" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM10 4h5v16h-5zM16 4h4v16h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span>Library</span>
+  </button>
+  <button class="tab-btn" data-tab="tab-archive" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Archive</span>
+  </button>
+  <button class="tab-btn" data-tab="tab-about" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg>
+    <span>About</span>
+  </button>
+</nav>
+
+<script defer src="vendor/matter-js/matter.min.js"></script>
+<script defer src="vendor/hammerjs/hammer.min.js"></script>
+<script defer src="vendor/marked/marked.min.js"></script>
+<script defer src="vendor/three/three.min.js"></script>
+<script defer src="vendor/three/fflate.min.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/three/FBXLoader.js -->
+<script defer src="vendor/three/GLTFLoader.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/three/RGBELoader.js -->
+<script type="module">import { MeshoptDecoder } from './vendor/three/meshopt_decoder.mjs'; window.MeshoptDecoder = MeshoptDecoder;</script>
+<script defer src="vendor/three/OrbitControls.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/zzfx/ZzFX.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: vendor/lil-gui/lil-gui.umd.min.js -->
+<script defer src="content/models-data.js"></script>
+<script defer src="lab/lab-models-shim.js"></script>
+<script defer src="content/props-data.js"></script>
+<script defer src="content/scenes-data.js"></script>
+<script defer src="app.js"></script>
+<script defer src="lab/core/rig.js"></script>
+<script defer src="lab/core/model-prep.js"></script>
+<script defer src="lab/core/model-restore.js"></script>
+<script defer src="model-viewer.js"></script>
+<script defer src="local-models.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/xpbd.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/moveset.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/capture.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/rapier-loader.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/face.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/face-landmarker.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/humanoid.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/core/fight-ai.js -->
+<script defer src="lab/lab-world-save.js"></script>
+<script defer src="lab/lab.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-jiggle.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-softbody.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-fluid.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-ragdoll.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-face.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-morph.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-inspect.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-rig.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-moveset.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-fight.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-capture.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-funnel.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-autonomic.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-collection.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-touch.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-save.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-rapier-bridge.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-exertion.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-bulge.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-glbimport.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-biomech.js -->
+      <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-original-viewer.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-mocap.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-faceparams.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-showcase.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-videodownloader.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-anatomy.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-anatomy-layers.js -->
+<script defer src="lab/lab-boot.js"></script>
+<script defer src="lab/lab-mainmenu-v2.js"></script>
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-cleanui.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-top5.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-live-minis.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-all-menus.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-livemenu.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-animation-library.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-animlib.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-life-systems.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-expansion.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-gamestart.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-laezel-modes.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-immersive-menus.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-life.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-world.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-adult.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-studio.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-physics.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-facevoice.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-save.js -->
+  <!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-scaling-platform.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-organized.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/vendor/tween-18.0.0.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v3.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v3-scaling.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v4-world.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v4-life.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v5-world.js -->
+<!-- perf v45: lazy-loaded on demand via PerfLoad, not on boot: lab/lab-menus-v6-world.js (Menus v6, current menu set, loaded with v5 by the lab-menus group) -->
+</body>
+</html>

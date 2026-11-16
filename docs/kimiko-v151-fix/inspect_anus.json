@@ -1,0 +1,3036 @@
+{
+ "objects": [
+  {
+   "name": "Genesis 8 Female Eyelashes Mesh",
+   "type": "MESH",
+   "parent": "Kiriko"
+  },
+  {
+   "name": "GZM_Ball",
+   "type": "EMPTY",
+   "parent": null
+  },
+  {
+   "name": "GZM_Circle",
+   "type": "EMPTY",
+   "parent": null
+  },
+  {
+   "name": "GZM_Cone",
+   "type": "EMPTY",
+   "parent": null
+  },
+  {
+   "name": "GZM_Cube",
+   "type": "EMPTY",
+   "parent": null
+  },
+  {
+   "name": "GZM_Foot",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "GZM_Gaze",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "GZM_Knuckle",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "GZM_MJaw",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "GZM_MTongue",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "GZM_Pectoral",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "Kiriko",
+   "type": "ARMATURE",
+   "parent": null
+  },
+  {
+   "name": "Kiriko Eyebrowns Mesh",
+   "type": "MESH",
+   "parent": "Kiriko"
+  },
+  {
+   "name": "Kiriko Hair Mesh",
+   "type": "MESH",
+   "parent": "Kiriko"
+  },
+  {
+   "name": "Kiriko Mesh",
+   "type": "MESH",
+   "parent": "Kiriko"
+  },
+  {
+   "name": "Kiriko Mesh.belly_sim",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "Kiriko Mesh.breast_L_sim",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "Kiriko Mesh.breast_R_sim",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "Kiriko Mesh.pelvis_rear_sim",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "Kiriko Mesh.thigh_L_sim",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "Kiriko Mesh.thigh_R_sim",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "Kiriko_RIGIFY",
+   "type": "ARMATURE",
+   "parent": null
+  },
+  {
+   "name": "Mask",
+   "type": "MESH",
+   "parent": "Kiriko_RIGIFY"
+  },
+  {
+   "name": "PS Panty Mesh",
+   "type": "MESH",
+   "parent": "Kiriko"
+  },
+  {
+   "name": "WGT-rig_chest",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.01.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.01.L.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.01.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.01.R.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.01_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.01_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.01_master.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.01_master.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.02.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.02.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.03.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_index.03.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.01.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.01.L.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.01.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.01.R.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.01_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.01_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.01_master.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.01_master.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.02.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.02.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.03.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_middle.03.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.L.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.01.R.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_master.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.01_master.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.02.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.02.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.03.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_pinky.03.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.01.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.01.L.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.01.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.01.R.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.01_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.01_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.01_master.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.01_master.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.02.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.02.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.03.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_f_ring.03.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_fk.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_fk.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_heel_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_heel_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_spin_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_spin_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_tweak.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_foot_tweak.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_forearm_fk.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_forearm_fk.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.L.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_forearm_tweak.R.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_hand_fk.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_hand_fk.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_hand_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_hand_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_hand_tweak.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_hand_tweak.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_head",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_hips",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_neck",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_palm.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_palm.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_root",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_shin_fk.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_shin_fk.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_shin_tweak.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_shin_tweak.L.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_shin_tweak.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_shin_tweak.R.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_shoulder.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_shoulder.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_spine_fk",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_spine_fk.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_spine_fk.002",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_spine_fk.003",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_spine_fk.004",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_fk.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_fk.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_ik_target.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_ik_target.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_parent.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_parent.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.L.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thigh_tweak.R.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.01.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.01.L.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.01.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.01.R.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.01_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.01_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.01_master.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.01_master.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.02.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.02.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.03.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_thumb.03.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_toe_fk.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_toe_fk.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_toe_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_toe_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_torso",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_tweak_spine",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_tweak_spine.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_tweak_spine.002",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_tweak_spine.003",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_tweak_spine.004",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_tweak_spine.005",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_tweak_spine.006",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_fk.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_fk.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik_target.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_ik_target.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_parent.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_parent.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.L.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_upper_arm_tweak.R.001",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_VIS_thigh_ik_pole.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_VIS_thigh_ik_pole.R",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_VIS_upper_arm_ik_pole.L",
+   "type": "MESH",
+   "parent": null
+  },
+  {
+   "name": "WGT-rig_VIS_upper_arm_ik_pole.R",
+   "type": "MESH",
+   "parent": null
+  }
+ ],
+ "shape_keys": {},
+ "drivers": [],
+ "bones_pelvis": [
+  {
+   "name": "Kiriko",
+   "bones": [
+    {
+     "name": "hip",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "tail_local": [
+      4.614439603756182e-05,
+      -0.004327257163822651,
+      0.943514347076416
+     ],
+     "parent": null
+    },
+    {
+     "name": "pelvis",
+     "head_local": [
+      6.0006397688994184e-05,
+      -0.005497709847986698,
+      1.1158100366592407
+     ],
+     "tail_local": [
+      6.0006397688994184e-05,
+      -0.005497717298567295,
+      0.9414218664169312
+     ],
+     "parent": "hip"
+    },
+    {
+     "name": "lThighBend",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.13056643307209015,
+      0.020974911749362946,
+      0.7926583886146545
+     ],
+     "parent": "pelvis"
+    },
+    {
+     "name": "lThighTwist",
+     "head_local": [
+      0.1243010014295578,
+      0.014538099057972431,
+      0.7918540239334106
+     ],
+     "tail_local": [
+      0.15432316064834595,
+      0.018989933654665947,
+      0.574005663394928
+     ],
+     "parent": "lThighBend"
+    },
+    {
+     "name": "rThighBend",
+     "head_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.13037094473838806,
+      0.020912369713187218,
+      0.7926778793334961
+     ],
+     "parent": "pelvis"
+    },
+    {
+     "name": "rThighTwist",
+     "head_local": [
+      -0.12414299696683884,
+      0.014499099925160408,
+      0.7919270396232605
+     ],
+     "tail_local": [
+      -0.1541597843170166,
+      0.018950138241052628,
+      0.5741176605224609
+     ],
+     "parent": "rThighBend"
+    }
+   ]
+  },
+  {
+   "name": "Kiriko_RIGIFY",
+   "bones": [
+    {
+     "name": "DEF-spine",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327257163822651,
+      0.943514347076416
+     ],
+     "tail_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "DEF-spine.001",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "tail_local": [
+      8.291419362649322e-05,
+      -0.006519970018416643,
+      1.1893999576568604
+     ],
+     "parent": "DEF-spine"
+    },
+    {
+     "name": "DEF-spine.002",
+     "head_local": [
+      8.291419362649322e-05,
+      -0.006519970018416643,
+      1.1893999576568604
+     ],
+     "tail_local": [
+      8.145540050463751e-05,
+      -0.011644099839031696,
+      1.258020043373108
+     ],
+     "parent": "DEF-spine.001"
+    },
+    {
+     "name": "DEF-spine.003",
+     "head_local": [
+      8.145540050463751e-05,
+      -0.011644099839031696,
+      1.258020043373108
+     ],
+     "tail_local": [
+      0.00010084099631058052,
+      0.018427498638629913,
+      1.3807499408721924
+     ],
+     "parent": "DEF-spine.002"
+    },
+    {
+     "name": "DEF-spine.004",
+     "head_local": [
+      0.00010084099631058052,
+      0.018427498638629913,
+      1.3807499408721924
+     ],
+     "tail_local": [
+      -2.973220034618862e-05,
+      0.039427198469638824,
+      1.5556598901748657
+     ],
+     "parent": "DEF-spine.003"
+    },
+    {
+     "name": "DEF-spine.005",
+     "head_local": [
+      -2.973220034618862e-05,
+      0.039427198469638824,
+      1.5556598901748657
+     ],
+     "tail_local": [
+      -5.4103496950119734e-05,
+      0.020191900432109833,
+      1.5870399475097656
+     ],
+     "parent": "DEF-spine.004"
+    },
+    {
+     "name": "DEF-spine.006",
+     "head_local": [
+      -5.4103496950119734e-05,
+      0.020191900432109833,
+      1.5870399475097656
+     ],
+     "tail_local": [
+      -1.1598099263210315e-05,
+      0.01750979945063591,
+      1.6333500146865845
+     ],
+     "parent": "DEF-spine.005"
+    },
+    {
+     "name": "DEF-spine.007",
+     "head_local": [
+      -1.1598099263210315e-05,
+      0.01750979945063591,
+      1.6333500146865845
+     ],
+     "tail_local": [
+      -1.1598099263210315e-05,
+      0.017122983932495117,
+      1.6651417016983032
+     ],
+     "parent": "DEF-spine.006"
+    },
+    {
+     "name": "VIS_thigh_ik_pole.L",
+     "head_local": [
+      0.15699799358844757,
+      0.019224299117922783,
+      0.536083996295929
+     ],
+     "tail_local": [
+      0.15699799358844757,
+      0.019224299117922783,
+      0.5828171968460083
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "VIS_thigh_ik_pole.R",
+     "head_local": [
+      -0.15682999789714813,
+      0.0194086991250515,
+      0.5360620021820068
+     ],
+     "tail_local": [
+      -0.15682999789714813,
+      0.0194086991250515,
+      0.5827925205230713
+     ],
+     "parent": "root"
+    },
+    {
+     "name": "hips",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "tail_local": [
+      4.614439603756182e-05,
+      0.1499851495027542,
+      1.098389983177185
+     ],
+     "parent": "torso"
+    },
+    {
+     "name": "MCH-spine",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "tail_local": [
+      4.614439603756182e-05,
+      0.05739770829677582,
+      1.098389983177185
+     ],
+     "parent": "torso"
+    },
+    {
+     "name": "spine_fk",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "tail_local": [
+      4.614439603756182e-05,
+      -0.004327243193984032,
+      1.253265619277954
+     ],
+     "parent": "MCH-spine"
+    },
+    {
+     "name": "tweak_spine",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327257163822651,
+      0.943514347076416
+     ],
+     "tail_local": [
+      4.614439603756182e-05,
+      -0.00432725390419364,
+      1.0209522247314453
+     ],
+     "parent": "spine_fk"
+    },
+    {
+     "name": "ORG-spine",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327257163822651,
+      0.943514347076416
+     ],
+     "tail_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "parent": "tweak_spine"
+    },
+    {
+     "name": "ORG-pelvis.L",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327257163822651,
+      0.943514347076416
+     ],
+     "tail_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "DEF-pelvis.L",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327257163822651,
+      0.943514347076416
+     ],
+     "tail_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "parent": "ORG-pelvis.L"
+    },
+    {
+     "name": "ORG-pelvis.R",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327257163822651,
+      0.943514347076416
+     ],
+     "tail_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "DEF-pelvis.R",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327257163822651,
+      0.943514347076416
+     ],
+     "tail_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "parent": "ORG-pelvis.R"
+    },
+    {
+     "name": "ORG-thigh.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.15699799358844757,
+      0.019224299117922783,
+      0.536083996295929
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "MCH-thigh_parent_widget.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.104868084192276,
+      0.01669173315167427,
+      0.97373366355896
+     ],
+     "parent": "ORG-thigh.L"
+    },
+    {
+     "name": "MCH-thigh_tweak.L.001",
+     "head_local": [
+      0.12856349349021912,
+      0.01784290000796318,
+      0.7748019695281982
+     ],
+     "tail_local": [
+      0.13567212224006653,
+      0.018188249319791794,
+      0.7151224613189697
+     ],
+     "parent": "ORG-thigh.L"
+    },
+    {
+     "name": "thigh_tweak.L.001",
+     "head_local": [
+      0.12856349349021912,
+      0.01784290000796318,
+      0.7748019695281982
+     ],
+     "tail_local": [
+      0.14278075098991394,
+      0.018533600494265556,
+      0.6554429531097412
+     ],
+     "parent": "MCH-thigh_tweak.L.001"
+    },
+    {
+     "name": "ORG-thigh.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.15682999789714813,
+      0.0194086991250515,
+      0.5360620021820068
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "MCH-thigh_parent_widget.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.10468999296426773,
+      0.016652008518576622,
+      0.9736401438713074
+     ],
+     "parent": "ORG-thigh.R"
+    },
+    {
+     "name": "MCH-thigh_tweak.R.001",
+     "head_local": [
+      -0.12838999927043915,
+      0.01790505275130272,
+      0.7747410535812378
+     ],
+     "tail_local": [
+      -0.1354999989271164,
+      0.018280964344739914,
+      0.7150713205337524
+     ],
+     "parent": "ORG-thigh.R"
+    },
+    {
+     "name": "thigh_tweak.R.001",
+     "head_local": [
+      -0.12838999927043915,
+      0.01790505275130272,
+      0.7747410535812378
+     ],
+     "tail_local": [
+      -0.14260999858379364,
+      0.018656877800822258,
+      0.6554015874862671
+     ],
+     "parent": "MCH-thigh_tweak.R.001"
+    },
+    {
+     "name": "thigh_parent.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.11434625089168549,
+      0.017152199521660805,
+      0.8941609859466553
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "MCH-thigh_parent.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.10012900084257126,
+      0.13666623830795288,
+      1.0135200023651123
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "thigh_fk.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.15699799358844757,
+      0.019224299117922783,
+      0.536083996295929
+     ],
+     "parent": "MCH-thigh_parent.L"
+    },
+    {
+     "name": "MCH-thigh_ik_swing.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.11860942840576172,
+      0.021190498024225235,
+      0.8705412149429321
+     ],
+     "parent": "MCH-thigh_parent.L"
+    },
+    {
+     "name": "thigh_ik.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.15699799358844757,
+      0.019224299117922783,
+      0.536083996295929
+     ],
+     "parent": "MCH-thigh_ik_swing.L"
+    },
+    {
+     "name": "MCH-thigh_tweak.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.10723762214183807,
+      0.016806848347187042,
+      0.9538404941558838
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "thigh_tweak.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.11434625089168549,
+      0.017152199521660805,
+      0.8941609859466553
+     ],
+     "parent": "MCH-thigh_tweak.L"
+    },
+    {
+     "name": "DEF-thigh.L",
+     "head_local": [
+      0.10012900084257126,
+      0.01646149903535843,
+      1.0135200023651123
+     ],
+     "tail_local": [
+      0.12856349349021912,
+      0.01784290000796318,
+      0.7748019695281982
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "DEF-thigh.L.001",
+     "head_local": [
+      0.12856349349021912,
+      0.01784290000796318,
+      0.7748019695281982
+     ],
+     "tail_local": [
+      0.15699797868728638,
+      0.019224300980567932,
+      0.5360839366912842
+     ],
+     "parent": "DEF-thigh.L"
+    },
+    {
+     "name": "thigh_parent.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.11416999250650406,
+      0.01715322583913803,
+      0.8940805196762085
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "MCH-thigh_parent.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.09994999319314957,
+      0.13658742606639862,
+      1.0134199857711792
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "thigh_fk.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.15682999789714813,
+      0.0194086991250515,
+      0.5360620021820068
+     ],
+     "parent": "MCH-thigh_parent.R"
+    },
+    {
+     "name": "MCH-thigh_ik_swing.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.11843264102935791,
+      0.021138237789273262,
+      0.8704643845558167
+     ],
+     "parent": "MCH-thigh_parent.R"
+    },
+    {
+     "name": "thigh_ik.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.016401400789618492,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.15682999789714813,
+      0.0194086991250515,
+      0.5360620021820068
+     ],
+     "parent": "MCH-thigh_ik_swing.R"
+    },
+    {
+     "name": "MCH-thigh_tweak.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.01640140265226364,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.10705999284982681,
+      0.016777314245700836,
+      0.9537502527236938
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "thigh_tweak.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.01640140265226364,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.11416999250650406,
+      0.01715322770178318,
+      0.8940805196762085
+     ],
+     "parent": "MCH-thigh_tweak.R"
+    },
+    {
+     "name": "DEF-thigh.R",
+     "head_local": [
+      -0.09994999319314957,
+      0.01640140265226364,
+      1.0134199857711792
+     ],
+     "tail_local": [
+      -0.12838999927043915,
+      0.01790505088865757,
+      0.774740993976593
+     ],
+     "parent": "ORG-spine"
+    },
+    {
+     "name": "DEF-thigh.R.001",
+     "head_local": [
+      -0.12838999927043915,
+      0.01790505088865757,
+      0.774740993976593
+     ],
+     "tail_local": [
+      -0.15683001279830933,
+      0.019408700987696648,
+      0.5360620617866516
+     ],
+     "parent": "DEF-thigh.R"
+    },
+    {
+     "name": "MCH-WGT-hips",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327257163822651,
+      0.943514347076416
+     ],
+     "tail_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "parent": "spine_fk"
+    },
+    {
+     "name": "MCH-spine.001",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "tail_local": [
+      4.614439603756182e-05,
+      0.05739770829677582,
+      1.098389983177185
+     ],
+     "parent": "torso"
+    },
+    {
+     "name": "spine_fk.001",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "tail_local": [
+      8.291419362649322e-05,
+      -0.006519970018416643,
+      1.1893999576568604
+     ],
+     "parent": "MCH-spine.001"
+    },
+    {
+     "name": "tweak_spine.001",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "tail_local": [
+      6.452929665101692e-05,
+      -0.005423610098659992,
+      1.1438950300216675
+     ],
+     "parent": "MCH-pivot"
+    },
+    {
+     "name": "ORG-spine.001",
+     "head_local": [
+      4.614439603756182e-05,
+      -0.004327250178903341,
+      1.098389983177185
+     ],
+     "tail_local": [
+      8.291419362649322e-05,
+      -0.006519970018416643,
+      1.1893999576568604
+     ],
+     "parent": "tweak_spine.001"
+    },
+    {
+     "name": "MCH-spine.002",
+     "head_local": [
+      8.291419362649322e-05,
+      -0.006519970018416643,
+      1.1893999576568604
+     ],
+     "tail_local": [
+      8.291419362649322e-05,
+      0.05520498752593994,
+      1.1893999576568604
+     ],
+     "parent": "spine_fk.001"
+    },
+    {
+     "name": "spine_fk.002",
+     "head_local": [
+      8.291419362649322e-05,
+      -0.006519970018416643,
+      1.1893999576568604
+     ],
+     "tail_local": [
+      8.145540050463751e-05,
+      -0.011644099839031696,
+      1.258020043373108
+     ],
+     "parent": "MCH-spine.002"
+    },
+    {
+     "name": "tweak_spine.002",
+     "head_local": [
+      8.291419362649322e-05,
+      -0.006519970018416643,
+      1.1893999576568604
+     ],
+     "tail_local": [
+      8.218479342758656e-05,
+      -0.009082035161554813,
+      1.223710060119629
+     ],
+     "parent": "spine_fk.002"
+    },
+    {
+     "name": "ORG-spine.002",
+     "head_local": [
+      8.291419362649322e-05,
+      -0.006519970018416643,
+      1.1893999576568604
+     ],
+     "tail_local": [
+      8.145540050463751e-05,
+      -0.011644099839031696,
+      1.258020043373108
+     ],
+     "parent": "tweak_spine.002"
+    },
+    {
+     "name": "MCH-spine.003",
+     "head_local": [
+      8.145540050463751e-05,
+      -0.011644099839031696,
+      1.258020043373108
+     ],
+     "tail_local": [
+      8.145540050463751e-05,
+      0.050080858170986176,
+      1.258020043373108
+     ],
+     "parent": "spine_fk.002"
+    },
+    {
+     "name": "spine_fk.003",
+     "head_local": [
+      8.145540050463751e-05,
+      -0.011644099839031696,
+      1.258020043373108
+     ],
+     "tail_local": [
+      0.00010084099631058052,
+      0.018427498638629913,
+      1.3807499408721924
+     ],
+     "parent": "MCH-spine.003"
+    },
+    {
+     "name": "tweak_spine.003",
+     "head_local": [
+      8.145540050463751e-05,
+      -0.011644099839031696,
+      1.258020043373108
+     ],
+     "tail_local": [
+      9.114819840760902e-05,
+      0.003391699865460396,
+      1.319385051727295
+     ],
+     "parent": "spine_fk.003"
+    },
+    {
+     "name": "ORG-spine.003",
+     "head_local": [
+      8.145540050463751e-05,
+      -0.011644099839031696,
+      1.258020043373108
+     ],
+     "tail_local": [
+      0.00010084099631058052,
+      0.018427498638629913,
+      1.3807499408721924
+     ],
+     "parent": "tweak_spine.003"
+    },
+    {
+     "name": "MCH-spine.004",
+     "head_local": [
+      0.00010084099631058052,
+      0.018427498638629913,
+      1.3807499408721924
+     ],
+     "tail_local": [
+      0.00010084099631058052,
+      0.08015245199203491,
+      1.3807499408721924
+     ],
+     "parent": "spine_fk.003"
+    },
+    {
+     "name": "spine_fk.004",
+     "head_local": [
+      0.00010084099631058052,
+      0.018427498638629913,
+      1.3807499408721924
+     ],
+     "tail_local": [
+      -2.973220034618862e-05,
+      0.039427198469638824,
+      1.5556598901748657
+     ],
+     "parent": "MCH-spine.004"
+    },
+    {
+     "name": "ORG-spine.005",
+     "head_local": [
+      -2.973220034618862e-05,
+      0.039427198469638824,
+      1.5556598901748657
+     ],
+     "tail_local": [
+      -5.4103496950119734e-05,
+      0.020191900432109833,
+      1.5870399475097656
+     ],
+     "parent": "spine_fk.004"
+    },
+    {
+     "name": "ORG-spine.006",
+     "head_local": [
+      -5.4103496950119734e-05,
+      0.020191900432109833,
+      1.5870399475097656
+     ],
+     "tail_local": [
+      -1.1598099263210315e-05,
+      0.01750979945063591,
+      1.6333500146865845
+     ],
+     "parent": "ORG-spine.005"
+    },
+    {
+     "name": "ORG-spine.007",
+     "head_local": [
+      -1.1598099263210315e-05,
+      0.01750979945063591,
+      1.6333500146865845
+     ],
+     "tail_local": [
+      -1.1598099263210315e-05,
+      0.017122983932495117,
+      1.6651417016983032
+     ],
+     "parent": "ORG-spine.006"
+    },
+    {
+     "name": "tweak_spine.005",
+     "head_local": [
+      -2.973220034618862e-05,
+      0.039427198469638824,
+      1.5556598901748657
+     ],
+     "tail_local": [
+      -4.191784682916477e-05,
+      0.02980954945087433,
+      1.571349859237671
+     ],
+     "parent": "neck"
+    },
+    {
+     "name": "MCH-spine.006",
+     "head_local": [
+      -5.4103496950119734e-05,
+      0.020191900432109833,
+      1.5870399475097656
+     ],
+     "tail_local": [
+      -5.149828575667925e-05,
+      0.01704316772520542,
+      1.5982011556625366
+     ],
+     "parent": "MCH-STR-neck"
+    },
+    {
+     "name": "tweak_spine.006",
+     "head_local": [
+      -5.4103496950119734e-05,
+      0.020191900432109833,
+      1.5870399475097656
+     ],
+     "tail_local": [
+      -3.285079583292827e-05,
+      0.01885084994137287,
+      1.6101949214935303
+     ],
+     "parent": "MCH-spine.006"
+    },
+    {
+     "name": "tweak_spine.004",
+     "head_local": [
+      0.00010084099631058052,
+      0.018427498638629913,
+      1.3807499408721924
+     ],
+     "tail_local": [
+      3.555439616320655e-05,
+      0.02892734855413437,
+      1.4682048559188843
+     ],
+     "parent": "spine_fk.004"
+    },
+    {
+     "name": "ORG-spine.004",
+     "head_local": [
+      0.00010084099631058052,
+      0.018427498638629913,
+      1.3807499408721924
+     ],
+     "tail_local": [
+      -2.973220034618862e-05,
+      0.039427198469638824,
+      1.5556598901748657
+     ],
+     "parent": "tweak_spine.004"
+    },
+    {
+     "name": "MCH-thigh_ik_target.L",
+     "head_local": [
+      0.22155198454856873,
+      0.04753270000219345,
+      0.07409849762916565
+     ],
+     "tail_local": [
+      0.2631089985370636,
+      -0.08025629818439484,
+      0.017747599631547928
+     ],
+     "parent": "MCH-foot_roll.L"
+    },
+    {
+     "name": "MCH-thigh_ik_target.parent.L",
+     "head_local": [
+      0.15699799358844757,
+      -0.8693587779998779,
+      0.4650920033454895
+     ],
+     "tail_local": [
+      0.15699799358844757,
+      -0.7508905529975891,
+      0.4650920033454895
+     ],
+     "parent": null
+    },
+    {
+     "name": "thigh_ik_target.L",
+     "head_local": [
+      0.15699799358844757,
+      -0.8693587779998779,
+      0.4650920033454895
+     ],
+     "tail_local": [
+      0.15699799358844757,
+      -0.7508905529975891,
+      0.4650920033454895
+     ],
+     "parent": "MCH-thigh_ik_target.parent.L"
+    },
+    {
+     "name": "MCH-thigh_ik_target.R",
+     "head_local": [
+      -0.22139498591423035,
+      0.047526001930236816,
+      0.07409349828958511
+     ],
+     "tail_local": [
+      -0.2629280090332031,
+      -0.08023779839277267,
+      0.017751799896359444
+     ],
+     "parent": "MCH-foot_roll.R"
+    },
+    {
+     "name": "MCH-thigh_ik_target.parent.R",
+     "head_local": [
+      -0.15682999789714813,
+      -0.8673414587974548,
+      0.4644678235054016
+     ],
+     "tail_local": [
+      -0.15682999789714813,
+      -0.7488844394683838,
+      0.4644678235054016
+     ],
+     "parent": null
+    },
+    {
+     "name": "thigh_ik_target.R",
+     "head_local": [
+      -0.15682999789714813,
+      -0.8673414587974548,
+      0.4644678235054016
+     ],
+     "tail_local": [
+      -0.15682999789714813,
+      -0.7488844394683838,
+      0.4644678235054016
+     ],
+     "parent": "MCH-thigh_ik_target.parent.R"
+    }
+   ]
+  }
+ ],
+ "anus": {},
+ "scale": {
+  "bbox_x": [
+   0.014577597379684448,
+   0.27929750084877014
+  ],
+  "bbox_y": [
+   -0.14432592689990997,
+   0.18598221242427826
+  ],
+  "bbox_z": [
+   1.5424718856811523,
+   1.976244568824768
+  ],
+  "height_m": 0.4337726831436157,
+  "width_m": 0.2647199034690857,
+  "depth_m": 0.33030813932418823
+ },
+ "actions": {
+  "RETARGETED_TOP15_v151_kiriko_v2": {
+   "fcurves": 0,
+   "frame_range": [
+    1.0,
+    160.0
+   ],
+   "sample_paths": []
+  },
+  "RETARGETED_TOP15_v151_kiriko_v2_SPREAD": {
+   "fcurves": 0,
+   "frame_range": [
+    1.0,
+    160.0
+   ],
+   "sample_paths": []
+  },
+  "Torso-6_WETAction": {
+   "fcurves": 0,
+   "frame_range": [
+    1.0,
+    160.0
+   ],
+   "sample_paths": []
+  }
+ },
+ "materials": [
+  {
+   "mesh": "Genesis 8 Female Eyelashes Mesh",
+   "materials": [
+    "EyeMoisture-5",
+    "Eyelashes-1"
+   ],
+   "verts": 464,
+   "polys": 352
+  },
+  {
+   "mesh": "GZM_Foot",
+   "materials": [],
+   "verts": 16,
+   "polys": 0
+  },
+  {
+   "mesh": "GZM_Gaze",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "GZM_Knuckle",
+   "materials": [],
+   "verts": 18,
+   "polys": 0
+  },
+  {
+   "mesh": "GZM_MJaw",
+   "materials": [],
+   "verts": 16,
+   "polys": 0
+  },
+  {
+   "mesh": "GZM_MTongue",
+   "materials": [],
+   "verts": 8,
+   "polys": 0
+  },
+  {
+   "mesh": "GZM_Pectoral",
+   "materials": [],
+   "verts": 16,
+   "polys": 0
+  },
+  {
+   "mesh": "Kiriko Eyebrowns Mesh",
+   "materials": [
+    "Layer1-1",
+    "Layer2-1"
+   ],
+   "verts": 18680,
+   "polys": 8406
+  },
+  {
+   "mesh": "Kiriko Hair Mesh",
+   "materials": [
+    "Main-1",
+    "Bow-1",
+    "HairA-1",
+    "HairB-1"
+   ],
+   "verts": 217516,
+   "polys": 153025
+  },
+  {
+   "mesh": "Kiriko Mesh",
+   "materials": [
+    "Torso-5",
+    "Face-3",
+    "Lips-3",
+    "Teeth-3",
+    "Ears-3",
+    "Legs-3",
+    "EyeSocket-3",
+    "Mouth-3",
+    "Arms-4",
+    "Pupils-3",
+    "EyeMoisture-4",
+    "Fingernails-3",
+    "Cornea-3",
+    "Irises-3",
+    "Sclera-3",
+    "Toenails-3",
+    "Torso-6",
+    "Gen-1",
+    "AP_Anus-1",
+    "Torso-8",
+    "Arms-6",
+    "Torso-6_WET"
+   ],
+   "verts": 20516,
+   "polys": 20330
+  },
+  {
+   "mesh": "Kiriko Mesh.belly_sim",
+   "materials": [],
+   "verts": 1684,
+   "polys": 3118
+  },
+  {
+   "mesh": "Kiriko Mesh.breast_L_sim",
+   "materials": [],
+   "verts": 1538,
+   "polys": 2932
+  },
+  {
+   "mesh": "Kiriko Mesh.breast_R_sim",
+   "materials": [],
+   "verts": 1536,
+   "polys": 2928
+  },
+  {
+   "mesh": "Kiriko Mesh.pelvis_rear_sim",
+   "materials": [],
+   "verts": 1296,
+   "polys": 2360
+  },
+  {
+   "mesh": "Kiriko Mesh.thigh_L_sim",
+   "materials": [],
+   "verts": 2703,
+   "polys": 5254
+  },
+  {
+   "mesh": "Kiriko Mesh.thigh_R_sim",
+   "materials": [],
+   "verts": 2706,
+   "polys": 5260
+  },
+  {
+   "mesh": "Mask",
+   "materials": [
+    "Helmet-1"
+   ],
+   "verts": 1017,
+   "polys": 1646
+  },
+  {
+   "mesh": "PS Panty Mesh",
+   "materials": [
+    "Panty-1"
+   ],
+   "verts": 596,
+   "polys": 605
+  },
+  {
+   "mesh": "WGT-rig_chest",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.01.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.01.L.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.01.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.01.R.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.01_ik.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.01_ik.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.01_master.L",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.01_master.R",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.02.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.02.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.03.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_index.03.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.01.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.01.L.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.01.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.01.R.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.01_ik.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.01_ik.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.01_master.L",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.01_master.R",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.02.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.02.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.03.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_middle.03.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.01.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.01.L.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.01.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.01.R.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.01_ik.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.01_ik.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.01_master.L",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.01_master.R",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.02.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.02.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.03.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_pinky.03.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.01.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.01.L.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.01.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.01.R.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.01_ik.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.01_ik.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.01_master.L",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.01_master.R",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.02.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.02.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.03.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_f_ring.03.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_fk.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_fk.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_heel_ik.L",
+   "materials": [],
+   "verts": 52,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_heel_ik.R",
+   "materials": [],
+   "verts": 52,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_ik.L",
+   "materials": [],
+   "verts": 8,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_ik.R",
+   "materials": [],
+   "verts": 8,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_spin_ik.L",
+   "materials": [],
+   "verts": 52,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_spin_ik.R",
+   "materials": [],
+   "verts": 52,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_tweak.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_foot_tweak.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_forearm_fk.L",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_forearm_fk.R",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_forearm_tweak.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_forearm_tweak.L.001",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_forearm_tweak.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_forearm_tweak.R.001",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_hand_fk.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_hand_fk.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_hand_ik.L",
+   "materials": [],
+   "verts": 8,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_hand_ik.R",
+   "materials": [],
+   "verts": 8,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_hand_tweak.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_hand_tweak.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_head",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_hips",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_neck",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_palm.L",
+   "materials": [],
+   "verts": 16,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_palm.R",
+   "materials": [],
+   "verts": 16,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_root",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_shin_fk.L",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_shin_fk.R",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_shin_tweak.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_shin_tweak.L.001",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_shin_tweak.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_shin_tweak.R.001",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_shoulder.L",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_shoulder.R",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_spine_fk",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_spine_fk.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_spine_fk.002",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_spine_fk.003",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_spine_fk.004",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_fk.L",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_fk.R",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_ik.L",
+   "materials": [],
+   "verts": 14,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_ik.R",
+   "materials": [],
+   "verts": 14,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_ik_target.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_ik_target.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_parent.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_parent.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_tweak.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_tweak.L.001",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_tweak.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thigh_tweak.R.001",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.01.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.01.L.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.01.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.01.R.001",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.01_ik.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.01_ik.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.01_master.L",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.01_master.R",
+   "materials": [],
+   "verts": 6,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.02.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.02.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.03.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_thumb.03.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_toe_fk.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_toe_fk.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_toe_ik.L",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_toe_ik.R",
+   "materials": [],
+   "verts": 32,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_torso",
+   "materials": [],
+   "verts": 8,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_tweak_spine",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_tweak_spine.001",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_tweak_spine.002",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_tweak_spine.003",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_tweak_spine.004",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_tweak_spine.005",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_tweak_spine.006",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_fk.L",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_fk.R",
+   "materials": [],
+   "verts": 34,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_ik.L",
+   "materials": [],
+   "verts": 14,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_ik.R",
+   "materials": [],
+   "verts": 14,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_ik_target.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_ik_target.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_parent.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_parent.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_tweak.L",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_tweak.L.001",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_tweak.R",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_upper_arm_tweak.R.001",
+   "materials": [],
+   "verts": 48,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_VIS_thigh_ik_pole.L",
+   "materials": [],
+   "verts": 2,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_VIS_thigh_ik_pole.R",
+   "materials": [],
+   "verts": 2,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_VIS_upper_arm_ik_pole.L",
+   "materials": [],
+   "verts": 2,
+   "polys": 0
+  },
+  {
+   "mesh": "WGT-rig_VIS_upper_arm_ik_pole.R",
+   "materials": [],
+   "verts": 2,
+   "polys": 0
+  }
+ ],
+ "body_mesh": "Kiriko Hair Mesh",
+ "vertex_groups": [
+  "lowerJaw",
+  "rBrowInner",
+  "rBrowMid",
+  "rBrowOuter",
+  "lBrowInner",
+  "lBrowMid",
+  "lBrowOuter",
+  "CenterBrow",
+  "lCheekUpper",
+  "rCheekUpper",
+  "lEar",
+  "rEar",
+  "head",
+  "neckUpper",
+  "neckLower",
+  "chestUpper"
+ ],
+ "n_drivers_total": 0,
+ "active_action": {
+  "armature": "Kiriko",
+  "action": "RETARGETED_TOP15_v151_kiriko_v2"
+ }
+}

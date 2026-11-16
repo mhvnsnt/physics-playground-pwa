@@ -1,0 +1,159 @@
+{
+ "video": 373,
+ "share_url": "https://www.facebook.com/share/r/1CG2onGcaX/",
+ "canonical_url": "https://www.facebook.com/reel/1557688869716926/",
+ "download": {
+  "file": "v373.mp4",
+  "sha256": "983068ecb9af1a21a80d9892f0bcc5340928c8ddff11b864084d30c1f002d92f",
+  "codec": "h264",
+  "width": 720,
+  "height": 1280,
+  "fps": 26.605,
+  "duration_s": 20.338,
+  "nominal_frames": 541
+ },
+ "track_counts": {
+  "frames": 538,
+  "pose": 536,
+  "face_mesh": 538,
+  "blendshapes": 538,
+  "eyes_lips": 538,
+  "hands": 0,
+  "hands_one": 0,
+  "hands_two": 0,
+  "body_rows": 538,
+  "seg_detected": 538
+ },
+ "blendshape_maxima": {
+  "mouthPucker": {
+   "max": 0.9676,
+   "frame": 53,
+   "median": 0.3288
+  },
+  "mouthFunnel": {
+   "max": 0.7135,
+   "frame": 160,
+   "median": 0.2814
+  },
+  "jawOpen": {
+   "max": 0.5381,
+   "frame": 19,
+   "median": 0.0117
+  },
+  "browInnerUp": {
+   "max": 0.799,
+   "frame": 408,
+   "median": 0.3265
+  },
+  "browDownLeft": {
+   "max": 0.0116,
+   "frame": 146,
+   "median": 0.0008
+  },
+  "browDownRight": {
+   "max": 0.0063,
+   "frame": 525,
+   "median": 0.0006
+  },
+  "eyeBlinkLeft": {
+   "max": 0.8684,
+   "frame": 158,
+   "median": 0.4844
+  },
+  "eyeBlinkRight": {
+   "max": 0.7308,
+   "frame": 518,
+   "median": 0.3912
+  },
+  "eyeLookUpLeft": {
+   "max": 0.068,
+   "frame": 481,
+   "median": 0.0056
+  },
+  "eyeLookUpRight": {
+   "max": 0.041,
+   "frame": 481,
+   "median": 0.0043
+  },
+  "mouthSmileLeft": {
+   "max": 0.942,
+   "frame": 501,
+   "median": 0.6692
+  },
+  "mouthSmileRight": {
+   "max": 0.9254,
+   "frame": 423,
+   "median": 0.7362
+  },
+  "mouthFrownLeft": {
+   "max": 0.1823,
+   "frame": 42,
+   "median": 0.0004
+  },
+  "mouthFrownRight": {
+   "max": 0.2058,
+   "frame": 163,
+   "median": 0.0003
+  },
+  "cheekPuff": {
+   "max": 0.0007,
+   "frame": 74,
+   "median": 0.0001
+  },
+  "noseSneerLeft": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  },
+  "noseSneerRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  }
+ },
+ "jiggle_proxy": {
+  "shoulder_width_mask_norm": {
+   "n": 536,
+   "median": 0.9986,
+   "iqr": 0.0,
+   "std": 0.0065,
+   "iqr_pct_of_median": 0.0
+  }
+ },
+ "scene_cuts_frames": [],
+ "segments": "0-537: one continuous take, no scene cuts. Source fps 26.605 as read (not assumed 30); frames read 538, nominal 541.",
+ "tongue": "No tongue column in tracker output. Any visible tongue is reference only, never tracked.",
+ "status": "TRACKED",
+ "motion_label": "FEMALE single-subject, face close-up talking, glasses, white top with red hearts, tongue-out visible in early frames (reference only, NOT tracked), smile and eye movements. Hands OUT OF FRAME (0/538). Body NOT in frame.",
+ "body_regions": {
+  "video": "373",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 26.605,
+  "frames": 538,
+  "segments": {
+   "0": {
+    "n_frames": 538,
+    "hip_cy": {
+     "n_visible": 536,
+     "amp_norm": 0.0185,
+     "freq_hz": 1.8861753731343285,
+     "bursts": [],
+     "peak_disp_frame": 318,
+     "peak_disp_norm": 0.0738,
+     "coverage": 0.996,
+     "mean_norm": 2.139
+    },
+    "hip_cx": {
+     "n_visible": 536,
+     "amp_norm": 0.0506,
+     "freq_hz": 1.5387220149253733,
+     "bursts": [],
+     "peak_disp_frame": 131,
+     "peak_disp_norm": 0.2382,
+     "coverage": 0.996,
+     "mean_norm": 0.3707
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "widget": "W_Settings",
+  "screen": "S03/S11",
+  "lyra_status": "LYRA-VERIFIED (Game Settings plugin)",
+  "type": "Settings",
+  "buttons": [
+    "Apply",
+    "Reset to Defaults",
+    "Back"
+  ],
+  "layout_mobile": "Touch targets >=48dp (primary >=56dp). Safe-area margins. No hover-only labels. Portrait menus, landscape gameplay. Presets Low/Medium/High at top. Graphics, Audio, Controls, Accessibility, Gameplay, plus Physics-per-character (proposed only), Touch, Haptics (off by default), Video viewer.",
+  "returns_to": "S02 if opened from frontend, S10 if opened from pause",
+  "notes": "S03 and S11 are the SAME widget, different return target. No profile auto-applied here.",
+  "status": "SPEC ONLY - not a .uasset, create in Unreal Editor (CommonUI Activatable Widget) from this spec"
+}

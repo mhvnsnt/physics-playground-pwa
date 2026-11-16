@@ -1,0 +1,82 @@
+{
+  "name": "Yeahboy",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/all-models-work/phone-glbs/yeahboy_phone.glb",
+  "measurement_source_note": "",
+  "scale_note": "Raw height 4.86 units in cm range, treated as cm.",
+  "mesh_objects_used": [
+    "areolas",
+    "Blush",
+    "body",
+    "boobs",
+    "boobs.001",
+    "bowtie",
+    "BreastsCensorbar",
+    "Censorbar",
+    "Dick",
+    "fishnets",
+    "glasses",
+    "head",
+    "headoutline",
+    "Iris",
+    "Mouth",
+    "Neck",
+    "Neck.002",
+    "Neck.003",
+    "nipples",
+    "Sweat"
+  ],
+  "measurements": {},
+  "ratios": {},
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
+  },
+  "weight_estimate": null,
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "height",
+      "reason": "File height 0.05 m is outside the 1.2-2.2 m adult range, so the file scale or pose is not a clean standing scale. Raw bounding height is reported, not used as a standing height. Next step: check the file scale and rest pose, then re-measure."
+    },
+    {
+      "measurement": "bust circumference",
+      "reason": "Bust slice did not give a clean torso-only loop in this mesh (arms, clothing, or a multi-layer body mesh got in the way). Not guessed."
+    },
+    {
+      "measurement": "waist circumference",
+      "reason": "Waist slice did not give a clean torso-only loop, or the waist value was larger than bust/hip by more than expected, which points to a wrong landmark. Not guessed."
+    },
+    {
+      "measurement": "hip circumference",
+      "reason": "Hip slice did not give a clean torso-only loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "neck circumference",
+      "reason": "Neck slice did not give a clean loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "thigh circumference",
+      "reason": "Mid-thigh slice did not give a clean per-leg loop in this mesh (leg groups are merged with the pelvis in this file). Not guessed."
+    },
+    {
+      "measurement": "shoulder width",
+      "reason": "Shoulder bone heads in this file sit near the spine, so bone distance is not shoulder width, and the shoulder slice merges with the arms. Not guessed."
+    },
+    {
+      "measurement": "inseam",
+      "reason": "Hip-to-ankle bone distance was outside the plausible range or the ankle bone was not found. Not guessed."
+    },
+    {
+      "measurement": "weight estimate",
+      "reason": "Height scale in this file is not reliable (outside 1.2-2.2 m), so volume and weight from that same scale would not be honest either. Weight is owed after the scale/pose is fixed and the file is re-measured."
+    }
+  ],
+  "raw": {
+    "height_m": 0.0486192330904305,
+    "bust_m": 0.021884415710298036,
+    "waist_m": 0.015070214203088513,
+    "hip_m": 0.055197874480785475,
+    "volume_slice_m3": null
+  }
+}

@@ -1,0 +1,23 @@
+00:16.534  blend            | Read blend: "/home/hatch/workspace/real-model-demo-v2/_buildabod/BuildABod_Female_1_3.blend"
+00:20.922  blend.doversion  | WARNING Region type 4 missing in space type "Info" (id: 7) - removing region
+00:21.030  color_management | WARNING Display "sRGB / BT.709" used by scene not found, setting to "sRGB".
+00:21.030  color_management | WARNING scene view "sRGB EOTF" not found, setting to "Standard".
+00:21.030  color_management | WARNING sequencer colorspace "sRGB EOTF" not found, will use default instead.
+CLIP_SRC /home/hatch/workspace/real-model-demo-v2/_buildabod/BuildABod_Female_1_3.blend
+CLIP_RIG armature bones 174
+CLIP_MESHES [('G3F', 22008)]
+CLIP_KEYED ['pelvis', 'abdomenLower', 'abdomenUpper', 'chestLower', 'chestUpper', 'lThighBend', 'rThighBend', 'lShin', 'rShin', 'lFoot', 'rFoot', 'lShldrBend', 'rShldrBend', 'lForearmBend', 'rForearmBend', 'neckLower', 'head', 'pelvis_loc'] MISSING []
+CLIP_GATE {'22': {'max_m': 0.5421, 'mean_m': 0.12584, 'moved_gt_0.01': 22008, 'verts': 22008}, '64': {'max_m': 0.5421, 'mean_m': 0.12709, 'moved_gt_0.01': 22008, 'verts': 22008}}
+CLIP_GATE_OK True
+INFO Draco is available, use library at /home/hatch/workspace/blender/blender-5.2.0-linux-x64/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/hatch/workspace/blender/blender-5.2.0-linux-x64/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.so
+19:50:04 | INFO: Starting glTF 2.0 export
+19:50:14 | INFO: Extracting primitive: G3F
+19:50:39 | INFO: Primitives created: 1
+19:50:39 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+19:51:03 | INFO: Finished glTF 2.0 export in 58.81317973136902 s
+
+CLIP_DONE {"source": "/home/hatch/workspace/real-model-demo-v2/_buildabod/BuildABod_Female_1_3.blend", "rig": "armature", "rig_bones": 174, "meshes": [["G3F", 22008]], "clip": {"label": "AUTHORED", "name": "AUTHORED_step_sway_loop", "frames": "1-85", "fps": 30, "seconds": 2.8333333333333335, "poses_at_frames": [1, 22, 43, 64, 85], "loop": "frame 85 pose is an exact copy of frame 1 pose (same table values); loop check on the exported GLB is done by the verifier, not assumed here"}, "keyed_bones": ["pelvis", "abdomenLower", "abdomenUpper", "chestLower", "chestUpper", "lThighBend", "rThighBend", "lShin", "rShin", "lFoot", "rFoot", "lShldrBend", "rShldrBend", "lForearmBend", "rForearmBend", "neckLower", "head", "pelvis_loc"], "missing_bones": [], "gate": {"22": {"max_m": 0.5421, "mean_m": 0.12584, "moved_gt_0.01": 22008, "verts": 22008}, "64": {"max_m": 0.5421, "mean_m": 0.12709, "moved_gt_0.01": 22008, "verts": 22008}}, "gate_ok": true, "out_glb": "/home/hatch/workspace/lane2b-work/buildabod_phone_clip.glb", "out_glb_bytes": 1682040}
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

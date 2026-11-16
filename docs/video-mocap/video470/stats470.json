@@ -1,0 +1,131 @@
+{
+  "stats": {
+    "frames": 16721,
+    "pose": 11792,
+    "face_mesh": 9203,
+    "blendshapes": 9203,
+    "eyes_lips": 9203,
+    "hands": 4183,
+    "hands_one": 3780,
+    "hands_two": 403,
+    "body_rows": 16721,
+    "seg_detected": 16466
+  },
+  "maxima": {
+    "mouthPucker": {
+      "max": 0.9717,
+      "frame": 769,
+      "median": 0.008
+    },
+    "mouthFunnel": {
+      "max": 0.7703,
+      "frame": 10565,
+      "median": 0.0099
+    },
+    "jawOpen": {
+      "max": 0.836,
+      "frame": 13882,
+      "median": 0.0002
+    },
+    "browInnerUp": {
+      "max": 0.9885,
+      "frame": 13825,
+      "median": 0.0974
+    },
+    "browDownLeft": {
+      "max": 0.9902,
+      "frame": 1401,
+      "median": 0.031
+    },
+    "browDownRight": {
+      "max": 0.6671,
+      "frame": 1375,
+      "median": 0.011
+    },
+    "eyeBlinkLeft": {
+      "max": 0.9171,
+      "frame": 7627,
+      "median": 0.3986
+    },
+    "eyeBlinkRight": {
+      "max": 0.953,
+      "frame": 1375,
+      "median": 0.3436
+    },
+    "eyeLookUpLeft": {
+      "max": 0.9785,
+      "frame": 1734,
+      "median": 0.0079
+    },
+    "eyeLookUpRight": {
+      "max": 0.9959,
+      "frame": 1734,
+      "median": 0.0075
+    },
+    "mouthSmileLeft": {
+      "max": 0.9205,
+      "frame": 5153,
+      "median": 0.2417
+    },
+    "mouthSmileRight": {
+      "max": 0.9637,
+      "frame": 5164,
+      "median": 0.2573
+    },
+    "mouthFrownLeft": {
+      "max": 0.7485,
+      "frame": 3344,
+      "median": 0.0034
+    },
+    "mouthFrownRight": {
+      "max": 0.7212,
+      "frame": 3344,
+      "median": 0.0028
+    },
+    "cheekPuff": {
+      "max": 0.0036,
+      "frame": 7627,
+      "median": 0.0
+    },
+    "noseSneerLeft": {
+      "max": 0.0019,
+      "frame": 1375,
+      "median": 0.0
+    },
+    "noseSneerRight": {
+      "max": 0.0001,
+      "frame": 9184,
+      "median": 0.0
+    }
+  },
+  "jiggle": {
+    "hip_width_mask_norm": {
+      "n": 11262,
+      "median": 0.6898,
+      "iqr": 0.4685,
+      "std": 0.2675,
+      "iqr_pct_of_median": 67.92
+    },
+    "shoulder_width_mask_norm": {
+      "n": 11631,
+      "median": 0.7639,
+      "iqr": 0.1315,
+      "std": 0.1785,
+      "iqr_pct_of_median": 17.21
+    },
+    "waist_width_mask_norm": {
+      "n": 11641,
+      "median": 0.9213,
+      "iqr": 0.0926,
+      "std": 0.1811,
+      "iqr_pct_of_median": 10.05
+    },
+    "chest_width_mask_norm": {
+      "n": 11646,
+      "median": 0.9074,
+      "iqr": 0.1194,
+      "std": 0.184,
+      "iqr_pct_of_median": 13.16
+    }
+  }
+}

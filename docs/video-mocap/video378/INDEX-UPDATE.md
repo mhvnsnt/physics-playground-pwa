@@ -1,0 +1,2 @@
+# Index entry — video 378 (do NOT append blindly; reconcile against current MASTER-INDEX.json)
+{"video": 378, "share": "https://www.facebook.com/share/r/1DSMNRjxjt/", "share_code": "1DSMNRjxjt", "reel": "1410348454540184", "canonical_url": "https://www.facebook.com/reel/1410348454540184/", "status": "tracked", "frames": 468, "pose": "468/468", "face": "300/468", "hands": "83/468", "teaches": "oral bite/chew + face performance", "batch": "batch15"}

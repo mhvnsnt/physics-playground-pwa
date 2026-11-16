@@ -1,0 +1,37 @@
+OPEN kiriko work copy
+00:07.783  blend            | Read blend: "/home/hatch/workspace/lane12-physics-rugged-test/work/kiriko_work.blend"
+LINKED Hook
+LINKED AnalHook_Armature
+body verts 20516 hook verts 352
+00:17.896  anim.driver      | WARNING Invalid driver on Object 'Hook' - modifiers["Scale Eyelet"].strength[0]
+00:17.896  anim.driver      | WARNING Invalid driver on Object 'Hook' - modifiers["Scale Ball"].strength[0]
+ATTACH {'genesis_pelvis_head': [6e-05, -0.0055, 1.11581], 'analhook_attachment_head_rest': [0.0, 0.0, 0.24703], 'analhook_attachment_tail_rest': [0.0, 0.12409, 0.24703], 'analhook_root_head': [0.0, 0.0, 0.0], 'analhook_ballscale_head': [0.0, 0.00052, -0.08048], 'analhook_ballscale_scale': [0.4, 0.4, 1.0], 'armature_location_for_coincident_heads': [6e-05, -0.0055, 0.86878], 'hook_mesh_world_dims': [0.32081, 1.11012, 1.69181], 'hook_mesh_volume_m3': 0.01457703}
+SWEEP -20 0.432 69
+SWEEP -18 0.61 70
+SWEEP -16 0.788 70
+SWEEP -14 0.687 70
+SWEEP -12 0.264 71
+SWEEP -10 0.015 70
+SWEEP -8 0.245 69
+SWEEP -6 0.756 71
+SWEEP -4 0.593 71
+SWEEP -2 0.23 71
+SWEEP 0 0.094 76
+SWEEP 2 0.106 75
+SWEEP 4 0.033 76
+SWEEP 6 0.201 77
+SWEEP 8 0.355 79
+SWEEP 10 0.169 79
+SWEEP 12 0.28 83
+SWEEP 14 0.816 83
+SWEEP 16 0.969 85
+SWEEP 18 1.123 85
+SWEEP 20 1.276 85
+SOFT 1 {'frame': 1, 'max_mm': 51.962, 'mean_mm': 5.3089, 'verts_over_1mm': 3529, 'verts_over_5mm': 2908}
+SOFT 2 {'frame': 2, 'max_mm': 54.95, 'mean_mm': 9.9255, 'verts_over_1mm': 20516, 'verts_over_5mm': 4842}
+SOFT 3 {'frame': 3, 'max_mm': 64.359, 'mean_mm': 22.6797, 'verts_over_1mm': 20516, 'verts_over_5mm': 20516}
+SOFT 4 {'frame': 4, 'max_mm': 91.153, 'mean_mm': 40.4823, 'verts_over_1mm': 20516, 'verts_over_5mm': 20516}
+SOFT 5 {'frame': 5, 'max_mm': 107.513, 'mean_mm': 58.4188, 'verts_over_1mm': 20516, 'verts_over_5mm': 20516}
+SOFT 6 {'frame': 6, 'max_mm': 116.686, 'mean_mm': 72.5989, 'verts_over_1mm': 20516, 'verts_over_5mm': 20516}
+SOFT 7 {'frame': 7, 'max_mm': 140.737, 'mean_mm': 80.2335, 'verts_over_1mm': 20516, 'verts_over_5mm': 20516}
+SOFT 8 {'frame': 8, 'max_mm': 178.552, 'mean_mm': 79.0553, 'verts_over_1mm': 20516, 'verts_over_5mm': 20516}

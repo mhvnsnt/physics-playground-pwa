@@ -1,0 +1,193 @@
+{
+ "segments": [
+  [
+   0,
+   262
+  ]
+ ],
+ "pose": {
+  "frames": 263,
+  "jump_rejected": 520,
+  "bone_rejected": 574,
+  "out_of_frame_rejected": 1082,
+  "mask_rejected": 383,
+  "mask_checked": true,
+  "joints_ok": 5626,
+  "joints_total": 8679,
+  "jump_after": [
+   [
+    "nose",
+    4.8,
+    14.0
+   ],
+   [
+    "l_eye_in",
+    5.5,
+    15.5
+   ],
+   [
+    "l_eye",
+    5.7,
+    15.9
+   ],
+   [
+    "l_eye_out",
+    5.8,
+    16.3
+   ],
+   [
+    "r_eye_in",
+    5.2,
+    16.1
+   ],
+   [
+    "r_eye",
+    5.3,
+    16.2
+   ],
+   [
+    "r_eye_out",
+    5.2,
+    15.9
+   ],
+   [
+    "l_ear",
+    5.7,
+    16.7
+   ],
+   [
+    "r_ear",
+    5.0,
+    15.9
+   ],
+   [
+    "l_mouth",
+    4.9,
+    12.7
+   ],
+   [
+    "r_mouth",
+    4.4,
+    12.8
+   ],
+   [
+    "l_shoulder",
+    4.8,
+    11.1
+   ],
+   [
+    "r_shoulder",
+    4.7,
+    11.0
+   ],
+   [
+    "l_elbow",
+    6.0,
+    11.2
+   ],
+   [
+    "r_elbow",
+    5.4,
+    8.7
+   ],
+   [
+    "l_wrist",
+    1.2,
+    4.2
+   ],
+   [
+    "r_wrist",
+    6.6,
+    10.8
+   ],
+   [
+    "l_pinky",
+    8.2,
+    20.2
+   ],
+   [
+    "r_pinky",
+    8.2,
+    24.3
+   ],
+   [
+    "l_index",
+    9.4,
+    31.8
+   ],
+   [
+    "r_index",
+    8.0,
+    23.9
+   ],
+   [
+    "l_thumb",
+    7.4,
+    25.4
+   ],
+   [
+    "r_thumb",
+    7.7,
+    17.8
+   ],
+   [
+    "l_hip",
+    5.5,
+    14.5
+   ],
+   [
+    "r_hip",
+    5.5,
+    10.8
+   ],
+   [
+    "l_knee",
+    4.4,
+    15.9
+   ],
+   [
+    "r_knee",
+    4.8,
+    12.9
+   ],
+   [
+    "r_ankle",
+    2.7,
+    6.0
+   ],
+   [
+    "r_heel",
+    14.7,
+    28.7
+   ]
+  ],
+  "bone_rejected_smoothed": 106,
+  "min_run_dropped": 1136,
+  "min_run_frames": 10,
+  "jump_before_med": 23.7,
+  "jump_before_p95": 507.0
+ },
+ "face": {
+  "face_nose_teleports": 0
+ },
+ "hands": {
+  "hands_dropped_wrist_gate": 41
+ },
+ "view_correction": {
+  "0-262": {
+   "rule": "min-run 10, no segment forcing",
+   "reassigned": 0,
+   "detected": 262,
+   "counts": {
+    "front": 262
+   },
+   "runs": [
+    [
+     "front",
+     0,
+     262
+    ]
+   ]
+  }
+ }
+}

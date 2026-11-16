@@ -1,0 +1,158 @@
+{
+ "video": 142,
+ "share_url": "https://www.facebook.com/share/r/1DX9zU9x75/",
+ "canonical_url": "https://www.facebook.com/reel/1099140799782558",
+ "owner": "unknown (FDown thumbnail matched; no caption returned \u2014 not invented)",
+ "caption": "On-screen text: 'Right Mobility Stretch' (gym hip-mobility stretch)",
+ "bytes": 1766685,
+ "sha256": "bbe5a722faa7bcab1a0b4ac2622aee777c154ea20cbc688919d2ae8219a06647",
+ "codec": "H.264",
+ "resolution": "720x1280",
+ "fps": 30,
+ "duration_s": 16.2,
+ "frames": 486,
+ "tracks": {
+  "pose": 474,
+  "face_mesh": 0,
+  "blendshapes": 0,
+  "eyes_lips": 0,
+  "hands_frames": 314,
+  "body_params_rows": 486
+ },
+ "body_params_pose_norm_median": {
+  "shoulder_width_pose_norm_median_upright": 0.2433,
+  "hip_width_pose_norm_median_upright": 0.149,
+  "hip_cx_median_horiz": 0.3286,
+  "hip_cy_median_horiz": 0.5847,
+  "hip_cx_range_horiz": [
+   0.1778,
+   0.6487
+  ],
+  "hip_cy_range_horiz": [
+   0.4575,
+   0.7888
+  ]
+ },
+ "silhouette_row_width_px_median": {
+  "shoulder_px": 375.5,
+  "hip_px": 269.5,
+  "waist_px": 360.5,
+  "chest_px": 351.5,
+  "thigh_px": 577.0,
+  "calf_px": 491.0
+ },
+ "jiggle_proxies_detrend_sd": {
+  "hip_width_sd": 0.0068,
+  "shoulder_width_sd": 0.0141,
+  "hip_cy_sd": 0.0083
+ },
+ "buttocks": "Visible in kneeling/side profile, clothed; lobe separation / crack line NOT VISIBLE as a separation line in this pose; no 3D depth claimed.",
+ "blender_lessons": [
+  "Kneeling hip-mobility / child's-pose stretch range of motion \u2014 a reference for kneeling stretch poses and hip-opening transitions, NOT a walk or a poke reference.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+  "Face layer must come from another source (0 face frames \u2014 face is down toward the mat)."
+ ],
+ "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
+ "notes": "Thigh gap NOT MEASURABLE (only 1 mask thigh-gap row in 486 frames; kneeling pose, legs folded \u2014 no gap figure reported). Knee visibility: left knee >=0.5 on 73/486 frames, right knee 205/486 (knees folded/occluded in the stretch). Hands: 314/486 frames (both hands on the mat in the stretch). Segmentation frames 476/486. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape.",
+ "body_regions": {
+  "video": "142",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 486,
+  "segments": {
+   "0": {
+    "n_frames": 486,
+    "breast_L_cy": {
+     "n_visible": 165,
+     "amp_norm": 0.0114,
+     "freq_hz": 1.8181818181818183,
+     "bursts": [],
+     "peak_disp_frame": 313,
+     "peak_disp_norm": 0.0234,
+     "coverage": 0.34,
+     "mean_norm": 0.6346
+    },
+    "breast_R_cy": {
+     "n_visible": 165,
+     "amp_norm": 0.0115,
+     "freq_hz": 1.8181818181818183,
+     "bursts": [],
+     "peak_disp_frame": 314,
+     "peak_disp_norm": 0.0283,
+     "coverage": 0.34,
+     "mean_norm": 0.6369
+    },
+    "breast_L_cx": {
+     "n_visible": 165,
+     "amp_norm": 0.0106,
+     "freq_hz": 1.8181818181818183,
+     "bursts": [],
+     "peak_disp_frame": 375,
+     "peak_disp_norm": 0.0521,
+     "coverage": 0.34,
+     "mean_norm": 0.3046
+    },
+    "breast_R_cx": {
+     "n_visible": 165,
+     "amp_norm": 0.0112,
+     "freq_hz": 1.6363636363636365,
+     "bursts": [],
+     "peak_disp_frame": 312,
+     "peak_disp_norm": 0.042,
+     "coverage": 0.34,
+     "mean_norm": 0.5364
+    },
+    "hip_L_cy": {
+     "n_visible": 165,
+     "amp_norm": 0.0108,
+     "freq_hz": 1.8181818181818183,
+     "bursts": [],
+     "peak_disp_frame": 313,
+     "peak_disp_norm": 0.0296,
+     "coverage": 0.34,
+     "mean_norm": 0.7448
+    },
+    "hip_R_cy": {
+     "n_visible": 165,
+     "amp_norm": 0.0108,
+     "freq_hz": 1.8181818181818183,
+     "bursts": [],
+     "peak_disp_frame": 313,
+     "peak_disp_norm": 0.0288,
+     "coverage": 0.34,
+     "mean_norm": 0.7444
+    },
+    "hip_cy": {
+     "n_visible": 474,
+     "amp_norm": 0.004,
+     "freq_hz": 2.5167785234899327,
+     "bursts": [],
+     "peak_disp_frame": 295,
+     "peak_disp_norm": 0.0227,
+     "coverage": 0.975,
+     "mean_norm": 0.6253
+    },
+    "chest_cy": {
+     "n_visible": 165,
+     "amp_norm": 0.0114,
+     "freq_hz": 1.8181818181818183,
+     "bursts": [],
+     "peak_disp_frame": 314,
+     "peak_disp_norm": 0.0255,
+     "coverage": 0.34,
+     "mean_norm": 0.6358
+    },
+    "hip_cx": {
+     "n_visible": 474,
+     "amp_norm": 0.0082,
+     "freq_hz": 1.2080536912751678,
+     "bursts": [],
+     "peak_disp_frame": 278,
+     "peak_disp_norm": 0.0588,
+     "coverage": 0.975,
+     "mean_norm": 0.3797
+    }
+   }
+  }
+ }
+}

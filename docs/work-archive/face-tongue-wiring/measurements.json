@@ -1,0 +1,105 @@
+{
+ "still_frames": {
+  "neutral": 3,
+  "jaw": 25,
+  "pucker": 40,
+  "brow": 52,
+  "smile": 67,
+  "tongue_jaw": 82,
+  "look_left": 94,
+  "blink_closed": 114
+ },
+ "per_state": {
+  "neutral": {
+   "frame": 3,
+   "n_moved_gt5mm": 0,
+   "max_delta_m": 0.0,
+   "mean_delta_moved": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "jaw": {
+   "frame": 25,
+   "n_moved_gt5mm": 6250,
+   "max_delta_m": 0.03725,
+   "mean_delta_moved": [
+    0.0,
+    0.01362,
+    -0.01929
+   ]
+  },
+  "pucker": {
+   "frame": 40,
+   "n_moved_gt5mm": 1632,
+   "max_delta_m": 0.03021,
+   "mean_delta_moved": [
+    -0.0,
+    -0.01347,
+    0.0015
+   ]
+  },
+  "brow": {
+   "frame": 52,
+   "n_moved_gt5mm": 323,
+   "max_delta_m": 0.00891,
+   "mean_delta_moved": [
+    -0.0,
+    -0.00022,
+    0.00624
+   ]
+  },
+  "smile": {
+   "frame": 67,
+   "n_moved_gt5mm": 1928,
+   "max_delta_m": 0.02173,
+   "mean_delta_moved": [
+    0.0,
+    0.00359,
+    0.00838
+   ]
+  },
+  "tongue_jaw": {
+   "frame": 82,
+   "n_moved_gt5mm": 5915,
+   "max_delta_m": 0.0417,
+   "mean_delta_moved": [
+    -0.0,
+    0.00451,
+    -0.01169
+   ]
+  },
+  "look_left": {
+   "frame": 94,
+   "n_moved_gt5mm": 0,
+   "max_delta_m": 0.00476,
+   "mean_delta_moved": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "blink_closed": {
+   "frame": 114,
+   "n_moved_gt5mm": 3,
+   "max_delta_m": 0.0051,
+   "mean_delta_moved": [
+    0.00023,
+    -0.0014,
+    -0.00487
+   ]
+  }
+ },
+ "missing_keys": [],
+ "div2_scale": 2.0,
+ "div2_cap": 2.0,
+ "head_pos": [
+  -0.0001,
+  0.0188,
+  1.6245
+ ],
+ "rig_pre_existing_action": null,
+ "jaw_bone": "lowerJaw eulerX 0.35*arkit (probe 3: +0.35 rad -> chin mean -20.2 mm Z)",
+ "eye_look_bone": "eye.L/eye.R eulerZ 0.5*(lookL-lookR) (probe 3: +0.3 rad -> gaze +X/left)"
+}

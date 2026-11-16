@@ -1,0 +1,212 @@
+{
+ "source": "/home/hatch/workspace/real-model-demo-v2/_laezel/Lae'zel.blend",
+ "kept_in_working_copy": [
+  "BG3 Eye Moisture",
+  "BG3 Female",
+  "BG3 Female Rig"
+ ],
+ "removed_from_working_copy_count": 50,
+ "removed_from_working_copy": [
+  {
+   "type": "LIGHT",
+   "name": "*Free Light 1"
+  },
+  {
+   "type": "LIGHT",
+   "name": "*Free Light 2"
+  },
+  {
+   "type": "LIGHT",
+   "name": "*Free Light 3"
+  },
+  {
+   "type": "LIGHT",
+   "name": "*Free Light 4"
+  },
+  {
+   "type": "LIGHT",
+   "name": "*Free Light 5"
+  },
+  {
+   "type": "CURVE",
+   "name": "Ball.Shape"
+  },
+  {
+   "type": "ARMATURE",
+   "name": "BG3 Female Clothing Rig"
+  },
+  {
+   "type": "CURVE",
+   "name": "BG3 Spine Curve"
+  },
+  {
+   "type": "MESH",
+   "name": "Bone.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Breast.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "BrowControl.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "BrowControlSide.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "BrowInnerControl.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "BrowInnerControlSide.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Butt.Shape"
+  },
+  {
+   "type": "CAMERA",
+   "name": "Camera 1"
+  },
+  {
+   "type": "MESH",
+   "name": "Carpal.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "CheekControl.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "CheekControlSide.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Circle.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Clock.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "Collar.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Eye.IK.Control.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Eye.IK.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "Eyelid.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "EyelidSide.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Face.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Finger.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "Gear.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "GTY_F_CLT_Githyanki_Underwear_A_Mesh"
+  },
+  {
+   "type": "MESH",
+   "name": "GTY_F_CLT_Githyanki_Underwear_A_Mesh.001"
+  },
+  {
+   "type": "MESH",
+   "name": "HAIR_GTY_F_Laezel_Accessories_Mesh"
+  },
+  {
+   "type": "MESH",
+   "name": "HAIR_GTY_F_Laezel_Mesh"
+  },
+  {
+   "type": "CURVE",
+   "name": "Hand.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "HUM_F_CLT_Footwear_High_C_Mesh"
+  },
+  {
+   "type": "MESH",
+   "name": "HUM_F_CLT_Pants_A_Mesh"
+  },
+  {
+   "type": "CURVE",
+   "name": "Jaw.Shape"
+  },
+  {
+   "type": "ARMATURE",
+   "name": "Lae'zel Hair Rig"
+  },
+  {
+   "type": "CURVE",
+   "name": "lFoot.IK.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "LipBottomControl.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "LipBottomControlSide.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "LipCornerControl.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "LipCornerControlSide.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "LipTopControl.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "LipTopControlSide.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Nose.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "Pill.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "Pole.IK.Shape"
+  },
+  {
+   "type": "CURVE",
+   "name": "rFoot.IK.Shape"
+  },
+  {
+   "type": "MESH",
+   "name": "Squint.Shape"
+  }
+ ],
+ "note": "Variant reduction only (body-only phone build). Original untouched; nothing is lost. Hair meshes (HAIR_GTY_F_Laezel_Accessories_Mesh, HAIR_GTY_F_Laezel_Mesh, on Lae'zel Hair Rig 46 bones) and clothing meshes (GTY underwear x2, HUM pants, HUM footwear, on BG3 Female Clothing Rig 117 bones) are among the removed objects and are therefore NOT in the phone build \u2014 recorded here, not claimed as wired."
+}

@@ -1,0 +1,177 @@
+{
+ "video": 246,
+ "tile": 66,
+ "reel_id": "2318265125602624",
+ "canonical": "https://www.facebook.com/reel/2318265125602624/",
+ "profile": "Miss Anjela Facebook Reels grid, profile 61574768731891",
+ "status": "tracked",
+ "file": {
+  "bytes": 723601,
+  "codec": "vp9",
+  "pixels": "720x1280",
+  "fps": 30.0,
+  "duration_s": 8.333,
+  "frames": 250,
+  "sha256": "a4533ff8ce581902f19e4ad4b11cdab15b99365feb0118724afee15a7fa8ab7d"
+ },
+ "h264_copy": false,
+ "tracks": {
+  "pose": {
+   "rows": 250,
+   "detected": 250
+  },
+  "face_mesh": {
+   "rows": 250,
+   "detected": 94
+  },
+  "face_blendshapes": {
+   "rows": 250,
+   "detected": 94
+  },
+  "eyes_lips": {
+   "rows": 250,
+   "detected": 94
+  },
+  "hands": {
+   "rows": 250,
+   "detected": 196
+  },
+  "body_params": {
+   "rows": 250,
+   "pose_detected": 250,
+   "seg_detected": 250
+  }
+ },
+ "segments": [
+  {
+   "start": 0,
+   "end": 249,
+   "label": "FEMALE, single subject, indoor dance"
+  }
+ ],
+ "scene_cuts": [
+  1
+ ],
+ "honesty": [
+  "no retarget claimed",
+  "2D pixel projections only, never cm/anatomy",
+  "MediaPipe only, no ARKit/Rokoko",
+  "no tongue column in blendshapes",
+  "lead-subject-only if group",
+  "not-visible = NOT VISIBLE / NOT MEASURABLE"
+ ],
+ "content": "Single woman indoors in black bodysuit: close side view stepping back to frontal dance with arm movement and hip sway. One continuous take; frame-1 detector flag is a start artefact.",
+ "lesson": "Indoor frontal dance/pose reference with full pose coverage; not a walk or poke reference.",
+ "cut_note": "ffmpeg 0.4 flagged frame 1; frame checks show one continuous shot, so one segment; flag recorded, not hidden.",
+ "body_regions": {
+  "video": "246",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 250,
+  "segments": {
+   "0": {
+    "n_frames": 250,
+    "breast_L_cy": {
+     "n_visible": 250,
+     "amp_norm": 0.0343,
+     "freq_hz": 1.3199999999999998,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.3194,
+     "coverage": 1.0,
+     "mean_norm": 0.5681
+    },
+    "breast_R_cy": {
+     "n_visible": 250,
+     "amp_norm": 0.0344,
+     "freq_hz": 1.3199999999999998,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.3193,
+     "coverage": 1.0,
+     "mean_norm": 0.5685
+    },
+    "breast_L_cx": {
+     "n_visible": 250,
+     "amp_norm": 0.0261,
+     "freq_hz": 1.92,
+     "bursts": [],
+     "peak_disp_frame": 2,
+     "peak_disp_norm": 0.2426,
+     "coverage": 1.0,
+     "mean_norm": 0.346
+    },
+    "breast_R_cx": {
+     "n_visible": 250,
+     "amp_norm": 0.0208,
+     "freq_hz": 3.0,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.1872,
+     "coverage": 1.0,
+     "mean_norm": 0.6299
+    },
+    "hip_L_cy": {
+     "n_visible": 250,
+     "amp_norm": 0.0276,
+     "freq_hz": 1.3199999999999998,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.2601,
+     "coverage": 1.0,
+     "mean_norm": 0.713
+    },
+    "hip_R_cy": {
+     "n_visible": 250,
+     "amp_norm": 0.0274,
+     "freq_hz": 1.3199999999999998,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.2576,
+     "coverage": 1.0,
+     "mean_norm": 0.7132
+    },
+    "mons_cy": {
+     "n_visible": 245,
+     "amp_norm": 0.0026,
+     "freq_hz": 1.4594594594594592,
+     "bursts": [],
+     "peak_disp_frame": 67,
+     "peak_disp_norm": 0.0179,
+     "coverage": 0.98,
+     "mean_norm": 0.7351
+    },
+    "hip_cy": {
+     "n_visible": 250,
+     "amp_norm": 0.0276,
+     "freq_hz": 1.3199999999999998,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.2598,
+     "coverage": 1.0,
+     "mean_norm": 0.7136
+    },
+    "chest_cy": {
+     "n_visible": 250,
+     "amp_norm": 0.0344,
+     "freq_hz": 1.3199999999999998,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.3193,
+     "coverage": 1.0,
+     "mean_norm": 0.5683
+    },
+    "hip_cx": {
+     "n_visible": 250,
+     "amp_norm": 0.0305,
+     "freq_hz": 2.28,
+     "bursts": [],
+     "peak_disp_frame": 2,
+     "peak_disp_norm": 0.2867,
+     "coverage": 1.0,
+     "mean_norm": 0.4838
+    }
+   }
+  }
+ }
+}

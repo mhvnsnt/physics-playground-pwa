@@ -1,0 +1,13 @@
+{
+  "widget": "W_LoadingScreen",
+  "screen": "S01/S08",
+  "lyra_status": "LYRA-VERIFIED (Common Loading Screen plugin)",
+  "type": "LoadingScreen",
+  "buttons": [
+    "Cancel (if loading interface exposes it)"
+  ],
+  "layout_mobile": "Full-screen, progress bar + tip line + spinner. Never blank >few seconds. >15s shows 'Still loading' + Cancel.",
+  "returns_to": "S02 or S09 on complete; S15 on failure",
+  "notes": "Shared by S01 and S08. Steps shown: roster, bone map, profile (proposed only), Smart Objects, animations.",
+  "status": "SPEC ONLY - not a .uasset, create in Unreal Editor (CommonUI Activatable Widget) from this spec"
+}

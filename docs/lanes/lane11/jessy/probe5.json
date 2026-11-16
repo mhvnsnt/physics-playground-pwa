@@ -1,0 +1,343 @@
+{
+ "constraints_MCH-upper_arm_tweak.L": [
+  {
+   "type": "COPY_SCALE",
+   "target": "Rig.BloodySussy",
+   "subtarget": "MCH-upper_arm_parent.L",
+   "influence": 1.0,
+   "muted": false
+  },
+  {
+   "type": "COPY_LOCATION",
+   "target": "Rig.BloodySussy",
+   "subtarget": "ORG-upper_arm.L",
+   "influence": 1.0,
+   "muted": false
+  },
+  {
+   "type": "DAMPED_TRACK",
+   "target": "Rig.BloodySussy",
+   "subtarget": "ORG-upper_arm.L",
+   "influence": 1.0,
+   "muted": false
+  }
+ ],
+ "constraints_MCH-thigh_tweak.L": [
+  {
+   "type": "COPY_SCALE",
+   "target": "Rig.BloodySussy",
+   "subtarget": "MCH-thigh_parent.L",
+   "influence": 1.0,
+   "muted": false
+  },
+  {
+   "type": "COPY_LOCATION",
+   "target": "Rig.BloodySussy",
+   "subtarget": "ORG-thigh.L",
+   "influence": 1.0,
+   "muted": false
+  },
+  {
+   "type": "DAMPED_TRACK",
+   "target": "Rig.BloodySussy",
+   "subtarget": "ORG-thigh.L",
+   "influence": 1.0,
+   "muted": false
+  }
+ ],
+ "constraints_MCH-upper_arm_parent.L": [
+  {
+   "type": "COPY_SCALE",
+   "target": "Rig.BloodySussy",
+   "subtarget": "root",
+   "influence": 1.0,
+   "muted": false
+  },
+  {
+   "type": "COPY_ROTATION",
+   "target": "Rig.BloodySussy",
+   "subtarget": "root",
+   "influence": 0.0,
+   "muted": false
+  }
+ ],
+ "constraints_MCH-thigh_parent.L": [
+  {
+   "type": "COPY_SCALE",
+   "target": "Rig.BloodySussy",
+   "subtarget": "root",
+   "influence": 1.0,
+   "muted": false
+  },
+  {
+   "type": "COPY_ROTATION",
+   "target": "Rig.BloodySussy",
+   "subtarget": "root",
+   "influence": 0.0,
+   "muted": false
+  }
+ ],
+ "constraints_upper_arm_tweak.L": [],
+ "constraints_DEF-upper_arm.L": [
+  {
+   "type": "COPY_TRANSFORMS",
+   "target": "Rig.BloodySussy",
+   "subtarget": "upper_arm_tweak.L",
+   "influence": 1.0,
+   "muted": false
+  },
+  {
+   "type": "STRETCH_TO",
+   "target": "Rig.BloodySussy",
+   "subtarget": "upper_arm_tweak.L.001",
+   "influence": 1.0,
+   "muted": false
+  }
+ ],
+ "constraints_ORG-upper_arm.L": [
+  {
+   "type": "COPY_TRANSFORMS",
+   "target": "Rig.BloodySussy",
+   "subtarget": "upper_arm_fk.L",
+   "influence": 1.0,
+   "muted": false
+  },
+  {
+   "type": "COPY_TRANSFORMS",
+   "target": "Rig.BloodySussy",
+   "subtarget": "upper_arm_ik.L",
+   "influence": 1.0,
+   "muted": false
+  }
+ ],
+ "base_rotmats": {
+  "DEF-upper_arm.L": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ],
+  "upper_arm_tweak.L": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ],
+  "ORG-upper_arm.L": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ],
+  "MCH-upper_arm_tweak.L": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ],
+  "upper_arm_fk.L": [
+   [
+    0.184,
+    0.981,
+    -0.064
+   ],
+   [
+    -0.165,
+    -0.033,
+    -0.986
+   ],
+   [
+    -0.969,
+    0.192,
+    0.156
+   ]
+  ],
+  "upper_arm_ik.L": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ]
+ },
+ "after_tweak_Z": {
+  "tweak_euler": [
+   0.0,
+   0.0,
+   0.5
+  ],
+  "def_rotmat": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ],
+  "org_rotmat": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ],
+  "mch_tweak_rotmat": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ],
+  "def_euler": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "after_fk_Z": {
+  "fk_euler": [
+   0.1,
+   0.0,
+   0.72
+  ],
+  "org_rotmat": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ],
+  "org_euler": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tweak_rotmat": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ],
+  "def_rotmat": [
+   [
+    -0.035,
+    0.999,
+    0.035
+   ],
+   [
+    -0.175,
+    0.028,
+    -0.984
+   ],
+   [
+    -0.984,
+    -0.041,
+    0.174
+   ]
+  ]
+ }
+}

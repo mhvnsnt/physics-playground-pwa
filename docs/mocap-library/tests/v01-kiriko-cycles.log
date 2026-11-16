@@ -1,0 +1,24 @@
+14:08:48 | INFO: Data are loaded, start creating Blender stuff
+14:08:48 | INFO: Blender create Mesh node Genesis8FemaleEyelashes
+14:08:48 | INFO: Blender create Mesh node Kiriko Eyebrowns_18680
+14:08:49 | INFO: Blender create Mesh node Kiriko FInal Hair_217516
+14:08:51 | INFO: Blender create Mesh node Genesis8Female
+14:08:54 | INFO: glTF import finished in 5.32s
+/home/hatch/workspace/mocap-library/pipeline/render_test.py:46: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:17.101  render           | Saved: '/home/hatch/workspace/mocap-library/tests/v01-kiriko-cycles/frame_0000.png'
+00:26.041  render           | Saved: '/home/hatch/workspace/mocap-library/tests/v01-kiriko-cycles/frame_0001.png'
+00:34.830  render           | Saved: '/home/hatch/workspace/mocap-library/tests/v01-kiriko-cycles/frame_0002.png'
+00:44.044  render           | Saved: '/home/hatch/workspace/mocap-library/tests/v01-kiriko-cycles/frame_0003.png'
+00:52.201  render           | Saved: '/home/hatch/workspace/mocap-library/tests/v01-kiriko-cycles/frame_0004.png'
+01:00.886  render           | Saved: '/home/hatch/workspace/mocap-library/tests/v01-kiriko-cycles/frame_0005.png'
+01:09.557  render           | Saved: '/home/hatch/workspace/mocap-library/tests/v01-kiriko-cycles/frame_0006.png'
+01:18.396  render           | Saved: '/home/hatch/workspace/mocap-library/tests/v01-kiriko-cycles/frame_0007.png'
+armatures: ['Kiriko'] meshes: 5
+bbox center 0.0 0.0 0.501 height 3.001
+actions: ['RETARGETED_v01_kiriko'] chosen: RETARGETED_v01_kiriko
+frame_range 1.6000001430511475 691.199951171875
+DONE /home/hatch/workspace/mocap-library/tests/v01-kiriko-cycles 8
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

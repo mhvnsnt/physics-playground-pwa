@@ -1,0 +1,52 @@
+{
+ "source": "/home/hatch/workspace/models-do-top15/out/v151-kiriko-v3an.blend",
+ "sim_tissue_key": {
+  "verts_moved": 581,
+  "radius_m": 0.05,
+  "amp_m": 0.01,
+  "of_verts": 1296
+ },
+ "cloth_rest_shape_key": "ANUS_TISSUE_OPEN",
+ "bake_done": true,
+ "verify": {
+  "frame_1": {
+   "tube_rim_diameter_m": 0.0074,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0086,
+    "y_extent_m": 0.0095,
+    "boundary_verts": 44
+   },
+   "sim_anus_extent": {
+    "n": 523,
+    "x_extent_m": 0.0289
+   }
+  },
+  "frame_63": {
+   "tube_rim_diameter_m": 0.023,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0024,
+    "y_extent_m": 0.0091,
+    "boundary_verts": 44
+   },
+   "sim_anus_extent": {
+    "n": 8,
+    "x_extent_m": 0.0293
+   }
+  },
+  "frame_160": {
+   "tube_rim_diameter_m": 0.006,
+   "rim_to_anus_mm": 1.98,
+   "skin_opening": {
+    "x_extent_m": 0.0038,
+    "y_extent_m": 0.0093,
+    "boundary_verts": 44
+   },
+   "sim_anus_extent": {
+    "n": 10,
+    "x_extent_m": 0.0275
+   }
+  }
+ }
+}

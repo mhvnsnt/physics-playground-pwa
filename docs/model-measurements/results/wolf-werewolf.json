@@ -1,0 +1,68 @@
+{
+  "label": "Wolf werewolf",
+  "source": "/home/hatch/workspace/hold-none-work/phone-glbs/wolf_werewolf_phone.glb",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "WolfWerewolf"
+  ],
+  "all_mesh": [
+    [
+      "Icosphere",
+      42,
+      false
+    ],
+    [
+      "WolfWerewolf",
+      37073,
+      true
+    ]
+  ],
+  "height_m": 1.9287863615900278,
+  "raw_height_units": 1.9287863615900278,
+  "landmarks_z_raw": {
+    "bust_z": 1.2400000095367432,
+    "waist_z": 1.2400000095367432,
+    "hip_z": 1.2400000095367432,
+    "neck_z": 1.4999998807907104,
+    "ankle_z": 0.10000000149011612,
+    "shoulder_z": 1.4999998807907104
+  },
+  "bust": {
+    "perimeter_m": 1.205723979402535,
+    "area_m2": 0.10631583583600002,
+    "points": 280,
+    "width_m": 0.4087313476170552,
+    "slice_z_m": 1.2400000095367432
+  },
+  "waist": null,
+  "hip": {
+    "perimeter_m": 1.553940012353033,
+    "area_m2": 0.17530873035400002,
+    "points": 3814,
+    "width_m": 0.43139927799696953,
+    "slice_z_m": 1.332878645695746
+  },
+  "neck": {
+    "perimeter_m": 1.126488197908434,
+    "area_m2": 0.08870123305499998,
+    "points": 7016,
+    "width_m": 0.3517839685125372,
+    "slice_z_m": 1.5599998807907105
+  },
+  "thigh_mid": {
+    "perimeter_m": 0.7562552516730485,
+    "legs": [
+      0.688264490847509,
+      0.824246012498588
+    ]
+  },
+  "shoulder_width_m": 0.10000000149011612,
+  "arm_length_m": 0.2906898111104965,
+  "leg_length_m": 0.4202270656824112,
+  "inseam_m": 1.140000008046627,
+  "volume_slice_m3": 0.09135897650642495,
+  "weight_kg_slice": 89.98859185882858,
+  "armature_bone_counts": {
+    "rig": 707
+  }
+}

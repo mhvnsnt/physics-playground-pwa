@@ -1,0 +1,64 @@
+{
+  "video": 111,
+  "share_link": "https://www.facebook.com/share/r/1CrJr67a3n/",
+  "reel_id": "1417213137274107",
+  "file_bytes": 3748474,
+  "sha256": "bd2dec7712746402734382c728008fd88170a92c320a4efdeadf49c7a67eee25",
+  "codec": "H.264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "duration_s": 12.533,
+  "frames": 376,
+  "owner": null,
+  "caption": null,
+  "content": "One woman with long red hair in a striped long-sleeve top and blue overalls-style bodysuit (horror-doll costume style), posing indoors beside a doll: side pose, then turning to face the camera, looking at the lens, with one fast camera move (motion-blurred frame). On-screen text: 'Wannnaaa play ????'. Clothed throughout, no other person.",
+  "tracks": {
+    "pose": 373,
+    "face_mesh": 353,
+    "blendshapes": 353,
+    "eyes_lips": 353,
+    "hands_frames": 264,
+    "body_params_rows": 376
+  },
+  "body_params_median": {
+    "shoulder_width": 0.1797,
+    "hip_width": 0.0912,
+    "hip_cx": 0.3456,
+    "hip_cy": 0.7344,
+    "hip_cx_range": [
+      -0.5932,
+      0.4395
+    ],
+    "hip_cy_range": [
+      0.4668,
+      0.8315
+    ]
+  },
+  "body_params_median_upright": {
+    "shoulder_width": 0.1797,
+    "hip_width": 0.0912,
+    "hip_cx": 0.3456,
+    "hip_cy": 0.7344
+  },
+  "silhouette_px_median": {
+    "shoulder": 415.0,
+    "hip": 375.0,
+    "waist": 408.0,
+    "chest": 437.0,
+    "thigh": 262.5,
+    "calf": null
+  },
+  "jiggle_proxies": {
+    "hip_width_sd": 0.0216,
+    "shoulder_width_sd": 0.0357,
+    "hip_cy_sd": 0.0158
+  },
+  "honesty_notes": "Thigh gap NOT MEASURABLE as a clean frontal gap (legs together in the front poses; side profile for the rest \u2014 mask thigh-row intervals mix limbs, so no gap figure is reported). Visible in side pose, clothed; no anatomical separation measured from 2D video; no 3D depth claimed.",
+  "blender_gameplay_lesson": [
+    "Standing pose-turn reference \u2014 side-to-front turns, gaze-to-camera and hand-to-face posing for character-select / idle posing, NOT a walk or a poke reference.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+    "Strong face layer (353/376 face frames) \u2014 usable as an expression/gaze reference, unlike the face-away clips.",
+    "Hip centre range extends beyond the frame during the turn \u2014 partial framing, so pose medians are projection-affected; do NOT use as body measurements."
+  ]
+}

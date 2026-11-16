@@ -1,0 +1,95 @@
+{
+ "video": 119,
+ "share_url": "https://www.facebook.com/share/r/1A1K9fPQUD/",
+ "canonical_url": "https://www.facebook.com/reel/914326901646400",
+ "owner": "unknown (FDown thumbnail matched; no caption returned \u2014 not invented)",
+ "caption": "unknown \u2014 not invented",
+ "bytes": 746013,
+ "sha256": "26fef854e3677a7221b924023cec1411da92c541d2c1bea377e03d350f7fec94",
+ "codec": "H.264",
+ "resolution": "720x1280",
+ "fps": 30,
+ "duration_s": 10.0,
+ "frames": 300,
+ "tracks": {
+  "pose": 150,
+  "face_mesh": 0,
+  "blendshapes": 0,
+  "eyes_lips": 0,
+  "hands_frames": 0,
+  "body_params_rows": 300
+ },
+ "body_params_pose_norm_median": {
+  "shoulder_width": 0.2091,
+  "hip_width": 0.1124,
+  "hip_cx": 0.6004,
+  "hip_cy": 0.224,
+  "hip_cx_range": [
+   0.5342,
+   0.6362
+  ],
+  "hip_cy_range": [
+   0.1778,
+   0.3394
+  ]
+ },
+ "body_params_pose_norm_median_upright": {
+  "shoulder_width": null,
+  "hip_width": null,
+  "hip_cx": null,
+  "hip_cy": null
+ },
+ "silhouette_row_width_px_median": {
+  "shoulder": 662.0,
+  "hip": 325.0,
+  "waist": 491.0,
+  "chest": 568.0,
+  "thigh": 343.5,
+  "calf": null
+ },
+ "jiggle_proxies_detrend_sd": {
+  "hip_width_sd": 0.0657,
+  "shoulder_width_sd": 0.1242,
+  "hip_cy_sd": 0.016
+ },
+ "buttocks": "Visible in rear close-up with body paint over them; paint pattern, not anatomy \u2014 no anatomical separation measured from 2D video; no 3D depth claimed.",
+ "blender_lessons": [
+  "Static rear costume pose \u2014 a reference for rear standing poses and body-paint/costume presentation, NOT a walk or a poke reference.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters.",
+  "Tracking failure note: pose reads only 150/300 and face 0/300 \u2014 the extreme close framing crops the body, and the pumpkin head covering defeats face tracking (face is covered, not merely turned away).",
+  "Jiggle proxies are large (hip 0.0657, shoulder 0.1242) even though the subject is nearly still \u2014 tracker instability on cropped close framing, NOT tissue motion; do not use these proxies."
+ ],
+ "recovery": "yt-dlp Cannot parse data, recovered via FDown browser download 2026-11-04, public link box only",
+ "notes": "Thigh gap NOT MEASURABLE (rear close-up, subject cropped by the frame \u2014 only 4 mask thigh-gap rows in 300 frames, 0 nonzero, so no gap figure is reported). Knee visibility: left knee >=0.5 on 6/300 frames, right knee 86/300. Segmentation frames 300/300. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape.",
+ "body_regions": {
+  "video": "119",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 300,
+  "segments": {
+   "0": {
+    "n_frames": 300,
+    "hip_cy": {
+     "n_visible": 150,
+     "amp_norm": 0.016,
+     "freq_hz": 2.8000000000000003,
+     "bursts": [],
+     "peak_disp_frame": 150,
+     "peak_disp_norm": 0.0634,
+     "coverage": 0.5,
+     "mean_norm": 0.2255
+    },
+    "hip_cx": {
+     "n_visible": 150,
+     "amp_norm": 0.0138,
+     "freq_hz": 2.6,
+     "bursts": [],
+     "peak_disp_frame": 150,
+     "peak_disp_norm": 0.0645,
+     "coverage": 0.5,
+     "mean_norm": 0.5993
+    }
+   }
+  }
+ }
+}

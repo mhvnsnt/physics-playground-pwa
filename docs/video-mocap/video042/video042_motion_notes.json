@@ -1,0 +1,169 @@
+{
+ "video": 42,
+ "share_url": "https://www.facebook.com/share/r/1EtcFthoVa/",
+ "canonical_url": "https://www.facebook.com/reel/1337550523479988",
+ "owner": "unknown (no caption returned \u2014 not invented)",
+ "caption": "",
+ "bytes": 2321141,
+ "sha256": "23ca7b18d447ca96850ee2884c6590fd020b516ab9a4c6a209f86e3923f93847",
+ "codec": "VP9",
+ "resolution": "720x1280",
+ "fps": 59.98,
+ "duration_s": 11.2,
+ "frames": 672,
+ "tracks": {
+  "pose": 565,
+  "face_mesh": 2,
+  "blendshapes": 2,
+  "eyes_lips": 2,
+  "hands_frames": 0,
+  "body_params_rows": 672
+ },
+ "body_params_pose_norm_median": {
+  "shoulder_width_pose_norm_median_upright": 0.2643,
+  "hip_width_pose_norm_median_upright": 0.2272,
+  "hip_cx_median_horiz": 0.6167,
+  "hip_cy_median_horiz": 0.6203,
+  "hip_cx_range_horiz": [
+   0.079,
+   0.6635
+  ],
+  "hip_cy_range_horiz": [
+   0.4934,
+   0.71
+  ]
+ },
+ "silhouette_row_width_px_median": {
+  "shoulder_px": 264.0,
+  "hip_px": 446.0,
+  "waist_px": 357.0,
+  "chest_px": 308.0,
+  "thigh_px": 484.0,
+  "calf_px": null
+ },
+ "jiggle_proxies_detrend_sd": {
+  "hip_width_sd": 0.0155,
+  "shoulder_width_sd": 0.0222,
+  "hip_cy_sd": 0.0107
+ },
+ "buttocks": "Visible from behind in the bent-over dance pose (clothed); no 3D depth claimed.",
+ "blender_lessons": [
+  "Bent-over bed dance: reference for a bent-over hip-motion pose with hands braced on a bed \u2014 distinct from the upright dances in this batch.",
+  "Group caveat: a second person enters mid-clip; the single-pose track stays on the lead subject, so any frame where the tracker jumps to the man would read as a teleport \u2014 check hip_cx continuity before reuse.",
+  "Face (2/672) and hands (0/672) are essentially absent; those layers must come from elsewhere.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing."
+ ],
+ "recovery": "yt-dlp cannot_parse_data, recovered via FDown browser download 2026-11-04, public link box only",
+ "notes": "Thigh-gap rows 370/672, median 0 px; the bent-over pose with the bed behind merges the silhouette at the thigh row, so this is not a clean standing gap figure. Knee visibility: left knee >=0.5 on 372/672 frames, right knee 450/672. Hands: 0/672 frames. Segmentation frames 672/672. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape.",
+ "body_regions": {
+  "video": "042",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 59.98214817018744,
+  "frames": 672,
+  "segments": {
+   "0": {
+    "n_frames": 672,
+    "breast_L_cy": {
+     "n_visible": 563,
+     "amp_norm": 0.0038,
+     "freq_hz": 0.7497768521273431,
+     "bursts": [],
+     "peak_disp_frame": 504,
+     "peak_disp_norm": 0.016,
+     "coverage": 0.838,
+     "mean_norm": 0.4933
+    },
+    "breast_R_cy": {
+     "n_visible": 565,
+     "amp_norm": 0.0027,
+     "freq_hz": 0.5355548943766736,
+     "bursts": [],
+     "peak_disp_frame": 504,
+     "peak_disp_norm": 0.0185,
+     "coverage": 0.841,
+     "mean_norm": 0.493
+    },
+    "breast_L_cx": {
+     "n_visible": 563,
+     "amp_norm": 0.0138,
+     "freq_hz": 0.7497768521273431,
+     "bursts": [],
+     "peak_disp_frame": 426,
+     "peak_disp_norm": 0.0786,
+     "coverage": 0.838,
+     "mean_norm": 0.3876
+    },
+    "breast_R_cx": {
+     "n_visible": 565,
+     "amp_norm": 0.0089,
+     "freq_hz": 4.819994049390062,
+     "bursts": [],
+     "peak_disp_frame": 504,
+     "peak_disp_norm": 0.0661,
+     "coverage": 0.841,
+     "mean_norm": 0.6666
+    },
+    "hip_L_cy": {
+     "n_visible": 542,
+     "amp_norm": 0.0129,
+     "freq_hz": 4.673933623650971,
+     "bursts": [],
+     "peak_disp_frame": 617,
+     "peak_disp_norm": 0.0417,
+     "coverage": 0.807,
+     "mean_norm": 0.5979
+    },
+    "hip_R_cy": {
+     "n_visible": 565,
+     "amp_norm": 0.0041,
+     "freq_hz": 0.5355548943766736,
+     "bursts": [],
+     "peak_disp_frame": 504,
+     "peak_disp_norm": 0.0307,
+     "coverage": 0.841,
+     "mean_norm": 0.5949
+    },
+    "mons_cy": {
+     "n_visible": 540,
+     "amp_norm": 0.005,
+     "freq_hz": 0.7690018996177878,
+     "bursts": [],
+     "peak_disp_frame": 504,
+     "peak_disp_norm": 0.0337,
+     "coverage": 0.804,
+     "mean_norm": 0.6098
+    },
+    "hip_cy": {
+     "n_visible": 565,
+     "amp_norm": 0.0042,
+     "freq_hz": 0.5355548943766736,
+     "bursts": [],
+     "peak_disp_frame": 504,
+     "peak_disp_norm": 0.0312,
+     "coverage": 0.841,
+     "mean_norm": 0.5955
+    },
+    "chest_cy": {
+     "n_visible": 565,
+     "amp_norm": 0.003,
+     "freq_hz": 1.6066646831300209,
+     "bursts": [],
+     "peak_disp_frame": 504,
+     "peak_disp_norm": 0.0172,
+     "coverage": 0.841,
+     "mean_norm": 0.493
+    },
+    "hip_cx": {
+     "n_visible": 565,
+     "amp_norm": 0.0137,
+     "freq_hz": 0.5355548943766736,
+     "bursts": [],
+     "peak_disp_frame": 504,
+     "peak_disp_norm": 0.1281,
+     "coverage": 0.841,
+     "mean_norm": 0.4876
+    }
+   }
+  }
+ }
+}

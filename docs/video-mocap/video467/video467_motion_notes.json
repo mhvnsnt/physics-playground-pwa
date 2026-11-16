@@ -1,0 +1,162 @@
+{
+  "video": 467,
+  "share_url": "https://www.facebook.com/share/r/1BJBrTZW4H/",
+  "canonical_url": "https://www.facebook.com/reel/1865689641073547/",
+  "owner": "Christine Thornton",
+  "download": {
+    "file": "v467.mp4",
+    "sha256": "f5f9caf25f01d9fd91b8bff48189a0f6049e0a7b61339d152c331c8a97318d87",
+    "codec": "av1",
+    "width": 1440,
+    "height": 2560,
+    "fps": 30.0,
+    "duration_s": 13.733,
+    "nominal_frames": 412
+  },
+  "tracking_source": "v467_h264.mp4",
+  "track_counts": {
+    "frames": 412,
+    "pose": 381,
+    "face_mesh": 360,
+    "blendshapes": 360,
+    "eyes_lips": 360,
+    "hands": 93,
+    "hands_one": 67,
+    "hands_two": 26,
+    "body_rows": 412,
+    "seg_detected": 412
+  },
+  "blendshape_maxima": {
+    "mouthPucker": {
+      "max": 0.9986,
+      "frame": 82,
+      "median": 0.0308
+    },
+    "mouthFunnel": {
+      "max": 0.3782,
+      "frame": 72,
+      "median": 0.0083
+    },
+    "jawOpen": {
+      "max": 0.9149,
+      "frame": 73,
+      "median": 0.3412
+    },
+    "browInnerUp": {
+      "max": 0.9423,
+      "frame": 326,
+      "median": 0.1666
+    },
+    "browDownLeft": {
+      "max": 0.4766,
+      "frame": 25,
+      "median": 0.001
+    },
+    "browDownRight": {
+      "max": 0.4788,
+      "frame": 25,
+      "median": 0.0002
+    },
+    "eyeBlinkLeft": {
+      "max": 0.7884,
+      "frame": 212,
+      "median": 0.1104
+    },
+    "eyeBlinkRight": {
+      "max": 0.7615,
+      "frame": 376,
+      "median": 0.0876
+    },
+    "eyeLookUpLeft": {
+      "max": 0.7518,
+      "frame": 278,
+      "median": 0.0163
+    },
+    "eyeLookUpRight": {
+      "max": 0.4126,
+      "frame": 388,
+      "median": 0.0114
+    },
+    "mouthSmileLeft": {
+      "max": 0.6834,
+      "frame": 210,
+      "median": 0.0008
+    },
+    "mouthSmileRight": {
+      "max": 0.8052,
+      "frame": 210,
+      "median": 0.0007
+    },
+    "mouthFrownLeft": {
+      "max": 0.1146,
+      "frame": 390,
+      "median": 0.0008
+    },
+    "mouthFrownRight": {
+      "max": 0.19,
+      "frame": 390,
+      "median": 0.001
+    },
+    "cheekPuff": {
+      "max": 0.0025,
+      "frame": 183,
+      "median": 0.0002
+    },
+    "noseSneerLeft": {
+      "max": 0.0,
+      "frame": 0,
+      "median": 0.0
+    },
+    "noseSneerRight": {
+      "max": 0.0,
+      "frame": 0,
+      "median": 0.0
+    }
+  },
+  "jiggle_proxy": {
+    "hip_width_mask_norm": {
+      "n": 350,
+      "median": 0.6014,
+      "iqr": 0.4632,
+      "std": 0.2486,
+      "iqr_pct_of_median": 77.02
+    },
+    "shoulder_width_mask_norm": {
+      "n": 381,
+      "median": 0.6042,
+      "iqr": 0.2687,
+      "std": 0.1927,
+      "iqr_pct_of_median": 44.47
+    },
+    "waist_width_mask_norm": {
+      "n": 371,
+      "median": 0.6181,
+      "iqr": 0.4368,
+      "std": 0.2475,
+      "iqr_pct_of_median": 70.67
+    },
+    "chest_width_mask_norm": {
+      "n": 374,
+      "median": 0.6875,
+      "iqr": 0.4153,
+      "std": 0.2464,
+      "iqr_pct_of_median": 60.41
+    }
+  },
+  "scene_cuts_frames": [],
+  "segments": [
+    {
+      "start_frame": 0,
+      "end_frame": 411,
+      "label": "FEMALE single-subject, outdoors on a paved walkway with grass and trees, long blonde hair, tattoos on arms/chest, brown t-shirt + blue jeans \u2014 walks toward the camera talking to it, points at the camera, holds a black mug, turns to show side/back and pose, ends close to camera.",
+      "start_s": 0.0,
+      "end_s": 13.7
+    }
+  ],
+  "motion_label": "FEMALE single-subject, outdoors on a paved walkway with grass and trees, long blonde hair, tattoos on arms/chest, brown t-shirt + blue jeans \u2014 walks toward the camera talking to it, points at the camera, holds a black mug, turns to show side/back and pose, ends close to camera.",
+  "motion_type_derived": "walk_talk_pose",
+  "body_regions": "v467_body_regions.csv + v467_body_regions_summary.json (BODY-CHANNELS-SPEC v1.0)",
+  "lockon": "v467_lockon_check.json \u2014 face FLAGGED 0/30 opening, re-tracked backward warm-start (seed f60, v467_lockon_report.json): face 0\u219230/30 opening, 330\u2192360/412 clip; pose PASS 30/30 throughout; opening hands 0/30 genuinely not visible. Lock-on now PASS both channels.",
+  "tongue": "No tongue column in tracker output. Any visible tongue is reference only, never tracked.",
+  "status": "TRACKED"
+}

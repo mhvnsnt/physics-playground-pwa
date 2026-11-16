@@ -1,0 +1,2 @@
+# Index entry — video 388 (reconcile against current MASTER-INDEX.json, do not append blindly)
+{"video": 388, "share": "https://www.facebook.com/reel/1092520250427696", "share_code": "1092520250427696", "reel": "1092520250427696", "canonical_url": "https://www.facebook.com/reel/1092520250427696/", "status": "tracked", "frames": 233, "pose": "208/233", "face": "5/233", "hands": "1/233", "teaches": "overhead axe-throw timing + walk to target", "batch": "batch15"}

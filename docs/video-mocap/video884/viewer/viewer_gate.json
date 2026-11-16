@@ -1,0 +1,59 @@
+{
+ "viewer_verdict": "FAIL",
+ "viewer_fail_reasons": [
+  "flicker: l_eye toggles ok 39 times (limit 38, 766 frames)",
+  "flicker: r_eye_in toggles ok 39 times (limit 38, 766 frames)",
+  "flicker: r_eye toggles ok 39 times (limit 38, 766 frames)",
+  "flicker: r_eye_out toggles ok 39 times (limit 38, 766 frames)",
+  "bone stability: l_ankle-l_heel length cv 0.662 (mean 40.8 px, min 21.6, max 156.6)"
+ ],
+ "viewer_bone_list": "current",
+ "viewer_flicker_worst": [
+  {
+   "joint": "l_eye",
+   "toggles": 39
+  },
+  {
+   "joint": "r_eye_in",
+   "toggles": 39
+  },
+  {
+   "joint": "r_eye",
+   "toggles": 39
+  },
+  {
+   "joint": "r_eye_out",
+   "toggles": 39
+  },
+  {
+   "joint": "l_eye_out",
+   "toggles": 37
+  },
+  {
+   "joint": "l_ear",
+   "toggles": 37
+  },
+  {
+   "joint": "r_mouth",
+   "toggles": 37
+  },
+  {
+   "joint": "l_eye_in",
+   "toggles": 35
+  },
+  {
+   "joint": "r_ear",
+   "toggles": 35
+  },
+  {
+   "joint": "nose",
+   "toggles": 33
+  }
+ ],
+ "viewer_flicker_total_toggles": 611,
+ "viewer_chest_line_frames": 4,
+ "viewer_chest_line_csv_frames": 0,
+ "viewer_face_zigzag_frames": 0,
+ "viewer_face_zigzag_csv_frames": 0,
+ "viewer_frames_decoded": 766
+}

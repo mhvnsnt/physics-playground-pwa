@@ -1,0 +1,289 @@
+{
+ "anchors": {
+  "nose": [
+   0.0008,
+   -0.0886,
+   1.7048
+  ],
+  "eye_L": [
+   -0.0334,
+   -0.0802,
+   1.719
+  ],
+  "eye_R": [
+   0.0334,
+   -0.0803,
+   1.719
+  ],
+  "brow_L": [
+   -0.0334,
+   -0.0752,
+   1.749
+  ],
+  "brow_R": [
+   0.0334,
+   -0.0753,
+   1.749
+  ],
+  "mouth": [
+   0.0001,
+   -0.0943,
+   1.6556
+  ],
+  "chin": [
+   -0.0054,
+   -0.0098,
+   1.6081
+  ],
+  "ear_L": [
+   -0.0823,
+   0.0202,
+   1.6951
+  ],
+  "ear_R": [
+   0.0823,
+   0.0201,
+   1.6959
+  ],
+  "forehead": [
+   -0.0,
+   -0.0576,
+   1.7681
+  ],
+  "skull_back": [
+   -0.0,
+   0.0724,
+   1.7343
+  ],
+  "cheek_L": [
+   -0.05,
+   -0.0476,
+   1.6947
+  ],
+  "cheek_R": [
+   0.05,
+   -0.0476,
+   1.6947
+  ],
+  "jaw_L": [
+   -0.045,
+   -0.0276,
+   1.6609
+  ],
+  "jaw_R": [
+   0.045,
+   -0.0276,
+   1.6609
+  ]
+ },
+ "table": [
+  {
+   "pc": 1,
+   "regions": {
+    "nose": 0.0124,
+    "eyes": 0.01319,
+    "brows": 0.01026,
+    "mouth": 0.00362,
+    "chin": 0.00705,
+    "ears": 0.0024,
+    "forehead": 0.0082,
+    "skull_back": 0.00404,
+    "cheeks": 0.01188,
+    "jaw": 0.0094
+   },
+   "top_region": "eyes"
+  },
+  {
+   "pc": 2,
+   "regions": {
+    "nose": 0.00254,
+    "eyes": 0.00286,
+    "brows": 0.00137,
+    "mouth": 0.00644,
+    "chin": 0.00431,
+    "ears": 0.00302,
+    "forehead": 0.00089,
+    "skull_back": 0.00908,
+    "cheeks": 0.00315,
+    "jaw": 0.00392
+   },
+   "top_region": "skull_back"
+  },
+  {
+   "pc": 3,
+   "regions": {
+    "nose": 0.00201,
+    "eyes": 0.00212,
+    "brows": 0.00236,
+    "mouth": 0.00106,
+    "chin": 0.0118,
+    "ears": 0.00254,
+    "forehead": 0.00261,
+    "skull_back": 0.00263,
+    "cheeks": 0.00136,
+    "jaw": 0.00209
+   },
+   "top_region": "chin"
+  },
+  {
+   "pc": 4,
+   "regions": {
+    "nose": 0.00072,
+    "eyes": 0.00096,
+    "brows": 0.00043,
+    "mouth": 0.00056,
+    "chin": 0.00484,
+    "ears": 0.00191,
+    "forehead": 0.00018,
+    "skull_back": 0.00159,
+    "cheeks": 0.00147,
+    "jaw": 0.00214
+   },
+   "top_region": "chin"
+  },
+  {
+   "pc": 5,
+   "regions": {
+    "nose": 0.00136,
+    "eyes": 0.00166,
+    "brows": 0.00157,
+    "mouth": 0.0011,
+    "chin": 0.00176,
+    "ears": 0.00188,
+    "forehead": 0.00113,
+    "skull_back": 0.00056,
+    "cheeks": 0.00184,
+    "jaw": 0.00384
+   },
+   "top_region": "jaw"
+  },
+  {
+   "pc": 6,
+   "regions": {
+    "nose": 0.00199,
+    "eyes": 0.00143,
+    "brows": 0.00106,
+    "mouth": 0.00154,
+    "chin": 0.00136,
+    "ears": 0.00142,
+    "forehead": 0.00106,
+    "skull_back": 0.00272,
+    "cheeks": 0.00135,
+    "jaw": 0.0023
+   },
+   "top_region": "skull_back"
+  },
+  {
+   "pc": 7,
+   "regions": {
+    "nose": 0.00105,
+    "eyes": 0.00153,
+    "brows": 0.00082,
+    "mouth": 0.0011,
+    "chin": 0.00089,
+    "ears": 0.0011,
+    "forehead": 0.00061,
+    "skull_back": 0.00572,
+    "cheeks": 0.0017,
+    "jaw": 0.0018
+   },
+   "top_region": "skull_back"
+  },
+  {
+   "pc": 8,
+   "regions": {
+    "nose": 0.00114,
+    "eyes": 0.00135,
+    "brows": 0.00063,
+    "mouth": 0.00092,
+    "chin": 0.00179,
+    "ears": 0.00085,
+    "forehead": 0.00076,
+    "skull_back": 0.00202,
+    "cheeks": 0.00144,
+    "jaw": 0.00219
+   },
+   "top_region": "jaw"
+  },
+  {
+   "pc": 9,
+   "regions": {
+    "nose": 0.00097,
+    "eyes": 0.00128,
+    "brows": 0.00058,
+    "mouth": 0.00098,
+    "chin": 0.00231,
+    "ears": 0.0008,
+    "forehead": 0.00029,
+    "skull_back": 0.00202,
+    "cheeks": 0.00128,
+    "jaw": 0.00136
+   },
+   "top_region": "chin"
+  },
+  {
+   "pc": 10,
+   "regions": {
+    "nose": 0.00061,
+    "eyes": 0.00073,
+    "brows": 0.00033,
+    "mouth": 0.00081,
+    "chin": 0.00188,
+    "ears": 0.00105,
+    "forehead": 0.00039,
+    "skull_back": 0.00113,
+    "cheeks": 0.00098,
+    "jaw": 0.00173
+   },
+   "top_region": "chin"
+  },
+  {
+   "pc": 11,
+   "regions": {
+    "nose": 0.00091,
+    "eyes": 0.00093,
+    "brows": 0.00055,
+    "mouth": 0.00081,
+    "chin": 0.00148,
+    "ears": 0.00076,
+    "forehead": 0.00041,
+    "skull_back": 0.00033,
+    "cheeks": 0.00094,
+    "jaw": 0.00156
+   },
+   "top_region": "jaw"
+  },
+  {
+   "pc": 12,
+   "regions": {
+    "nose": 0.00036,
+    "eyes": 0.0004,
+    "brows": 0.00035,
+    "mouth": 0.00068,
+    "chin": 0.00065,
+    "ears": 0.00082,
+    "forehead": 0.00036,
+    "skull_back": 0.00038,
+    "cheeks": 0.00085,
+    "jaw": 0.00128
+   },
+   "top_region": "jaw"
+  },
+  {
+   "pc": 13,
+   "regions": {
+    "nose": 0.00087,
+    "eyes": 0.00076,
+    "brows": 0.00157,
+    "mouth": 0.00038,
+    "chin": 0.0008,
+    "ears": 0.00062,
+    "forehead": 0.00189,
+    "skull_back": 0.00026,
+    "cheeks": 0.00057,
+    "jaw": 0.0011
+   },
+   "top_region": "forehead"
+  }
+ ]
+}

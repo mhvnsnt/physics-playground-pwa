@@ -1,0 +1,60 @@
+ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers
+  built with gcc 13 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
+  configuration: --prefix=/usr --extra-version= --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-libplacebo --enable-frei0r --enable-sdl2 --enable-librav1e --enable-librsvg --disable-libplacebo --enable-shared
+  libavutil      60. 26.102 / 60. 26.102
+  libavcodec     62. 28.102 / 62. 28.102
+  libavformat    62. 12.102 / 62. 12.102
+  libavdevice    62.  3.102 / 62.  3.102
+  libavfilter    11. 14.102 / 11. 14.102
+  libswscale      9.  5.102 /  9.  5.102
+  libswresample   6.  3.102 /  6.  3.102
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'v384_h264.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.102
+  Duration: 00:00:09.97, start: 0.000000, bitrate: 2140 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 720x1280 [SAR 1:1 DAR 9:16], 2068 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc62.28.102 libx264
+  Stream #0:1[0x2](und): Audio: aac (HE-AAC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 64 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+[Parsed_showinfo_1 @ 0x7989e0002380] config in time_base: 1/15360, frame_rate: 30/1
+[Parsed_showinfo_1 @ 0x7989e0002380] config out time_base: 0/0, frame_rate: 0/0
+[Parsed_showinfo_1 @ 0x7989e0002380] n:   0 pts:  18432 pts_time:1.2     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:720x1280 i:P iskey:0 type:P checksum:0AF4E34C plane_checksum:[31F71DC3 2258C97C E757FBFE] mean:[100 125 131] stdev:[52.8 6.4 14.8]
+[Parsed_showinfo_1 @ 0x7989e0002380] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf62.12.102
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 720x1280 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
+    Metadata:
+      encoder         : Lavc62.28.102 wrapped_avframe
+      handler_name    : VideoHandler
+  Stream #0:1(und): Audio: pcm_s16le, 44100 Hz, stereo, s16, 1411 kb/s (default)
+    Metadata:
+      encoder         : Lavc62.28.102 pcm_s16le
+      handler_name    : SoundHandler
+frame=    1 fps=0.7 q=-0.0 size=N/A time=00:00:01.23 bitrate=N/A speed=0.816x elapsed=0:00:01.51    [Parsed_showinfo_1 @ 0x7989e0002380] n:   1 pts:  32768 pts_time:2.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:720x1280 i:P iskey:1 type:I checksum:A0AE84CA plane_checksum:[E58382A5 18A12BCB F278D64B] mean:[95 126 132] stdev:[48.9 5.7 13.0]
+[Parsed_showinfo_1 @ 0x7989e0002380] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+frame=    2 fps=1.0 q=-0.0 size=N/A time=00:00:02.16 bitrate=N/A speed=1.05x elapsed=0:00:02.07    [Parsed_showinfo_1 @ 0x7989e0002380] n:   2 pts:  41984 pts_time:2.733333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:720x1280 i:P iskey:0 type:B checksum:18C5115F plane_checksum:[972CE30F FFF014F4 5748194D] mean:[103 144 115] stdev:[33.0 27.8 19.5]
+[Parsed_showinfo_1 @ 0x7989e0002380] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+frame=    3 fps=1.2 q=-0.0 size=N/A time=00:00:02.76 bitrate=N/A speed=1.08x elapsed=0:00:02.57    [Parsed_showinfo_1 @ 0x7989e0002380] n:   3 pts:  55296 pts_time:3.6     duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:720x1280 i:P iskey:1 type:I checksum:19C1A2A3 plane_checksum:[D6C30AE9 C71BF882 78EC9F29] mean:[102 119 142] stdev:[39.0 17.8 26.1]
+[Parsed_showinfo_1 @ 0x7989e0002380] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+frame=    4 fps=1.3 q=-0.0 size=N/A time=00:00:03.63 bitrate=N/A speed=1.18x elapsed=0:00:03.07    frame=    4 fps=1.1 q=-0.0 size=N/A time=00:00:03.63 bitrate=N/A speed=1.02x elapsed=0:00:03.57    frame=    4 fps=1.0 q=-0.0 size=N/A time=00:00:03.63 bitrate=N/A speed=0.892x elapsed=0:00:04.07    frame=    4 fps=0.9 q=-0.0 size=N/A time=00:00:03.63 bitrate=N/A speed=0.794x elapsed=0:00:04.57    [Parsed_showinfo_1 @ 0x7989e0002380] n:   4 pts:  92160 pts_time:6       duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:720x1280 i:P iskey:1 type:I checksum:756D4650 plane_checksum:[783399AE C4C0704E 18A33C45] mean:[107 122 133] stdev:[49.7 13.7 13.0]
+[Parsed_showinfo_1 @ 0x7989e0002380] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+frame=    5 fps=1.0 q=-0.0 size=N/A time=00:00:06.03 bitrate=N/A speed=1.19x elapsed=0:00:05.07    frame=    5 fps=0.9 q=-0.0 size=N/A time=00:00:06.03 bitrate=N/A speed=1.08x elapsed=0:00:05.57    [Parsed_showinfo_1 @ 0x7989e0002380] n:   5 pts: 117760 pts_time:7.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:720x1280 i:P iskey:1 type:I checksum:BAB0D489 plane_checksum:[715DB683 E31E422B 4A57DBCC] mean:[132 118 133] stdev:[53.1 11.3 8.2]
+[Parsed_showinfo_1 @ 0x7989e0002380] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+frame=    6 fps=1.0 q=-0.0 size=N/A time=00:00:07.70 bitrate=N/A speed=1.27x elapsed=0:00:06.07    [Parsed_showinfo_1 @ 0x7989e0002380] n:   6 pts: 133120 pts_time:8.666667 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:720x1280 i:P iskey:0 type:B checksum:DD79A74B plane_checksum:[C4F37A69 9436E21A CCC84AB9] mean:[104 132 126] stdev:[48.5 7.9 4.3]
+[Parsed_showinfo_1 @ 0x7989e0002380] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
+frame=    7 fps=1.1 q=-0.0 size=N/A time=00:00:08.70 bitrate=N/A speed=1.32x elapsed=0:00:06.57    [out#0/null @ 0x635cbfd90e00] video:3KiB audio:1716KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    7 fps=1.0 q=-0.0 Lsize=N/A time=00:00:08.70 bitrate=N/A speed=1.23x elapsed=0:00:07.09    

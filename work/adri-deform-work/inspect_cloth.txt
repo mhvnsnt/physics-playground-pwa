@@ -1,0 +1,29 @@
+START inspect_cloth
+OPENED
+OBJ Adri Mesh.rear_sim parent= None loc= (0.0, 0.0, 0.0) scale= (1.0, 1.0, 1.0) mods= [('CLOTH', 'Cloth', True)]
+CLOTH Adri Mesh.rear_sim structural= n/a shear= 2.0 bending= 0.5 mass= 0.30000001192092896 gravity= 1.0 damping=  air= 1.0 steps= 1.0 quality= 8 pin_group= 'pin'
+CLOTH_COLL Adri Mesh.rear_sim ERR 'ClothCollisionSettings' object has no attribute 'distance'
+  SET shear_stiffness = 2.0
+  SET bending_stiffness = 0.5
+  SET compression_stiffness = 5.0
+  SET air_damping = 1.0
+  SET mass = 0.30000001192092896
+  SET time_scale = 1.0
+  SET quality = 8
+  SET pin_stiffness = 1.0
+  CACHE frame_start= 1 frame_end= 250 baked= True
+OBJ Adri Mesh.throat_sim parent= None loc= (0.0, 0.0, 0.0) scale= (1.0, 1.0, 1.0) mods= [('CLOTH', 'Cloth', True)]
+CLOTH Adri Mesh.throat_sim structural= n/a shear= 2.0 bending= 0.5 mass= 0.30000001192092896 gravity= 1.0 damping=  air= 1.0 steps= 1.0 quality= 8 pin_group= 'pin'
+CLOTH_COLL Adri Mesh.throat_sim ERR 'ClothCollisionSettings' object has no attribute 'distance'
+  SET shear_stiffness = 2.0
+  SET bending_stiffness = 0.5
+  SET compression_stiffness = 5.0
+  SET air_damping = 1.0
+  SET mass = 0.30000001192092896
+  SET time_scale = 1.0
+  SET quality = 8
+  SET pin_stiffness = 1.0
+  CACHE frame_start= 1 frame_end= 250 baked= True
+BODY loc= (0.0, 0.0, 0.0) scale= (1.0, 1.0, 1.0)
+SCENE gravity= (0.0, 0.0, -9.8100004196167) fps= 24 frame= 186
+INSPECT_CLOTH_DONE

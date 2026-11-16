@@ -1,0 +1,262 @@
+{
+ "video": 371,
+ "share_url": "https://www.facebook.com/share/r/1EjGa16P4Q/",
+ "canonical_url": "https://www.facebook.com/reel/961645320106160/",
+ "reel_id": "961645320106160",
+ "download": {
+  "file": "v371.mp4",
+  "sha256": "7fb4353a0936a08a41ab2edfc045081b85eaa3304832081cb59be700cb58eff9",
+  "codec": "h264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "duration_s": 12.4,
+  "nominal_frames": 372,
+  "recovery": "FDown.vn public link box, share link worked, highest DIRECT MP4 (720P HD label; actual pixels from ffprobe below). 1080P was Render-only, not counted."
+ },
+ "track_counts": {
+  "frames": 372,
+  "pose": 363,
+  "face_mesh": 136,
+  "blendshapes": 136,
+  "eyes_lips": 136,
+  "hands": 240,
+  "hands_one": 170,
+  "hands_two": 70,
+  "body_rows": 372,
+  "seg_detected": 372
+ },
+ "blendshape_maxima": {
+  "mouthPucker": {
+   "max": 0.9679,
+   "frame": 99,
+   "median": 0.7308
+  },
+  "mouthFunnel": {
+   "max": 0.4258,
+   "frame": 36,
+   "median": 0.1934
+  },
+  "jawOpen": {
+   "max": 0.0578,
+   "frame": 127,
+   "median": 0.0014
+  },
+  "browInnerUp": {
+   "max": 0.8688,
+   "frame": 132,
+   "median": 0.6228
+  },
+  "browDownLeft": {
+   "max": 0.0024,
+   "frame": 0,
+   "median": 0.0002
+  },
+  "browDownRight": {
+   "max": 0.0005,
+   "frame": 127,
+   "median": 0.0001
+  },
+  "eyeBlinkLeft": {
+   "max": 0.7393,
+   "frame": 97,
+   "median": 0.3044
+  },
+  "eyeBlinkRight": {
+   "max": 0.6399,
+   "frame": 98,
+   "median": 0.1704
+  },
+  "eyeLookUpLeft": {
+   "max": 0.0108,
+   "frame": 79,
+   "median": 0.0033
+  },
+  "eyeLookUpRight": {
+   "max": 0.0406,
+   "frame": 0,
+   "median": 0.0021
+  },
+  "mouthSmileLeft": {
+   "max": 0.4924,
+   "frame": 131,
+   "median": 0.0035
+  },
+  "mouthSmileRight": {
+   "max": 0.3699,
+   "frame": 131,
+   "median": 0.0015
+  },
+  "mouthFrownLeft": {
+   "max": 0.0163,
+   "frame": 112,
+   "median": 0.0012
+  },
+  "mouthFrownRight": {
+   "max": 0.0221,
+   "frame": 112,
+   "median": 0.0011
+  },
+  "cheekPuff": {
+   "max": 0.0002,
+   "frame": 127,
+   "median": 0.0
+  },
+  "noseSneerLeft": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  },
+  "noseSneerRight": {
+   "max": 0.0,
+   "frame": 0,
+   "median": 0.0
+  }
+ },
+ "jiggle_proxy": {
+  "hip_width_mask_norm": {
+   "n": 363,
+   "median": 0.4611,
+   "iqr": 0.2375,
+   "std": 0.1599,
+   "iqr_pct_of_median": 51.51
+  },
+  "shoulder_width_mask_norm": {
+   "n": 363,
+   "median": 0.3583,
+   "iqr": 0.2152,
+   "std": 0.163,
+   "iqr_pct_of_median": 60.06
+  },
+  "waist_width_mask_norm": {
+   "n": 363,
+   "median": 0.45,
+   "iqr": 0.2487,
+   "std": 0.1603,
+   "iqr_pct_of_median": 55.27
+  },
+  "chest_width_mask_norm": {
+   "n": 363,
+   "median": 0.4625,
+   "iqr": 0.2639,
+   "std": 0.1667,
+   "iqr_pct_of_median": 57.06
+  }
+ },
+ "scene_cuts_frames": [],
+ "segments": "0-371: one continuous take. Female single-subject, bedroom walk and pose.",
+ "tongue": "No tongue column in tracker output. Any visible tongue is reference only, never tracked.",
+ "status": "TRACKED",
+ "content_label": "FEMALE single-subject, bedroom, blue outfit, walking toward camera, turning, posing. One continuous take, no scene cuts under gt(0.35). Face 136/372 (face away at start/end, visible mid-clip); pose 363/372.",
+ "body_regions": {
+  "video": "371",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 372,
+  "segments": {
+   "0": {
+    "n_frames": 372,
+    "breast_L_cy": {
+     "n_visible": 350,
+     "amp_norm": 0.0032,
+     "freq_hz": 1.542857142857143,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.0141,
+     "coverage": 0.941,
+     "mean_norm": 0.5016
+    },
+    "breast_R_cy": {
+     "n_visible": 350,
+     "amp_norm": 0.0034,
+     "freq_hz": 1.542857142857143,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.0176,
+     "coverage": 0.941,
+     "mean_norm": 0.5011
+    },
+    "breast_L_cx": {
+     "n_visible": 350,
+     "amp_norm": 0.0066,
+     "freq_hz": 0.8571428571428572,
+     "bursts": [],
+     "peak_disp_frame": 363,
+     "peak_disp_norm": 0.0521,
+     "coverage": 0.941,
+     "mean_norm": 0.4003
+    },
+    "breast_R_cx": {
+     "n_visible": 350,
+     "amp_norm": 0.0061,
+     "freq_hz": 0.9428571428571428,
+     "bursts": [],
+     "peak_disp_frame": 363,
+     "peak_disp_norm": 0.0682,
+     "coverage": 0.941,
+     "mean_norm": 0.626
+    },
+    "hip_L_cy": {
+     "n_visible": 350,
+     "amp_norm": 0.0043,
+     "freq_hz": 1.542857142857143,
+     "bursts": [],
+     "peak_disp_frame": 363,
+     "peak_disp_norm": 0.038,
+     "coverage": 0.941,
+     "mean_norm": 0.618
+    },
+    "hip_R_cy": {
+     "n_visible": 350,
+     "amp_norm": 0.0043,
+     "freq_hz": 1.542857142857143,
+     "bursts": [],
+     "peak_disp_frame": 363,
+     "peak_disp_norm": 0.0376,
+     "coverage": 0.941,
+     "mean_norm": 0.618
+    },
+    "mons_cy": {
+     "n_visible": 343,
+     "amp_norm": 0.0051,
+     "freq_hz": 1.5384615384615383,
+     "bursts": [],
+     "peak_disp_frame": 363,
+     "peak_disp_norm": 0.0386,
+     "coverage": 0.922,
+     "mean_norm": 0.6426
+    },
+    "hip_cy": {
+     "n_visible": 364,
+     "amp_norm": 0.0113,
+     "freq_hz": 1.565934065934066,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.1412,
+     "coverage": 0.978,
+     "mean_norm": 0.609
+    },
+    "chest_cy": {
+     "n_visible": 350,
+     "amp_norm": 0.0033,
+     "freq_hz": 1.542857142857143,
+     "bursts": [],
+     "peak_disp_frame": 20,
+     "peak_disp_norm": 0.0158,
+     "coverage": 0.941,
+     "mean_norm": 0.5013
+    },
+    "hip_cx": {
+     "n_visible": 364,
+     "amp_norm": 0.0142,
+     "freq_hz": 0.6593406593406593,
+     "bursts": [],
+     "peak_disp_frame": 14,
+     "peak_disp_norm": 0.1112,
+     "coverage": 0.978,
+     "mean_norm": 0.5081
+    }
+   }
+  }
+ }
+}

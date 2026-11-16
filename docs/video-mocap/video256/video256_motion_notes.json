@@ -1,0 +1,165 @@
+{
+ "video": 256,
+ "tile": 75,
+ "canonical_reel": "https://www.facebook.com/reel/1576284067515990/",
+ "owner": "Miss Anjela",
+ "profile": "61574768731891",
+ "status": "TRACKED",
+ "file": "v256.mp4",
+ "bytes": 1385535,
+ "codec": "vp9",
+ "width_px": 720,
+ "height_px": 1280,
+ "fps": 30.0,
+ "duration_s": 14.467,
+ "frames": 434,
+ "sha256": "8f0166a9e4b917d86c2e20ca355b34d72b97bb594b19526ec54abb4797c96744",
+ "h264_copy": false,
+ "tracks": {
+  "pose_33": "434/434",
+  "face_mesh_478": "434/434",
+  "face_blendshapes_52": "434/434",
+  "eyes_lips": "434/434",
+  "hands_2x21": "232/434",
+  "body_params": "434 rows"
+ },
+ "face_medians": {
+  "jawOpen": 0.0195,
+  "mouthPucker": 0.5594,
+  "mouthSmileLeft": 0.001,
+  "mouthSmileRight": 0.0008,
+  "browInnerUp": 0.529
+ },
+ "tongue_column": false,
+ "scene_cuts": [
+  0
+ ],
+ "segments": [
+  {
+   "frames": "0-433",
+   "label": "female",
+   "subjects": "single",
+   "description": "frontal standing pose, hip sway, sustained pout"
+  }
+ ],
+ "lesson": "Frontal held-pose reference: standing pose, small hip sway, sustained pout, raised brows, mouth mostly closed, no smile. NOT walk/dance/stretch/hand/poke.",
+ "body_notes": "Pixel/normalised units only, NOT cm. Jiggle NOT MEASURED. Not-visible parts NOT VISIBLE / NOT MEASURABLE, never estimated.",
+ "body_regions": {
+  "video": "256",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 434,
+  "segments": {
+   "0": {
+    "n_frames": 434,
+    "breast_L_cy": {
+     "n_visible": 434,
+     "amp_norm": 0.001,
+     "freq_hz": 1.0368663594470047,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.01,
+     "coverage": 1.0,
+     "mean_norm": 0.6293
+    },
+    "breast_R_cy": {
+     "n_visible": 434,
+     "amp_norm": 0.001,
+     "freq_hz": 0.8986175115207374,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0083,
+     "coverage": 1.0,
+     "mean_norm": 0.63
+    },
+    "breast_L_cx": {
+     "n_visible": 434,
+     "amp_norm": 0.003,
+     "freq_hz": 1.2442396313364057,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0267,
+     "coverage": 1.0,
+     "mean_norm": 0.3284
+    },
+    "breast_R_cx": {
+     "n_visible": 434,
+     "amp_norm": 0.0041,
+     "freq_hz": 1.7281105990783412,
+     "bursts": [
+      {
+       "start_frame": 122,
+       "peak_frame": 127,
+       "amp_norm": 0.0255,
+       "len_frames": 8
+      }
+     ],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.028,
+     "coverage": 1.0,
+     "mean_norm": 0.6697
+    },
+    "hip_L_cy": {
+     "n_visible": 434,
+     "amp_norm": 0.0026,
+     "freq_hz": 0.6912442396313365,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0315,
+     "coverage": 1.0,
+     "mean_norm": 0.8136
+    },
+    "hip_R_cy": {
+     "n_visible": 434,
+     "amp_norm": 0.0027,
+     "freq_hz": 0.6912442396313365,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0315,
+     "coverage": 1.0,
+     "mean_norm": 0.8136
+    },
+    "mons_cy": {
+     "n_visible": 434,
+     "amp_norm": 0.0031,
+     "freq_hz": 2.557603686635945,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.032,
+     "coverage": 1.0,
+     "mean_norm": 0.8336
+    },
+    "hip_cy": {
+     "n_visible": 434,
+     "amp_norm": 0.0026,
+     "freq_hz": 0.6912442396313365,
+     "bursts": [],
+     "peak_disp_frame": 1,
+     "peak_disp_norm": 0.0316,
+     "coverage": 1.0,
+     "mean_norm": 0.8142
+    },
+    "chest_cy": {
+     "n_visible": 434,
+     "amp_norm": 0.001,
+     "freq_hz": 0.8986175115207374,
+     "bursts": [],
+     "peak_disp_frame": 0,
+     "peak_disp_norm": 0.0092,
+     "coverage": 1.0,
+     "mean_norm": 0.6297
+    },
+    "hip_cx": {
+     "n_visible": 434,
+     "amp_norm": 0.0037,
+     "freq_hz": 2.2119815668202767,
+     "bursts": [],
+     "peak_disp_frame": 2,
+     "peak_disp_norm": 0.0315,
+     "coverage": 1.0,
+     "mean_norm": 0.5062
+    }
+   }
+  }
+ }
+}

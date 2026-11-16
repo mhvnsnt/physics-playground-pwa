@@ -1,0 +1,169 @@
+{
+ "video": 33,
+ "share_url": "https://www.facebook.com/share/v/19wjFGWRTX/",
+ "canonical_url": "https://www.facebook.com/reel/1428713222743780",
+ "owner": "unknown (no caption returned \u2014 not invented)",
+ "caption": "",
+ "bytes": 20637801,
+ "sha256": "4eba5af3ccb9a36516b33e3e9d58480271aecc27d781bf930bae70c88c41a33a",
+ "codec": "H.264",
+ "resolution": "720x1280",
+ "fps": 30,
+ "duration_s": 206.14,
+ "frames": 6182,
+ "tracks": {
+  "pose": 3563,
+  "face_mesh": 226,
+  "blendshapes": 226,
+  "eyes_lips": 226,
+  "hands_frames": 1594,
+  "body_params_rows": 6182
+ },
+ "body_params_pose_norm_median": {
+  "shoulder_width_pose_norm_median_upright": 0.1675,
+  "hip_width_pose_norm_median_upright": 0.128,
+  "hip_cx_median_horiz": 0.5453,
+  "hip_cy_median_horiz": 0.5299,
+  "hip_cx_range_horiz": [
+   0.1096,
+   0.8634
+  ],
+  "hip_cy_range_horiz": [
+   0.2959,
+   0.7307
+  ]
+ },
+ "silhouette_row_width_px_median": {
+  "shoulder_px": 192.5,
+  "hip_px": 242.0,
+  "waist_px": 171.0,
+  "chest_px": 178.0,
+  "thigh_px": 168.0,
+  "calf_px": 97.0
+ },
+ "jiggle_proxies_detrend_sd": {
+  "hip_width_sd": 0.0069,
+  "shoulder_width_sd": 0.0121,
+  "hip_cy_sd": 0.0117
+ },
+ "buttocks": "Visible from behind in the opening close section (costume); no 3D depth claimed.",
+ "blender_lessons": [
+  "Static-camera enter/exit/walk: reference for walking toward the camera from far away (scale grows steadily) and for handling empty-frame gaps \u2014 do NOT interpolate pose across the empty stretches; use only the detected segments.",
+  "Usable segments are the close opening (hood adjustment) and the final close phone section; the face layer (226/6182) comes almost entirely from the end, once the hood is down.",
+  "Costume warning: all silhouette widths are onesie-inclusive, not body widths \u2014 do not use them for body proportions.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing."
+ ],
+ "recovery": "yt-dlp incomplete_read, recovered via FDown browser download 2026-11-04, public link box only",
+ "notes": "Thigh-gap rows 2332/6182, median 0 px (legs together where measurable); the costume and the distant/empty stretches make this a costume silhouette figure, not a body measurement. Knee visibility: left knee >=0.5 on 3502/6182 frames, right knee 2369/6182. Hands: 1594/6182 frames. Segmentation frames 6180/6182. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape.",
+ "body_regions": {
+  "video": "033",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 6182,
+  "segments": {
+   "0": {
+    "n_frames": 6182,
+    "breast_L_cy": {
+     "n_visible": 3361,
+     "amp_norm": 0.0039,
+     "freq_hz": 0.904109589041096,
+     "bursts": [],
+     "peak_disp_frame": 93,
+     "peak_disp_norm": 0.0837,
+     "coverage": 0.544,
+     "mean_norm": 0.433
+    },
+    "breast_R_cy": {
+     "n_visible": 3426,
+     "amp_norm": 0.0039,
+     "freq_hz": 2.082474226804124,
+     "bursts": [],
+     "peak_disp_frame": 93,
+     "peak_disp_norm": 0.0823,
+     "coverage": 0.554,
+     "mean_norm": 0.4322
+    },
+    "breast_L_cx": {
+     "n_visible": 3361,
+     "amp_norm": 0.008,
+     "freq_hz": 1.3356164383561646,
+     "bursts": [],
+     "peak_disp_frame": 1520,
+     "peak_disp_norm": 0.1255,
+     "coverage": 0.544,
+     "mean_norm": 0.4612
+    },
+    "breast_R_cx": {
+     "n_visible": 3426,
+     "amp_norm": 0.0048,
+     "freq_hz": 2.1237113402061856,
+     "bursts": [],
+     "peak_disp_frame": 517,
+     "peak_disp_norm": 0.0406,
+     "coverage": 0.554,
+     "mean_norm": 0.6168
+    },
+    "hip_L_cy": {
+     "n_visible": 3363,
+     "amp_norm": 0.0024,
+     "freq_hz": 2.2808219178082196,
+     "bursts": [],
+     "peak_disp_frame": 92,
+     "peak_disp_norm": 0.0445,
+     "coverage": 0.544,
+     "mean_norm": 0.538
+    },
+    "hip_R_cy": {
+     "n_visible": 3415,
+     "amp_norm": 0.0025,
+     "freq_hz": 2.2837370242214536,
+     "bursts": [],
+     "peak_disp_frame": 92,
+     "peak_disp_norm": 0.0449,
+     "coverage": 0.552,
+     "mean_norm": 0.537
+    },
+    "mons_cy": {
+     "n_visible": 3346,
+     "amp_norm": 0.0006,
+     "freq_hz": 1.4971209213051822,
+     "bursts": [],
+     "peak_disp_frame": 213,
+     "peak_disp_norm": 0.0039,
+     "coverage": 0.541,
+     "mean_norm": 0.5543
+    },
+    "hip_cy": {
+     "n_visible": 3563,
+     "amp_norm": 0.0024,
+     "freq_hz": 2.0547945205479454,
+     "bursts": [],
+     "peak_disp_frame": 92,
+     "peak_disp_norm": 0.0444,
+     "coverage": 0.576,
+     "mean_norm": 0.5344
+    },
+    "chest_cy": {
+     "n_visible": 3447,
+     "amp_norm": 0.0039,
+     "freq_hz": 2.1986301369863015,
+     "bursts": [],
+     "peak_disp_frame": 93,
+     "peak_disp_norm": 0.083,
+     "coverage": 0.558,
+     "mean_norm": 0.433
+    },
+    "hip_cx": {
+     "n_visible": 3563,
+     "amp_norm": 0.0044,
+     "freq_hz": 0.7397260273972603,
+     "bursts": [],
+     "peak_disp_frame": 95,
+     "peak_disp_norm": 0.0697,
+     "coverage": 0.576,
+     "mean_norm": 0.5444
+    }
+   }
+  }
+ }
+}

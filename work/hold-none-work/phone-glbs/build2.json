@@ -1,0 +1,189 @@
+{
+  "scarlett": {
+    "label": "scarlett",
+    "mapped": {
+      "Hips": [
+        "hips"
+      ],
+      "Spine": [
+        "DEF-spine"
+      ],
+      "Spine1": [
+        "DEF-spine.003"
+      ],
+      "Spine2": [
+        "DEF-spine.006"
+      ],
+      "Neck": [
+        "neck"
+      ],
+      "Head": [
+        "head"
+      ],
+      "LeftShoulder": [
+        "DEF-shoulder.L"
+      ],
+      "LeftArm": [
+        "DEF-upper_arm.L"
+      ],
+      "LeftForeArm": [
+        "DEF-forearm.L"
+      ],
+      "LeftHand": [
+        "DEF-hand.L"
+      ],
+      "RightShoulder": [
+        "DEF-shoulder.R"
+      ],
+      "RightArm": [
+        "DEF-upper_arm.R"
+      ],
+      "RightForeArm": [
+        "DEF-forearm.R"
+      ],
+      "RightHand": [
+        "DEF-hand.R"
+      ],
+      "LeftUpLeg": [
+        "DEF-thigh.L"
+      ],
+      "LeftLeg": [
+        "DEF-shin.L"
+      ],
+      "LeftFoot": [
+        "DEF-foot.L"
+      ],
+      "LeftToeBase": [
+        "DEF-toe.L"
+      ],
+      "RightUpLeg": [
+        "DEF-thigh.R"
+      ],
+      "RightLeg": [
+        "DEF-shin.R"
+      ],
+      "RightFoot": [
+        "DEF-foot.R"
+      ],
+      "RightToeBase": [
+        "DEF-toe.R"
+      ],
+      "LeftBreast": [
+        "DEF-breast.L"
+      ],
+      "RightBreast": [
+        "DEF-breast.R"
+      ]
+    },
+    "baked_action": "Action.001",
+    "raw_bytes": 11286460,
+    "phone_bytes": 739108,
+    "decimate_ratio": null,
+    "keep_meshes": [
+      "Scarlett"
+    ],
+    "clay_materials": [
+      "Torso",
+      "Face",
+      "Legs",
+      "Arms",
+      "Neck"
+    ]
+  },
+  "madelyn": {
+    "label": "madelyn",
+    "mapped": {
+      "Hips": [
+        "root.x"
+      ],
+      "Spine": [
+        "spine_01.x"
+      ],
+      "Spine1": [
+        "spine_03.x"
+      ],
+      "Spine2": [
+        "spine_05.x"
+      ],
+      "Neck": [
+        "neck.x"
+      ],
+      "Head": [
+        "J_Bip_C_Head"
+      ],
+      "LeftShoulder": [
+        "shoulder.l"
+      ],
+      "LeftArm": [
+        "arm.l",
+        "arm_stretch.l"
+      ],
+      "LeftForeArm": [
+        "forearm.l",
+        "forearm_stretch.l"
+      ],
+      "LeftHand": [
+        "hand.l"
+      ],
+      "RightShoulder": [
+        "shoulder.r"
+      ],
+      "RightArm": [
+        "arm.r",
+        "arm_stretch.r"
+      ],
+      "RightForeArm": [
+        "forearm.r",
+        "forearm_stretch.r"
+      ],
+      "RightHand": [
+        "hand.r"
+      ],
+      "LeftUpLeg": [
+        "thigh.l",
+        "thigh_stretch.l"
+      ],
+      "LeftLeg": [
+        "leg.l",
+        "leg_stretch.l"
+      ],
+      "LeftFoot": [
+        "foot.l"
+      ],
+      "LeftToeBase": [
+        "toes_01.l"
+      ],
+      "RightUpLeg": [
+        "thigh.r",
+        "thigh_stretch.r"
+      ],
+      "RightLeg": [
+        "leg.r",
+        "leg_stretch.r"
+      ],
+      "RightFoot": [
+        "foot.r"
+      ],
+      "RightToeBase": [
+        "toes_01.r"
+      ],
+      "LeftBreast": [
+        "LeftBreast1"
+      ],
+      "RightBreast": [
+        "RightBreast1"
+      ]
+    },
+    "baked_action": "Action.001",
+    "raw_bytes": 3822512,
+    "phone_bytes": 947824,
+    "decimate_ratio": 0.8,
+    "keep_meshes": [
+      "Body",
+      "Head"
+    ],
+    "clay_materials": [
+      "body_anthro.001"
+    ]
+  }
+}

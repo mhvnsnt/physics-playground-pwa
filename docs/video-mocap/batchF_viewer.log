@@ -1,0 +1,93 @@
+===== VIEWER START v218 03:18:12 =====
+{
+ "video": "v218_overlay_v2.mp4",
+ "frames": 1588,
+ "fps": 30.0,
+ "decoded": 1588,
+ "verdict": "PASS",
+ "fail_reasons": []
+}
+===== VIEWER END v218 exit=0 03:18:25 =====
+===== VIEWER START v374 03:18:25 =====
+{
+ "video": "v374_overlay_v2.mp4",
+ "frames": 233,
+ "fps": 30.0,
+ "decoded": 233,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "flicker: l_knee toggles ok 14 times (limit 11, 233 frames)",
+  "flicker: l_ankle toggles ok 12 times (limit 11, 233 frames)",
+  "bone stability: r_heel-r_foot length cv 0.784 (mean 19.3 px, min 0.8, max 47.8)"
+ ]
+}
+===== VIEWER END v374 exit=0 03:18:27 =====
+===== VIEWER START v030 03:18:27 =====
+{
+ "video": "v030_overlay_v2.mp4",
+ "frames": 7030,
+ "fps": 30.0,
+ "decoded": 7030,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "bone stability: l_elbow-l_wrist length cv 0.545 (mean 115.5 px, min 46.1, max 284.9)",
+  "bone stability: l_shoulder-l_hip length cv 0.513 (mean 402.3 px, min 161.7, max 677.4)",
+  "bone stability: l_hip-r_hip length cv 0.674 (mean 125.7 px, min 25.1, max 276.2)",
+  "bone stability: l_hip-l_knee length cv 0.544 (mean 283.7 px, min 88.9, max 519.3)",
+  "bone stability: l_knee-l_ankle length cv 0.552 (mean 240.7 px, min 85.8, max 488.0)",
+  "bone stability: l_ankle-l_heel length cv 0.569 (mean 46.9 px, min 14.4, max 118.1)",
+  "bone stability: l_heel-l_foot length cv 0.695 (mean 66.4 px, min 3.3, max 236.8)",
+  "bone stability: r_hip-r_knee length cv 0.54 (mean 274.0 px, min 76.2, max 535.6)",
+  "bone stability: r_knee-r_ankle length cv 0.516 (mean 233.2 px, min 82.6, max 530.3)",
+  "bone stability: r_heel-r_foot length cv 0.667 (mean 60.0 px, min 0.6, max 218.3)"
+ ]
+}
+===== VIEWER END v030 exit=0 03:20:24 =====
+===== VIEWER START v163 03:20:24 =====
+{
+ "video": "v163_overlay_v2.mp4",
+ "frames": 837,
+ "fps": 25.0,
+ "decoded": 837,
+ "verdict": "PASS",
+ "fail_reasons": []
+}
+===== VIEWER END v163 exit=0 03:20:32 =====
+===== VIEWER START v057 03:20:32 =====
+{
+ "video": "v057_overlay_v2.mp4",
+ "frames": 255,
+ "fps": 30.0,
+ "decoded": 255,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "flicker: l_index toggles ok 13 times (limit 12, 255 frames)"
+ ]
+}
+===== VIEWER END v057 exit=0 03:20:35 =====
+===== VIEWER START v033 03:20:35 =====
+{
+ "video": "v033_overlay_v2.mp4",
+ "frames": 6182,
+ "fps": 30.0,
+ "decoded": 6182,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "bone stability: l_heel-l_foot length cv 0.805 (mean 49.3 px, min 0.2, max 109.1)",
+  "bone stability: r_heel-r_foot length cv 0.768 (mean 44.3 px, min 0.1, max 105.0)"
+ ]
+}
+===== VIEWER END v033 exit=0 03:21:17 =====
+===== VIEWER START v042 03:21:17 =====
+{
+ "video": "v042_overlay_v2.mp4",
+ "frames": 672,
+ "fps": 59.982,
+ "decoded": 672,
+ "verdict": "FAIL",
+ "fail_reasons": [
+  "bone stability: r_ankle-r_heel length cv 0.704 (mean 43.3 px, min 13.4, max 159.6)"
+ ]
+}
+===== VIEWER END v042 exit=0 03:21:23 =====
+===== VIEWERS ALL DONE 03:21:23 =====

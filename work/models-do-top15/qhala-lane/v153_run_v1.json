@@ -1,0 +1,48 @@
+{
+ "clip_folder": "/home/hatch/workspace/video-mocap/video153",
+ "frames": 1917,
+ "frames_keyed": 1917,
+ "scale_m_per_px": 0.0011421028466483013,
+ "med_shoulder_px": 278.784,
+ "hip_cx_med_px": 366.048,
+ "hip_cy_med_px": 935.9359999999999,
+ "pelvis_bone": "hips",
+ "spine_bones": [
+  "torso",
+  "chest"
+ ],
+ "head_bone": "head",
+ "neck_bone": "neck",
+ "ik": {
+  "hand_l": "bip_hand_ik_l",
+  "hand_pole_l": "bip_UpperArm_ik_target_l",
+  "foot_l": "bip_foot_ik_l",
+  "foot_pole_l": "bip_hip_ik_target_l",
+  "heel_l": "bip_foot_heel_ik_l",
+  "spin_l": "bip_foot_spin_ik_l",
+  "hand_r": "bip_hand_ik_r",
+  "hand_pole_r": "bip_UpperArm_ik_target_r",
+  "foot_r": "bip_foot_ik_r",
+  "foot_pole_r": "bip_hip_ik_target_r",
+  "heel_r": "bip_foot_heel_ik_r",
+  "spin_r": "bip_foot_spin_ik_r"
+ },
+ "held_counts": {
+  "pose": 12,
+  "bs": 593,
+  "hands": 633
+ },
+ "candidate_channels_used": [
+  "cheekPuff",
+  "jawForward",
+  "jawLeft",
+  "jawRight"
+ ],
+ "lean_wrapped_deg": true,
+ "visibility_gate": 0.5,
+ "fingers_keyed": false,
+ "ik_constraints_muted": false,
+ "ik_constraints_note": "IK targets drive the mesh through the live IK constraints; muting them would freeze the limbs in T-pose. This lane keys IK target locations, not FK rotations, so the sibling mute-FK lesson does not apply here; constraints stay live by design. Verified: MCH-bip_lowerArm_ik IK-targets MCH-bip_UpperArm_ik_target (child of bip_hand_ik), pole bip_UpperArm_ik_target; MCH-bip_knee_ik IK-targets MCH-bip_hip_ik_target, pole bip_hip_ik_target; ORG limbs COPY_TRANSFORMS from the MCH/IK chain; DEF bones deform the mesh.",
+ "basis_note": "set_bone_loc assumes unkeyed parents; hips/chest are children of the keyed torso, so pelvis and chest positions carry a small torso-rotation approximation (bounded ~4 cm at extreme lean). Stills check judges it.",
+ "out_blend": "/home/hatch/workspace/models-do-top15/qhala-lane/v153_qhala.blend"
+}

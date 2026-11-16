@@ -1,0 +1,98 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1793832142.750608    6337 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832144.164692    6337 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832144.251560    6346 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+W0000 00:00:1793832144.290459    6348 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832144.563532    6348 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832144.986077    6355 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832145.395457    6355 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832145.774895    6364 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793832146.792555    6356 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+frame 60 pose=True face=False hands=0
+frame 120 pose=True face=False hands=0
+frame 180 pose=True face=False hands=0
+frame 240 pose=True face=False hands=0
+frame 300 pose=True face=False hands=0
+frame 360 pose=True face=False hands=0
+frame 420 pose=True face=False hands=0
+frame 480 pose=True face=False hands=0
+frame 540 pose=True face=False hands=0
+frame 600 pose=True face=False hands=0
+frame 660 pose=True face=False hands=0
+frame 720 pose=True face=False hands=0
+frame 780 pose=True face=False hands=0
+frame 840 pose=True face=False hands=0
+frame 900 pose=True face=False hands=0
+frame 960 pose=True face=False hands=0
+frame 1020 pose=True face=False hands=0
+frame 1080 pose=True face=False hands=0
+frame 1140 pose=True face=False hands=0
+frame 1200 pose=True face=False hands=0
+frame 1260 pose=True face=False hands=0
+frame 1320 pose=True face=False hands=0
+frame 1380 pose=True face=False hands=0
+frame 1440 pose=True face=False hands=0
+frame 1500 pose=True face=False hands=0
+frame 1560 pose=True face=False hands=0
+frame 1620 pose=True face=False hands=0
+frame 1680 pose=True face=False hands=0
+frame 1740 pose=True face=False hands=0
+frame 1800 pose=True face=False hands=0
+frame 1860 pose=True face=False hands=0
+frame 1920 pose=True face=False hands=0
+frame 1980 pose=True face=False hands=0
+frame 2040 pose=True face=False hands=0
+frame 2100 pose=True face=False hands=0
+frame 2160 pose=True face=False hands=0
+frame 2220 pose=True face=False hands=0
+frame 2280 pose=True face=False hands=0
+frame 2340 pose=True face=False hands=0
+frame 2400 pose=True face=False hands=0
+frame 2460 pose=True face=False hands=0
+frame 2520 pose=True face=False hands=0
+frame 2580 pose=True face=False hands=0
+frame 2640 pose=True face=False hands=0
+frame 2700 pose=True face=False hands=0
+frame 2760 pose=True face=False hands=0
+frame 2820 pose=True face=False hands=0
+frame 2880 pose=True face=False hands=0
+frame 2940 pose=True face=False hands=0
+frame 3000 pose=True face=False hands=1
+frame 3060 pose=True face=False hands=0
+frame 3120 pose=True face=False hands=0
+frame 3180 pose=True face=False hands=0
+frame 3240 pose=True face=False hands=0
+frame 3300 pose=True face=False hands=1
+frame 3360 pose=True face=False hands=0
+frame 3420 pose=True face=False hands=0
+frame 3480 pose=True face=False hands=0
+frame 3540 pose=True face=False hands=0
+frame 3600 pose=True face=False hands=1
+frame 3660 pose=True face=False hands=1
+frame 3720 pose=True face=False hands=1
+frame 3780 pose=True face=False hands=2
+frame 3840 pose=True face=False hands=1
+frame 3900 pose=True face=False hands=1
+frame 3960 pose=True face=False hands=0
+frame 4020 pose=True face=False hands=1
+frame 4080 pose=True face=False hands=0
+frame 4140 pose=True face=False hands=1
+frame 4200 pose=True face=False hands=0
+frame 4260 pose=True face=False hands=0
+frame 4320 pose=True face=False hands=0
+frame 4380 pose=True face=False hands=0
+frame 4440 pose=True face=False hands=0
+frame 4500 pose=True face=False hands=0
+frame 4560 pose=True face=False hands=0
+frame 4620 pose=True face=False hands=0
+frame 4680 pose=True face=False hands=1
+frame 4740 pose=True face=False hands=0
+frame 4800 pose=True face=False hands=0
+v012_pose.csv 4857 rows
+v012_face_mesh.csv 4857 rows
+v012_face_blendshapes.csv 4857 rows
+v012_eyes_lips.csv 4857 rows
+v012_hands.csv 4857 rows
+v012_body_params.csv 4857 rows
+{"frames": 4857, "fps": 30.0, "pose_det": 4780, "face_det": 94, "hand_frames": 880}

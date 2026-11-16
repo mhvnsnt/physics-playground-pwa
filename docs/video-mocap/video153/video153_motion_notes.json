@@ -1,0 +1,196 @@
+{
+ "blender_gameplay_lesson": "Standing dance/posing-to-camera reference (hip sway, weight shift, arm gestures, hand-on-hip, lip-sync faces, raised brows, strong pout moment, move-closer ending). NOT a walk/stretch/locomotion reference. No poke/press/dent \u2014 do not use for belly-poke parameters.",
+ "body_params": {
+  "buttocks": "visible clothed frontal; no 3D depth, no separation measurement",
+  "hip_width_pose_norm_median": 0.2387,
+  "jiggle": "NOT MEASURED as tissue jiggle; width variation is dance sway / camera approach",
+  "mask_widths_px_medians_720px_frame": {
+   "calf": 279,
+   "chest": 423,
+   "hip": 392,
+   "shoulder": 392,
+   "thigh": 387,
+   "waist": 382.5
+  },
+  "shoulder_width_pose_norm_median": 0.387,
+  "thigh_gap": "median 0 px; >0 px on 86/1486 gap rows \u2014 thighs mostly touching, no gap figure quoted",
+  "upright_filter_pass": "1880/1917"
+ },
+ "canonical_url": "https://www.facebook.com/reel/1837778697672730",
+ "caption": null,
+ "content": "Single woman alone in a living room, pink lip-print pajama set and matching bonnet, dancing/performing to camera: hip sway, weight shift, arm gestures, hand on hip, lip-sync/talking faces, wide-eyed expressions, moving closer to camera at the end. No second person. No walk, stretch, or poke.",
+ "download_route": "pinned yt-dlp route, first try, no login/cookie/browser",
+ "face_medians_detected_frames": {
+  "browInnerUp": 0.9342,
+  "browInnerUp_frames_over_0.5": 1045,
+  "eye_open_L": 0.201,
+  "eye_open_R": 0.2183,
+  "jawOpen": 0.0431,
+  "jawOpen_max": 0.7076,
+  "jawOpen_max_frame": 414,
+  "mouthPucker": 0.0226,
+  "mouthPucker_frames_over_0.5": 101,
+  "mouthPucker_max": 0.9967,
+  "mouthPucker_max_frame": 858,
+  "mouthSmileLeft_max": 0.8235,
+  "mouthSmileRight_max": 0.8672
+ },
+ "file": {
+  "bytes": 21218702,
+  "codec": "AV1",
+  "duration_s": 63.9,
+  "fps": 30,
+  "frames": 1917,
+  "height": 2560,
+  "mp4": "v153.mp4",
+  "sha256": "5a0ba21e0c0f5ee50ce8913a926a1aefba774913b4a7f4057391e8be9067b761",
+  "width": 1440,
+  "working_copy": "v153-h264.mp4 (H.264, 720x1280, 14573859 B, tracking source; full-res H.264 encode was OOM-killed under sibling load, re-encoded at 720p)"
+ },
+ "limits": [
+  "Tracking CSVs are not playable clips; no retarget claimed.",
+  "No cm measurements; widths are normalised or pixel spans of a clothed subject.",
+  "No tongue channel in tracker output; tongue would be still in a retarget from these tracks alone.",
+  "Blink counts are tracker-threshold counts, not a verified blink rate.",
+  "Mask pixel widths are on the 720px working copy, not the 1440px original."
+ ],
+ "owner": "DreamThru Sinz",
+ "scene_check": "ffmpeg scene detection gt(scene,0.4) over full clip: 0 scene changes \u2014 one continuous take, no segment split needed.",
+ "share_url": "https://www.facebook.com/share/r/1A7e96JJds/",
+ "status": "TRACKED",
+ "tracks": {
+  "body_params_rows": 1917,
+  "eyes_lips": "1324/1917",
+  "face_blendshapes_52": "1324/1917 (no tongue category in tracker output)",
+  "face_mesh_478": "1324/1917",
+  "frames": 1917,
+  "hands_2x21": "1284/1917 frames (966 one-hand, 318 two-hand)",
+  "pose_33": "1905/1917"
+ },
+ "video": 153,
+ "body_regions": {
+  "video": "153",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 1917,
+  "segments": {
+   "0": {
+    "n_frames": 1917,
+    "breast_L_cy": {
+     "n_visible": 1905,
+     "amp_norm": 0.0023,
+     "freq_hz": 1.4599236641221376,
+     "bursts": [
+      {
+       "start_frame": 1657,
+       "peak_frame": 1662,
+       "amp_norm": 0.0138,
+       "len_frames": 8
+      }
+     ],
+     "peak_disp_frame": 621,
+     "peak_disp_norm": 0.0239,
+     "coverage": 0.994,
+     "mean_norm": 0.5958
+    },
+    "breast_R_cy": {
+     "n_visible": 1905,
+     "amp_norm": 0.0022,
+     "freq_hz": 2.404580152671756,
+     "bursts": [],
+     "peak_disp_frame": 1668,
+     "peak_disp_norm": 0.022,
+     "coverage": 0.994,
+     "mean_norm": 0.5959
+    },
+    "breast_L_cx": {
+     "n_visible": 1905,
+     "amp_norm": 0.0071,
+     "freq_hz": 0.6583969465648856,
+     "bursts": [],
+     "peak_disp_frame": 991,
+     "peak_disp_norm": 0.081,
+     "coverage": 0.994,
+     "mean_norm": 0.3391
+    },
+    "breast_R_cx": {
+     "n_visible": 1905,
+     "amp_norm": 0.006,
+     "freq_hz": 1.001908396946565,
+     "bursts": [
+      {
+       "start_frame": 826,
+       "peak_frame": 828,
+       "amp_norm": 0.0494,
+       "len_frames": 8
+      }
+     ],
+     "peak_disp_frame": 828,
+     "peak_disp_norm": 0.0494,
+     "coverage": 0.994,
+     "mean_norm": 0.6493
+    },
+    "hip_L_cy": {
+     "n_visible": 1895,
+     "amp_norm": 0.003,
+     "freq_hz": 2.2328244274809164,
+     "bursts": [],
+     "peak_disp_frame": 621,
+     "peak_disp_norm": 0.0409,
+     "coverage": 0.989,
+     "mean_norm": 0.7476
+    },
+    "hip_R_cy": {
+     "n_visible": 1895,
+     "amp_norm": 0.003,
+     "freq_hz": 2.2328244274809164,
+     "bursts": [],
+     "peak_disp_frame": 621,
+     "peak_disp_norm": 0.0406,
+     "coverage": 0.989,
+     "mean_norm": 0.7475
+    },
+    "mons_cy": {
+     "n_visible": 1875,
+     "amp_norm": 0.0031,
+     "freq_hz": 2.2328244274809164,
+     "bursts": [],
+     "peak_disp_frame": 621,
+     "peak_disp_norm": 0.0437,
+     "coverage": 0.978,
+     "mean_norm": 0.7724
+    },
+    "hip_cy": {
+     "n_visible": 1905,
+     "amp_norm": 0.003,
+     "freq_hz": 2.2328244274809164,
+     "bursts": [],
+     "peak_disp_frame": 621,
+     "peak_disp_norm": 0.0402,
+     "coverage": 0.994,
+     "mean_norm": 0.7501
+    },
+    "chest_cy": {
+     "n_visible": 1905,
+     "amp_norm": 0.0022,
+     "freq_hz": 2.404580152671756,
+     "bursts": [],
+     "peak_disp_frame": 621,
+     "peak_disp_norm": 0.0228,
+     "coverage": 0.994,
+     "mean_norm": 0.5958
+    },
+    "hip_cx": {
+     "n_visible": 1905,
+     "amp_norm": 0.0024,
+     "freq_hz": 1.717557251908397,
+     "bursts": [],
+     "peak_disp_frame": 1668,
+     "peak_disp_norm": 0.0196,
+     "coverage": 0.994,
+     "mean_norm": 0.5019
+    }
+   }
+  }
+ }
+}

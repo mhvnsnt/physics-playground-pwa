@@ -1,0 +1,175 @@
+{
+ "blendshape_peaks": null,
+ "face_detected": false,
+ "face_note": "Face 0/1268 \u2014 no expression values exist; none invented",
+ "body_measurable": false,
+ "body_note": "Extreme face close-up; no body in frame",
+ "codec": "av1",
+ "duration_s": 5.968,
+ "fps": 30,
+ "frames_nominal": 179,
+ "frames_tracked": 178,
+ "h264_copy": "v329-h264.mp4",
+ "h264_copy_bytes": 18009810,
+ "hands": "430/1268",
+ "jiggle_measured": false,
+ "lesson": "Lower-body strength ROM: lunges, deadlift hinge, deep front squat, leg press, leg extension. Not face/walk/poke.",
+ "poke_present": false,
+ "pose": "1254/1268",
+ "reel": "2032184864133837",
+ "segments": [
+  {
+   "end_frame": 216,
+   "label": "FEMALE",
+   "note": "Walking lunges with dumbbells, turf, back view",
+   "start_frame": 0
+  },
+  {
+   "end_frame": 431,
+   "label": "FEMALE",
+   "note": "Barbell deadlift, platform, back/side view",
+   "start_frame": 217
+  },
+  {
+   "end_frame": 523,
+   "label": "FEMALE",
+   "note": "Deadlift stance/bar work, back view, second angle",
+   "start_frame": 432
+  },
+  {
+   "end_frame": 733,
+   "label": "FEMALE",
+   "note": "Barbell front squats, side view",
+   "start_frame": 524
+  },
+  {
+   "end_frame": 843,
+   "label": "FEMALE",
+   "note": "Leg-press/hack-squat machine, seated, side view",
+   "start_frame": 734
+  },
+  {
+   "end_frame": 1267,
+   "label": "FEMALE",
+   "note": "Leg-extension machine, seated",
+   "start_frame": 844
+  }
+ ],
+ "sha256": "54ffcb95cf5e9f7a032fe7ebc1c02ccc3cb52f7ef73ba6030aa9847acaf6fd6f",
+ "share": "https://www.facebook.com/share/r/1JFrvjM1hZ/",
+ "size_bytes": 18727183,
+ "tongue_column": false,
+ "tracker": "track329.py",
+ "video": 329,
+ "body_regions": {
+  "video": "329",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 1268,
+  "segments": {
+   "0": {
+    "n_frames": 1268,
+    "breast_L_cy": {
+     "n_visible": 1252,
+     "amp_norm": 0.0025,
+     "freq_hz": 0.7684729064039408,
+     "bursts": [],
+     "peak_disp_frame": 794,
+     "peak_disp_norm": 0.0182,
+     "coverage": 0.987,
+     "mean_norm": 0.5041
+    },
+    "breast_R_cy": {
+     "n_visible": 1251,
+     "amp_norm": 0.0028,
+     "freq_hz": 0.7582938388625592,
+     "bursts": [],
+     "peak_disp_frame": 793,
+     "peak_disp_norm": 0.0161,
+     "coverage": 0.987,
+     "mean_norm": 0.5028
+    },
+    "breast_L_cx": {
+     "n_visible": 1252,
+     "amp_norm": 0.0183,
+     "freq_hz": 2.1576354679802954,
+     "bursts": [],
+     "peak_disp_frame": 1042,
+     "peak_disp_norm": 0.1466,
+     "coverage": 0.987,
+     "mean_norm": 0.3651
+    },
+    "breast_R_cx": {
+     "n_visible": 1251,
+     "amp_norm": 0.016,
+     "freq_hz": 2.132701421800948,
+     "bursts": [],
+     "peak_disp_frame": 736,
+     "peak_disp_norm": 0.1235,
+     "coverage": 0.987,
+     "mean_norm": 0.562
+    },
+    "hip_L_cy": {
+     "n_visible": 1251,
+     "amp_norm": 0.0042,
+     "freq_hz": 0.8031496062992126,
+     "bursts": [],
+     "peak_disp_frame": 793,
+     "peak_disp_norm": 0.0249,
+     "coverage": 0.987,
+     "mean_norm": 0.5779
+    },
+    "hip_R_cy": {
+     "n_visible": 1251,
+     "amp_norm": 0.0042,
+     "freq_hz": 0.8031496062992126,
+     "bursts": [],
+     "peak_disp_frame": 793,
+     "peak_disp_norm": 0.0252,
+     "coverage": 0.987,
+     "mean_norm": 0.578
+    },
+    "mons_cy": {
+     "n_visible": 991,
+     "amp_norm": 0.0011,
+     "freq_hz": 1.1870503597122304,
+     "bursts": [],
+     "peak_disp_frame": 524,
+     "peak_disp_norm": 0.0096,
+     "coverage": 0.782,
+     "mean_norm": 0.5734
+    },
+    "hip_cy": {
+     "n_visible": 1254,
+     "amp_norm": 0.0034,
+     "freq_hz": 0.7684729064039408,
+     "bursts": [],
+     "peak_disp_frame": 793,
+     "peak_disp_norm": 0.0253,
+     "coverage": 0.989,
+     "mean_norm": 0.5785
+    },
+    "chest_cy": {
+     "n_visible": 1252,
+     "amp_norm": 0.0023,
+     "freq_hz": 0.7684729064039408,
+     "bursts": [],
+     "peak_disp_frame": 793,
+     "peak_disp_norm": 0.0174,
+     "coverage": 0.987,
+     "mean_norm": 0.5035
+    },
+    "hip_cx": {
+     "n_visible": 1254,
+     "amp_norm": 0.0066,
+     "freq_hz": 0.7684729064039408,
+     "bursts": [],
+     "peak_disp_frame": 735,
+     "peak_disp_norm": 0.0689,
+     "coverage": 0.989,
+     "mean_norm": 0.4722
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "video": 352,
+ "tile": 171,
+ "reel": "1069480559385632",
+ "canonical_reel": "https://www.facebook.com/reel/1069480559385632/",
+ "file": "v352.mp4",
+ "bytes": 3233473,
+ "codec": "vp9",
+ "pixels": "720x1280",
+ "fps": 29.97,
+ "duration_s": 7.966,
+ "frames": 238,
+ "sha256": "483e36ad653528bd61a81827d0bfa8d17868651e8587f5daa048f153a6d1428a",
+ "counts": {
+  "pose": {
+   "rows": 238,
+   "detected": 238
+  },
+  "face_mesh": {
+   "rows": 238,
+   "detected": 2
+  },
+  "face_blendshapes": {
+   "rows": 238,
+   "detected": 2
+  },
+  "eyes_lips": {
+   "rows": 238,
+   "detected": 2
+  },
+  "hands": {
+   "rows": 238,
+   "detected": 193
+  },
+  "body_params": {
+   "rows": 238,
+   "detected": 0
+  }
+ },
+ "body_params": {
+  "rows": 238,
+  "pose_detected": 238,
+  "seg_detected": 238
+ },
+ "segments": [
+  {
+   "frames": [
+    0,
+    237
+   ],
+   "label": "FEMALE single subject"
+  }
+ ],
+ "scene_cut_frames_gt0.4": [],
+ "blendshape_columns": 54,
+ "has_tongue_column": false,
+ "top_blendshape_medians": [
+  [
+   "t",
+   3.954
+  ],
+  [
+   "eyeLookDownLeft",
+   0.9969
+  ],
+  [
+   "eyeLookInRight",
+   0.9585
+  ],
+  [
+   "eyeLookDownRight",
+   0.7965
+  ],
+  [
+   "browOuterUpRight",
+   0.6782
+  ],
+  [
+   "eyeWideLeft",
+   0.6302
+  ],
+  [
+   "mouthShrugLower",
+   0.6268
+  ],
+  [
+   "browDownLeft",
+   0.5841
+  ]
+ ],
+ "content": "Single woman outdoors on a street, grey romper, clear heels. Walks toward the camera, then turns and walks away.",
+ "lesson": "Street walk, front-to-rear. Walk reference. Face 2/238 \u2014 NOT a face reference.",
+ "notes": "Pixel/normalised units only, NOT cm. No tongue column. No retarget. No poke/contact.",
+ "body_regions": {
+  "video": "352",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 29.97,
+  "frames": 238,
+  "segments": {
+   "0": {
+    "n_frames": 238,
+    "breast_L_cy": {
+     "n_visible": 238,
+     "amp_norm": 0.0039,
+     "freq_hz": 1.762941176470588,
+     "bursts": [],
+     "peak_disp_frame": 111,
+     "peak_disp_norm": 0.0117,
+     "coverage": 1.0,
+     "mean_norm": 0.4041
+    },
+    "breast_R_cy": {
+     "n_visible": 238,
+     "amp_norm": 0.0049,
+     "freq_hz": 1.762941176470588,
+     "bursts": [],
+     "peak_disp_frame": 112,
+     "peak_disp_norm": 0.0204,
+     "coverage": 1.0,
+     "mean_norm": 0.4039
+    },
+    "breast_L_cx": {
+     "n_visible": 238,
+     "amp_norm": 0.013,
+     "freq_hz": 1.8888655462184871,
+     "bursts": [],
+     "peak_disp_frame": 237,
+     "peak_disp_norm": 0.0674,
+     "coverage": 1.0,
+     "mean_norm": 0.3511
+    },
+    "breast_R_cx": {
+     "n_visible": 238,
+     "amp_norm": 0.0161,
+     "freq_hz": 1.8888655462184871,
+     "bursts": [],
+     "peak_disp_frame": 47,
+     "peak_disp_norm": 0.0804,
+     "coverage": 1.0,
+     "mean_norm": 0.5501
+    },
+    "hip_L_cy": {
+     "n_visible": 238,
+     "amp_norm": 0.0031,
+     "freq_hz": 1.762941176470588,
+     "bursts": [],
+     "peak_disp_frame": 105,
+     "peak_disp_norm": 0.0124,
+     "coverage": 1.0,
+     "mean_norm": 0.5416
+    },
+    "hip_R_cy": {
+     "n_visible": 238,
+     "amp_norm": 0.0033,
+     "freq_hz": 1.762941176470588,
+     "bursts": [],
+     "peak_disp_frame": 105,
+     "peak_disp_norm": 0.0119,
+     "coverage": 1.0,
+     "mean_norm": 0.5419
+    },
+    "mons_cy": {
+     "n_visible": 209,
+     "amp_norm": 0.0033,
+     "freq_hz": 1.7892537313432835,
+     "bursts": [],
+     "peak_disp_frame": 105,
+     "peak_disp_norm": 0.0107,
+     "coverage": 0.878,
+     "mean_norm": 0.5559
+    },
+    "hip_cy": {
+     "n_visible": 238,
+     "amp_norm": 0.0032,
+     "freq_hz": 1.762941176470588,
+     "bursts": [],
+     "peak_disp_frame": 105,
+     "peak_disp_norm": 0.0123,
+     "coverage": 1.0,
+     "mean_norm": 0.5424
+    },
+    "chest_cy": {
+     "n_visible": 238,
+     "amp_norm": 0.0042,
+     "freq_hz": 1.762941176470588,
+     "bursts": [],
+     "peak_disp_frame": 110,
+     "peak_disp_norm": 0.0149,
+     "coverage": 1.0,
+     "mean_norm": 0.404
+    },
+    "hip_cx": {
+     "n_visible": 238,
+     "amp_norm": 0.0169,
+     "freq_hz": 1.8888655462184871,
+     "bursts": [],
+     "peak_disp_frame": 156,
+     "peak_disp_norm": 0.0664,
+     "coverage": 1.0,
+     "mean_norm": 0.4378
+    }
+   }
+  }
+ }
+}

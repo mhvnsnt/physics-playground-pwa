@@ -1,0 +1,199 @@
+{
+ "segments": [
+  [
+   0,
+   252
+  ]
+ ],
+ "pose": {
+  "frames": 253,
+  "jump_rejected": 88,
+  "bone_rejected": 407,
+  "out_of_frame_rejected": 0,
+  "mask_rejected": 638,
+  "mask_checked": true,
+  "joints_ok": 5464,
+  "joints_total": 8349,
+  "jump_after": [
+   [
+    "nose",
+    3.7,
+    15.6
+   ],
+   [
+    "l_eye_in",
+    3.9,
+    14.3
+   ],
+   [
+    "l_eye",
+    3.5,
+    12.2
+   ],
+   [
+    "l_eye_out",
+    4.1,
+    15.7
+   ],
+   [
+    "r_eye_in",
+    3.5,
+    13.2
+   ],
+   [
+    "r_eye",
+    3.5,
+    16.0
+   ],
+   [
+    "r_eye_out",
+    3.3,
+    11.7
+   ],
+   [
+    "l_ear",
+    3.5,
+    17.4
+   ],
+   [
+    "r_ear",
+    3.2,
+    14.4
+   ],
+   [
+    "l_mouth",
+    3.5,
+    13.5
+   ],
+   [
+    "r_mouth",
+    3.2,
+    11.0
+   ],
+   [
+    "l_shoulder",
+    3.0,
+    14.4
+   ],
+   [
+    "r_shoulder",
+    2.9,
+    9.4
+   ],
+   [
+    "l_elbow",
+    2.3,
+    20.5
+   ],
+   [
+    "r_elbow",
+    6.7,
+    25.0
+   ],
+   [
+    "l_wrist",
+    2.5,
+    16.8
+   ],
+   [
+    "r_wrist",
+    10.4,
+    31.3
+   ],
+   [
+    "l_pinky",
+    9.5,
+    19.6
+   ],
+   [
+    "r_pinky",
+    3.7,
+    26.2
+   ],
+   [
+    "l_index",
+    2.1,
+    15.5
+   ],
+   [
+    "r_index",
+    6.2,
+    27.8
+   ],
+   [
+    "l_thumb",
+    5.5,
+    17.7
+   ],
+   [
+    "r_thumb",
+    4.3,
+    29.1
+   ],
+   [
+    "l_hip",
+    5.4,
+    14.0
+   ],
+   [
+    "r_hip",
+    4.4,
+    14.4
+   ],
+   [
+    "l_knee",
+    3.0,
+    9.8
+   ],
+   [
+    "r_knee",
+    1.9,
+    9.5
+   ],
+   [
+    "l_heel",
+    6.9,
+    8.6
+   ]
+  ],
+  "bone_rejected_smoothed": 85,
+  "min_run_dropped": 695,
+  "min_run_frames": 10,
+  "jump_before_med": 17.3,
+  "jump_before_p95": 217.1
+ },
+ "face": {
+  "face_nose_teleports": 0
+ },
+ "hands": {
+  "hands_dropped_wrist_gate": 206
+ },
+ "view_correction": {
+  "0-252": {
+   "rule": "min-run 10, no segment forcing",
+   "reassigned": 11,
+   "detected": 253,
+   "counts": {
+    "back": 156,
+    "front": 97
+   },
+   "runs": [
+    [
+     "back",
+     0,
+     65
+    ],
+    [
+     "front",
+     66,
+     162
+    ],
+    [
+     "back",
+     163,
+     252
+    ]
+   ]
+  }
+ }
+}

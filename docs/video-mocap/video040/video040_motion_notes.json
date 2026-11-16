@@ -1,0 +1,139 @@
+{
+ "video": 40,
+ "share_url": "https://www.facebook.com/share/r/1DWiQADCov/",
+ "canonical_url": "https://www.facebook.com/reel/201716421827779",
+ "owner": "unknown (no caption returned \u2014 not invented)",
+ "caption": "",
+ "bytes": 1958463,
+ "sha256": "edd91c9cc432659f58db1915090bda825b37cd03cdedfdf73091acc70e79e945",
+ "codec": "H.264",
+ "resolution": "720x960",
+ "fps": 30,
+ "duration_s": 14.29,
+ "frames": 428,
+ "tracks": {
+  "pose": 364,
+  "face_mesh": 22,
+  "blendshapes": 22,
+  "eyes_lips": 22,
+  "hands_frames": 2,
+  "body_params_rows": 428
+ },
+ "body_params_pose_norm_median": {
+  "shoulder_width_pose_norm_median_upright": 0.2187,
+  "hip_width_pose_norm_median_upright": 0.1292,
+  "hip_cx_median_horiz": 0.7124,
+  "hip_cy_median_horiz": 1.2751,
+  "hip_cx_range_horiz": [
+   0.4097,
+   2.6034
+  ],
+  "hip_cy_range_horiz": [
+   0.6154,
+   2.153
+  ]
+ },
+ "silhouette_row_width_px_median": {
+  "shoulder_px": 532.0,
+  "hip_px": 626.0,
+  "waist_px": 632.0,
+  "chest_px": 641.0,
+  "thigh_px": null,
+  "calf_px": null
+ },
+ "jiggle_proxies_detrend_sd": {
+  "hip_width_sd": 0.0876,
+  "shoulder_width_sd": 0.1433,
+  "hip_cy_sd": 0.1396
+ },
+ "buttocks": "Visible from behind in close-up (clothed); the subject exceeds the frame, so no full-body or 3D depth claim is made.",
+ "blender_lessons": [
+  "Extreme-close framing warning: this clip is NOT usable for full-body proportions or clean trajectories \u2014 pose landmarks run out of frame (hip centre range up to 2.60) and the jiggle proxies are dominated by in/out-of-frame motion, not tissue movement.",
+  "Only the close-range hip-sway rhythm is usable, and only as a rhythm reference.",
+  "Face (22/428) and hands (2/428) are essentially absent; those layers must come from elsewhere.",
+  "No poke/press/contact appears \u2014 teaches no dent or press timing."
+ ],
+ "recovery": "yt-dlp cannot_parse_data, recovered via FDown browser download 2026-11-04, public link box only",
+ "notes": "Thigh gap NOT MEASURABLE (0/428 rows have a thigh row; legs are below/out of frame throughout \u2014 no gap figure reported). Knee visibility: left knee >=0.5 on 3/428 frames, right knee 0/428. Hands: 2/428 frames. Segmentation frames 428/428. Mask row widths are silhouette spans at landmark rows, NOT anatomical widths; circumference figures are pi x row width, pixels only, NOT cm, NOT tape.",
+ "body_regions": {
+  "video": "040",
+  "method": "15-frame rolling-median detrend; amp_norm = residual SD; freq_hz = dominant FFT 0.5-12 Hz; runs >=30 visible frames. Oscillation PROXY only \u2014 never tissue displacement, never cm.",
+  "fps": 30.0,
+  "frames": 428,
+  "segments": {
+   "0": {
+    "n_frames": 428,
+    "breast_L_cy": {
+     "n_visible": 226,
+     "amp_norm": 0.0329,
+     "freq_hz": 2.608695652173913,
+     "bursts": [],
+     "peak_disp_frame": 73,
+     "peak_disp_norm": 0.0847,
+     "coverage": 0.528,
+     "mean_norm": 0.828
+    },
+    "breast_R_cy": {
+     "n_visible": 221,
+     "amp_norm": 0.0338,
+     "freq_hz": 2.608695652173913,
+     "bursts": [],
+     "peak_disp_frame": 73,
+     "peak_disp_norm": 0.0941,
+     "coverage": 0.516,
+     "mean_norm": 0.8242
+    },
+    "breast_L_cx": {
+     "n_visible": 226,
+     "amp_norm": 0.0367,
+     "freq_hz": 2.608695652173913,
+     "bursts": [],
+     "peak_disp_frame": 66,
+     "peak_disp_norm": 0.0768,
+     "coverage": 0.528,
+     "mean_norm": 0.4497
+    },
+    "breast_R_cx": {
+     "n_visible": 221,
+     "amp_norm": 0.0194,
+     "freq_hz": 2.608695652173913,
+     "bursts": [],
+     "peak_disp_frame": 66,
+     "peak_disp_norm": 0.0421,
+     "coverage": 0.516,
+     "mean_norm": 0.8548
+    },
+    "hip_cy": {
+     "n_visible": 364,
+     "amp_norm": 0.038,
+     "freq_hz": 2.884615384615384,
+     "bursts": [],
+     "peak_disp_frame": 176,
+     "peak_disp_norm": 0.1334,
+     "coverage": 0.85,
+     "mean_norm": 1.2519
+    },
+    "chest_cy": {
+     "n_visible": 226,
+     "amp_norm": 0.0334,
+     "freq_hz": 2.608695652173913,
+     "bursts": [],
+     "peak_disp_frame": 73,
+     "peak_disp_norm": 0.0894,
+     "coverage": 0.528,
+     "mean_norm": 0.8276
+    },
+    "hip_cx": {
+     "n_visible": 364,
+     "amp_norm": 0.0313,
+     "freq_hz": 5.192307692307692,
+     "bursts": [],
+     "peak_disp_frame": 157,
+     "peak_disp_norm": 0.1323,
+     "coverage": 0.85,
+     "mean_norm": 0.8365
+    }
+   }
+  }
+ }
+}

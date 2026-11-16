@@ -1,0 +1,18 @@
+== stage clean ==
+== stage recover ==
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1794115286.654265    6176 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1794115287.058553    6180 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1794115287.483649    6180 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+== stage regions ==
+W0000 00:00:1794115353.283130    6520 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+regions frame 60 view=front
+regions frame 120 view=front
+regions frame 180 view=
+regions frame 240 view=back
+regions frame 300 view=back
+== stage overlay ==
+== stage gate ==
+GATE: FAIL ['pose ok-rate 0.401 < 0.60', 'flicker: r_eye ok toggles 0.059 of frame pairs > 0.05']
+pipeline log: /home/hatch/workspace/video-mocap/video2110/v2110_pipeline_v2.json

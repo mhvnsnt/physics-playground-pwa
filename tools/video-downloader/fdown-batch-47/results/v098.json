@@ -1,0 +1,57 @@
+{
+  "video": 98,
+  "share_url": "https://www.facebook.com/share/r/1LufuqBzKZ/",
+  "reel_id": "1647423987394831",
+  "bytes": 1298635,
+  "sha256": "d1271fe4b5ac45be1b70080bcbac57cc706f6f5af11748655baaf0c9130271a4",
+  "codec": "H.264",
+  "width": 576,
+  "height": 1024,
+  "fps": 30.0,
+  "duration_s": 10.774059,
+  "frames": 319,
+  "owner": null,
+  "caption": null,
+  "content": "One woman with long bright red hair, in a grey crop top and brown shorts, dancing and posing in a room \u2014 hands on her hair/head, hip movement, front view throughout. Clothed throughout; no other person.",
+  "tracks": {
+    "pose": 319,
+    "face_mesh": 307,
+    "blendshapes": 307,
+    "eyes_lips": 307,
+    "hands_frames": 235,
+    "body_params_rows": 319
+  },
+  "body_params_pose_norm_median": {
+    "shoulder_width_pose_norm_median": 0.3643,
+    "hip_width_pose_norm_median": 0.2642,
+    "hip_cx_median": 0.5775,
+    "hip_cy_median": 0.8813,
+    "hip_cx_range": [
+      0.5004,
+      0.7236
+    ],
+    "hip_cy_range": [
+      0.8482,
+      0.9282
+    ]
+  },
+  "silhouette_row_width_px_median": {
+    "shoulder_px": 340.0,
+    "hip_px": 302.0,
+    "waist_px": 283.0,
+    "chest_px": 276.0,
+    "thigh_px": 326.0,
+    "calf_px": null
+  },
+  "jiggle_proxies_detrend_sd": {
+    "hip_width_sd": 0.0031,
+    "shoulder_width_sd": 0.0049,
+    "hip_cy_sd": 0.003
+  },
+  "honesty_notes": "Upright filter: 319/319 pose-detected frames have shoulders above hips in image coords; medians below are over all pose-detected frames, not upright-only, so they include back-view/turning frames \u2014 projection, NOT anatomical widths. Thigh gap: no numeric figure (2D projection only). No cm, no retarget, no ARKit/Rokoko.",
+  "blender_lessons": [
+    "Front-view dance with hands-in-hair arm pose and hip sway \u2014 a reference for hands-on-hair posing with hip movement, NOT a walk or a poke reference.",
+    "Arms are up on the head for much of the clip, so hand tracking is limited while the arms are raised \u2014 use the pose track, not the hands, for the arm pose.",
+    "No poke/press/contact appears \u2014 teaches no dent or press timing; do not use for belly-poke parameters."
+  ]
+}

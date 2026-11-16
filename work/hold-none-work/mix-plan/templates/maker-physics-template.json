@@ -1,0 +1,1 @@
+{"format":"chimera-maker-physics-v1","note":"Sliders 0-100 only. Thicker body -> lower stiffness, higher damping. Safe fallback stiffness 120, damping 12, limit 0.12.","sliders":["build","bust","hips","height"],"springFormula":{"damping":"8 + bulk * 0.08, clamped 8-16","limit":"0.08 + bulk * 0.0008, clamped 0.08-0.16","stiffness":"160 - bulk * 0.9, clamped 60-160"}}

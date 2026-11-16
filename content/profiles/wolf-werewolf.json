@@ -1,0 +1,62 @@
+{
+  "name": "Wolf werewolf",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/hold-none-work/phone-glbs/wolf_werewolf_phone.glb",
+  "measurement_source_note": "",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "WolfWerewolf"
+  ],
+  "measurements": {
+    "height": {
+      "feet_inches": "6 ft 3.9 in",
+      "inches": 75.9,
+      "cm": 192.9,
+      "method": "Body mesh bounding height in the file, feet to top of head, in a standing rest pose."
+    },
+    "bust_circumference_inches": 47.5,
+    "hip_circumference_inches": 61.2,
+    "thigh_circumference_inches": 29.8,
+    "hip_to_ankle_inches": 44.9
+  },
+  "ratios": {},
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
+  },
+  "weight_estimate": {
+    "kg_central": 90.0,
+    "kg_range": [
+      86.8,
+      95.9
+    ],
+    "lb_central": 198,
+    "lb_range": [
+      191,
+      211
+    ],
+    "volume_m3": 0.0914
+  },
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "waist circumference",
+      "reason": "Waist slice did not give a clean torso-only loop, or the waist value was larger than bust/hip by more than expected, which points to a wrong landmark. Not guessed."
+    },
+    {
+      "measurement": "neck circumference",
+      "reason": "Neck slice did not give a clean loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "shoulder width",
+      "reason": "Shoulder bone heads in this file sit near the spine, so bone distance is not shoulder width, and the shoulder slice merges with the arms. Not guessed."
+    }
+  ],
+  "raw": {
+    "height_m": 1.9287863615900278,
+    "bust_m": 1.205723979402535,
+    "waist_m": null,
+    "hip_m": 1.553940012353033,
+    "volume_slice_m3": 0.09135897650642495
+  }
+}

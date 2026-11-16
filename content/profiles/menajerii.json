@@ -1,0 +1,74 @@
+{
+  "name": "Menajerii",
+  "character_note": "Fictional character. These are model-geometry estimates for simulation realism, not real-person medical data and not a weighed scale reading.",
+  "measurement_source": "/home/hatch/workspace/hold-none-work/src/Menajerii.glb",
+  "measurement_source_note": "",
+  "scale_note": "Units treated as metres.",
+  "mesh_objects_used": [
+    "Arms",
+    "BDSM harness",
+    "BDSM Thigh Harness",
+    "Body Suit",
+    "Choker",
+    "Full",
+    "Necklace",
+    "Pantie",
+    "Pantie 3",
+    "Stripe",
+    "Suit",
+    "Triangle",
+    "Vixen Mesh"
+  ],
+  "measurements": {
+    "height": {
+      "feet_inches": "5 ft 8.4 in",
+      "inches": 68.4,
+      "cm": 173.8,
+      "method": "Body mesh bounding height in the file, feet to top of head, in a standing rest pose."
+    },
+    "bust_circumference_inches": 39.2,
+    "waist_circumference_inches": 24.5,
+    "hip_circumference_inches": 47.9,
+    "shoulder_width_inches": 9.5,
+    "hip_to_ankle_inches": 32.7
+  },
+  "ratios": {
+    "bust_waist": 1.6,
+    "waist_hip": 0.51
+  },
+  "ratio_formulas": {
+    "bust_waist": "bust circumference divided by waist circumference",
+    "waist_hip": "waist circumference divided by hip circumference"
+  },
+  "weight_estimate": {
+    "kg_central": 68.3,
+    "kg_range": [
+      65.9,
+      72.9
+    ],
+    "lb_central": 151,
+    "lb_range": [
+      145,
+      161
+    ],
+    "volume_m3": 0.0694
+  },
+  "weight_method": "Body volume measured from mesh cross-section slices, multiplied by a standard human body density range of 950 to 1050 kilograms per cubic metre (central value 985). This is an estimate from the mesh, not a scale reading. Allow about plus or minus 20 percent for the mesh method on top of the density range, because stylised meshes, multi-layer body meshes, and arms excluded from some slices all shift the volume.",
+  "not_measurable": [
+    {
+      "measurement": "neck circumference",
+      "reason": "Neck slice did not give a clean loop in this mesh. Not guessed."
+    },
+    {
+      "measurement": "thigh circumference",
+      "reason": "Mid-thigh slice did not give a clean per-leg loop in this mesh (leg groups are merged with the pelvis in this file). Not guessed."
+    }
+  ],
+  "raw": {
+    "height_m": 1.7383208144456148,
+    "bust_m": 0.9959663278015978,
+    "waist_m": 0.6223936730758315,
+    "hip_m": 1.2165511143096257,
+    "volume_slice_m3": 0.06938237116755945
+  }
+}

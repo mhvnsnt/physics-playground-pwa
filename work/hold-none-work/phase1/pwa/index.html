@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chimera — Phase 1 First Run</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header id="topbar"><h1>Chimera</h1>
+<p class="sub">Phase 1 first run — private, adults only. This page is original code. No Lyra art, code, or textures are used here, and no model file is loaded by this page.</p>
+<p id="progressLine" class="note">Progress: <span id="progressText">Not started</span></p></header>
+<nav id="tabs" aria-label="Sections">
+<button data-view="menu" class="tab">Main menu</button>
+<button data-view="select" class="tab">Character Select</button>
+<button data-view="tutorial" class="tab">Tutorial</button>
+<button data-view="sandbox" class="tab">Sandbox</button>
+<button data-view="maker" class="tab">Studio / Maker</button>
+<button data-view="settings" class="tab">Settings</button>
+</nav>
+<main>
+<!-- BOOT -->
+<section id="view-boot" class="view active">
+<h2>Welcome to Chimera</h2>
+<p class="hint">This is the first-run flow, in order: boot, main menu, character select, tutorial, then your first sandbox goal.</p>
+<div id="bootBar"><div id="bootFill"></div></div>
+<p id="bootMsg" class="note">Getting ready…</p>
+<button id="bootContinue" disabled>Continue — adults only, 18+</button>
+<button id="resetAll" class="small">Start fresh (clear saved first-run progress)</button>
+<p class="note">Adults only. Confirming 18+ only unlocks this private first-run page on this device. It does not send anything anywhere.</p>
+</section>
+
+<!-- MAIN MENU -->
+<section id="view-menu" class="view">
+<h2>Main menu</h2>
+<p class="hint">Tap a button, or use arrow keys and Enter. Escape goes back one screen.</p>
+<div class="cards">
+<button class="card" id="btnPlay"><strong>Play</strong><span>Go to the tutorial if you have not finished it, or straight to the sandbox if you have</span></button>
+<button class="card" data-go="select"><strong>Character Select</strong><span>Pick who you play — live preview, drag to rotate, tap to poke</span></button>
+<button class="card" data-go="maker"><strong>Studio / Maker</strong><span>Pick a character, a pose, and physics strength, then save it</span></button>
+<button class="card" data-go="settings"><strong>Settings</strong><span>Picture, sound, touch, and comfort — saved on this device only</span></button>
+</div>
+<p id="menuMsg" class="note"></p>
+</section>
+
+<!-- CHARACTER SELECT -->
+<section id="view-select" class="view">
+<h2>Character Select</h2>
+<p class="hint">Drag the preview to rotate. Tap it (a short tap, not a drag) to poke. Pinch or use the mouse wheel to zoom. Arrow keys rotate, Enter picks.</p>
+<div id="selectWrap">
+<canvas id="preview" width="320" height="360" tabindex="0" aria-label="Character preview: drag to rotate, tap to poke"></canvas>
+<div id="selectSide">
+<div id="selectName">—</div><div id="selectNote" class="note"></div>
+<p>Angle: <span id="angleOut">0°</span> • Zoom: <span id="zoomOut">100%</span> • Pokes: <span id="pokeOut">0</span></p>
+<div class="controls">
+<button id="rotLeft">↩ Rotate left</button><button id="rotRight">Rotate right ↪</button>
+<button id="zoomOutBtn">Zoom out</button><button id="zoomInBtn">Zoom in</button>
+<button id="pokeBtn">Poke</button><button id="pickBtn">Pick this character</button>
+</div>
+<h3>Roster (same list, plain buttons)</h3><ul id="rosterList"></ul>
+</div></div>
+<p id="selectMsg" class="note"></p>
+</section>
+
+<!-- TUTORIAL -->
+<section id="view-tutorial" class="view">
+<h2>Tutorial sandbox</h2>
+<p class="hint">Do each step in order. A step ticks itself off when you actually do the action — not just by reading it.</p>
+<p>Tutorial progress: <span id="tutProgress">0 of 5 done</span></p>
+<ol id="tutList">
+<li data-step="move">Move — drag the stage below, or press an arrow key. <span class="tutState">Not done</span></li>
+<li data-step="poke">Tap / poke — short-tap the stage, or press the Poke button. <span class="tutState">Not done</span></li>
+<li data-step="jiggle">Jiggle / physics react — poke while Physics is ON and watch the figure bounce back. <span class="tutState">Not done</span></li>
+<li data-step="camera">Camera — rotate the view by 30° or more in total, or change the zoom. <span class="tutState">Not done</span></li>
+<li data-step="savepose">Save pose — press Save pose below. <span class="tutState">Not done</span></li>
+</ol>
+<div id="tutStage" tabindex="0" aria-label="Tutorial stage: drag to move and rotate, tap to poke">Tutorial stage — drag to move / rotate, tap to poke</div>
+<div class="controls">
+<button data-pose="Idle">Idle</button><button data-pose="Walk">Walk</button><button data-pose="Wave">Wave</button><button data-pose="Dance">Dance</button>
+<button id="tutPhysBtn">Physics: On</button><button id="tutSavePose">Save pose</button>
+<button id="tutFinish" disabled>Finish tutorial → Sandbox</button>
+</div>
+<p id="tutMsg" class="note"></p>
+</section>
+
+<!-- SANDBOX + FIRST GOAL -->
+<section id="view-sandbox" class="view">
+<h2>Sandbox — your first goal</h2>
+<p class="hint">Free play, with one first goal to finish: pick a model, pick an animation, test the physics, save a pose.</p>
+<div class="hud"><span id="hud-left">Character: —</span><span id="hud-center">Animation: Idle</span><span id="hud-right">Physics: On</span></div>
+<ol id="goalList">
+<li data-goal="model">Pick a model — done when you pick a character in Character Select. <span class="goalState">Not done</span></li>
+<li data-goal="animation">Pick an animation — press Idle, Walk, Wave, or Dance below. <span class="goalState">Not done</span></li>
+<li data-goal="physics">Test physics — poke the stage while Physics is ON. <span class="goalState">Not done</span></li>
+<li data-goal="pose">Save a pose — press Save pose below. <span class="goalState">Not done</span></li>
+</ol>
+<p id="goalBanner" class="note"></p>
+<div id="stage" tabindex="0" aria-label="Sandbox stage: drag to rotate, tap to poke">Sandbox stage — drag to rotate, tap to poke. The figure below the stage is the live preview.</div>
+<canvas id="sandboxPreview" width="320" height="240" aria-label="Sandbox live preview"></canvas>
+<div class="controls">
+<button data-pose="Idle">Idle</button><button data-pose="Walk">Walk</button><button data-pose="Wave">Wave</button><button data-pose="Dance">Dance</button>
+<button id="physBtn">Physics: On</button><button id="physReset">Reset physics</button><button id="savePoseBtn">Save pose</button>
+<button data-go="select">Change character</button>
+</div>
+<p id="labMsg" class="note"></p>
+</section>
+
+<!-- STUDIO / MAKER -->
+<section id="view-maker" class="view">
+<h2>Studio / Maker</h2>
+<p class="hint">Make a saved setup: character, pose, and physics strength. Saving here also counts toward the sandbox goal's saved pose.</p>
+<label>Character <select id="makerChar"></select></label>
+<label>Pose <select id="makerPose"><option>Idle</option><option>Walk</option><option>Wave</option><option>Dance</option></select></label>
+<label>Physics bounce <input id="makerBounce" type="range" min="0" max="100" value="50"> <span id="makerBounceOut">50</span></label>
+<div class="controls"><button id="makerSave">Save this setup</button></div>
+<p id="makerMsg" class="note"></p>
+</section>
+
+<!-- SETTINGS -->
+<section id="view-settings" class="view">
+<h2>Settings</h2><p class="hint">Saved on this device only (browser storage). Nothing is sent anywhere.</p>
+<form id="settingsForm">
+<fieldset><legend>Picture</legend><label>Quality <select name="quality"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+<label><input type="checkbox" name="motion" checked> Reduce camera shake</label></fieldset>
+<fieldset><legend>Sound</legend><label>Master volume <input type="range" name="volume" min="0" max="100" value="80"></label>
+<label><input type="checkbox" name="captions"> Show captions</label></fieldset>
+<fieldset><legend>Touch</legend><label><input type="checkbox" name="haptics" checked> Touch vibration on tap</label>
+<label>Touch size <select name="touchsize"><option>Small</option><option selected>Normal</option><option>Large</option></select></label></fieldset>
+<button type="submit">Save settings</button><button type="button" id="resetSettings">Reset to defaults</button>
+</form><p id="settingsMsg" class="note"></p>
+</section>
+</main>
+<div id="dialog" class="dialog hidden" role="dialog" aria-modal="true"><div class="box"><p id="dialogText"></p><button id="dialogYes">Yes</button><button id="dialogNo">Cancel</button></div></div>
+<script src="app.js"></script></body></html>

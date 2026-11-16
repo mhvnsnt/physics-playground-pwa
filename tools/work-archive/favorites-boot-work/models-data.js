@@ -1,0 +1,336 @@
+/* generated from content/models.json — do not hand-edit. */
+window.MODELS_DATA = [
+  {
+    "name": "Scarlett",
+    "kind": "glb",
+    "base": "examples/scarlett/",
+    "file": "Scarlett.glb",
+    "source": "local",
+    "license": "CC BY-NC-ND 4.0 (Samzan via SmutBase)",
+    "profile": "scarlett",
+    "notes": "Rigged character, 251-bone deform-only rig (fixed 2026-11-03 from scarlett_base.blend: the shipped 1111-bone control rig stripped to DEF + weight-bearing bones), 145K tris, 17 morphs, 16 embedded textures. Physics profile: content/profiles/scarlett.json. Practice body for jiggle/binding drills."
+  },
+  {
+    "name": "Madelyn",
+    "kind": "glb",
+    "base": "examples/madelyn/",
+    "file": "Madelyn.glb",
+    "source": "local",
+    "license": "CC BY-NC-ND 4.0 (Madelyn/Weak2femboys via SmutBase)",
+    "notes": "Restored 2026-11-03: re-exported from her recovered original blend with a deform-only skeleton (170 joints, was the 522-bone control rig) and her morphs restored (153: 92 body + 61 face; the shipped GLB had 0). Textures embedded (16 unique), meshopt-compressed to 3.8 MB, Khronos validator 0 errors.",
+    "profile": "madelyn"
+  },
+  {
+    "name": "Pond",
+    "kind": "glb",
+    "base": "examples/pond/",
+    "file": "Pond.glb",
+    "source": "local",
+    "license": "SmutBase intake via Western Heart (roster/tsuyu-asui) — see western-heart intake records",
+    "profile": "pond",
+    "tekkenBase": "Raven",
+    "notes": "Western Heart fighter Pond (source model: Tsuyu Asui). 52-bone Mixamo-style rig, 5 embedded textures, ~99K tris. Physics profile: content/profiles/pond.json. Moves: content/movesets/pond.json (real WH data, Raven/T7). Pre-fix import: WH fix lane re-rig in progress (cone-face/crushed-arm audit flags) — refresh pending."
+  },
+  {
+    "name": "Ryusan",
+    "kind": "glb",
+    "base": "examples/ryusan/",
+    "file": "Ryusan.glb",
+    "source": "local",
+    "license": "SmutBase intake via Western Heart (roster/mina-ashido) — see western-heart intake records",
+    "profile": "ryusan",
+    "tekkenBase": "Lucky Chloe",
+    "notes": "Western Heart fighter Ryusan (source model: Mina Ashido). 73-bone re-rig with breast bones (chest jiggle chain live), ~73K tris, embedded clip CMU135_04_boxing. DEFECT FLAG: 0 embedded textures in current game-loaded file — WH fix lane is baking intake textures; refresh pending. Moves: content/movesets/ryusan.json (real WH data, Lucky Chloe/T7)."
+  },
+  {
+    "name": "Tobi",
+    "kind": "glb",
+    "base": "examples/tobi/",
+    "file": "Tobi.glb",
+    "source": "local",
+    "license": "SmutBase intake via Western Heart (roster/miruko) — see western-heart intake records",
+    "profile": "tobi",
+    "tekkenBase": "Hwoarang",
+    "notes": "Western Heart fighter Tobi (source model: Miruko). 73-bone re-rig with breast bones (chest jiggle chain live), 6 embedded textures, ~89K tris, embedded clip CMU135_04_boxing. Moves: content/movesets/tobi.json (real WH data, Hwoarang/T3, 698 moves). Pre-fix import: seam-split verts flagged by WH audit — refresh pending."
+  },
+  {
+    "name": "Menajerii",
+    "kind": "glb",
+    "base": "examples/menajerii/",
+    "file": "Menajerii.glb",
+    "source": "local",
+    "license": "SmutBase intake via Western Heart (roster/vixen) — see western-heart intake records",
+    "profile": "menajerii",
+    "tekkenBase": "Roger Jr.",
+    "notes": "Western Heart fighter Menajerii (source model: Vixen). 52-bone rig, 28 meshes, ~403K tris. DEFECT FLAG: 0 embedded textures in current game-loaded file (owner-flagged 2026-10-23: Vixen missing textures fully) — WH fix lane is baking intake textures; refresh pending. Moves: content/movesets/menajerii.json (real WH data, Roger Jr./TTT2)."
+  },
+  {
+    "name": "Megami",
+    "kind": "glb",
+    "base": "examples/megami/",
+    "file": "Megami.glb",
+    "source": "local",
+    "license": "SmutBase intake via Western Heart (roster/parvati) — see western-heart intake records",
+    "profile": "megami",
+    "tekkenBase": "Jun Kazama",
+    "notes": "Western Heart fighter Megami (source model: Parvati). 52-bone rig, 65 embedded textures, ~311K tris. Meshopt-packed 30.9MB -> 19.5MB (textures/skin preserved, verified parse). Owner flag: clothing textures incomplete in source — WH fix lane; refresh pending. Moves: content/movesets/megami.json (real WH data, Jun Kazama/TTT2)."
+  },
+  {
+    "name": "Chatur",
+    "kind": "glb",
+    "base": "examples/chatur/",
+    "file": "Chatur.glb",
+    "source": "local",
+    "license": "SmutBase intake via Western Heart (roster/rahkasa) — see western-heart intake records",
+    "profile": "chatur",
+    "tekkenBase": "True Ogre",
+    "notes": "Western Heart fighter Chatur (source model: Rahkasa, the Oversoul spirit body). 52-bone rig, 5 embedded textures, ~59K tris, heavy-mass physics profile. Moves: content/movesets/chatur.json (real WH data, True Ogre/T3). WH audit verdict on this rig: OK."
+  },
+  {
+    "name": "Lae'zel",
+    "kind": "glb",
+    "file": "laezel_real.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "CC BY-NC-ND 4.0 (MuscleWomanEnjoyer via SmutBase, page-confirmed 2026-11-02)",
+    "profile": "laezel",
+    "notes": "On-disk collection, private. Phone GLB laezel_real.glb (4756452 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device (device-only, IndexedDB). Rig: BG3 Female 417 bones. Polys: 25367. Moving: REAL embedded clip, frames 1-501 in blend, demo excerpt 1-150, clay/procedural only (101/119 textures missing, real textures blocked). Served lab: Lab tab > Lae'zel Biomechanics (pulse, breath, fluids, 9 own-build organ proxies cutaway OFF by default, poke draft). Physics: LIVE DEFAULT profile (content/profiles/laezel.json, applied 2026-11-03 per Jay's 'get it all done' order; revert: set profile back to null and restore DRAFT status)."
+  },
+  {
+    "name": "Jessy 2.0",
+    "kind": "glb",
+    "file": "jessy_phone.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "CC BY-NC-ND 4.0 as reported",
+    "profile": null,
+    "notes": "On-disk collection, private. Phone GLB jessy_phone.glb (15701368 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Rigify metarig 104 + rig 525 bones. Polys: 18658. Moving: NOT DONE — 7 actions, all 0 frames. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+  },
+  {
+    "name": "Yeah!-Chan (gal)",
+    "kind": "glb",
+    "file": "yeahgal_phone.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "CC0 as reported in Batch E",
+    "profile": null,
+    "notes": "On-disk collection, private. Phone GLB yeahgal_phone.glb (4818840 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Yeah-Chan 74 bones. Polys: 13951. Moving: 12-frame action only (AnonRigAction 0-12) — NOT a full clip. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+  },
+  {
+    "name": "Spooki",
+    "kind": "glb",
+    "file": "spooki_phone.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "As reported — Bulma retry job, private use only",
+    "profile": null,
+    "notes": "On-disk collection, private. Phone GLB spooki_phone.glb (2706916 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Armature 284 bones (measured in /tmp extract, Blender 5.2). Polys: 29081. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+  },
+  {
+    "name": "Halloween toys (HTST)",
+    "kind": "glb",
+    "file": "htst_phone.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "As reported in Batch E",
+    "profile": null,
+    "notes": "On-disk collection, private. Phone GLB htst_phone.glb (14179156 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Armature 9 + ball_gag 53 + condom armatures 2+7. Polys: 38146. Moving: NOT DONE — 0-frame action only. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+  },
+  {
+    "name": "Overwatch themed plugs (OWTBP)",
+    "kind": "glb",
+    "file": "owtbp_phone.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "As reported in Batch E",
+    "profile": null,
+    "notes": "On-disk collection, private. Phone GLB owtbp_phone.glb (3364816 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: No armature. Polys: 23087. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+  },
+  {
+    "name": "Speculum",
+    "kind": "glb",
+    "file": "speculum_phone.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "CC BY-NC 4.0 as reported",
+    "profile": null,
+    "notes": "On-disk collection, private. Phone GLB speculum_phone.glb (208928 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: No armature. Polys: 4043. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+  },
+  {
+    "name": "Fusta",
+    "kind": "glb",
+    "file": "fusta_phone.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "CC0 1.0 as reported",
+    "profile": null,
+    "notes": "On-disk collection, private. Phone GLB fusta_phone.glb (215720 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: Armature.006 3 bones. Polys: 3106. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+  },
+  {
+    "name": "CandyShop candycorn",
+    "kind": "glb",
+    "file": "candycorn_phone.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "CC BY-NC-SA 4.0 as reported",
+    "profile": null,
+    "notes": "On-disk collection, private. Phone GLB candycorn_phone.glb (6560 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: No armature. Polys: 86. Moving: NOT DONE — 0 actions. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+  },
+  {
+    "name": "Cum Geometry v3",
+    "kind": "glb",
+    "file": "cum_geometry_phone.glb",
+    "source": "device-only",
+    "local": true,
+    "deviceOnly": true,
+    "license": "CC BY 4.0 as reported",
+    "profile": null,
+    "notes": "On-disk collection, private. Phone GLB cum_geometry_phone.glb (95532 bytes) generated locally in Blender 5.2, NOT in the repo — load it from this device. Rig: No armature — Geometry Nodes asset. Polys: 48. Moving: NOT DONE. Physics: defaults only, per-character profile NOT auto-applied — Jay confirms in preview."
+  },
+  {
+    "name": "UAL Mannequin (Quaternius)",
+    "kind": "glb",
+    "base": "content/animations/",
+    "file": "ual_standard.glb",
+    "source": "Quaternius Universal Animation Library (Standard)",
+    "license": "CC0 1.0",
+    "notes": "Animation clip library character: 46 clips (walk, dance, punch, swim, sit, spells) on a Rigify DEF- rig — see content/animations/ual-clips.json. Retarget source for tools/blender5/autorig; also the auto-rig pipeline's proof asset."
+  },
+  {
+    "name": "KayKit Knight",
+    "kind": "glb",
+    "base": "content/animations/",
+    "file": "kaykit_knight.glb",
+    "source": "KayKit Character Pack: Adventurers 1.0 (official GitHub mirror KayKit-Game-Assets)",
+    "license": "CC0 1.0",
+    "notes": "Rigged character with 76 embedded animation clips (melee, ranged, movement, emotes) on the KayKit rig, 41 joints — see content/animations/kaykit-clips.json."
+  },
+  {
+    "name": "Business Man (Quaternius)",
+    "kind": "glb",
+    "base": "content/animations/",
+    "file": "business_man.glb",
+    "source": "Quaternius Ultimate Modular Men Pack, via Poly Pizza (poly.pizza/m/JFrLIKqvCH)",
+    "license": "CC0 1.0",
+    "notes": "Modular character: 4 skinned meshes on the shared Quaternius rig, 24 clips (idle/gun/sword/melee/movement) — see content/animations/businessman-clips.json."
+  },
+  {
+    "base": "examples/essi/",
+    "file": "Essi.glb",
+    "kind": "glb",
+    "license": "CC BY-NC-ND 4.0 (BigGreen (World of Vaira) via SmutBase)",
+    "name": "Essi",
+    "notes": "Bottom-heavy elf (World of Vaira). 542-bone dual rig, 271 shape keys in source, ~157K tris. Intake test brief: hip/thigh spring fit at high soft-tissue mass, jester outfit cloth chains. Physics profile: content/profiles/essi.json.",
+    "profile": "essi",
+    "source": "local"
+  },
+  {
+    "base": "examples/poppy/",
+    "file": "Poppy.glb",
+    "kind": "glb",
+    "license": "CC BY-NC-ND 4.0 (BigGreen via SmutBase)",
+    "name": "Poppy",
+    "notes": "FAN MODEL — League of Legends yordle character (BigGreen); NOT a World of Vaira original. Light/petite contrast case vs Essi: low-mass spring profile. 465-bone rig, 308 shape keys in source, ~134K tris. Physics profile: content/profiles/poppy.json.",
+    "profile": "poppy",
+    "source": "local"
+  },
+  {
+    "base": "examples/qhala/",
+    "file": "Qhala.glb",
+    "kind": "glb",
+    "license": "CC BY-NC-SA 4.0 (OC by ratherdevious; geometry by petruz; Blender upgrade by AnnoAD; original rig by Sir Gynn — via SmutBase)",
+    "name": "Qhala",
+    "notes": "Serpentine cobra-girl: non-humanoid ragdoll + long-chain spring case. Source rig 2,237 bones (control+deform) — GLB ships the deform rig only. 136 shape keys (thicc, belly size, waist slim), ~58K tris. Physics profile: content/profiles/qhala.json.",
+    "profile": "qhala",
+    "source": "local"
+  },
+  {
+    "base": "examples/orn/",
+    "file": "Orn.glb",
+    "kind": "glb",
+    "license": "Beerware License (BigGreen (World of Vaira) via SmutBase)",
+    "name": "O'rn",
+    "notes": "Largest/heaviest build of the intake ten: high-mass ragdoll, collision impulse + joint-limit stress case. 482 bones (460 body + 22 cape), 78 shape keys in source, ~43K tris. Physics profile: content/profiles/orn.json.",
+    "profile": "orn",
+    "source": "local"
+  },
+  {
+    "base": "examples/mrsmith/",
+    "file": "MrSmith.glb",
+    "kind": "glb",
+    "license": "CC BY-NC-ND 4.0 (Schlong Whisperer via SmutBase)",
+    "name": "MrSmith",
+    "notes": "Slim/lean older male. 677 bones (609 deform + 68 metarig), 142 DAZ-style corrective morphs, ~563K tris; source textures fully external, packed at conversion. Physics profile: content/profiles/mrsmith.json.",
+    "profile": "mrsmith",
+    "source": "local"
+  },
+  {
+    "base": "examples/kirillvolkov/",
+    "file": "KirillVolkov.glb",
+    "kind": "glb",
+    "license": "CC BY-NC-ND 4.0 (ArtherArts3D via SmutBase)",
+    "name": "KirillVolkov",
+    "notes": "Muscular male. 742-bone single rig, 10 shape keys, ~285K tris. Physics profile: content/profiles/kirillvolkov.json.",
+    "profile": "kirillvolkov",
+    "source": "local"
+  },
+  {
+    "base": "examples/baigo/",
+    "file": "Baigo.glb",
+    "kind": "glb",
+    "license": "CC BY 4.0 (Baigo via SmutBase)",
+    "name": "Baigo",
+    "notes": "Large/stocky male. 651-bone rig, 18 shape keys, ~451K tris. Physics profile: content/profiles/baigo.json.",
+    "profile": "baigo",
+    "source": "local"
+  },
+  {
+    "base": "examples/lestya/",
+    "file": "Lestya.glb",
+    "kind": "glb",
+    "license": "CC BY-NC-ND 4.0 (pchelkashART; character: boogieman931 — via SmutBase)",
+    "name": "Lestya",
+    "notes": "Tall/athletic female (206 cm). 779-bone rig, 3 shape keys, ~65K tris; only model of the ten with real multi-frame actions in source (kept in the GLB). Physics profile: content/profiles/lestya.json.",
+    "profile": "lestya",
+    "source": "local"
+  },
+  {
+    "base": "examples/biofemale/",
+    "file": "BioFemale.glb",
+    "kind": "glb",
+    "license": "CC BY 4.0 (SultryRenders via SmutBase)",
+    "name": "BioFemale",
+    "notes": "SultryRenders Halloween Bio Female — heavy/curvy female, undead/monster design. Genesis 8 Female + Rigify (869 bones), 423 DAZ HD morphs, ~41K tris; source textures fully external, packed at conversion. Physics profile: content/profiles/biofemale.json.",
+    "profile": "biofemale",
+    "source": "local"
+  },
+  {
+    "base": "examples/succubus/",
+    "file": "Succubus.glb",
+    "kind": "glb",
+    "license": "CC BY-NC-ND 4.0 (3dnsfwartist via SmutBase)",
+    "name": "Succubus",
+    "notes": "Monster/demon female, color-changeable. 586 bones (557 body + 17 tail + 12 wings), 331 shape keys, ~206K tris, 94 source images. Physics profile: content/profiles/succubus.json.",
+    "profile": "succubus",
+    "source": "local"
+  },
+  {
+    "base": "examples/piranha-plant/",
+    "file": "PiranhaPlant.glb",
+    "kind": "glb",
+    "license": "CC BY-SA 4.0 — model by dododragon56 (SmutBase project ced0a6f6-033c-4783-8dcb-565cd74c2fcd); owner hand-pick 2026-11-02. Credit: @dododragon56 per the in-file README.",
+    "name": "Piranha Plant",
+    "notes": "Humanoid Piranha Plant girl (Mario fan character) by dododragon56. Auto-Rig Pro rig pruned to a 117-bone deform skeleton and renamed to the PWA humanoid map (22/22 canonical core bones matched; fingers: thumb + middle only — the source rig has 2-finger cartoon hands). 11 of the 22 packed source textures embedded (the other 11 belong to the alternate outfits/accessories not shipped). 20 of the ~40 source shape keys kept (Body 16 + Head/Panties/Top; the rest lived on dropped accessory meshes). Head petals are real deform bones (spring on the profile's hair chain). Animations baked in: FlipMocap (retarget of the owner's flip-video mocap, ~/workspace/mocap-flip/flip.bvh; world-delta retarget verified <=0.1 deg per-bone against the source) + UAL_Idle / UAL_Walk (Quaternius Universal Animation Library, CC0, retargeted). Executor fixes during treatment (documented in treat.py + treat report): pruned-bone vertex weights consolidated onto kept bones, hierarchy rebuilt semantically, shoe weights moved from toe bones to feet. Source extras NOT in this GLB (kept in the intake .blend): alternate outfits (bunny suit, latex set, slingkini, sporty alt pieces), piercings and adult accessory meshes, the second teeth version, Warp Pipe prop, and the Blender-only control panel / widget shapes.",
+    "profile": "piranha-plant",
+    "source": "local"
+  }
+];

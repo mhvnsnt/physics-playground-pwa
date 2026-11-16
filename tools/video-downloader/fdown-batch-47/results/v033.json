@@ -1,0 +1,49 @@
+{
+  "video": 33,
+  "share_url": "https://www.facebook.com/share/v/19wjFGWRTX/",
+  "reel_id": "1428713222743780",
+  "file_bytes": 20637801,
+  "sha256": "4eba5af3ccb9a36516b33e3e9d58480271aecc27d781bf930bae70c88c41a33a",
+  "codec": "H.264",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "duration_s": 206.14,
+  "frames": 6182,
+  "owner": null,
+  "caption": null,
+  "content": "One woman in a white unicorn onesie (hood with horn and ears, tie-dye belly patch) in a garage at dusk, static camera. She adjusts her hood close to the camera, leaves the frame (long empty-garage stretches), walks in the driveway far from the camera, and returns close to the camera at the end looking at her phone with the hood down. Single subject; the camera never moves. The 206-second length is mostly waiting, empty frame, and distant walking \u2014 not continuous dancing.",
+  "tracks": {
+    "pose": 3563,
+    "face_mesh": 226,
+    "blendshapes": 226,
+    "eyes_lips": 226,
+    "hands_frames": 1594,
+    "body_params_rows": 6182
+  },
+  "body_params_median": {
+    "shoulder_width_pose_norm_median_upright": 0.1675,
+    "hip_width_pose_norm_median_upright": 0.128,
+    "hip_cx_median_horiz": 0.5453,
+    "hip_cy_median_horiz": 0.5299,
+    "hip_cx_range_horiz": [
+      0.1096,
+      0.8634
+    ],
+    "hip_cy_range_horiz": [
+      0.2959,
+      0.7307
+    ]
+  },
+  "silhouette_px_median": {
+    "shoulder_px": 192.5,
+    "hip_px": 242.0,
+    "waist_px": 171.0,
+    "chest_px": 178.0,
+    "thigh_px": 168.0,
+    "calf_px": 97.0
+  },
+  "honesty_notes": "Thigh-gap rows 2332/6182, median 0 px (legs together where measurable); the costume and the distant/empty stretches make this a costume silhouette figure, not a body measurement. Visible from behind in the opening close section (costume); no 3D depth claimed.",
+  "blender_lesson": "Static-camera enter/exit/walk: reference for walking toward the camera from far away (scale grows steadily) and for handling empty-frame gaps \u2014 do NOT interpolate pose across the empty stretches; use only the detected segments. Usable segments are the close opening (hood adjustment) and the final close phone section; the face layer (226/6182) comes almost entirely from the end, once the hood is down. Costume warning: all silhouette widths are onesie-inclusive, not body widths \u2014 do not use them for body proportions. No poke/press/contact appears \u2014 teaches no dent or press timing.",
+  "recovery": "yt-dlp incomplete_read, recovered via FDown browser download 2026-11-04, public link box only"
+}

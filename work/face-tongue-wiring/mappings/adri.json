@@ -1,0 +1,686 @@
+{
+ "model": "Adri",
+ "slug": "adri",
+ "control_type": "bone (Genesis/Daz-style) + original-only morphs (not in phone GLB)",
+ "source_file": "hold-none-work/phone-glbs/adri_phone.glb (skin: Adri Rig, 727 joints) for bones; real-model-demo-v2/_adri/Adrii_v5.2.blend (rig 727 joints; Adri Mesh 557 shape keys) for morph alternatives",
+ "verification": "VERIFIED from file (GLB JSON-chunk parse + read-only headless-Blender dump of the original blend)",
+ "face_bones": 137,
+ "mouth_bones": 47,
+ "tongue": {
+  "count": 18,
+  "control_chain": [
+   "tongue01",
+   "tongue02",
+   "tongue03",
+   "tongue04"
+  ],
+  "ik_chain": [
+   "ik_tongue01",
+   "ik_tongue02",
+   "ik_tongue03",
+   "ik_tongue04"
+  ],
+  "all_tongue_bone_names": [
+   "ik_tongue01",
+   "ik_tongue02",
+   "ik_tongue03",
+   "tongue01",
+   "tongue02",
+   "tongue03",
+   "tongue04",
+   "tongue04(drv)",
+   "tongue03(drv)",
+   "tongue02(drv)",
+   "tongue01(drv)",
+   "tongue_parent",
+   "ik_tongue04",
+   "inv_tongue04",
+   "inv_tongue03",
+   "inv_tongue02",
+   "inv_tongue01",
+   "tongue_root"
+  ],
+  "note": "tongue_parent and tongue_root are helpers in the same set; inv_tongue01-04 are inverse helpers. (drv) names are driver duplicates of tongue01-04."
+ },
+ "mouth": {
+  "upper_lip": [
+   "lipUpperInner.L",
+   "lipUpperOuter.L",
+   "lipUpperInner.R",
+   "lipUpperOuter.R",
+   "lipUpperMiddle"
+  ],
+  "lower_lip": [
+   "lipLowerInner.L",
+   "lipLowerOuter.L",
+   "lipLowerInner.R",
+   "lipLowerOuter.R",
+   "lipLowerMiddle"
+  ],
+  "corners": [
+   "lipCorner.L",
+   "lipCorner.R",
+   "nasolabialMouthCorner.L",
+   "nasolabialMouthCorner.R"
+  ],
+  "jaw": [
+   "lowerJaw",
+   "belowJaw",
+   "jawClench.L",
+   "jawClench.R"
+  ],
+  "chin": [
+   "chin"
+  ],
+  "teeth": [
+   "lowerTeeth",
+   "upperTeeth"
+  ],
+  "extra": [
+   "lipBelow",
+   "lipBelowNose.L",
+   "lipBelowNose.R",
+   "lipNasolabialCrease.L",
+   "lipNasolabialCrease.R"
+  ]
+ },
+ "brows": {
+  "left": [
+   "browInner.L",
+   "browMid.L",
+   "browOuter.L"
+  ],
+  "right": [
+   "browInner.R",
+   "browMid.R",
+   "browOuter.R"
+  ],
+  "center": [
+   "centerBrow"
+  ]
+ },
+ "eyes": {
+  "eyeballs": [
+   "eye.L",
+   "eye.R"
+  ],
+  "eyelid_upper_L": [
+   "eyelidUpper.L",
+   "eyelidUpperInner.L",
+   "eyelidUpperOuter.L"
+  ],
+  "eyelid_upper_R": [
+   "eyelidUpper.R",
+   "eyelidUpperInner.R",
+   "eyelidUpperOuter.R"
+  ],
+  "eyelid_lower_L": [
+   "eyelidLower.L",
+   "eyelidLowerInner.L",
+   "eyelidLowerOuter.L"
+  ],
+  "eyelid_lower_R": [
+   "eyelidLower.R",
+   "eyelidLowerInner.R",
+   "eyelidLowerOuter.R"
+  ]
+ },
+ "cheeks": {
+  "left": [
+   "cheekUpper.L",
+   "cheekLower.L"
+  ],
+  "right": [
+   "cheekUpper.R",
+   "cheekLower.R"
+  ]
+ },
+ "nose": {
+  "left": [
+   "nostril.L",
+   "lipBelowNose.L"
+  ],
+  "right": [
+   "nostril.R",
+   "lipBelowNose.R"
+  ],
+  "center": [
+   "nose",
+   "midNoseBridge"
+  ]
+ },
+ "morphs": {
+  "count_in_phone_glb": 0,
+  "count_in_original_blend_mesh": 557,
+  "face_named_in_original": 135,
+  "note": "Phone GLB carries 0 morph targets, so morphs cannot drive the phone model as shipped. The original blend's Adri Mesh carries a near-complete ARKit-like facs_* set (see original_morph_mapping); that set is an alternative for a future re-export, NOT a claim about the phone GLB."
+ },
+ "original_morph_mapping": {
+  "jawOpen": "facs_cbs_JawOpen_div2",
+  "jawForward": "facs_cbs_JawForward_div2",
+  "jawLeft": "facs_cbs_JawLeft_div2",
+  "jawRight": "facs_cbs_JawRight_div2",
+  "mouthClose": "facs_bs_MouthClose_div2",
+  "mouthFunnel": "facs_bs_MouthFunnel_div2",
+  "mouthPucker": "facs_bs_MouthPucker_div2",
+  "mouthLeft": "facs_bs_MouthLeft_div2",
+  "mouthRight": "facs_bs_MouthRight_div2",
+  "mouthSmileLeft": "facs_bs_MouthSmileLeft_div2",
+  "mouthSmileRight": "facs_bs_MouthSmileRight_div2",
+  "mouthFrownLeft": "facs_bs_MouthFrownLeft_div2",
+  "mouthFrownRight": "facs_bs_MouthFrownRight_div2",
+  "mouthDimpleLeft": "facs_bs_MouthDimpleLeft_div2",
+  "mouthDimpleRight": "facs_bs_MouthDimpleRight_div2",
+  "mouthStretchLeft": "facs_bs_MouthStretchLeft_div2",
+  "mouthStretchRight": "facs_bs_MouthStretchRight_div2",
+  "mouthRollLower": "facs_bs_MouthRollLower_div2",
+  "mouthRollUpper": "facs_bs_MouthRollUpper_div2",
+  "mouthShrugLower": "facs_bs_MouthShrugLower_div2",
+  "mouthShrugUpper": "facs_bs_MouthShrugUpper_div2",
+  "mouthPressLeft": "facs_bs_MouthPressLeft_div2",
+  "mouthPressRight": "facs_bs_MouthPressRight_div2",
+  "mouthLowerDownLeft": "facs_bs_MouthLowerDownLeft_div2",
+  "mouthLowerDownRight": "facs_bs_MouthLowerDownRight_div2",
+  "mouthUpperUpLeft": "facs_bs_MouthUpperUpLeft_div2",
+  "mouthUpperUpRight": "facs_bs_MouthUpperUpRight_div2",
+  "browDownLeft": "facs_BrowDownLeft",
+  "browDownRight": "facs_BrowDownRight",
+  "browInnerUp": "facs_bs_BrowInnerUpLeft_div2 + facs_bs_BrowInnerUpRight_div2 (two keys, one per side)",
+  "browOuterUpLeft": "facs_BrowOuterUpLeft",
+  "browOuterUpRight": "facs_BrowOuterUpRight",
+  "cheekPuff": "facs_bs_CheekPuffLeft_div2 + facs_bs_CheekPuffRight_div2 (two keys; no per-side ARKit split in the key names beyond L/R)",
+  "cheekSquintLeft": "facs_bs_CheekSquintLeft_div2",
+  "cheekSquintRight": "facs_bs_CheekSquintRight_div2",
+  "eyeBlinkLeft": "facs_cbs_EyeBlinkLeft_div2",
+  "eyeBlinkRight": "facs_cbs_EyeBlinkRight_div2",
+  "eyeSquintLeft": "facs_bs_EyeSquintLeft_div2",
+  "eyeSquintRight": "facs_bs_EyeSquintRight_div2",
+  "eyeWideLeft": "facs_cbs_EyesWideLeft_div2",
+  "eyeWideRight": "facs_cbs_EyesWideRight_div2",
+  "eyeLookDownLeft": "facs_cbs_EyeLookDownLeft_div2",
+  "eyeLookDownRight": "facs_cbs_EyeLookDownRight_div2",
+  "eyeLookInLeft": "facs_bs_EyeLookInLeft_div2",
+  "eyeLookInRight": "facs_bs_EyeLookInRight_div2",
+  "eyeLookOutLeft": "facs_bs_EyeLookOutLeft_div2",
+  "eyeLookOutRight": "facs_bs_EyeLookOutRight_div2",
+  "eyeLookUpLeft": "facs_cbs_EyeLookUpLeft_div2",
+  "eyeLookUpRight": "facs_cbs_EyeLookUpRight_div2",
+  "noseSneerLeft": "facs_bs_NoseSneerLeft_div2",
+  "noseSneerRight": "facs_bs_NoseSneerRight_div2",
+  "tongueOut": "facs_bs_TongueOut"
+ },
+ "mapping": {
+  "jawOpen": {
+   "targets": [
+    "lowerJaw"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "jawForward": {
+   "targets": [
+    "lowerJaw"
+   ],
+   "kind": "candidate",
+   "note": "No dedicated protrusion bone; jaw rotation only."
+  },
+  "jawLeft": {
+   "targets": [
+    "lowerJaw"
+   ],
+   "kind": "candidate",
+   "note": "No dedicated lateral jaw bone; jaw rotation only."
+  },
+  "jawRight": {
+   "targets": [
+    "lowerJaw"
+   ],
+   "kind": "candidate",
+   "note": "No dedicated lateral jaw bone; jaw rotation only."
+  },
+  "mouthClose": {
+   "targets": [
+    "lipUpperMiddle",
+    "lipLowerMiddle",
+    "lowerJaw"
+   ],
+   "kind": "mapped",
+   "note": "Lip middles together + jaw closed."
+  },
+  "mouthFunnel": {
+   "targets": [
+    "lipCorner.L",
+    "nasolabialMouthCorner.L",
+    "lipCorner.R",
+    "nasolabialMouthCorner.R",
+    "lipUpperMiddle",
+    "lipLowerMiddle"
+   ],
+   "kind": "candidate",
+   "note": "No *_out lip bones in the Genesis rig; funnel shares the pucker controls."
+  },
+  "mouthPucker": {
+   "targets": [
+    "lipCorner.L",
+    "nasolabialMouthCorner.L",
+    "lipCorner.R",
+    "nasolabialMouthCorner.R",
+    "lipUpperMiddle",
+    "lipLowerMiddle"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthLeft": {
+   "targets": [
+    "lipCorner.L",
+    "nasolabialMouthCorner.L",
+    "lipUpperInner.L",
+    "lipUpperOuter.L",
+    "lipLowerInner.L",
+    "lipLowerOuter.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthRight": {
+   "targets": [
+    "lipCorner.R",
+    "nasolabialMouthCorner.R",
+    "lipUpperInner.R",
+    "lipUpperOuter.R",
+    "lipLowerInner.R",
+    "lipLowerOuter.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthSmileLeft": {
+   "targets": [
+    "lipCorner.L",
+    "nasolabialMouthCorner.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthSmileRight": {
+   "targets": [
+    "lipCorner.R",
+    "nasolabialMouthCorner.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthFrownLeft": {
+   "targets": [
+    "lipCorner.L",
+    "nasolabialMouthCorner.L"
+   ],
+   "kind": "mapped",
+   "note": "Same corner bones as smile; direction is opposite and unverified here."
+  },
+  "mouthFrownRight": {
+   "targets": [
+    "lipCorner.R",
+    "nasolabialMouthCorner.R"
+   ],
+   "kind": "mapped",
+   "note": "Same corner bones as smile; direction is opposite and unverified here."
+  },
+  "mouthDimpleLeft": {
+   "targets": [
+    "nasolabialMouthCorner.L"
+   ],
+   "kind": "mapped",
+   "note": "Nasolabial corner is the closest named dimple-region control."
+  },
+  "mouthDimpleRight": {
+   "targets": [
+    "nasolabialMouthCorner.R"
+   ],
+   "kind": "mapped",
+   "note": "Nasolabial corner is the closest named dimple-region control."
+  },
+  "mouthStretchLeft": {
+   "targets": [
+    "lipCorner.L",
+    "nasolabialMouthCorner.L",
+    "lipUpperInner.L",
+    "lipUpperOuter.L",
+    "lipLowerInner.L",
+    "lipLowerOuter.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthStretchRight": {
+   "targets": [
+    "lipCorner.R",
+    "nasolabialMouthCorner.R",
+    "lipUpperInner.R",
+    "lipUpperOuter.R",
+    "lipLowerInner.R",
+    "lipLowerOuter.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthRollLower": {
+   "targets": [
+    "lipLowerInner.L",
+    "lipLowerOuter.L",
+    "lipLowerMiddle"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthRollUpper": {
+   "targets": [
+    "lipUpperInner.L",
+    "lipUpperOuter.L",
+    "lipUpperMiddle"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthShrugLower": {
+   "targets": [
+    "lipLowerMiddle",
+    "lipLowerInner.L",
+    "lipLowerOuter.L"
+   ],
+   "kind": "mapped",
+   "note": "Lower-lip controls; shrug direction unverified here."
+  },
+  "mouthShrugUpper": {
+   "targets": [
+    "lipUpperMiddle",
+    "lipUpperInner.L",
+    "lipUpperOuter.L"
+   ],
+   "kind": "mapped",
+   "note": "Upper-lip controls; shrug direction unverified here."
+  },
+  "mouthPressLeft": {
+   "targets": [
+    "lipCorner.L",
+    "nasolabialMouthCorner.L",
+    "lipUpperInner.L",
+    "lipUpperOuter.L",
+    "lipLowerInner.L",
+    "lipLowerOuter.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthPressRight": {
+   "targets": [
+    "lipCorner.R",
+    "nasolabialMouthCorner.R",
+    "lipUpperInner.R",
+    "lipUpperOuter.R",
+    "lipLowerInner.R",
+    "lipLowerOuter.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthLowerDownLeft": {
+   "targets": [
+    "lipLowerInner.L",
+    "lipLowerOuter.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthLowerDownRight": {
+   "targets": [
+    "lipLowerInner.R",
+    "lipLowerOuter.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthUpperUpLeft": {
+   "targets": [
+    "lipUpperInner.L",
+    "lipUpperOuter.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "mouthUpperUpRight": {
+   "targets": [
+    "lipUpperInner.R",
+    "lipUpperOuter.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browDownLeft": {
+   "targets": [
+    "browInner.L",
+    "browMid.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browDownRight": {
+   "targets": [
+    "browInner.R",
+    "browMid.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browInnerUp": {
+   "targets": [
+    "browInner.L",
+    "browInner.R",
+    "centerBrow"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browOuterUpLeft": {
+   "targets": [
+    "browOuter.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "browOuterUpRight": {
+   "targets": [
+    "browOuter.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "cheekPuff": {
+   "targets": [],
+   "kind": "unmapped",
+   "note": "Cheek bones exist (cheekUpper/cheekLower) but no forward/puff control by name; puff is not mapped to a squint control."
+  },
+  "cheekSquintLeft": {
+   "targets": [
+    "cheekUpper.L",
+    "cheekLower.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "cheekSquintRight": {
+   "targets": [
+    "cheekUpper.R",
+    "cheekLower.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeBlinkLeft": {
+   "targets": [
+    "eyelidUpper.L",
+    "eyelidUpperInner.L",
+    "eyelidUpperOuter.L",
+    "eyelidLower.L",
+    "eyelidLowerInner.L",
+    "eyelidLowerOuter.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeBlinkRight": {
+   "targets": [
+    "eyelidUpper.R",
+    "eyelidUpperInner.R",
+    "eyelidUpperOuter.R",
+    "eyelidLower.R",
+    "eyelidLowerInner.R",
+    "eyelidLowerOuter.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeSquintLeft": {
+   "targets": [
+    "eyelidLower.L",
+    "eyelidLowerInner.L",
+    "eyelidLowerOuter.L",
+    "cheekUpper.L",
+    "cheekLower.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeSquintRight": {
+   "targets": [
+    "eyelidLower.R",
+    "eyelidLowerInner.R",
+    "eyelidLowerOuter.R",
+    "cheekUpper.R",
+    "cheekLower.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeWideLeft": {
+   "targets": [
+    "eyelidUpper.L",
+    "eyelidUpperInner.L",
+    "eyelidUpperOuter.L"
+   ],
+   "kind": "mapped",
+   "note": "Same upper-lid bones as blink; direction is opposite and unverified here."
+  },
+  "eyeWideRight": {
+   "targets": [
+    "eyelidUpper.R",
+    "eyelidUpperInner.R",
+    "eyelidUpperOuter.R"
+   ],
+   "kind": "mapped",
+   "note": "Same upper-lid bones as blink; direction is opposite and unverified here."
+  },
+  "eyeLookDownLeft": {
+   "targets": [
+    "eye.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookDownRight": {
+   "targets": [
+    "eye.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookInLeft": {
+   "targets": [
+    "eye.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookInRight": {
+   "targets": [
+    "eye.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookOutLeft": {
+   "targets": [
+    "eye.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookOutRight": {
+   "targets": [
+    "eye.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookUpLeft": {
+   "targets": [
+    "eye.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "eyeLookUpRight": {
+   "targets": [
+    "eye.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "noseSneerLeft": {
+   "targets": [
+    "nostril.L",
+    "lipBelowNose.L"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "noseSneerRight": {
+   "targets": [
+    "nostril.R",
+    "lipBelowNose.R"
+   ],
+   "kind": "mapped",
+   "note": ""
+  },
+  "tongueOut": {
+   "targets": [
+    "tongue01",
+    "tongue02",
+    "tongue03",
+    "tongue04",
+    "ik_tongue01",
+    "ik_tongue02",
+    "ik_tongue03",
+    "ik_tongue04",
+    "tongue_root"
+   ],
+   "kind": "mapped",
+   "note": "Segment chain; (drv) duplicates and inv/parent helpers are listed in the tongue section, not driven directly."
+  }
+ },
+ "counts": {
+  "mapped": 47,
+  "candidate": 4,
+  "unmapped": 1
+ },
+ "unmapped": [
+  "cheekPuff"
+ ],
+ "candidates": [
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "mouthFunnel"
+ ]
+}

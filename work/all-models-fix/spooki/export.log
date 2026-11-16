@@ -1,0 +1,97 @@
+OBJ ARMATURE Armature hide_render= False
+OBJ CAMERA Camera hide_render= False
+OBJ MESH Circle hide_render= False
+OBJ MESH Circle.001 hide_render= False
+OBJ MESH Circle.002 hide_render= False
+OBJ MESH Circle.003 hide_render= False
+OBJ MESH Circle.004 hide_render= False
+OBJ MESH Circle.005 hide_render= False
+OBJ MESH Circle.006 hide_render= False
+OBJ MESH Circle.007 hide_render= False
+OBJ MESH Cube.006 hide_render= False
+OBJ MESH Cube.007 hide_render= False
+OBJ MESH Cube.008 hide_render= False
+OBJ MESH Cube.009 hide_render= False
+OBJ EMPTY e-track.l hide_render= True
+OBJ EMPTY e-track.r hide_render= True
+OBJ EMPTY Empty hide_render= False
+OBJ GREASEPENCIL Retopo_Mesh.005_SurfaceDrawing hide_render= False
+OBJ MESH Spooki-Body hide_render= False
+OBJ MESH Spooki-Brows hide_render= False
+OBJ MESH Spooki-Eye.L hide_render= False
+OBJ MESH Spooki-Eye.R hide_render= False
+OBJ MESH Spooki-Flame hide_render= False
+OBJ MESH Spooki-Hair hide_render= False
+OBJ MESH Spooki-Lashes hide_render= False
+OBJ MESH Spooki-Panties hide_render= False
+OBJ MESH Spooki-Shirt hide_render= False
+OBJ MESH Spooki-Sweater hide_render= False
+OBJ MESH Spooki-Teeth hide_render= False
+OBJ LIGHT Sun hide_render= False
+OBJ MESH WGT.Circle.CCW hide_render= False
+OBJ MESH WGT.EyeMaster.001 hide_render= False
+OBJ MESH WGT.Hanger hide_render= False
+OBJ MESH WGT.IntegratedPole hide_render= False
+OBJ MESH WGT.IntegratedPole.001 hide_render= False
+OBJ MESH WGT.Jaw.Heroic.001 hide_render= False
+OBJ MESH WGT.Jaw.Heroic.002 hide_render= False
+OBJ MESH WGT.Root.Round hide_render= False
+OBJ MESH WGT.Root.Round..001 hide_render= False
+OBJ MESH WGT.Root.Round..002 hide_render= False
+OBJ MESH WGT.Root.Round..003 hide_render= False
+OBJ MESH WGT.Root.Round..004 hide_render= False
+OBJ MESH WGT.Root.Round..005 hide_render= False
+OBJ MESH WGT.Root.Round.001 hide_render= False
+OBJ MESH WGT.Root.Round.002 hide_render= False
+OBJ MESH WGT.Root.Square hide_render= False
+OBJ MESH WGT.Root.Square.001 hide_render= False
+OBJ MESH WGT.Sphere hide_render= False
+OBJ MESH WGT.Sphere.001 hide_render= False
+MAT Black []
+MAT Body ['Spooki-Body_Bake1_PBR_diffuse.png', 'Spooki-Body_Bake1_PBR_sss.png', 'Spooki-Body_Bake1_PBR_specular.png', 'Spooki-Body_Bake1_PBR_roughness.png']
+MAT Brow ['Spooki-Brows_Bake1_PBR_diffuse.png', 'Spooki-Brows_Bake1_PBR_sss.png', 'Spooki-Brows_Bake1_PBR_specular.png', 'Spooki-Brows_Bake1_PBR_roughness.png']
+MAT Dots Stroke []
+MAT Eye ['Spooki_Eyes.png']
+MAT Hair ['Spooki-Hair_Bake1_PBR_diffuse.png', 'Spooki-Hair_Bake1_PBR_sss.png', 'Spooki-Hair_Bake1_PBR_specular.png', 'Spooki-Hair_Bake1_PBR_roughness.png']
+MAT Hair_Flame ['Spooki-Flame_Bake1_PBR_diffuse.png', 'Spooki-Flame_Bake1_PBR_sss.png', 'Spooki-Flame_Bake1_PBR_specular.png', 'Spooki-Flame_Bake1_PBR_roughness.png']
+MAT Lashes ['Spooki-Lashes_Bake1_PBR_diffuse.png', 'Spooki-Lashes_Bake1_PBR_sss.png', 'Spooki-Lashes_Bake1_PBR_specular.png', 'Spooki-Lashes_Bake1_PBR_roughness.png']
+MAT Material ['Spooki-Teeth_Bake1_PBR_diffuse.png', 'Spooki-Teeth_Bake1_PBR_sss.png', 'Spooki-Teeth_Bake1_PBR_specular.png', 'Spooki-Teeth_Bake1_PBR_roughness.png']
+MAT Panties ['Spooki-Panties_Bake1_PBR_diffuse.png', 'Spooki-Panties_Bake1_PBR_sss.png', 'Spooki-Panties_Bake1_PBR_specular.png', 'Spooki-Panties_Bake1_PBR_roughness.png']
+MAT Sweater ['Fabric019_2K_Color.jpg', 'Spooki-Sweater_Bake1_PBR_sss.png', 'Fabric019_2K_Displacement.jpg']
+MAT VertexPaint []
+IMG Fabric019_2K_Color.jpg (2048, 2048) //Spooki/Fabric019_2K_Color.jpg
+IMG Fabric019_2K_Displacement.jpg (2048, 2048) //Spooki/Fabric019_2K_Displacement.jpg
+IMG Render Result (0, 0) 
+IMG Spooki-Body_Bake1_PBR_diffuse.png (2048, 2048) //Spooki/Spooki-Body_Bake1_PBR_diffuse.png
+IMG Spooki-Body_Bake1_PBR_roughness.png (2048, 2048) //Spooki/Spooki-Body_Bake1_PBR_roughness.png
+IMG Spooki-Body_Bake1_PBR_specular.png (2048, 2048) //Spooki/Spooki-Body_Bake1_PBR_specular.png
+IMG Spooki-Body_Bake1_PBR_sss.png (2048, 2048) //Spooki/Spooki-Body_Bake1_PBR_sss.png
+IMG Spooki-Brows_Bake1_PBR_diffuse.png (2048, 2048) //Spooki/Spooki-Brows_Bake1_PBR_diffuse.png
+IMG Spooki-Brows_Bake1_PBR_roughness.png (2048, 2048) //Spooki/Spooki-Brows_Bake1_PBR_roughness.png
+IMG Spooki-Brows_Bake1_PBR_specular.png (2048, 2048) //Spooki/Spooki-Brows_Bake1_PBR_specular.png
+IMG Spooki-Brows_Bake1_PBR_sss.png (2048, 2048) //Spooki/Spooki-Brows_Bake1_PBR_sss.png
+IMG Spooki-Flame_Bake1_PBR_diffuse.png (2048, 2048) //Spooki/Spooki-Flame_Bake1_PBR_diffuse.png
+IMG Spooki-Flame_Bake1_PBR_roughness.png (2048, 2048) //Spooki/Spooki-Flame_Bake1_PBR_roughness.png
+IMG Spooki-Flame_Bake1_PBR_specular.png (2048, 2048) //Spooki/Spooki-Flame_Bake1_PBR_specular.png
+IMG Spooki-Flame_Bake1_PBR_sss.png (2048, 2048) //Spooki/Spooki-Flame_Bake1_PBR_sss.png
+IMG Spooki-Hair_Bake1_PBR_diffuse.png (2048, 2048) //Spooki/Spooki-Hair_Bake1_PBR_diffuse.png
+IMG Spooki-Hair_Bake1_PBR_roughness.png (2048, 2048) //Spooki/Spooki-Hair_Bake1_PBR_roughness.png
+IMG Spooki-Hair_Bake1_PBR_specular.png (2048, 2048) //Spooki/Spooki-Hair_Bake1_PBR_specular.png
+IMG Spooki-Hair_Bake1_PBR_sss.png (2048, 2048) //Spooki/Spooki-Hair_Bake1_PBR_sss.png
+IMG Spooki-Lashes_Bake1_PBR_diffuse.png (2048, 2048) //Spooki/Spooki-Lashes_Bake1_PBR_diffuse.png
+IMG Spooki-Lashes_Bake1_PBR_roughness.png (2048, 2048) //Spooki/Spooki-Lashes_Bake1_PBR_roughness.png
+IMG Spooki-Lashes_Bake1_PBR_specular.png (2048, 2048) //Spooki/Spooki-Lashes_Bake1_PBR_specular.png
+IMG Spooki-Lashes_Bake1_PBR_sss.png (2048, 2048) //Spooki/Spooki-Lashes_Bake1_PBR_sss.png
+IMG Spooki-Panties_Bake1_PBR_diffuse.png (2048, 2048) //Spooki/Spooki-Panties_Bake1_PBR_diffuse.png
+IMG Spooki-Panties_Bake1_PBR_roughness.png (2048, 2048) //Spooki/Spooki-Panties_Bake1_PBR_roughness.png
+IMG Spooki-Panties_Bake1_PBR_specular.png (2048, 2048) //Spooki/Spooki-Panties_Bake1_PBR_specular.png
+IMG Spooki-Panties_Bake1_PBR_sss.png (2048, 2048) //Spooki/Spooki-Panties_Bake1_PBR_sss.png
+IMG Spooki-Sweater_Bake1_PBR_sss.png (2048, 2048) //Spooki/Spooki-Sweater_Bake1_PBR_sss.png
+IMG Spooki-Sweater_Bake1_PBR_ssscol (2048, 2048) //Spooki/Spooki-Sweater_Bake1_PBR_ssscol.png
+IMG Spooki-Teeth_Bake1_PBR_diffuse.png (2048, 2048) //Spooki/Spooki-Teeth_Bake1_PBR_diffuse.png
+IMG Spooki-Teeth_Bake1_PBR_roughness.png (2048, 2048) //Spooki/Spooki-Teeth_Bake1_PBR_roughness.png
+IMG Spooki-Teeth_Bake1_PBR_specular.png (2048, 2048) //Spooki/Spooki-Teeth_Bake1_PBR_specular.png
+IMG Spooki-Teeth_Bake1_PBR_sss.png (2048, 2048) //Spooki/Spooki-Teeth_Bake1_PBR_sss.png
+IMG Spooki_Alpha (0, 0) //Textures/Spooki_Alpha.png
+IMG Spooki_Eyes.png (1024, 1024) //Spooki/Spooki_Eyes.png
+EXPORTED /home/hatch/workspace/all-models-fix/spooki/spooki_fixed.glb 15043360

@@ -1,0 +1,19 @@
+{
+  "widget": "W_ExperienceSelect",
+  "screen": "S04",
+  "lyra_status": "LYRA-VERIFIED (Experience Definition)",
+  "type": "Menu",
+  "buttons": [
+    "World",
+    "Fight",
+    "Lab",
+    "Life-sim",
+    "Expanse (Lyra sample)",
+    "Convolution (Lyra sample)",
+    "Back"
+  ],
+  "layout_mobile": "Full-width mode cards >=72dp, one-line description + player count + phone-friendly tag, stacked vertically on portrait.",
+  "returns_to": "S05/S07/S08 per mode",
+  "notes": "Lyra cards require Lyra Content; without it show S15 Content-missing dialog.",
+  "status": "SPEC ONLY - not a .uasset, create in Unreal Editor (CommonUI Activatable Widget) from this spec"
+}

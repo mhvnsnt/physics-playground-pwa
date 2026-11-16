@@ -1,0 +1,2381 @@
+{
+ "file": "/home/hatch/workspace/browser_downloads/sess-3768164200/browser-download-20261102T210359.398904204Z-0-Jessy_v2.blend",
+ "objects": [
+  {
+   "name": "Area",
+   "type": "LIGHT",
+   "hide_render": false,
+   "parent": null
+  },
+  {
+   "name": "Area.001",
+   "type": "LIGHT",
+   "hide_render": false,
+   "parent": null
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "hide_render": false,
+   "parent": null
+  },
+  {
+   "name": "Contr.Eye.L",
+   "type": "MESH",
+   "hide_render": true,
+   "parent": "Rig.BloodySussy",
+   "verts": 32,
+   "materials": [],
+   "vgroups": 87,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ]
+   ]
+  },
+  {
+   "name": "Contr.Eye.R",
+   "type": "MESH",
+   "hide_render": true,
+   "parent": "Rig.BloodySussy",
+   "verts": 32,
+   "materials": [],
+   "vgroups": 87,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ]
+   ]
+  },
+  {
+   "name": "Jeesy.Hair",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": "Rig.BloodySussy",
+   "verts": 2059,
+   "materials": [
+    "Material.002",
+    "Outline.001"
+   ],
+   "vgroups": 110,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ],
+    [
+     "SMOOTH",
+     "Suavizado",
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subdivisi\u00f3n",
+     null
+    ],
+    [
+     "SOLIDIFY",
+     "Outline",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Jessy.Body",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": "Rig.BloodySussy",
+   "verts": 12829,
+   "materials": [
+    "Jessy.Skin",
+    "Jessy.Noshine",
+    "Teeth",
+    "Oscuro",
+    "Outline.001"
+   ],
+   "vgroups": 121,
+   "shapekeys": 46,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ],
+    [
+     "CORRECTIVE_SMOOTH",
+     "CorrectiveSmooth.001",
+     null
+    ],
+    [
+     "MASK",
+     "Pants",
+     null
+    ],
+    [
+     "MASK",
+     "Tennis",
+     null
+    ],
+    [
+     "MASK",
+     "Bra",
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subdivisi\u00f3n",
+     null
+    ],
+    [
+     "SOLIDIFY",
+     "Outline",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Jessy.Bra",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": "Rig.BloodySussy",
+   "verts": 622,
+   "materials": [
+    "Skin.Clothes.Jessy.001",
+    "Outline.001"
+   ],
+   "vgroups": 117,
+   "shapekeys": 29,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ],
+    [
+     "SMOOTH",
+     "Suavizado",
+     null
+    ],
+    [
+     "SOLIDIFY",
+     "Solidificar",
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subdivisi\u00f3n",
+     null
+    ],
+    [
+     "SOLIDIFY",
+     "Outline",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Jessy.Eye.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": "Rig.BloodySussy",
+   "verts": 88,
+   "materials": [
+    "Jessy.Eye"
+   ],
+   "vgroups": 87,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ],
+    [
+     "UV_PROJECT",
+     "Proyectar_UV",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Jessy.Eye.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": "Rig.BloodySussy",
+   "verts": 88,
+   "materials": [
+    "Jessy.Eye"
+   ],
+   "vgroups": 87,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ],
+    [
+     "UV_PROJECT",
+     "Proyectar_UV",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Jessy.Pants",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": "Rig.BloodySussy",
+   "verts": 1997,
+   "materials": [
+    "Skin.Clothes.Jessy",
+    "Outline.001"
+   ],
+   "vgroups": 87,
+   "shapekeys": 17,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ],
+    [
+     "SMOOTH",
+     "Suavizado",
+     null
+    ],
+    [
+     "SOLIDIFY",
+     "Solidificar",
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subdivisi\u00f3n",
+     null
+    ],
+    [
+     "SOLIDIFY",
+     "Outline",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Jessy.shirt",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": "Rig.BloodySussy",
+   "verts": 714,
+   "materials": [
+    "Skin.Clothes.Jessy",
+    "Outline.001"
+   ],
+   "vgroups": 87,
+   "shapekeys": 17,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ],
+    [
+     "SMOOTH",
+     "Suavizado",
+     null
+    ],
+    [
+     "SOLIDIFY",
+     "Solidificar",
+     null
+    ],
+    [
+     "SUBSURF",
+     "Subdivisi\u00f3n",
+     null
+    ],
+    [
+     "SOLIDIFY",
+     "Outline",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Jessy.Tennis",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": "Rig.BloodySussy",
+   "verts": 606,
+   "materials": [
+    "Skin.Clothes.Jessy",
+    "Outline.001"
+   ],
+   "vgroups": 87,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Esqueleto",
+     "Rig.BloodySussy"
+    ],
+    [
+     "SUBSURF",
+     "Subdivisi\u00f3n.001",
+     null
+    ],
+    [
+     "SOLIDIFY",
+     "Outline",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Rig.Base.BloodySussy",
+   "type": "ARMATURE",
+   "hide_render": true,
+   "parent": "Rig.BloodySussy",
+   "bones": 104,
+   "pose_bones": 104
+  },
+  {
+   "name": "Rig.BloodySussy",
+   "type": "ARMATURE",
+   "hide_render": false,
+   "parent": null,
+   "bones": 525,
+   "pose_bones": 525
+  },
+  {
+   "name": "Sun",
+   "type": "LIGHT",
+   "hide_render": false,
+   "parent": null
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Anus",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_breast.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_breast.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_breast.L.002",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_breast.L.003",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_breast.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_breast.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_breast.R.002",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_breast.R.003",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Butt.L.000",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Butt.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Butt.L.002",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Butt.R.000",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Butt.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Butt.R.002",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_chest",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Eye.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Eye.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_index.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_middle.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_pinky.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_f_ring.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_heel_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 52,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_heel_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 52,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_spin_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 52,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_spin_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 52,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_foot_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_forearm_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_forearm_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_forearm_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_forearm_tweak.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_forearm_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_forearm_tweak.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Hair",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Hair.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Hair.002",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Hair.003",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_hand_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_hand_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_hand_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_hand_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_hand_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_hand_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_head",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_hips",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_neck",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_palm.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 16,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_palm.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 16,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": [
+    [
+     "SUBSURF",
+     "subsurf",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_Pussy",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_root",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_shin_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_shin_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_shin_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_shin_tweak.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_shin_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_shin_tweak.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_shoulder.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_shoulder.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.008",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_L.002",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_L.003",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_L.004",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_L.005",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_R.002",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_R.003",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_R.004",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.009_R.005",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.010",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.011",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.012",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.013",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine.014",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine_fk",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine_fk.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine_fk.002",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_spine_fk.003",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 14,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 14,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_ik_target.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_ik_target.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_parent.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_parent.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_tweak.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thigh_tweak.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.01.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.01.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.01.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.01.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.01_master.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.01_master.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 6,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.02.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.02.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.03.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_thumb.03.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_toe_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_toe_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_toe_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_toe_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 32,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_torso",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 8,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_tweak_spine",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_tweak_spine.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_tweak_spine.002",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_tweak_spine.003",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_tweak_spine.004",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_tweak_spine.005",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_fk.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_fk.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 34,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_ik.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 14,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_ik.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 14,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_ik_target.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_ik_target.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_parent.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_parent.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_tweak.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_tweak.L.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_tweak.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_upper_arm_tweak.R.001",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 48,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_VIS_thigh_ik_pole.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 2,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_VIS_thigh_ik_pole.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 2,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_VIS_upper_arm_ik_pole.L",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 2,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  },
+  {
+   "name": "WGT-Rig.BloodySussy_VIS_upper_arm_ik_pole.R",
+   "type": "MESH",
+   "hide_render": false,
+   "parent": null,
+   "verts": 2,
+   "materials": [],
+   "vgroups": 0,
+   "shapekeys": 0,
+   "modifiers": []
+  }
+ ],
+ "armatures": [
+  {
+   "name": "Rig.Base.BloodySussy",
+   "bones": 104
+  },
+  {
+   "name": "Rig.BloodySussy",
+   "bones": 525
+  }
+ ],
+ "images": [
+  {
+   "name": "Clothes.Tex",
+   "packed": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "has_data": true,
+   "filepath": "//../NewJessyModel/Clothes.Tex.png"
+  },
+  {
+   "name": "CondensationNormal.jpg",
+   "packed": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "has_data": true,
+   "filepath": "//../../Renamon/assets/materials/condensation-on-_aa909690-2ec7-4634-8a63-fdd0f48f634e/textures_2k/Condensation_Normal.jpg"
+  },
+  {
+   "name": "CondensationRoughness.jpg",
+   "packed": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "has_data": true,
+   "filepath": "//../../Renamon/assets/materials/condensation-on-_aa909690-2ec7-4634-8a63-fdd0f48f634e/textures_2k/Condensation_Roughness_Mix.jpg"
+  },
+  {
+   "name": "dfdf6c501361c77a39e0262fc11d0076.jpg",
+   "packed": true,
+   "size": [
+    512,
+    512
+   ],
+   "has_data": true,
+   "filepath": "//../../../RandomBS/My Art Folder/3D/dfdf6c501361c77a39e0262fc11d0076.jpg"
+  },
+  {
+   "name": "fabric-seamless-texture-normal-map-d-texturing-programms-can-be",
+   "packed": true,
+   "size": [
+    800,
+    800
+   ],
+   "has_data": true,
+   "filepath": "//../../../RandomBS/My Art Folder/3D/fabric-seamless-texture-normal-map-d-texturing-programms-can-be-used-as-130540007.webp"
+  },
+  {
+   "name": "Jessy.Eye",
+   "packed": true,
+   "size": [
+    3200,
+    3200
+   ],
+   "has_data": true,
+   "filepath": "//../../../RandomBS/My Art Folder/jessy_eye4.png"
+  },
+  {
+   "name": "Jessy.Skin",
+   "packed": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "has_data": true,
+   "filepath": "//../NewJessyModel/Jessy.Skin.png"
+  },
+  {
+   "name": "JessyHair",
+   "packed": false,
+   "size": [
+    1024,
+    1024
+   ],
+   "has_data": true,
+   "filepath": ""
+  },
+  {
+   "name": "Render Result",
+   "packed": false,
+   "size": [
+    0,
+    0
+   ],
+   "has_data": false,
+   "filepath": ""
+  },
+  {
+   "name": "seamless-human-skin-normal-map_550v550.jpg",
+   "packed": false,
+   "size": [
+    0,
+    0
+   ],
+   "has_data": false,
+   "filepath": "//../../../RandomBS/My Art Folder/3D/seamless-human-skin-normal-map_550v550.jpg"
+  }
+ ],
+ "actions": [
+  "AreaAction",
+  "AreaAction.001",
+  "CameraAction",
+  "Esfera_acci\u00f3n.003",
+  "Esfera_acci\u00f3n.008",
+  "Esfera_acci\u00f3n.009",
+  "Esfera_acci\u00f3n.010"
+ ]
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physique Lab — Clean UI demo (menu layer only)</title>
+<style>body{background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;margin:0;padding:16px}
+h1{font-size:22px} p{color:#9aa7b8}
+.lab-picker button{display:block;width:100%;min-height:44px;margin:6px 0;border:1px solid #30363d;background:#161b22;color:#e6edf3;border-radius:12px;font-size:16px}
+.note{border:1px solid #30363d;border-radius:12px;padding:12px;color:#9aa7b8;margin-bottom:12px}
+</style></head><body>
+<h1>Physique Lab — Clean UI</h1>
+<div class="note">Menu layer demo only. The 3D viewer underneath is the full app; this page shows the HUD, Pause, Settings and Save screens without loading a 3D model, so the screenshots are stable in headless Chrome.</div>
+<div class="lab-picker" id="picker"></div>
+<script>
+window.__boot = { showMenu: function(){}, showBoot: function(){}, selectFavorite: function(){}, hideAll: function(){} };
+window.__viewerTest = { current: function(){ return { entry: { name: 'Adri' } }; } };
+var labs = ['Model Inspector','Jiggle Bones','Soft Body','Fluids','Ragdoll','Face / Visemes','Face Parameters','Morph Studio','Rig & IK','Mocap Lab','Moveset Viewer','Fight & AI','Funnel Sandbox','Autonomic & Bio','Props & Scenes','Touch & Poke','Save & Load','Exertion & Intimacy Meter','Softbody Grab','Mobile GLB Check',"Lae'zel Biomechanics",'Video Study','Original Viewer','Physique Lab Video Downloader'];
+var p = document.getElementById('picker');
+labs.forEach(function (n) { var b = document.createElement('button'); b.textContent = n; p.appendChild(b); });
+</script>
+<script src="lab/lab-cleanui.js"></script>
+</body></html>

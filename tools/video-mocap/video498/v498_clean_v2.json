@@ -1,0 +1,215 @@
+{
+ "segments": [
+  [
+   0,
+   319
+  ],
+  [
+   320,
+   453
+  ]
+ ],
+ "pose": {
+  "frames": 454,
+  "jump_rejected": 713,
+  "bone_rejected": 1031,
+  "out_of_frame_rejected": 1706,
+  "mask_rejected": 382,
+  "mask_checked": true,
+  "joints_ok": 4229,
+  "joints_total": 14982,
+  "jump_after": [
+   [
+    "nose",
+    5.3,
+    14.3
+   ],
+   [
+    "l_eye_in",
+    4.8,
+    13.5
+   ],
+   [
+    "l_eye",
+    4.6,
+    12.9
+   ],
+   [
+    "l_eye_out",
+    4.8,
+    13.4
+   ],
+   [
+    "r_eye_in",
+    5.0,
+    14.7
+   ],
+   [
+    "r_eye",
+    5.2,
+    15.7
+   ],
+   [
+    "r_eye_out",
+    5.2,
+    16.3
+   ],
+   [
+    "l_ear",
+    4.4,
+    14.1
+   ],
+   [
+    "r_ear",
+    5.1,
+    15.5
+   ],
+   [
+    "l_mouth",
+    4.6,
+    13.4
+   ],
+   [
+    "r_mouth",
+    5.1,
+    14.7
+   ],
+   [
+    "l_shoulder",
+    5.6,
+    13.7
+   ],
+   [
+    "r_shoulder",
+    4.2,
+    13.2
+   ],
+   [
+    "l_elbow",
+    3.5,
+    3.7
+   ],
+   [
+    "r_elbow",
+    4.7,
+    10.6
+   ],
+   [
+    "l_wrist",
+    9.2,
+    21.4
+   ],
+   [
+    "r_wrist",
+    8.5,
+    17.6
+   ],
+   [
+    "l_pinky",
+    9.3,
+    24.7
+   ],
+   [
+    "r_pinky",
+    8.1,
+    22.1
+   ],
+   [
+    "l_index",
+    9.0,
+    23.5
+   ],
+   [
+    "r_index",
+    7.9,
+    20.6
+   ],
+   [
+    "l_thumb",
+    8.6,
+    22.6
+   ],
+   [
+    "r_thumb",
+    8.3,
+    17.4
+   ],
+   [
+    "r_hip",
+    8.7,
+    8.7
+   ],
+   [
+    "l_knee",
+    1.2,
+    5.8
+   ],
+   [
+    "r_knee",
+    5.0,
+    10.8
+   ],
+   [
+    "l_ankle",
+    1.7,
+    6.9
+   ],
+   [
+    "r_ankle",
+    4.4,
+    24.6
+   ],
+   [
+    "l_heel",
+    8.7,
+    24.6
+   ],
+   [
+    "r_heel",
+    8.7,
+    25.0
+   ],
+   [
+    "l_foot",
+    10.2,
+    22.4
+   ],
+   [
+    "r_foot",
+    9.2,
+    29.1
+   ]
+  ],
+  "jump_before_med": 52.2,
+  "jump_before_p95": 2950.8
+ },
+ "face": {
+  "face_nose_teleports": 0
+ },
+ "hands": {
+  "hands_dropped_wrist_gate": 117
+ },
+ "view_correction": {
+  "0-319": {
+   "majority": "side",
+   "share": 0.622,
+   "flips": 0,
+   "detected": 127,
+   "counts": {
+    "front": 48,
+    "side": 79
+   },
+   "applied": false
+  },
+  "320-453": {
+   "majority": "front",
+   "share": 1.0,
+   "flips": 0,
+   "detected": 124,
+   "counts": {
+    "front": 124
+   },
+   "applied": true
+  }
+ }
+}

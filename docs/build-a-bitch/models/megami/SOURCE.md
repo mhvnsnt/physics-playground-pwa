@@ -46,3 +46,17 @@ Full record: [`CENSUS.json`](CENSUS.json) (bone list, shape-key list, image list
 ## Wiring into the game
 
 The served `examples/megami/Megami.glb` (52-bone fight rig) is UNCHANGED by this landing — this PR lands the SOURCE, not a new served build. The source is now addressable from the registry (Megami entry carries the source release, blend sha, 469 bones, 474 morphs) and from the realism stack (`docs/build-a-bitch/realism-stack/REALISM-STACK.md`), which folds these counts into the living log. Next steps that consume this source: getting the 474 morphs into a shipped Megami build (same gap as Adri's 557 shape keys), and the clothing-texture refresh (now sourced from the packed textures in the blend, not a re-pull).
+
+## Redress workdir — pulled back 2026-11-16 (addendum)
+
+The Parvati v4 redress lane's workdir was pulled back from **clouddog-storage release `parvati-redress-20261107-20261109`** (tar 2,776,453,120 B, sha256 `7807c82cb3d5fc716f744b82ae0cf51bf53dcbe4e21ba499ee63f8f47a33a9bd`, 7 parts, all downloaded via the GitHub API route and hash-verified per part). 273 entries extracted.
+
+- **`blend/Parvati-Commission.blend` (595,860,144 B) sha256 `cfc9864a…` — BYTE-IDENTICAL to the landed source blend.** The redress lane worked from the same source file.
+- **`blend/Parvati-basefix.blend` (600,101,630 B) sha256 `3d61a203b8cad487cf9e551b4774e573c4869abadf7ab3bb105166a716fddc73`** — Parvati v4, landed via western-heart PR #1694. Its home is the WH repo; recorded here, not re-uploaded (derivative, not source).
+- **`blend/Parvati-basefix.blend1` (604,097,616 B) sha256 `067e2bb073957c6d90a51a1ef0a39ee1007217c036f3c80b709806dfb6aea3b9`** — Blender backup of an intermediate basefix save.
+- **`full/parvati-full.glb` (191,604,148 B) sha256 `0165575bdf3000c15e230bcb2f4d452d557dbae7c6e9889aecd8514e7774d232`** — size matches the WH release copy exactly.
+- **`blend-parts/` part hashes == the landed parts** (`37941afa…`, `b8d10570…`).
+- **`blend-inspect.json`** — the redress lane's own independent object inventory: **66 objects, 55 MESH + 5 LIGHT + 4 EMPTY + 1 CAMERA + 1 ARMATURE — identical to this census.** Two independent counts agree; the 90-object intake figure stays the only outlier (flagged, unresolved).
+- Contents: 31 scripts (fix/export/inspect/extract/eyes/glb), 39 logs, 56 proof images + HTML, 4 docs (`inventory-clothing.md`, `inventory-hair.md`, `megami-default-attire-20261108.md`, `blend-parts/MANIFEST-recovered-blends.md`), plus `inv-scratch/` WH roster/game JSONs.
+
+The tar itself is NOT re-uploaded to the PP release — it duplicates the landed blend + parts. Pull-back path stays the clouddog-storage release above; the extracted workdir is retained in the pull lane's workdir (`_megami-source-pull-20261116/redress/`).

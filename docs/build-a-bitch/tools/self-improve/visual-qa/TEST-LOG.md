@@ -189,3 +189,24 @@ must FAIL.
   Behance — BROWSER-GATED, in BROWSER-QUEUE.md), fluid work (Tears of
   Steel named next pull), best facial-expression rig test (same
   BROWSER-GATED item).
+
+## WIRE-IT-EVERYWHERE run (2026-11-16)
+
+- Kit landed in canonical home (PP PR #199, merge 99fa94c6): 32/32 files
+  hash-verified on main + AGENTS.md blob match. Smoke-tested FROM the repo
+  home: pair_compare --help OK, color_light_check on landed sintel-face.jpg
+  PASS (washout 0.0), reference_compare --help OK (landed manifest resolves).
+- Catch 1: PP root .gitignore (*.jpg, *.webm) silently dropped the 8
+  reference media files from the first commit (25 files, not 33). Found by
+  counting PR files vs the kit file list before merging. Fix: force-add with
+  the exception documented in the commit message (2nd commit 8ae74bd).
+- Catch 2: western-heart instruction-gate failed the first PR body (plain
+  paragraph). Fix: 6-section body per the gate script; gate passed on
+  re-run; PR #1748 merged ee3c0806.
+- Kit improvements from this run: `lane-ops/pr_body_template.md` (new),
+  README "Wiring notes" section (new), this log entry.
+- Other repos wired (rules + pointer only, each PR + readback verified):
+  western-heart #1748, dream-girl #90 (AGENTS.md created — none existed),
+  Bannon #94, Physics-sandbox-playground- #15, cape-jones #410,
+  ConcreteDragon2 #10.
+

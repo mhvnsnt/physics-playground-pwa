@@ -1,0 +1,58 @@
+{
+ "version": "v25",
+ "base": "v24 (PR #186, md5 6bcaff140e58d967989527eb365b840f)",
+ "owner_order": "2026-11-16 02:33 EST: extend the back of the neck up where it was cut to bring the full tattoo and fixed neck back, only in the back and in the sides in the back",
+ "tattoo_cut": {
+  "v5_torso_back_ink_centroid_max_mm": 1492.9,
+  "v5_true_top_mm": 1501.2,
+  "v24_back_ink_centroid_max_mm": 1409.5,
+  "missing_neck_mm": 92,
+  "extension_zone": "back half, phi -180..0"
+ },
+ "crease_cause": "seam at 1412 sits on v5's steep neck-to-trapezius taper (r drops ~3mm per 5mm height at 1410-1420) + tone step + normal break; moving the seam to ~1505 puts it on smoother upper neck and leaves the taper on one continuous v5 surface",
+ "weld_line_mm": {
+  "front_half": 1412,
+  "centre_back_phi_-90": 1505,
+  "phi_-60_-45": 1495,
+  "phi_-30_0": 1493,
+  "phi_-150_-135": 1485,
+  "phi_-180_-150": 1476,
+  "phi_-120_-90": 1421
+ },
+ "before_after": {
+  "back_ink_centroid_max_mm": {
+   "v24": 1409.5,
+   "v25": 1492.9,
+   "v5": 1492.9
+  },
+  "back_ink_true_top_mm": {
+   "v24": 1412,
+   "v25": 1501.2,
+   "v5": 1501.2
+  },
+  "back_ink_tris_total": {
+   "v24": 148,
+   "v25": 152,
+   "v5": 150
+  },
+  "old_1412_crease": {
+   "v24": "visible groove across back + sides",
+   "v25": "gone"
+  },
+  "centre_back_seam_step_mm": {
+   "v25": 0.1,
+   "note": "body r 33.89 @1500 vs head r 34.00 @1505"
+  },
+  "stitch_gap_mm": {
+   "v25_max": 1.27,
+   "v25_mean": 0.25
+  },
+  "skeleton": "zero-diff (487 nodes, 470 joints, IBM bytes identical)",
+  "crown_mm": {
+   "v24": 1602.12,
+   "v25": 1602.12
+  },
+  "tone_new_seam_delta_R": 5.8,
+  "tone_blend": "not needed (blend made it worse, R 35.9, discarded)"
+ }
+}

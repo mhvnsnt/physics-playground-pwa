@@ -36,13 +36,37 @@ labelled NOT YET RUN in its file, with the run command ready.
 
 ## The shipped chain (`cleanup_pipeline.py`)
 
-1. **Gap repair** — visibility-gated Hermite bridge (pick 7)
-2. **Filter** — One Euro on all signals; directions re-normalised, body
-   bases re-orthogonalised (pick 2; picks 3/4 are drop-in replacements
-   at this stage, chosen by the bake-off numbers)
-3. **Foot lock** — contact-anchored ankles (pick 6)
-4. **Measure** — full metric table before/after, amplitude guard so
-   "smooth" never means "flattened" (pick 1)
+1. **Pop repair** — `pop_repair.py`: wrist/teleport pops (25 mm/frame +
+   confidence) bridged ≤ 12 frames with C1 Hermite splines +
+   Gram–Schmidt re-orthonormalisation, BEFORE any filter (One Euro
+   lets pops through by design; filtering first smears a teleport
+   into a fast swoop). Replaces the lost template→final arm
+   conversion — the pop source.
+2. **Gap repair** — visibility-gated Hermite bridge (pick 7)
+3. **Filter** — One Euro on quaternions per-joint (pick 2; picks 3/4
+   are drop-in replacements at this stage, chosen by the bake-off
+   numbers). ANKLES run the contact-aware filter
+   (`filters.filter_plant_aware`): swings filtered independently
+   (SavGol), plants pinned to the measured raw-median anchor, 3-frame
+   landing/takeoff ramps on the swing side — separating filter and
+   foot-lock was measured to make skate WORSE than raw on both test
+   clips (see `PIPELINE.md`, "Why the ankle filter is fused").
+4. **Hand plant** — `footlock.hand_plant` on each wrist over its plant
+   flags (pick 6, hands). The hook beat IS a hand plant. Foot pinning
+   is fused into the filter stage; `footlock.foot_lock` remains the
+   standalone lock for pre-filtered inputs. Elbow re-solve (two-bone
+   IK) runs in `retarget_noamp.py`, where joint positions exist.
+5. **Retarget** — `retarget_noamp.py`: no-AMP default, primaries only
+   (20 channels, 0 secondaries, AMP cannot be re-enabled by a flag).
+   `bvh_glb_adapter.py` takes BVH/GLB clips into body-solve JSON.
+   `hands_solve.py`: MediaPipe Hands 21-pt → MANO 16-joint solve.
+6. **Measure + gate** — full metric table before/after, amplitude
+   guard so "smooth" never means "flattened" (pick 1);
+   `jitter_metrics.gate()`: skate ≤ 0.035/0.047 m/s or no regression
+   vs the source, root amplitude (range-vector) ≥ 0.90, wrist-jump
+   p95 ≤ ~18 mm (hook-beat bar) — plus own-eyes video. Full stage
+   order, thresholds, and the 2026-11-16 proof numbers live in
+   `PIPELINE.md`.
 
 Input/output is the body-solve JSON schema of our retarget stage, so a
 cleaned clip drops straight back where it came from.
@@ -59,7 +83,11 @@ body solve, 188 frames @ 29.97 fps) run through the chain:
 ## Licences (logged honestly; per owner law 2026-11-09 licence never gates)
 
 One Euro: public algorithm (paper), our implementation. SciPy: BSD.
-SmoothNet: MIT (code), weights per upstream repo. GVHMR: upstream repo
-terms (research). WHAM: research-only per MPI. BAMDI/CondMDI: upstream
-repo terms. MoMask: MIT (code), HumanML3D data terms for weights.
-MotionGPT: upstream repo terms. Blender: GPL (run-only, never vendored).
+SmoothNet: Apache-2.0 (code + checkpoint weights per upstream repo;
+checkpoint AIST-VIBE-3D verified 2026-11-16 — see
+`adapters/SMOOTHNET.md`). MediaPipe Hands: Apache-2.0. GVHMR: licence
+NOASSERTION — re-track use only, never shipped. WHAM: research-only
+per MPI. BAMDI/CondMDI: upstream repo terms. MoMask: MIT (code),
+HumanML3D data terms for weights. MotionGPT: upstream repo terms.
+LAFAN1: CC BY-NC-ND 4.0. Blender: GPL (run-only, never vendored).
+DeepMotion free output: NON-COMMERCIAL — label it so.

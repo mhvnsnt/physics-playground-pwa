@@ -2,7 +2,7 @@
 
 **Repo:** mhvnsnt/physics-playground-pwa (Physique Lab / Build-A-Bitch) · **Home:** `docs/build-a-bitch/realism-stack/`
 **Status:** LIVING LOG — updated every time the owner says something new. Never a one-off write-up. The repo is the memory.
-**Version:** v1.2 — 2026-11-16. v1.1 landed the 5 film-room GLBs (PR #192). v1.2 folds in the AI mocap generation lane (COMPLETED 2026-11-16) + the 09:43–09:47 EST owner orders (see-better / present-references). Built from 12 completed research lanes; still running: LAFAN1 wiring (11), Rapier wiring (12), Megami/Parvati source pull (S1), source-backfill audit (S2) — their results are appended as they land.
+**Version:** v1.3 — 2026-11-16. v1.2 folded the AI mocap generation lane (PR #193). v1.3 folds wiring lane (11): 4 real LAFAN1 clips retargeted onto Kiriko (Genesis 8) + Megami (Mixamo) — Kiriko clips landed in `content/animations/lafan1/`; Megami clips held in the workdir pending mesh proof (see §1). S2 source-backfill fold is BLOCKED pending a parent decision (its report-file read was safety-flagged; not folded here). Still running: Rapier wiring (12) is INTERRUPTED — resume from checkpoint, do not restart.
 
 ---
 
@@ -119,7 +119,7 @@ Integration path for all of these: BVH / SMPL / SOMA source → Blender retarget
 
 | # | Source | Gives | Licence (honest) | Pull (verified) | Status |
 |---|--------|-------|------------------|-----------------|--------|
-| 1 | **LAFAN1** (Ubisoft La Forge) + **orangeduck Motion-Matching** | Real optical mocap BVH: 5 subjects, 77 seqs, 496,672 frames @30fps (~4.6 h). Walk 12, **Dance 8, Run 4, Sprint 2**, Fight 3, Jumps 3. Motion-matching + learned MM runtime (C++/raylib, inertialization + springs). TOP for RUN + DANCE. | LAFAN1: CC BY-NC-ND 4.0 (non-commercial, no derivatives — use as internal motion-matching DB / proof, NOT shipped commercial clips without owner decision). orangeduck code: MIT. | https://github.com/ubisoft/ubisoft-laforge-animation-dataset · https://github.com/orangeduck/Motion-Matching | READY NOW (git-lfs for the 137 MB zip). Wiring lane (11) in flight: walk/run/sprint/dance → 1 Mixamo model + 1 Genesis model. |
+| 1 | **LAFAN1** (Ubisoft La Forge) + **orangeduck Motion-Matching** | Real optical mocap BVH: 5 subjects, 77 seqs, 496,672 frames @30fps (~4.6 h). Walk 12, **Dance 8, Run 4, Sprint 2**, Fight 3, Jumps 3. Motion-matching + learned MM runtime (C++/raylib, inertialization + springs). TOP for RUN + DANCE. | LAFAN1: CC BY-NC-ND 4.0 (non-commercial, no derivatives — use as internal motion-matching DB / proof, NOT shipped commercial clips without owner decision). orangeduck code: MIT. | https://github.com/ubisoft/ubisoft-laforge-animation-dataset · https://github.com/orangeduck/Motion-Matching | **CLIPS LANDED (lane (11), 2026-11-16 — see §1.1):** walk/run/sprint/dance retargeted onto Kiriko (Genesis 8) + Megami (Mixamo), 20 channels each, own-eyes verified. Kiriko clips in `content/animations/lafan1/`; Megami clips held in workdir pending mesh proof. |
 | 2 | **CMU Graphics Lab Mocap DB** | Real optical mocap, 2,605 trials, 6 categories / 23 subcats: locomotion (running, walking), sports (basketball, dance), interaction. Commercial-cleanest. | "Free for all uses… may include in commercially-sold products, but may not resell this data directly, even in converted form." Acknowledgement requested. | http://mocap.cs.cmu.edu/ (ASF/AMC + C3D; whole-DB zips, >4 GB C3D) | READY NOW. Needs most cleanup (foot slide / popping — the cleanup stack's job). BVH mirror `una-dinosauria/cmu-mocap` NOT direct-fetched — verify before use. |
 | 3 | **NVIDIA Kimodo** | Text-to-motion diffusion (700 h commercial-friendly mocap). Prompt + pose/foot/path constraints → BVH (SOMA) / NPZ. | Code Apache-2.0. SOMA/G1 weights: NVIDIA Open Model Licence (commercial use allowed). SMPL-X variant: separate R&D licence — avoid. | https://github.com/nv-tlabs/kimodo | READY NOW except HF gated Llama-3-8B text-encoder approval. GPU: ~17 GB VRAM default; `TEXT_ENCODER_DEVICE=cpu` → <3 GB (fits T4). |
 | 4 | **MDM + HumanML3D** | Text-to-motion diffusion; HumanML3D: 14,616 motions, 44,970 descriptions, 28.59 h, SMPL 22-joint. | Both repos MIT. Data is AMASS-derived (non-commercial research) — weights carry that lineage. | https://github.com/GuyTevet/motion-diffusion-model · https://github.com/EricGuo5513/HumanML3D | Code ready now; GPU needed; full data needs AMASS registration. |
@@ -160,6 +160,29 @@ Integration path for all of these: BVH / SMPL / SOMA source → Blender retarget
 
 **UNVERIFIED (out of the ranked list — do not use until re-fetched):** Mixamo (direct fetch returns only "Loading Mixamo" — JS app; **needs a browser lane to load mixamo.com and confirm a download — would likely jump to #1, since its library is already Mixamo-skeleton**); Viggle PINOC/JST-2, ActorCore, MoCap Online, CodeWalker/Sollumz (GTA V — needs owned game install, no redistribution licence); RDR2/GTA V/Cyberpunk/Sims animation systems (proprietary, no pullable code/data — design references only). RADiCAL and Kinetix are NOT merely unverified — they are dead/pivoted as mocap sources (see above); Move.ai pricing is conflicting (see BROWSER-QUEUE.md item 8).
 **Recommended order:** LAFAN1 + CMU run/dance proof first (no GPU/auth) → port orangeduck motion-matching search to TS over the bank → Kimodo/MDM generation for gaps → ExMR bespoke motion once SAM access is approved.
+
+### LAFAN1 wiring lane (11) — COMPLETED 2026-11-16 (first real clips on real models)
+
+**Pull verified:** `lafan1.zip` 144,051,503 B, sha256 `ea918082…9365a977` (= LFS oid), 77 BVH entries. LAFAN1 skeleton (22 joints) matches the repo's `bvh_to_mixamo_glb.py` rename map exactly. **Licence: LAFAN1 is CC BY-NC-ND 4.0 — internal motion-matching database / proof ONLY, NOT shipped commercial clips without an owner decision.** Logged here and in the lane README.
+
+**Clips picked (real BVH windows, measured, 30 fps):**
+
+| Clip | Source | Window | Duration | Root speed |
+|---|---|---|---|---|
+| LAFAN1_walk1 | walk1_subject1.bvh | frames 6030–6209 | 6.0 s | 1.01 m/s |
+| LAFAN1_run1 | run1_subject2.bvh | frames 3390–3569 | 6.0 s | 2.53 m/s |
+| LAFAN1_sprint1 | sprint1_subject2.bvh | frames 2235–2324 | 3.0 s | 4.92 m/s |
+| LAFAN1_dance1 | dance1_subject1.bvh | frames 1770–1949 | 6.0 s | highest joint-energy window |
+
+**Retarget maps (both 20/20 ORDER bones, native skeletons, nothing decimated):** Mixamo: **Megami** — `examples/megami/Megami.glb`, 54 joints, Mixamo naming, sha-verified byte-identical to main. DAZ Genesis: **Kiriko_full** — `examples/kiriko/Kiriko_full.glb`, 246 joints, Genesis naming, sha-verified byte-identical to main. Hara was REJECTED as the Genesis target (16/20 map). Pipeline: Blender 5.2.4 (repo toolchain release, sha-verified) + `bvh_to_mixamo_glb.py` + `retarget_inject.py`, in-place clips.
+
+**Landed in this PR (`content/animations/lafan1/`):** the 4 Kiriko primary GLBs (5,555,636 / 5,555,636 / 5,428,472 / 5,555,640 B — walk/run/sprint/dance, 20 channels each), the 4 source Mixamo GLBs (52–83 KB each), the 4 trimmed source BVHs in `clips/`, and the two pipeline scripts (`retarget_inject_noamp.py`, `strip_secondary.py`). **Held in the workdir, NOT landed:** the 4 Megami GLBs (18.6 MB each — full mesh per clip) + the 4 non-primary Kiriko GLBs (they carry 68 secondary channels the primary files strip). Megami mesh proof is still owed (see gaps); the non-primary Kiriko files are superseded by the primaries and do not ship.
+
+**Viewer verification — what the lane actually watched (highest-standard bar):** 8/8 stick-figure sheets (skeleton from the staged GLBs' own joint data, source vs target at 0/25/50/75/99%) — ALL PASS: run reads as run, sprint visibly faster than run with deep lean, walk reads as walk, dance reads as dance, every target pose phase-matches its source. 4/4 Kiriko three.js mesh sheets (repo's own three r147 + meshopt decoder, headless Chromium) — ALL PASS: clean mesh deformation, run shows a both-feet-airborne flight frame, sprint shows full rear-leg extension; three.js reports durations exactly (6.00006 s / 3.00003 s). Foot-height curves + FFT: gait timing identical source vs both targets on every clip (walk 0.66 Hz, run 1.33 Hz, sprint 1.98 Hz, dance 0.99 Hz). **Cleanup: zero filtering run** — source foot skate 0.035–0.068 m/s, already at the stack's cleaned-proof band (0.035/0.047), far below raw-tracker 0.10–0.50.
+
+**Defects found and fixed (not hidden):** upstream `retarget_inject.py` AMP amplification (walk neck 13° → 1.6×, chest → 1.4×) — caught by measurement, fixed via `retarget_inject_noamp.py` (AMP_KEYS={}, else byte-identical), re-verified deviation 0.000 on every role/clip/model. 68 secondary channels on Kiriko (incl. sin-phase finger curl — procedural, not mocap) stripped to 20 primaries (`*_primary.glb`). **In-place foot-speed residual:** the game must drive root at foot-derived speeds (walk ~1.1–1.3, run ~2.0–2.2, sprint ~3.7–4.2 m/s), NOT source root speeds — recorded per clip in the lane README. Walk sheet caveat named plainly: 5 fractions under-sample the slow walk (phase aliasing); foot-height curves are the stepping proof.
+
+**Follow-on (NOT started, per the brief — clips first):** orangeduck motion-matching TS port over the LAFAN1+CMU bank. The staged clips + source Mixamo GLBs are the bank; the per-clip foot speeds in the lane README are the first motion-matching features.
 
 ## 2. FACIAL EXPRESSIONS — verified only (lane (b), 2026-11-16)
 
@@ -505,7 +528,7 @@ A3. Text-to-motion Spec D — port Bannon `tools/mocap/` (MoMask default, MDM, M
 A4. Cascadeur AutoPhysics cleanup pass on every clip before it touches a model (Indie tier when export is needed).
 
 **Ready now, no auth, no GPU (do first):**
-1. LAFAN1 + CMU run/dance clips → retarget → GLB (wiring lane (11) in flight).
+1. LAFAN1 run/dance clips → retarget → GLB — **DONE for LAFAN1 (lane (11), 2026-11-16, §1.1):** 4 clips × Kiriko + Megami, Kiriko primaries landed in `content/animations/lafan1/`. Still owed: CMU retarget, Megami mesh proof + Megami GLB landing, orangeduck motion-matching TS port.
 2. Rapier + three-mesh-bvh two-body contact rig (wiring lane (12) in flight).
 3. OpenFaceFX + three-mediapipe-rig — ARKit-52 interchange + capture-to-GLB (§2 #1–#2).
 4. WebGL-Fluid-Simulation vendored as the live in-browser fluid layer (§3 #3).
@@ -547,8 +570,8 @@ A4. Cascadeur AutoPhysics cleanup pass on every clip before it touches a model (
 
 | Lane | Work | Status |
 |------|------|--------|
-| (11) | LAFAN1 run/dance clips → 1 Mixamo model + 1 Genesis model, GLB, viewer-verified | RUNNING |
-| (12) | Rapier + three-mesh-bvh two-body contact rig | RUNNING |
+| (11) | LAFAN1 run/dance clips → 1 Mixamo model + 1 Genesis model, GLB, viewer-verified | DONE 2026-11-16 (folded into §1.1; Kiriko primaries + Mixamo sources + BVHs + scripts landed in `content/animations/lafan1/`; Megami GLBs held pending mesh proof) |
+| (12) | Rapier + three-mesh-bvh two-body contact rig | INTERRUPTED — resume from its checkpoint, do not restart |
 | AI-mocap | AI mocap generation lane — Rokoko/Plask/DeepMotion/text-to-motion verified + ranked, Bannon reuse base found, RADiCAL dead / Kinetix pivoted | DONE 2026-11-16 (folded into §1; full report `lane-ai-mocap-report.md` in workdir) |
 | — | AI-mocap wiring — Rokoko Spec A first (run + dance → Adri, then Kiriko), Plask Spec B, Bannon `tools/mocap/` port (Spec D) | QUEUED (next — concrete-bar run/dance) |
 | (10b) | SquishyFX videos + free-tools evaluation + clean-room own-build spec | DONE 2026-11-16 (folded into §4) |
@@ -570,6 +593,7 @@ A4. Cascadeur AutoPhysics cleanup pass on every clip before it touches a model (
 ## GAPS — honestly stated
 
 - No source alone gives the concrete bar as a drop-in clip. The bar is assembled from parts: LAFAN1/CMU/Kimodo (motion) + OpenFaceFX/Audio2Face (face) + SquishyFX/FEBio (flesh) + FLIP/SPlisHSPlasH (fluids) + Rapier/Jolt (contact) + ArtiSynth/FEBio/OpenSim (clinical backend) + smallville-agents (decisions).
+- LAFAN1 lane gaps (2026-11-16): Megami mesh sheets (4) NOT done — the 6 GB shared box OOM-killed the three.js shooter twice and Blender EEVEE once (other lanes' Chrome/Blender live). Sandbox limit, not a clip defect — stick + curves + FFT prove Megami's motion exactly, but do not claim mesh proof until a Megami mesh render lands on a bigger machine / live Pages build. Pre-existing, untouched: Kiriko_full.glb ships `KirikoIdle` (dur 0 s) and `KirikoWalk` (dur 4.5e30 s) — broken time accessors in the source file, preserved byte-for-byte; the injected clip is `animations[0]` and clean.
 - No AI mocap system generates the concrete-bar intimate/clinical motion from a text prompt — that needs performer video through a video-mocap tool (Rokoko/Plask/DeepMotion/Move.ai) or Cascadeur keying. Do not present a generic text-to-motion clip as that bar.
 - No AI mocap system has a native DAZ Genesis 8 preset — Kiriko retarget goes DAZ FBX export → Blender retarget from the Mixamo-skeleton clip, with twist/spine distribution as the known loss point and its own own-eyes gate.
 - RADiCAL is dead as a standalone product (now Autodesk Flow Studio, USD-only exports stated); Kinetix has pivoted to video generation (Kamo-1) — neither is a mocap source as currently sold. Move.ai pricing is conflicting across sources and its official pricing URL 404s — do not quote prices until the in-app plan selector is seen. DeepMotion free tier is non-commercial (practice/polish only until a paid month is approved); Plask free-tier commercial scope needs a live ToS read at signup.
@@ -582,4 +606,4 @@ A4. Cascadeur AutoPhysics cleanup pass on every clip before it touches a model (
 - Rooms: 5 of 6 film rooms extracted as GLBs (lab is a 2D DOM overlay, not a 3D set — preserve as a 2D canvas module or baked texture, not a GLB). The film's rooms as authored are primitive-built sets; REAL food/plates/tables/toilets/bathroom fixtures are still to pull (Sketchfab, Poly Haven, Quixel, archive.org first for game pulls).
 
 ---
-*Living log: append new owner orders here with dates, in his words where it matters. Next update: lanes (11), (12) results + AI-mocap wiring lane (Rokoko Spec A) + PULL-100% lanes (P1–P9) + source-backfill audit (S2) + ritual finding #3.*
+*Living log: append new owner orders here with dates, in his words where it matters. Next update: Megami mesh proof + Megami GLB landing; Rapier lane (12) resume; S2 source-backfill fold (blocked — parent decision owed); AI-mocap wiring lane (Rokoko Spec A); PULL-100% lanes (P1–P9); ritual finding #3.*

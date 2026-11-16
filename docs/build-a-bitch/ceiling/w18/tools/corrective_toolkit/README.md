@@ -1,4 +1,4 @@
-# W18 Corrective Toolkit — Tool 1: `corrective_keys` + Tool 3: `joints_fans`
+# W18 Corrective Toolkit — Tool 1: `corrective_keys` + Tool 3: `joints_fans` + Tool 2: `secondary_controllers`
 
 Original Blender add-on (Blender 5.2 target) for the Build-A-Bitch line —
 CEILING Phase 3, Spec C of the W18 clean-room spec
@@ -45,6 +45,41 @@ The fan layout is written to a `joints-fans/v1` JSON manifest
 (`docs/build-a-bitch/ceiling/w18/fans/<model>-fans.json`) — one schema for
 the Blender tool and any runtime that needs the layout.
 
+### Tool 2 — secondary controllers (v1.2.0)
+
+Bendy-bone twist controllers along limbs as an alternative/complement to
+corrective keys — the fine-pose sculpt layer. Operator flow:
+
+1. **Build Controllers From Preset** — measures the joint (centre, hinge
+   axis, mixed-weight transition zone — same measurement as Tool 3),
+   creates 4 controller bones (2 twist segments per limb section: heads
+   all at the joint centre, tails collinear with the limb — parent section
+   0.2 = half section / 0.4 = full section up-limb, child section 0.6 =
+   half / 0.8 = full down-limb), one driver per controller, and
+   re-weights the mixed zone onto the controllers by the hinge-angle
+   coordinate.
+2. **Measure Joint Volume** — cross-section area at rest and at full bend,
+   same apex-plane metric as Tool 3, so the two tools compare
+   apples-to-apples.
+
+Three modes: **Twist** (parented to the weight-parent, driver
+`fraction * bend`, exportable — baked to bone rotations in a GLB
+animation clip); **Additive** (parented to the child bone, driver
+`(fraction − 1) * bend`, net rotation still `fraction * bend` — the
+additive layer); **Bendy-Bones** (Twist parenting + driver, controller
+bones carry `bbone_segments = 3` — Blender-only, flagged as such in the
+export report, never silently dropped).
+
+**The controller must never replace a corrective where a corrective is
+the measured fix.** A corrective sculpts local volume the bend cannot
+supply; a controller spreads the bend itself. Where the measured defect
+is a local collapse the corrective owns it; the controller is the
+fine-pose layer on top. The headless test measures both on the same
+joint in the same run and reports which won and why — no forced tie.
+
+The controller layout is written to a `secondary-controllers/v1` JSON
+manifest (`docs/build-a-bitch/ceiling/w18/controllers/<model>-controllers.json`).
+
 ## Method (ours — clean-room)
 
 **Tool 3 — fans.** A joint's fan bones sit on the hinge axis at the
@@ -65,6 +100,34 @@ Why it preserves volume: linear-blend collapse at a hinge loses area by
 `cos²(Δ/2)` for two rotations Δ apart. Five fans cap the largest gap any
 vertex is blended across at 30° (120° knee / 4 steps) → worst-case area
 ratio `cos²(15°) = 0.933`, inside the 10% bar.
+
+**Tool 2 — controllers.** A joint's controller bones sit on the hinge
+axis at the measured joint centre (the child bone's rest head) with tails
+collinear with the limb — 2 twist segments per limb section (parent 0.2
+= half section / 0.4 = full section; child 0.6 = half / 0.8 = full);
+controller *i* carries rotation fraction `station/1` of the joint
+rotation, driven as `fraction * bend` on its local X (the hinge axis, set
+by numeric roll alignment, verified to dot > 0.9999). Heads MUST sit at
+the centre: a bone's skinning rotation turns about the line through its
+head, so an offset head rotates vertices about a displaced parallel axis
+— probe 1 of the Tool 2 lane (heads at axial stations, weights by axial
+position) measured 57% of rest at 120° knee bend, WORSE than the 79%
+no-fix baseline; the centre-head layout measures 97.7%. The weight
+coordinate is the hinge angle, `f_v = angle(vertex − centre, parent_dir)
+/ 180°`, bracketed over the stations [0 = parent DEF bone, .2/.4/.6/.8 =
+controllers, 1 = child DEF bone]; the axial coordinate was tried and
+rejected — it shears the tube front/back. Same volume mechanism as the
+fans: four controllers + two DEF endpoints give 5 gaps of 0.2 × bend, so
+at the 120° knee the largest gap is 24° → worst-case area ratio
+`cos²(12°) = 0.957`, inside the 10% bar.
+
+**One weight-owner per zone.** Tool 2 and Tool 3 both own the
+mixed-weight transition zone — only one can hold the weights live. If
+Tool 3's fans already own the zone, a Tool 2 build skips re-weighting,
+records `weights_applied: false` + `weight_owner: "joints_fans"` in the
+manifest, and still creates the controller bones + drivers. Tool 1
+(shape keys) composes fully with Tool 2 — keys and weights are
+independent.
 
 **Cross-section area.** The acceptance metric is a number, measured in the
 slice plane that ISOLATES the joint's tube — a fixed plane is NOT a
@@ -111,6 +174,17 @@ Blender driver and the web runtime agree by construction.
 **Naming.** `<model>_<joint>_<category>_<stage>`, e.g.
 `adri_DEF-shin.L_knee_90`. Bone names are validated against the rig.
 
+**Safety (Tool 2).** The tool adds ONLY controller bones (own `TWIST`
+bone collection), controller vertex groups, controller drivers, and the
+re-weighting of mixed parent/child weights in the joint transition zone
+(or skips the re-weighting, recorded, when Tool 3's fans own the zone).
+It never adds, removes, renames, or re-parents a base bone, never touches
+a shape key or its drivers, and restores the pose when done. The headless
+test diffs bone lists + shape-key lists + driver lists before/after to
+prove it — and builds Tool 1's set first, then Tool 3's fans on a second
+import, so the test proves the tool composes with both (Tool 1's 6 keys +
+drivers and Tool 3's 20 fan bones + drivers survive Tool 2 untouched).
+
 **Safety (Tool 3).** The tool adds ONLY fan bones (own `FAN` bone
 collection), fan vertex groups, fan drivers, and the re-weighting of mixed
 parent/child weights in the joint transition zone. It never adds, removes,
@@ -123,7 +197,7 @@ builds Tool 1's set first, so the test also proves the two tools compose
 ## Install
 
 Copy this folder to Blender's add-ons directory (or install the folder as
-an add-on), enable **W18 Corrective Toolkit (Tools 1 + 3)**, and find the
+an add-on), enable **W18 Corrective Toolkit (Tools 1 + 3 + 2)**, and find the
 panels in the 3D Viewport sidebar under **W18 Correctives**.
 
 ## Headless test
@@ -131,6 +205,7 @@ panels in the 3D Viewport sidebar under **W18 Correctives**.
 ```sh
 blender -b --python test_corrective_toolkit.py -- <Adri.glb> <out.json>
 blender -b --python test_joints_fans.py -- <Adri.glb> <out.json>
+blender -b --python test_secondary_controllers.py -- <Adri.glb> <toolkit_dir> <out.json> <export.glb> <controllers_manifest.json> <jcm_manifest.json> <measure_glb.py>
 ```
 
 The Tool 1 test imports Adri's workhorse GLB, builds the 4-stage knee set +
@@ -151,6 +226,24 @@ thigh +120 mm) vs the fans-off baseline in the same run, the no-clobber diff (bo
 shape-key and driver lists identical), and the GLB export (20 fan joints
 + 6 morph targets). Results land in `test_joints_fans_results.json`.
 
+The Tool 2 test imports Adri's workhorse GLB four times (fresh import per
+phase), builds Tool 1's knee+elbow set first, then builds the Twist
+controllers (knee+elbow) via the operators, and asserts: controller bones
++ drivers + roll alignment + tail geometry (2 segments per section, heads
+at the centre), controller rotation fractions at full bend, weight
+conservation in the mixed zone, and the EQUIVALENCE comparison on Tool 3's
+apex-polygon metric in the same run — baseline vs corrective-only vs
+controllers-only vs both — reporting which won and why (no forced tie).
+It then proves Additive mode (same net rotation, same area, drivers
+`(f−1)*bend`, parented to the child bone), Bendy-Bones mode
+(`bbone_segments = 3`, flagged Blender-only in the export report), the
+Twist bake-to-GLB export (controller joints + baked animation channels +
+6 morph targets), and the no-clobber diff on a Tool 1 + Tool 3 import
+(bone delta = exactly the 8 controller bones; Tool 3's fan bones +
+drivers and Tool 1's keys + drivers identical; fan weights untouched —
+the build skips re-weighting and records `weight_owner: joints_fans`).
+Results land in `test_secondary_controllers_results.json`.
+
 ## Proof
 
 Adri's knee, 0→120° bend, before (keys muted) vs after (keys driven),
@@ -162,6 +255,11 @@ Adri's knee + elbow, full bend, fans OFF vs fans ON, side views plus an
 axial knee view with the rest cross-section ring overlaid, area numbers
 on screen: `adri-fans-joints-w18c-tool3-20261116.mp4` (see
 `W18C3-REPORT.md` for the own-eyes verdict).
+
+Adri's knee + elbow, full bend, corrective-keys fix vs
+secondary-controllers fix side by side, cross-section numbers on screen:
+`adri-twist-secondary-w18c-tool2-20261116.mp4` (see `W18C2-REPORT.md` for
+the own-eyes verdict).
 
 ## Licence / clean-room
 

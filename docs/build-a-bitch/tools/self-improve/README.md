@@ -97,3 +97,24 @@ Depth Anything V2 small ONNX (99,060,839 B, HuggingFace onnx-community).
 MediaPipe is BROKEN (numpy 2 incompatibility) and torch is NOT installed —
 no MediaPipe pose, no CLIP. Those need an install decision by the parent,
 not by a lane.
+
+## Wiring notes (added 2026-11-16, WIRE-IT-EVERYWHERE run)
+
+- Canonical home: `mhvnsnt/physics-playground-pwa`,
+  `docs/build-a-bitch/tools/self-improve/`. This workspace copy is a working
+  mirror. Improvements land in the canonical home first (PR + full readback),
+  then the mirror is re-synced. Other active repos carry the methods rules in
+  their AGENTS.md plus a pointer at the canonical home — never a kit fork.
+- **`.gitignore` media catch (PP, found live):** a repo root `.gitignore`
+  with `*.jpg` / `*.webm` silently drops the reference library's media files
+  on `git add` — the commit lands with the manifest but no reference files,
+  and nothing errors. After every `git add` of kit files, count:
+  `git ls-tree -r --name-only HEAD -- <kit-dir>` must equal the kit file list.
+  The 8 pinned reference files are force-added (`git add -f`) with the
+  exception documented in the commit message — pinned, manifest-hashed
+  references only, never lane output.
+- **Instruction-gated PRs (western-heart, found live):** some repos require
+  the 6-section PR body or the merge is blocked (`instruction-gate`). Use
+  `lane-ops/pr_body_template.md` for every PR body from the start — a plain
+  paragraph body fails the gate and costs a re-run.
+

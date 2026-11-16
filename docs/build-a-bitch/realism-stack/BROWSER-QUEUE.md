@@ -16,3 +16,18 @@ Confirm: pages load, current .blend downloads available (Essi's hip/thigh spring
 
 ## 5. Softbody PRO 3.0.0 — https://www.patreon.com/MadihsonNSFW/posts/softbody-pro-3-0-163563142
 Confirm: whether the file downloads without login/follow (page + $0 price verified by lane (6); lane (10b) could not re-find the page via search — single-source verification, needs a second confirmation + hands-on test). Features per vendor post (XPBD, Pinch/Grab, Squish/Compression Wrinkles/Contact Marks) are unconfirmed by independent test.
+
+## 6. Autodesk Flow Studio (ex-RADiCAL) — https://radicalmotion.com/ (redirects to Autodesk Flow Studio) [AI-mocap lane 2026-11-16]
+Confirm: free plan terms, whether AI Motion Capture exports FBX/BVH or USD-only, credit cost per second, licence/commercial terms. curl returns 403 Access Denied (Autodesk edge); browser.open page text says USD export only, pricing templates unrendered. Would rank only if FBX/BVH + commercial terms verify.
+
+## 7. Kinetix Studio status — https://www.kinetix.tech/ + https://studio.kinetix.tech/ [AI-mocap lane 2026-11-16]
+Confirm: does Kinetix Studio (video→FBX/glTF) still exist anywhere, or is the company video-generation-only now (homepage is Kamo-1 video generation)? studio/app subdomains fail DNS from curl. If Studio is gone, Kinetix is closed as a mocap source.
+
+## 8. Move.ai in-app pricing — https://www.move.ai/ (account → plan selector) [AI-mocap lane 2026-11-16]
+Confirm: current Move One tiers + credit amounts + whether the free tier has any processing credits; iOS-app-only vs web upload. Official /pricing and /move-one URLs both 404 (verified twice); third-party sources conflict ($15/$50/$250 vs $18/$48/$225/$490).
+
+## 9. DeepMotion pricing table ($ amounts) — https://www.deepmotion.com/pricing-animate3d [AI-mocap lane 2026-11-16]
+Confirm: Starter/Innovator/Professional/Studio $ amounts (JS table; curl could not read them) + SayMotion free-plan limits. Licence already confirmed from own FAQ (Freemium non-commercial).
+
+## 10. Plask ToS, commercial scope — https://plask.ai/ (footer → Terms of Service; /terms-of-service path 404s) [AI-mocap lane 2026-11-16]
+Confirm: exact commercial-use wording for the Freemium plan; record the sentence verbatim. "Subscribers own the IP" is ToS-summary only; free-tier commercial gating reported in some ToS versions.

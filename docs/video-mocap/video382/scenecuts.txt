@@ -1,48 +1,0 @@
-ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers
-  built with gcc 13 (Ubuntu 13.3.0-6ubuntu2~24.04.1)
-  configuration: --prefix=/usr --extra-version= --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-libplacebo --enable-frei0r --enable-sdl2 --enable-librav1e --enable-librsvg --disable-libplacebo --enable-shared
-  libavutil      60. 26.102 / 60. 26.102
-  libavcodec     62. 28.102 / 62. 28.102
-  libavformat    62. 12.102 / 62. 12.102
-  libavdevice    62.  3.102 / 62.  3.102
-  libavfilter    11. 14.102 / 11. 14.102
-  libswscale      9.  5.102 /  9.  5.102
-  libswresample   6.  3.102 /  6.  3.102
-Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'v382_h264.mp4':
-  Metadata:
-    major_brand     : isom
-    minor_version   : 512
-    compatible_brands: isomiso2avc1mp41
-    encoder         : Lavf62.12.102
-  Duration: 00:00:22.01, start: 0.000000, bitrate: 4773 kb/s
-  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 4705 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
-    Metadata:
-      handler_name    : VideoHandler
-      encoder         : Lavc62.28.102 libx264
-  Stream #0:1[0x2](und): Audio: aac (HE-AAC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 63 kb/s (default)
-    Metadata:
-      handler_name    : SoundHandler
-Stream mapping:
-  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
-  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))
-Press [q] to stop, [?] for help
-[Parsed_showinfo_1 @ 0x706048002380] config in time_base: 1/15360, frame_rate: 30/1
-[Parsed_showinfo_1 @ 0x706048002380] config out time_base: 0/0, frame_rate: 0/0
-[Parsed_showinfo_1 @ 0x706048002380] n:   0 pts:  48128 pts_time:3.133333 duration:    512 duration_time:0.0333333 fmt:yuv420p cl:left sar:1/1 s:1080x1920 i:P iskey:1 type:I checksum:DABBFC5D plane_checksum:[C99A66E7 76B9B3C8 5337E19F] mean:[107 124 135] stdev:[34.6 6.4 8.1]
-[Parsed_showinfo_1 @ 0x706048002380] color_range:tv color_space:bt709 color_primaries:bt709 color_trc:bt709
-Output #0, null, to 'pipe:':
-  Metadata:
-    major_brand     : isom
-    minor_version   : 512
-    compatible_brands: isomiso2avc1mp41
-    encoder         : Lavf62.12.102
-  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], q=2-31, 200 kb/s, 30 fps, 30 tbn (default)
-    Metadata:
-      encoder         : Lavc62.28.102 wrapped_avframe
-      handler_name    : VideoHandler
-  Stream #0:1(und): Audio: pcm_s16le, 44100 Hz, stereo, s16, 1411 kb/s (default)
-    Metadata:
-      encoder         : Lavc62.28.102 pcm_s16le
-      handler_name    : SoundHandler
-frame=    1 fps=0.7 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=2.08x elapsed=0:00:01.52    frame=    1 fps=0.5 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=1.57x elapsed=0:00:02.02    frame=    1 fps=0.4 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=1.26x elapsed=0:00:02.52    frame=    1 fps=0.3 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=1.05x elapsed=0:00:03.02    frame=    1 fps=0.3 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.899x elapsed=0:00:03.52    frame=    1 fps=0.2 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.787x elapsed=0:00:04.02    frame=    1 fps=0.2 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed= 0.7x elapsed=0:00:04.52    frame=    1 fps=0.2 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.63x elapsed=0:00:05.02    frame=    1 fps=0.2 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.573x elapsed=0:00:05.52    frame=    1 fps=0.2 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.526x elapsed=0:00:06.02    frame=    1 fps=0.2 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.485x elapsed=0:00:06.52    frame=    1 fps=0.1 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.451x elapsed=0:00:07.02    frame=    1 fps=0.1 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.421x elapsed=0:00:07.52    frame=    1 fps=0.1 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.394x elapsed=0:00:08.02    frame=    1 fps=0.1 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.371x elapsed=0:00:08.53    frame=    1 fps=0.1 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.351x elapsed=0:00:09.03    frame=    1 fps=0.1 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.332x elapsed=0:00:09.53    frame=    1 fps=0.1 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.316x elapsed=0:00:10.03    frame=    1 fps=0.1 q=-0.0 size=N/A time=00:00:03.16 bitrate=N/A speed=0.301x elapsed=0:00:10.53    [out#0/null @ 0x61f887e661c0] video:0KiB audio:3796KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=    1 fps=0.1 q=-0.0 Lsize=N/A time=00:00:03.16 bitrate=N/A speed=0.294x elapsed=0:00:10.76    

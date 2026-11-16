@@ -1,6 +1,0 @@
-<!doctype html><body><pre id="o">testing…</pre>
-<script>
-fetch('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(r=>{document.getElementById('o').textContent='three fetch: '+r.status+' len '+(r.headers.get('content-length'));}).catch(e=>{document.getElementById('o').textContent='three fetch FAILED: '+e;});
-fetch('qhala.glb',{method:'HEAD'}).then(r=>{document.getElementById('o').textContent+='\nqhala HEAD: '+r.status;}).catch(e=>{document.getElementById('o').textContent+='\nqhala FAILED: '+e;});
-try{ const c=document.createElement('canvas'); const gl=c.getContext('webgl2')||c.getContext('webgl'); document.getElementById('o').textContent+='\nwebgl: '+(gl?'OK '+gl.getParameter(gl.VERSION):'NONE'); }catch(e){ document.getElementById('o').textContent+='\nwebgl ERROR: '+e; }
-</script></body>

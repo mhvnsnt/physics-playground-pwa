@@ -153,5 +153,5 @@ CMC sits +7.6 mm on the +Z side).
 
 ### PR
 
-- PR #___ (to fill on merge) — branch `w6-hands-20261116`.
+- PR #207 — branch `w6-hands-20261116`.
 - Proof video: `~/workspace/your_files/adri-hook-hands-before-after-20261116.mp4`.

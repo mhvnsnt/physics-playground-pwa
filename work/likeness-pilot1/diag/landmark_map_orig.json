@@ -1,0 +1,2826 @@
+{
+ "source_render": "template_front.png",
+ "n_landmarks": 468,
+ "mapped": 468,
+ "median_pixel_dist": 1.22,
+ "p95_pixel_dist": 19.96,
+ "max_pixel_dist": 47.46,
+ "coverage": {
+  "lips": 40,
+  "face_other": 327,
+  "eyes": 32,
+  "nose": 13,
+  "jaw_outline": 36,
+  "brows": 20
+ },
+ "map": {
+  "0": {
+   "vertex": 20083,
+   "pixel_dist": 0.58,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "1": {
+   "vertex": 9719,
+   "pixel_dist": 0.44,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "2": {
+   "vertex": 24,
+   "pixel_dist": 0.45,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "3": {
+   "vertex": 16896,
+   "pixel_dist": 1.48,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "4": {
+   "vertex": 6837,
+   "pixel_dist": 1.05,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "5": {
+   "vertex": 8178,
+   "pixel_dist": 0.88,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "6": {
+   "vertex": 849,
+   "pixel_dist": 1.56,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "7": {
+   "vertex": 13307,
+   "pixel_dist": 1.3,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "8": {
+   "vertex": 802,
+   "pixel_dist": 1.02,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "9": {
+   "vertex": 19,
+   "pixel_dist": 0.87,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "10": {
+   "vertex": 6881,
+   "pixel_dist": 3.38,
+   "weight": 0.5,
+   "region": "jaw_outline"
+  },
+  "11": {
+   "vertex": 17420,
+   "pixel_dist": 0.3,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "12": {
+   "vertex": 20115,
+   "pixel_dist": 0.62,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "13": {
+   "vertex": 7837,
+   "pixel_dist": 0.5,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "14": {
+   "vertex": 13906,
+   "pixel_dist": 0.52,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "15": {
+   "vertex": 20043,
+   "pixel_dist": 0.22,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "16": {
+   "vertex": 1662,
+   "pixel_dist": 2.4,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "17": {
+   "vertex": 1662,
+   "pixel_dist": 8.64,
+   "weight": 0.25,
+   "region": "lips"
+  },
+  "18": {
+   "vertex": 1662,
+   "pixel_dist": 14.06,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "19": {
+   "vertex": 16915,
+   "pixel_dist": 0.41,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "20": {
+   "vertex": 2253,
+   "pixel_dist": 1.36,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "21": {
+   "vertex": 9725,
+   "pixel_dist": 1.53,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "22": {
+   "vertex": 8083,
+   "pixel_dist": 0.95,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "23": {
+   "vertex": 13279,
+   "pixel_dist": 0.46,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "24": {
+   "vertex": 4907,
+   "pixel_dist": 0.17,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "25": {
+   "vertex": 20711,
+   "pixel_dist": 0.29,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "26": {
+   "vertex": 6310,
+   "pixel_dist": 0.4,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "27": {
+   "vertex": 19422,
+   "pixel_dist": 1.4,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "28": {
+   "vertex": 13694,
+   "pixel_dist": 0.84,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "29": {
+   "vertex": 17192,
+   "pixel_dist": 1.46,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "30": {
+   "vertex": 14556,
+   "pixel_dist": 0.54,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "31": {
+   "vertex": 10966,
+   "pixel_dist": 0.25,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "32": {
+   "vertex": 2887,
+   "pixel_dist": 24.95,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "33": {
+   "vertex": 14248,
+   "pixel_dist": 1.2,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "34": {
+   "vertex": 5725,
+   "pixel_dist": 2.1,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "35": {
+   "vertex": 7088,
+   "pixel_dist": 0.52,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "36": {
+   "vertex": 5606,
+   "pixel_dist": 1.47,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "37": {
+   "vertex": 2892,
+   "pixel_dist": 1.23,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "38": {
+   "vertex": 4692,
+   "pixel_dist": 0.05,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "39": {
+   "vertex": 18415,
+   "pixel_dist": 0.71,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "40": {
+   "vertex": 9791,
+   "pixel_dist": 0.23,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "41": {
+   "vertex": 4426,
+   "pixel_dist": 0.09,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "42": {
+   "vertex": 18448,
+   "pixel_dist": 0.38,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "43": {
+   "vertex": 12370,
+   "pixel_dist": 0.58,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "44": {
+   "vertex": 2435,
+   "pixel_dist": 0.75,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "45": {
+   "vertex": 2206,
+   "pixel_dist": 0.9,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "46": {
+   "vertex": 13604,
+   "pixel_dist": 1.9,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "47": {
+   "vertex": 2593,
+   "pixel_dist": 1.83,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "48": {
+   "vertex": 2242,
+   "pixel_dist": 1.47,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "49": {
+   "vertex": 2241,
+   "pixel_dist": 1.23,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "50": {
+   "vertex": 9687,
+   "pixel_dist": 0.78,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "51": {
+   "vertex": 13575,
+   "pixel_dist": 0.63,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "52": {
+   "vertex": 20625,
+   "pixel_dist": 2.45,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "53": {
+   "vertex": 12320,
+   "pixel_dist": 0.33,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "54": {
+   "vertex": 2732,
+   "pixel_dist": 2.06,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "55": {
+   "vertex": 8338,
+   "pixel_dist": 3.91,
+   "weight": 0.5,
+   "region": "brows"
+  },
+  "56": {
+   "vertex": 15841,
+   "pixel_dist": 2.53,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "57": {
+   "vertex": 11917,
+   "pixel_dist": 0.71,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "58": {
+   "vertex": 5610,
+   "pixel_dist": 12.92,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "59": {
+   "vertex": 5676,
+   "pixel_dist": 1.02,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "60": {
+   "vertex": 9716,
+   "pixel_dist": 1.54,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "61": {
+   "vertex": 6513,
+   "pixel_dist": 0.59,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "62": {
+   "vertex": 18408,
+   "pixel_dist": 0.3,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "63": {
+   "vertex": 2341,
+   "pixel_dist": 1.95,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "64": {
+   "vertex": 17024,
+   "pixel_dist": 1.39,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "65": {
+   "vertex": 4929,
+   "pixel_dist": 0.64,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "66": {
+   "vertex": 13592,
+   "pixel_dist": 3.24,
+   "weight": 0.5,
+   "region": "brows"
+  },
+  "67": {
+   "vertex": 17122,
+   "pixel_dist": 2.38,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "68": {
+   "vertex": 14973,
+   "pixel_dist": 2.34,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "69": {
+   "vertex": 12392,
+   "pixel_dist": 1.16,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "70": {
+   "vertex": 16778,
+   "pixel_dist": 1.97,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "71": {
+   "vertex": 9741,
+   "pixel_dist": 1.04,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "72": {
+   "vertex": 7817,
+   "pixel_dist": 0.57,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "73": {
+   "vertex": 20180,
+   "pixel_dist": 0.37,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "74": {
+   "vertex": 12755,
+   "pixel_dist": 0.58,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "75": {
+   "vertex": 17042,
+   "pixel_dist": 2.0,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "76": {
+   "vertex": 6016,
+   "pixel_dist": 0.39,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "77": {
+   "vertex": 10515,
+   "pixel_dist": 0.11,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "78": {
+   "vertex": 13555,
+   "pixel_dist": 0.35,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "79": {
+   "vertex": 5631,
+   "pixel_dist": 0.88,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "80": {
+   "vertex": 11086,
+   "pixel_dist": 0.54,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "81": {
+   "vertex": 20407,
+   "pixel_dist": 0.92,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "82": {
+   "vertex": 11312,
+   "pixel_dist": 0.55,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "83": {
+   "vertex": 3329,
+   "pixel_dist": 13.17,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "84": {
+   "vertex": 3329,
+   "pixel_dist": 7.09,
+   "weight": 0.5,
+   "region": "lips"
+  },
+  "85": {
+   "vertex": 3329,
+   "pixel_dist": 1.84,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "86": {
+   "vertex": 9211,
+   "pixel_dist": 1.41,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "87": {
+   "vertex": 14401,
+   "pixel_dist": 0.11,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "88": {
+   "vertex": 18076,
+   "pixel_dist": 0.22,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "89": {
+   "vertex": 12641,
+   "pixel_dist": 0.37,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "90": {
+   "vertex": 2874,
+   "pixel_dist": 1.1,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "91": {
+   "vertex": 20464,
+   "pixel_dist": 0.59,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "92": {
+   "vertex": 4257,
+   "pixel_dist": 0.2,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "93": {
+   "vertex": 6206,
+   "pixel_dist": 0.49,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "94": {
+   "vertex": 9679,
+   "pixel_dist": 1.74,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "95": {
+   "vertex": 13216,
+   "pixel_dist": 0.35,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "96": {
+   "vertex": 14006,
+   "pixel_dist": 0.41,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "97": {
+   "vertex": 17040,
+   "pixel_dist": 1.21,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "98": {
+   "vertex": 17029,
+   "pixel_dist": 1.73,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "99": {
+   "vertex": 9716,
+   "pixel_dist": 1.41,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "100": {
+   "vertex": 5659,
+   "pixel_dist": 1.36,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "101": {
+   "vertex": 2590,
+   "pixel_dist": 2.34,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "102": {
+   "vertex": 17023,
+   "pixel_dist": 0.66,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "103": {
+   "vertex": 17126,
+   "pixel_dist": 3.12,
+   "weight": 0.5,
+   "region": "jaw_outline"
+  },
+  "104": {
+   "vertex": 5715,
+   "pixel_dist": 0.63,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "105": {
+   "vertex": 13607,
+   "pixel_dist": 2.23,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "106": {
+   "vertex": 2679,
+   "pixel_dist": 4.0,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "107": {
+   "vertex": 16759,
+   "pixel_dist": 3.62,
+   "weight": 0.5,
+   "region": "brows"
+  },
+  "108": {
+   "vertex": 2765,
+   "pixel_dist": 2.67,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "109": {
+   "vertex": 17120,
+   "pixel_dist": 3.81,
+   "weight": 0.5,
+   "region": "jaw_outline"
+  },
+  "110": {
+   "vertex": 8271,
+   "pixel_dist": 1.66,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "111": {
+   "vertex": 17218,
+   "pixel_dist": 1.37,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "112": {
+   "vertex": 9598,
+   "pixel_dist": 0.41,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "113": {
+   "vertex": 16679,
+   "pixel_dist": 1.23,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "114": {
+   "vertex": 10983,
+   "pixel_dist": 1.29,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "115": {
+   "vertex": 2207,
+   "pixel_dist": 0.84,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "116": {
+   "vertex": 9724,
+   "pixel_dist": 0.58,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "117": {
+   "vertex": 12406,
+   "pixel_dist": 1.21,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "118": {
+   "vertex": 14994,
+   "pixel_dist": 1.46,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "119": {
+   "vertex": 21034,
+   "pixel_dist": 0.48,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "120": {
+   "vertex": 13244,
+   "pixel_dist": 0.9,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "121": {
+   "vertex": 17230,
+   "pixel_dist": 1.16,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "122": {
+   "vertex": 13647,
+   "pixel_dist": 2.42,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "123": {
+   "vertex": 2721,
+   "pixel_dist": 1.63,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "124": {
+   "vertex": 20663,
+   "pixel_dist": 1.08,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "125": {
+   "vertex": 2252,
+   "pixel_dist": 1.07,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "126": {
+   "vertex": 2230,
+   "pixel_dist": 1.6,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "127": {
+   "vertex": 19003,
+   "pixel_dist": 2.24,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "128": {
+   "vertex": 2524,
+   "pixel_dist": 1.36,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "129": {
+   "vertex": 17023,
+   "pixel_dist": 1.59,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "130": {
+   "vertex": 5219,
+   "pixel_dist": 1.61,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "131": {
+   "vertex": 2212,
+   "pixel_dist": 2.03,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "132": {
+   "vertex": 10932,
+   "pixel_dist": 4.98,
+   "weight": 0.5,
+   "region": "jaw_outline"
+  },
+  "133": {
+   "vertex": 8269,
+   "pixel_dist": 0.9,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "134": {
+   "vertex": 12327,
+   "pixel_dist": 1.07,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "135": {
+   "vertex": 14178,
+   "pixel_dist": 1.8,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "136": {
+   "vertex": 2331,
+   "pixel_dist": 5.47,
+   "weight": 0.5,
+   "region": "jaw_outline"
+  },
+  "137": {
+   "vertex": 15450,
+   "pixel_dist": 1.5,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "138": {
+   "vertex": 16751,
+   "pixel_dist": 9.11,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "139": {
+   "vertex": 2767,
+   "pixel_dist": 1.55,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "140": {
+   "vertex": 2887,
+   "pixel_dist": 33.99,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "141": {
+   "vertex": 12349,
+   "pixel_dist": 1.01,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "142": {
+   "vertex": 6954,
+   "pixel_dist": 0.95,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "143": {
+   "vertex": 13676,
+   "pixel_dist": 1.13,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "144": {
+   "vertex": 6566,
+   "pixel_dist": 0.31,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "145": {
+   "vertex": 20899,
+   "pixel_dist": 0.58,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "146": {
+   "vertex": 20460,
+   "pixel_dist": 0.44,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "147": {
+   "vertex": 2257,
+   "pixel_dist": 1.36,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "148": {
+   "vertex": 3329,
+   "pixel_dist": 45.61,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "149": {
+   "vertex": 14862,
+   "pixel_dist": 33.26,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "150": {
+   "vertex": 2331,
+   "pixel_dist": 21.4,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "151": {
+   "vertex": 1032,
+   "pixel_dist": 2.22,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "152": {
+   "vertex": 1662,
+   "pixel_dist": 47.46,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "153": {
+   "vertex": 9382,
+   "pixel_dist": 1.28,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "154": {
+   "vertex": 2515,
+   "pixel_dist": 0.79,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "155": {
+   "vertex": 12991,
+   "pixel_dist": 0.13,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "156": {
+   "vertex": 2319,
+   "pixel_dist": 1.07,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "157": {
+   "vertex": 8262,
+   "pixel_dist": 1.2,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "158": {
+   "vertex": 5322,
+   "pixel_dist": 0.34,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "159": {
+   "vertex": 8008,
+   "pixel_dist": 0.96,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "160": {
+   "vertex": 5350,
+   "pixel_dist": 0.54,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "161": {
+   "vertex": 13300,
+   "pixel_dist": 0.62,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "162": {
+   "vertex": 11026,
+   "pixel_dist": 1.79,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "163": {
+   "vertex": 4905,
+   "pixel_dist": 0.11,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "164": {
+   "vertex": 1260,
+   "pixel_dist": 0.31,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "165": {
+   "vertex": 10924,
+   "pixel_dist": 1.15,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "166": {
+   "vertex": 17007,
+   "pixel_dist": 1.5,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "167": {
+   "vertex": 5775,
+   "pixel_dist": 1.18,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "168": {
+   "vertex": 5492,
+   "pixel_dist": 1.83,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "169": {
+   "vertex": 2331,
+   "pixel_dist": 14.07,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "170": {
+   "vertex": 14862,
+   "pixel_dist": 25.04,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "171": {
+   "vertex": 3329,
+   "pixel_dist": 39.86,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "172": {
+   "vertex": 16751,
+   "pixel_dist": 13.52,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "173": {
+   "vertex": 16882,
+   "pixel_dist": 1.13,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "174": {
+   "vertex": 10951,
+   "pixel_dist": 0.94,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "175": {
+   "vertex": 1662,
+   "pixel_dist": 42.19,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "176": {
+   "vertex": 2887,
+   "pixel_dist": 39.92,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "177": {
+   "vertex": 10932,
+   "pixel_dist": 4.23,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "178": {
+   "vertex": 14498,
+   "pixel_dist": 0.7,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "179": {
+   "vertex": 9178,
+   "pixel_dist": 0.62,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "180": {
+   "vertex": 3322,
+   "pixel_dist": 0.23,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "181": {
+   "vertex": 10559,
+   "pixel_dist": 5.72,
+   "weight": 0.5,
+   "region": "lips"
+  },
+  "182": {
+   "vertex": 20466,
+   "pixel_dist": 9.93,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "183": {
+   "vertex": 7146,
+   "pixel_dist": 0.34,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "184": {
+   "vertex": 9995,
+   "pixel_dist": 0.1,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "185": {
+   "vertex": 15265,
+   "pixel_dist": 0.44,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "186": {
+   "vertex": 12712,
+   "pixel_dist": 0.39,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "187": {
+   "vertex": 14962,
+   "pixel_dist": 2.9,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "188": {
+   "vertex": 2579,
+   "pixel_dist": 0.85,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "189": {
+   "vertex": 17239,
+   "pixel_dist": 1.97,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "190": {
+   "vertex": 17228,
+   "pixel_dist": 1.33,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "191": {
+   "vertex": 7393,
+   "pixel_dist": 0.49,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "192": {
+   "vertex": 6969,
+   "pixel_dist": 1.75,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "193": {
+   "vertex": 5654,
+   "pixel_dist": 1.52,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "194": {
+   "vertex": 2887,
+   "pixel_dist": 16.6,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "195": {
+   "vertex": 9433,
+   "pixel_dist": 1.25,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "196": {
+   "vertex": 2532,
+   "pixel_dist": 1.14,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "197": {
+   "vertex": 29,
+   "pixel_dist": 0.94,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "198": {
+   "vertex": 5591,
+   "pixel_dist": 1.62,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "199": {
+   "vertex": 1662,
+   "pixel_dist": 33.51,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "200": {
+   "vertex": 1662,
+   "pixel_dist": 23.34,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "201": {
+   "vertex": 3329,
+   "pixel_dist": 21.42,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "202": {
+   "vertex": 14862,
+   "pixel_dist": 1.11,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "203": {
+   "vertex": 2049,
+   "pixel_dist": 1.91,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "204": {
+   "vertex": 9616,
+   "pixel_dist": 10.11,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "205": {
+   "vertex": 8288,
+   "pixel_dist": 3.52,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "206": {
+   "vertex": 2275,
+   "pixel_dist": 2.12,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "207": {
+   "vertex": 16858,
+   "pixel_dist": 2.45,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "208": {
+   "vertex": 3329,
+   "pixel_dist": 31.5,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "209": {
+   "vertex": 10914,
+   "pixel_dist": 1.91,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "210": {
+   "vertex": 14910,
+   "pixel_dist": 7.04,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "211": {
+   "vertex": 2216,
+   "pixel_dist": 17.45,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "212": {
+   "vertex": 8286,
+   "pixel_dist": 1.67,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "213": {
+   "vertex": 9633,
+   "pixel_dist": 2.27,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "214": {
+   "vertex": 14960,
+   "pixel_dist": 0.98,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "215": {
+   "vertex": 9633,
+   "pixel_dist": 11.11,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "216": {
+   "vertex": 16689,
+   "pixel_dist": 2.07,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "217": {
+   "vertex": 6982,
+   "pixel_dist": 0.82,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "218": {
+   "vertex": 2209,
+   "pixel_dist": 0.78,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "219": {
+   "vertex": 13576,
+   "pixel_dist": 2.28,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "220": {
+   "vertex": 14864,
+   "pixel_dist": 1.59,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "221": {
+   "vertex": 9756,
+   "pixel_dist": 3.17,
+   "weight": 0.5,
+   "region": "nose"
+  },
+  "222": {
+   "vertex": 9356,
+   "pixel_dist": 2.65,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "223": {
+   "vertex": 17207,
+   "pixel_dist": 2.06,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "224": {
+   "vertex": 20657,
+   "pixel_dist": 0.66,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "225": {
+   "vertex": 9264,
+   "pixel_dist": 0.71,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "226": {
+   "vertex": 13623,
+   "pixel_dist": 0.51,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "227": {
+   "vertex": 1847,
+   "pixel_dist": 1.04,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "228": {
+   "vertex": 15548,
+   "pixel_dist": 0.23,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "229": {
+   "vertex": 16655,
+   "pixel_dist": 2.24,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "230": {
+   "vertex": 6298,
+   "pixel_dist": 1.68,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "231": {
+   "vertex": 13577,
+   "pixel_dist": 0.52,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "232": {
+   "vertex": 2523,
+   "pixel_dist": 0.18,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "233": {
+   "vertex": 3303,
+   "pixel_dist": 0.67,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "234": {
+   "vertex": 18780,
+   "pixel_dist": 0.93,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "235": {
+   "vertex": 2243,
+   "pixel_dist": 1.14,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "236": {
+   "vertex": 9618,
+   "pixel_dist": 1.02,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "237": {
+   "vertex": 5693,
+   "pixel_dist": 0.41,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "238": {
+   "vertex": 13667,
+   "pixel_dist": 1.68,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "239": {
+   "vertex": 5691,
+   "pixel_dist": 0.11,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "240": {
+   "vertex": 2678,
+   "pixel_dist": 2.08,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "241": {
+   "vertex": 13622,
+   "pixel_dist": 2.22,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "242": {
+   "vertex": 12300,
+   "pixel_dist": 0.64,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "243": {
+   "vertex": 17195,
+   "pixel_dist": 0.62,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "244": {
+   "vertex": 5736,
+   "pixel_dist": 0.59,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "245": {
+   "vertex": 2542,
+   "pixel_dist": 1.84,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "246": {
+   "vertex": 8023,
+   "pixel_dist": 0.09,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "247": {
+   "vertex": 1802,
+   "pixel_dist": 2.04,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "248": {
+   "vertex": 12187,
+   "pixel_dist": 1.64,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "249": {
+   "vertex": 6736,
+   "pixel_dist": 0.12,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "250": {
+   "vertex": 504,
+   "pixel_dist": 0.6,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "251": {
+   "vertex": 742,
+   "pixel_dist": 0.86,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "252": {
+   "vertex": 5324,
+   "pixel_dist": 0.97,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "253": {
+   "vertex": 13291,
+   "pixel_dist": 0.13,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "254": {
+   "vertex": 10629,
+   "pixel_dist": 0.22,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "255": {
+   "vertex": 4974,
+   "pixel_dist": 2.13,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "256": {
+   "vertex": 14234,
+   "pixel_dist": 0.69,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "257": {
+   "vertex": 5224,
+   "pixel_dist": 1.3,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "258": {
+   "vertex": 20638,
+   "pixel_dist": 1.27,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "259": {
+   "vertex": 14819,
+   "pixel_dist": 1.91,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "260": {
+   "vertex": 20640,
+   "pixel_dist": 1.76,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "261": {
+   "vertex": 16211,
+   "pixel_dist": 1.31,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "262": {
+   "vertex": 1170,
+   "pixel_dist": 23.19,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "263": {
+   "vertex": 21133,
+   "pixel_dist": 1.8,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "264": {
+   "vertex": 1122,
+   "pixel_dist": 2.75,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "265": {
+   "vertex": 9469,
+   "pixel_dist": 1.44,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "266": {
+   "vertex": 8136,
+   "pixel_dist": 1.73,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "267": {
+   "vertex": 3631,
+   "pixel_dist": 0.23,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "268": {
+   "vertex": 78,
+   "pixel_dist": 0.89,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "269": {
+   "vertex": 17946,
+   "pixel_dist": 0.86,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "270": {
+   "vertex": 17331,
+   "pixel_dist": 0.46,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "271": {
+   "vertex": 17612,
+   "pixel_dist": 0.6,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "272": {
+   "vertex": 4073,
+   "pixel_dist": 0.44,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "273": {
+   "vertex": 14785,
+   "pixel_dist": 1.91,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "274": {
+   "vertex": 13452,
+   "pixel_dist": 0.61,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "275": {
+   "vertex": 16068,
+   "pixel_dist": 0.88,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "276": {
+   "vertex": 598,
+   "pixel_dist": 0.73,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "277": {
+   "vertex": 852,
+   "pixel_dist": 1.81,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "278": {
+   "vertex": 16381,
+   "pixel_dist": 2.07,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "279": {
+   "vertex": 492,
+   "pixel_dist": 1.65,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "280": {
+   "vertex": 12200,
+   "pixel_dist": 2.93,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "281": {
+   "vertex": 16260,
+   "pixel_dist": 0.81,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "282": {
+   "vertex": 20577,
+   "pixel_dist": 2.69,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "283": {
+   "vertex": 14723,
+   "pixel_dist": 1.31,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "284": {
+   "vertex": 12239,
+   "pixel_dist": 1.1,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "285": {
+   "vertex": 10818,
+   "pixel_dist": 3.04,
+   "weight": 0.5,
+   "region": "brows"
+  },
+  "286": {
+   "vertex": 8048,
+   "pixel_dist": 1.95,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "287": {
+   "vertex": 20013,
+   "pixel_dist": 0.68,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "288": {
+   "vertex": 12143,
+   "pixel_dist": 13.58,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "289": {
+   "vertex": 16365,
+   "pixel_dist": 1.25,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "290": {
+   "vertex": 6858,
+   "pixel_dist": 1.44,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "291": {
+   "vertex": 10758,
+   "pixel_dist": 0.83,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "292": {
+   "vertex": 7250,
+   "pixel_dist": 0.4,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "293": {
+   "vertex": 13437,
+   "pixel_dist": 1.6,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "294": {
+   "vertex": 16382,
+   "pixel_dist": 1.53,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "295": {
+   "vertex": 5446,
+   "pixel_dist": 3.38,
+   "weight": 0.5,
+   "region": "brows"
+  },
+  "296": {
+   "vertex": 16118,
+   "pixel_dist": 3.86,
+   "weight": 0.5,
+   "region": "brows"
+  },
+  "297": {
+   "vertex": 16480,
+   "pixel_dist": 2.36,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "298": {
+   "vertex": 13520,
+   "pixel_dist": 1.71,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "299": {
+   "vertex": 6886,
+   "pixel_dist": 2.54,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "300": {
+   "vertex": 5457,
+   "pixel_dist": 1.32,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "301": {
+   "vertex": 9551,
+   "pixel_dist": 1.56,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "302": {
+   "vertex": 11253,
+   "pixel_dist": 0.48,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "303": {
+   "vertex": 1724,
+   "pixel_dist": 0.31,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "304": {
+   "vertex": 1462,
+   "pixel_dist": 0.29,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "305": {
+   "vertex": 8206,
+   "pixel_dist": 1.39,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "306": {
+   "vertex": 10401,
+   "pixel_dist": 0.47,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "307": {
+   "vertex": 14368,
+   "pixel_dist": 0.53,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "308": {
+   "vertex": 17868,
+   "pixel_dist": 0.2,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "309": {
+   "vertex": 8161,
+   "pixel_dist": 0.83,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "310": {
+   "vertex": 8560,
+   "pixel_dist": 0.19,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "311": {
+   "vertex": 19937,
+   "pixel_dist": 0.49,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "312": {
+   "vertex": 7189,
+   "pixel_dist": 0.04,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "313": {
+   "vertex": 1660,
+   "pixel_dist": 12.5,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "314": {
+   "vertex": 1660,
+   "pixel_dist": 7.72,
+   "weight": 0.5,
+   "region": "lips"
+  },
+  "315": {
+   "vertex": 13103,
+   "pixel_dist": 3.41,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "316": {
+   "vertex": 9784,
+   "pixel_dist": 0.24,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "317": {
+   "vertex": 9785,
+   "pixel_dist": 0.08,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "318": {
+   "vertex": 3854,
+   "pixel_dist": 0.39,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "319": {
+   "vertex": 5815,
+   "pixel_dist": 0.48,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "320": {
+   "vertex": 16077,
+   "pixel_dist": 1.14,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "321": {
+   "vertex": 7740,
+   "pixel_dist": 1.12,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "322": {
+   "vertex": 518,
+   "pixel_dist": 0.32,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "323": {
+   "vertex": 18636,
+   "pixel_dist": 0.23,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "324": {
+   "vertex": 8998,
+   "pixel_dist": 0.14,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "325": {
+   "vertex": 1496,
+   "pixel_dist": 0.39,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "326": {
+   "vertex": 16398,
+   "pixel_dist": 0.97,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "327": {
+   "vertex": 13493,
+   "pixel_dist": 2.04,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "328": {
+   "vertex": 6858,
+   "pixel_dist": 1.43,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "329": {
+   "vertex": 14764,
+   "pixel_dist": 1.58,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "330": {
+   "vertex": 848,
+   "pixel_dist": 2.4,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "331": {
+   "vertex": 16381,
+   "pixel_dist": 1.63,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "332": {
+   "vertex": 993,
+   "pixel_dist": 2.66,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "333": {
+   "vertex": 16526,
+   "pixel_dist": 0.21,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "334": {
+   "vertex": 217,
+   "pixel_dist": 2.41,
+   "weight": 1.0,
+   "region": "brows"
+  },
+  "335": {
+   "vertex": 7727,
+   "pixel_dist": 2.47,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "336": {
+   "vertex": 450,
+   "pixel_dist": 3.15,
+   "weight": 0.5,
+   "region": "brows"
+  },
+  "337": {
+   "vertex": 1034,
+   "pixel_dist": 2.85,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "338": {
+   "vertex": 8234,
+   "pixel_dist": 2.74,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "339": {
+   "vertex": 14664,
+   "pixel_dist": 1.22,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "340": {
+   "vertex": 8229,
+   "pixel_dist": 2.1,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "341": {
+   "vertex": 832,
+   "pixel_dist": 0.44,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "342": {
+   "vertex": 13336,
+   "pixel_dist": 0.7,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "343": {
+   "vertex": 16315,
+   "pixel_dist": 2.18,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "344": {
+   "vertex": 458,
+   "pixel_dist": 0.48,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "345": {
+   "vertex": 11431,
+   "pixel_dist": 1.1,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "346": {
+   "vertex": 16584,
+   "pixel_dist": 0.69,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "347": {
+   "vertex": 20549,
+   "pixel_dist": 1.71,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "348": {
+   "vertex": 1631,
+   "pixel_dist": 2.7,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "349": {
+   "vertex": 8249,
+   "pixel_dist": 1.43,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "350": {
+   "vertex": 13538,
+   "pixel_dist": 0.62,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "351": {
+   "vertex": 12206,
+   "pixel_dist": 2.31,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "352": {
+   "vertex": 10860,
+   "pixel_dist": 1.78,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "353": {
+   "vertex": 5120,
+   "pixel_dist": 0.78,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "354": {
+   "vertex": 503,
+   "pixel_dist": 0.31,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "355": {
+   "vertex": 6811,
+   "pixel_dist": 2.12,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "356": {
+   "vertex": 12809,
+   "pixel_dist": 0.42,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "357": {
+   "vertex": 8258,
+   "pixel_dist": 1.59,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "358": {
+   "vertex": 16381,
+   "pixel_dist": 2.85,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "359": {
+   "vertex": 423,
+   "pixel_dist": 0.76,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "360": {
+   "vertex": 463,
+   "pixel_dist": 1.56,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "361": {
+   "vertex": 1111,
+   "pixel_dist": 7.39,
+   "weight": 0.5,
+   "region": "jaw_outline"
+  },
+  "362": {
+   "vertex": 16240,
+   "pixel_dist": 0.77,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "363": {
+   "vertex": 14733,
+   "pixel_dist": 1.11,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "364": {
+   "vertex": 9421,
+   "pixel_dist": 5.99,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "365": {
+   "vertex": 9421,
+   "pixel_dist": 12.76,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "366": {
+   "vertex": 384,
+   "pixel_dist": 0.83,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "367": {
+   "vertex": 6797,
+   "pixel_dist": 9.7,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "368": {
+   "vertex": 16541,
+   "pixel_dist": 2.12,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "369": {
+   "vertex": 1170,
+   "pixel_dist": 32.08,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "370": {
+   "vertex": 14756,
+   "pixel_dist": 0.5,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "371": {
+   "vertex": 9442,
+   "pixel_dist": 0.81,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "372": {
+   "vertex": 574,
+   "pixel_dist": 1.12,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "373": {
+   "vertex": 14514,
+   "pixel_dist": 0.37,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "374": {
+   "vertex": 6573,
+   "pixel_dist": 0.69,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "375": {
+   "vertex": 19975,
+   "pixel_dist": 0.55,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "376": {
+   "vertex": 9461,
+   "pixel_dist": 1.47,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "377": {
+   "vertex": 1660,
+   "pixel_dist": 45.2,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "378": {
+   "vertex": 467,
+   "pixel_dist": 31.05,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "379": {
+   "vertex": 16441,
+   "pixel_dist": 22.3,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "380": {
+   "vertex": 5261,
+   "pixel_dist": 0.98,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "381": {
+   "vertex": 12960,
+   "pixel_dist": 0.42,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "382": {
+   "vertex": 764,
+   "pixel_dist": 0.29,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "383": {
+   "vertex": 10770,
+   "pixel_dist": 0.71,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "384": {
+   "vertex": 19385,
+   "pixel_dist": 1.76,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "385": {
+   "vertex": 7978,
+   "pixel_dist": 0.65,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "386": {
+   "vertex": 20736,
+   "pixel_dist": 1.14,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "387": {
+   "vertex": 8004,
+   "pixel_dist": 0.83,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "388": {
+   "vertex": 5058,
+   "pixel_dist": 0.78,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "389": {
+   "vertex": 14782,
+   "pixel_dist": 3.94,
+   "weight": 0.5,
+   "region": "jaw_outline"
+  },
+  "390": {
+   "vertex": 19374,
+   "pixel_dist": 0.62,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "391": {
+   "vertex": 13418,
+   "pixel_dist": 1.06,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "392": {
+   "vertex": 16365,
+   "pixel_dist": 1.16,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "393": {
+   "vertex": 13720,
+   "pixel_dist": 1.27,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "394": {
+   "vertex": 16441,
+   "pixel_dist": 13.26,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "395": {
+   "vertex": 6776,
+   "pixel_dist": 22.69,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "396": {
+   "vertex": 1660,
+   "pixel_dist": 39.61,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "397": {
+   "vertex": 552,
+   "pixel_dist": 14.46,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "398": {
+   "vertex": 12959,
+   "pixel_dist": 1.03,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "399": {
+   "vertex": 13444,
+   "pixel_dist": 0.54,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "400": {
+   "vertex": 1170,
+   "pixel_dist": 38.09,
+   "weight": 0.25,
+   "region": "jaw_outline"
+  },
+  "401": {
+   "vertex": 8789,
+   "pixel_dist": 6.84,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "402": {
+   "vertex": 1354,
+   "pixel_dist": 0.67,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "403": {
+   "vertex": 14262,
+   "pixel_dist": 0.67,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "404": {
+   "vertex": 9423,
+   "pixel_dist": 0.79,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "405": {
+   "vertex": 1287,
+   "pixel_dist": 4.48,
+   "weight": 0.5,
+   "region": "lips"
+  },
+  "406": {
+   "vertex": 1170,
+   "pixel_dist": 8.94,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "407": {
+   "vertex": 175,
+   "pixel_dist": 0.2,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "408": {
+   "vertex": 17287,
+   "pixel_dist": 0.36,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "409": {
+   "vertex": 6785,
+   "pixel_dist": 0.53,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "410": {
+   "vertex": 17714,
+   "pixel_dist": 0.26,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "411": {
+   "vertex": 981,
+   "pixel_dist": 2.17,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "412": {
+   "vertex": 16319,
+   "pixel_dist": 1.94,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "413": {
+   "vertex": 1628,
+   "pixel_dist": 2.64,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "414": {
+   "vertex": 9576,
+   "pixel_dist": 1.91,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "415": {
+   "vertex": 11232,
+   "pixel_dist": 0.7,
+   "weight": 1.0,
+   "region": "lips"
+  },
+  "416": {
+   "vertex": 16106,
+   "pixel_dist": 1.67,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "417": {
+   "vertex": 10820,
+   "pixel_dist": 0.21,
+   "weight": 1.0,
+   "region": "nose"
+  },
+  "418": {
+   "vertex": 1170,
+   "pixel_dist": 14.55,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "419": {
+   "vertex": 12189,
+   "pixel_dist": 1.42,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "420": {
+   "vertex": 16055,
+   "pixel_dist": 1.19,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "421": {
+   "vertex": 1660,
+   "pixel_dist": 21.31,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "422": {
+   "vertex": 5434,
+   "pixel_dist": 2.95,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "423": {
+   "vertex": 300,
+   "pixel_dist": 1.37,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "424": {
+   "vertex": 12127,
+   "pixel_dist": 7.35,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "425": {
+   "vertex": 16213,
+   "pixel_dist": 1.41,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "426": {
+   "vertex": 14708,
+   "pixel_dist": 2.45,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "427": {
+   "vertex": 9495,
+   "pixel_dist": 3.69,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "428": {
+   "vertex": 1660,
+   "pixel_dist": 31.28,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "429": {
+   "vertex": 13407,
+   "pixel_dist": 0.6,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "430": {
+   "vertex": 16441,
+   "pixel_dist": 4.62,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "431": {
+   "vertex": 467,
+   "pixel_dist": 14.79,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "432": {
+   "vertex": 510,
+   "pixel_dist": 2.13,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "433": {
+   "vertex": 16119,
+   "pixel_dist": 4.74,
+   "weight": 0.5,
+   "region": "face_other"
+  },
+  "434": {
+   "vertex": 16444,
+   "pixel_dist": 0.98,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "435": {
+   "vertex": 12143,
+   "pixel_dist": 11.43,
+   "weight": 0.25,
+   "region": "face_other"
+  },
+  "436": {
+   "vertex": 12126,
+   "pixel_dist": 2.6,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "437": {
+   "vertex": 606,
+   "pixel_dist": 1.73,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "438": {
+   "vertex": 16178,
+   "pixel_dist": 0.81,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "439": {
+   "vertex": 494,
+   "pixel_dist": 2.06,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "440": {
+   "vertex": 10850,
+   "pixel_dist": 1.1,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "441": {
+   "vertex": 12268,
+   "pixel_dist": 3.01,
+   "weight": 0.5,
+   "region": "nose"
+  },
+  "442": {
+   "vertex": 6901,
+   "pixel_dist": 1.39,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "443": {
+   "vertex": 16565,
+   "pixel_dist": 0.24,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "444": {
+   "vertex": 9571,
+   "pixel_dist": 1.15,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "445": {
+   "vertex": 16570,
+   "pixel_dist": 1.76,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "446": {
+   "vertex": 6773,
+   "pixel_dist": 0.49,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "447": {
+   "vertex": 18541,
+   "pixel_dist": 0.78,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "448": {
+   "vertex": 16210,
+   "pixel_dist": 0.12,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "449": {
+   "vertex": 15528,
+   "pixel_dist": 0.64,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "450": {
+   "vertex": 14661,
+   "pixel_dist": 0.88,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "451": {
+   "vertex": 16004,
+   "pixel_dist": 1.12,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "452": {
+   "vertex": 16249,
+   "pixel_dist": 1.19,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "453": {
+   "vertex": 8257,
+   "pixel_dist": 1.23,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "454": {
+   "vertex": 11453,
+   "pixel_dist": 0.95,
+   "weight": 1.0,
+   "region": "jaw_outline"
+  },
+  "455": {
+   "vertex": 494,
+   "pixel_dist": 0.59,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "456": {
+   "vertex": 12128,
+   "pixel_dist": 1.06,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "457": {
+   "vertex": 6862,
+   "pixel_dist": 0.23,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "458": {
+   "vertex": 5475,
+   "pixel_dist": 1.65,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "459": {
+   "vertex": 6860,
+   "pixel_dist": 0.44,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "460": {
+   "vertex": 13488,
+   "pixel_dist": 1.19,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "461": {
+   "vertex": 16197,
+   "pixel_dist": 1.66,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "462": {
+   "vertex": 14704,
+   "pixel_dist": 0.98,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "463": {
+   "vertex": 330,
+   "pixel_dist": 0.93,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "464": {
+   "vertex": 1633,
+   "pixel_dist": 2.03,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "465": {
+   "vertex": 13539,
+   "pixel_dist": 1.9,
+   "weight": 1.0,
+   "region": "face_other"
+  },
+  "466": {
+   "vertex": 5345,
+   "pixel_dist": 1.89,
+   "weight": 1.0,
+   "region": "eyes"
+  },
+  "467": {
+   "vertex": 5404,
+   "pixel_dist": 0.02,
+   "weight": 1.0,
+   "region": "face_other"
+  }
+ }
+}

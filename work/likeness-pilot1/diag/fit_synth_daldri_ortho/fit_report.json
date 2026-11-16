@@ -1,0 +1,127 @@
+{
+ "source": "synthetic from Daldri wrapped head (in-sample test)",
+ "frame": "image_2d_plus_depth",
+ "n_components": 13,
+ "lambda": 0.05,
+ "coefficients": [
+  -1.0019,
+  0.6733,
+  -0.13821,
+  -0.3737,
+  0.15054,
+  0.2116,
+  -0.02045,
+  0.02128,
+  0.06019,
+  0.03579,
+  0.04188,
+  -0.0294,
+  -0.02236
+ ],
+ "coefficients_sigma": [
+  -0.85,
+  1.08,
+  -0.332,
+  -1.202,
+  0.518,
+  0.832,
+  -0.091,
+  0.113,
+  0.349,
+  0.221,
+  0.311,
+  -0.298,
+  -0.254
+ ],
+ "clamped": false,
+ "occluded_downweighted_n": 0,
+ "occluded_downweighted": [],
+ "mean_err": 1.334,
+ "median_err": 1.059,
+ "max_err": 5.439,
+ "err_units": "% of face width (2D)",
+ "per_region": {
+  "brows": {
+   "n": 20,
+   "mean_err": 1.985,
+   "max_err": 4.458
+  },
+  "eyes": {
+   "n": 32,
+   "mean_err": 0.562,
+   "max_err": 1.203
+  },
+  "face_other": {
+   "n": 327,
+   "mean_err": 1.209,
+   "max_err": 3.42
+  },
+  "jaw_outline": {
+   "n": 36,
+   "mean_err": 2.374,
+   "max_err": 5.439
+  },
+  "lips": {
+   "n": 40,
+   "mean_err": 1.664,
+   "max_err": 3.217
+  },
+  "nose": {
+   "n": 13,
+   "mean_err": 1.474,
+   "max_err": 2.842
+  }
+ },
+ "worst_landmarks": [
+  {
+   "landmark": 152,
+   "region": "jaw_outline",
+   "err": 5.439
+  },
+  {
+   "landmark": 176,
+   "region": "jaw_outline",
+   "err": 4.527
+  },
+  {
+   "landmark": 334,
+   "region": "brows",
+   "err": 4.458
+  },
+  {
+   "landmark": 296,
+   "region": "brows",
+   "err": 4.4
+  },
+  {
+   "landmark": 148,
+   "region": "jaw_outline",
+   "err": 4.285
+  },
+  {
+   "landmark": 378,
+   "region": "jaw_outline",
+   "err": 4.083
+  },
+  {
+   "landmark": 149,
+   "region": "jaw_outline",
+   "err": 3.993
+  },
+  {
+   "landmark": 377,
+   "region": "jaw_outline",
+   "err": 3.974
+  },
+  {
+   "landmark": 400,
+   "region": "jaw_outline",
+   "err": 3.74
+  },
+  {
+   "landmark": 67,
+   "region": "jaw_outline",
+   "err": 3.687
+  }
+ ]
+}

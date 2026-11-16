@@ -1,0 +1,180 @@
+{
+ "source": "landmarks/identity_landmarks.json",
+ "frame": "image_2d_plus_depth",
+ "n_components": 13,
+ "lambda": 0.2,
+ "coefficients": [
+  0.02636,
+  0.41046,
+  0.15975,
+  -0.42805,
+  -0.31897,
+  -0.23129,
+  0.06349,
+  -0.04367,
+  0.12161,
+  0.12475,
+  0.10689,
+  -0.02845,
+  -0.04819
+ ],
+ "coefficients_sigma": [
+  0.022,
+  0.658,
+  0.384,
+  -1.376,
+  -1.098,
+  -0.909,
+  0.284,
+  -0.232,
+  0.705,
+  0.769,
+  0.794,
+  -0.289,
+  -0.548
+ ],
+ "clamped": false,
+ "occluded_downweighted_n": 52,
+ "occluded_downweighted": [
+  7,
+  33,
+  46,
+  52,
+  53,
+  55,
+  63,
+  65,
+  66,
+  70,
+  105,
+  107,
+  133,
+  144,
+  145,
+  153,
+  154,
+  155,
+  157,
+  158,
+  159,
+  160,
+  161,
+  163,
+  173,
+  246,
+  249,
+  263,
+  276,
+  282,
+  283,
+  285,
+  293,
+  295,
+  296,
+  300,
+  334,
+  336,
+  362,
+  373,
+  374,
+  380,
+  381,
+  382,
+  384,
+  385,
+  386,
+  387,
+  388,
+  390,
+  398,
+  466
+ ],
+ "mean_err": 6.424,
+ "median_err": 5.768,
+ "max_err": 19.651,
+ "err_units": "% of face width (2D)",
+ "per_region": {
+  "brows": {
+   "n": 20,
+   "mean_err": 10.822,
+   "max_err": 17.64
+  },
+  "eyes": {
+   "n": 32,
+   "mean_err": 5.352,
+   "max_err": 7.449
+  },
+  "face_other": {
+   "n": 327,
+   "mean_err": 5.646,
+   "max_err": 15.451
+  },
+  "jaw_outline": {
+   "n": 36,
+   "mean_err": 12.193,
+   "max_err": 19.651
+  },
+  "lips": {
+   "n": 40,
+   "mean_err": 5.668,
+   "max_err": 9.018
+  },
+  "nose": {
+   "n": 13,
+   "mean_err": 8.208,
+   "max_err": 14.821
+  }
+ },
+ "worst_landmarks": [
+  {
+   "landmark": 10,
+   "region": "jaw_outline",
+   "err": 19.651
+  },
+  {
+   "landmark": 67,
+   "region": "jaw_outline",
+   "err": 19.143
+  },
+  {
+   "landmark": 109,
+   "region": "jaw_outline",
+   "err": 18.881
+  },
+  {
+   "landmark": 338,
+   "region": "jaw_outline",
+   "err": 17.883
+  },
+  {
+   "landmark": 66,
+   "region": "brows",
+   "err": 17.64
+  },
+  {
+   "landmark": 288,
+   "region": "jaw_outline",
+   "err": 17.189
+  },
+  {
+   "landmark": 397,
+   "region": "jaw_outline",
+   "err": 16.838
+  },
+  {
+   "landmark": 105,
+   "region": "brows",
+   "err": 16.427
+  },
+  {
+   "landmark": 103,
+   "region": "jaw_outline",
+   "err": 15.648
+  },
+  {
+   "landmark": 297,
+   "region": "jaw_outline",
+   "err": 15.624
+  }
+ ]
+}

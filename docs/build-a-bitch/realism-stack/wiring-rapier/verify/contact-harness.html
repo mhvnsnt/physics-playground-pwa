@@ -1,0 +1,254 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Contact Rig — verification harness (lane 12)</title>
+<style>body{margin:0;background:#111;color:#ddd;font-family:monospace}canvas{display:block}#log{position:fixed;left:8px;top:8px;font-size:12px;white-space:pre}</style>
+</head><body>
+<div id="log">booting…</div>
+<script src="/assets/three.min.js"></script>
+<script src="/assets/fflate.min.js"></script>
+<script src="/assets/GLTFLoader.js"></script>
+<script src="/assets/rig.js"></script>
+<script src="/assets/humanoid.js"></script>
+<script src="/bvh078/build/index.umd.cjs"></script>
+<script src="/payload/lab/core/contact-rig.js"></script>
+<script src="/payload/lab/core/contact-bvh.js"></script>
+<script type="module">
+import * as RapierModule from '/assets/rapier.mjs';
+window.__contact = { phase: 'boot', errors: [], frames: [], events: [], phaseLog: [], done: false };
+const logEl = document.getElementById('log');
+function say(s) { logEl.textContent = s; }
+try {
+  const R = RapierModule.default || RapierModule;
+  await R.init();
+  window.RAPIER = R;
+  const THREE = window.THREE;
+  const renderer = new THREE.WebGLRenderer({ antialias: false });
+  renderer.setSize(480, 270);
+  renderer.setPixelRatio(1);
+  document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1a1d24);
+  const camera = new THREE.PerspectiveCamera(45, 480 / 270, 0.1, 100);
+  camera.position.set(0.4, 1.5, 5.2);
+  camera.lookAt(0, 0.95, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.1));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.2); dl.position.set(2, 4, 3); scene.add(dl);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshStandardMaterial({ color: 0x2a2f3a }));
+  ground.rotation.x = -Math.PI / 2; scene.add(ground);
+  const grid = new THREE.GridHelper(6, 12, 0x556677, 0x334455); scene.add(grid);
+
+  const loader = new THREE.GLTFLoader();
+  function loadGLB(url) {
+    return new Promise((res, rej) => loader.load(url, g => res(g), undefined, e => rej(e)));
+  }
+  function normalize(obj, name) {
+    obj.traverse(o => { if (o.isSkinnedMesh) o.frustumCulled = false; });
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = box.getSize(new THREE.Vector3());
+    const s = 1.75 / Math.max(size.y, 0.01);
+    obj.scale.setScalar(s);
+    const box2 = new THREE.Box3().setFromObject(obj);
+    obj.position.y -= box2.min.y;
+    obj.updateMatrixWorld(true);
+    const bones = [];
+    obj.traverse(o => { if (o.isBone) bones.push(o.name); });
+    const skinned = [];
+    obj.traverse(o => { if (o.isSkinnedMesh) skinned.push({ name: o.name, verts: o.geometry.attributes.position.count, tris: (o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3) }); });
+    return { heightM: +(size.y * s).toFixed(2), bones: bones.length, boneNames: bones.slice(0, 40), skinned, clips: (obj.animations || []).map(a => a.name) };
+  }
+  const gA = await loadGLB('/assets/business_man.glb');
+  const gB = await loadGLB('/assets/business_man.glb');
+  const infoA = normalize(gA.scene, 'businessman');
+  const infoB = normalize(gB.scene, 'knight');
+  infoA.clips = (gA.animations || []).map(a => a.name);
+  infoB.clips = (gB.animations || []).map(a => a.name);
+  gA.scene.position.set(-0.5, 0, 0); gA.scene.rotation.y = Math.PI / 2;
+  gB.scene.position.set(1.4, 0, 0); gB.scene.rotation.y = -Math.PI / 2;
+  scene.add(gA.scene); scene.add(gB.scene);
+  gA.scene.updateMatrixWorld(true); gB.scene.updateMatrixWorld(true);
+
+  window.ContactRig.createWorld(R);
+  const rigA = window.ContactRig.addModel(gA.scene, 'businessman');
+  const rigB = window.ContactRig.addModel(gB.scene, 'businessman2');
+  const buildReport = window.ContactRig.buildReport();
+  let regionsA = null, regionsB = null, regionError = null;
+  try {
+    regionsA = window.ContactBVH.buildRegions(gA.scene, rigA);
+    regionsB = window.ContactBVH.buildRegions(gB.scene, rigB);
+  } catch (e) { regionError = String(e); }
+
+  // capsule wireframes from RAPIER BODIES (proves colliders track bones)
+  const viz = new THREE.Group(); scene.add(viz);
+  [rigA, rigB].forEach((rig, i) => {
+    rig.links.forEach(l => {
+      const geo = new THREE.CapsuleGeometry(l.radius, l.halfHeight * 2, 4, 8);
+      const mat = new THREE.MeshBasicMaterial({ color: i === 0 ? 0x35c4ff : 0xff9f35, wireframe: true, transparent: true, opacity: 0.6 });
+      const mesh = new THREE.Mesh(geo, mat);
+      viz.add(mesh); l._viz = mesh;
+    });
+  });
+  const ptsGeo = new THREE.BufferGeometry();
+  ptsGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(48 * 3), 3));
+  const pts = new THREE.Points(ptsGeo, new THREE.PointsMaterial({ color: 0xff3355, size: 0.035 }));
+  pts.frustumCulled = false; viz.add(pts);
+
+  // mixers: idle clip if present — prefer a plain Idle over a combat idle.
+  // First tier must name Idle_Loop explicitly: a bare /idle/i pick takes
+  // the UAL mannequin's Crouch_Idle_Loop (it sorts before Idle_Loop)
+  // and crouches the model (found in run-5 probing).
+  function idleMixer(g) {
+    if (!g.animations || !g.animations.length) return null;
+    const m = new THREE.AnimationMixer(g.scene);
+    const idle = g.animations.find(a => /^(.*\|)?(Idle|Idle_Loop|Unarmed_Idle)$/i.test(a.name))
+      || g.animations.find(a => /idle/i.test(a.name)) || g.animations[0];
+    if (idle) m.clipAction(idle).play();
+    return m;
+  }
+  const mixA = idleMixer(gA), mixB = idleMixer(gB);
+
+  const C = window.__contact;
+  C.buildReport = buildReport;
+  C.modelInfo = { A: infoA, B: infoB };
+  C.regionsA = regionsA ? regionsA.regions.map(r => ({ name: r.name, ok: r.ok, tris: r.tris, verts: r.verts, reason: r.reason || null })) : null;
+  C.regionsB = regionsB ? regionsB.regions.map(r => ({ name: r.name, ok: r.ok, tris: r.tris, verts: r.verts, reason: r.reason || null })) : null;
+  C.regionError = regionError;
+  C.bvhLoaded = !!(window.MeshBVHLib && window.MeshBVHLib.MeshBVH);
+  window.ContactRig.onContact(ev => { C.events.push(ev); });
+
+  function slotRegion(slot) {
+    if (slot === 'hips' || slot === 'chest' || /^spine/.test(slot)) return 'torso';
+    if (slot === 'neck' || slot === 'head') return 'head';
+    if (slot === 'uarmL' || slot === 'farmL' || slot === 'handL') return 'armL';
+    if (slot === 'uarmR' || slot === 'farmR' || slot === 'handR') return 'armR';
+    if (slot === 'thighL' || slot === 'shinL' || slot === 'footL') return 'legL';
+    if (slot === 'thighR' || slot === 'shinR' || slot === 'footR') return 'legR';
+    return null;
+  }
+
+  let phase = 'separate', phaseT = 0, frame = 0, t = 0, maxSamples = 256;
+  let firstTouchFrame = null, firstTouchT = null, pressDepth = null, bvhDepthAtPress = null;
+  let stepMsArr = [], bvhMsArr = [], syncMsArr = [], physMsArr = [], gapMsArr = [];
+  const clock = new THREE.Clock();
+  function setPhase(p) {
+    if (p !== phase) { phase = p; phaseT = 0; C.phase = p; C.phaseLog.push({ phase: p, frame, t: +t.toFixed(2) }); }
+  }
+  setPhase('separate');
+  /* One fixed 1/60 s simulation step. The rAF tick below runs SUBSTEPS
+   * per frame so sim time advances faster than swiftshader wall time
+   * (headless render is ~1-3 fps); the LAB runs one step per rAF. */
+  const FIXED_DT = 1 / 60, SUBSTEPS = 6;
+  function stepSim(dt) {
+    t += dt; frame++; phaseT += dt;
+    if (mixA) mixA.update(dt);
+    if (mixB) mixB.update(dt);
+    if (phase === 'separate') { gB.scene.position.x = 1.4; if (phaseT > 0.5) setPhase('approach'); }
+    else if (phase === 'approach') {
+      gB.scene.position.x -= 1.0 * dt;
+      if (C.events.some(e => e.type === 'contact-start')) setPhase('press');
+      else if (gB.scene.position.x < -0.4) setPhase('hold');
+    } else if (phase === 'press') {
+      gB.scene.position.x -= 0.5 * dt;
+      const m = window.ContactRig.getFrameMetrics();
+      /* Run 7: press stopped at 120 mm capsule overlap (shin pair),
+       * but the meshes still had 0 BVH depth — the pair probe proved
+       * the shin capsules (r 0.154 + 0.030) win the race by ~124 mm
+       * over the torso pair (r 0.102 + 0.085), and the UAL chest sits
+       * 0.18 m below the businessman's, so the torsos never meet.
+       * Run 8 uses identical partners (same proportions, chests
+       * aligned) and drives the press to 200 mm so the torso meshes
+       * genuinely interpenetrate and the BVH depth path reports > 0. */
+      if (m && m.maxPenetrationMm >= 200) { pressDepth = m.maxPenetrationMm; setPhase('hold'); }
+      else if (phaseT > 1.5) { pressDepth = m ? m.maxPenetrationMm : null; setPhase('hold'); }
+    } else if (phase === 'hold') {
+      const m = window.ContactRig.getFrameMetrics();
+      if (m) { pressDepth = Math.max(pressDepth || 0, m.maxPenetrationMm); if (m.bvhMaxDepthMm !== undefined) bvhDepthAtPress = m.bvhMaxDepthMm; }
+      if (phaseT > 1.2) setPhase('separate-back');
+    } else if (phase === 'separate-back') {
+      gB.scene.position.x += 2.0 * dt;
+      if (gB.scene.position.x >= 1.4 || phaseT > 2.5) { setPhase('done'); C.done = true; }
+    }
+    gB.scene.updateMatrixWorld(true); gA.scene.updateMatrixWorld(true);
+    const metrics = window.ContactRig.step(dt);
+    let bvh = null;
+    if (regionsA && regionsB && metrics && metrics.contacts > 0) {
+      const pairs = [];
+      metrics.regionPairs.forEach(rp => {
+        const ra = slotRegion(rp.regionA.split('-')[0]), rb = slotRegion(rp.regionB.split('-')[0]);
+        if (ra && rb) pairs.push({ regionA: ra, regionB: rb });
+      });
+      if (pairs.length) {
+        /* Run 3: a throw inside measureFrame aborted stepSim BEFORE
+         * the frame was recorded — all 81 contact frames vanished
+         * from C.frames (max contacts 0, no first-touch shot) while
+         * the events still fired. A BVH failure must be RECORDED,
+         * never frame-eating. */
+        try {
+          bvh = window.ContactBVH.measureFrame(regionsA, regionsB, pairs, { maxSamples });
+        } catch (e) {
+          C.bvhError = String(e && e.stack || e);
+          bvh = null;
+        }
+        if (bvh) {
+          metrics.bvhMs = bvh.totalMs; metrics.bvhMaxDepthMm = bvh.maxDepthMm;
+          metrics.contactPatchVerts = bvh.pairs.reduce((n, pr) => n + pr.insideVerts, 0);
+          if (bvh.nextMaxSamples) maxSamples = bvh.nextMaxSamples;
+          bvhMsArr.push(bvh.totalMs);
+        }
+      }
+    }
+    if (metrics) {
+      stepMsArr.push(metrics.capsuleStepMs);
+      syncMsArr.push(metrics.syncMs); physMsArr.push(metrics.physMs); gapMsArr.push(metrics.gapMs);
+      if (metrics.contacts > 0 && firstTouchFrame === null) { firstTouchFrame = frame; firstTouchT = +t.toFixed(2); }
+      C.frames.push({ frame, t: +t.toFixed(2), phase, gapMm: metrics.minGapMm, capDepthMm: metrics.maxPenetrationMm, bvhDepthMm: metrics.bvhMaxDepthMm !== undefined ? metrics.bvhMaxDepthMm : null, contacts: metrics.contacts, stepMs: metrics.capsuleStepMs, syncMs: metrics.syncMs, physMs: metrics.physMs, gapMs: metrics.gapMs, bvhMs: metrics.bvhMs !== undefined ? metrics.bvhMs : null, patchVerts: metrics.contactPatchVerts || 0 });
+      if (C.frames.length > 1200) C.frames.shift();
+    }
+    return { metrics, bvh };
+  }
+  function tick() {
+    requestAnimationFrame(tick);
+    clock.getDelta();
+    let last = { metrics: null, bvh: null };
+    for (let s = 0; s < SUBSTEPS && phase !== 'done'; s++) last = stepSim(FIXED_DT);
+    const metrics = last.metrics, bvh = last.bvh;
+    // viz from bodies
+    [rigA, rigB].forEach(rig => rig.links.forEach(l => {
+      if (!l._viz) return;
+      const tr = l.body.translation(), ro = l.body.rotation();
+      l._viz.position.set(tr.x, tr.y, tr.z);
+      l._viz.quaternion.set(ro.x, ro.y, ro.z, ro.w);
+    }));
+    const arr = ptsGeo.attributes.position.array;
+    const cloud = [];
+    if (bvh) bvh.pairs.forEach(pr => (pr.points || []).forEach(p => cloud.push(p)));
+    if (metrics) metrics.regionPairs.forEach(rp => (rp.points || []).forEach(p => cloud.push(p)));
+    for (let i = 0; i < 48; i++) {
+      const p = cloud[i];
+      arr[i * 3] = p ? p[0] : 0; arr[i * 3 + 1] = p ? p[1] : -10; arr[i * 3 + 2] = p ? p[2] : 0;
+    }
+    ptsGeo.attributes.position.needsUpdate = true;
+    const m0 = window.ContactRig.getFrameMetrics();
+    say('phase=' + phase + ' t=' + t.toFixed(1) + 's frame=' + frame +
+      '\ngap=' + (m0 ? m0.minGapMm : '—') + 'mm capDepth=' + (m0 ? m0.maxPenetrationMm : '—') +
+      'mm bvhDepth=' + (bvh ? bvh.maxDepthMm : '—') + 'mm contacts=' + (m0 ? m0.contacts : 0) +
+      '\nstepMs=' + (m0 ? m0.capsuleStepMs : '—') + ' bvhMs=' + (bvh ? bvh.totalMs : '—'));
+    renderer.render(scene, camera);
+    if (phase === 'done' && !C.summary) {
+      const med = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return +s[Math.floor(s.length / 2)].toFixed(2); };
+      const p95 = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return +s[Math.floor(s.length * 0.95)].toFixed(2); };
+      C.summary = { frames: frame, durationS: +t.toFixed(2), firstTouchFrame, firstTouchT, pressDepthMm: pressDepth, bvhDepthAtPressMm: bvhDepthAtPress,
+        events: C.events.length, contactStarts: C.events.filter(e => e.type === 'contact-start').length,
+        stepMsMedian: med(stepMsArr), stepMsP95: p95(stepMsArr),
+        syncMsMedian: med(syncMsArr), physMsMedian: med(physMsArr), gapMsMedian: med(gapMsArr),
+        bvhMsMedian: med(bvhMsArr), bvhMsP95: p95(bvhMsArr), bvhFrames: bvhMsArr.length,
+        maxSamplesEnd: maxSamples };
+      C.phaseLog.push({ phase: 'summary', frame, t: +t.toFixed(2) });
+    }
+  }
+  tick();
+} catch (e) {
+  window.__contact.errors.push(String(e && e.stack || e));
+  window.__contact.phase = 'error';
+  say('ERROR: ' + String(e && e.stack || e));
+}
+</script>
+</body></html>

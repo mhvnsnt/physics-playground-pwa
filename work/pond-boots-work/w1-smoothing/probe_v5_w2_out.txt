@@ -1,0 +1,162 @@
+PROBE_V7_JSON_BEGIN
+{
+ "2400": {
+  "upperArm_L": {
+   "long": [
+    0.627,
+    0.006,
+    -0.779
+   ],
+   "target": [
+    0.628,
+    0.0,
+    -0.778
+   ],
+   "err_deg": 0.33,
+   "hinge_from_Y_deg": 0.33
+  },
+  "upperArm_R": {
+   "long": [
+    -0.704,
+    0.112,
+    -0.701
+   ],
+   "target": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "err_deg": 6.46,
+   "hinge_from_Y_deg": 6.55
+  },
+  "lowerArm_L": {
+   "long": [
+    -0.988,
+    0.04,
+    -0.15
+   ],
+   "target": [
+    -0.989,
+    0.0,
+    -0.15
+   ],
+   "err_deg": 2.29,
+   "hinge_from_Y_deg": 4.2
+  },
+  "lowerArm_R": {
+   "long": [
+    -0.707,
+    0.034,
+    -0.706
+   ],
+   "target": [
+    -0.707,
+    0.0,
+    -0.707
+   ],
+   "err_deg": 1.93,
+   "hinge_from_Y_deg": 2.3
+  },
+  "upperLeg_L": {
+   "long": [
+    0.02,
+    0.0,
+    -1.0
+   ],
+   "target": [
+    0.028,
+    0.0,
+    -1.0
+   ],
+   "err_deg": 0.44,
+   "hinge_from_Y_deg": 0.44
+  },
+  "upperLeg_R": {
+   "long": [
+    -0.881,
+    0.007,
+    -0.472
+   ],
+   "target": [
+    -0.885,
+    0.0,
+    -0.466
+   ],
+   "err_deg": 0.59,
+   "hinge_from_Y_deg": 0.44
+  },
+  "lowerLeg_L": {
+   "long": [
+    0.974,
+    0.056,
+    -0.218
+   ],
+   "target": [
+    0.98,
+    0.0,
+    -0.199
+   ],
+   "err_deg": 3.38,
+   "hinge_from_Y_deg": 8.03
+  },
+  "lowerLeg_R": {
+   "long": [
+    0.583,
+    -0.038,
+    -0.812
+   ],
+   "target": [
+    0.566,
+    0.0,
+    -0.824
+   ],
+   "err_deg": 2.47,
+   "hinge_from_Y_deg": 8.37
+  },
+  "foot_L": {
+   "long": [
+    0.31,
+    -0.928,
+    -0.209
+   ],
+   "target": [
+    0.149,
+    0.0,
+    -0.989
+   ],
+   "err_deg": 75.38,
+   "hinge_from_Y_deg": 81.3
+  },
+  "foot_R": {
+   "long": [
+    0.053,
+    -0.958,
+    -0.282
+   ],
+   "target": [
+    -0.566,
+    0.0,
+    -0.824
+   ],
+   "err_deg": 78.35,
+   "hinge_from_Y_deg": 83.12
+  },
+  "belly": {
+   "dir": [
+    -0.0,
+    -0.959,
+    -0.282
+   ],
+   "from_up_deg": 106.36
+  },
+  "root": {
+   "mode": "XYZ",
+   "euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  }
+ }
+}
+PROBE_V7_JSON_END

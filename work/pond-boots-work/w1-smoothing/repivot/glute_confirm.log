@@ -1,0 +1,48 @@
+00:02.412  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+CONFIRM glute 1629 thigh 496
+CONFIRM (1) analytic bbox distance, glute vs step:
+  f1868 bbox-dist min 0.5320 median 0.9554  gluteZ 0.373..0.724
+  f1902 bbox-dist min 0.4637 median 0.8431  gluteZ 0.615..1.005
+  f1955 bbox-dist min 0.3261 median 0.7249  gluteZ 0.518..0.940
+  f1980 bbox-dist min 0.5344 median 0.9415  gluteZ 0.235..0.614
+  f2005 bbox-dist min 0.5706 median 0.9531  gluteZ 0.543..0.949
+  f2057 bbox-dist min 0.3507 median 0.7562  gluteZ 0.486..0.908
+  f2084 bbox-dist min 0.5508 median 0.9547  gluteZ 0.222..0.594
+  f2103 bbox-dist min 0.5161 median 0.9352  gluteZ 0.492..0.823
+CONFIRM (2) same indices read from MASKED evaluated mesh (re-indexed):
+  f1868 masked mesh verts: 18727 (orig 20911)
+    mis-indexed glute Z 0.079..1.361 med 0.791
+    correct glute Z      0.373..0.724 med 0.529
+  f1902 masked mesh verts: 18727 (orig 20911)
+    mis-indexed glute Z 0.334..1.763 med 1.019
+    correct glute Z      0.615..1.005 med 0.774
+  f1955 masked mesh verts: 18727 (orig 20911)
+    mis-indexed glute Z 0.287..1.758 med 0.957
+    correct glute Z      0.518..0.940 med 0.742
+  f2084 masked mesh verts: 18727 (orig 20911)
+    mis-indexed glute Z -0.079..1.158 med 0.719
+    correct glute Z      0.222..0.594 med 0.331
+CONFIRM (3) glute<->thigh self-contact:
+  no scipy: No module named 'scipy'
+  f1868 glute-thigh min 0.0561 med 0.1388 n<5mm -1 n<20mm -1
+  f1902 glute-thigh min 0.0205 med 0.2484 n<5mm -1 n<20mm -1
+  f1955 glute-thigh min 0.0548 med 0.1389 n<5mm -1 n<20mm -1
+  f2005 glute-thigh min 0.0134 med 0.2288 n<5mm -1 n<20mm -1
+  f2057 glute-thigh min 0.0552 med 0.1359 n<5mm -1 n<20mm -1
+  f2103 glute-thigh min 0.0134 med 0.2120 n<5mm -1 n<20mm -1
+CONFIRM (4) highest glute verts at f1902:
+   {'vert': 12246, 'rest': [-0.039, -0.351, 2.366], 'world_z': 1.004, 'world': [-2.064, -0.039, 1.004]}
+   {'vert': 8007, 'rest': [0.039, -0.351, 2.366], 'world_z': 1.004, 'world': [-2.064, 0.039, 1.004]}
+   {'vert': 12247, 'rest': [-0.06, -0.352, 2.368], 'world_z': 1.005, 'world': [-2.065, -0.06, 1.005]}
+   {'vert': 8008, 'rest': [0.06, -0.352, 2.368], 'world_z': 1.005, 'world': [-2.065, 0.06, 1.005]}
+   {'vert': 12373, 'rest': [-0.0, -0.343, 2.397], 'world_z': 1.005, 'world': [-2.095, -0.0, 1.005]}
+CONFIRM lowest glute verts at f2086:
+   {'vert': 5182, 'rest': [0.051, -0.158, 1.903], 'world_z': 0.219, 'world': [-1.514, 0.124, 0.219]}
+   {'vert': 5186, 'rest': [0.061, -0.162, 1.955], 'world_z': 0.219, 'world': [-1.57, 0.109, 0.219]}
+   {'vert': 5185, 'rest': [0.065, -0.181, 1.91], 'world_z': 0.229, 'world': [-1.524, 0.111, 0.229]}
+   {'vert': 5190, 'rest': [0.067, -0.182, 1.964], 'world_z': 0.235, 'world': [-1.579, 0.098, 0.235]}
+   {'vert': 5184, 'rest': [0.044, -0.155, 1.857], 'world_z': 0.235, 'world': [-1.471, 0.134, 0.235]}
+CONFIRM DONE -> glute_confirm_report.json
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

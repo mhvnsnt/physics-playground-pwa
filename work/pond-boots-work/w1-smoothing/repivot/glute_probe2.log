@@ -1,0 +1,42 @@
+00:01.941  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+PROBE objects: arm=<bpy_struct, Object("tsuyu rig") at 0x736b01c64120> tsuyu=<bpy_struct, Object("tsuyu") at 0x736b01c64820> step=<bpy_struct, Object("Step_W1") at 0x736b01c66420> floor=<bpy_struct, Object("Floor_W1") at 0x736b01c6dd20>
+PROBE wiggle_enable=False on Scene
+PROBE wiggle_enable=False on tsuyu rig
+PROBE active action: RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot
+PROBE removed 3 MASK modifiers from eval dup
+PROBE step world bbox min [-3.1532712  -0.25        0.07926568] max [-2.55327129  0.25        0.63967681]
+PROBE floor world bbox min [-3.         -3.         -0.20093983] max [ 3.          3.         -0.20093983]
+PROBE step scale (1.0, 1.0, 1.0) rot (0.0, 0.0, 0.0) loc (-2.853271245956421, 0.0, 0.35947123169898987)
+PROBE step modifiers: [('COLLISION', 'Collision')]
+PROBE floor modifiers: [('COLLISION', 'Collision')]
+PROBE step BVH built
+PROBE glute verts selected: 1629 (re-pivot report: 1629)
+PROBE dup vert count: 20911 (expect 20911)
+PROBE f1890 z 0.488..0.896 d_min 0.4383 inside_xy 0
+PROBE f1920 z 0.417..0.757 d_min 0.5050 inside_xy 0
+PROBE f1950 z 0.508..0.954 d_min 0.3552 inside_xy 0
+PROBE f1980 z 0.235..0.614 d_min 0.5344 inside_xy 0
+PROBE f2010 z 0.540..0.923 d_min 0.5252 inside_xy 0
+PROBE f2040 z 0.362..0.799 d_min 0.5105 inside_xy 0
+PROBE f2070 z 0.432..0.786 d_min 0.4445 inside_xy 0
+PROBE f2100 z 0.475..0.808 d_min 0.4980 inside_xy 0
+PROBE OVERALL: min 3D dist to step 0.3261 m at f1955
+PROBE OVERALL: glute Z range 0.219..1.005 ; step top 0.640 ; floor -0.201
+PROBE frames with any glute vert inside step XY footprint: 0
+PROBE median min-dist 0.4979 ; frames with d_min < 0.05: 0 ; < 0.03: 0
+PROBE closest verts at f1955:
+   {'vert': 5249, 'dist_m': 0.326121985912323, 'world': [-2.2568, 0.3093, 0.762], 'nearest_on_step': [-2.5533, 0.25, 0.6397]}
+   {'vert': 8674, 'dist_m': 0.3269807994365692, 'world': [-2.2644, 0.2848, 0.7889], 'nearest_on_step': [-2.5533, 0.25, 0.6397]}
+   {'vert': 9428, 'dist_m': 0.327200710773468, 'world': [-2.2556, -0.3101, 0.7614], 'nearest_on_step': [-2.5533, -0.25, 0.6397]}
+   {'vert': 13024, 'dist_m': 0.32764875888824463, 'world': [-2.2635, -0.2855, 0.7885], 'nearest_on_step': [-2.5533, -0.25, 0.6397]}
+   {'vert': 8673, 'dist_m': 0.3400469124317169, 'world': [-2.2493, 0.2899, 0.7867], 'nearest_on_step': [-2.5533, 0.25, 0.6397]}
+   {'vert': 13023, 'dist_m': 0.34085458517074585, 'world': [-2.2482, -0.2908, 0.7862], 'nearest_on_step': [-2.5533, -0.25, 0.6397]}
+   {'vert': 5669, 'dist_m': 0.34223777055740356, 'world': [-2.2547, 0.2703, 0.8057], 'nearest_on_step': [-2.5533, 0.25, 0.6397]}
+   {'vert': 9848, 'dist_m': 0.3428054749965668, 'world': [-2.2539, -0.2712, 0.8053], 'nearest_on_step': [-2.5533, -0.25, 0.6397]}
+   {'vert': 5254, 'dist_m': 0.34348955750465393, 'world': [-2.2383, 0.3145, 0.7605], 'nearest_on_step': [-2.5533, 0.25, 0.6397]}
+   {'vert': 9433, 'dist_m': 0.3449993431568146, 'world': [-2.2366, -0.3157, 0.7597], 'nearest_on_step': [-2.5533, -0.25, 0.6397]}
+PROBE bulge values: {"GluteBulge_L": {"1868": 0.7317, "1895": 0.0, "1920": 0.5098, "1974": 0.7524, "1998": 0.0, "2050": 0.7881, "2103": 0.0}, "GluteBulge_R": {"1868": 0.6143, "1895": 0.6574, "1920": 0.6026, "1974": 0.5141, "1998": 0.4693, "2050": 0.0, "2103": 0.7359}, "ThighBulge_L": {"1868": 1.0, "1895": 1.0, "1920": 1.0, "1974": 1.0, "1998": 1.0, "2050": 1.0, "2103": 1.0}, "ThighBulge_R": {"1868": 1.0, "1895": 1.0, "1920": 1.0, "1974": 1.0, "1998": 1.0, "2050": 1.0, "2103": 1.0}}
+PROBE DONE -> glute_probe_report.json
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit

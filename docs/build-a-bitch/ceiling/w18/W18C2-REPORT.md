@@ -1,6 +1,6 @@
 # W18C — SPEC C TOOL 2 BUILD REPORT (`secondary_controllers`)
 
-**Lane:** Spec C Tool 2 · **Date:** 2026-11-16 · **Status:** LANDED (PR #PENDING)
+**Lane:** Spec C Tool 2 · **Date:** 2026-11-16 · **Status:** LANDED (PR #220)
 **Spec:** `docs/build-a-bitch/ceiling/w18/NATIVE-PACKS-CLEAN-ROOM-SPEC.md` §C (Tool 2 only — the LAST of the three tools per §C.6: Tool 1 PR #215, Tool 3 PR #219, then Tool 2)
 **Proof model:** Adri (workhorse GLB) — knee + elbow (4 controllers per joint)
 **Proof video:** `~/workspace/your_files/adri-twist-secondary-w18c-tool2-20261116.mp4`

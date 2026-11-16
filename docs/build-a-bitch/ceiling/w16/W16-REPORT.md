@@ -279,7 +279,7 @@ the full verification stills set.
 
 - Lane: W16 (CEILING Phase 3) · 2026-11-16 · workdir
   `~/workspace/_ceiling-100-20261116/build/w16-mae-okyra/`
-- PR: (number on merge)
+- PR: #217 — branch `w16-mae-okyra`, merged 2026-11-16T22:44:33Z, merge commit cb769ee04c
 - Proof video: `~/workspace/your_files/mae-okyra-walk1-proof-w16-20261116.mp4`
   (sha256 `b3eeddf65f96635e6f515399846d126a0cb1e93adc1d439dc1e137708116293a`)
 - Retargeted clip GLB (held, workdir): `out/LAFAN1_walk1_MaeOkyra_v3.glb`

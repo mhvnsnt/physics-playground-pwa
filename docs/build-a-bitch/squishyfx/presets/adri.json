@@ -1,0 +1,105 @@
+{
+ "schema": "squishyfx.preset/1",
+ "model": "Adri",
+ "glb": "examples/adri/Adri.glb (sha256 e717a9ae61768a2663bbf48024f59e163065aa8cc91032397c847e016bc13a70, 22,852v, 727-joint Rigify)",
+ "maskThreshold": 0.08,
+ "zones": [
+  {
+   "zone": "breasts",
+   "preset": "Soft Flesh",
+   "stiffness": 0.45,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 18,
+   "rippleSpeedMs": 1.2,
+   "rippleDecay": 0.55,
+   "slapAmp": 1.0,
+   "source": [
+    "lBreast",
+    "rBreast",
+    "lAreola",
+    "rAreola",
+    "lNipple",
+    "rNipple"
+   ]
+  },
+  {
+   "zone": "thighs",
+   "preset": "Memory Foam",
+   "stiffness": 0.35,
+   "damping": 0.92,
+   "mass": 1.2,
+   "maxDispMm": 14,
+   "rippleSpeedMs": 0.6,
+   "rippleDecay": 0.8,
+   "slapAmp": 0.8,
+   "source": [
+    "DEF-thigh.L",
+    "DEF-thigh.R",
+    "DEF-thigh.L.001",
+    "DEF-thigh.R.001"
+   ]
+  },
+  {
+   "zone": "belly",
+   "preset": "Heavy Fat",
+   "stiffness": 0.22,
+   "damping": 0.5,
+   "mass": 2.0,
+   "maxDispMm": 38,
+   "rippleSpeedMs": 0.7,
+   "rippleDecay": 0.45,
+   "slapAmp": 1.6,
+   "region": {
+    "anchors": [
+     "DEF-spine.002",
+     "DEF-spine.003",
+     "DEF-spine.004"
+    ],
+    "radius": 0.26
+   },
+   "notes": "Mid-spine anchors: belly verts are weighted to DEF-spine.002-.004, not the chain ends (measured 2026-11-16)."
+  },
+  {
+   "zone": "glutes",
+   "preset": "Glute Jiggle",
+   "stiffness": 0.3,
+   "damping": 0.45,
+   "mass": 1.6,
+   "maxDispMm": 30,
+   "rippleSpeedMs": 0.9,
+   "rippleDecay": 0.5,
+   "slapAmp": 1.4,
+   "region": {
+    "anchors": [
+     "pelvis",
+     "Hips",
+     "DEF-thigh.L",
+     "DEF-thigh.R"
+    ],
+    "radius": 0.24
+   },
+   "kickGain": 4.9,
+   "tuningNote": "kickGain 4.9 (2026-11-16): Glute Jiggle bone gain 4.0 x REGION_BOOST 1.65 = 6.6 effective peaked only 24.7 mm on a hard apex slap (the apex hit lands on the region edge where the mask is thinner than the old centroid hit, which peaked 30). 4.9 x 1.65 = 8.1 effective targets the 30 mm glute clamp."
+  }
+ ],
+ "trigger": {
+  "default": "sphere",
+  "modes": [
+   "sphere",
+   "plane"
+  ],
+  "duration": 1.2
+ },
+ "bone": {
+  "stiffness": 60,
+  "damping": 1.4,
+  "gravity": 1.0,
+  "sizes": {}
+ },
+ "tuning_note": "Numbers are OUR tuning from the named preset feel (BEHAVIOR-SPEC.md section 5) + headless-harness eye-tuning 2026-11-16. The vendor publishes no parameter values; nothing here is copied from the paid SquishyFX add-on.",
+ "notes": [
+  "No glute/butt bone exists on Adri (inventory MODELS.md 2.1) \u2014 glutes are a REGION mask (pelvis/thigh weights x radial falloff), labelled as such.",
+  "Belly has no dedicated bone anywhere \u2014 region mask from DEF-spine weights x radial falloff."
+ ]
+}

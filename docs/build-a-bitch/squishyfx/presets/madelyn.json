@@ -1,0 +1,78 @@
+{
+  "schema": "squishyfx.preset/1",
+  "model": "Madelyn",
+  "glb": "examples/madelyn/Madelyn.glb (sha256 a3ad8fd00531d164683ff07fc88ae29667839355a4ff67825530b1a455e86b9c, 64,844v, 522-joint control rig, 0 morph targets \u2014 served file contradicts the 170-joint/153-morph note, see inventory section 8)",
+  "maskThreshold": 0.08,
+  "zones": [
+    {
+      "zone": "breasts",
+      "preset": "Soft Flesh",
+      "stiffness": 0.45,
+      "damping": 0.55,
+      "mass": 1.0,
+      "maxDispMm": 18,
+      "rippleSpeedMs": 1.2,
+      "rippleDecay": 0.55,
+      "slapAmp": 1.0,
+      "source": [
+        "LeftBreast1",
+        "LeftBreast2",
+        "LeftBreast3",
+        "RightBreast1",
+        "RightBreast2",
+        "RightBreast3"
+      ]
+    },
+    {
+      "zone": "glutes",
+      "preset": "Glute Jiggle",
+      "stiffness": 0.3,
+      "damping": 0.45,
+      "mass": 1.6,
+      "maxDispMm": 30,
+      "rippleSpeedMs": 0.9,
+      "rippleDecay": 0.5,
+      "slapAmp": 1.4,
+      "source": [
+        "LeftButtock",
+        "LeftButt",
+        "RightButtock",
+        "RightButt"
+      ]
+    },
+    {
+      "zone": "thighs",
+      "preset": "Memory Foam",
+      "stiffness": 0.35,
+      "damping": 0.92,
+      "mass": 1.2,
+      "maxDispMm": 14,
+      "rippleSpeedMs": 0.6,
+      "rippleDecay": 0.8,
+      "slapAmp": 0.8,
+      "source": [
+        "thigh_stretch.l",
+        "thigh_stretch.r"
+      ]
+    }
+  ],
+  "trigger": {
+    "default": "sphere",
+    "modes": [
+      "sphere",
+      "plane"
+    ],
+    "duration": 1.2
+  },
+  "bone": {
+    "stiffness": 60,
+    "damping": 1.4,
+    "gravity": 1.0,
+    "sizes": {}
+  },
+  "tuning_note": "Numbers are OUR tuning from the named preset feel (BEHAVIOR-SPEC.md section 5) + headless-harness eye-tuning 2026-11-16. The vendor publishes no parameter values; nothing here is copied from the paid SquishyFX add-on.",
+  "notes": [
+    "3-segment breast chains + buttock/butt bones \u2014 bone-spring layer PRIMARY, surface layer rides along.",
+    "Belly: no dedicated belly bone \u2014 not wired in v1 (same as Scarlett)."
+  ]
+}

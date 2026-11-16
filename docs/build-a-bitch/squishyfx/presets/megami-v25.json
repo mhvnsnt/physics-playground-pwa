@@ -1,0 +1,100 @@
+{
+ "schema": "squishyfx.preset/1",
+ "model": "Megami v25",
+ "glb": "release megami-facebody-20261110 megami-angel-graft-v25.glb (md5 3df087588bdc0e0700bae6381638dd98, 484,099v, 470-joint Parvati; body geometry-5 38,878v + 6,664 morphs; hair 384,602v excluded \u2014 no zone joints)",
+ "maskThreshold": 0.08,
+ "zones": [
+  {
+   "zone": "breasts",
+   "preset": "Soft Flesh",
+   "stiffness": 0.45,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 18,
+   "rippleSpeedMs": 1.2,
+   "rippleDecay": 0.55,
+   "slapAmp": 1.0,
+   "source": [
+    "lBreast",
+    "rBreast",
+    "lAreola",
+    "rAreola",
+    "lNipple",
+    "rNipple"
+   ],
+   "kickGain": 8.5,
+   "tuningNote": "kickGain 8.5 (2026-11-16): the breast apex particle (breast tip) carries only 0.2 breast-bone weight, so its mask pins it hard (invMass 0.4) \u2014 Soft Flesh bone gain 1.7 peaked only 3.6 mm on a hard apex slap (mean 0.26 mm, 0 particles over 10 mm). 8.5 targets the 18 mm hard-slap peak; soft touch should scale by the force factor."
+  },
+  {
+   "zone": "chest",
+   "preset": "Soft Flesh",
+   "stiffness": 0.45,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 18,
+   "rippleSpeedMs": 1.2,
+   "rippleDecay": 0.55,
+   "slapAmp": 1.0,
+   "source": [
+    "chest.twk",
+    "chest-1.twk"
+   ]
+  },
+  {
+   "zone": "glutes",
+   "preset": "Glute Jiggle",
+   "stiffness": 0.3,
+   "damping": 0.45,
+   "mass": 1.6,
+   "maxDispMm": 30,
+   "rippleSpeedMs": 0.9,
+   "rippleDecay": 0.5,
+   "slapAmp": 1.4,
+   "region": {
+    "anchors": [
+     "pelvis.twk",
+     "Hips"
+    ],
+    "radius": 0.28
+   },
+   "kickGain": 13.0,
+   "tuning": "kickGain 13.0 (vs behavior 4.0): the 0.28 m region mask is diffuse/thin-weighted \u2014 threw 12.8 mm at 4.0, 20.3 mm at 9.0 (sublinear; measured 2026-11-16); 13.0 targets ~30 mm."
+  },
+  {
+   "zone": "thighs",
+   "preset": "Memory Foam",
+   "stiffness": 0.35,
+   "damping": 0.92,
+   "mass": 1.2,
+   "maxDispMm": 14,
+   "rippleSpeedMs": 0.6,
+   "rippleDecay": 0.8,
+   "slapAmp": 0.8,
+   "source": [
+    "thigh.bend.twk.L",
+    "thigh.bend.twk.R",
+    "thigh.twist.twk.L",
+    "thigh.twist.twk.R"
+   ]
+  }
+ ],
+ "trigger": {
+  "default": "sphere",
+  "modes": [
+   "sphere",
+   "plane"
+  ],
+  "duration": 1.2
+ },
+ "bone": {
+  "stiffness": 60,
+  "damping": 1.4,
+  "gravity": 1.0,
+  "sizes": {}
+ },
+ "tuning_note": "Numbers are OUR tuning from the named preset feel (BEHAVIOR-SPEC.md section 5) + headless-harness eye-tuning 2026-11-16. The vendor publishes no parameter values; nothing here is copied from the paid SquishyFX add-on.",
+ "notes": [
+  "No glute/butt bone on v25 (inventory 2.3) \u2014 glutes are a REGION mask (pelvis.twk/Hips weights x radial falloff).",
+  "v25 has 0 animations \u2014 slap proofs drive the model in the harness, not from a clip."
+ ]
+}

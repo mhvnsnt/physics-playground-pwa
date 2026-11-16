@@ -1,0 +1,119 @@
+{
+  "schema": "squishyfx.preset/1",
+  "model": "three-bodies set",
+  "glb": "Adri (glb/Adri.glb 14,509,328 B) + Megami (glb/Megami.glb 20,051,688 B, 52-bone WH_Skeleton) + Kiriko (glb/Kiriko.glb 5,286,424 B) \u2014 three rig families (Rigify / WH 52-bone / Genesis 246); zones are per-model, never one global setting",
+  "maskThreshold": 0.08,
+  "zones": [
+    {
+      "zone": "adri-breasts",
+      "preset": "Soft Flesh",
+      "stiffness": 0.45,
+      "damping": 0.55,
+      "mass": 1.0,
+      "maxDispMm": 18,
+      "rippleSpeedMs": 1.2,
+      "rippleDecay": 0.55,
+      "slapAmp": 1.0,
+      "source": [
+        "lBreast",
+        "rBreast",
+        "lAreola",
+        "rAreola",
+        "lNipple",
+        "rNipple"
+      ]
+    },
+    {
+      "zone": "adri-glutes",
+      "preset": "Glute Jiggle",
+      "stiffness": 0.3,
+      "damping": 0.45,
+      "mass": 1.6,
+      "maxDispMm": 30,
+      "rippleSpeedMs": 0.9,
+      "rippleDecay": 0.5,
+      "slapAmp": 1.4,
+      "region": {
+        "anchors": [
+          "pelvis",
+          "Hips",
+          "DEF-thigh.L",
+          "DEF-thigh.R"
+        ],
+        "radius": 0.2
+      }
+    },
+    {
+      "zone": "megami-glutes",
+      "preset": "Glute Jiggle",
+      "stiffness": 0.3,
+      "damping": 0.45,
+      "mass": 1.6,
+      "maxDispMm": 30,
+      "rippleSpeedMs": 0.9,
+      "rippleDecay": 0.5,
+      "slapAmp": 1.4,
+      "region": {
+        "anchors": [
+          "Hips"
+        ],
+        "radius": 0.18
+      }
+    },
+    {
+      "zone": "kiriko-breasts",
+      "preset": "Soft Flesh",
+      "stiffness": 0.45,
+      "damping": 0.55,
+      "mass": 1.0,
+      "maxDispMm": 18,
+      "rippleSpeedMs": 1.2,
+      "rippleDecay": 0.55,
+      "slapAmp": 1.0,
+      "source": [
+        "lBreast",
+        "rBreast",
+        "lAreola",
+        "rAreola",
+        "lNipple",
+        "rNipple"
+      ]
+    },
+    {
+      "zone": "kiriko-glutes",
+      "preset": "Glute Jiggle",
+      "stiffness": 0.3,
+      "damping": 0.45,
+      "mass": 1.6,
+      "maxDispMm": 30,
+      "rippleSpeedMs": 0.9,
+      "rippleDecay": 0.5,
+      "slapAmp": 1.4,
+      "region": {
+        "anchors": [
+          "pelvis"
+        ],
+        "radius": 0.18
+      }
+    }
+  ],
+  "trigger": {
+    "default": "sphere",
+    "modes": [
+      "sphere",
+      "plane"
+    ],
+    "duration": 1.2
+  },
+  "bone": {
+    "stiffness": 60,
+    "damping": 1.4,
+    "gravity": 1.0,
+    "sizes": {}
+  },
+  "tuning_note": "Numbers are OUR tuning from the named preset feel (BEHAVIOR-SPEC.md section 5) + headless-harness eye-tuning 2026-11-16. The vendor publishes no parameter values; nothing here is copied from the paid SquishyFX add-on.",
+  "notes": [
+    "Proof-set preset: the harness applies adri.json / megami-served.json / kiriko.json per model; this file records the SET-level zones for the three-bodies proof run.",
+    "Megami here is the 52-bone three-bodies build (no breast bones) \u2014 region masks only."
+  ]
+}

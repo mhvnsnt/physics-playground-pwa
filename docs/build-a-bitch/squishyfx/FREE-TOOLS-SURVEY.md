@@ -1,0 +1,137 @@
+# FREE Jiggle / Soft-Body Tools for Blender — Survey
+
+**Lane:** SQUISHYFX-NATIVE (Build-A-Bitch line) — research only.
+**Date:** 2026-11-16. **Method:** each tool verified from its OWN page/repo via web search + direct page read. Nothing downloaded, bought, or cracked. The paid SquishyFX add-on was NOT downloaded.
+**Bar (from CHECKPOINT.md):** (a) no proxy, no decimation, no rig strip — jiggle runs ON the topology that came with the model; (b) force-reactive jiggle; (c) ripple / slap-wave propagation; (d) real-time; (e) per-zone tuning from the model's own bone weights / DAZ groups / vertex groups.
+
+## Headline finding
+
+**No free tool found does all of SquishyFX.** The paid reference (SquishyFX v3.49, $15, Superhive) is the only surveyed tool combining surface fat-jiggle + Ripple + Slap Wave, real-time, no-bake, no-proxy, on the dense mesh, with masks from bone weights/DAZ groups. Two of the brief's "free" candidates are in fact **paid** (Goo Physics $20, Softbody PRO ~$120 storefront — see below), and the two cloth-proxy automators **fail the no-proxy bar by design**. The free stack that passes the bar is therefore a **composition**, not a single drop-in:
+
+1. **Blender 5.2 native Geometry Nodes + XPBD Solver** — the surface/flesh engine to build on (direct on dense mesh, free, GPL).
+2. **EXea Jiggle** (or Jiggle Physics) — the bone-spring engine for chains/hair/accessories and for any zone that has jiggle bones.
+3. **Softbody PRO 3.0 docs as study reference only** — its public documentation describes the closest behaviour to the target; its `.blend` is paid and licence-unstated, so study the docs, clean-room rebuild, never download the file.
+
+## Comparison table
+
+| Tool | Source | Licence (exact, as found) | Price | Blender | How it works | Proxy? | Runs on original dense mesh, no proxy? | Real-time? | Force-reactive jiggle? | Ripple / slap-wave? | Zones from weights / vertex groups? |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Blender native (5.2 GN + XPBD)** | blender.org / code.blender.org | GPL (Blender itself) | $0 | 5.2 LTS (XPBD); legacy sims 3.6+ | GN Simulation Zones + XPBD Solver node + Cloth/Hair Dynamics assets; legacy Soft Body + Cloth modifiers | No | **YES** — modifier/node tree sits on the mesh itself | Viewport-live (GN sim); legacy sims need bake | Yes, via XPBD constraints + effectors/colliders | Buildable (custom constraints / wave propagation in nodes) — not shipped as a preset | Yes — pin groups / vertex groups / attribute masks |
+| **EXea Jiggle** | https://extensions.blender.org/add-ons/exea-jiggle/ ; https://github.com/asnise/EXeaJiggle | **GPL-3.0** (GitHub repo LICENSE + metadata) | $0 | 4.2+ / 5.x (README: 3.0–5.2+) | Bone spring physics on pose bones; Jiggle Layers; chain setup w/ falloff | No | **YES** — touches bones only, mesh/topology untouched | **Yes**, live viewport | Yes (spring: stiffness/damping/gravity) | No — no surface wave | Yes, per-layer (Hair/Chest/Clothes/Tail); per-bone tuning |
+| **Jiggle Physics (naelstrof)** | https://extensions.blender.org/add-ons/jiggle-physics/ ; https://github.com/naelstrof/blender-jiggle-physics | **GPL** (Extensions listing "Free · GPL"; GitHub repo GPL-3.0) | $0 | 4.2–5.0 / 4.5 (v4.5.3, Aug 2026) | Bone Verlet solver (same solver family as Unity Jiggle Physics); squash & stretch; keyframed + sim can combine | No | **YES** — bones only | **Yes**, "reasonably performant within the viewport" | Yes (Verlet, 0–1 params) | No — no surface wave | Per-bone; presets (saved/loaded, incl. defaults) |
+| **Wiggle Bones (Hans_Xwh)** | https://extensions.blender.org/add-ons/wiggle-bones/ ; https://github.com/Hans-xwh/wiggle-bones | **GPL-3.0** (Extensions page: "GNU General Public License, Version 3") | $0 | 4.5 LTS+ per Extensions; README says 5.0+ (discrepancy — test on 4.5) | Bone springy rigid bodies; pinning solvers Forward/Backwards/Mixed/Dual; mesh/collection collision (friction/bounce/stick) | No | **YES** — bones only | **Yes** | Yes (spring rigid bodies) | No — no surface wave | Per-bone head/tail; pinning |
+| **Softbody PRO 3.0 [XPBD]** | https://www.patreon.com/MadihsonNSFW/posts/softbody-pro-3-0-163563142 ; docs: https://docs.google.com/document/d/1bECmfme7Ge4DMguJy9UklSvUZnjE8skp8rN_g59BQPY | **None stated** anywhere found — NOT verified free/open | **NOT free — see §6.** Patreon post metadata says "Price: 0 USD" but the storefront product "MadihsonNSFW Softbody PRO [for creators] / V3.0.1" is listed **$120** (50%-off sale Oct 2026); the `.blend` download post is locked ("join to unlock") | 5.2.x+ only (v3.0.0, 2026-07-11; v3.0.1, 2026-09-25) | Geometry Nodes appended to the mesh, on Blender 5.2's native XPBD solver; volume-preserving flesh; pinch/grab (2 slots); Squish, Compression Wrinkles, Contact Marks; Enable Simulation master switch; v3.0.1 adds cloth module, Extra Mass, Corrective Smooth, Jiggle Influence, Area Density Mass | No | **YES** — append geonode, paint jiggle area, point at obstacle collection; no proxy, no decimation | GN sim (viewport playback; bake path exists) — not SquishyFX-style no-bake instant deformer | Yes — real XPBD flesh, returns to animated shape, no sag/deflate | Not as a named Ripple/Slap Wave — collision-driven wobble only; no travelling wave effect listed | **Yes** — paint jiggle area (vertex-group style) + obstacle collection |
+| **RitTools** | https://ritcrom.itch.io/rittools | **GPL-3.0-or-later** (itch page: "License: code — GPL-3.0-or-later") | $0 free tier; PRO price not stated on itch page (link to app.lava.top/ritcrom) | 5.1 / 5.2 | Cloth sim; presets chest/belly/glutes/thighs; tested 15+ models | **YES — cube proxy is the free mode** | **NO (free tier)** — see §1 | Bake-based (panel bake); not claimed real-time | Yes, cloth-driven | No ripple/wave listed | Presets per body part; fine-tuning tab is PRO-only |
+| **JiggleGen (pathnode)** | https://superhivemarket.com/products/jigglegen ; https://www.blendkit.com/asset-gallery-detail/57d51658-1be8-4e1e-8210-e0b75c2a7341/ ; https://pathnode.gumroad.com/l/jigglegen | **Not stated** on Superhive/Blendkit pages checked | **$15.00 USD — NOT free** (Superhive + Blendkit; Blendkit shows $15 / $10.05 sale) | 3.2+ (core); GN Cloth backend 5.2+ | Automates cloth-proxy creation: vertex group → Simulation Mesh + Collision Mesh, Cloth modifier, Surface Deform bind-back; Classic Cloth (default) or GN Cloth (experimental, 5.2+); Hair Cage from hair curves | **YES — proxy is the method** | **NO** — original untouched, but sim runs on a generated proxy mesh, not the dense mesh | Cloth sim (bake/playback); not real-time deformer | Yes, cloth-driven | No ripple/wave listed | **Yes** — vertex groups define each zone; per-region settings + presets (Breast, Hair, Meat, Cloth, Leather…) |
+| **Goo Physics (DillonGoo)** | https://dillongoo.gumroad.com/l/goo-physics ; https://superhivemarket.com/products/goo-physics ; https://www.patreon.com/dillongoo/posts/add-ons-goo-is-155232358 | **Not stated** on Gumroad/Superhive pages checked | **$20+ — NOT free.** Gumroad $20+, Superhive $20.00. (Patreon post metadata "Price: 0 USD" is the post, not the product. Third-party "free download" mirrors e.g. aeblender.com are unofficial — do NOT use.) | Blender 4.1–5.2 / Goo Engine 4.1–4.4 | 3 modes: Cloth, Soft Body, Geo Nodes; custom GN setup for anime movement; bone-chain presets Hair_Fringe / Hair_Side / Hair_Ponytail; auto-wind, collisions, preset library | No proxy stated (bone + GN based) | Mesh not decimated by the tool (bone/GN driven) — but paid, so out of scope as a free pick | Stylised, viewport-driven; bake path not detailed on store page | Yes (jiggle settings, bone chains) | No named ripple/slap-wave | Bone-chain presets; per-preset tuning |
+| **Spring Bones (artellblender)** | https://github.com/artellblender/springbones | **Not verified** — no licence statement found on the repo page in this survey (Blender Python add-ons must be GPL-compatible, but do not assert an exact licence) | $0 | Old builds ≤4.1; **broken on 4.2/4.3/4.5** per user reports; author rewrite for 5.0: sim "not fully functioning but usable" | Per-bone spring dynamics; bone collision | No | YES — bones only | Viewport (when working) | Yes (spring) | No | Per-bone |
+| **SquishyFX (REFERENCE ONLY — paid, do not buy/download/crack)** | https://superhivemarket.com/products/squishyfx | Proprietary (paid vendor licence; exact text not extracted — not needed, not used) | **$15.00** full; vendor lists a free *limited* version ($0–$15 tier) — lane did NOT download it per brief | 4.2 LTS–5.3 | Geometry Nodes, 6 effects (Squish, Squish & Inflate, Fat Jiggle, Ripple, Penetration, +1) on one collision core; non-destructive; 14 presets | **No** — vendor tutorial: "no proxies needed" | **YES** — direct on mesh | **Yes**, no bake, no sim cache | **Yes** — Fat Jiggle rebuilt: reacts to hit force, contact area moves most, settles naturally | **Yes** — Ripple (waves radiate from impact point) + NEW Slap Wave (plane sweep / expanding sphere on every slap) | **Yes** — works out of the box on masks from bone weights and DAZ groups |
+
+## Per-tool sections
+
+### 1. RitTools — FAILS the no-proxy bar (free tier)
+- **Source:** https://ritcrom.itch.io/rittools — read directly 2026-11-16.
+- **Licence / price:** code GPL-3.0-or-later; free tier $0; PRO via https://app.lava.top/ritcrom (price not stated on the itch page).
+- **Blender:** 5.1 / 5.2.
+- **How it works:** Step 1 on its own page: "Shape a cube roughly around the body part. It snaps to the body on its own…" and "Builds the cloth proxy, pin groups and body binding for you." Presets: chest, belly, glutes (with automatic support from below), thighs. Tested on 15+ character models plus several game models. Panel bake; error checker with one-click fixes.
+- **CRITICAL — proxy question, answered:** the free version's ONLY mode is the cube proxy — "Cube proxy mode + mirror" is listed under "✅ Included in Free". There is no free no-proxy mode. PRO adds "From Vertices mode: the fastest way. Click, grow the selection, create" plus auto-fit, hooks (direct control, hand grabs), fine-tuning tab (influence area, binding), realistic hair (beta), extended bake. "From Vertices" *sounds* like direct-on-mesh, but (a) it is paid, price unstated, (b) the page never says it eliminates the proxy — it may still build a sim mesh from the selection. **Verdict: free tier FAILS bar (a) outright. Do not wire the free tier. PRO is unverified — do not assume it passes; if the parent ever wants it checked, the check is: buy nothing, ask the vendor / read the PRO docs for whether From Vertices still generates a proxy mesh.**
+- **Other gaps:** no ripple/slap-wave, no stated real-time mode (bake-based), per-zone fine tuning is PRO-gated.
+
+### 2. JiggleGen — FAILS the no-proxy bar AND is paid
+- **Source:** Superhive https://superhivemarket.com/products/jigglegen ; Blendkit https://www.blendkit.com/asset-gallery-detail/57d51658-1be8-4e1e-8210-e0b75c2a7341/ ; docs https://superhivemarket.com/products/jigglegen/docs .
+- **Licence / price:** licence not stated on the pages checked; **$15.00 USD** (Blendkit shows $15 / $10.05). Not free.
+- **Blender:** 3.2+ core; Geometry Nodes Cloth backend requires 5.2+.
+- **How it works:** "JiggleGen is an addon that creates and manages proxy meshes for cloth simulations." Vertex group → Simulation Mesh + Collision Mesh, Cloth modifier, bound back to the original with Surface Deform. Non-destructive to the original (model/rig/materials/UVs/shape keys unchanged). Two backends per region: Classic Cloth Modifier (default, stable) or Geometry Nodes Cloth (experimental, 5.2+ "Cloth Dynamics"). Hair Cage: builds a jiggle-ready proxy from hair strand curves, sims through the same cloth pipeline, drives the original hair. Presets incl. Breast, Funny Ears, Hair Curves, plus (v2.0) Cloth, Paper, Hair, Leather, Plants, Meat. v2.0 (Sep 2026) is a full rewrite.
+- **Verdict:** the proxy is the architecture, not an option — **FAILS bar (a) by design**, and fails the free requirement too. Useful only as a reference for how a proxy pipeline is automated; not a wire-in candidate. Note its own FAQ warns the target should be low-resolution, one-sided, no separate islands — the opposite of our dense native topology.
+
+### 3. Goo Physics — PAID ($20), not free; bone/GN based, no proxy stated
+- **Source:** Gumroad https://dillongoo.gumroad.com/l/goo-physics ($20+); Superhive https://superhivemarket.com/products/goo-physics ($20.00); Patreon launch post https://www.patreon.com/dillongoo/posts/add-ons-goo-is-155232358 .
+- **Licence / price:** licence not stated on store pages checked; **$20**. The brief's "free download" does not hold on the vendor's own stores. A third-party site (aeblender.com) hosts a "free download" — unofficial mirror, do not use.
+- **Blender:** 4.1–5.2, or Goo Engine 4.1–4.4. v1.0.6 update Aug 27, 2026.
+- **How it works:** three simulation modes (Cloth, Soft Body, Geo Nodes); custom Geometry Nodes setup "specifically to achieve a more anime movement"; cloth setup uses native Blender Cloth as its basis (per 80.lv); bone-chain presets Hair_Fringe (short), Hair_Side (medium 3–5 bones), Hair_Ponytail (long); auto-wind generator, collisions, preset library. One-click "Add Physics".
+- **Verdict:** fails the free requirement. Technically it does not decimate/proxy the mesh (bone + GN driven), so it passes (a) in principle — but price + unstated licence keep it out of the free stack. Reference only for the "anime movement" GN approach.
+
+### 4. EXea Jiggle — PASSES no-proxy; best free bone-spring engine (current, layered)
+- **Source:** https://extensions.blender.org/add-ons/exea-jiggle/ (read directly) ; https://github.com/asnise/EXeaJiggle (read directly).
+- **Licence / price:** **GPL-3.0** (GitHub repo LICENSE file + repo metadata); $0, free on Blender Extensions.
+- **Blender:** 4.2+ / 5.x; README compatibility table: 4.2+ via Extensions, 3.0–4.1 classic add-on. v1.1.0, Sep 6, 2026.
+- **How it works:** real-time spring physics on pose bones. Jiggle Layers System (UIList, category icons, per-layer mute/solo, live bone counts e.g. `Hair (15)`, `Chest (2)`); one-click chain dynamics with tip falloff; per-bone and per-layer Stiffness / Damping / Gravity; presets Soft / Medium / Firm + custom presets; batch copy settings; bake to clean keyframes with zero leftover helper objects.
+- **Bar check:** (a) PASS — bones only, mesh/topology/rig untouched; (b) PASS — spring, force-reactive; (c) FAIL — no surface ripple/wave; (d) PASS — real-time viewport; (e) PASS — layers + per-bone tuning (zones are bone groups, not vertex-group flesh masks).
+- **Caveat:** bone-only. It jiggles what the bones move. A chest/belly/glute zone with no jiggle bones gets nothing — the rig needs (or must gain) jiggle bones per zone. Adding jiggle bones is a rig *extension*, not a strip, but it is a rig change to log per model. No volume preservation, no flesh-surface deformation.
+
+### 5. Wiggle Bones — PASSES no-proxy; solid fallback bone engine
+- **Source:** https://extensions.blender.org/add-ons/wiggle-bones/ (read directly) ; https://github.com/Hans-xwh/wiggle-bones .
+- **Licence / price:** **GPL-3.0** ("GNU General Public License, Version 3"); $0. By Hans_Xwh, v1.1.2, Sep 7, 2026; 17,700+ downloads per 3dxdev.
+- **Blender:** Extensions says 4.5 LTS and newer; developer README says 5.0+ — discrepancy, test on 4.5 before building on it.
+- **How it works:** refactor of Wiggle 2 (shteeve3d → Labhatorian → jurassicjordan → Hans_Xwh), physics unchanged. Pose bones behave as springy rigid bodies, live as you scrub. Pinning with Forward / Backwards / Mixed / Dual solvers; collision with meshes/collections (friction, bounce, stickiness, full-bone collision); one-click bake with preroll + loop support; library overrides.
+- **Bar check:** (a) PASS, (b) PASS, (c) FAIL (no surface wave), (d) PASS real-time, (e) PARTIAL — per-bone head/tail settings, no layer/preset system like EXea. Bone Pairs feature is explicitly WIP/experimental.
+- **Verdict:** fallback/alternative to EXea. Prefer EXea first (layers + presets + actively current); keep Wiggle Bones if EXea's solver misbehaves on a given rig.
+
+### 6. Softbody PRO 3.0 [XPBD] — NOT verified free (storefront $120); closest technical behaviour; STUDY ONLY, do not download
+- **Source:** https://www.patreon.com/MadihsonNSFW/posts/softbody-pro-3-0-163563142 (read directly) ; docs https://docs.google.com/document/d/1bECmfme7Ge4DMguJy9UklSvUZnjE8skp8rN_g59BQPY ; v3.0.1 notes https://www.patreon.com/MadihsonNSFW/posts/softbody-3-0-1-170480275 .
+- **Licence / price:** licence **not stated** anywhere found. Price: the 3.0.0 announcement post carries metadata "Price: 0 USD", but the actual product on the same storefront — "MadihsonNSFW Softbody PRO [for creators] / V3.0.1 / 09/25/2026" — is listed **$120**, with a 50%-off sale Oct 2026, and the post containing the `.blend` files (v2.0.0 / v2.1.2 / 3.0.0-UA3) is locked behind "join to unlock". **Treat as PAID (~$120), licence unknown. The brief's "$0" is not verified — do not present it as free.**
+- **Blender:** 5.2.x+ only (v3.0.0, 2026-07-11; v3.0.1, 2026-09-25). 2.x is the pre-XPBD version for 5.1.x.
+- **How it works:** append the Geometry Node tree to the mesh, paint the jiggle area, point it at an obstacle collection. Rebuilt on Blender 5.2's native XPBD solver — "real, volume-preserving flesh… wobbles when the body moves, keeps its volume, and settles back to the animated shape without sagging or deflating." Collision handled by the solver; Pinch/Grab rebuilt as direct manipulation (2 independent slots, grab/drag/twist/hold, no snap-back); Squish, Compression Wrinkles, Contact Marks each with on/off switches; Enable Simulation master switch (squish/wrinkles/marks still work with sim off, zero sim cost). v3.0.1 adds: cloth module (garment draping in the geonode, auto cloth collision, no painting), Extra Mass (paint extra weight), Corrective Smooth, Jiggle Influence slider (0 = plain animation → 1 = full jiggle), Area Density Mass (mass by surface area, so dense topology isn't heavier — directly relevant to our dense meshes).
+- **Bar check:** (a) PASS — direct on the original mesh, no proxy/decimation, and Area Density Mass is designed for dense topology; (b) PASS — real XPBD flesh; (c) PARTIAL — collision wobble, no named travelling Ripple/Slap Wave; (d) PARTIAL — GN sim playback, bake path; not a no-bake instant deformer; (e) PASS — painted jiggle area + per-module switches + influence slider.
+- **Verdict:** the single closest free-*shaped* behaviour to the SquishyFX target — and it is not free and not openly licensed. **Use: read its public documentation to spec the clean-room rebuild (what inputs, what switches, what the solver must do). Never download the `.blend`, never buy it, never present it as a wire-in.**
+
+### 7. Blender native — the foundation (free, GPL, ships with Blender)
+- **Source:** https://code.blender.org/2026/07/geometry-nodes-physics/ (Blender dev blog, Jul 30, 2026); Blender 5.2 LTS release notes (via same).
+- **Licence / price:** GPL, $0 — it is Blender.
+- **What ships:**
+  - **Legacy (unchanged in 5.2, coexist with the new system):** Soft Body modifier (spring-based, vertex-group pinning/goal, mass/damping — the classic jiggle route, needs bake, slows hard on dense meshes), Cloth modifier (stable, well-known), Collision, rigid body (Bullet), Mantaflow.
+  - **NEW in 5.2 LTS (experimental):** Geometry Nodes physics — a built-in **XPBD Solver node** plus ready-made assets **Cloth Dynamics** (modifier + node group: pinning, stretch/bend, tearing) and **Hair Dynamics** (curves as Cosserat rods). ~2–4× faster than legacy cloth in reference tests (community cheat-sheet figure, not a Blender claim). Cloth Dynamics has **no self-collision or pressure yet**. Effectors (gravity, colliders, custom forces via closures) are explicit — nothing auto-detected. Roadmap: soft-body, fluid, and Jolt rigid-body assets on the same solver; physics in Sculpt Mode eventually. **No built-in soft-body/flesh asset yet** — that is the gap our clean-room build fills.
+  - **Simulation Zones** (3.6+): frame-to-frame state in nodes — the mechanism a custom jiggle/ripple node tree is built from.
+- **Bar check:** (a) PASS — node tree/modifier on the mesh itself; (b) PASS in principle via XPBD constraints + effectors; (c) BUILDABLE — a travelling wave is a constraint/attribute propagation in nodes, not a shipped preset; (d) PARTIAL — GN sim is viewport-live but it is a simulation (playback/bake), not SquishyFX's no-bake instant deformation; (e) PASS — pin groups / vertex groups / attribute masks per zone.
+- **Verdict:** this is the build surface. Everything else in the stack plugs into it or beside it.
+
+### 8. Other free tools found in the sweep
+- **Jiggle Physics by naelstrof** — FREE, GPL, Extensions + https://github.com/naelstrof/blender-jiggle-physics , v4.5.3 Aug 16, 2026, Blender 4.2–5.0/4.5, 66K downloads on Extensions. Fork of Wiggle 2 with a **Verlet** solver (same solver as Unity Jiggle Physics), 0–1 params, squash & stretch, combines keyframed bone animation with simulation (most bone tools force a choice), sphere-empty collision + limited mesh collision (no bounce/friction), saved/loaded presets. Bone-only, no proxy. A 5.0 breakage (Nov 2025, `Bone.select` API) was fixed Dec 2025 (commit 7ee9f9f). **Rank alongside EXea as the bone engine — pick one after a head-to-head on the same rig; Verlet + squash-stretch is arguably the stronger solver, EXea has the better layer/preset UX.**
+- **Spring Bones by artellblender** — FREE, https://github.com/artellblender/springbones , single `.py`, per-bone spring + bone collision, long used for DAZ breast jiggle. **Do not wire first:** reported broken on 4.2/4.3/4.5 (incl. access violation), author's 5.0 rewrite has simulation "not fully functioning but usable". Licence not verified on the repo page. Reference only.
+- **Wiggle 2 (shteeve3d)** — FREE, GPL-3.0, https://github.com/shteeve3d/blender-wiggle-2 — the ancestor of Wiggle Bones / Jiggle Physics. Superseded by its maintained forks; use the forks.
+- **SquishyFX free limited version** — vendor offers a free *limited* tier ($0–$15 on Superhive). Not downloaded, not evaluated, per the brief. It is a trial of a paid product, not a free equivalent — do not build the lane on it.
+
+## Tools that FAIL the no-proxy bar
+
+| Tool | Why it fails |
+|---|---|
+| **RitTools (free tier)** | Cube proxy IS the free mode ("Cube proxy mode + mirror" under Free; "Builds the cloth proxy"). No free no-proxy mode. PRO "From Vertices" mode is paid, price unstated, and not verified proxy-free. |
+| **JiggleGen** | Proxy by architecture ("creates and manages proxy meshes"; Simulation Mesh + Collision Mesh per vertex group, Surface Deform bind-back). Also paid ($15). Its own FAQ wants low-res, one-sided targets — the opposite of native dense topology. |
+| **Softbody PRO 3.0** | Passes (a) technically (direct on mesh) but FAILS the free/licence bar — storefront $120, licence unstated, download locked. Fails as a *free* pick, not as a *technical* one. |
+| **Goo Physics** | Passes (a) in principle (bone/GN, no proxy stated) but FAILS the free bar ($20, licence unstated). |
+
+Bone-spring tools (EXea, Jiggle Physics, Wiggle Bones, Spring Bones) do not "pass" bar (a) the way a surface tool does — they sidestep it: they never touch the mesh at all, so there is nothing to proxy or decimate, but they also cannot deform flesh surface directly. That is a capability limit, not a bar violation. Log it as such per model.
+
+## Ranked recommendation — stack to wire first
+
+**Rank 1 — Blender 5.2 native Geometry Nodes + XPBD Solver (build surface).**
+Free, GPL, ships with Blender, direct on the dense mesh, per-zone via painted areas/vertex groups, volume-preserving solver underneath. This is where Fat Jiggle + Ripple + Slap Wave get clean-room rebuilt as an original node tree (study SquishyFX's *public behaviour* and Softbody PRO's *public docs* for the spec; write our own nodes). No licence risk, no vendor, no proxy. Cost: it is a build, not an install — the lane's step 3.
+
+**Rank 2 — EXea Jiggle (bone-spring layer).**
+Free, GPL-3.0, current (v1.1.0, Sep 2026, Blender 4.2+/5.x), real-time, layers + Soft/Medium/Firm presets + per-layer stiffness/damping/gravity, clean bake to keyframes. Wire first for every zone that has jiggle bones (hair, tails, accessories, chest where bones exist). Head-to-head it against Jiggle Physics on the same rig before locking it in — Jiggle Physics' Verlet solver + squash & stretch may win on flesh-feel; EXea wins on UX/layers.
+
+**Rank 3 — Jiggle Physics (naelstrof) (bone-spring alternative / co-pilot).**
+Free, GPL, most-downloaded (66K) bone jiggle on Extensions, Verlet solver, squash & stretch, keyframe+sim combined. Either the primary if it beats EXea head-to-head, or the second opinion. Do not wire both at once on the same bones.
+
+**Reference only (do not wire, do not download):** Softbody PRO 3.0 docs (behaviour spec for the XPBD flesh build); SquishyFX Superhive page + public video descriptions (behaviour spec for Fat Jiggle / Ripple / Slap Wave); JiggleGen + RitTools pages (how *not* to do it — proxy automation — and what their preset lists cover: chest/belly/glutes/thighs, Breast/Meat/Cloth/Hair).
+
+**Do not wire:** RitTools free (proxy), JiggleGen (proxy + paid), Goo Physics (paid $20), Spring Bones (broken on current Blender), Wiggle 2 (superseded by its forks).
+
+## Open verifications for the build lane
+1. Head-to-head EXea Jiggle vs Jiggle Physics on one model, same bones — feel, stability, bake cleanliness.
+2. Blender 5.2 XPBD: confirm Cloth Dynamics self-collision status in the exact 5.2.x build used (listed as missing at launch); confirm Bake node behaviour for the jiggle tree.
+3. Wiggle Bones version floor: Extensions says 4.5+, README says 5.0+ — test before any use.
+4. RitTools PRO "From Vertices": only if the parent ever asks — vendor docs only, no purchase; confirm whether a proxy mesh is still generated.
+5. Softbody PRO: price/licence re-check at build time — the $0 post metadata vs $120 storefront conflict must not be resolved by assuming free.
+
+## Sources (all visited 2026-11-16)
+- https://ritcrom.itch.io/rittools
+- https://superhivemarket.com/products/jigglegen ; https://www.blendkit.com/asset-gallery-detail/57d51658-1be8-4e1e-8210-e0b75c2a7341/ ; https://superhivemarket.com/products/jigglegen/docs
+- https://dillongoo.gumroad.com/l/goo-physics ; https://superhivemarket.com/products/goo-physics ; https://www.patreon.com/dillongoo/posts/add-ons-goo-is-155232358
+- https://extensions.blender.org/add-ons/exea-jiggle/ ; https://github.com/asnise/EXeaJiggle
+- https://extensions.blender.org/add-ons/wiggle-bones/ ; https://github.com/Hans-xwh/wiggle-bones ; https://github.com/shteeve3d/blender-wiggle-2
+- https://extensions.blender.org/add-ons/jiggle-physics/ ; https://github.com/naelstrof/blender-jiggle-physics
+- https://github.com/artellblender/springbones
+- https://www.patreon.com/MadihsonNSFW/posts/softbody-pro-3-0-163563142 ; https://www.patreon.com/MadihsonNSFW/posts/softbody-3-0-1-170480275 ; https://docs.google.com/document/d/1bECmfme7Ge4DMguJy9UklSvUZnjE8skp8rN_g59BQPY
+- https://code.blender.org/2026/07/geometry-nodes-physics/
+- https://superhivemarket.com/products/squishyfx (reference only — paid, not downloaded)

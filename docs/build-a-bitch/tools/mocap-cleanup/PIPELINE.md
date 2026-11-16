@@ -209,3 +209,38 @@ DeepMotion free output: NON-COMMERCIAL — label it so. Cascadeur
 AutoPhysics: paid-gated — methods reference only, never present
 `.casc`-only work as wired. Never a purchase list, never buy/crack
 anything. Native topology is the floor — never decimate/proxy/strip.
+
+## W6 — hands stage (MediaPipe Hands, first real finger data)
+
+W6 wires W5's library-only `hands_solve.py` into a baked clip
+(`hands_pipeline.py` + `retarget_fingers.py`, see `W6-REPORT.md`).
+Hand data of one take — wrist + palm basis + per-finger curls (3
+flexion angles per finger, rad, 0 = straight) — runs the gated
+pipeline in the mandatory order: pop repair (curls: 1 frame repaired;
+wrist diagnostic-only, already repaired upstream) -> gap repair
+(`hand_ok=False` are holes; long gap [116,141] reported, not filled)
+-> One Euro "finger" profile (2.5/0.15, gentlest) -> hand plant (hook
+beat f161-350; wrist swim 0.142 -> 0.036 track units) -> MANO solve
+(curls -> 16-joint parent-relative quats, `hands_solve` convention) +
+FK skeleton from Adri's measured hand geometry -> bake as a new
+`hook_hands_w6` animation clip (15 R-hand rotation channels) with an
+FK round-trip through the file (max err 0.0092 deg).
+
+MediaPipe Hand Landmarker (Apache-2.0) is FETCH-VERIFIED by direct run
+(`mediapipe_verify.py`): hand found 27/40 sampled hook frames. It
+CANNOT re-derive the occluded hook finger from the render (reads a
+curled finger where the recorded hook is extended — R4's predicted
+self-occlusion failure, measured), so the baked clip uses the RECORDED
+curls (take's solve of record, tip_err p95 2.0 mm), not a re-track.
+MediaPipe stays the live hand source for future takes.
+
+Retarget rule (no-AMP, same as `retarget_noamp.py`): baked local
+rotation = `q_rest * axisangle(axis_local, curl - rest_flexion)`,
+with the hinge axis `cross(parent_dir, bone_dir)` calibrated from the
+target GLB at runtime. The palm-normal axis is WRONG for the thumb
+(measured 47.8 deg joint-0 error before the fix, 0.0009 deg after).
+Elbow IK is NOT RUN on the hook take — no shoulder/elbow positions in
+`render_data_hook_r4.json`; the sidecar (`hook_hands_arm_ik.json`)
+records that instead of inventing a shoulder. L hand ships still (no
+hand data in the take). Curls carry flexion only — spread is 0.0, not
+invented.

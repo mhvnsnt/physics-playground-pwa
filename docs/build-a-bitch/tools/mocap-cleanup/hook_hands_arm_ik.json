@@ -1,0 +1,24 @@
+{
+ "clip": "hook_hands_w6",
+ "side": "R",
+ "hand_plant": {
+  "window": [
+   161,
+   350
+  ],
+  "plant_frames": 190,
+  "anchor_track_units": [
+   -2.2058855108342437,
+   -2.0871878468387823,
+   -0.8158865391333585
+  ],
+  "wrist_pinned": "wrist series in the cleaned doc is the plant-pinned series (hands_pipeline stage 3)"
+ },
+ "arm_ik": {
+  "status": "NOT RUN on this take",
+  "reason": "render_data_hook_r4.json carries no shoulder/elbow joint positions; solve_arm_chain (footlock.py, two-bone IK, unit-tested in W5) runs when a take carries them. Never invent a shoulder.",
+  "function": "footlock.solve_arm_chain(shoulder, elbow, wrist, wrist_target, pole_dir)"
+ },
+ "retarget": "noamp \u2014 no amplification code path; finger rotations are the measured curls 1:1 plus the rest-pose delta.",
+ "left_hand": "no channels \u2014 no hand data in this take; ships still, honestly."
+}

@@ -91,3 +91,18 @@ per MPI. BAMDI/CondMDI: upstream repo terms. MoMask: MIT (code),
 HumanML3D data terms for weights. MotionGPT: upstream repo terms.
 LAFAN1: CC BY-NC-ND 4.0. Blender: GPL (run-only, never vendored).
 DeepMotion free output: NON-COMMERCIAL — label it so.
+
+## W6 — hands (MediaPipe Hands, first real finger data)
+
+`hands_pipeline.py` + `retarget_fingers.py` (see `W6-REPORT.md`):
+the hook take's hand data (wrist + palm + per-finger curls) through
+the gated pipeline — pop repair -> gap repair -> One Euro "finger" ->
+hand plant (hook beat f161-350) -> MANO solve -> baked as a new
+`hook_hands_w6` animation clip on Adri (15 R-hand DEF finger-bone
+channels, first MOCAP clip with real finger joints; FK round-trip
+through the baked file max err 0.0092 deg). MediaPipe Hand Landmarker
+(Apache-2.0) FETCH-VERIFIED by direct run, but it cannot re-derive
+the occluded hook finger — the bake uses the recorded curls. Elbow IK
+not run on the hook take (no shoulder/elbow data); L hand ships
+still. Proof video:
+`~/workspace/your_files/adri-hook-hands-before-after-20261116.mp4`.

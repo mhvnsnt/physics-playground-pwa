@@ -1,0 +1,38 @@
+{
+ "blend": "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot-elbow.blend",
+ "active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot_elbow",
+ "v7_action_intact_fcurves": 371,
+ "new_action_fcurves": 371,
+ "arm_key_stats": {
+  "upper_arm.L": {
+   "replaced": 944,
+   "inserted": 0
+  },
+  "forearm.L": {
+   "replaced": 944,
+   "inserted": 0
+  },
+  "upper_arm.R": {
+   "replaced": 944,
+   "inserted": 0
+  },
+  "forearm.R": {
+   "replaced": 944,
+   "inserted": 0
+  }
+ },
+ "window": [
+  1868,
+  2103
+ ],
+ "elbow_fix_strip_removed": true,
+ "elbow_fix_action_removed": true,
+ "belly_slider_min": -1.0,
+ "nla_tracks": [
+  "WiggleBake",
+  "LifeBreath",
+  "LifeHeartbeat",
+  "JiggleBake_BreastHair"
+ ],
+ "note": "ElbowFix NLA strip could not override the active v7 action for bones v7 keys; the correction is now baked into a copy of the v7 action set as the active action (sit-up precedent). Original v7 datablock untouched. BellyJiggle slider_min=-1 so the driver reaches -1 at the thrust peaks."
+}

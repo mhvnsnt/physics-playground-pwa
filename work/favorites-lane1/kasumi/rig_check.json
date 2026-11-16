@@ -1,0 +1,2305 @@
+{
+  "armature_objects": [
+    {
+      "name": "Kasumi_rig",
+      "bones": 875,
+      "bone_names": [
+        "root",
+        "MCH-foot_ik_root.L",
+        "MCH-foot_ik_root.R",
+        "MCH-hand_ik_root.L",
+        "MCH-hand_ik_root.R",
+        "DEF-spine",
+        "DEF-spine.001",
+        "DEF-spine.002",
+        "DEF-spine.003",
+        "DEF-spine.004",
+        "DEF-spine.005",
+        "DEF-spine.006",
+        "head neck upper",
+        "Ponytail_2.001",
+        "Ponytail_2.002",
+        "Ponytail_2.003",
+        "Ponytail_2.004",
+        "Ponytail_2.005",
+        "Ponytail_2.006",
+        "Ponytail_2.007",
+        "Ponytail_2.008",
+        "Ponytail_2.009",
+        "Ponytail_2.010",
+        "Ponytail_2.011",
+        "Ponytail_2.012",
+        "head jaw",
+        "head eyelid lower left a",
+        "head eyelid lower left b",
+        "head eyelid upper left",
+        "head eyeball left",
+        "head eyelid lower right a",
+        "head eyelid lower right b",
+        "head eyelid upper right",
+        "head eyeball right",
+        "head forehead left",
+        "head forehead right",
+        "Ponytail_1",
+        "Ponytail_2",
+        "Ponytail_3",
+        "Ponytail_4",
+        "Ponytail_5",
+        "Ponytail_6",
+        "Ponytail_7",
+        "neckUpper",
+        "head neck lower",
+        "neckLower",
+        "chestLower",
+        "chestUpper",
+        "Breast.L",
+        "Breast.R",
+        "Tits Size",
+        "abdomenUpper",
+        "abdomenLower",
+        "hip",
+        "pelvis",
+        "Anus",
+        "Anus_Open",
+        "Genitals",
+        "Genitals_Open",
+        "Butt.L",
+        "Butt.R",
+        "Skirt_front_1",
+        "Skirt_front_2",
+        "Skirt_front_3",
+        "Skirt_front_4",
+        "Skirt_front_5",
+        "Skirt_back_1",
+        "Skirt_back_2",
+        "Skirt_back_3",
+        "Skirt_back_4",
+        "Skirt_back_5",
+        "torso",
+        "chest",
+        "MCH-spine.002",
+        "MCH-pivot",
+        "tweak_spine.002",
+        "ORG-spine.002",
+        "MCH-spine.003",
+        "MCH-ROT-neck",
+        "neck",
+        "MCH-STR-neck",
+        "MCH-spine.005",
+        "tweak_spine.005",
+        "ORG-spine.005",
+        "MCH-ROT-head",
+        "head",
+        "ORG-spine.006",
+        "ORG-face",
+        "ORG-lip.T.L",
+        "ORG-lip.B.L",
+        "ORG-ear.L",
+        "ORG-ear.L.001",
+        "ORG-ear.R",
+        "ORG-ear.R.001",
+        "ORG-lip.T.R",
+        "ORG-lip.B.R",
+        "ORG-forehead.L",
+        "ORG-forehead.L.001",
+        "ORG-forehead.L.002",
+        "ORG-temple.L",
+        "ORG-cheek.B.L",
+        "ORG-forehead.R",
+        "ORG-forehead.R.001",
+        "ORG-forehead.R.002",
+        "ORG-temple.R",
+        "ORG-cheek.B.R",
+        "ORG-cheek.T.L",
+        "ORG-cheek.T.R",
+        "ORG-teeth.T",
+        "ORG-teeth.B",
+        "DEF-forehead.L",
+        "DEF-forehead.R",
+        "DEF-forehead.L.001",
+        "DEF-forehead.R.001",
+        "DEF-forehead.L.002",
+        "DEF-forehead.R.002",
+        "DEF-temple.L",
+        "DEF-temple.R",
+        "master_eye.L",
+        "brow.B.L",
+        "ORG-brow.B.L",
+        "DEF-brow.B.L",
+        "brow.B.L.001",
+        "ORG-brow.B.L.001",
+        "DEF-brow.B.L.001",
+        "brow.B.L.002",
+        "ORG-brow.B.L.002",
+        "DEF-brow.B.L.002",
+        "brow.B.L.003",
+        "ORG-brow.B.L.003",
+        "DEF-brow.B.L.003",
+        "brow.B.L.004",
+        "lid.B.L",
+        "ORG-lid.B.L",
+        "lid.B.L.001",
+        "ORG-lid.B.L.001",
+        "lid.B.L.002",
+        "ORG-lid.B.L.002",
+        "lid.B.L.003",
+        "ORG-lid.B.L.003",
+        "lid.T.L",
+        "ORG-lid.T.L",
+        "lid.T.L.001",
+        "ORG-lid.T.L.001",
+        "lid.T.L.002",
+        "ORG-lid.T.L.002",
+        "lid.T.L.003",
+        "ORG-lid.T.L.003",
+        "MCH-eye.L",
+        "ORG-eye.L",
+        "MCH-eye.L.001",
+        "MCH-lid.B.L",
+        "DEF-lid.B.L",
+        "MCH-lid.B.L.001",
+        "DEF-lid.B.L.001",
+        "MCH-lid.B.L.002",
+        "DEF-lid.B.L.002",
+        "MCH-lid.B.L.003",
+        "DEF-lid.B.L.003",
+        "MCH-lid.T.L",
+        "DEF-lid.T.L",
+        "MCH-lid.T.L.001",
+        "DEF-lid.T.L.001",
+        "MCH-lid.T.L.002",
+        "DEF-lid.T.L.002",
+        "MCH-lid.T.L.003",
+        "DEF-lid.T.L.003",
+        "master_eye.R",
+        "brow.B.R",
+        "ORG-brow.B.R",
+        "DEF-brow.B.R",
+        "brow.B.R.001",
+        "ORG-brow.B.R.001",
+        "DEF-brow.B.R.001",
+        "brow.B.R.002",
+        "ORG-brow.B.R.002",
+        "DEF-brow.B.R.002",
+        "brow.B.R.003",
+        "ORG-brow.B.R.003",
+        "DEF-brow.B.R.003",
+        "brow.B.R.004",
+        "lid.B.R",
+        "ORG-lid.B.R",
+        "lid.B.R.001",
+        "ORG-lid.B.R.001",
+        "lid.B.R.002",
+        "ORG-lid.B.R.002",
+        "lid.B.R.003",
+        "ORG-lid.B.R.003",
+        "lid.T.R",
+        "ORG-lid.T.R",
+        "lid.T.R.001",
+        "ORG-lid.T.R.001",
+        "lid.T.R.002",
+        "ORG-lid.T.R.002",
+        "lid.T.R.003",
+        "ORG-lid.T.R.003",
+        "MCH-eye.R",
+        "ORG-eye.R",
+        "MCH-eye.R.001"
+      ]
+    }
+  ],
+  "skinned_meshes": [
+    {
+      "name": "Body",
+      "vertex_groups": 210,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "MESH_DEFORM",
+          "object": "Physics_Breast"
+        },
+        {
+          "type": "MESH_DEFORM",
+          "object": "Physics_Breast"
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Body_eyelashes ",
+      "vertex_groups": 17,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Body_eyes1",
+      "vertex_groups": 2,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Body_eyes2",
+      "vertex_groups": 2,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Body_teeth",
+      "vertex_groups": 4,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Bracelet_1",
+      "vertex_groups": 2,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Bracelet_2",
+      "vertex_groups": 4,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Bunny_Suit_1",
+      "vertex_groups": 13,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Bunny_Suit_2",
+      "vertex_groups": 11,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SOLIDIFY",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Bunny_Suit_3",
+      "vertex_groups": 38,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Bunny_Suit_4",
+      "vertex_groups": 66,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Bunny_Suit_5",
+      "vertex_groups": 1,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Collar_1",
+      "vertex_groups": 7,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Collar_2",
+      "vertex_groups": 8,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Collar_3",
+      "vertex_groups": 7,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Collar_4",
+      "vertex_groups": 7,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Dress_1",
+      "vertex_groups": 13,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "SMOOTH",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Dress_2",
+      "vertex_groups": 20,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Earring_1",
+      "vertex_groups": 1,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Earring_2",
+      "vertex_groups": 1,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Glasses_1",
+      "vertex_groups": 4,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Glasses_2",
+      "vertex_groups": 1,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Hair_1_back",
+      "vertex_groups": 30,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "MESH_DEFORM",
+          "object": null
+        },
+        {
+          "type": "SMOOTH",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Hair_1_front",
+      "vertex_groups": 30,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "MESH_DEFORM",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Hair_1_ribbon",
+      "vertex_groups": 19,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "MESH_DEFORM",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Hair_1_ribbon2",
+      "vertex_groups": 1,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Hair_2_back",
+      "vertex_groups": 7,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Hair_3_back",
+      "vertex_groups": 7,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Lingerie_1_Bra",
+      "vertex_groups": 12,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Lingerie_1_Garterbelt",
+      "vertex_groups": 38,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Pubic_Hair",
+      "vertex_groups": 5,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "SOLIDIFY",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "School_Panties",
+      "vertex_groups": 6,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "School_Ribbon",
+      "vertex_groups": 210,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "School_Shirt",
+      "vertex_groups": 18,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "SMOOTH",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "School_Shoes",
+      "vertex_groups": 14,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "School_Skirt",
+      "vertex_groups": 8,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Shirt",
+      "vertex_groups": 13,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Shoes_1",
+      "vertex_groups": 28,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Shoes_2",
+      "vertex_groups": 26,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Shoes_3",
+      "vertex_groups": 8,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Stockings",
+      "vertex_groups": 13,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit_1",
+      "vertex_groups": 9,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit_2",
+      "vertex_groups": 16,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "SOLIDIFY",
+          "object": null
+        },
+        {
+          "type": "SMOOTH",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit_3",
+      "vertex_groups": 24,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit_4",
+      "vertex_groups": 24,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit_5",
+      "vertex_groups": 21,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit_6",
+      "vertex_groups": 18,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit_7",
+      "vertex_groups": 19,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "Swimsuit_Fortune",
+      "vertex_groups": 31,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_1_0",
+      "vertex_groups": 12,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_1_1",
+      "vertex_groups": 214,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_1_2",
+      "vertex_groups": 23,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_1_3",
+      "vertex_groups": 28,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_1_4",
+      "vertex_groups": 32,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_1_5",
+      "vertex_groups": 4,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_1_7",
+      "vertex_groups": 224,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_2_1",
+      "vertex_groups": 11,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_2_2",
+      "vertex_groups": 20,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_2_3",
+      "vertex_groups": 4,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_2_4",
+      "vertex_groups": 5,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_2_5",
+      "vertex_groups": 28,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_2_5.001",
+      "vertex_groups": 28,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_2_8",
+      "vertex_groups": 224,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "EDGE_SPLIT",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "\u0421ostume_Classic_Stocking",
+      "vertex_groups": 210,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "object": "Kasumi_rig"
+        },
+        {
+          "type": "SOLIDIFY",
+          "object": null
+        },
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    }
+  ],
+  "unskinned_meshes": [
+    {
+      "name": "Physics_Breast",
+      "vertex_groups": 3,
+      "modifiers": [
+        {
+          "type": "MIRROR",
+          "object": null
+        },
+        {
+          "type": "CLOTH",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "WGT-rig_breast.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_breast.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.L.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.L.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.L.004",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.R.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.R.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.B.R.004",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.T.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.T.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.T.L.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.T.L.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.T.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.T.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.T.R.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_brow.T.R.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_cheek.B.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_cheek.B.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_cheek.T.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_cheek.T.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_chest",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_chin",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_chin.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_chin.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_chin.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_chin.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_ear.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_ear.L.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_ear.L.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_ear.L.004",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_ear.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_ear.R.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_ear.R.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_ear.R.004",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_eye.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_eye.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_eyes",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_index.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_index.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_index.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_index.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_index.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_index.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_middle.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_middle.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_middle.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_middle.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_middle.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_middle.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_ring.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_ring.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_ring.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_ring.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_ring.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_f_ring.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_foot_fk.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_foot_fk.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_foot_heel_ik.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_foot_heel_ik.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_foot_ik.L",
+      "vertex_groups": 0,
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "WGT-rig_foot_ik.R",
+      "vertex_groups": 0,
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "WGT-rig_foot_tweak.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_foot_tweak.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_forearm_fk.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_forearm_fk.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_forearm_tweak.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_forearm_tweak.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_forearm_tweak.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_forearm_tweak.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_hand_fk.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_hand_fk.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_hand_ik.L",
+      "vertex_groups": 0,
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "WGT-rig_hand_ik.R",
+      "vertex_groups": 0,
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "WGT-rig_hand_tweak.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_hand_tweak.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_head",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_hips",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_jaw",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_jaw.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_jaw.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_jaw.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_jaw.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_jaw_master",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.B.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.B.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.B.L.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.B.L.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.B.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.B.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.B.R.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.B.R.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.T.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.T.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.T.L.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.T.L.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.T.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.T.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.T.R.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lid.T.R.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lip.B",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lip.B.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lip.B.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lip.T",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lip.T.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lip.T.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lips.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_lips.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_master_eye.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_master_eye.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_neck",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose.004",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose.005",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_nose_master",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_palm.L",
+      "vertex_groups": 0,
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "WGT-rig_palm.R",
+      "vertex_groups": 0,
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "object": null
+        }
+      ]
+    },
+    {
+      "name": "WGT-rig_root",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_shin_fk.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_shin_fk.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_shin_tweak.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_shin_tweak.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_shin_tweak.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_shin_tweak.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_shoulder.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_shoulder.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_teeth.B",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_teeth.T",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_fk.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_fk.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_ik.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_ik.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_ik_target.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_ik_target.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_parent.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_parent.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_tweak.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_tweak.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_tweak.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thigh_tweak.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thumb.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thumb.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thumb.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thumb.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thumb.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_thumb.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_toe.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_toe.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tongue",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tongue.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tongue.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tongue.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tongue_master",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_torso",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_index.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_index.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_index.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_index.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_index.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_index.03.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_index.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_index.03.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_middle.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_middle.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_middle.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_middle.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_middle.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_middle.03.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_middle.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_middle.03.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_pinky.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_pinky.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_pinky.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_pinky.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_pinky.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_pinky.03.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_pinky.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_pinky.03.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_ring.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_ring.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_ring.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_ring.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_ring.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_ring.03.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_ring.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_f_ring.03.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.002",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.003",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.004",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.005",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_thumb.01.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_thumb.01.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_thumb.02.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_thumb.02.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_thumb.03.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_thumb.03.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_thumb.03.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_tweak_thumb.03.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_fk.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_fk.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_ik.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_ik.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_ik_target.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_ik_target.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_parent.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_parent.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_tweak.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_tweak.L.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_tweak.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_tweak.R.001",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_VIS_thigh_ik_pole.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_VIS_thigh_ik_pole.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_VIS_upper_arm_ik_pole.L",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "WGT-rig_VIS_upper_arm_ik_pole.R",
+      "vertex_groups": 0,
+      "modifiers": []
+    },
+    {
+      "name": "\u0421ostume_Classic_1_6",
+      "vertex_groups": 23,
+      "modifiers": []
+    },
+    {
+      "name": "\u0421ostume_Classic_2_6",
+      "vertex_groups": 32,
+      "modifiers": []
+    },
+    {
+      "name": "\u0421ostume_Classic_2_7",
+      "vertex_groups": 2,
+      "modifiers": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+ "output_blend": "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-life-elbow.blend",
+ "base_blend": "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-life.blend",
+ "window": [
+  1868,
+  2103
+ ],
+ "forearm_2d": {
+  "tracked": {
+   "L": 236,
+   "R": 236
+  },
+  "median3_fixes": {
+   "L": 0,
+   "R": 0
+  }
+ },
+ "pole_twist_deg": {
+  "L": {
+   "min": -160.8,
+   "max": 156.2,
+   "median": 27.7
+  },
+  "R": {
+   "min": -36.7,
+   "max": 145.0,
+   "median": -27.8
+  }
+ },
+ "pole": {
+  "away": 1.0,
+  "out": 0.5,
+  "frame": "torso (spine.003 +Z/-cf + left-right)"
+ },
+ "elbow_fix_action": {
+  "name": "ElbowFixAction",
+  "fcurves": 16,
+  "keys_per_fcurve": 236,
+  "track": "ElbowFix",
+  "blend": "REPLACE",
+  "extrapolation": "NOTHING"
+ },
+ "belly": {
+  "key": "BellyJiggle",
+  "verts": 2007,
+  "belly_inflate_max_mm": 442.6,
+  "scale": 0.00678,
+  "target_max_mm": 3.0,
+  "driver": "-life_enable*min(max((frame-1868)/17,0),1)*min(max((2103-frame)/13,0),1)*cos(2*pi*(frame-1902.0)/51.7)",
+  "suit_mirror": {
+   "verts_transferred": 13
+  }
+ },
+ "shape_keys_tsuyu": 86,
+ "nla_tracks": [
+  "WiggleBake",
+  "LifeBreath",
+  "LifeHeartbeat",
+  "JiggleBake_BreastHair",
+  "ElbowFix"
+ ],
+ "v7_action_fcurves": 371
+}

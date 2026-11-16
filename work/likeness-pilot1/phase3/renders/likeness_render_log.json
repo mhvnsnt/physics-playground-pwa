@@ -1,0 +1,156 @@
+{
+  "shots": {
+    "daldri_likeness_front_hs": {
+      "file": "/home/hatch/workspace/likeness-pilot1/phase3/renders/daldri_likeness_front_hs.png",
+      "bytes": 410440,
+      "camera": "front_hs",
+      "clothed": false
+    },
+    "daldri_likeness_front_full": {
+      "file": "/home/hatch/workspace/likeness-pilot1/phase3/renders/daldri_likeness_front_full.png",
+      "bytes": 319366,
+      "camera": "front_full",
+      "clothed": false
+    },
+    "daldri_likeness_34_full": {
+      "file": "/home/hatch/workspace/likeness-pilot1/phase3/renders/daldri_likeness_34_full.png",
+      "bytes": 317821,
+      "camera": "34_full",
+      "clothed": false
+    },
+    "daldri_likeness_back_full": {
+      "file": "/home/hatch/workspace/likeness-pilot1/phase3/renders/daldri_likeness_back_full.png",
+      "bytes": 326328,
+      "camera": "back_full",
+      "clothed": false
+    },
+    "daldri_likeness_front_clothed": {
+      "file": "/home/hatch/workspace/likeness-pilot1/phase3/renders/daldri_likeness_front_clothed.png",
+      "bytes": 311519,
+      "camera": "front_full",
+      "clothed": true
+    },
+    "daldri_likeness_smile": {
+      "file": "/home/hatch/workspace/likeness-pilot1/phase3/renders/daldri_likeness_smile.png",
+      "bytes": 410433,
+      "camera": "front_hs",
+      "clothed": false
+    },
+    "daldri_likeness_jaw": {
+      "file": "/home/hatch/workspace/likeness-pilot1/phase3/renders/daldri_likeness_jaw.png",
+      "bytes": 411172,
+      "camera": "front_hs",
+      "clothed": false
+    },
+    "daldri_likeness_blink": {
+      "file": "/home/hatch/workspace/likeness-pilot1/phase3/renders/daldri_likeness_blink.png",
+      "bytes": 410507,
+      "camera": "front_hs",
+      "clothed": false
+    }
+  },
+  "animation_gate": {
+    "smile": {
+      "key": "M Smile M",
+      "driver": "Bone.006[1. Smile]",
+      "lip_corner_lift_m": [
+        0.0008,
+        0.0006
+      ],
+      "symmetric": true,
+      "max_vert_move_m": 0.0082
+    },
+    "jaw": {
+      "bone": "jaw_master",
+      "axis": "X",
+      "sign": 1,
+      "angle_rad": 0.15,
+      "lip_drop_m": -0.015,
+      "chin_drop_m": 0.0,
+      "note": "chin tip is head-weighted (dz ~0); lip drop is the jaw metric",
+      "max_vert_move_m": 0.0241
+    },
+    "blink": {
+      "bones": [
+        "ORG-lid.T.L",
+        "ORG-lid.T.L.001",
+        "ORG-lid.T.L.002",
+        "ORG-lid.T.L.003",
+        "MCH-lid_handle.T.L",
+        "MCH-lid_handle.T.L.001",
+        "MCH-lid_handle.T.L.002",
+        "MCH-lid_handle.T.L.003",
+        "MCH-lid_end_handle.T.L.003",
+        "MCH-lid_handle_pre.T.L",
+        "MCH-lid_handle_pre.T.L.001",
+        "MCH-lid_handle_pre.T.L.002",
+        "MCH-lid_handle_pre.T.L.003",
+        "MCH-lid_end_handle_pre.T.L.003",
+        "DEF-lid.T.L",
+        "DEF-lid.T.L.001",
+        "DEF-lid.T.L.002",
+        "DEF-lid.T.L.003",
+        "MCH-lid_offset.B.L.001",
+        "MCH-lid_offset.B.L.002",
+        "MCH-lid_offset.B.L.003",
+        "lid.T.L",
+        "MCH-lid_offset.T.L.001",
+        "lid.T.L.001",
+        "MCH-lid_offset.T.L.002",
+        "lid.T.L.002",
+        "MCH-lid_offset.T.L.003",
+        "lid.T.L.003",
+        "ORG-lid.T.R",
+        "ORG-lid.T.R.001",
+        "ORG-lid.T.R.002",
+        "ORG-lid.T.R.003",
+        "MCH-lid_handle.T.R",
+        "MCH-lid_handle.T.R.001",
+        "MCH-lid_handle.T.R.002",
+        "MCH-lid_handle.T.R.003",
+        "MCH-lid_end_handle.T.R.003",
+        "MCH-lid_handle_pre.T.R",
+        "MCH-lid_handle_pre.T.R.001",
+        "MCH-lid_handle_pre.T.R.002",
+        "MCH-lid_handle_pre.T.R.003",
+        "MCH-lid_end_handle_pre.T.R.003",
+        "DEF-lid.T.R",
+        "DEF-lid.T.R.001",
+        "DEF-lid.T.R.002",
+        "DEF-lid.T.R.003",
+        "MCH-lid_offset.B.R.001",
+        "MCH-lid_offset.B.R.002",
+        "MCH-lid_offset.B.R.003",
+        "lid.T.R",
+        "MCH-lid_offset.T.R.001",
+        "lid.T.R.001",
+        "MCH-lid_offset.T.R.002",
+        "lid.T.R.002",
+        "MCH-lid_offset.T.R.003",
+        "lid.T.R.003"
+      ],
+      "upper_lid_drop_m": [
+        -0.0067,
+        -0.0067
+      ],
+      "lids_moved": true,
+      "max_vert_move_m": 0.0134
+    }
+  },
+  "verify": {
+    "photo_face": 1.0,
+    "locs": 44,
+    "piercings": 6,
+    "old_hair_hidden": [
+      "Hair Back",
+      "Hair Back.001",
+      "Hair Back.002",
+      "Hair Back.003",
+      "Hair front center",
+      "Hair Front1.001",
+      "Hair Front1.002",
+      "Hair Front1.003",
+      "Hair Front1.004"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+== legs NEW (full) ==
+FRAME 1896
+  thigh.L  headZ=0.721 tailZ=1.561
+  thigh.R  headZ=0.721 tailZ=0.906
+  shin.L   headZ=1.725 tailZ=2.043
+  shin.R   headZ=0.943 tailZ=0.041
+  foot.L   headZ=2.043 tailZ=1.944
+  foot.R   headZ=0.041 tailZ=0.229
+  pelvis(spine) headZ=0.743  Root tipY=-70.9
+FRAME 1946
+  thigh.L  headZ=0.640 tailZ=0.823
+  thigh.R  headZ=0.640 tailZ=1.443
+  shin.L   headZ=0.858 tailZ=-0.044
+  shin.R   headZ=1.600 tailZ=1.971
+  foot.L   headZ=-0.044 tailZ=0.087
+  foot.R   headZ=1.971 tailZ=1.913
+  pelvis(spine) headZ=0.662  Root tipY=-73.0
+FRAME 1999
+  thigh.L  headZ=0.870 tailZ=1.711
+  thigh.R  headZ=0.870 tailZ=1.068
+  shin.L   headZ=1.875 tailZ=2.366
+  shin.R   headZ=1.108 tailZ=0.200
+  foot.L   headZ=2.366 tailZ=2.254
+  foot.R   headZ=0.200 tailZ=0.389
+  pelvis(spine) headZ=0.892  Root tipY=-66.3
+FRAME 2047
+  thigh.L  headZ=0.706 tailZ=0.897
+  thigh.R  headZ=0.706 tailZ=1.498
+  shin.L   headZ=0.933 tailZ=0.025
+  shin.R   headZ=1.654 tailZ=2.041
+  foot.L   headZ=0.025 tailZ=0.157
+  foot.R   headZ=2.041 tailZ=1.962
+  pelvis(spine) headZ=0.727  Root tipY=-70.9
+== legs V7 (full) ==
+FRAME 1896
+  thigh.L  headZ=0.721 tailZ=1.561
+  thigh.R  headZ=0.721 tailZ=0.906
+  shin.L   headZ=1.725 tailZ=2.043
+  shin.R   headZ=0.943 tailZ=0.041
+  foot.L   headZ=2.043 tailZ=2.308
+  foot.R   headZ=0.041 tailZ=-0.064
+  pelvis(spine) headZ=0.743  Root tipY=-70.9
+FRAME 1946
+  thigh.L  headZ=0.640 tailZ=0.823
+  thigh.R  headZ=0.640 tailZ=1.443
+  shin.L   headZ=0.858 tailZ=-0.044
+  shin.R   headZ=1.600 tailZ=1.971
+  foot.L   headZ=-0.044 tailZ=-0.141
+  foot.R   headZ=1.971 tailZ=2.276
+  pelvis(spine) headZ=0.662  Root tipY=-73.0
+FRAME 1999
+  thigh.L  headZ=0.870 tailZ=1.711
+  thigh.R  headZ=0.870 tailZ=1.068
+  shin.L   headZ=1.875 tailZ=2.366
+  shin.R   headZ=1.108 tailZ=0.200
+  foot.L   headZ=2.366 tailZ=2.669
+  foot.R   headZ=0.200 tailZ=0.101
+  pelvis(spine) headZ=0.892  Root tipY=-66.3
+FRAME 2047
+  thigh.L  headZ=0.706 tailZ=0.897
+  thigh.R  headZ=0.706 tailZ=1.498
+  shin.L   headZ=0.933 tailZ=0.025
+  shin.R   headZ=1.654 tailZ=2.041
+  foot.L   headZ=0.025 tailZ=-0.093
+  foot.R   headZ=2.041 tailZ=2.335
+  pelvis(spine) headZ=0.727  Root tipY=-70.9
+== eval V7 root_loc ==
+V10SF_VERIFY eval: {'frame': 1896, 'root_mode': 'ZYX', 'root_euler_deg': [0.0, -70.9, 90.0], 'root_loc': [-0.0076, 0.0, 0.0051], 'spine_head_world_z': 0.7427, 'spine_eulerX_deg': None, 'spine.001_head_world_z': 0.9319, 'spine.001_eulerX_deg': 2.53, 'spine.003_head_world_z': 1.068, 'spine.003_eulerX_deg': 2.53}
+V10SF_VERIFY eval: {'frame': 1946, 'root_mode': 'ZYX', 'root_euler_deg': [0.0, -73.0, 90.0], 'root_loc': [-0.0076, 0.0, -0.0037], 'spine_head_world_z': 0.662, 'spine_eulerX_deg': None, 'spine.001_head_world_z': 0.8414, 'spine.001_eulerX_deg': 3.2, 'spine.003_head_world_z': 0.9679, 'spine.003_eulerX_deg': 3.2}
+V10SF_VERIFY eval: {'frame': 1999, 'root_mode': 'ZYX', 'root_euler_deg': [0.0, -66.3, 90.0], 'root_loc': [-0.0059, 0.0, 0.0003], 'spine_head_world_z': 0.8917, 'spine_eulerX_deg': None, 'spine.001_head_world_z': 1.1016, 'spine.001_eulerX_deg': 1.44, 'spine.003_head_world_z': 1.2606, 'spine.003_eulerX_deg': 1.44}
+V10SF_VERIFY eval: {'frame': 2047, 'root_mode': 'ZYX', 'root_euler_deg': [0.0, -70.9, 90.0], 'root_loc': [-0.0099, 0.0, -0.0102], 'spine_head_world_z': 0.7274, 'spine_eulerX_deg': None, 'spine.001_head_world_z': 0.9166, 'spine.001_eulerX_deg': 2.42, 'spine.003_head_world_z': 1.0519, 'spine.003_eulerX_deg': 2.42}
+V10SF_VERIFY eval: {'frame': 1871, 'root_mode': 'ZYX', 'root_euler_deg': [0.0, -63.8, 90.0], 'root_loc': [0.007, 0.0, -0.0395], 'spine_head_world_z': 0.9332, 'spine_eulerX_deg': None, 'spine.001_head_world_z': 1.1538, 'spine.001_eulerX_deg': -0.29, 'spine.003_head_world_z': 1.3177, 'spine.003_eulerX_deg': -0.29}
+V10SF_VERIFY eval: {'frame': 1926, 'root_mode': 'ZYX', 'root_euler_deg': [0.0, -58.3, 90.0], 'root_loc': [-0.0117, 0.0, -0.0434], 'spine_head_world_z': 1.1013, 'spine_eulerX_deg': None, 'spine.001_head_world_z': 1.3439, 'spine.001_eulerX_deg': -1.38, 'spine.003_head_world_z': 1.5356, 'spine.003_eulerX_deg': -1.38}
+V10SF_VERIFY eval: {'frame': 1977, 'root_mode': 'ZYX', 'root_euler_deg': [0.0, -61.3, 90.0], 'root_loc': [-0.0131, 0.0, -0.0396], 'spine_head_world_z': 1.0125, 'spine_eulerX_deg': None, 'spine.001_head_world_z': 1.2434, 'spine.001_eulerX_deg': -0.08, 'spine.003_head_world_z': 1.4244, 'spine.003_eulerX_deg': -0.08}
+V10SF_VERIFY eval: {'frame': 2028, 'root_mode': 'ZYX', 'root_euler_deg': [0.0, -59.5, 90.0], 'root_loc': [-0.0068, 0.0, -0.0443], 'spine_head_world_z': 1.0637, 'spine_eulerX_deg': None, 'spine.001_head_world_z': 1.3017, 'spine.001_eulerX_deg': -1.17, 'spine.003_head_world_z': 1.4872, 'spine.003_eulerX_deg': -1.17}
+V10SF_VERIFY eval: {'frame': 2079, 'root_mode': 'ZYX', 'root_euler_deg': [0.0, -60.6, 90.0], 'root_loc': [-0.0092, 0.0, -0.0407], 'spine_head_world_z': 1.0333, 'spine_eulerX_deg': None, 'spine.001_head_world_z': 1.2669, 'spine.001_eulerX_deg': -0.4, 'spine.003_head_world_z': 1.4504, 'spine.003_eulerX_deg': -0.4}
+== aim_check NEW f1896 (smooth CSV target) ==
+thigh.L f1896 srcAng=  -1.0 _dt=(-0.02, 0.00,-1.00) matrixY=(-0.02, 0.00, 1.00) headTail=(-0.02, 0.00, 1.00) dot(matrixY,_dt)=-1.00
+thigh.R f1896 srcAng=  77.3 _dt=( 0.98, 0.00,-0.22) matrixY=( 0.98,-0.00, 0.22) headTail=( 0.98,-0.00, 0.22) dot(matrixY,_dt)= 0.90
+shin.L f1896 srcAng=  69.5 _dt=( 0.94, 0.00,-0.35) matrixY=( 0.94, 0.00, 0.35) headTail=( 0.94, 0.00, 0.35) dot(matrixY,_dt)= 0.76
+shin.R f1896 srcAng= 172.0 _dt=( 0.14, 0.00, 0.99) matrixY=( 0.14, 0.00,-0.99) headTail=( 0.14, 0.00,-0.99) dot(matrixY,_dt)=-0.96
+Root euler deg: [0.0, -70.9, 90.0]

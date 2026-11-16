@@ -1,0 +1,67 @@
+objects orig 431 fixed 436 only orig [] only fixed ['Qhala_Camera', 'Qhala_Fill', 'Qhala_Front', 'Qhala_KeySun', 'Qhala_RimSun']
+OBJDIFF qhala_body {'name': 'qhala_body', 'type': 'MESH', 'hide': False, 'hide_render': False, 'parent': 'qhala_rig', 'mods': ['ARMATURE', 'ARMATURE', 'CORRECTIVE_SMOOTH', 'SUBSURF']} -> {'name': 'qhala_body', 'type': 'MESH', 'hide': False, 'hide_render': False, 'parent': 'qhala_rig', 'mods': ['ARMATURE', 'CORRECTIVE_SMOOTH', 'SUBSURF']}
+OBJDIFF qhala_head {'name': 'qhala_head', 'type': 'MESH', 'hide': False, 'hide_render': False, 'parent': 'qhala_rig', 'mods': ['ARMATURE', 'ARMATURE', 'CORRECTIVE_SMOOTH', 'CORRECTIVE_SMOOTH', 'SUBSURF', 'SHRINKWRAP']} -> {'name': 'qhala_head', 'type': 'MESH', 'hide': False, 'hide_render': False, 'parent': 'qhala_rig', 'mods': ['ARMATURE', 'CORRECTIVE_SMOOTH', 'CORRECTIVE_SMOOTH', 'SUBSURF', 'SHRINKWRAP']}
+--- non-WGT meshes ---
+Cube orig (32, 30, 7, ['Material'], ['UVMap'])
+   fixed (32, 30, 7, ['Material'], ['UVMap'])
+   sk only orig []
+   sk only fixed []
+   vg only orig [] only fixed []
+Cube.002 orig (84, 83, 40, ['Material', 'qhala_head_B_tenth', 'qhala_mouth_B_tenth', 'socket_inner'], ['UVMap'])
+   fixed (84, 83, 40, ['Material'], ['UVMap'])
+   sk only orig []
+   sk only fixed []
+   vg only orig [] only fixed []
+Tiny Eye 1.043 orig (387, 376, 15, ['Tiny Iris 1.3 (Cat Default Constrict)', 'Tiny Sclera 1.3 (Cat Default Constrict)'], ['UVMap', 'Gradient', 'Bake Sclera', 'Bake Iris'])
+   fixed (387, 376, 15, ['Tiny Iris 1.3 (Cat Default Constrict)', 'Tiny Sclera 1.3 (Cat Default Constrict)'], ['UVMap', 'Gradient', 'Bake Sclera', 'Bake Iris'])
+   sk only orig []
+   sk only fixed []
+   vg only orig [] only fixed []
+cobra_girl_body_MESH orig (15439, 16800, 35, ['qhala_body_B_tenth'], ['UVMap'])
+   fixed (15439, 16800, 35, ['qhala_body_B_tenth'], ['UVMap'])
+   sk only orig []
+   sk only fixed []
+   vg only orig [] only fixed []
+cobra_girl_feet_claws_MESH orig (2700, 4640, 2, ['qhala_nails'], ['UVMap'])
+   fixed (2700, 4640, 2, ['qhala_nails'], ['UVMap'])
+   sk only orig []
+   sk only fixed []
+   vg only orig [] only fixed []
+cobra_girl_hand_claws_MESH orig (2700, 4640, 0, ['qhala_nails'], ['UVMap'])
+   fixed (2700, 4640, 0, ['qhala_nails'], ['UVMap'])
+   sk only orig []
+   sk only fixed []
+   vg only orig [] only fixed []
+cobra_girl_head_MESH orig (7709, 8328, 37, ['qhala_head_B_tenth', 'qhala_mouth_B_tenth', 'socket_inner'], ['UVMap'])
+   fixed (7709, 8328, 37, ['qhala_head_B_tenth', 'qhala_mouth_B_tenth', 'socket_inner'], ['UVMap'])
+   sk only orig []
+   sk only fixed []
+   vg only orig [] only fixed []
+cobra_girl_tongue_MESH orig (840, 1658, 0, ['qhala_mouth_B_tenth'], ['UVMap'])
+   fixed (840, 1658, 0, ['qhala_mouth_B_tenth'], ['UVMap'])
+   sk only orig []
+   sk only fixed []
+   vg only orig [] only fixed []
+--- images ---
+orig [('body_BaseColor.png.001', (4096, 4096), True, '//textures/body_BaseColor.png'), ('body_glow.png', (4096, 4096), True, '//textures/body_glow.png'), ('body_glowTrim.png', (4096, 4096), True, '//textures/body_glowTrim.png'), ('body_Normal.png', (4096, 4096), True, '//textures/body_Normal.png'), ('chinese_garden_4k.hdr', (4096, 2048), True, '//textures/chinese_garden_4k.hdr'), ('head_BaseColor.png.001', (4096, 4096), True, '//textures/head_BaseColor.png'), ('head_eyemask.png', (4096, 4096), True, '//textures/head_eyemask.png'), ('head_glow.png', (4096, 4096), True, '//textures/head_glow.png'), ('head_glowTrim.png', (4096, 4096), True, '//textures/head_glowTrim.png'), ('head_Normal.png', (4096, 4096), True, '//textures/head_Normal.png'), ('mouth_BaseColor.png.001', (1024, 1024), True, '//textures/mouth_BaseColor.png'), ('mouth_Glow.png', (1024, 1024), True, '//textures/mouth_Glow.png'), ('mouth_Normal.png', (1024, 1024), True, '//textures/mouth_Normal.png'), ('nails_BaseColor.png', (256, 256), True, '//textures/nails_BaseColor.png')]
+fixed [('body_BaseColor.png.001', (4096, 4096), True, '//textures/body_BaseColor.png'), ('body_glow.png', (4096, 4096), True, '//textures/body_glow.png'), ('body_glow_trim_only.png', (4096, 4096), True, '/home/hatch/workspace/missing-favorites-work/qhala/body_glow_trim_only.png'), ('body_glowTrim.png', (4096, 4096), True, '//textures/body_glowTrim.png'), ('body_Normal.png', (4096, 4096), True, '//textures/body_Normal.png'), ('chinese_garden_4k.hdr', (4096, 2048), True, '//textures/chinese_garden_4k.hdr'), ('head_BaseColor.png.001', (4096, 4096), True, '//textures/head_BaseColor.png'), ('head_eyemask.png', (4096, 4096), True, '//textures/head_eyemask.png'), ('head_glow.png', (4096, 4096), True, '//textures/head_glow.png'), ('head_glow_trim_only.png', (4096, 4096), True, '/home/hatch/workspace/missing-favorites-work/qhala/head_glow_trim_only.png'), ('head_glowTrim.png', (4096, 4096), True, '//textures/head_glowTrim.png'), ('head_Normal.png', (4096, 4096), True, '//textures/head_Normal.png'), ('mouth_BaseColor.png.001', (1024, 1024), True, '//textures/mouth_BaseColor.png'), ('mouth_Glow.png', (1024, 1024), True, '//textures/mouth_Glow.png'), ('mouth_Normal.png', (1024, 1024), True, '//textures/mouth_Normal.png'), ('nails_BaseColor.png', (256, 256), True, '//textures/nails_BaseColor.png')]
+--- materials ---
+orig mat {'name': 'Material', 'use_nodes': True, 'images': []}
+orig mat {'name': 'qhala_body_B_tenth', 'use_nodes': True, 'images': ['body_glow.png', 'body_Normal.png', 'body_BaseColor.png.001', 'body_glowTrim.png']}
+orig mat {'name': 'qhala_head_B_tenth', 'use_nodes': True, 'images': ['head_Normal.png', 'head_BaseColor.png.001', 'head_eyemask.png', 'head_glow.png', 'head_glowTrim.png']}
+orig mat {'name': 'qhala_mouth_B_tenth', 'use_nodes': True, 'images': ['mouth_BaseColor.png.001', 'mouth_Normal.png', 'mouth_Glow.png']}
+orig mat {'name': 'qhala_nails', 'use_nodes': True, 'images': ['nails_BaseColor.png']}
+orig mat {'name': 'socket_inner', 'use_nodes': True, 'images': []}
+orig mat {'name': 'Tiny Iris 1.3 (Cat Default Constrict)', 'use_nodes': True, 'images': []}
+orig mat {'name': 'Tiny Sclera 1.3 (Cat Default Constrict)', 'use_nodes': True, 'images': []}
+fixed mat {'name': 'Material', 'use_nodes': True, 'images': []}
+fixed mat {'name': 'qhala_body_B_tenth', 'use_nodes': True, 'images': ['body_glow_trim_only.png', 'body_Normal.png', 'body_BaseColor.png.001', 'body_glowTrim.png']}
+fixed mat {'name': 'qhala_head_B_tenth', 'use_nodes': True, 'images': ['head_Normal.png', 'head_BaseColor.png.001', 'head_eyemask.png', 'head_glow_trim_only.png', 'head_glowTrim.png']}
+fixed mat {'name': 'qhala_mouth_B_tenth', 'use_nodes': True, 'images': ['mouth_BaseColor.png.001', 'mouth_Normal.png', 'mouth_Glow.png']}
+fixed mat {'name': 'qhala_nails', 'use_nodes': True, 'images': ['nails_BaseColor.png']}
+fixed mat {'name': 'socket_inner', 'use_nodes': True, 'images': []}
+fixed mat {'name': 'Tiny Iris 1.3 (Cat Default Constrict)', 'use_nodes': True, 'images': []}
+fixed mat {'name': 'Tiny Sclera 1.3 (Cat Default Constrict)', 'use_nodes': True, 'images': []}
+arms {'cobra_girl_ARM_DATA': {'bones': 774}, 'qhala_rig': {'bones': 1463}} {'cobra_girl_ARM_DATA': {'bones': 774}, 'qhala_rig': {'bones': 1463}}
+actions [] []
+mesh names count orig 320 fixed 320

@@ -1,0 +1,243 @@
+{
+  "pelvic_gate": {
+    "rest": {
+      "labia": 0.2615203857421875,
+      "anus": 0.39006608724594116
+    },
+    "f1868": {
+      "labia": 0.11536280065774918,
+      "anus": 0.21613886952400208
+    },
+    "pass": true
+  },
+  "pelvic_jiggle": {
+    "max_mm": 2.4990395849115186,
+    "per_bone": {
+      "WIG_Labium_L_02": 2.499,
+      "WIG_Labium_R_02": 2.499,
+      "WIG_Perianal_L_02": 2.499,
+      "WIG_Perianal_R_02": 2.499
+    },
+    "pass": true
+  },
+  "presets": {
+    "open_labia_mm": 20.2241153717041,
+    "penetration_anus_mm": 92.47984313964844
+  },
+  "integrity": {
+    "v7_fcurves": 371,
+    "v7_expected": 371,
+    "nla_tracks": [
+      {
+        "track": "WiggleBake",
+        "strip": "WiggleBake",
+        "action": "WiggleAction_PondPelvic",
+        "influence": 1.0,
+        "mute": false,
+        "blend": "REPLACE"
+      },
+      {
+        "track": "LifeBreath",
+        "strip": "LifeBreath",
+        "action": "LifeBreath",
+        "influence": 1.0,
+        "mute": false,
+        "blend": "COMBINE"
+      },
+      {
+        "track": "LifeHeartbeat",
+        "strip": "LifeHeartbeat",
+        "action": "LifeHeartbeat",
+        "influence": 1.0,
+        "mute": false,
+        "blend": "COMBINE"
+      },
+      {
+        "track": "JiggleBake_BreastHair",
+        "strip": "JiggleBake_BreastHair",
+        "action": "JiggleAction_BreastHair",
+        "influence": 1.0,
+        "mute": false,
+        "blend": "REPLACE"
+      }
+    ]
+  },
+  "shape_key_count": 85,
+  "sit_up_torso_angle_deg": {
+    "bottom_1895": 18.7,
+    "top_1920": 39.9,
+    "bottom_1998": 21.8,
+    "top_2024": 41.8
+  },
+  "elbow": {
+    "L_top_1920": {
+      "bend_deg": 53.7,
+      "elbow_dz_mm": 439.0
+    },
+    "L_bottom_1895": {
+      "bend_deg": 43.7,
+      "elbow_dz_mm": 479.9
+    },
+    "L_bottom_1998": {
+      "bend_deg": 77.0,
+      "elbow_dz_mm": -159.0
+    },
+    "R_top_1920": {
+      "bend_deg": 83.8,
+      "elbow_dz_mm": -300.5
+    },
+    "R_bottom_1895": {
+      "bend_deg": 162.5,
+      "elbow_dz_mm": -69.1
+    },
+    "R_bottom_1998": {
+      "bend_deg": 150.7,
+      "elbow_dz_mm": -35.4
+    }
+  },
+  "face_keys": {
+    "MouthPucker": {
+      "present": true,
+      "moved_verts": 1200,
+      "z_min": 3.378,
+      "z_max": 3.619,
+      "max_disp_mm": 4.472
+    },
+    "MouthPress": {
+      "present": true,
+      "moved_verts": 1200,
+      "z_min": 3.378,
+      "z_max": 3.619,
+      "max_disp_mm": 2.0
+    },
+    "MouthShrugLower": {
+      "present": true,
+      "moved_verts": 708,
+      "z_min": 3.378,
+      "z_max": 3.496,
+      "max_disp_mm": 3.0
+    },
+    "MouthShrugUpper": {
+      "present": true,
+      "moved_verts": 492,
+      "z_min": 3.5,
+      "z_max": 3.619,
+      "max_disp_mm": 3.0
+    }
+  },
+  "muscle_drivers": {
+    "BicepBulge_L": {
+      "present": true,
+      "values": {
+        "1868": 1.0,
+        "1895": 1.0,
+        "1920": 1.0,
+        "1974": 1.0,
+        "1998": 1.0,
+        "2050": 1.0,
+        "2103": 1.0
+      },
+      "min": 1.0,
+      "max": 1.0
+    },
+    "BicepBulge_R": {
+      "present": true,
+      "values": {
+        "1868": 1.0,
+        "1895": 0.34,
+        "1920": 1.0,
+        "1974": 1.0,
+        "1998": 1.0,
+        "2050": 1.0,
+        "2103": 1.0
+      },
+      "min": 0.34,
+      "max": 1.0
+    },
+    "ThighBulge_L": {
+      "present": true,
+      "values": {
+        "1868": 1.0,
+        "1895": 1.0,
+        "1920": 1.0,
+        "1974": 1.0,
+        "1998": 0.862,
+        "2050": 1.0,
+        "2103": 0.619
+      },
+      "min": 0.619,
+      "max": 1.0
+    },
+    "ThighBulge_R": {
+      "present": true,
+      "values": {
+        "1868": 1.0,
+        "1895": 1.0,
+        "1920": 1.0,
+        "1974": 1.0,
+        "1998": 1.0,
+        "2050": 0.611,
+        "2103": 1.0
+      },
+      "min": 0.611,
+      "max": 1.0
+    },
+    "GluteBulge_L": {
+      "present": true,
+      "values": {
+        "1868": 0.695,
+        "1895": 0.059,
+        "1920": 0.534,
+        "1974": 0.745,
+        "1998": 0.0,
+        "2050": 1.0,
+        "2103": 0.061
+      },
+      "min": 0.0,
+      "max": 1.0
+    },
+    "GluteBulge_R": {
+      "present": true,
+      "values": {
+        "1868": 0.529,
+        "1895": 1.0,
+        "1920": 0.728,
+        "1974": 0.549,
+        "1998": 0.906,
+        "2050": 0.0,
+        "2103": 0.875
+      },
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "breast_hair_jiggle": {
+    "Breast4.L": {
+      "max_mm": 2.492,
+      "at_frame": 2057
+    },
+    "Breast4.R": {
+      "max_mm": 2.51,
+      "at_frame": 2057
+    },
+    "backhair_2": {
+      "max_mm": 3.0,
+      "at_frame": 2057
+    },
+    "sidehair_L": {
+      "max_mm": 2.999,
+      "at_frame": 2057
+    },
+    "sidehair_R": {
+      "max_mm": 2.999,
+      "at_frame": 2057
+    }
+  },
+  "verdicts": {
+    "pelvic_gate_pass": true,
+    "pelvic_jiggle_pass": true,
+    "v7_fcurves_ok": true,
+    "breast_jiggle_pass": true,
+    "hair_jiggle_pass": true
+  }
+}

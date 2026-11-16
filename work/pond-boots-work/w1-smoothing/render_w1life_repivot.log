@@ -1,0 +1,583 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G  102G   49G  68% /home/hatch
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G  102G   49G  68% /home/hatch
+CHUNK 1868..1883 attempt 1 start 06:17:59
+CHUNK 1868..1883 attempt 1 start 06:17:59
+00:01.591  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7060455083847046, -0.225907564163208], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.07412269711494446, 0.9500418901443481], "cam_focus": [-2.001941666007042, 0.07412269711494446, 0.9500418901443481], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:44.737  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1869.png'
+01:24.993  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1870.png'
+02:05.942  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1871.png'
+02:44.917  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1872.png'
+03:24.676  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1873.png'
+04:06.216  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1874.png'
+04:45.482  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1875.png'
+05:26.159  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1876.png'
+06:07.186  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1877.png'
+06:47.868  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1878.png'
+RENDER_PROGRESS frame=1878 done=10 elapsed=404s avg=40.4s/f
+07:28.315  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1879.png'
+08:09.984  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1880.png'
+08:51.570  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1881.png'
+09:31.788  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1882.png'
+10:12.356  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1883.png'
+RENDER_DONE model=pond frames=1868-1883 rendered=15 elapsed=609s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1868..1883 attempt 1 done 06:28:14 rc=0 missing=0
+CHUNK 1868..1883 attempt 1 done 06:28:14 rc=0 missing=0
+CHUNK 1884..1899 attempt 1 start 06:28:14
+CHUNK 1884..1899 attempt 1 start 06:28:14
+00:01.805  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.6847273707389832, -0.31019163131713867], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.08478176593780518, 0.9078998565673828], "cam_focus": [-2.001941666007042, 0.08478176593780518, 0.9078998565673828], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:46.504  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1884.png'
+01:27.035  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1885.png'
+02:07.544  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1886.png'
+02:49.169  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1887.png'
+03:30.422  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1888.png'
+04:11.166  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1889.png'
+04:52.978  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1890.png'
+05:34.124  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1891.png'
+06:14.110  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1892.png'
+06:55.307  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1893.png'
+RENDER_PROGRESS frame=1893 done=10 elapsed=412s avg=41.2s/f
+07:36.962  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1894.png'
+08:16.652  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1895.png'
+08:56.466  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1896.png'
+09:37.661  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1897.png'
+10:18.503  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1898.png'
+10:59.481  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1899.png'
+RENDER_DONE model=pond frames=1884-1899 rendered=16 elapsed=656s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1884..1899 attempt 1 done 06:39:15 rc=0 missing=0
+CHUNK 1884..1899 attempt 1 done 06:39:15 rc=0 missing=0
+CHUNK 1900..1915 attempt 1 start 06:39:15
+CHUNK 1900..1915 attempt 1 start 06:39:15
+00:02.206  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7271768450737, -0.262897253036499], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.06355702877044678, 0.9315470457077026], "cam_focus": [-2.001941666007042, 0.06355702877044678, 0.9315470457077026], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:46.968  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1900.png'
+01:26.428  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1901.png'
+02:06.330  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1902.png'
+02:46.104  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1903.png'
+03:27.018  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1904.png'
+04:06.964  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1905.png'
+04:47.484  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1906.png'
+05:28.145  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1907.png'
+06:07.649  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1908.png'
+06:48.970  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1909.png'
+RENDER_PROGRESS frame=1909 done=10 elapsed=404s avg=40.4s/f
+07:28.443  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1910.png'
+08:07.772  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1911.png'
+08:47.029  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1912.png'
+09:27.127  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1913.png'
+10:06.125  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1914.png'
+10:45.829  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1915.png'
+RENDER_DONE model=pond frames=1900-1915 rendered=16 elapsed=641s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1900..1915 attempt 1 done 06:50:04 rc=0 missing=0
+CHUNK 1900..1915 attempt 1 done 06:50:04 rc=0 missing=0
+CHUNK 1916..1931 attempt 1 start 06:50:04
+CHUNK 1916..1931 attempt 1 start 06:50:04
+00:01.744  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7615026831626892, -0.3839845657348633], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04639410972595215, 0.8710033893585205], "cam_focus": [-2.001941666007042, 0.04639410972595215, 0.8710033893585205], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:45.741  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1916.png'
+01:26.079  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1917.png'
+02:07.468  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1918.png'
+02:48.138  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1919.png'
+03:29.117  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1920.png'
+04:11.591  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1921.png'
+04:52.777  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1922.png'
+05:32.498  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1923.png'
+06:12.982  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1924.png'
+06:52.692  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1925.png'
+RENDER_PROGRESS frame=1925 done=10 elapsed=409s avg=40.9s/f
+07:32.972  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1926.png'
+08:13.777  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1927.png'
+08:54.432  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1928.png'
+09:35.111  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1929.png'
+10:15.449  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1930.png'
+10:57.019  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1931.png'
+RENDER_DONE model=pond frames=1916-1931 rendered=16 elapsed=653s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1916..1931 attempt 1 done 07:01:03 rc=0 missing=0
+CHUNK 1916..1931 attempt 1 done 07:01:03 rc=0 missing=0
+CHUNK 1932..1947 attempt 1 start 07:01:03
+CHUNK 1932..1947 attempt 1 start 07:01:03
+00:02.120  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7620263695716858, -0.40195727348327637], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04613226652145386, 0.862017035484314], "cam_focus": [-2.001941666007042, 0.04613226652145386, 0.862017035484314], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:46.385  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1932.png'
+01:30.261  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1933.png'
+02:11.080  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1934.png'
+02:52.955  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1935.png'
+03:34.734  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1936.png'
+04:14.656  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1937.png'
+04:53.467  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1938.png'
+05:32.717  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1939.png'
+06:12.125  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1940.png'
+06:53.279  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1941.png'
+RENDER_PROGRESS frame=1941 done=10 elapsed=409s avg=40.9s/f
+07:33.920  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1942.png'
+08:14.694  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1943.png'
+08:56.141  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1944.png'
+09:37.410  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1945.png'
+10:17.873  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1946.png'
+10:58.505  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1947.png'
+RENDER_DONE model=pond frames=1932-1947 rendered=16 elapsed=654s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1932..1947 attempt 1 done 07:12:04 rc=0 missing=0
+CHUNK 1932..1947 attempt 1 done 07:12:04 rc=0 missing=0
+CHUNK 1948..1963 attempt 1 start 07:12:04
+CHUNK 1948..1963 attempt 1 start 07:12:04
+00:01.785  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7551761269569397, -0.38363027572631836], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.049557387828826904, 0.871180534362793], "cam_focus": [-2.001941666007042, 0.049557387828826904, 0.871180534362793], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:45.702  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1948.png'
+01:25.471  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1949.png'
+02:04.679  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1950.png'
+02:44.292  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1951.png'
+03:24.485  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1952.png'
+04:05.784  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1953.png'
+04:46.395  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1954.png'
+05:27.863  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1955.png'
+06:08.576  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1956.png'
+06:49.051  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1957.png'
+RENDER_PROGRESS frame=1957 done=10 elapsed=405s avg=40.5s/f
+07:30.674  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1958.png'
+08:10.806  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1959.png'
+08:50.980  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1960.png'
+09:32.114  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1961.png'
+10:12.229  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1962.png'
+10:53.516  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1963.png'
+RENDER_DONE model=pond frames=1948-1963 rendered=16 elapsed=649s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1948..1963 attempt 1 done 07:23:00 rc=0 missing=0
+CHUNK 1948..1963 attempt 1 done 07:23:00 rc=0 missing=0
+CHUNK 1964..1979 attempt 1 start 07:23:00
+CHUNK 1964..1979 attempt 1 start 07:23:00
+00:01.830  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7548795938491821, -0.35384106636047363], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04970565438270569, 0.8860751390457153], "cam_focus": [-2.001941666007042, 0.04970565438270569, 0.8860751390457153], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:46.662  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1964.png'
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G  102G   49G  68% /home/hatch
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mapper/rv  150G  102G   49G  68% /home/hatch
+CHUNK 1868..1883 attempt 1 start 07:25:58
+CHUNK 1868..1883 attempt 1 start 07:25:58
+00:02.118  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7060455083847046, -0.225907564163208], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.07412269711494446, 0.9500418901443481], "cam_focus": [-2.001941666007042, 0.07412269711494446, 0.9500418901443481], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+RENDER_DONE model=pond frames=1868-1883 rendered=0 elapsed=0s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1868..1883 attempt 1 done 07:26:04 rc=0 missing=0
+CHUNK 1868..1883 attempt 1 done 07:26:04 rc=0 missing=0
+CHUNK 1884..1899 attempt 1 start 07:26:04
+CHUNK 1884..1899 attempt 1 start 07:26:04
+00:01.180  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.6847273707389832, -0.31019163131713867], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.08478176593780518, 0.9078998565673828], "cam_focus": [-2.001941666007042, 0.08478176593780518, 0.9078998565673828], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+RENDER_DONE model=pond frames=1884-1899 rendered=0 elapsed=0s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1884..1899 attempt 1 done 07:26:07 rc=0 missing=0
+CHUNK 1884..1899 attempt 1 done 07:26:07 rc=0 missing=0
+CHUNK 1900..1915 attempt 1 start 07:26:07
+CHUNK 1900..1915 attempt 1 start 07:26:07
+00:01.213  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7271768450737, -0.262897253036499], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.06355702877044678, 0.9315470457077026], "cam_focus": [-2.001941666007042, 0.06355702877044678, 0.9315470457077026], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+RENDER_DONE model=pond frames=1900-1915 rendered=0 elapsed=0s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1900..1915 attempt 1 done 07:26:11 rc=0 missing=0
+CHUNK 1900..1915 attempt 1 done 07:26:11 rc=0 missing=0
+CHUNK 1916..1931 attempt 1 start 07:26:11
+CHUNK 1916..1931 attempt 1 start 07:26:11
+00:00.922  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7615026831626892, -0.3839845657348633], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04639410972595215, 0.8710033893585205], "cam_focus": [-2.001941666007042, 0.04639410972595215, 0.8710033893585205], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+RENDER_DONE model=pond frames=1916-1931 rendered=0 elapsed=0s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1916..1931 attempt 1 done 07:26:15 rc=0 missing=0
+CHUNK 1916..1931 attempt 1 done 07:26:15 rc=0 missing=0
+CHUNK 1932..1947 attempt 1 start 07:26:15
+CHUNK 1932..1947 attempt 1 start 07:26:15
+00:00.734  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7620263695716858, -0.40195727348327637], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04613226652145386, 0.862017035484314], "cam_focus": [-2.001941666007042, 0.04613226652145386, 0.862017035484314], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+RENDER_DONE model=pond frames=1932-1947 rendered=0 elapsed=0s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1932..1947 attempt 1 done 07:26:18 rc=0 missing=0
+CHUNK 1932..1947 attempt 1 done 07:26:18 rc=0 missing=0
+CHUNK 1948..1963 attempt 1 start 07:26:18
+CHUNK 1948..1963 attempt 1 start 07:26:18
+00:00.735  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7551761269569397, -0.38363027572631836], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.049557387828826904, 0.871180534362793], "cam_focus": [-2.001941666007042, 0.049557387828826904, 0.871180534362793], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+RENDER_DONE model=pond frames=1948-1963 rendered=0 elapsed=0s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1948..1963 attempt 1 done 07:26:21 rc=0 missing=0
+CHUNK 1948..1963 attempt 1 done 07:26:21 rc=0 missing=0
+CHUNK 1964..1979 attempt 1 start 07:26:21
+CHUNK 1964..1979 attempt 1 start 07:26:21
+00:00.561  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7548795938491821, -0.35384106636047363], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04970565438270569, 0.8860751390457153], "cam_focus": [-2.001941666007042, 0.04970565438270569, 0.8860751390457153], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:45.117  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1965.png'
+01:26.413  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1966.png'
+02:05.389  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1967.png'
+02:44.750  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1968.png'
+03:24.901  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1969.png'
+04:04.734  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1970.png'
+04:43.786  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1971.png'
+05:23.210  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1972.png'
+06:02.758  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1973.png'
+06:41.356  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1974.png'
+RENDER_PROGRESS frame=1974 done=10 elapsed=399s avg=39.9s/f
+07:20.457  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1975.png'
+08:00.505  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1976.png'
+08:40.326  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1977.png'
+09:19.304  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1978.png'
+09:58.646  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1979.png'
+RENDER_DONE model=pond frames=1964-1979 rendered=15 elapsed=596s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1964..1979 attempt 1 done 07:36:22 rc=0 missing=0
+CHUNK 1964..1979 attempt 1 done 07:36:22 rc=0 missing=0
+CHUNK 1980..1995 attempt 1 start 07:36:22
+CHUNK 1980..1995 attempt 1 start 07:36:22
+00:02.270  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7605941891670227, -0.40363502502441406], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.0468483567237854, 0.8611781597137451], "cam_focus": [-2.001941666007042, 0.0468483567237854, 0.8611781597137451], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:46.861  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1980.png'
+01:28.746  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1981.png'
+02:09.708  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1982.png'
+02:50.981  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1983.png'
+03:30.964  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1984.png'
+04:11.811  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1986.png'
+04:53.048  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1987.png'
+05:36.692  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1988.png'
+06:19.044  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1989.png'
+07:02.366  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1990.png'
+RENDER_PROGRESS frame=1990 done=10 elapsed=418s avg=41.8s/f
+07:44.793  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1991.png'
+08:27.026  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1992.png'
+09:08.833  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1993.png'
+09:52.319  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1994.png'
+10:34.851  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1995.png'
+RENDER_DONE model=pond frames=1980-1995 rendered=15 elapsed=630s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1980..1995 attempt 1 done 07:46:59 rc=0 missing=0
+CHUNK 1980..1995 attempt 1 done 07:46:59 rc=0 missing=0
+CHUNK 1996..2011 attempt 1 start 07:46:59
+CHUNK 1996..2011 attempt 1 start 07:46:59
+00:01.997  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7569801211357117, -0.3536820411682129], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04865539073944092, 0.8861546516418457], "cam_focus": [-2.001941666007042, 0.04865539073944092, 0.8861546516418457], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:46.177  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1996.png'
+01:25.887  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1997.png'
+02:05.203  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1998.png'
+02:44.246  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_1999.png'
+03:24.530  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2000.png'
+04:05.437  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2001.png'
+04:45.936  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2002.png'
+05:25.626  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2003.png'
+06:05.859  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2004.png'
+06:46.260  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2005.png'
+RENDER_PROGRESS frame=2005 done=10 elapsed=402s avg=40.2s/f
+07:26.668  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2006.png'
+08:07.881  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2007.png'
+08:48.200  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2008.png'
+09:28.944  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2009.png'
+10:09.518  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2010.png'
+10:49.191  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2011.png'
+RENDER_DONE model=pond frames=1996-2011 rendered=16 elapsed=644s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 1996..2011 attempt 1 done 07:57:51 rc=0 missing=0
+CHUNK 1996..2011 attempt 1 done 07:57:51 rc=0 missing=0
+CHUNK 2012..2027 attempt 1 start 07:57:51
+CHUNK 2012..2027 attempt 1 start 07:57:51
+00:02.109  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7510429620742798, -0.39467811584472656], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.05162397027015686, 0.8656566143035889], "cam_focus": [-2.001941666007042, 0.05162397027015686, 0.8656566143035889], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:47.271  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2012.png'
+01:28.491  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2013.png'
+02:08.663  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2014.png'
+02:48.108  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2015.png'
+03:28.097  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2016.png'
+04:08.954  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2017.png'
+04:48.365  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2018.png'
+05:28.105  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2019.png'
+06:07.827  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2020.png'
+06:48.735  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2021.png'
+RENDER_PROGRESS frame=2021 done=10 elapsed=404s avg=40.4s/f
+07:30.572  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2022.png'
+08:11.573  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2023.png'
+08:53.249  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2024.png'
+09:35.099  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2025.png'
+10:15.699  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2026.png'
+10:56.283  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2027.png'
+RENDER_DONE model=pond frames=2012-2027 rendered=16 elapsed=651s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 2012..2027 attempt 1 done 08:08:49 rc=0 missing=0
+CHUNK 2012..2027 attempt 1 done 08:08:49 rc=0 missing=0
+CHUNK 2028..2043 attempt 1 start 08:08:49
+CHUNK 2028..2043 attempt 1 start 08:08:49
+00:01.739  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7519199848175049, -0.3744344711303711], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.05118545889854431, 0.8757784366607666], "cam_focus": [-2.001941666007042, 0.05118545889854431, 0.8757784366607666], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:47.652  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2028.png'
+01:28.132  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2029.png'
+02:08.180  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2030.png'
+02:49.107  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2031.png'
+03:28.506  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2032.png'
+04:09.407  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2033.png'
+04:51.183  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2034.png'
+05:32.158  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2035.png'
+06:12.045  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2036.png'
+06:52.361  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2037.png'
+RENDER_PROGRESS frame=2037 done=10 elapsed=408s avg=40.8s/f
+07:32.787  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2038.png'
+08:13.332  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2039.png'
+08:53.672  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2040.png'
+09:34.377  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2041.png'
+10:14.219  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2042.png'
+10:54.675  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2043.png'
+RENDER_DONE model=pond frames=2028-2043 rendered=16 elapsed=650s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 2028..2043 attempt 1 done 08:19:46 rc=0 missing=0
+CHUNK 2028..2043 attempt 1 done 08:19:46 rc=0 missing=0
+CHUNK 2044..2059 attempt 1 start 08:19:46
+CHUNK 2044..2059 attempt 1 start 08:19:46
+00:01.776  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7618983387947083, -0.40764880180358887], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04619628190994263, 0.8591712713241577], "cam_focus": [-2.001941666007042, 0.04619628190994263, 0.8591712713241577], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:45.900  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2044.png'
+01:26.678  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2045.png'
+02:07.431  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2046.png'
+02:47.948  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2047.png'
+03:28.758  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2048.png'
+04:09.883  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2049.png'
+04:50.707  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2050.png'
+05:32.066  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2051.png'
+06:13.162  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2052.png'
+06:53.386  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2053.png'
+RENDER_PROGRESS frame=2053 done=10 elapsed=409s avg=40.9s/f
+07:34.679  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2054.png'
+08:14.951  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2055.png'
+08:56.970  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2056.png'
+09:38.381  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2057.png'
+10:19.076  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2058.png'
+11:01.512  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2059.png'
+RENDER_DONE model=pond frames=2044-2059 rendered=16 elapsed=657s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 2044..2059 attempt 1 done 08:30:49 rc=0 missing=0
+CHUNK 2044..2059 attempt 1 done 08:30:49 rc=0 missing=0
+CHUNK 2060..2075 attempt 1 start 08:30:49
+CHUNK 2060..2075 attempt 1 start 08:30:49
+00:01.716  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7592605948448181, -0.39467906951904297], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.047515153884887695, 0.8656561374664307], "cam_focus": [-2.001941666007042, 0.047515153884887695, 0.8656561374664307], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:46.183  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2060.png'
+01:25.998  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2061.png'
+02:05.431  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2062.png'
+02:45.651  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2063.png'
+03:26.199  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2064.png'
+04:07.668  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2065.png'
+04:47.744  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2066.png'
+05:28.028  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2067.png'
+06:08.425  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2068.png'
+06:50.442  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2069.png'
+RENDER_PROGRESS frame=2069 done=10 elapsed=406s avg=40.6s/f
+07:30.238  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2070.png'
+08:11.385  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2071.png'
+08:52.698  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2072.png'
+09:32.822  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2073.png'
+10:12.157  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2074.png'
+10:53.827  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2075.png'
+RENDER_DONE model=pond frames=2060-2075 rendered=16 elapsed=649s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 2060..2075 attempt 1 done 08:41:46 rc=0 missing=0
+CHUNK 2060..2075 attempt 1 done 08:41:46 rc=0 missing=0
+CHUNK 2076..2091 attempt 1 start 08:41:46
+CHUNK 2076..2091 attempt 1 start 08:41:46
+00:02.029  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.7578957676887512, -0.3926424980163574], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04819756746292114, 0.8666744232177734], "cam_focus": [-2.001941666007042, 0.04819756746292114, 0.8666744232177734], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:47.392  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2076.png'
+01:29.233  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2077.png'
+02:11.001  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2078.png'
+02:53.193  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2079.png'
+03:34.874  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2080.png'
+04:15.532  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2081.png'
+04:56.241  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2082.png'
+05:36.961  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2083.png'
+06:20.238  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2084.png'
+07:01.645  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2085.png'
+RENDER_PROGRESS frame=2085 done=10 elapsed=417s avg=41.7s/f
+07:42.916  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2086.png'
+08:24.499  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2087.png'
+09:05.970  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2088.png'
+09:47.990  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2089.png'
+10:31.528  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2090.png'
+11:13.032  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2091.png'
+RENDER_DONE model=pond frames=2076-2091 rendered=16 elapsed=668s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 2076..2091 attempt 1 done 08:53:01 rc=0 missing=0
+CHUNK 2076..2091 attempt 1 done 08:53:01 rc=0 missing=0
+CHUNK 2092..2103 attempt 1 start 08:53:01
+CHUNK 2092..2103 attempt 1 start 08:53:01
+00:01.850  blend            | Read blend: "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-repivot.blend"
+{"active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth_repivot"}
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "masks_disabled": [["tsuyu", "Mask"], ["tsuyu", "Mask.001"]], "subsurf_capped": [], "textures_relinked": [], "textures_still_missing": []}
+{"ik_constraints_muted": [["tsuyu rig", "Head_lip_upper1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_upper1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_upper1c.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.L", "Copy Location"], ["tsuyu rig", "Head_lip_lower1a.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1b.R", "Copy Location"], ["tsuyu rig", "Head_lip_lower1c.R", "Copy Location"], ["tsuyu rig", "forearm.L", "IK"], ["tsuyu rig", "hand.L", "IK"], ["tsuyu rig", "armtwist3.L", "Copy Rotation"], ["tsuyu rig", "armtwist1.L", "Copy Rotation"], ["tsuyu rig", "armtwist2.L", "Copy Rotation"], ["tsuyu rig", "forearm.R", "IK"], ["tsuyu rig", "hand.R", "IK"], ["tsuyu rig", "armtwist3.R", "Copy Rotation"], ["tsuyu rig", "armtwist1.R", "Copy Rotation"], ["tsuyu rig", "armtwist2.R", "Copy Rotation"], ["tsuyu rig", "shin.L", "IK"], ["tsuyu rig", "foot.L", "IK"], ["tsuyu rig", "shin.R", "IK"], ["tsuyu rig", "foot.R", "IK"]]}
+/home/hatch/workspace/pond-boots-work/w1-smoothing/render_w1_life_repivot.py:148: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+{"hidden_meshes": ["Body_belt.dmx", "Body_google.dmx", "Body_mask.dmx", "boots", "directional", "face_template", "gloves", "mouth_template", "suit", "switch", "up/down", "WGT-tsuyu rig_ArmIK.L", "WGT-tsuyu rig_ArmIK.R", "WGT-tsuyu rig_thigh.L.001", "WGT-tsuyu rig_thigh.R.001"], "bbox_min": [-3.9692912101745605, -0.759266197681427, -0.4033517837524414], "bbox_max": [-0.034592121839523315, 0.8542909026145935, 2.1259913444519043], "cam_location": [5.644587516784668, 0.04751235246658325, 0.8613197803497314], "cam_focus": [-2.001941666007042, 0.04751235246658325, 0.8613197803497314], "cam_dist": 7.646529048061664, "cam_frames_sampled": [1868, 1876, 1884, 1892, 1900, 1908, 1916, 1924, 1932, 1940, 1948, 1956, 1964, 1972, 1980, 1988, 1996, 2004, 2012, 2020, 2028, 2036, 2044, 2052, 2060, 2068, 2076, 2084, 2092, 2100, 2103], "eff_height": 6.99502060148451, "dist_unscaled": 11.464061541321835, "dist_scale": 0.667, "orbit_deg": 90, "orbit_axis": "world Z", "cam_side": "feet (+X)"}
+00:47.879  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2092.png'
+01:28.868  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2093.png'
+02:09.779  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2094.png'
+02:50.410  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2095.png'
+03:31.145  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2096.png'
+04:11.706  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2097.png'
+04:53.189  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2098.png'
+05:35.536  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2099.png'
+06:17.052  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2100.png'
+06:59.983  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2101.png'
+RENDER_PROGRESS frame=2101 done=10 elapsed=415s avg=41.5s/f
+07:41.461  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2102.png'
+08:22.250  render           | Saved: '/home/hatch/workspace/pond-boots-work/w1-smoothing/frames-w1-life-repivot/frame_2103.png'
+RENDER_DONE model=pond frames=2092-2103 rendered=12 elapsed=497s
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:32:04)
+
+Blender quit
+CHUNK 2092..2103 attempt 1 done 09:01:25 rc=0 missing=0
+CHUNK 2092..2103 attempt 1 done 09:01:25 rc=0 missing=0
+ALL CHUNKS DONE 09:01:25 frames=236
+ALL CHUNKS DONE 09:01:25 frames=236

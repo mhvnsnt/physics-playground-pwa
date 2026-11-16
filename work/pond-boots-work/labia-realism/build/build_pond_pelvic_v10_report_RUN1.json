@@ -1,0 +1,263 @@
+{
+  "built_from": "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-sharefix-smooth-PELVIC-WORK.blend",
+  "log": [
+    "Wiggle 2 RTX enabled in-session (PoseBone.wiggle_tail present)",
+    "armature=tsuyu rig tsuyu verts=20911 (probe said 20911) suit=found 12403 verts",
+    "pelvis bone for chains/slab = spine (probe pelvis list was ['pelvis.L', 'pelvis.R'])",
+    "pelvis bone=spine thigh bones=['thigh.L', 'thigh.R', 'thigh.L.001', 'thigh.R.001'] chest bones=['spine', 'spine.001', 'spine.002', 'spine.003', 'spine.004', 'spine.005']",
+    "labia verts=1784 anus verts=1148",
+    "expose-vagina group: {\"n_verts\": 2288, \"x_range_mm\": [-111.42, 111.42], \"y_range_mm\": [-278.22, 35.4], \"z_range_mm\": [1894.53, 2166.29], \"centroid_mm\": [-0.06, -138.11, 1967.83]}",
+    "PussyOpen created from PussySpread deltas (1784 verts), default 0",
+    "AnusGape created from AnusSpread deltas (1148 verts), default 0",
+    "LabiaMajoraBulge created (+2mm max normal push), default 1.0",
+    "LabiaMajoraThin + LabiaMajoraFlatten created (= -Bulge), default 0",
+    "LabiaMinoraButterfly created (1398 inner verts, +-2.5mm), default 0",
+    "  tune LabiaClose k=0.5 gaps={'rest': 9.702, 'w1': 10.289} worst=10.289 mm",
+    "  tune LabiaClose k=1.0 gaps={'rest': 9.347, 'w1': 10.051} worst=10.051 mm",
+    "  tune LabiaClose k=1.5 gaps={'rest': 11.723, 'w1': 12.521} worst=12.521 mm",
+    "  tune LabiaClose k=2.0 gaps={'rest': 13.408, 'w1': 14.544} worst=14.544 mm",
+    "  tune LabiaClose k=2.5 gaps={'rest': 16.538, 'w1': 17.966} worst=17.966 mm",
+    "  tune LabiaClose k=3.0 gaps={'rest': 20.055, 'w1': 20.322} worst=20.322 mm",
+    "LabiaClose tuned k=1.0 worst gap=10.051 mm gaps={'rest': 9.347, 'w1': 10.051}",
+    "  tune AnusShut k=0.5 gaps={'rest': 10.587, 'w1': 10.696} worst=10.696 mm",
+    "  tune AnusShut k=1.0 gaps={'rest': 25.403, 'w1': 25.287} worst=25.403 mm",
+    "  tune AnusShut k=1.5 gaps={'rest': 51.493, 'w1': 52.401} worst=52.401 mm",
+    "  tune AnusShut k=2.0 gaps={'rest': 72.155, 'w1': 71.846} worst=72.155 mm",
+    "  tune AnusShut k=2.5 gaps={'rest': 96.161, 'w1': 82.229} worst=96.161 mm",
+    "  tune AnusShut k=3.0 gaps={'rest': 117.639, 'w1': 100.9} worst=117.639 mm",
+    "AnusShut tuned k=0.5 worst gap=10.696 mm gaps={'rest': 10.587, 'w1': 10.696}",
+    "suit mirror: {\"LabiaClose\": {\"verts_transferred\": 42}, \"LabiaMajoraBulge\": {\"verts_transferred\": 42}, \"LabiaMajoraThin\": {\"verts_transferred\": 42}, \"LabiaMajoraFlatten\": {\"verts_transferred\": 42}, \"LabiaMinoraButterfly\": {\"verts_transferred\": 42}, \"PussyOpen\": {\"verts_transferred\": 42}, \"AnusShut\": {\"verts_transferred\": 158}, \"AnusGape\": {\"verts_transferred\": 158}}",
+    "custom props set on 'properties' bone: {\"pelvic_open\": 0.0, \"pelvic_spread\": 0.0, \"pelvic_spread_override\": 0.0, \"penetration\": 0.0, \"life_enable\": 1.0, \"life_breathe_rate\": 14.0, \"life_breathe_amp\": 0.12, \"life_heartbeat_rate\": 72.0, \"life_heartbeat_amp\": 0.02}",
+    "pelvic_spread stays MANUAL: thigh angles unclear [0.0, 0.0, 0.0, 0.0]",
+    "old PussySpread driver removed: {\"expression\": \"var\", \"variables\": [{\"name\": \"var\", \"type\": \"SINGLE_PROP\", \"id\": \"tsuyu rig\", \"data_path\": \"pose.bones[\\\"properties\\\"][\\\"spread vagina\\\"]\"}]}",
+    "key drivers installed: PussyOpen/LabiaClose/AnusGape/AnusShut/PussySpread/AnusSpread",
+    "BellyInflate breathe/heartbeat driver installed",
+    "labia centroids L=[-0.0254, -0.1298, 1.9658] R=[0.0269, -0.1294, 1.9632] anus L=[-0.0308, 0.0903, 2.0056] R=[0.0319, 0.0886, 2.0036] (armature space, m); vulva long axis=y extents={'x': 222.84, 'y': 313.62, 'z': 271.76}",
+    "vertex group WIG_Labium_L: 918 verts weighted",
+    "vertex group WIG_Labium_R: 866 verts weighted",
+    "vertex group WIG_Perianal_L: 584 verts weighted",
+    "vertex group WIG_Perianal_R: 564 verts weighted",
+    "chain WIG_Labium_L: head=[-0.0334, -0.1248, 1.9658] mid=[-0.0334, -0.1498, 1.9658] tip=[-0.0334, -0.1748, 1.9658]",
+    "chain WIG_Labium_R: head=[0.0349, -0.1244, 1.9632] mid=[0.0349, -0.1494, 1.9632] tip=[0.0349, -0.1744, 1.9632]",
+    "chain WIG_Perianal_L: head=[-0.0388, 0.0953, 2.0056] mid=[-0.0388, 0.0703, 2.0056] tip=[-0.0388, 0.0453, 2.0056]",
+    "chain WIG_Perianal_R: head=[0.0399, 0.0936, 2.0036] mid=[0.0399, 0.0686, 2.0036] tip=[0.0399, 0.0436, 2.0036]",
+    "self-collision flag FAILED: 'Object' object has no attribute 'wiggle_self_collide'",
+    "slab kept-transform check: err mm=0.00",
+    "midline slab FAILED: bpy_struct: item.attr = val: enum \"Box\" not found in ('Object', 'Collection') \u2014 self-collision only",
+    "v7 action=RETARGETED_TOP15_v471_pond_v10_sharefix_smooth fcurves=371 (channelbag count, Flag 3)",
+    "live-motion check (10 thrust frames): max tip travel mm = {'WIG_Labium_L_02': 440.39, 'WIG_Labium_R_02': 439.725, 'WIG_Perianal_L_02': 458.505, 'WIG_Perianal_R_02': 457.887}",
+    "capture frame 1868 (9s)",
+    "capture frame 1918 (26s)",
+    "capture frame 1968 (42s)",
+    "capture frame 2018 (50s)",
+    "capture frame 2068 (56s)",
+    "bake written to action WiggleAction_PondPelvic + NLA strip WiggleBake",
+    "NLA verify f1974 err mm: {'WIG_Labium_L_02': 45.4, 'WIG_Labium_R_02': 45.364, 'WIG_Perianal_L_02': 41.801, 'WIG_Perianal_R_02': 41.804}",
+    "baked tip max displacement mm: {'WIG_Labium_L_02': 360.528, 'WIG_Labium_R_02': 360.033, 'WIG_Perianal_L_02': 365.65, 'WIG_Perianal_R_02': 365.264} (target 1-4)",
+    "wiggle_freeze=True on the armature",
+    "presets saved as text block POND_PELVIC_PRESETS: ['rest/closed', 'open/dilated', 'spread', 'penetration']",
+    "REST GATE (median mm): labia rest={'median_mm': 20.055, 'p90_mm': 58.257, 'min_mm': 0.134, 'n_left': 918, 'n_right': 866, 'eval_verts': 20911} w1={'median_mm': 20.322, 'p90_mm': 59.55, 'min_mm': 0.103, 'n_left': 918, 'n_right': 866, 'eval_verts': 20911} anus rest={'median_mm': 117.639, 'p90_mm': 316.689, 'min_mm': 1.036, 'n_left': 584, 'n_right': 564, 'eval_verts': 20911} w1={'median_mm': 100.9, 'p90_mm': 257.833, 'min_mm': 1.21, 'n_left': 584, 'n_right': 564, 'eval_verts': 20911} pass=False",
+    "v7 action integrity: active=RETARGETED_TOP15_v471_pond_v10_sharefix_smooth fcurves 371 (was 371) untouched=True",
+    "saved built blend: /home/hatch/workspace/models-do-top15/out/v471-pond-v10-pelvic-closed.blend"
+  ],
+  "labia_close": {
+    "k": 1.0,
+    "worst_gap_mm": 10.051,
+    "gaps": {
+      "rest": 9.347,
+      "w1": 10.051
+    }
+  },
+  "anus_shut": {
+    "k": 0.5,
+    "worst_gap_mm": 10.696,
+    "gaps": {
+      "rest": 10.587,
+      "w1": 10.696
+    }
+  },
+  "suit_mirror": {
+    "LabiaClose": {
+      "verts_transferred": 42
+    },
+    "LabiaMajoraBulge": {
+      "verts_transferred": 42
+    },
+    "LabiaMajoraThin": {
+      "verts_transferred": 42
+    },
+    "LabiaMajoraFlatten": {
+      "verts_transferred": 42
+    },
+    "LabiaMinoraButterfly": {
+      "verts_transferred": 42
+    },
+    "PussyOpen": {
+      "verts_transferred": 42
+    },
+    "AnusShut": {
+      "verts_transferred": 158
+    },
+    "AnusGape": {
+      "verts_transferred": 158
+    }
+  },
+  "pelvic_spread_drive": {
+    "mode": "manual (no thigh drive)"
+  },
+  "old_pussy_spread_driver": {
+    "expression": "var",
+    "variables": [
+      {
+        "name": "var",
+        "type": "SINGLE_PROP",
+        "id": "tsuyu rig",
+        "data_path": "pose.bones[\"properties\"][\"spread vagina\"]"
+      }
+    ]
+  },
+  "life_block": {
+    "breathe_period_frames": 128.571,
+    "heartbeat_period_frames": 25.0,
+    "chest_bone": null,
+    "drivers": [
+      "LabiaMajoraBulge",
+      "BellyInflate",
+      null
+    ]
+  },
+  "chains": {
+    "bones": [
+      "WIG_Labium_L_01",
+      "WIG_Labium_L_02",
+      "WIG_Labium_R_01",
+      "WIG_Labium_R_02",
+      "WIG_Perianal_L_01",
+      "WIG_Perianal_L_02",
+      "WIG_Perianal_R_01",
+      "WIG_Perianal_R_02"
+    ],
+    "pelvis": "spine",
+    "slab": "MidlineSlab"
+  },
+  "presets": [
+    "rest/closed",
+    "open/dilated",
+    "spread",
+    "penetration"
+  ],
+  "rest_gate": {
+    "bar_mm": 0.5,
+    "labia_gap_rest_legs_together": {
+      "median_mm": 20.055,
+      "p90_mm": 58.257,
+      "min_mm": 0.134,
+      "n_left": 918,
+      "n_right": 866,
+      "eval_verts": 20911
+    },
+    "labia_gap_w1_f1868": {
+      "median_mm": 20.322,
+      "p90_mm": 59.55,
+      "min_mm": 0.103,
+      "n_left": 918,
+      "n_right": 866,
+      "eval_verts": 20911
+    },
+    "anus_gap_rest_legs_together": {
+      "median_mm": 117.639,
+      "p90_mm": 316.689,
+      "min_mm": 1.036,
+      "n_left": 584,
+      "n_right": 564,
+      "eval_verts": 20911
+    },
+    "anus_gap_w1_f1868": {
+      "median_mm": 100.9,
+      "p90_mm": 257.833,
+      "min_mm": 1.21,
+      "n_left": 584,
+      "n_right": 564,
+      "eval_verts": 20911
+    },
+    "pass": false
+  },
+  "v7_action_after_build": {
+    "active_action": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth",
+    "fcurve_count": 371,
+    "fcurve_count_before": 371,
+    "untouched": true
+  },
+  "bake": {
+    "clip": [
+      1868,
+      2103
+    ],
+    "preroll": 30,
+    "v7_action_before_bake": "RETARGETED_TOP15_v471_pond_v10_sharefix_smooth",
+    "live_sim_works": true,
+    "capture_frames": 236,
+    "capture_seconds": 60.8,
+    "baked_action": "WiggleAction_PondPelvic",
+    "nla_track": "WiggleBake",
+    "nla_verify_err_mm_f1974": {
+      "WIG_Labium_L_02": 45.4,
+      "WIG_Labium_R_02": 45.364,
+      "WIG_Perianal_L_02": 41.801,
+      "WIG_Perianal_R_02": 41.804
+    },
+    "baked_tip_max_displacement_mm": {
+      "WIG_Labium_L_02": 360.528,
+      "WIG_Labium_R_02": 360.033,
+      "WIG_Perianal_L_02": 365.65,
+      "WIG_Perianal_R_02": 365.264
+    }
+  },
+  "mesh_mm": {
+    "labia_gap_rest_legs_together_mm": {
+      "median_mm": 20.055,
+      "p90_mm": 58.257,
+      "min_mm": 0.134,
+      "n_left": 918,
+      "n_right": 866,
+      "eval_verts": 20911
+    },
+    "labia_gap_w1_legs_apart_mm": {
+      "median_mm": 20.322,
+      "p90_mm": 59.55,
+      "min_mm": 0.103,
+      "n_left": 918,
+      "n_right": 866,
+      "eval_verts": 20911
+    },
+    "anus_gap_rest_legs_together_mm": {
+      "median_mm": 117.639,
+      "p90_mm": 316.689,
+      "min_mm": 1.036,
+      "n_left": 584,
+      "n_right": 564,
+      "eval_verts": 20911
+    },
+    "anus_gap_w1_legs_apart_mm": {
+      "median_mm": 100.9,
+      "p90_mm": 257.833,
+      "min_mm": 1.21,
+      "n_left": 584,
+      "n_right": 564,
+      "eval_verts": 20911
+    },
+    "labia_close_k": 1.0,
+    "anus_shut_k": 0.5,
+    "topology": {
+      "tsuyu_verts": 20911,
+      "suit_verts": 12403,
+      "pelvic_keys_on_tsuyu": [
+        "PussySpread",
+        "AnusSpread"
+      ],
+      "note": "one body mesh (tsuyu) + suit mesh; labia/anus are regions of the tsuyu mesh (no separate labia mesh, no inner cavity mesh); spread keys define the regions"
+    }
+  },
+  "out_blend": "/home/hatch/workspace/models-do-top15/out/v471-pond-v10-pelvic-closed.blend",
+  "orig_copy_note": "run again on an original copy for keys+drivers+presets; Wiggle bake is v7-only"
+}

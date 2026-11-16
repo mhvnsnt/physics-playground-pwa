@@ -385,12 +385,21 @@ function stepPokePulses(now) {
     p.obj.rotation.z = p.baseRot.z + 0.04 * env * p.dir; /* small wobble */
   }
 }
-function fireJiggleImpulse(target) {
-  /* Best effort only, and only through a system that is really loaded:
-   * the Lab world's Verlet jiggle attached to the model (v6Jiggle), or a
-   * window.Jiggle with an impulse/poke entry point. lab-jiggle.js is a
-   * lazy-loaded Lab group, so on the Models tab this is usually absent —
-   * the spring pulse above is the visible reaction either way. */
+function fireJiggleImpulse(target, point, dir) {
+  /* Best effort only, and only through a system that is really loaded.
+   * Order: SquishyFX surface jiggle first (force-scaled slap at the exact
+   * hit point, 2026-11-16), then the Lab world's Verlet jiggle attached
+   * to the model (v6Jiggle), then a window.Jiggle impulse/poke entry
+   * point. lab-jiggle.js / lab-squishyfx.js are lazy-loaded Lab groups,
+   * so on the Models tab these are usually absent — the spring pulse
+   * above is the visible reaction either way. */
+  try {
+    var sq = currentGroup && currentGroup.userData && currentGroup.userData.squishyfx;
+    if (sq && typeof sq.slap === 'function' && point && dir) {
+      var r = sq.slap(point, dir, 0.6);
+      if (r && r.ok) return true;
+    }
+  } catch (e) {}
   try {
     var j = currentGroup && currentGroup.userData && currentGroup.userData.v6Jiggle;
     if (j && typeof j.impulse === 'function') { j.impulse(); return true; }
@@ -419,7 +428,7 @@ function handlePokeTap(clientX, clientY) {
   var target = pokeTargetFor(hits[0].object);
   var targetName = (target && target.name) || (currentEntry && currentEntry.name) || 'model';
   startPokePulse(target);
-  fireJiggleImpulse(target);
+  fireJiggleImpulse(target, hits[0].point, pokeRay.ray.direction.clone());
   window.__viewerPoke.count++;
   window.__viewerPoke.last = targetName;
   window.__viewerPoke.lastAt = Date.now();

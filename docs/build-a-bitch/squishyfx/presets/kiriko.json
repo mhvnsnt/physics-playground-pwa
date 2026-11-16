@@ -1,0 +1,95 @@
+{
+  "schema": "squishyfx.preset/1",
+  "model": "Kiriko",
+  "glb": "examples/kiriko/Kiriko.glb (sha256 69cbf08ed48e0aae081f981817acca0c47f37a54d3b18e3459b5c246f5dcc52b, 259,879v, 246-joint Genesis 8 x4 skins; meshopt + KHR_mesh_quantization \u2014 decoded at runtime; hair 217,796v excluded)",
+  "maskThreshold": 0.08,
+  "zones": [
+    {
+      "zone": "breasts",
+      "preset": "Soft Flesh",
+      "stiffness": 0.45,
+      "damping": 0.55,
+      "mass": 1.0,
+      "maxDispMm": 18,
+      "rippleSpeedMs": 1.2,
+      "rippleDecay": 0.55,
+      "slapAmp": 1.0,
+      "source": [
+        "lBreast",
+        "rBreast",
+        "lAreola",
+        "rAreola",
+        "lNipple",
+        "rNipple"
+      ]
+    },
+    {
+      "zone": "belly",
+      "preset": "Heavy Fat",
+      "stiffness": 0.22,
+      "damping": 0.5,
+      "mass": 2.0,
+      "maxDispMm": 38,
+      "rippleSpeedMs": 0.7,
+      "rippleDecay": 0.45,
+      "slapAmp": 1.6,
+      "source": [
+        "abdomenLower",
+        "abdomenUpper"
+      ]
+    },
+    {
+      "zone": "glutes",
+      "preset": "Glute Jiggle",
+      "stiffness": 0.3,
+      "damping": 0.45,
+      "mass": 1.6,
+      "maxDispMm": 30,
+      "rippleSpeedMs": 0.9,
+      "rippleDecay": 0.5,
+      "slapAmp": 1.4,
+      "region": {
+        "anchors": [
+          "pelvis"
+        ],
+        "radius": 0.24
+      }
+    },
+    {
+      "zone": "thighs",
+      "preset": "Memory Foam",
+      "stiffness": 0.35,
+      "damping": 0.92,
+      "mass": 1.2,
+      "maxDispMm": 14,
+      "rippleSpeedMs": 0.6,
+      "rippleDecay": 0.8,
+      "slapAmp": 0.8,
+      "source": [
+        "lThighBend",
+        "rThighBend",
+        "lThighTwist",
+        "rThighTwist"
+      ]
+    }
+  ],
+  "trigger": {
+    "default": "sphere",
+    "modes": [
+      "sphere",
+      "plane"
+    ],
+    "duration": 1.2
+  },
+  "bone": {
+    "stiffness": 60,
+    "damping": 1.4,
+    "gravity": 1.0,
+    "sizes": {}
+  },
+  "tuning_note": "Numbers are OUR tuning from the named preset feel (BEHAVIOR-SPEC.md section 5) + headless-harness eye-tuning 2026-11-16. The vendor publishes no parameter values; nothing here is copied from the paid SquishyFX add-on.",
+  "notes": [
+    "No butt bone on Kiriko (inventory 2.6/2.7) \u2014 glutes are a REGION mask (pelvis weights x radial falloff).",
+    "Weight counts verified on the uncompressed harness twin; served file is byte-identical geometry."
+  ]
+}

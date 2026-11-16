@@ -1,0 +1,67 @@
+{
+  "schema": "squishyfx-native-preset/v1",
+  "model": "madelyn",
+  "note": "Preset numbers are OUR tuning derived from BEHAVIOR-SPEC.md \u00a75 name-character; no vendor numbers exist publicly. Per-model, never global.",
+  "zones": [
+    {
+      "zone": "breasts_L",
+      "source": "LeftBreast1/2/3",
+      "preset": "Soft Flesh",
+      "stiffness": 0.5,
+      "damping": 0.55,
+      "mass": 1.0,
+      "maxDispMm": 28,
+      "rippleSpeedMs": 1.2,
+      "rippleDecay": 0.55,
+      "slapAmp": 1.0
+    },
+    {
+      "zone": "breasts_R",
+      "source": "RightBreast1/2/3",
+      "preset": "Soft Flesh",
+      "stiffness": 0.5,
+      "damping": 0.55,
+      "mass": 1.0,
+      "maxDispMm": 28,
+      "rippleSpeedMs": 1.2,
+      "rippleDecay": 0.55,
+      "slapAmp": 1.0
+    },
+    {
+      "zone": "glutes_L",
+      "source": "LeftButtock/LeftButt",
+      "preset": "Glute Jiggle",
+      "stiffness": 0.3,
+      "damping": 0.45,
+      "mass": 1.6,
+      "maxDispMm": 42,
+      "rippleSpeedMs": 1.0,
+      "rippleDecay": 0.45,
+      "slapAmp": 1.2
+    },
+    {
+      "zone": "glutes_R",
+      "source": "RightButtock/RightButt",
+      "preset": "Glute Jiggle",
+      "stiffness": 0.3,
+      "damping": 0.45,
+      "mass": 1.6,
+      "maxDispMm": 42,
+      "rippleSpeedMs": 1.0,
+      "rippleDecay": 0.45,
+      "slapAmp": 1.2
+    },
+    {
+      "zone": "thighs",
+      "source": "thigh_stretch.l/r",
+      "preset": "Memory Foam",
+      "stiffness": 0.45,
+      "damping": 0.9,
+      "mass": 1.2,
+      "maxDispMm": 22,
+      "rippleSpeedMs": 0.8,
+      "rippleDecay": 0.7,
+      "slapAmp": 0.8
+    }
+  ]
+}

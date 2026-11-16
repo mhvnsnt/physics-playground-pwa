@@ -1,0 +1,88 @@
+{
+  "schema": "squishyfx.preset/1",
+  "model": "Scarlett",
+  "glb": "examples/scarlett/Scarlett.glb (sha256 b09a40cab28499a5f9796f935ecfc2007a3f491dd2719262e9133afb3098c974, 88,842v, 1,111-joint control rig \u2014 served file still ships the full rig, see inventory section 8)",
+  "maskThreshold": 0.08,
+  "zones": [
+    {
+      "zone": "breasts",
+      "preset": "Soft Flesh",
+      "stiffness": 0.45,
+      "damping": 0.55,
+      "mass": 1.0,
+      "maxDispMm": 18,
+      "rippleSpeedMs": 1.2,
+      "rippleDecay": 0.55,
+      "slapAmp": 1.0,
+      "source": [
+        "DEF-breast.L",
+        "DEF-breast.R",
+        "DEF-breast.L.001",
+        "DEF-breast.R.001",
+        "DEF-breast.L.002",
+        "DEF-breast.R.002",
+        "DEF-breast.L.003",
+        "DEF-breast.R.003"
+      ]
+    },
+    {
+      "zone": "glutes",
+      "preset": "Glute Jiggle",
+      "stiffness": 0.3,
+      "damping": 0.45,
+      "mass": 1.6,
+      "maxDispMm": 30,
+      "rippleSpeedMs": 0.9,
+      "rippleDecay": 0.5,
+      "slapAmp": 1.4,
+      "source": [
+        "Butt_L",
+        "Butt_R",
+        "Butt_L.001",
+        "Butt_R.001",
+        "Butt_L.002",
+        "Butt_R.002",
+        "Butt_L.003",
+        "Butt_R.003",
+        "Butt_L.004",
+        "Butt_R.004"
+      ]
+    },
+    {
+      "zone": "thighs",
+      "preset": "Memory Foam",
+      "stiffness": 0.35,
+      "damping": 0.92,
+      "mass": 1.2,
+      "maxDispMm": 14,
+      "rippleSpeedMs": 0.6,
+      "rippleDecay": 0.8,
+      "slapAmp": 0.8,
+      "source": [
+        "DEF-thigh.L",
+        "DEF-thigh.R",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R.001"
+      ]
+    }
+  ],
+  "trigger": {
+    "default": "sphere",
+    "modes": [
+      "sphere",
+      "plane"
+    ],
+    "duration": 1.2
+  },
+  "bone": {
+    "stiffness": 60,
+    "damping": 1.4,
+    "gravity": 1.0,
+    "sizes": {}
+  },
+  "tuning_note": "Numbers are OUR tuning from the named preset feel (BEHAVIOR-SPEC.md section 5) + headless-harness eye-tuning 2026-11-16. The vendor publishes no parameter values; nothing here is copied from the paid SquishyFX add-on.",
+  "notes": [
+    "Best bone chains in the set: 4-segment breast chains + 5-segment butt chains per side \u2014 bone-spring layer (JiggleEngine) is PRIMARY here, surface layer rides along.",
+    "Belly: no dedicated belly bone \u2014 not wired in v1; add as region mask only if the harness joint dump shows a usable abdomen anchor."
+  ]
+}

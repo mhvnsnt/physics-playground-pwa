@@ -1,0 +1,759 @@
+BOOT phase: boot errors: []
+buildReport: [
+ {
+  "name": "businessman",
+  "resolver": "humanoid",
+  "boneCount": 62,
+  "bodyType": "kinematic",
+  "linksBuilt": 15,
+  "linksMissing": 4,
+  "linksDerived": true,
+  "groups": 327682,
+  "report": [
+   {
+    "link": "hips->spine1",
+    "ok": true,
+    "radiusM": 0.0884,
+    "lengthM": 0.1,
+    "measured": true,
+    "verts": 33,
+    "estimator": "p25",
+    "note": "spine chain bone Abdomen (no spine bone in rig)"
+   },
+   {
+    "link": "spine1->spine2",
+    "ok": true,
+    "radiusM": 0.088,
+    "lengthM": 0.153,
+    "measured": true,
+    "verts": 231,
+    "estimator": "p25",
+    "note": "spine chain bone Torso (no spine bone in rig)"
+   },
+   {
+    "link": "spine2->chest",
+    "ok": true,
+    "radiusM": 0.1017,
+    "lengthM": 0.204,
+    "measured": true,
+    "verts": 112,
+    "estimator": "p25",
+    "note": "spine chain end"
+   },
+   {
+    "link": "chest->neck",
+    "ok": true,
+    "radiusM": 0.083,
+    "lengthM": 0.126,
+    "measured": true,
+    "verts": 40,
+    "estimator": "first-shell-gap-36mm",
+    "note": null
+   },
+   {
+    "link": "neck->head",
+    "ok": true,
+    "radiusM": 0.0479,
+    "lengthM": 0.072,
+    "measured": true,
+    "verts": 60,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "chest->uarmL",
+    "ok": true,
+    "radiusM": 0.1454,
+    "lengthM": 0.158,
+    "measured": true,
+    "verts": 395,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "uarmL->farmL",
+    "ok": true,
+    "radiusM": 0.0395,
+    "lengthM": 0.171,
+    "measured": true,
+    "verts": 180,
+    "estimator": "first-shell-gap-18mm",
+    "note": null
+   },
+   {
+    "link": "chest->uarmR",
+    "ok": true,
+    "radiusM": 0.1449,
+    "lengthM": 0.157,
+    "measured": true,
+    "verts": 402,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "uarmR->farmR",
+    "ok": true,
+    "radiusM": 0.0455,
+    "lengthM": 0.171,
+    "measured": true,
+    "verts": 164,
+    "estimator": "first-shell-gap-18mm",
+    "note": null
+   },
+   {
+    "link": "hips->thighL",
+    "ok": true,
+    "radiusM": 0.0812,
+    "lengthM": 0.132,
+    "measured": true,
+    "verts": 129,
+    "estimator": "first-shell-gap-16mm",
+    "note": null
+   },
+   {
+    "link": "thighL->shinL",
+    "ok": true,
+    "radiusM": 0.0586,
+    "lengthM": 0.408,
+    "measured": true,
+    "verts": 120,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "shinL->footL",
+    "ok": true,
+    "radiusM": 0.1157,
+    "lengthM": 0.482,
+    "measured": true,
+    "verts": 353,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "hips->thighR",
+    "ok": true,
+    "radiusM": 0.0878,
+    "lengthM": 0.132,
+    "measured": true,
+    "verts": 144,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "thighR->shinR",
+    "ok": true,
+    "radiusM": 0.03,
+    "lengthM": 0.408,
+    "measured": true,
+    "verts": 156,
+    "estimator": "first-shell-gap-27mm",
+    "note": null
+   },
+   {
+    "link": "shinR->footR",
+    "ok": true,
+    "radiusM": 0.1544,
+    "lengthM": 0.482,
+    "measured": true,
+    "verts": 184,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "hips->spine",
+    "ok": false,
+    "reason": "missing bone(s) (see derived links)"
+   },
+   {
+    "link": "spine->chest",
+    "ok": false,
+    "reason": "missing bone(s) (see derived links)"
+   },
+   {
+    "link": "farmL->handL",
+    "ok": false,
+    "reason": "missing bone(s) (see derived links)"
+   },
+   {
+    "link": "farmR->handR",
+    "ok": false,
+    "reason": "missing bone(s) (see derived links)"
+   }
+  ]
+ },
+ {
+  "name": "businessman2",
+  "resolver": "humanoid",
+  "boneCount": 62,
+  "bodyType": "locked-dynamic",
+  "linksBuilt": 15,
+  "linksMissing": 4,
+  "linksDerived": true,
+  "groups": 196612,
+  "report": [
+   {
+    "link": "hips->spine1",
+    "ok": true,
+    "radiusM": 0.0884,
+    "lengthM": 0.1,
+    "measured": true,
+    "verts": 33,
+    "estimator": "p25",
+    "note": "spine chain bone Abdomen (no spine bone in rig)"
+   },
+   {
+    "link": "spine1->spine2",
+    "ok": true,
+    "radiusM": 0.088,
+    "lengthM": 0.153,
+    "measured": true,
+    "verts": 231,
+    "estimator": "p25",
+    "note": "spine chain bone Torso (no spine bone in rig)"
+   },
+   {
+    "link": "spine2->chest",
+    "ok": true,
+    "radiusM": 0.1017,
+    "lengthM": 0.204,
+    "measured": true,
+    "verts": 112,
+    "estimator": "p25",
+    "note": "spine chain end"
+   },
+   {
+    "link": "chest->neck",
+    "ok": true,
+    "radiusM": 0.083,
+    "lengthM": 0.126,
+    "measured": true,
+    "verts": 40,
+    "estimator": "first-shell-gap-36mm",
+    "note": null
+   },
+   {
+    "link": "neck->head",
+    "ok": true,
+    "radiusM": 0.0479,
+    "lengthM": 0.072,
+    "measured": true,
+    "verts": 60,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "chest->uarmL",
+    "ok": true,
+    "radiusM": 0.1454,
+    "lengthM": 0.158,
+    "measured": true,
+    "verts": 395,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "uarmL->farmL",
+    "ok": true,
+    "radiusM": 0.0395,
+    "lengthM": 0.171,
+    "measured": true,
+    "verts": 180,
+    "estimator": "first-shell-gap-18mm",
+    "note": null
+   },
+   {
+    "link": "chest->uarmR",
+    "ok": true,
+    "radiusM": 0.1449,
+    "lengthM": 0.157,
+    "measured": true,
+    "verts": 402,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "uarmR->farmR",
+    "ok": true,
+    "radiusM": 0.0455,
+    "lengthM": 0.171,
+    "measured": true,
+    "verts": 164,
+    "estimator": "first-shell-gap-18mm",
+    "note": null
+   },
+   {
+    "link": "hips->thighL",
+    "ok": true,
+    "radiusM": 0.0812,
+    "lengthM": 0.132,
+    "measured": true,
+    "verts": 129,
+    "estimator": "first-shell-gap-16mm",
+    "note": null
+   },
+   {
+    "link": "thighL->shinL",
+    "ok": true,
+    "radiusM": 0.0586,
+    "lengthM": 0.408,
+    "measured": true,
+    "verts": 120,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "shinL->footL",
+    "ok": true,
+    "radiusM": 0.1157,
+    "lengthM": 0.482,
+    "measured": true,
+    "verts": 353,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "hips->thighR",
+    "ok": true,
+    "radiusM": 0.0878,
+    "lengthM": 0.132,
+    "measured": true,
+    "verts": 144,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "thighR->shinR",
+    "ok": true,
+    "radiusM": 0.03,
+    "lengthM": 0.408,
+    "measured": true,
+    "verts": 156,
+    "estimator": "first-shell-gap-27mm",
+    "note": null
+   },
+   {
+    "link": "shinR->footR",
+    "ok": true,
+    "radiusM": 0.1544,
+    "lengthM": 0.482,
+    "measured": true,
+    "verts": 184,
+    "estimator": "p25",
+    "note": null
+   },
+   {
+    "link": "hips->spine",
+    "ok": false,
+    "reason": "missing bone(s) (see derived links)"
+   },
+   {
+    "link": "spine->chest",
+    "ok": false,
+    "reason": "missing bone(s) (see derived links)"
+   },
+   {
+    "link": "farmL->handL",
+    "ok": false,
+    "reason": "missing bone(s) (see derived links)"
+   },
+   {
+    "link": "farmR->handR",
+    "ok": false,
+    "reason": "missing bone(s) (see derived links)"
+   }
+  ]
+ }
+]
+modelInfo: {
+ "A": {
+  "heightM": 1.75,
+  "bones": 62,
+  "boneNames": [
+   "Root",
+   "Body",
+   "UpperLegL",
+   "LowerLegL",
+   "UpperLegR",
+   "LowerLegR",
+   "Hips",
+   "Abdomen",
+   "Torso",
+   "Chest",
+   "Neck",
+   "Head",
+   "ShoulderL",
+   "UpperArmL",
+   "LowerArmL",
+   "WristL",
+   "Index1L",
+   "Index2L",
+   "Index3L",
+   "Index4L",
+   "Middle1L",
+   "Middle2L",
+   "Middle3L",
+   "Middle4L",
+   "Ring1L",
+   "Ring2L",
+   "Ring3L",
+   "Ring4L",
+   "Pinky1L",
+   "Pinky2L",
+   "Pinky3L",
+   "Pinky4L",
+   "Thumb1L",
+   "Thumb2L",
+   "Thumb3L",
+   "ShoulderR",
+   "UpperArmR",
+   "LowerArmR",
+   "WristR",
+   "Index1R"
+  ],
+  "skinned": [
+   {
+    "name": "Suit_Legs",
+    "verts": 1489,
+    "tris": 734
+   },
+   {
+    "name": "Suit_Feet",
+    "verts": 1056,
+    "tris": 528
+   },
+   {
+    "name": "Suit_Body_1",
+    "verts": 1756,
+    "tris": 872
+   },
+   {
+    "name": "Suit_Body_2",
+    "verts": 418,
+    "tris": 202
+   },
+   {
+    "name": "Suit_Body_3",
+    "verts": 36,
+    "tris": 16
+   },
+   {
+    "name": "Suit_Body_4",
+    "verts": 3678,
+    "tris": 1826
+   },
+   {
+    "name": "Suit_Head_1",
+    "verts": 886,
+    "tris": 448
+   },
+   {
+    "name": "Suit_Head_2",
+    "verts": 3920,
+    "tris": 1960
+   },
+   {
+    "name": "Suit_Head_3",
+    "verts": 48,
+    "tris": 24
+   },
+   {
+    "name": "Suit_Head_4",
+    "verts": 48,
+    "tris": 24
+   }
+  ],
+  "clips": [
+   "CharacterArmature|Death",
+   "CharacterArmature|Gun_Shoot",
+   "CharacterArmature|HitRecieve",
+   "CharacterArmature|HitRecieve_2",
+   "CharacterArmature|Idle",
+   "CharacterArmature|Idle_Gun",
+   "CharacterArmature|Idle_Gun_Pointing",
+   "CharacterArmature|Idle_Gun_Shoot",
+   "CharacterArmature|Idle_Neutral",
+   "CharacterArmature|Idle_Sword",
+   "CharacterArmature|Interact",
+   "CharacterArmature|Kick_Left",
+   "CharacterArmature|Kick_Right",
+   "CharacterArmature|Punch_Left",
+   "CharacterArmature|Punch_Right",
+   "CharacterArmature|Roll",
+   "CharacterArmature|Run",
+   "CharacterArmature|Run_Back",
+   "CharacterArmature|Run_Left",
+   "CharacterArmature|Run_Right",
+   "CharacterArmature|Run_Shoot",
+   "CharacterArmature|Sword_Slash",
+   "CharacterArmature|Walk",
+   "CharacterArmature|Wave"
+  ]
+ },
+ "B": {
+  "heightM": 1.75,
+  "bones": 62,
+  "boneNames": [
+   "Root",
+   "Body",
+   "UpperLegL",
+   "LowerLegL",
+   "UpperLegR",
+   "LowerLegR",
+   "Hips",
+   "Abdomen",
+   "Torso",
+   "Chest",
+   "Neck",
+   "Head",
+   "ShoulderL",
+   "UpperArmL",
+   "LowerArmL",
+   "WristL",
+   "Index1L",
+   "Index2L",
+   "Index3L",
+   "Index4L",
+   "Middle1L",
+   "Middle2L",
+   "Middle3L",
+   "Middle4L",
+   "Ring1L",
+   "Ring2L",
+   "Ring3L",
+   "Ring4L",
+   "Pinky1L",
+   "Pinky2L",
+   "Pinky3L",
+   "Pinky4L",
+   "Thumb1L",
+   "Thumb2L",
+   "Thumb3L",
+   "ShoulderR",
+   "UpperArmR",
+   "LowerArmR",
+   "WristR",
+   "Index1R"
+  ],
+  "skinned": [
+   {
+    "name": "Suit_Legs",
+    "verts": 1489,
+    "tris": 734
+   },
+   {
+    "name": "Suit_Feet",
+    "verts": 1056,
+    "tris": 528
+   },
+   {
+    "name": "Suit_Body_1",
+    "verts": 1756,
+    "tris": 872
+   },
+   {
+    "name": "Suit_Body_2",
+    "verts": 418,
+    "tris": 202
+   },
+   {
+    "name": "Suit_Body_3",
+    "verts": 36,
+    "tris": 16
+   },
+   {
+    "name": "Suit_Body_4",
+    "verts": 3678,
+    "tris": 1826
+   },
+   {
+    "name": "Suit_Head_1",
+    "verts": 886,
+    "tris": 448
+   },
+   {
+    "name": "Suit_Head_2",
+    "verts": 3920,
+    "tris": 1960
+   },
+   {
+    "name": "Suit_Head_3",
+    "verts": 48,
+    "tris": 24
+   },
+   {
+    "name": "Suit_Head_4",
+    "verts": 48,
+    "tris": 24
+   }
+  ],
+  "clips": [
+   "CharacterArmature|Death",
+   "CharacterArmature|Gun_Shoot",
+   "CharacterArmature|HitRecieve",
+   "CharacterArmature|HitRecieve_2",
+   "CharacterArmature|Idle",
+   "CharacterArmature|Idle_Gun",
+   "CharacterArmature|Idle_Gun_Pointing",
+   "CharacterArmature|Idle_Gun_Shoot",
+   "CharacterArmature|Idle_Neutral",
+   "CharacterArmature|Idle_Sword",
+   "CharacterArmature|Interact",
+   "CharacterArmature|Kick_Left",
+   "CharacterArmature|Kick_Right",
+   "CharacterArmature|Punch_Left",
+   "CharacterArmature|Punch_Right",
+   "CharacterArmature|Roll",
+   "CharacterArmature|Run",
+   "CharacterArmature|Run_Back",
+   "CharacterArmature|Run_Left",
+   "CharacterArmature|Run_Right",
+   "CharacterArmature|Run_Shoot",
+   "CharacterArmature|Sword_Slash",
+   "CharacterArmature|Walk",
+   "CharacterArmature|Wave"
+  ]
+ }
+}
+regionsA: [{"name": "torso", "ok": true, "tris": 98, "verts": 213, "reason": null}, {"name": "torso", "ok": true, "tris": 292, "verts": 628, "reason": null}, {"name": "torso", "ok": true, "tris": 166, "verts": 342, "reason": null}, {"name": "torso", "ok": true, "tris": 16, "verts": 36, "reason": null}, {"name": "torso", "ok": true, "tris": 30, "verts": 64, "reason": null}, {"name": "head", "ok": true, "tris": 418, "verts": 854, "reason": null}, {"name": "head", "ok": true, "tris": 1960, "verts": 3920, "reason": null}, {"name": "head", "ok": true, "tris": 24, "verts": 48, "reason": null}, {"name": "head", "ok": true, "tris": 24, "verts": 48, "reason": null}, {"name": "armL", "ok": true, "tris": 156, "verts": 320, "reason": null}, {"name": "armL", "ok": true, "tris": 8, "verts": 24, "reason": null}, {"name": "armR", "ok": true, "tris": 156, "verts": 320, "reason": null}, {"name": "armR", "ok": true, "tris": 8, "verts": 24, "reason": null}, {"name": "legL", "ok": true, "tris": 282, "verts": 586, "reason": null}, {"name": "legL", "ok": true, "tris": 264, "verts": 528, "reason": null}, {"name": "legL", "ok": true, "tris": 10, "verts": 26, "reason": null}, {"name": "legR", "ok": true, "tris": 282, "verts": 586, "reason": null}, {"name": "legR", "ok": true, "tris": 264, "verts": 528, "reason": null}, {"name": "legR", "ok": true, "tris": 10, "verts": 26, "reason": null}]
+regionsB: [{"name": "torso", "ok": true, "tris": 98, "verts": 213, "reason": null}, {"name": "torso", "ok": true, "tris": 292, "verts": 628, "reason": null}, {"name": "torso", "ok": true, "tris": 166, "verts": 342, "reason": null}, {"name": "torso", "ok": true, "tris": 16, "verts": 36, "reason": null}, {"name": "torso", "ok": true, "tris": 30, "verts": 64, "reason": null}, {"name": "head", "ok": true, "tris": 418, "verts": 854, "reason": null}, {"name": "head", "ok": true, "tris": 1960, "verts": 3920, "reason": null}, {"name": "head", "ok": true, "tris": 24, "verts": 48, "reason": null}, {"name": "head", "ok": true, "tris": 24, "verts": 48, "reason": null}, {"name": "armL", "ok": true, "tris": 156, "verts": 320, "reason": null}, {"name": "armL", "ok": true, "tris": 8, "verts": 24, "reason": null}, {"name": "armR", "ok": true, "tris": 156, "verts": 320, "reason": null}, {"name": "armR", "ok": true, "tris": 8, "verts": 24, "reason": null}, {"name": "legL", "ok": true, "tris": 282, "verts": 586, "reason": null}, {"name": "legL", "ok": true, "tris": 264, "verts": 528, "reason": null}, {"name": "legL", "ok": true, "tris": 10, "verts": 26, "reason": null}, {"name": "legR", "ok": true, "tris": 282, "verts": 586, "reason": null}, {"name": "legR", "ok": true, "tris": 264, "verts": 528, "reason": null}, {"name": "legR", "ok": true, "tris": 10, "verts": 26, "reason": null}]
+bvhLoaded: True regionError: None bvhError: None
+[  2.5s] phase -> boot  shot /home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-boot.png
+[  5.8s] phase -> approach  shot /home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-approach.png
+[  8.8s] FIRST TOUCH frame=114 t=1.9 gap=-125.69 capDepth=125.69  shot /home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-first-touch.png
+[ 12.6s] phase -> press  shot /home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-press.png
+[ 17.5s] phase -> hold  shot /home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-hold.png
+[ 18.8s] phase -> separate-back  shot /home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-separate-back.png
+[ 20.4s] phase -> done  shot /home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-done.png
+ERRORS: []
+SUMMARY: {
+ "frames": 282,
+ "durationS": 4.7,
+ "firstTouchFrame": 99,
+ "firstTouchT": 1.65,
+ "pressDepthMm": 212.63,
+ "bvhDepthAtPressMm": 0,
+ "events": 94,
+ "contactStarts": 47,
+ "stepMsMedian": 1.1,
+ "stepMsP95": 14.9,
+ "syncMsMedian": 0.1,
+ "physMsMedian": 0.4,
+ "gapMsMedian": 0.2,
+ "bvhMsMedian": 18.9,
+ "bvhMsP95": 86.7,
+ "bvhFrames": 149,
+ "maxSamplesEnd": 64
+}
+PHASELOG: [{"phase": "approach", "frame": 31, "t": 0.52}, {"phase": "press", "frame": 100, "t": 1.67}, {"phase": "hold", "frame": 160, "t": 2.67}, {"phase": "separate-back", "frame": 232, "t": 3.87}, {"phase": "done", "frame": 282, "t": 4.7}, {"phase": "summary", "frame": 282, "t": 4.7}]
+EVENTS: [
+ {
+  "type": "contact-start",
+  "t": 1.6333333333333324,
+  "pair": "businessman|businessman2|shinR-footR|shinR-footR",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "shinR-footR",
+  "regionB": "shinR-footR"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.1833333333333305,
+  "pair": "businessman|businessman2|shinR-footR|shinL-footL",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "shinR-footR",
+  "regionB": "shinL-footL"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.1833333333333305,
+  "pair": "businessman|businessman2|shinL-footL|shinR-footR",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "shinL-footL",
+  "regionB": "shinR-footR"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.249999999999997,
+  "pair": "businessman|businessman2|chest-uarmL|chest-uarmR",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "chest-uarmL",
+  "regionB": "chest-uarmR"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.249999999999997,
+  "pair": "businessman|businessman2|chest-uarmR|chest-uarmL",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "chest-uarmR",
+  "regionB": "chest-uarmL"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.2999999999999967,
+  "pair": "businessman|businessman2|chest-uarmR|chest-uarmR",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "chest-uarmR",
+  "regionB": "chest-uarmR"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.3499999999999965,
+  "pair": "businessman|businessman2|chest-uarmL|chest-uarmL",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "chest-uarmL",
+  "regionB": "chest-uarmL"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.4333333333333296,
+  "pair": "businessman|businessman2|chest-neck|chest-uarmR",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "chest-neck",
+  "regionB": "chest-uarmR"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.4333333333333296,
+  "pair": "businessman|businessman2|chest-uarmL|chest-neck",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "chest-uarmL",
+  "regionB": "chest-neck"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.4333333333333296,
+  "pair": "businessman|businessman2|chest-neck|chest-uarmL",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "chest-neck",
+  "regionB": "chest-uarmL"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.4333333333333296,
+  "pair": "businessman|businessman2|chest-uarmR|chest-neck",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "chest-uarmR",
+  "regionB": "chest-neck"
+ },
+ {
+  "type": "contact-start",
+  "t": 2.466666666666663,
+  "pair": "businessman|businessman2|chest-uarmL|uarmR-farmR",
+  "modelA": "businessman",
+  "modelB": "businessman2",
+  "regionA": "chest-uarmL",
+  "regionB": "uarmR-farmR"
+ }
+]
+SHOTS: {'boot': '/home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-boot.png', 'approach': '/home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-approach.png', 'touch': '/home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-first-touch.png', 'press': '/home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-press.png', 'hold': '/home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-hold.png', 'separate-back': '/home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-separate-back.png', 'done': '/home/hatch/workspace/_realism-stack-20261116/wiring-rapier/verify/run8/phase-done.png'}

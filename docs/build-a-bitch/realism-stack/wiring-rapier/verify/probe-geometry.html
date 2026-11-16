@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Geometry probe — lane 12 run 5 follow-up</title></head>
+<body>
+<script src="/assets/three.min.js"></script>
+<script src="/assets/fflate.min.js"></script>
+<script src="/assets/GLTFLoader.js"></script>
+<script src="/assets/rig.js"></script>
+<script src="/assets/humanoid.js"></script>
+<script src="/bvh078/build/index.umd.cjs"></script>
+<script src="/payload/lab/core/contact-rig.js"></script>
+<script src="/payload/lab/core/contact-bvh.js"></script>
+<script type="module">
+import * as RapierModule from '/assets/rapier.mjs';
+window.__probe = { done: false, rows: [], errors: [] };
+try {
+  const R = RapierModule.default || RapierModule;
+  await R.init();
+  window.RAPIER = R;
+  const THREE = window.THREE;
+  const renderer = new THREE.WebGLRenderer({ antialias: false });
+  renderer.setSize(480, 270);
+  document.body.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 480 / 270, 0.1, 100);
+  camera.position.set(0.4, 1.5, 5.2);
+  camera.lookAt(0, 0.95, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.1));
+  const loader = new THREE.GLTFLoader();
+  const loadGLB = url => new Promise((res, rej) => loader.load(url, g => res(g), undefined, e => rej(e)));
+  function normalize(obj) {
+    obj.traverse(o => { if (o.isSkinnedMesh) o.frustumCulled = false; });
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = box.getSize(new THREE.Vector3());
+    const s = 1.75 / Math.max(size.y, 0.01);
+    obj.scale.setScalar(s);
+    const box2 = new THREE.Box3().setFromObject(obj);
+    obj.position.y -= box2.min.y;
+    obj.updateMatrixWorld(true);
+    return { heightM: +(size.y * s).toFixed(2) };
+  }
+  const gA = await loadGLB('/assets/business_man.glb');
+  const gB = await loadGLB('/assets/kaykit_knight.glb');
+  normalize(gA.scene); normalize(gB.scene);
+  gA.scene.position.set(-0.5, 0, 0); gA.scene.rotation.y = Math.PI / 2;
+  gB.scene.position.set(1.4, 0, 0); gB.scene.rotation.y = -Math.PI / 2;
+  scene.add(gA.scene); scene.add(gB.scene);
+  window.ContactRig.createWorld(R);
+  const rigA = window.ContactRig.addModel(gA.scene, 'businessman');
+  const rigB = window.ContactRig.addModel(gB.scene, 'knight');
+  function idleMixer(g) {
+    if (!g.animations || !g.animations.length) return null;
+    const m = new THREE.AnimationMixer(g.scene);
+    const idle = g.animations.find(a => /^(.*\|)?(Idle|Unarmed_Idle)$/i.test(a.name))
+      || g.animations.find(a => /idle/i.test(a.name)) || g.animations[0];
+    if (idle) m.clipAction(idle).play();
+    return m;
+  }
+  const mixA = idleMixer(gA), mixB = idleMixer(gB);
+  const v = new THREE.Vector3();
+  function bonePos(root, re) {
+    let found = null;
+    root.traverse(o => { if (o.isBone && re.test(o.name) && !found) found = o; });
+    if (!found) return null;
+    found.getWorldPosition(v);
+    return [+v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3)];
+  }
+  const P = window.__probe;
+  // link lookup: businessman shinR-footR, knight hips-spine
+  function findLink(rig, a, b) {
+    return rig.links.find(l => l.slotA === a && l.slotB === b) || null;
+  }
+  const shinR = findLink(rigA, 'shinR', 'footR');
+  const hipsSpine = findLink(rigB, 'hips', 'spine');
+  const spineChest = findLink(rigB, 'spine', 'chest');
+  const torsoA = findLink(rigA, 'spine2', 'chest');
+  P.radii = {
+    shinR: shinR ? +shinR.radius.toFixed(4) : null,
+    hipsSpine: hipsSpine ? +hipsSpine.radius.toFixed(4) : null,
+    spineChest: spineChest ? +spineChest.radius.toFixed(4) : null,
+    torsoA: torsoA ? +torsoA.radius.toFixed(4) : null
+  };
+  const dt = 1 / 60;
+  let t = 0, frame = 0;
+  for (let step = 0; step < 130; step++) {
+    t += dt; frame++;
+    if (mixA) mixA.update(dt);
+    if (mixB) mixB.update(dt);
+    if (t > 0.5) gB.scene.position.x -= 1.0 * dt;   // same approach as harness
+    gB.scene.updateMatrixWorld(true); gA.scene.updateMatrixWorld(true);
+    const metrics = window.ContactRig.step(dt);
+    if (step % 10 === 0 || (metrics && metrics.contacts > 0)) {
+      const row = { frame, t: +t.toFixed(2), bx: +gB.scene.position.x.toFixed(3),
+        gapMm: metrics ? metrics.minGapMm : null, capDepthMm: metrics ? metrics.maxPenetrationMm : null,
+        contacts: metrics ? metrics.contacts : 0,
+        bmKneeR: bonePos(gA.scene, /^(DEF-)?LowerLegR|lowerlegr/i),
+        bmFootR: bonePos(gA.scene, /^(DEF-)?FootR|footr/i),
+        bmHips: bonePos(gA.scene, /^Hips$/),
+        bmChest: bonePos(gA.scene, /^Chest$/),
+        knHips: bonePos(gB.scene, /^hips$/),
+        knSpine: bonePos(gB.scene, /^spine$/),
+        knChest: bonePos(gB.scene, /^chest$/),
+        knHead: bonePos(gB.scene, /^head$/) };
+      // analytic segment distance shinR vs hips-spine (reuse rig's own math via gap)
+      P.rows.push(row);
+    }
+    renderer.render(scene, camera);
+    if (metrics && metrics.contacts > 0 && P.rows.length > 40) break;
+  }
+  P.done = true;
+} catch (e) {
+  window.__probe.errors.push(String(e && e.stack || e));
+  window.__probe.done = true;
+}
+</script>
+</body></html>

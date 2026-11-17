@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Hook-FSMP — Adri finger-cheek hook test (v3 clip + FSMP)</title>
+<style>
+  html,body{margin:0;padding:0;background:#3a3a40;overflow:hidden}
+  #c{display:block}
+  #err{position:fixed;left:12px;bottom:10px;color:#ff8080;font-family:monospace;font-size:12px;max-width:600px}
+  #label{position:fixed;left:12px;top:10px;color:#fff;font-family:monospace;font-size:14px;text-shadow:0 1px 2px #000}
+</style></head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="label"></div>
+<div id="err"></div>
+<script src="three.min.js"></script>
+<script src="fflate.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="lab/core/fsmp.js"></script>
+<script src="tongue_step.js"></script>
+<script>
+/* HOOK-FSMP harness (2026-11-17, hook-test lane).
+ * W10 FSMP proof harness + v3 clip application, at native 30 fps / 391 f.
+ * Clip: render_data_hook_r4.json with Child A (W5) cleaned arm spliced in
+ *   (clip.json arm == dejitter/arm_cleaned.json on all 391 frames).
+ * Design (see CHECKPOINT.md):
+ *  - FSMP lattice + corner drive REPLACE the cheek corr on 5 bones
+ *    (lipCornerR, nasolabialMouthCornerR, nasolabialLowerR, cheekUpperR,
+ *    cheekLowerR). Corner drive = the clip's OWN corr on the 3 corner
+ *    bones; nasolabialLowerR + cheekUpperR get NO kinematic motion —
+ *    their skin moves only via the FSMP lattice. Other corr bones stay
+ *    kinematic (v3 application).
+ *  - Arm = v3 two-bone IK on the CLEANED wrist/palm/curls. Palm frame is
+ *    mapped through the SOLVE-cam basis (clip cfg camOff z 0.7344), NOT
+ *    the render camera, so the 4 render cams never change the arm pose.
+ *  - FSMP poke follows the CLEANED fingertip: force ∝ drag from the f165
+ *    plant anchor, direction = head-delta * (-1, 0, 0.3) (out of her R
+ *    cheek + forward). Calibrated on a no-render profile pass.
+ *  - Tongue: tongue01-04 are DYNAMIC in adri-fsmp.xml, so the v3 drivers
+ *    only set the animated pose — the sim overwrites them each step.
+ *    The harness therefore drive()s all 4 tongue bones to their
+ *    clip-driven world positions pre-step (the W10 pattern). The FSMP
+ *    tongue SDF handle is DISABLED: Child B proved its probe grid is
+ *    out-of-range for this clip (tongue drops to z~1.52, box z
+ *    1.600-1.622) — its corrections are edge artifacts, not contacts.
+ *    Collision correction is Child B's XPBD layer via the
+ *    window.__tongueStep(frame, ch) seam, applied post-step (see
+ *    tongue_step.js — stub now, Child B fills it).
+ *  - Cheek CPU skinning is HEAD-AWARE (W10 assumed a static head; this
+ *    clip's head yaws to 31.6 deg). The lattice delta is computed in the
+ *    head frame: M_k^head * B_k(rest)^-1, exact under T_k ~= T_head.
+ */
+window.__ready=false; window.__err='';
+window.addEventListener('error',e=>{window.__err=String(e.message||e.error);document.getElementById('err').textContent=window.__err;});
+
+const FPS = 30, TOTAL = 391; // native clip: 391 f @ 30 fps
+const HOOK_BONE = 'fsmp_cheek_R_r0_c2';
+const HOOK_BEAT = [144, 356]; // hook beat (R2 verify window)
+const PLANT_ANCHOR_FRAME = 165; // first plant run (dejitter: [165,194)...)
+let renderer, scene, camera, skinnedMesh, fsmpHandle, bones={};
+let rest={}, mapping=null, clip=null, drivers=null, driven=new Set();
+let headFrameBone=null, headRestPos=null, headRestQuat=null, headBone=null;
+let headAxesRest=null, handLocalPalm=null, handLocalPalmInv=null, handLocalPalmZ=null;
+let solveCamM=null; // solve-cam basis (clip cfg), for the palm mapping
+let restPos = {}; // FSMP bone name (lowercase) -> rest world [x,y,z]
+let jawBone = null, jawRestX = 0;
+let hookAnchor = null; // fingertip world pos at the plant anchor frame (kept for the measure; the poke uses hookAnchorHead)
+let lastDragMm = 0, lastForceN = 0, patchMaxDragMm = 0, patchMeanDragMm = 0;
+
+const san = n => n.replace(/\./g,'');
+function boneByNorm(name){
+  const n = name.toLowerCase().replace(/[^a-z0-9]/g,'');
+  for (const k in bones) if (k.toLowerCase().replace(/[^a-z0-9]/g,'')===n) return bones[k];
+  return null;
+}
+function wPos(b){ const v=new THREE.Vector3(); b.getWorldPosition(v); return v; }
+function wQuat(b){ const q=new THREE.Quaternion(); b.getWorldQuaternion(q); return q; }
+
+// v3 harness config; jawRad/camOff/lookOff are OVERWRITTEN from clip.cfg
+// at init (the R2-verified render used the clip cfg via open_cfg()).
+window.__cfg = {
+  headBones: [['DEF-spine006',0.35],['DEF-spine007',0.65]],
+  pitchS: 1, yawS: 1, rollS: -1,
+  fov: 33, camOff: [0.005, 0.0, 0.42], lookOff: [0, -0.035, 0.03],
+  curlAxis: [1,0,0], curlSign: 1,
+  thumbAxis: [1,0,0], thumbSign: 1,
+  pole: [-0.30, -0.42, -0.28],
+  jawRad: 0.38,
+};
+
+// --- v3 channel drivers (copied from harness_lite/index.html) ---
+function buildDrivers(){
+  const D={};
+  D['jawOpen']=(a,w)=>a.RX('lowerJaw',(window.__cfg.jawRad||0.38)*w);
+  D['jawForward']=(a,w)=>{a.T('lowerJaw',0,0,0.012*w);a.RX('lowerJaw',0.05*w);};
+  D['jawLeft']=(a,w)=>a.RY('lowerJaw',0.16*w);
+  D['jawRight']=(a,w)=>a.RY('lowerJaw',-0.16*w);
+  D['mouthClose']=(a,w)=>{a.RX('lowerJaw',-0.06*w);a.T('lipUpperMiddle',0,-0.004*w,0);a.T('lipLowerMiddle',0,0.004*w,0);};
+  const pucker=(a,w)=>{ for(const n of ['lipCornerL','lipCornerR']){a.T(n,-outX(n)*0.008*w,0,0.006*w);} for(const n of ['nasolabialMouthCornerL','nasolabialMouthCornerR']){a.T(n,-outX(n)*0.005*w,0,0.004*w);} a.T('lipUpperMiddle',0,0,0.009*w); a.T('lipLowerMiddle',0,0,0.009*w); };
+  D['mouthFunnel']=pucker; D['mouthPucker']=pucker;
+  const sideShift=(sgn)=>(a,w)=>{ for(const n of mapping.mapping[sgn>0?'mouthLeft':'mouthRight'].targets) a.T(san(n),0.009*sgn*w,0,0); };
+  D['mouthLeft']=sideShift(1); D['mouthRight']=sideShift(-1);
+  const corner=(dy,dx,k)=> (a,w)=>{ for(const n of mapping.mapping[k].targets){ const s=outX(san(n)); const main=n.startsWith('lipCorner'); a.T(san(n), s*dx*(main?1:0.6)*w, dy*(main?1:0.7)*w, 0);} };
+  D['mouthSmileLeft']=corner(0.010,0.009,'mouthSmileLeft');
+  D['mouthSmileRight']=corner(0.010,0.009,'mouthSmileRight');
+  D['mouthFrownLeft']=corner(-0.007,0.003,'mouthFrownLeft');
+  D['mouthFrownRight']=corner(-0.007,0.003,'mouthFrownRight');
+  D['mouthDimpleLeft']=(a,w)=>a.T('nasolabialMouthCornerL',0.002*w,0,-0.005*w);
+  D['mouthDimpleRight']=(a,w)=>a.T('nasolabialMouthCornerR',-0.002*w,0,-0.005*w);
+  const stretch=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ const s=outX(san(n)); const f=n.startsWith('lipCorner')?0.011:(n.startsWith('nasolabial')?0.007:0.004); a.T(san(n),s*f*w,0.001*w,0);} };
+  D['mouthStretchLeft']=stretch('mouthStretchLeft'); D['mouthStretchRight']=stretch('mouthStretchRight');
+  D['mouthRollLower']=(a,w)=>{ for(const n of mapping.mapping['mouthRollLower'].targets) a.T(san(n),0,0.002*w,-0.006*w); };
+  D['mouthRollUpper']=(a,w)=>{ for(const n of mapping.mapping['mouthRollUpper'].targets) a.T(san(n),0,-0.002*w,-0.006*w); };
+  D['mouthShrugLower']=(a,w)=>{ for(const n of mapping.mapping['mouthShrugLower'].targets) a.T(san(n),0,0.007*w,0); };
+  D['mouthShrugUpper']=(a,w)=>{ for(const n of mapping.mapping['mouthShrugUpper'].targets) a.T(san(n),0,0.006*w,0.001*w); };
+  const press=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ const sn=san(n); if(n.startsWith('lipCorner')||n.startsWith('nasolabial')) a.T(sn,-outX(sn)*0.004*w,0,-0.002*w); else a.T(sn,0,0,-0.004*w);} };
+  D['mouthPressLeft']=press('mouthPressLeft'); D['mouthPressRight']=press('mouthPressRight');
+  D['mouthLowerDownLeft']=(a,w)=>{ for(const n of mapping.mapping['mouthLowerDownLeft'].targets) a.T(san(n),0,-0.008*w,0); };
+  D['mouthLowerDownRight']=(a,w)=>{ for(const n of mapping.mapping['mouthLowerDownRight'].targets) a.T(san(n),0,-0.008*w,0); };
+  D['mouthUpperUpLeft']=(a,w)=>{ for(const n of mapping.mapping['mouthUpperUpLeft'].targets) a.T(san(n),0,0.008*w,0); };
+  D['mouthUpperUpRight']=(a,w)=>{ for(const n of mapping.mapping['mouthUpperUpRight'].targets) a.T(san(n),0,0.008*w,0); };
+  D['browDownLeft']=(a,w)=>{ a.T('browInnerL',0,-0.007*w,0); a.T('browMidL',0,-0.006*w,0); };
+  D['browDownRight']=(a,w)=>{ a.T('browInnerR',0,-0.007*w,0); a.T('browMidR',0,-0.006*w,0); };
+  D['browInnerUp']=(a,w)=>{ a.T('browInnerL',0,0.008*w,0); a.T('browInnerR',0,0.008*w,0); a.T('centerBrow',0,0.006*w,0); };
+  D['browOuterUpLeft']=(a,w)=>a.T('browOuterL',0,0.007*w,0);
+  D['browOuterUpRight']=(a,w)=>a.T('browOuterR',0,0.007*w,0);
+  D['cheekPuff']=null;
+  const cheekSq=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets) a.T(san(n),0,(n.includes('Upper')?0.006:0.004)*w,0.002*w); };
+  D['cheekSquintLeft']=cheekSq('cheekSquintLeft'); D['cheekSquintRight']=cheekSq('cheekSquintRight');
+  const blink=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ const sn=san(n); a.T(sn,0,(n.includes('Upper')?-0.007:0.003)*w,0);} };
+  D['eyeBlinkLeft']=blink('eyeBlinkLeft'); D['eyeBlinkRight']=blink('eyeBlinkRight');
+  const squint=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ a.T(san(n),0,0.004*w,0);} };
+  D['eyeSquintLeft']=squint('eyeSquintLeft'); D['eyeSquintRight']=squint('eyeSquintRight');
+  const wide=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets) a.T(san(n),0,0.005*w,0); };
+  D['eyeWideLeft']=wide('eyeWideLeft'); D['eyeWideRight']=wide('eyeWideRight');
+  D['eyeLookDownLeft']=(a,w)=>a.RX('eyeL',0.30*w);
+  D['eyeLookDownRight']=(a,w)=>a.RX('eyeR',0.30*w);
+  D['eyeLookInLeft']=(a,w)=>a.RY('eyeL',-0.30*w);
+  D['eyeLookInRight']=(a,w)=>a.RY('eyeR',0.30*w);
+  D['eyeLookOutLeft']=(a,w)=>a.RY('eyeL',0.30*w);
+  D['eyeLookOutRight']=(a,w)=>a.RY('eyeR',-0.30*w);
+  D['eyeLookUpLeft']=(a,w)=>a.RX('eyeL',-0.30*w);
+  D['eyeLookUpRight']=(a,w)=>a.RX('eyeR',-0.30*w);
+  const sneer=(k)=>(a,w)=>{ for(const n of mapping.mapping[k].targets){ const sn=san(n); if(n.startsWith('nostril')) a.T(sn,0,0.005*w,0.002*w); else a.T(sn,0,0.004*w,0);} };
+  D['noseSneerLeft']=sneer('noseSneerLeft'); D['noseSneerRight']=sneer('noseSneerRight');
+  D['tongueOut']=(a,w)=>{ const seg=[['tongue01',0.014],['tongue02',0.022],['tongue03',0.030],['tongue04',0.038],['ik_tongue01',0.014],['ik_tongue02',0.022],['ik_tongue03',0.030],['ik_tongue04',0.038]]; for(const [n,z] of seg) a.TW(n,0,-0.004*w,z*w); a.TW('tongue_root',0,0,0.008*w); };
+  const TSEG=['tongue01','tongue02','tongue03','tongue04'];
+  D['txTongueLateral']=(a,w)=>{ const g=[0.004,0.010,0.018,0.028];
+    TSEG.forEach((n,k)=>{ a.TW(n,g[k]*w,0,0); a.TW('ik_'+n,g[k]*w,0,0); }); a.TW('tongue_root',0.002*w,0,0); };
+  D['txTongueCurl']=(a,w)=>{ const g=[0.06,0.10,0.16,0.24];
+    TSEG.forEach((n,k)=>{ a.RX(n,g[k]*w); a.RX('ik_'+n,g[k]*w); }); };
+  D['txTongueRoll']=(a,w)=>{ const g=[0.05,0.09,0.13,0.17];
+    TSEG.forEach((n,k)=>{ a.RZ(n,g[k]*w); a.RZ('ik_'+n,g[k]*w); }); };
+  D['txTongueSway']=(a,w)=>{ const ph=(window.__txPhase||0)*Math.PI*2, amp=0.012*w, camp=0.05*w;
+    TSEG.forEach((n,k)=>{ const s=Math.sin(ph-k*0.9); a.TW(n,amp*s,0,0); a.TW('ik_'+n,amp*s,0,0);
+      a.RX(n,camp*Math.sin(ph-k*0.9-1.2)); a.RX('ik_'+n,camp*Math.sin(ph-k*0.9-1.2)); }); };
+  return D;
+}
+function outX(name){ return name.endsWith('L') ? 1 : (name.endsWith('R') ? -1 : 0); }
+
+let posAcc={}, quatAcc={};
+const apply2={
+  T(n,x,y,z){ const b=bones[n]; if(!b) return; const v=posAcc[n]||(posAcc[n]=new THREE.Vector3()); v.x+=x; v.y+=y; v.z+=z; },
+  TW(n,wx,wy,wz){ const b=bones[n]; if(!b||!rest[n]||!rest[n].pq) return; const d=new THREE.Vector3(wx,wy,wz).applyQuaternion(rest[n].pq); const v=posAcc[n]||(posAcc[n]=new THREE.Vector3()); v.add(d); },
+  R(n,ax,ang){ const b=bones[n]; if(!b) return; const q=new THREE.Quaternion().setFromAxisAngle(ax,ang); const cur=quatAcc[n]||(quatAcc[n]=new THREE.Quaternion()); cur.multiply(q); },
+  RX(n,ang){ this.R(n,new THREE.Vector3(1,0,0),ang); },
+  RY(n,ang){ this.R(n,new THREE.Vector3(0,1,0),ang); },
+  RZ(n,ang){ this.R(n,new THREE.Vector3(0,0,1),ang); }
+};
+function flushAcc(){
+  for(const n in posAcc){ const b=bones[n]; b.position.copy(rest[n].p).add(posAcc[n]); }
+  for(const n in quatAcc){ const b=bones[n]; b.quaternion.copy(rest[n].q).multiply(quatAcc[n]); }
+  posAcc={}; quatAcc={};
+}
+function resetDriven(){ for(const n of driven){ const b=bones[n]; if(!b) continue; b.position.copy(rest[n].p); b.quaternion.copy(rest[n].q); } }
+
+function setWorldQuat(b, qw){
+  const pq=wQuat(b.parent); const inv=pq.clone().invert();
+  b.quaternion.copy(inv.multiply(qw));
+}
+function aimBone(b, child, dirW){
+  const p0=wPos(b), p1=wPos(child);
+  const cur=p1.sub(p0).normalize();
+  const q=new THREE.Quaternion().setFromUnitVectors(cur, dirW.clone().normalize());
+  setWorldQuat(b, q.multiply(wQuat(b)));
+}
+
+const ARM_BONES=['DEF-upper_armR','DEF-forearmR','DEF-handR',
+  'DEF-f_index01R','DEF-f_index02R','DEF-f_index03R',
+  'DEF-f_middle01R','DEF-f_middle02R','DEF-f_middle03R',
+  'DEF-f_ring01R','DEF-f_ring02R','DEF-f_ring03R',
+  'DEF-f_pinky01R','DEF-f_pinky02R','DEF-f_pinky03R',
+  'DEF-thumb01R','DEF-thumb02R','DEF-thumb03R'];
+const FINGER_BONES={index:['DEF-f_index01R','DEF-f_index02R','DEF-f_index03R'],
+  middle:['DEF-f_middle01R','DEF-f_middle02R','DEF-f_middle03R'],
+  ring:['DEF-f_ring01R','DEF-f_ring02R','DEF-f_ring03R'],
+  pinky:['DEF-f_pinky01R','DEF-f_pinky02R','DEF-f_pinky03R'],
+  thumb:['DEF-thumb01R','DEF-thumb02R','DEF-thumb03R']};
+const CORR_BONES=['lipCornerL','lipCornerR','nasolabialMouthCornerL','nasolabialMouthCornerR',
+  'nasolabialLowerR','cheekUpperL','cheekUpperR','cheekLowerL','cheekLowerR',
+  'lipLowerMiddle','lipUpperMiddle','chin','belowJaw'];
+// FSMP replaces the cheek corr on these 5 (sanitized) bones:
+const FSMP_CHEEK=new Set(['lipcornerr','nasolabialmouthcornerr','nasolabiallowerr','cheekupperr','cheeklowerr']);
+// ...of which these 3 get the corner drive (the clip's OWN corr on each):
+const CORNER_DRIVE=new Set(['lipcornerr','nasolabialmouthcornerr','cheeklowerr']);
+// The other two (nasolabialLowerR, cheekUpperR) get NO kinematic motion:
+// their skin moves only via the FSMP lattice.
+
+function headDelta(){
+  const q=wQuat(headFrameBone);
+  return q.multiply(headRestQuat.clone().invert());
+}
+
+function poseHead(h){
+  if(!h) return;
+  const cfg=window.__cfg; const D2R=Math.PI/180;
+  const p=h[0]*cfg.pitchS*D2R, y=h[1]*cfg.yawS*D2R, r=h[2]*cfg.rollS*D2R;
+  for(const [name,share] of cfg.headBones){
+    const b=bones[name]; if(!b) continue;
+    const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),y*share)
+      .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),p*share))
+      .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),r*share));
+    b.quaternion.copy(rest[name].q).multiply(q);
+  }
+}
+
+/* v3 poseArm, with ONE change: the palm frame maps through the SOLVE-cam
+ * basis (solveCamM, from clip cfg), not the render camera — the render
+ * camera is a free choice per ?cam= and must never move the arm. */
+function poseArm(arm){
+  if(!arm) return;
+  const cfg=window.__cfg;
+  const dq=headDelta();
+  const eyeMidNow=wPos(bones['eyeL']).add(wPos(bones['eyeR'])).multiplyScalar(0.5);
+  const wOff=new THREE.Vector3();
+  for(let k=0;k<3;k++) wOff.addScaledVector(headAxesRest[k].clone().applyQuaternion(dq), arm.wrist[k]*window.__adriIOD);
+  const wristW=eyeMidNow.add(wOff);
+  const S0=wPos(bones['DEF-upper_armR']);
+  const L1=S0.distanceTo(wPos(bones['DEF-forearmR'])), L2=wPos(bones['DEF-forearmR']).distanceTo(wPos(bones['DEF-handR']));
+  const S=wPos(bones['DEF-upper_armR']);
+  const target=wristW.clone();
+  const toW=target.clone().sub(S); let d=toW.length();
+  const maxD=(L1+L2)*0.999; if(d>maxD){ toW.multiplyScalar(maxD/d); d=maxD; target.copy(S).add(toW); }
+  const dir=toW.clone().normalize();
+  const a=(L1*L1 - L2*L2 + d*d)/(2*d);
+  const hh=Math.sqrt(Math.max(L1*L1 - a*a, 0));
+  const poleW=S.clone().add(new THREE.Vector3(cfg.pole[0],cfg.pole[1],cfg.pole[2]));
+  let poleDir=poleW.sub(S); poleDir.add(dir.clone().multiplyScalar(-poleDir.dot(dir))).normalize();
+  const E=S.clone().add(dir.clone().multiplyScalar(a)).add(poleDir.multiplyScalar(hh));
+  aimBone(bones['DEF-upper_armR'], bones['DEF-forearmR'], E.clone().sub(S));
+  aimBone(bones['DEF-forearmR'], bones['DEF-handR'], target.clone().sub(E));
+  scene.updateMatrixWorld(true);
+  // palm frame: clip axes are in SOLVE-camera space (x right, y DOWN, z
+  // toward viewer); solveCamM columns are that camera's world basis.
+  const cR=new THREE.Vector3().setFromMatrixColumn(solveCamM,0);
+  const cU=new THREE.Vector3().setFromMatrixColumn(solveCamM,1);
+  const cB=new THREE.Vector3().setFromMatrixColumn(solveCamM,2);
+  const toWorld=(v)=>cR.clone().multiplyScalar(v[0]).add(cU.clone().multiplyScalar(v[1])).add(cB.clone().multiplyScalar(v[2])).normalize();
+  const B=new THREE.Matrix4().makeBasis(toWorld(arm.palm.x), toWorld(arm.palm.y), toWorld(arm.palm.z));
+  const qw=new THREE.Quaternion().setFromRotationMatrix(B.clone().multiply(handLocalPalmInv));
+  setWorldQuat(bones['DEF-handR'], qw);
+  const ax=new THREE.Vector3(cfg.curlAxis[0],cfg.curlAxis[1],cfg.curlAxis[2]);
+  const tax=new THREE.Vector3(cfg.thumbAxis[0],cfg.thumbAxis[1],cfg.thumbAxis[2]);
+  for(const fname in FINGER_BONES){
+    const curls=(arm.curls&&arm.curls[fname])||[0,0,0];
+    const isThumb=fname==='thumb';
+    FINGER_BONES[fname].forEach((bn,j)=>{
+      const b=bones[bn]; if(!b) return;
+      const q=new THREE.Quaternion().setFromAxisAngle(isThumb?tax:ax, (isThumb?cfg.thumbSign:cfg.curlSign)*(curls[j]||0));
+      b.quaternion.copy(rest[bn].q).multiply(q);
+    });
+  }
+  window.__lastWristW=[+wristW.x.toFixed(4),+wristW.y.toFixed(4),+wristW.z.toFixed(4)];
+}
+
+/* corr application (v3) with the FSMP replacement:
+ *  - corner-drive bones (lipCornerR, nasolabialMouthCornerR, cheekLowerR):
+ *    their OWN clip corr, applied the v3 way (world offset -> parent-local).
+ *  - nasolabialLowerR, cheekUpperR: skipped entirely (lattice only).
+ *  - all other corr bones: v3 application. */
+function applyCorr(corr){
+  if(!corr) return;
+  scene.updateMatrixWorld(true);
+  for(const n in corr){
+    const sn=san(n);
+    if(FSMP_CHEEK.has(sn) && !CORNER_DRIVE.has(sn)) continue; // lattice only
+    const b=bones[n]; if(!b||!b.parent) continue;
+    const pq=wQuat(b.parent).invert();
+    b.position.add(new THREE.Vector3(corr[n][0],corr[n][1],corr[n][2]).applyQuaternion(pq));
+  }
+}
+
+/* Tongue drive: pin the 4 dynamic tongue bones to their clip-driven world
+ * positions BEFORE the step (W10 pattern — a force cannot move a
+ * translation-locked chain; drive() sets all transform stores so the pose
+ * holds through the step, and writeTransform writes it back). The v3
+ * drivers above already set the animated pose; read it here. */
+function driveTongue(){
+  scene.updateMatrixWorld(true);
+  for(const n of ['tongue01','tongue02','tongue03','tongue04']){
+    const b=bones[n]; if(!b) continue;
+    const p=wPos(b);
+    try{ fsmpHandle.drive(n, [p.x, p.y, p.z]); }catch(e){ window.__err='tongue drive: '+e.message; }
+  }
+}
+
+/* FSMP poke from the cleaned fingertip. TWO profile-pass findings shape this
+ * (2026-11-17 ~07:00 EST):
+ *  - The fingertip does NOT travel during the hook beat: the wrist is
+ *    PLANTED and the arm rides the head, so the fingertip is glued to the
+ *    cheek in both world and head frames (head-frame drag ~0 until the
+ *    f355 retract). Fingertip travel CANNOT drive the poke.
+ *  - The clip's OWN lipCornerR corr IS the measured drag (the solve measured
+ *    the corner being dragged in the source video; it peaks at 29.53 mm).
+ *    So the poke force follows the corr magnitude: the finger drags the
+ *    corner (corr, kinematic) and the lattice (poke) tents the skin with it.
+ *    Direction = head-carried outward+forward (-1,0,0.3), the W10 direction.
+ *    Force = clamp(|corr|/30mm, 0, 1) * 0.6 N (W10: 0.5 N -> 8.58 mm tent).
+ *    The fingertip-corner distance is kept as a diagnostic (hook engagement:
+ *    67 mm @ f144 approaching -> 33-45 mm through the beat -> 55 mm @ f355
+ *    leaving). Poke only inside the hook beat. */
+let hookAnchorHead = null; // fingertip in head-local coords at f165 (diagnostic)
+function pokeFromFingertip(i, corr){
+  lastDragMm = 0; lastForceN = 0;
+  if(i < HOOK_BEAT[0] || i >= HOOK_BEAT[1]) return;
+  const tipBone = bones['DEF-f_index03R'];
+  if(tipBone){
+    const tip = wPos(tipBone);
+    const hQ = wQuat(headBone), hP = wPos(headBone);
+    const tipHead = tip.clone().sub(hP).applyQuaternion(hQ.clone().invert());
+    if(i === PLANT_ANCHOR_FRAME){ hookAnchorHead = tipHead.clone(); }
+    else if(hookAnchorHead){
+      const dirH = new THREE.Vector3(-1, 0, 0.3).normalize();
+      lastDragMm = +Math.max(0, tipHead.clone().sub(hookAnchorHead).dot(dirH) * 1000).toFixed(2);
+    }
+  }
+  // Force from the clip's measured corner drag (corr magnitude).
+  const c = corr && corr['lipCornerR'];
+  if(!c) return;
+  const corrMagMm = Math.hypot(c[0], c[1], c[2]) * 1000;
+  if(corrMagMm < 0.5) return;
+  const forceN = Math.min(corrMagMm, 30) / 30 * 0.6;
+  lastForceN = +forceN.toFixed(3);
+  const dq = headDelta();
+  const dirW = new THREE.Vector3(-1, 0, 0.3).applyQuaternion(dq).normalize();
+  try{ fsmpHandle.poke(HOOK_BONE, [dirW.x, dirW.y, dirW.z], forceN); }
+  catch(e){ window.__err='poke: '+e.message; }
+}
+
+/* Cheek mesh follows the lattice by CPU skinning (W7 pattern), HEAD-AWARE:
+ * the clip's head yaws to 31.6 deg, so the bind is NOT the rest-head bind.
+ * Per virtual bone: delta' = M_k^head * B_k(rest)^-1, where M_k^head is the
+ * simulated world pose pulled into the CURRENT head frame (T_head^-1 * M_k)
+ * and B_k(rest) is the rest bind (head-rest pose composed with headLocal).
+ * v_cpu = sum_k w_k * delta'_k * v_bind. The shader then applies the
+ * head's current transform on top (T_k ~= T_head for the patch bones), so
+ * the tent points out of the cheek wherever the head has turned.
+ * patchMax/MeanDragMm = max/mean |v_cpu - v_bind| over the patch (mm) —
+ * the skin tent itself, head-motion-compensated by construction. */
+let cheekMesh = null, cheekBind = null, cheekVerts = null, cheekBoneInvRest = null;
+let headRestQ = null, headRestP = null;
+function initCheekSkinning(){
+  const grid = fsmpHandle.assets.grid;
+  skinnedMesh.parent.traverse(o=>{
+    if(o.isSkinnedMesh && o.material && o.material.name === 'Face-2') cheekMesh = o;
+  });
+  if(!cheekMesh){
+    skinnedMesh.parent.traverse(o=>{
+      if(o.isSkinnedMesh && o.geometry.attributes.position.count === 1667) cheekMesh = o;
+    });
+  }
+  if(!cheekMesh){ window.__err='cheek skinning: no Face-2 mesh'; return; }
+  const pos = cheekMesh.geometry.attributes.position;
+  cheekBind = new Float32Array(pos.array);
+  headRestQ = wQuat(headBone);
+  headRestP = wPos(headBone);
+  cheekBoneInvRest = {};
+  let maxWorldErr = 0;
+  for (const vb of grid.virtualBones){
+    // B_k(rest) must be the HEAD-LOCAL bind: compose(headLocal, identity, 1).
+    // The deltas are head-frame (M_k^head), so B must be head-frame too —
+    // the previous WORLD bind (headRestPose o headLocal) made delta !=
+    // identity at rest and threw the patch ~1.6 m (patchMax 1623.85 mm @
+    // f0, ribbon to the floor). Cross-check vs vb.world stays as validation.
+    const p = new THREE.Vector3(vb.headLocal[0], vb.headLocal[1], vb.headLocal[2]).applyQuaternion(headRestQ).add(headRestP);
+    maxWorldErr = Math.max(maxWorldErr, p.distanceTo(new THREE.Vector3(vb.world[0], vb.world[1], vb.world[2]))*1000);
+    const B = new THREE.Matrix4().compose(
+      new THREE.Vector3(vb.headLocal[0], vb.headLocal[1], vb.headLocal[2]),
+      new THREE.Quaternion(), new THREE.Vector3(1,1,1));
+    cheekBoneInvRest[vb.name.toLowerCase()] = B.clone().invert();
+  }
+  window.__cheekBindErrMm = +maxWorldErr.toFixed(3);
+  cheekVerts = [];
+  for (const key in grid.weights){
+    const vi = parseInt(key, 10);
+    cheekVerts.push({ i: vi, w: grid.weights[key].map(([n, w]) => [n.toLowerCase(), w]) });
+  }
+  window.__cheekVerts = cheekVerts.length;
+}
+function applyCheekSkinning(){
+  if(!cheekMesh || !cheekVerts) return;
+  const sys = fsmpHandle.sys;
+  const pos = cheekMesh.geometry.attributes.position;
+  const arr = pos.array;
+  const m = new THREE.Matrix4(), d = new THREE.Matrix4();
+  const v = new THREE.Vector3(), acc = new THREE.Vector3(), tmp = new THREE.Vector3();
+  // T_head^-1 (current head world pose, inverted).
+  const hQ = wQuat(headBone), hP = wPos(headBone);
+  const hQinv = hQ.clone().invert();
+  // Per-bone head-frame deltas: M_k^head * B_k(rest)^-1.
+  const deltas = {};
+  for (const name in cheekBoneInvRest){
+    const bone = sys.bones.get(name);
+    if(!bone) continue;
+    const pose = bone.currentTransform;
+    // M_k (world) -> head frame: q' = hQinv * q, p' = hQinv * (p - hP).
+    const mp = new THREE.Vector3(pose.p.x, pose.p.y, pose.p.z).sub(hP).applyQuaternion(hQinv);
+    const mq = new THREE.Quaternion(pose.q.x, pose.q.y, pose.q.z, pose.q.w).premultiply(hQinv);
+    m.compose(mp, mq, new THREE.Vector3(1,1,1));
+    deltas[name] = m.clone().multiply(cheekBoneInvRest[name]);
+  }
+  let maxD = 0, sumD = 0;
+  for (const vert of cheekVerts){
+    const i = vert.i;
+    v.set(cheekBind[i*3], cheekBind[i*3+1], cheekBind[i*3+2]);
+    acc.set(0, 0, 0);
+    for (const [name, w] of vert.w){
+      const D = deltas[name];
+      if(!D) continue;
+      tmp.copy(v).applyMatrix4(D);
+      acc.addScaledVector(tmp, w);
+    }
+    const dx = acc.x-cheekBind[i*3], dy = acc.y-cheekBind[i*3+1], dz = acc.z-cheekBind[i*3+2];
+    const dm = Math.hypot(dx,dy,dz)*1000;
+    if(dm > maxD) maxD = dm;
+    sumD += dm;
+    arr[i*3] = acc.x; arr[i*3+1] = acc.y; arr[i*3+2] = acc.z;
+  }
+  patchMaxDragMm = +maxD.toFixed(2);
+  patchMeanDragMm = +(sumD/cheekVerts.length).toFixed(2);
+  pos.needsUpdate = true;
+  cheekMesh.geometry.computeVertexNormals();
+}
+
+/* Total patch drag: the POSED cheek-patch verts (v3 __probeVerts method —
+ * skeleton bone matrices applied to the CPU-written positions, exactly what
+ * the shader renders), head-motion-compensated the same way as the corner.
+ * patchMaxDragMm (above) is the lattice-only CPU delta; these are the TOTAL
+ * (corner-corr skinning + lattice), R2-comparable: v3 anchors f210 -4.0,
+ * f300 -5.9, f371 -12.4, f390 -13.7 mm (signed outward). Rest posed
+ * positions are captured at init (head at rest, lattice at rest). */
+let restPatchWorld = null;
+function probePatchVerts(){
+  if(!cheekMesh || !cheekVerts) return null;
+  cheekMesh.skeleton.update();
+  const bm = cheekMesh.skeleton.boneMatrices;
+  const pos = cheekMesh.geometry.attributes.position;
+  const si = cheekMesh.geometry.attributes.skinIndex;
+  const sw = cheekMesh.geometry.attributes.skinWeight;
+  const out = new Float32Array(cheekVerts.length * 3);
+  const M = new THREE.Matrix4(), tmp = new THREE.Vector3(), acc = new THREE.Vector3();
+  for(let vi = 0; vi < cheekVerts.length; vi++){
+    const i = cheekVerts[vi].i;
+    acc.set(0, 0, 0);
+    for(let k = 0; k < 4; k++){
+      const w = sw.array[i*4+k]; if(!w) continue;
+      const bi = si.array[i*4+k];
+      M.fromArray(bm, bi*16);
+      tmp.fromBufferAttribute(pos, i).applyMatrix4(M);
+      acc.addScaledVector(tmp, w);
+    }
+    acc.applyMatrix4(cheekMesh.matrixWorld);
+    out[vi*3] = acc.x; out[vi*3+1] = acc.y; out[vi*3+2] = acc.z;
+  }
+  return out;
+}
+function measurePatchTotal(){
+  if(!restPatchWorld) return { max: null, mean: null };
+  const now = probePatchVerts();
+  if(!now) return { max: null, mean: null };
+  const dq = headDelta();
+  const outAxis = new THREE.Vector3(-1, 0, 0).applyQuaternion(wQuat(headBone));
+  const frameNow = wPos(headFrameBone);
+  let mx = -Infinity, sum = 0;
+  for(let vi = 0; vi < cheekVerts.length; vi++){
+    const r = new THREE.Vector3(restPatchWorld[vi*3], restPatchWorld[vi*3+1], restPatchWorld[vi*3+2]);
+    const expected = r.clone().sub(window.__headFrameRestPos).applyQuaternion(dq).add(frameNow);
+    const d = new THREE.Vector3(now[vi*3], now[vi*3+1], now[vi*3+2]).sub(expected);
+    const o = d.dot(outAxis) * 1000;
+    if(o > mx) mx = o;
+    sum += o;
+  }
+  return { max: +mx.toFixed(2), mean: +(sum / cheekVerts.length).toFixed(2) };
+}
+
+window.__applyFrame = function(i){
+  window.__frame = i;
+  const d = clip.frames[i];
+  resetDriven();
+  if(d.ch){ if(d.ch.txTonguePhase!==undefined) window.__txPhase=d.ch.txTonguePhase;
+    for(const ch in d.ch){ const dr=drivers[ch]; if(!dr) continue;
+      if(ch.startsWith('tx')){ if(Math.abs(d.ch[ch])>0.001) dr(apply2, d.ch[ch]); }
+      else if(d.ch[ch]>0.001) dr(apply2, d.ch[ch]); } }
+  flushAcc();
+  poseHead(d.head);
+  if(d.arm) poseArm(d.arm);
+  if(d.corr) applyCorr(d.corr);
+  driveTongue();
+  pokeFromFingertip(i, d.corr);
+  fsmpHandle.step(1 / FPS);
+  // Child B XPBD collision seam (tongue_step.js): post-step override of
+  // the tongue bone poses. Stub = no-op (v3 kinematic tongue via drive).
+  if(window.__tongueStep) window.__tongueStep(i, d.ch);
+  applyCheekSkinning();
+  scene.updateMatrixWorld(true);
+  if (!window.__noRender) renderer.render(scene, camera);
+  document.getElementById('label').textContent =
+    'HOOK-FSMP — Adri  |  ' + (i<HOOK_BEAT[0]?'pre-hook':(i<HOOK_BEAT[1]?'hook-beat':'retract')) +
+    '  |  f' + i + '/' + TOTAL + '  |  hookMag ' + (window.__lastHookMag||'?') + ' mm';
+};
+
+/* achieved-geometry export: measured on the posed rig + sim, never taken
+ * from the input data. cornerDragMm is HEAD-MOTION-COMPENSATED: the rest
+ * corner position is carried by the current head delta and the residual
+ * is the corner's own motion. hookMagHeadMm likewise (lattice bone in the
+ * head frame); hookMagMm is the raw world figure for comparison with W10. */
+window.__measure = function(){
+  const sys = fsmpHandle.sys;
+  function dispHeadFrame(name){
+    const b = sys.bones.get(name.toLowerCase());
+    if (!b) return null;
+    const p = b.rig.getWorldTransform().getOrigin();
+    const r = restPos[name.toLowerCase()];
+    if (!r) return null;
+    // pull the simulated world pos into the current head frame, compare
+    // against the rest pos pulled into the rest head frame.
+    const hQ = wQuat(headBone), hP = wPos(headBone);
+    const ph = new THREE.Vector3(p.x()-hP.x, p.y()-hP.y, p.z()-hP.z).applyQuaternion(hQ.clone().invert());
+    const pr = new THREE.Vector3(r[0]-headRestP.x, r[1]-headRestP.y, r[2]-headRestP.z).applyQuaternion(headRestQ.clone().invert());
+    const dd = ph.clone().sub(pr);
+    return [+((dd.x)*1000).toFixed(2), +((dd.y)*1000).toFixed(2), +((dd.z)*1000).toFixed(2)];
+  }
+  function dispWorld(name){
+    const b = sys.bones.get(name.toLowerCase());
+    if (!b) return null;
+    const p = b.rig.getWorldTransform().getOrigin();
+    const r = restPos[name.toLowerCase()];
+    if (!r) return null;
+    return [+((p.x()-r[0])*1000).toFixed(2), +((p.y()-r[1])*1000).toFixed(2), +((p.z()-r[2])*1000).toFixed(2)];
+  }
+  const hook = sys.bones.get(HOOK_BONE.toLowerCase());
+  let hookMagMm = null, hookMagHeadMm = null;
+  if (hook) {
+    const p = hook.rig.getWorldTransform().getOrigin();
+    const r = restPos[HOOK_BONE.toLowerCase()];
+    hookMagMm = +((Math.hypot(p.x()-r[0], p.y()-r[1], p.z()-r[2]))*1000).toFixed(2);
+    const hf = dispHeadFrame(HOOK_BONE);
+    if(hf) hookMagHeadMm = +Math.hypot(hf[0], hf[1], hf[2]).toFixed(2);
+    window.__lastHookMag = hookMagHeadMm;
+  }
+  // corner drag, head-motion-compensated. The head rotates about the
+  // head-FRAME bone (DEF-spine007), so the rest corner position is carried
+  // by the head delta about THAT bone's rest origin — rotating about the
+  // 'head' bone's origin instead leaks up to ~30 mm of head motion into
+  // the drag (profile-pass bug, fixed 2026-11-17 ~07:00 EST).
+  // cornerDragMm is the SIGNED outward component (head -x axis): the R2
+  // quantity (v3: -8.0 mm at f390). cornerDragMagMm is the full magnitude.
+  let cornerDragMm = null, cornerDragVec = null, cornerDragMagMm = null;
+  const cRb = bones['lipCornerR'];
+  if(cRb && window.__cornerRestW && window.__headFrameRestPos){
+    const dq = headDelta();
+    const expected = window.__cornerRestW.clone().sub(window.__headFrameRestPos).applyQuaternion(dq).add(wPos(headFrameBone));
+    const now = wPos(cRb);
+    cornerDragVec = now.clone().sub(expected);
+    cornerDragMagMm = +(cornerDragVec.length()*1000).toFixed(2);
+    const outAxis = new THREE.Vector3(-1, 0, 0).applyQuaternion(wQuat(headBone));
+    cornerDragMm = +(cornerDragVec.dot(outAxis)*1000).toFixed(2);
+    cornerDragVec = [+((cornerDragVec.x)*1000).toFixed(2), +((cornerDragVec.y)*1000).toFixed(2), +((cornerDragVec.z)*1000).toFixed(2)];
+  }
+  scene.updateMatrixWorld(true);
+  const P=n=>{ const v=wPos(bones[n]); return [+v.x.toFixed(5),+v.y.toFixed(5),+v.z.toFixed(5)]; };
+  const handQ=wQuat(bones['DEF-handR']);
+  const zW=handLocalPalmZ.clone().applyQuaternion(handQ);
+  const cR=new THREE.Vector3().setFromMatrixColumn(solveCamM,0);
+  const cU=new THREE.Vector3().setFromMatrixColumn(solveCamM,1);
+  const cB=new THREE.Vector3().setFromMatrixColumn(solveCamM,2);
+  const palmCam=[+zW.dot(cR).toFixed(4), +zW.dot(cU).toFixed(4), +zW.dot(cB).toFixed(4)];
+  const hq=wQuat(headFrameBone);
+  // elbow world pos (anatomy gate record; the gate itself is own-eyes on video).
+  const elbowP = bones['DEF-forearmR'] ? P('DEF-forearmR') : null;
+  const shoulderP = bones['DEF-upper_armR'] ? P('DEF-upper_armR') : null;
+  const patchTotal = measurePatchTotal();
+  const patchTotalOutMaxMm = patchTotal.max, patchTotalOutMeanMm = patchTotal.mean;
+  return {
+    frame: window.__frame || 0,
+    segment: (window.__frame||0)<HOOK_BEAT[0]?'pre-hook':((window.__frame||0)<HOOK_BEAT[1]?'hook-beat':'retract'),
+    hookDispHeadMm: dispHeadFrame(HOOK_BONE),
+    hookMagHeadMm, hookMagMm,
+    hookDispWorldMm: dispWorld(HOOK_BONE),
+    cornerDragMm, cornerDragMagMm, cornerDragVec,
+    patchMaxDragMm, patchMeanDragMm,
+    patchTotalOutMaxMm, patchTotalOutMeanMm,
+    fingertipDragMm: lastDragMm, pokeForceN: lastForceN,
+    wristW: window.__lastWristW || null,
+    lipUp:P('lipUpperMiddle'), lipLow:P('lipLowerMiddle'),
+    cL:P('lipCornerL'), cR:P('lipCornerR'), eyeL:P('eyeL'), eyeR:P('eyeR'),
+    idxTip:P('DEF-f_index03R'), elbowP, shoulderP,
+    tongueDispMm: dispWorld('tongue03'),
+    tongueSdfMm: null, // SDF handle DISABLED (out-of-grid for this clip; see header)
+    tongueCollisions: null,
+    cbpcCollisions: fsmpHandle.handles.cbpc ? fsmpHandle.handles.cbpc.lastCollisions : null,
+    palmCam, headQ:[+hq.x.toFixed(5),+hq.y.toFixed(5),+hq.z.toFixed(5),+hq.w.toFixed(5)],
+    headPos:P('head'),
+    tongueOut: (clip.frames[window.__frame||0].ch||{}).tongueOut ?? null,
+    jawOpen: (clip.frames[window.__frame||0].ch||{}).jawOpen ?? null,
+  };
+};
+window.__render=function(){ scene.updateMatrixWorld(true); renderer.render(scene,camera); };
+
+async function init(){
+  mapping = await (await fetch('mapping.json')).json();
+  clip = await (await fetch('clip.json')).json();
+  if(clip.count !== TOTAL || clip.frames.length !== TOTAL) throw new Error('clip count '+clip.frames.length+' != '+TOTAL);
+  // R2-verified render used the clip cfg (open_cfg): jawRad 0.65, tight cam.
+  if(clip.cfg){
+    if(clip.cfg.jawRad) window.__cfg.jawRad = clip.cfg.jawRad;
+    if(clip.cfg.camOff) window.__cfg.camOff = clip.cfg.camOff;
+    if(clip.cfg.lookOff) window.__cfg.lookOff = clip.cfg.lookOff;
+  }
+  drivers = buildDrivers();
+  renderer = new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+  renderer.setSize(1280,720);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x8a8f98);
+  const params = new URLSearchParams(location.search);
+  const camMode = params.get('cam') || 'full';
+  window.__camMode = camMode;
+  camera = new THREE.PerspectiveCamera(30, 1280/720, 0.01, 50);
+  // Cameras are render-only: the arm pose uses the solve-cam basis.
+  // Head-rest height is ~1.58 m (mouth ~1.52); verified at first frames.
+  if (camMode === 'face') { camera.position.set(0, 1.58, 0.55); camera.lookAt(0, 1.58, 0); }
+  else if (camMode === 'tongue') { camera.position.set(0.02, 1.50, 0.42); camera.lookAt(0, 1.52, 0); }
+  else if (camMode === 'wide') { camera.position.set(0, 1.0, 5.2); camera.lookAt(0, 0.9, 0); }
+  else { camera.position.set(0, 0.9, 3.5); camera.lookAt(0, 0.85, 0); }
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x555566, 0.95));
+  const key = new THREE.DirectionalLight(0xffffff, 1.15); key.position.set(0.35, 0.5, 0.9); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xdde4ff, 0.45); fill.position.set(-0.6, 0.1, 0.7); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.5); rim.position.set(0, 0.6, -1.0); scene.add(rim);
+  const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(2.2, 48),
+    new THREE.MeshStandardMaterial({color:0x6a6e75, roughness:0.95, metalness:0}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = 0; ground.receiveShadow = true;
+  scene.add(ground);
+
+  const loader = new THREE.GLTFLoader();
+  const gltf = await new Promise((res,rej)=>loader.load('Adri.glb',res,undefined,rej));
+  scene.add(gltf.scene);
+  gltf.scene.traverse(o=>{ if(o.isSkinnedMesh) skinnedMesh=o; if(o.isBone||o.isObject3D){ const sn=san(o.name||''); if(sn) bones[sn]=o; } });
+  if(!skinnedMesh) throw new Error('no SkinnedMesh in Adri.glb');
+  const garmentRe = /dress|shirt|bra|pant|pantie|skirt|top|cloth|garment|outfit/i;
+  gltf.scene.traverse(o=>{
+    if(o.isMesh && o.material){
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      mats.forEach(m=>{ if(m.name && garmentRe.test(m.name)){ o.visible=false; window.__garmentHidden=(window.__garmentHidden||[]).concat(m.name); } });
+    }
+  });
+  for(const ch in mapping.mapping) for(const t of mapping.mapping[ch].targets) driven.add(san(t));
+  driven.add('tongue_root');
+  for(const [nm] of window.__cfg.headBones) driven.add(nm);
+  for(const nm of ARM_BONES) driven.add(nm);
+  for(const nm of CORR_BONES) driven.add(nm);
+  for(const n of driven){ if(bones[n]) rest[n]={p:bones[n].position.clone(), q:bones[n].quaternion.clone()}; }
+  scene.updateMatrixWorld(true);
+  for(const n of driven){ const b=bones[n]; if(!b||!b.parent) continue; const pq=new THREE.Quaternion(); b.parent.getWorldQuaternion(pq); rest[n].pq=pq.invert(); }
+  headFrameBone=bones[window.__cfg.headBones[window.__cfg.headBones.length-1][0]];
+  headBone=bones['head'];
+  headRestPos=wPos(bones['head']); headRestQuat=wQuat(headFrameBone);
+  window.__headFrameRestPos=wPos(headFrameBone);
+  window.__cornerRestW = wPos(bones['lipCornerR']);
+  { // geometric head frame from her own eye/lip geometry (mirrors solve.py)
+    const eL0=wPos(bones['eyeL']), eR0=wPos(bones['eyeR']);
+    const em0=eL0.clone().add(eR0).multiplyScalar(0.5);
+    const Xa=eL0.clone().sub(eR0).normalize();
+    const up0=em0.clone().sub(wPos(bones['lipLowerMiddle']));
+    const Ya=up0.addScaledVector(Xa,-up0.dot(Xa)).normalize();
+    const Za=new THREE.Vector3().crossVectors(Xa,Ya);
+    headAxesRest=[Xa,Ya,Za];
+  }
+  // her own palm frame from her skeleton (right hand) — v3 construction.
+  const O=wPos(bones['DEF-handR']);
+  const kW=wPos(bones['DEF-f_index01R']).sub(wPos(bones['DEF-f_pinky01R']));
+  const fW=wPos(bones['DEF-f_middle01R']).sub(O);
+  let zW=new THREE.Vector3().crossVectors(fW,kW).normalize();
+  let xW=kW.clone().addScaledVector(zW,-kW.dot(zW)).normalize();
+  let yW=new THREE.Vector3().crossVectors(zW,xW);
+  const hqInv=wQuat(bones['DEF-handR']).invert();
+  const lx=xW.clone().applyQuaternion(hqInv), ly=yW.clone().applyQuaternion(hqInv), lz=zW.clone().applyQuaternion(hqInv);
+  handLocalPalm=new THREE.Matrix4().makeBasis(lx,ly,lz);
+  handLocalPalmInv=handLocalPalm.clone().invert();
+  handLocalPalmZ=lz.clone();
+  const eL=wPos(bones['eyeL']), eR=wPos(bones['eyeR']);
+  window.__adriIOD=+eL.distanceTo(eR).toFixed(5);
+  window.__headPos=[headRestPos.x,headRestPos.y,headRestPos.z];
+  // Solve-cam basis (clip cfg): the palm mapping camera. Built from the
+  // head-rest position exactly like the v3 harness camera setup.
+  {
+    const eye = new THREE.Vector3(headRestPos.x+window.__cfg.camOff[0], headRestPos.y+window.__cfg.camOff[1], headRestPos.z+window.__cfg.camOff[2]);
+    const tgt = new THREE.Vector3(headRestPos.x+window.__cfg.lookOff[0], headRestPos.y+window.__cfg.lookOff[1], headRestPos.z+window.__cfg.lookOff[2]);
+    solveCamM = new THREE.Matrix4().lookAt(eye, tgt, new THREE.Vector3(0,1,0));
+  }
+
+  // Natural standing pose: arms hang down (owner's idle rule), BEFORE FSMP
+  // loads so the constraint frames derive from the posed rest. W10 aimBone
+  // method (world-space aim; a local Euler guess does not work here).
+  function setWorldQuat2(b, qw){
+    const pq=wQuat(b.parent); const inv=pq.clone().invert();
+    b.quaternion.copy(inv.multiply(qw));
+  }
+  function aimBone2(b, child, dirW){
+    const p0=wPos(b), p1=wPos(child);
+    const cur=p1.sub(p0).normalize();
+    const q=new THREE.Quaternion().setFromUnitVectors(cur, dirW.clone().normalize());
+    setWorldQuat2(b, q.multiply(wQuat(b)));
+  }
+  const upperL = boneByNorm('DEF-upper_arm.L'), upperR = boneByNorm('DEF-upper_arm.R');
+  const foreL = boneByNorm('DEF-forearm.L'), foreR = boneByNorm('DEF-forearm.R');
+  const handL = boneByNorm('DEF-hand.L'), handR = boneByNorm('DEF-hand.R');
+  if (upperL && foreL) aimBone2(upperL, foreL, new THREE.Vector3(0.18, -1, 0.05));
+  if (upperR && foreR) aimBone2(upperR, foreR, new THREE.Vector3(-0.18, -1, 0.05));
+  scene.updateMatrixWorld(true);
+  if (foreL && handL) aimBone2(foreL, handL, new THREE.Vector3(0.10, -1, 0.05));
+  if (foreR && handR) aimBone2(foreR, handR, new THREE.Vector3(-0.10, -1, 0.05));
+  jawBone = boneByNorm('lowerJaw');
+  if (jawBone) { jawRestX = jawBone.rotation.x; window.__jawRestX = jawRestX; window.__jawBoneFound = true; }
+  scene.updateMatrixWorld(true);
+
+  // Attach FSMP. Tongue SDF handle OFF (out-of-grid for this clip — see
+  // header); Naturalis + CBPC on (W10 defaults).
+  fsmpHandle = await window.FSMP.attach(THREE, skinnedMesh, { enableTongue: false });
+  for (const b of fsmpHandle.sys.boneList){
+    const p = b.rig.getWorldTransform().getOrigin();
+    restPos[b.name.toLowerCase()] = [p.x(), p.y(), p.z()];
+  }
+  window.__bones = fsmpHandle.sys.boneList.length;
+  window.__constraints = fsmpHandle.sys.constraints ? fsmpHandle.sys.constraints.length : null;
+  initCheekSkinning();
+  window.__cornerBones = CORNER_DRIVE.size;
+  window.__bonesFound=Object.keys(rest).length;
+  window.__tongueStepPresent = !!window.__tongueStep;
+  // Rest posed patch positions (total-patch-drag baseline): the position
+  // attribute still holds BIND positions here (no clip frame applied yet),
+  // head at rest, lattice at rest.
+  restPatchWorld = probePatchVerts();
+  window.__restPatchVerts = restPatchWorld ? restPatchWorld.length / 3 : 0;
+
+  scene.updateMatrixWorld(true);
+  renderer.render(scene, camera);
+  window.__ready = true;
+}
+init().catch(e=>{window.__err=String(e&&e.message||e);document.getElementById('err').textContent=window.__err;});
+</script>
+</body></html>

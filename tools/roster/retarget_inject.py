@@ -9,7 +9,19 @@ Method (standard world-space rest-delta retarget, as in Blender/UE IK retargeter
   Local rotation = inv(parent_world(t)) * Q_target_world(t). Root translation is not transferred (in-place clip).
 
 Usage: retarget_inject.py <source.glb> <clip name> <target.glb> <out.glb> [--fps 30] [--name NAME] [--drop-frozen]
-Sources used in this repo: content/animations/ual_standard.glb (Quaternius Universal Animation Library, CC0)."""
+Sources used in this repo: content/animations/ual_standard.glb (Quaternius Universal Animation Library, CC0).
+
+Defaults (C-32, 2026-11-17, L5a): NO amplification and NO secondary expansion.
+The old default amplified near-frozen primaries (AMP_KEYS: head 2.8x, neck 1.6x,
+hands 2.2x, chest 1.4x, spine2 1.3x) and invented twist/finger/toe secondary
+channels (incl. sin-phase finger curl) from primaries — that is the R4 defect
+3 (PIPELINE.md). Any lane reusing this tool unmodified used to re-inject it.
+Opt back in explicitly, per run, if a clip genuinely needs it:
+  --amp              re-enable the legacy AMP_KEYS amplification
+  --allow-secondary  re-enable SECONDARY_EXPAND (twist / spine-follow /
+                     finger-curl / toe channels from primaries)
+The no-AMP, primaries-only path is tools/mocap-cleanup/retarget_noamp.py;
+this tool's default now matches it (0.000 deviation on primaries)."""
 import json, struct, sys, re, argparse
 import numpy as np
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
@@ -156,6 +168,8 @@ def sample(js, b, anim, nodes, fps):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('src'); ap.add_argument('clip'); ap.add_argument('tgt'); ap.add_argument('out')
     ap.add_argument('--fps', type=float, default=30); ap.add_argument('--name'); ap.add_argument('--drop-frozen', action='store_true')
+    ap.add_argument('--amp', action='store_true', help='OPT-IN legacy behaviour (C-32): amplify near-frozen primaries per AMP_KEYS. OFF by default.')
+    ap.add_argument('--allow-secondary', action='store_true', help='OPT-IN legacy behaviour (C-32): expand twist/spine-follow/finger/toe secondaries from primaries. OFF by default.')
     a = ap.parse_args()
     sj, sb = load(a.src); tj, tb_ = load(a.tgt); raw = open(a.tgt, 'rb').read()
     S = Rig(sj); Tg = Rig(tj)
@@ -302,6 +316,14 @@ def main():
         ni = _find_named(Tg, tjoints, [pat])
         if ni is not None and ni not in out and ni not in tm.values() and all(s[0]!=ni for s in sec_specs):
             sec_specs.append((ni, src_key, 'follow', amt, None))
+    # C-32 (2026-11-17, L5a): secondary expansion is OFF BY DEFAULT.
+    # The specs above were collected as before, then DISCARDED unless
+    # --allow-secondary was passed. The old default invented twist /
+    # spine-follow / finger-curl (sin-phase) / toe channels from primaries;
+    # fingers come from hands_solve.py or not at all (PIPELINE.md stage 4).
+    if not a.allow_secondary:
+        sec_specs = []
+
     # Head look residual: if head primary nearly frozen, add neck-derived micro-motion onto head
     # (handled in write loop via amplify)
 
@@ -325,26 +347,30 @@ def main():
         hand_energy[hk] = e
 
     # Amplify near-frozen primaries (head/hands/spine) so mapped channels actually move
+    # C-32 (2026-11-17, L5a): OFF BY DEFAULT. The old default ran this on every
+    # invocation (head 2.8x, neck 1.6x, hands 2.2x, chest 1.4x, spine2 1.3x) and
+    # re-injected the R4 defect. Only --amp re-enables it, per run, explicitly.
     AMP_KEYS = {'head': 2.8, 'neck': 1.6, 'hand.L': 2.2, 'hand.R': 2.2, 'chest': 1.4, 'spine2': 1.3}
-    for k, mul in AMP_KEYS.items():
-        if k not in tm or tm[k] not in out: continue
-        ni = tm[k]; arr = out[ni]; rest = primary_rest[ni]
-        # measure max deviation
-        mx = 0.0
-        for f in range(len(T)):
-            mx = max(mx, 1.0 - min(1.0, abs(np.dot(arr[f], rest))))
-        if mx < 0.02:  # nearly frozen relative to rest — amplify deltas
+    if a.amp:
+        for k, mul in AMP_KEYS.items():
+            if k not in tm or tm[k] not in out: continue
+            ni = tm[k]; arr = out[ni]; rest = primary_rest[ni]
+            # measure max deviation
+            mx = 0.0
             for f in range(len(T)):
-                delta = _delta_from_rest(rest, arr[f])
-                # scale rotation angle of delta
-                # delta as quat; blend toward amplified
-                # q = slerp(rest, local, mul) roughly via delta^mul approx slerp
-                t = min(mul, 3.0)
-                # convert: new = slerp(identity_delta applied, ...)
-                # simpler: slerp(rest, arr[f], t) clamped
-                arr[f] = _qslerp(rest, arr[f], t)
-                arr[f] /= np.linalg.norm(arr[f])
-            out[ni] = arr
+                mx = max(mx, 1.0 - min(1.0, abs(np.dot(arr[f], rest))))
+            if mx < 0.02:  # nearly frozen relative to rest — amplify deltas
+                for f in range(len(T)):
+                    delta = _delta_from_rest(rest, arr[f])
+                    # scale rotation angle of delta
+                    # delta as quat; blend toward amplified
+                    # q = slerp(rest, local, mul) roughly via delta^mul approx slerp
+                    t = min(mul, 3.0)
+                    # convert: new = slerp(identity_delta applied, ...)
+                    # simpler: slerp(rest, arr[f], t) clamped
+                    arr[f] = _qslerp(rest, arr[f], t)
+                    arr[f] /= np.linalg.norm(arr[f])
+                out[ni] = arr
 
     # Write secondary curves
     for ni, pk, mode, amt, meta in sec_specs:
@@ -401,7 +427,7 @@ def main():
         js['accessors'].append(acc_); return len(js['accessors'])-1
     ti_ = add(T.reshape(-1, 1), 'SCALAR', [float(T.min())], [float(T.max())])
     an = {'name': a.name or f'{a.clip}__retarget_ual', 'channels': [], 'samplers': [],
-          'extras': {'source': f'{a.src}#{a.clip}', 'method': 'tools/roster/retarget_inject.py world-space rest-delta + secondary expand', 'mapped': {k: tj['nodes'][tm[k]].get('name') for k in keys}, 'secondary': an_extras_sec}}
+          'extras': {'source': f'{a.src}#{a.clip}', 'method': 'tools/roster/retarget_inject.py world-space rest-delta' + (' + AMP (opt-in --amp)' if a.amp else ' no-AMP (default)') + (' + secondary expand (opt-in --allow-secondary)' if a.allow_secondary else ' primaries-only (default)'), 'mapped': {k: tj['nodes'][tm[k]].get('name') for k in keys}, 'secondary': an_extras_sec}}
     for n in tnodes:
         oi = add(out[n], 'VEC4'); an['samplers'].append({'input': ti_, 'output': oi, 'interpolation': 'LINEAR'})
         an['channels'].append({'sampler': len(an['samplers'])-1, 'target': {'node': n, 'path': 'rotation'}})

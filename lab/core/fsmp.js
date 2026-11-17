@@ -38,10 +38,21 @@
  * quaternion math — the port itself is THREE-free).
  */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.FSMP = factory();
-}(typeof self !== 'undefined' ? self : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(root);
+  else root.FSMP = factory(root);
+}(typeof self !== 'undefined' ? self : this, function (root) {
 'use strict';
+
+/* The script's own URL, captured at load time (document.currentScript is
+ * only valid while this script is executing — by the time attach() runs
+ * it is null, so the base must be cached here, not computed later). */
+var SCRIPT_BASE = (function () {
+  try {
+    var src = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) || '';
+    if (src) return new URL('../../docs/build-a-bitch/ceiling/w10/', src).href;
+  } catch (e) { /* fall through */ }
+  return '../../docs/build-a-bitch/ceiling/w10/';
+})();
 
 /* ---- name normalisation (measured 2026-11-16, Adri served GLB) ----
  * The names in the GLB JSON chunk are NOT the names three.js exposes at
@@ -54,11 +65,7 @@ function normName(name) {
 }
 
 function scriptBase() {
-  try {
-    var src = (document && document.currentScript && document.currentScript.src) || '';
-    if (src) return new URL('../../docs/build-a-bitch/ceiling/w10/', src).href;
-  } catch (e) { /* fall through */ }
-  return '../../docs/build-a-bitch/ceiling/w10/';
+  return SCRIPT_BASE;
 }
 
 function loadScript(url) {
@@ -121,10 +128,10 @@ async function attach(THREE, skinnedMesh, options) {
   var join = function (name) { return new URL(name, base).href; };
 
   // 1. Ammo (UMD script tag — see the header note).
-  if (typeof root.Ammo !== 'function' && typeof window !== 'undefined' && typeof window.Ammo !== 'function') {
+  if (typeof root.Ammo !== 'function') {
     await loadScript(join('vendor/ammo/ammo.wasm.js'));
   }
-  var AmmoFactory = (typeof root !== 'undefined' && root.Ammo) || window.Ammo;
+  var AmmoFactory = root.Ammo;
   if (typeof AmmoFactory !== 'function') throw new Error('FSMP: Ammo factory not found after loading vendor/ammo/ammo.wasm.js');
   var Ammo = await AmmoFactory();
 

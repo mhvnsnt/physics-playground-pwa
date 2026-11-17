@@ -265,6 +265,29 @@ async function attach(THREE, skinnedMesh, options) {
     bone.rig.applyCentralForce(new Ammo.btVector3(
       (dir[0] / l) * forceN, (dir[1] / l) * forceN, (dir[2] / l) * forceN));
   }
+  /* Positional drive: move a DYNAMIC bone's world position to `pos`
+   * ([x,y,z] metres) for this frame — a hand (or finger) pushing the
+   * flesh by contact. The bone springs back via its constraints once the
+   * drive stops. Use this (not poke) for translation-locked chains: a
+   * 6DoF with linear limits 0 eats a central force (the solver cancels
+   * the translation), so a force cannot move the breast/tongue chains —
+   * the bench proved the same (its jiggle displaces the bone, it does
+   * not force it). The drive sets all three transform stores (see
+   * setRigTransform) so the position holds through the step. */
+  function drive(boneName, pos) {
+    var bone = sys.bones.get(String(boneName).toLowerCase());
+    if (!bone) throw new Error('FSMP.drive: no bone ' + boneName);
+    var t = bone.rig.getWorldTransform();
+    var nt = new Ammo.btTransform();
+    nt.setIdentity();
+    nt.setOrigin(new Ammo.btVector3(pos[0], pos[1], pos[2]));
+    nt.setRotation(t.getRotation());
+    fsmpMod.setRigTransform(bone, nt);
+    // A driven bone has no velocity of its own — zero it so the solver
+    // does not carry a stale velocity into the release.
+    bone.rig.setLinearVelocity(new Ammo.btVector3(0, 0, 0));
+    bone.rig.setAngularVelocity(new Ammo.btVector3(0, 0, 0));
+  }
 
   return {
     sys: sys,
@@ -272,6 +295,7 @@ async function attach(THREE, skinnedMesh, options) {
     assets: { grid: grid, cbpc: cbpcJson, tongue: tongueJson },
     step: step,
     poke: poke,
+    drive: drive,
     getVirtualBonePose: function (name) { return virtualPoses[normName(name)] || null; },
     dispose: function () {
       if (handles.naturalis) handles.naturalis.detach();

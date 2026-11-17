@@ -151,5 +151,62 @@ head-to-feet, 1280×720 @ 24 fps minimum, proper lighting,
 garment-hidden over the proven zones — per the proof-quality law
 (owner 2026-11-16 ~20:44 EST). The parent (main agent) own-eyes gates
 every proof before it reaches the owner. Proof status and frames:
-[TO BE FILLED by the proof harness run — the port + PR land first, the
-video is shot from the merged code on main.]
+
+**Proof video — LANDED 2026-11-17** (shot from the merged code on main,
+plus the `drive()` addition in this PR, which the proof itself required):
+`proof/w10-proof-adri-20261117.mp4` — **132,785 B, 1280×720, 24 fps,
+288 frames, 12.000 s, h264, full-decode clean.** TEXTURED (Adri's real
+embedded textures), FULL FIGURE head-to-feet, arms down at the sides,
+grey studio + ground disc, hemisphere + key + fill + rim lighting.
+Workhorse Adri has no garment meshes (`garmentHidden: None`), so the
+proven zones are unobstructed by construction.
+
+- **0–71 settle:** the physics holds the sculpt (cheek worst 0.01 mm,
+  breast worst ~2.9 mm — the rest equilibrium, not drift).
+- **72–167 cheek hook:** finger in (72–95), drag (96–119), hold
+  (120–143), release+retract (144–167). Hook lattice bone peak
+  **8.58 mm** at f120 (hold), 5.55 mm at f144. The mouth corner
+  (lipCorner.R) is dragged with the cheek (8 mm out / 4 mm forward) so
+  the hook reads — the lattice alone moves the cheek skin, not the
+  corner. Close-up evidence video:
+  `proof/w10-proof-adri-face-cheek-20261117.mp4` (67,207 B, 96 frames,
+  4 s): at 2× the corner is visibly dragged and the cheek skin follows
+  (cheek region: 6.5% of pixels changed >10 vs the rest frame).
+- **168–239 breast slap:** hand in (168–179), slap f180–182, settle
+  (183–239). lBreast driven down/out/forward: peak **[7.69, −10.29,
+  5.12] mm (~12.9 mm)** at f183–185, settled by f192. The breast MESH
+  moves (breast-L region: 6.5% of pixels changed >10 vs f179; breast-R
+  unchanged 0.01 — exactly as driven).
+- **240–287 tongue slide:** jaw opens (240–251), tongue driven
+  forward+lateral (252–276), returns to rest by f287. tongue03 peak
+  **[4.55, −0.85, 4.16] mm** at f264, sdf 15.87 mm (rest 23.69), 1
+  tongue collision, no clipping. Close-up evidence video:
+  `proof/w10-proof-adri-face-tongue-20261117.mp4` (62,231 B, 48 frames,
+  2 s): the mouth opens cleanly and the tongue is visible sliding in
+  the open mouth.
+
+**Honest limits (named, not hidden):**
+- At FULL-FIGURE scale the 8 mm cheek tent / 12.9 mm breast are ~4–6
+  px — they do not read as a tent. The close-up videos are the
+  evidence; the full-figure shot is the proof of the whole system.
+  The dramatic lateral cheek tenting of the source hook video is a
+  FEBio-bake-level deformation (W7's job, still open); the FSMP bone
+  lattice alone produces a real but modest pull (±10 mm limit).
+- The finger/hand are simple proxies (sphere + short cylinder) — they
+  read as a finger-like contact, not a modelled hand.
+- **Two bugs were caught by looking at the frames (not the numbers):**
+  (1) the cheek mesh did not follow the lattice — the virtual lattice
+  bones are not in the three.js skeleton, so the Face-2 mesh is now
+  re-skinned on the CPU each frame (122 patch verts, W7 pattern);
+  (2) the jaw code overwrote the jaw bone's rest rotation (1.9696 rad)
+  and tore the lower face apart from f240 — it now ADDS the open angle
+  to the rest rotation. Both are fixed in the harness; the harness
+  itself is a proof tool, not a shipped file.
+- **Force does not move translation-locked chains** — a 6DoF with
+  linear limits 0 eats a central force (the solver cancels it). The
+  breast and tongue are moved by the new `drive()` (positional drive,
+  all three transform stores, zero velocities) — this PR. The cheek
+  hook uses a 0.5 N poke because its 6DoF has ±10 mm linear limits.
+- Teeth SDF is bind-pose only, coarse (10 mm), lips not in it. CBPC
+  correction is once per frame. Carrier deviations (solver info, 6DoF
+  spring v1, no manifold injection) are recorded in the port modules.

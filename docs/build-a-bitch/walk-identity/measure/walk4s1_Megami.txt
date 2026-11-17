@@ -1,0 +1,44 @@
+mapped 20/20: ['hips', 'spine1', 'spine2', 'chest', 'neck', 'head', 'shoulder.L', 'upperarm.L', 'forearm.L', 'hand.L', 'thigh.L', 'shin.L', 'foot.L', 'shoulder.R', 'upperarm.R', 'forearm.R', 'hand.R', 'thigh.R', 'shin.R', 'foot.R']
+frames src=181 (times 0.00-6.00s)
+per-bone world-delta (median const offset, max residual deg):
+  hips: offset 29.558 residual 0.0
+  spine1: offset 0.0 residual 0.0
+  spine2: offset 0.0 residual 0.0
+  chest: offset 2.595 residual 0.0
+  neck: offset 0.0 residual 0.0
+  head: offset 89.513 residual 0.0
+  shoulder.L: offset 90.0 residual 0.0
+  upperarm.L: offset 90.0 residual 0.0
+  forearm.L: offset 90.0 residual 0.0
+  hand.L: offset 90.0 residual 0.0
+  thigh.L: offset 180.0 residual 0.0
+  shin.L: offset 180.0 residual 0.0
+  foot.L: offset 138.423 residual 0.0
+  shoulder.R: offset 90.0 residual 0.0
+  upperarm.R: offset 90.0 residual 0.0
+  forearm.R: offset 89.999 residual 0.0
+  hand.R: offset 179.84 residual 0.0
+  thigh.R: offset 180.0 residual 0.0
+  shin.R: offset 180.0 residual 0.0
+  foot.R: offset 138.423 residual 0.0
+MAX RESIDUAL (AMP check, want ~0): 0.000 deg
+gait FFT src=0.99 Hz tgt=0.99 Hz
+src foot height: L 0.095-0.294 R 0.098-0.286 (m, world Y)
+tgt foot height: L 0.125-0.347 R 0.169-0.356 (m, world Y)
+bone-direction angle src vs tgt (deg, median / max over frames):
+  hips: median 0.01 max 0.01
+  spine1: median 0.01 max 0.01
+  spine2: median 0.01 max 0.01
+  chest: median 0.01 max 0.01
+  neck: median 0.01 max 0.01
+  shoulder.L: median 0.01 max 0.01
+  upperarm.L: median 0.01 max 0.01
+  forearm.L: median 0.01 max 0.01
+  thigh.L: median 0.01 max 0.01
+  shin.L: median 0.01 max 0.01
+  shoulder.R: median 0.01 max 0.01
+  upperarm.R: median 0.01 max 0.01
+  forearm.R: median 0.01 max 0.01
+  thigh.R: median 0.01 max 0.01
+  shin.R: median 0.01 max 0.01
+WORST median bone-direction angle: 0.01 deg (want <5)

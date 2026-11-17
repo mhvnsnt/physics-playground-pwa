@@ -209,7 +209,7 @@
   }
  },
  "model": "adri",
- "note": "Preset numbers are OUR tuning derived from BEHAVIOR-SPEC.md name-character; no vendor numbers exist publicly. Per-model, never global. The five jiggle zones below are the SquishyFX-native lane's schema v1, carried verbatim; W7 (CEILING) EXTENDS the schema with the face/cheek zone \u2014 same file format, no second schema. W8+W9 (CEILING) EXTEND the same file with `collision` (W9 body self-collision, XPBD skin projection on the landed Rapier capsules + BVH truth) and `tongue` (W8 tet-tongue + SDF/capsule contact) \u2014 same file format, no second schema. Status: VERIFIED by node tests (xpbd-core / xpbd-tongue / xpbd-skin, all green 2026-11-16).",
+ "note": "Preset numbers are OUR tuning derived from BEHAVIOR-SPEC.md name-character; no vendor numbers exist publicly. Per-model, never global. The five jiggle zones below are the SquishyFX-native lane's schema v1, carried verbatim; W7 (CEILING) EXTENDS the schema with the face/cheek zone \u2014 same file format, no second schema. W8+W9 (CEILING) EXTEND the same file with `collision` (W9 body self-collision, XPBD skin projection on the landed Rapier capsules + BVH truth) and `tongue` (W8 tet-tongue + SDF/capsule contact) \u2014 same file format, no second schema. Status: VERIFIED by node tests (xpbd-core / xpbd-tongue / xpbd-skin, all green 2026-11-16). W10 (CEILING) EXTENDS the same file with `fsmp` (FSMP bone-chain physics: cheek lattice + breast chains + tongue chain, Naturalis rules, CBPC spheres, tongue sliding on the W8W9 teeth SDF) \u2014 same file format, no second schema.",
  "schema": "squishyfx-native-preset/v1",
  "tongue": {
   "asset": "docs/build-a-bitch/ceiling/w8w9/adri-tongue-tet.json",
@@ -404,5 +404,148 @@
    "volumeCompensation": 1.0,
    "zone": "face_cheek_R"
   }
- ]
+ ],
+ "fsmp": {
+  "kind": "fsmp-bone-chain",
+  "module": "docs/build-a-bitch/ceiling/w10/fsmp.mjs",
+  "modules": {
+   "core": "docs/build-a-bitch/ceiling/w10/fsmp.mjs",
+   "collision": "docs/build-a-bitch/ceiling/w10/fsmp-collision.mjs",
+   "naturalis": "docs/build-a-bitch/ceiling/w10/fsmp-naturalis.mjs",
+   "cbpc": "docs/build-a-bitch/ceiling/w10/fsmp-cbpc.mjs",
+   "tongue": "docs/build-a-bitch/ceiling/w10/fsmp-tongue.mjs",
+   "xml_reader": "docs/build-a-bitch/ceiling/w10/fsmp-xml.mjs",
+   "frame": "docs/build-a-bitch/ceiling/w10/fsmp-frame.mjs",
+   "spring": "docs/build-a-bitch/ceiling/w10/fsmp-spring.mjs",
+   "runtime_hook": "lab/core/fsmp.js"
+  },
+  "xml": "docs/build-a-bitch/ceiling/w10/adri-fsmp.xml",
+  "source": "DaymareOn/hdtSMP64 @ e52ad96 (GPL-3.0, LICENSE carried in docs/build-a-bitch/ceiling/w10/LICENSE). BodySlide decoupled reference ousnius/bodyslide-and-outfit-studio @ f1bb94d4 (study only). FSMP uses NO btSoftBody \u2014 a custom constraint network over Bullet rigid bodies (one btRigidBody per physics bone, cone-twist / generic-6DoF / custom stiff-spring constraints, per-vertex/per-triangle colliders).",
+  "carrier": "Ammo.js (kripken/ammo.js @ c8779e60159d428f11ff1eb553dc9b6b6e2d317a, zlib). Vendored in docs/build-a-bitch/ceiling/w10/vendor/ammo/ (ammo.wasm.js + ammo.wasm.wasm, ~1.2 MB). The custom stiff-spring is per-frame force application in JS (Ammo exposes no stiff-spring constraint); the HDT collision is a custom JS substrate (manifold injection is unavailable \u2014 the dispatcher has no getNewManifold \u2014 so the response is direct positional correction + normal-velocity removal).",
+  "zones": {
+   "cheek_lattice": {
+    "bones": 38,
+    "kind": "virtual lattice bones (5 cols x 4 rows per cheek, parented to head; the Face-2 cheek patch follows by skinning)",
+    "grid_asset": "docs/build-a-bitch/ceiling/w10/cheek-grid.json",
+    "mass_kg": 0.1,
+    "note": "DERIVED-AND-LABELLED: tassel values (0.5 kg) scaled to a small skin patch. gravity-factor 0 (a cheek patch is adhered to the skull; its weight is borne by tissue, not the constraint). 6DoF linear +/-10 mm, angular +/-0.2 rad, linearStiffness 20 (a spring toward rest \u2014 with 0 the lattice drifts as a unit, neighbours still 4.2 mm out at 3 s after an 8 mm poke)."
+   },
+   "breast_chains": {
+    "bones": [
+     "lBreast",
+     "lAreola",
+     "lNipple",
+     "rBreast",
+     "rAreola",
+     "rNipple"
+    ],
+    "kind": "real bones, pectoral (kinematic anchor) -> breast -> areola -> nipple",
+    "mass_kg": 0.5,
+    "note": "Shipped tassel values. 6DoF translation locked, swing +/-0.6 rad, angularStiffness 30 (DERIVED-AND-LABELLED: holds the ~0.74 N*m gravity torque to ~1.4 deg; with 0 the nipple drooped 20 mm over 10 s)."
+   },
+   "tongue_chain": {
+    "bones": [
+     "tongue01",
+     "tongue02",
+     "tongue03",
+     "tongue04"
+    ],
+    "anchor": "lowerJaw (kinematic)",
+    "kind": "real bones, lowerJaw -> tongue01 -> tongue02 -> tongue03 -> tongue04",
+    "mass_kg": 0.015,
+    "note": "DERIVED-AND-LABELLED: a human tongue is ~70 g; 4 bones -> 0.015 kg each. 6DoF translation locked, swing +/-0.6 rad, angularStiffness 10. Teeth collision is the fsmp-tongue.mjs pass (W8W9 teeth SDF), not an FSMP XML feature.",
+    "radii_mm": {
+     "tongue01": 14.7,
+     "tongue02": 12.4,
+     "tongue03": 9.9,
+     "tongue04": 8.2
+    },
+    "radius_source": "Median distance to the 10 nearest W8W9 tongue-surface verts (docs/build-a-bitch/ceiling/w10/tongue-anchors.json)."
+   }
+  },
+  "naturalis": {
+   "kind": "clean-room own-build from the public Naturalis spec (methods-only; the plugin was never pulled)",
+   "rules": {
+    "mesh_pressure": {
+     "gain": 20,
+     "measured": "0.2 N x30f poke on fsmp_cheek_R_r0_c2: R patch volume loss 2.1% (off) -> 0.5% (on)"
+    },
+    "local_distortion": {
+     "gain": 2,
+     "note": "lattice spring stiffness rises with compression (cheek-cheek springs only)"
+    },
+    "depth_physics": {
+     "gain": 3,
+     "measured": "same poke: inward displacement 11.60 mm (off) -> 8.04 mm (on)"
+    }
+   }
+  },
+  "cbpc": {
+   "kind": "clean-room own-build (CBPC source NOT LOCATED, Nexus only; methods-only)",
+   "asset": "docs/build-a-bitch/ceiling/w10/adri-cbpc.json",
+   "spheres": 8,
+   "sphere_bones": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.R",
+    "DEF-forearm.L",
+    "DEF-forearm.R",
+    "DEF-spine.002",
+    "DEF-spine.003",
+    "DEF-thigh.L",
+    "DEF-thigh.R"
+   ],
+   "fit": "Kinematic spheres: 95th-percentile cross-section radius about the bone axis. Dynamic breast radii: MEDIAN perpendicular distance (flesh core: breast 74 mm, areola 42 mm, nipple 40 mm) \u2014 the 95th-percentile (121 mm) overlapped the arm sphere by 13 mm AT REST. Cheek lattice: half the mean neighbour spacing (10 mm).",
+   "excludes": "The breast chain never collides with the chest/belly spheres (DEF-spine.003/.002) it sits on at rest \u2014 FSMP's <no-collide-with-bone> equivalent.",
+   "measured": "340 rest pairs checked, worst gap 52.5 mm (lBreast vs DEF-upper_arm.L). Rest drift with CBPC on (60f): 0.03 mm. Clip test (lBreast teleported to the arm-sphere centre): final distance 181.8 mm vs 129.5 mm surface \u2014 pushed out."
+  },
+  "tongue_sliding": {
+   "kind": "FSMP bone-chain layer of the tongue fix; the XPBD tet-tongue (W8W9) is the skin layer \u2014 one system, don't duplicate",
+   "sdf": "docs/build-a-bitch/ceiling/w10/adri-teeth-sdf-probes.json (W8W9, 120 probes, 5x6x4 grid, bind/mesh-local, Blender Z-up; trilinear sampler + cell gradient in fsmp-tongue.mjs)",
+   "response": "Push-out along the SDF gradient + inward-normal-velocity removal (restitution 0) + Coulomb friction (tangential loss <= mu * normal velocity removed, mu 0.3; a bone merely resting slides freely). Only penetration beyond the rest sdf is corrected (rest baseline).",
+   "measured": "tongue03 rest sdf 16.39 mm vs radius 9.9 mm (6.5 mm clearance, no rest overlap). Clip test (teleport into the teeth + 0.3 m/s lateral velocity, 30f): end sdf 16.41 mm (rest 16.39), slide x 20.1 mm. Rest drift with the pass on (60f): 1.66 mm."
+  },
+  "measured": {
+   "bones": 52,
+   "constraints": 158,
+   "xml_warnings": 0,
+   "tests": "25/25 pass (node --test fsmp.test.mjs)",
+   "bench_600f_head_static": {
+    "load_ms": 78.4,
+    "stepframe_mean_ms": 12.9,
+    "stepframe_p95_ms": 62.4,
+    "stepframe_max_ms": 302.0,
+    "note": "Shared 1.5-CPU VM; timing is noisy (the 47-bone run measured ~2.3 ms/frame mean). The proof renders offline; the runtime hook can use fewer iterations.",
+    "max_dynamic_displacement_mm": 5.2,
+    "max_bone": "lNipple (the breast rest equilibrium, ~3-5 mm \u2014 not instability)",
+    "cheek_worst_mm": {
+     "L": 0.0,
+     "R": 0.01
+    },
+    "breast_worst_mm": {
+     "L": 2.9,
+     "R": 2.94
+    }
+   },
+   "hook_8mm_poke": {
+    "peak_mm": 7.47,
+    "peak_neighbour_mm": 0.91,
+    "settle_s": 0.52
+   },
+   "breast_jiggle_20mm": {
+    "f30_mm": 3.56,
+    "note": "Returns to ~3.6 mm in 0.5 s and plateaus at the ~3-5 mm rest equilibrium; the <2 mm settle threshold is never reached because the equilibrium itself is ~3-5 mm."
+   }
+  },
+  "known_gaps": [
+   "Carrier deviation: Ammo.js exposes only numIterations / splitImpulse / splitImpulsePenetrationThreshold on the solver info \u2014 FSMP's erp2=0.15, globalCfm=0.001 and SOLVER_SIMD-only (no warm-starting) cannot be applied; Bullet defaults apply (erp2 0.2, globalCfm 0, default solver mode).",
+   "getMotorFactor has NO definition on disk (only the call site in hdtStiffSpringConstraint.cpp:92-93) \u2014 the S2 per-frame direct-force workaround stands, with the missing mot_fact (ERP-scaled motor factor) as its known delta. Check Bullet 3.25 btTypedConstraint.h/.cpp.",
+   "6DoF spring v1 carrier adaptation: Ammo exposes btGeneric6DofSpringConstraint (v1), not v2 \u2014 no getRotationalLimitMotor / setFrames / enableMotor / setServo / setServoTarget; the port uses setParam ERP/CFM on all 6 axes and per-axis stiffness/damping/equilibrium/enableSpring.",
+   "CBPC correction is once per frame: a teleport-to-centre case transiently re-penetrates (min 44.5 mm over the run) while the 6DoF pulls the bone back through the sphere. A real swing approaches gradually and the per-frame correction keeps it out.",
+   "Teeth SDF is BIND-POSE only (the lower teeth move with the jaw; the proof runs the jaw static) and coarse (10 mm grid, first-order gradient). Lips are not in this SDF (teeth only).",
+   "Bullet ci defaults when the XML omits a field are NOT ESTABLISHED on disk \u2014 the port REQUIRES all needed bone fields explicit in the XML (missing any throws, naming the field).",
+   "<collision-filter> is DEAD in FSMP (parsed, never read) \u2014 the port does not implement it; CBPC `excludes` is the working equivalent.",
+   "Served Megami / other models: this FSMP XML is Adri-only. The same pipeline (generator + XML + CBPC fit + tongue SDF) extends per model; the served-Megami morph repair is the proof-quality lane's job, not this one."
+  ],
+  "status": "VERIFIED by node tests (25/25, 2026-11-17) + single-zone benchmark (600f). R5 steps 1-5 complete. Proof video: see W10-REPORT.md."
+ }
 }

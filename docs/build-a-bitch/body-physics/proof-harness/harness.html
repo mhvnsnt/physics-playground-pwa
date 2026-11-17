@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>BodyPhysics proof harness — waddle, layer live</title>
+<style>html,body{margin:0;background:#2a2a2e}canvas{display:block}#err{color:#f66;font:12px monospace;position:fixed;top:0;left:0}</style>
+<!-- Repo-root-relative paths: capture.py serves the REPO ROOT over http.
+     (The SquishyFX harness-v2 used harness-dir-relative paths because it
+     ran from a staged workdir copy; this harness runs from the repo, so
+     root-relative is the correct form. No meshopt script tag: the repo
+     vendors only meshopt_decoder.mjs (ESM); the loader call below is
+     guarded and Adri.glb loads without it — if a future model needs
+     meshopt, the load error names it and the UMD decoder gets vendored.) -->
+<script src="/vendor/three/three.min.js"></script>
+<script src="/vendor/three/fflate.min.js"></script>
+<script src="/vendor/three/GLTFLoader.js"></script>
+<script src="/lab/core/jiggle-engine.js"></script>
+<script src="/lab/core/squishyfx.js"></script>
+<script src="/lab/core/fsmp.js"></script>
+<script src="/lab/core/body-physics.js"></script>
+</head><body>
+<canvas id="c"></canvas><div id="err"></div>
+<script>
+/* BodyPhysics proof harness — the WEB runtime proof of the unified
+ * always-on layer (Stream D, OWNER-FIXES 2026-11-17).
+ *
+ * Loads the Adri GLB + a baked AnimationClip (bake_waddle_clip.js output:
+ * THREE.AnimationClip JSON) + the camera sidecar (per-frame root/yaw/az),
+ * attaches BodyPhysics (SquishyFX + JiggleEngine + FSMP + XPBD stepping
+ * every frame), plays the clip, and exposes a frame-step API for the
+ * Playwright capture script (proof-harness/capture.py).
+ *
+ * Query params: model=adri (only Adri has a baked waddle clip + FSMP),
+ * clip=<clip json path, relative to repo root>,
+ * camera=<camera sidecar json path>, w=1280, h=720, pdir=presets.
+ * Served from the REPO ROOT over http (ES modules + fetch need http).
+ *
+ * Camera: Stream E v1 back-3/4 follow — az from the sidecar (smoothed
+ * pelvis yaw + PI - 0.62), radius 3.18 m, target [root.x, 0.92, root.z].
+ * Same camera as Stream E's perf-vs-source render, so the proof is
+ * comparable frame for frame. The butt (the subject) stays in frame.
+ *
+ * Model init mirrors harness-v2.html (bind-pose reset on the BODY
+ * skeleton only, morph strip, display normalization) — same load path,
+ * same pitfalls avoided. The clip then drives the bones per frame.
+ */
+window.__ready = false; window.__err = '';
+window.addEventListener('error', function (e) { window.__err = String(e.message || e.error); document.getElementById('err').textContent = window.__err; });
+var Q = new URLSearchParams(location.search);
+var MODEL = Q.get('model') || 'adri';
+var CLIP_URL = Q.get('clip') || '/docs/build-a-bitch/body-physics/proof/adri-waddle-20261117.animclip.json';
+var CAM_URL = Q.get('camera') || '/docs/build-a-bitch/body-physics/proof/adri-waddle-20261117.camera.json';
+var W = parseInt(Q.get('w') || '1280', 10), H = parseInt(Q.get('h') || '720', 10);
+var PATHS = { 'adri': '/examples/adri/Adri.glb' };
+var CAM_RADIUS = 3.18, CAM_Y = 0.92;
+
+var renderer, scene, camera, model, bp, preset, mixer, clip, camData;
+var frame = 0, reports = [];
+
+async function init() {
+  renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+  renderer.setSize(W, H);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x2a2a2e);
+  camera = new THREE.PerspectiveCamera(40, W / H, 0.01, 50);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.7));
+  var key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(1.5, 2.5, 2); scene.add(key);
+  var fill = new THREE.DirectionalLight(0xffe0d0, 0.35); fill.position.set(-1.5, 1, -2); scene.add(fill);
+  var rim = new THREE.DirectionalLight(0xffffff, 0.6); rim.position.set(0, 2, -3); scene.add(rim);
+  var loader = new THREE.GLTFLoader();
+  if (typeof MeshoptDecoder !== 'undefined') loader.setMeshoptDecoder(MeshoptDecoder);
+  var pdir = Q.get('pdir') || '/docs/build-a-bitch/squishyfx/presets';
+  preset = await fetch(pdir + '/' + MODEL + '.json').then(function (r) { return r.json(); });
+  camData = await fetch(CAM_URL).then(function (r) { return r.json(); });
+  var clipJson = await fetch(CLIP_URL).then(function (r) { return r.json(); });
+  clip = THREE.AnimationClip.parse(clipJson);
+  var gltf = await new Promise(function (res, rej) { loader.load(PATHS[MODEL], res, undefined, rej); });
+  model = gltf.scene;
+  scene.add(model);
+  /* Bind-pose reset on the BODY skeleton only (harness-v2.html rule:
+   * multi-skin GLBs carry one Skeleton per skin over one shared bone
+   * hierarchy; posing every skeleton fights over the same bones and the
+   * traverse order VARIES run to run). */
+  var __skels = {};
+  model.traverse(function (o) {
+    if (o.isSkinnedMesh && o.skeleton) {
+      var k = o.skeleton.uuid;
+      if (!__skels[k]) __skels[k] = { sk: o.skeleton, nMesh: 0, verts: 0, names: [] };
+      var nv = o.geometry.attributes.position ? o.geometry.attributes.position.count : 0;
+      __skels[k].nMesh++; __skels[k].verts += nv;
+      if (__skels[k].names.length < 3) __skels[k].names.push(o.name);
+    }
+  });
+  var __bodySk = null, __bodyMesh = '';
+  Object.keys(__skels).forEach(function (k) {
+    var e = __skels[k];
+    if (!__bodySk || e.nMesh > __bodySk.nMesh || (e.nMesh === __bodySk.nMesh && e.verts > __bodySk.verts)) {
+      __bodySk = e; __bodyMesh = e.names.join(',');
+    }
+  });
+  if (__bodySk && __bodySk.sk && __bodySk.sk.pose) {
+    try { __bodySk.sk.pose(); window.__poseSkeleton = __bodyMesh + ' (' + __bodySk.nMesh + ' meshes, ' + __bodySk.verts + ' verts)'; }
+    catch (e) { window.__poseErr = String(e && e.message || e); }
+  }
+  model.updateMatrixWorld(true);
+  /* Strip morph targets before the first render (harness-v2.html rule:
+   * morph-heavy GLBs OOM the tab under repeated renders; the waddle
+   * proof never animates a morph). */
+  var morphStripped = 0;
+  model.traverse(function (o) {
+    if ((o.isMesh || o.isSkinnedMesh) && o.geometry.morphAttributes) {
+      Object.keys(o.geometry.morphAttributes).forEach(function (k) { morphStripped += (o.geometry.morphAttributes[k] || []).length; });
+      o.geometry.morphAttributes = {};
+    }
+  });
+  window.__morphStripped = morphStripped;
+  model.updateMatrixWorld(true);
+  var box = new THREE.Box3().setFromObject(model);
+  var size = box.getSize(new THREE.Vector3());
+  window.__displayScale = 1;
+  if (size.y > 0.01 && size.y < 0.5) {
+    window.__displayScale = 1.7 / size.y;
+    model.scale.multiplyScalar(window.__displayScale);
+    model.updateMatrixWorld(true);
+  }
+  /* THE LAYER: one attach, four systems. FSMP joins async (Adri-only);
+   * XPBD joins async via the skin adapter. SquishyFX is live immediately.
+   * Per-subsystem degrade: a missing Ammo/module is recorded in
+   * bp.status and the rest keeps running — the attach only hard-fails
+   * without SquishyFX (no displacement channel). */
+  bp = window.BodyPhysics.attach(THREE, model, preset, {
+    /* fsmp.js builds asset URLs with new URL(name, base) — base must be
+     * an ABSOLUTE URL, so origin + path (a bare '/docs/...' throws). */
+    fsmpBaseUrl: location.origin + '/docs/build-a-bitch/ceiling/w10/',
+    xpbdSkinUrl: '/docs/build-a-bitch/ceiling/w8w9/xpbd-skin.mjs'
+  });
+  if (!bp || !bp.ok) throw new Error('BodyPhysics.attach failed: ' + ((bp && bp.error) || '?'));
+  await bp.ready;
+  window.__attachStatus = bp.status;
+  mixer = new THREE.AnimationMixer(model);
+  var action = mixer.clipAction(clip);
+  action.play();
+  /* No manual stepping here: the capture script calls __stepFrame() once
+   * per frame (188 calls, frames 0..187). The mixer is scrubbed by
+   * absolute time (mixer.setTime) so there is no drift and no loop. */
+  renderer.render(scene, camera);
+  window.__ready = true;
+}
+
+function setCamera(i) {
+  var f = camData.framesOut[Math.min(i, camData.framesOut.length - 1)];
+  var r = f.root, az = f.az;
+  var tx = r[0], tz = r[2];
+  camera.position.set(tx + Math.sin(az) * CAM_RADIUS, CAM_Y + 0.55, tz + Math.cos(az) * CAM_RADIUS);
+  camera.lookAt(tx, CAM_Y, tz);
+  camera.updateMatrixWorld(true);
+}
+
+function stepFrame() {
+  var dt = 1 / (camData.fps || 29.97);
+  var i = frame;
+  var f = camData.framesOut[Math.min(i, camData.framesOut.length - 1)];
+  /* Root translation straight from the solve (pose2: wrap.p = f.root). */
+  model.position.set(f.root[0], f.root[1], f.root[2]);
+  /* Clip pose for this frame — scrubbed by ABSOLUTE time (no drift,
+   * no loop: frame 187 is exactly the clip end, (NF-1)/fps). */
+  mixer.setTime(i * dt);
+  model.updateMatrixWorld(true);
+  /* THE LAYER, every frame, fixed order (see body-physics.js):
+   * FSMP.step -> SquishyFX.step (incl. JiggleEngine) -> XPBD skin step
+   * -> containment clamp. */
+  var report = bp.step(dt);
+  bp.markRendered();
+  setCamera(i);
+  renderer.render(scene, camera);
+  report.frame = i;
+  report.physicsOffFrames = Math.max(0, bp.framesRendered - bp.framesStepped);
+  reports.push(report);
+  frame++;
+  return report;
+}
+
+window.__stepFrame = stepFrame;
+window.__report = function () { return bp ? bp.getReport() : null; };
+window.__reports = function () { return reports; };
+window.__frames = function () { return { frame: frame, total: camData ? camData.framesOut.length : 0, fps: camData ? camData.fps : 0 }; };
+window.__render = function () { renderer.render(scene, camera); return true; };
+window.__poke = function (zone, force) {
+  /* Poke the named zone's camera-facing apex (harness-v2 __zoneCentroid
+   * rule: nearest particle to the camera IS the contact point). */
+  var zs = bp.squishyfx.zones.filter(function (z) { return z.zone === zone; });
+  if (!zs.length) return { ok: false, reason: 'no zone ' + zone };
+  var v = new THREE.Vector3(), best = null, bestD = Infinity;
+  zs.forEach(function (z) {
+    for (var i = 0; i < z.n; i++) {
+      v.set(z.rest[i * 3], z.rest[i * 3 + 1], z.rest[i * 3 + 2]).applyMatrix4(z.mesh.matrixWorld);
+      var d = v.distanceToSquared(camera.position);
+      if (d < bestD) { bestD = d; best = v.clone(); }
+    }
+  });
+  var dir = best.clone().sub(camera.position).normalize();
+  return bp.poke(best, dir, force == null ? 0.6 : force, { zone: zone });
+};
+init().catch(function (e) { window.__err = String(e && e.message || e); document.getElementById('err').textContent = window.__err; });
+</script>
+</body></html>

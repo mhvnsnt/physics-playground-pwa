@@ -14,6 +14,11 @@ live browser. (BROWSER-QUEUE LAW, ~/AGENTS.md.)
   verified by search, images not fetchable by curl.
   Source: Behance gallery (search "My Own MetaHuman" on behance.net).
   Added 2026-11-16 by self-improve round 2 (reference library gap).
+- [ ] **MetaHuman + Audio2Face article (yelzkizi.org — "MetaHuman & Audio2Face: Easy Real-Time Facial Animation In UE5")**
+  What to confirm: the article page itself — fetch it in the live browser and confirm the ~72 blendshapes incl. ARKit's 52 claim and the Audio2Face-to-MetaHuman workflow (real-time streaming into UE5).
+  Why browser-gated: curl returned HTTP 403, Bunny Shield bot-check page; page text was verified by search, page bytes not fetchable by curl.
+  Source: https://yelzkizi.org/metahuman-and-nvidia-omniverse-audio2face/
+  Added 2026-11-17 by the reference-batch wire-in (owner-approved batch 2026-11-17).
 - [ ] **Best facial-expression rig test (MetaHuman facial-rig test video)**
   Same item as above — the rig-test video from the same gallery.
   Added 2026-11-16 by self-improve round 2 (reference library gap).

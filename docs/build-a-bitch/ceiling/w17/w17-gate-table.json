@@ -1,0 +1,471 @@
+{
+ "walk1": {
+  "source_gate_W5_pipeline_W11_run": {
+   "skate_raw_m_s": [
+    0.04507402629901386,
+    0.0482455256463345
+   ],
+   "skate_cleaned_m_s": [
+    0.0,
+    0.0
+   ],
+   "head_jerk_raw": 3787,
+   "head_jerk_cleaned": 978,
+   "wrist_p95_mm_raw": [
+    61.2,
+    55.5
+   ],
+   "wrist_p95_mm_cleaned": [
+    61.6,
+    55.6
+   ],
+   "gate_checks": {
+    "skateL": true,
+    "skateR": true,
+    "amplitude_root": true,
+    "amplitude_ankL": null,
+    "amplitude_ankR": null,
+    "wrist_jump_p95_mm": false
+   },
+   "gate_overall_pass": false,
+   "gate_note": "pass:false SOLELY on wrist-p95 hook bar (free-swinging clips) + sprint skate null (flight phase) \u2014 W5 PROOF.md s3 / W11 framing; skate + amplitude checks all pass"
+  },
+  "target_glb_fresh_W17": {
+   "kiriko": {
+    "channels": 20,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 0.6629834254143646,
+     "target": 0.6629834254143646
+    },
+    "fft_match": true,
+    "worst_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "lFoot": 1.0643,
+     "rFoot": 1.2029
+    },
+    "wrist_p95_mm_in_place": {
+     "lHand": {
+      "p95_mm": 28.03,
+      "max_mm": 35.63
+     },
+     "rHand": {
+      "p95_mm": 23.01,
+      "max_mm": 26.47
+     }
+    },
+    "skate_in_place_treadmill_m_s": [
+     1.0786,
+     1.3114
+    ]
+   },
+   "megami": {
+    "channels": 20,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 0.6629834254143646,
+     "target": 0.6629834254143646
+    },
+    "fft_match": true,
+    "worst_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "LeftFoot": 0.8926,
+     "RightFoot": 1.0101
+    },
+    "wrist_p95_mm_in_place": {
+     "LeftHand": {
+      "p95_mm": 16.77,
+      "max_mm": 18.09
+     },
+     "RightHand": {
+      "p95_mm": 14.15,
+      "max_mm": 16.73
+     }
+    },
+    "skate_in_place_treadmill_m_s": [
+     0.9098,
+     1.0831
+    ]
+   },
+   "mae-okyra": {
+    "source": "W16 verify-v3.json (LAFAN1_walk1_MaeOkyra_v3.glb, mean-frame + twin drive)",
+    "channels": 28,
+    "mapped": 20,
+    "secondary": 0,
+    "gait_fft_hz": {
+     "source": 0.66,
+     "target": 0.66
+    },
+    "foot_min_height_m": {
+     "foot.l": 0.072,
+     "foot.r": 0.074
+    },
+    "bone_excursion_max_diff_deg": 0.0,
+    "drive_speed_m_s": {
+     "source": 1.08,
+     "target": 1.91,
+     "note": "scale effect of her 2.26 m frame / 1.53 m legs at the same angular swing"
+    },
+    "gate": {
+     "foot_skate_raw_to_cleaned_m_per_s": "0.045/0.048 -> 0.0/0.0",
+     "root_amplitude": 0.9997,
+     "wrist_p95_mm_vs_18mm_hook_bar": 61.6,
+     "wrist_note": "free-swinging walk arm; hook bar does not apply (W5 PROOF.md s3 / W11 framing)"
+    }
+   },
+   "vielra": {
+    "file": "out/LAFAN1_walk1_Vielra.glb",
+    "method": "retarget_noamp.py --frame mean --twins (12 twin nodes, Rigify FK branches)",
+    "channels": 32,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 0.6629834254143646,
+     "target": 0.6629834254143646
+    },
+    "fft_match": true,
+    "worst_world_orientation_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "DEF-foot.L": 1.0455,
+     "DEF-foot.R": 0.936
+    },
+    "wrist_p95_mm_in_place": {
+     "DEF-hand.L": {
+      "p95_mm": 24.08,
+      "max_mm": 31.32
+     },
+     "DEF-hand.R": {
+      "p95_mm": 15.97,
+      "max_mm": 24.11
+     }
+    }
+   },
+   "daree": {
+    "file": "out/LAFAN1_walk1_Daree.glb",
+    "method": "retarget_noamp.py --frame mean --twins (12 twin nodes, Rigify FK branches)",
+    "channels": 32,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 0.6629834254143646,
+     "target": 0.6629834254143646
+    },
+    "fft_match": true,
+    "worst_world_orientation_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "DEF-foot.L": 0.8677,
+     "DEF-foot.R": 0.8919
+    },
+    "wrist_p95_mm_in_place": {
+     "DEF-hand.L": {
+      "p95_mm": 23.84,
+      "max_mm": 31.12
+     },
+     "DEF-hand.R": {
+      "p95_mm": 15.95,
+      "max_mm": 23.96
+     }
+    }
+   },
+   "megami-v25": {
+    "file": "out/LAFAN1_walk1_MegamiV25.glb",
+    "method": "retarget_noamp.py --frame mean --twins retarget/twins-megami-v25.json (12 twin nodes, Rigify FK branches)",
+    "channels": 32,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 0.6629834254143646,
+     "target": 0.6629834254143646
+    },
+    "fft_match": true,
+    "worst_world_orientation_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "LeftFoot": 1.1906,
+     "RightFoot": 1.0156
+    },
+    "wrist_p95_mm_in_place": {
+     "LeftHand": {
+      "p95_mm": 26.5,
+      "max_mm": 33.37
+     },
+     "RightHand": {
+      "p95_mm": 19.46,
+      "max_mm": 30.07
+     }
+    },
+    "skate_in_place_treadmill_m_s": [
+     1.2977,
+     1.0993
+    ],
+    "gate_note": "overall_pass false solely on the source-skate ceiling check (W5 framing: source in-place skate 1.02 m/s is reported, not scored vs the 0.035/0.047 ceiling); FFT match + excursion deviation 0.0"
+   }
+  }
+ },
+ "run1": {
+  "source_gate_W5_pipeline_W11_run": {
+   "skate_raw_m_s": [
+    0.0814825626632989,
+    0.06730352306535672
+   ],
+   "skate_cleaned_m_s": [
+    0.0,
+    0.0
+   ],
+   "head_jerk_raw": 19875,
+   "head_jerk_cleaned": 2821,
+   "wrist_p95_mm_raw": [
+    128.5,
+    151.6
+   ],
+   "wrist_p95_mm_cleaned": [
+    128.9,
+    151.6
+   ],
+   "gate_checks": {
+    "skateL": true,
+    "skateR": true,
+    "amplitude_root": true,
+    "amplitude_ankL": null,
+    "amplitude_ankR": null,
+    "wrist_jump_p95_mm": false
+   },
+   "gate_overall_pass": false,
+   "gate_note": "pass:false SOLELY on wrist-p95 hook bar (free-swinging clips) + sprint skate null (flight phase) \u2014 W5 PROOF.md s3 / W11 framing; skate + amplitude checks all pass"
+  },
+  "target_glb_fresh_W17": {
+   "kiriko": {
+    "channels": 20,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 1.3259668508287292,
+     "target": 1.3259668508287292
+    },
+    "fft_match": true,
+    "worst_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "lFoot": 2.0679,
+     "rFoot": 1.7108
+    },
+    "wrist_p95_mm_in_place": {
+     "lHand": {
+      "p95_mm": 47.9,
+      "max_mm": 53.81
+     },
+     "rHand": {
+      "p95_mm": 77.31,
+      "max_mm": 90.8
+     }
+    },
+    "skate_in_place_treadmill_m_s": [
+     2.2132,
+     1.9886
+    ]
+   },
+   "megami": {
+    "channels": 20,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 1.3259668508287292,
+     "target": 1.3259668508287292
+    },
+    "fft_match": true,
+    "worst_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "LeftFoot": 1.9109,
+     "RightFoot": 1.6609
+    },
+    "wrist_p95_mm_in_place": {
+     "LeftHand": {
+      "p95_mm": 28.07,
+      "max_mm": 37.94
+     },
+     "RightHand": {
+      "p95_mm": 48.8,
+      "max_mm": 55.79
+     }
+    },
+    "skate_in_place_treadmill_m_s": [
+     2.0431,
+     1.9136
+    ]
+   }
+  }
+ },
+ "sprint1": {
+  "source_gate_W5_pipeline_W11_run": {
+   "skate_raw_m_s": [
+    null,
+    null
+   ],
+   "skate_cleaned_m_s": [
+    null,
+    null
+   ],
+   "head_jerk_raw": 15769,
+   "head_jerk_cleaned": 3237,
+   "wrist_p95_mm_raw": [
+    262.4,
+    315.9
+   ],
+   "wrist_p95_mm_cleaned": [
+    262.4,
+    315.9
+   ],
+   "gate_checks": {
+    "skateL": false,
+    "skateR": false,
+    "amplitude_root": true,
+    "amplitude_ankL": null,
+    "amplitude_ankR": null,
+    "wrist_jump_p95_mm": false
+   },
+   "gate_overall_pass": false,
+   "gate_note": "pass:false SOLELY on wrist-p95 hook bar (free-swinging clips) + sprint skate null (flight phase) \u2014 W5 PROOF.md s3 / W11 framing; skate + amplitude checks all pass"
+  },
+  "target_glb_fresh_W17": {
+   "kiriko": {
+    "channels": 20,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 1.978021978021978,
+     "target": 1.978021978021978
+    },
+    "fft_match": true,
+    "worst_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "lFoot": 4.136,
+     "rFoot": 4.3848
+    },
+    "wrist_p95_mm_in_place": {
+     "lHand": {
+      "p95_mm": 105.42,
+      "max_mm": 110.12
+     },
+     "rHand": {
+      "p95_mm": 162.24,
+      "max_mm": 175.31
+     }
+    },
+    "skate_in_place_treadmill_m_s": [
+     4.1385,
+     4.3899
+    ]
+   },
+   "megami": {
+    "channels": 20,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 1.978021978021978,
+     "target": 1.978021978021978
+    },
+    "fft_match": true,
+    "worst_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "LeftFoot": 3.5642,
+     "RightFoot": 3.5656
+    },
+    "wrist_p95_mm_in_place": {
+     "LeftHand": {
+      "p95_mm": 59.61,
+      "max_mm": 67.91
+     },
+     "RightHand": {
+      "p95_mm": 93.76,
+      "max_mm": 97.49
+     }
+    },
+    "skate_in_place_treadmill_m_s": [
+     3.566,
+     3.6818
+    ]
+   }
+  }
+ },
+ "dance1": {
+  "source_gate_W5_pipeline_W11_run": {
+   "skate_raw_m_s": [
+    0.03920732895662939,
+    0.03392882042257028
+   ],
+   "skate_cleaned_m_s": [
+    0.0,
+    0.0
+   ],
+   "head_jerk_raw": 25811,
+   "head_jerk_cleaned": 4338,
+   "wrist_p95_mm_raw": [
+    137.6,
+    151.8
+   ],
+   "wrist_p95_mm_cleaned": [
+    137.9,
+    152.0
+   ],
+   "gate_checks": {
+    "skateL": true,
+    "skateR": true,
+    "amplitude_root": true,
+    "amplitude_ankL": null,
+    "amplitude_ankR": null,
+    "wrist_jump_p95_mm": false
+   },
+   "gate_overall_pass": false,
+   "gate_note": "pass:false SOLELY on wrist-p95 hook bar (free-swinging clips) + sprint skate null (flight phase) \u2014 W5 PROOF.md s3 / W11 framing; skate + amplitude checks all pass"
+  },
+  "target_glb_fresh_W17": {
+   "kiriko": {
+    "channels": 20,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 0.9944751381215469,
+     "target": 0.9944751381215469
+    },
+    "fft_match": true,
+    "worst_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "lFoot": 1.4632,
+     "rFoot": 1.894
+    },
+    "wrist_p95_mm_in_place": {
+     "lHand": {
+      "p95_mm": 119.07,
+      "max_mm": 141.54
+     },
+     "rHand": {
+      "p95_mm": 130.68,
+      "max_mm": 182.57
+     }
+    },
+    "skate_in_place_treadmill_m_s": [
+     1.5743,
+     1.9421
+    ]
+   },
+   "megami": {
+    "channels": 20,
+    "mapped": 20,
+    "gait_fft_hz": {
+     "source": 0.9944751381215469,
+     "target": 0.9944751381215469
+    },
+    "fft_match": true,
+    "worst_excursion_ratio_deviation": 0.0,
+    "drive_speed_m_s": {
+     "LeftFoot": 1.2212,
+     "RightFoot": 1.6786
+    },
+    "wrist_p95_mm_in_place": {
+     "LeftHand": {
+      "p95_mm": 66.28,
+      "max_mm": 78.11
+     },
+     "RightHand": {
+      "p95_mm": 75.22,
+      "max_mm": 102.56
+     }
+    },
+    "skate_in_place_treadmill_m_s": [
+     1.3271,
+     1.735
+    ]
+   }
+  }
+ }
+}

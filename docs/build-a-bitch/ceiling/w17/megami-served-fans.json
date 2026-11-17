@@ -1,0 +1,281 @@
+{
+ "schema": "joints-fans/v1",
+ "model": "megami-served",
+ "armature": "WH_Skeleton",
+ "mesh": "Parvati Mesh",
+ "licence_note": "joints-fans/v1 \u2014 original measurements on our own models; the joints-fan idea is public behaviour of the paid reference (methods reference only).",
+ "entries": [
+  {
+   "joint": "knee",
+   "parent_bone": "LeftUpLeg",
+   "child_bone": "LeftLeg",
+   "hierarchy_parent": "LeftUpLeg",
+   "bend_axis": "X",
+   "bend_sign": 1,
+   "full_bend_deg": 120,
+   "centre_mm": [
+    90.0,
+    -0.0,
+    550.0
+   ],
+   "hinge_axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "limb_dir": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "parent_axis": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "slice_offset_mm": 0.0,
+   "parent_plane_offset_mm": null,
+   "child_plane_offset_mm": null,
+   "fan_count": 5,
+   "fan_bones": [
+    {
+     "name": "megami-served_fan_LeftLeg_000",
+     "angle_deg": 0.0,
+     "rotation_fraction": 0.0,
+     "tail_length_mm": 8.31
+    },
+    {
+     "name": "megami-served_fan_LeftLeg_045",
+     "angle_deg": 45.0,
+     "rotation_fraction": 0.25,
+     "tail_length_mm": 8.13
+    },
+    {
+     "name": "megami-served_fan_LeftLeg_090",
+     "angle_deg": 90.0,
+     "rotation_fraction": 0.5,
+     "tail_length_mm": 14.75
+    },
+    {
+     "name": "megami-served_fan_LeftLeg_135",
+     "angle_deg": 135.0,
+     "rotation_fraction": 0.75,
+     "tail_length_mm": 49.57
+    },
+    {
+     "name": "megami-served_fan_LeftLeg_180",
+     "angle_deg": 180.0,
+     "rotation_fraction": 1.0,
+     "tail_length_mm": 375.85
+    }
+   ],
+   "transition_zone": {
+    "axial_min_mm": 375.7,
+    "axial_max_mm": 445.4,
+    "radial_max_mm": 103.5,
+    "mixed_verts": 94
+   },
+   "cross_section": {
+    "plane": "apex",
+    "metric": "slice_polygon",
+    "rest_mm2": 27505.2,
+    "bent_fans_off_mm2": 65931.6,
+    "bent_fans_on_mm2": 65931.6,
+    "bent_fans_on_pct_of_rest": 239.71,
+    "bent_fans_off_pct_of_rest": 239.71,
+    "closer_than_off": true,
+    "ray_star_rest_mm2": 27047.9,
+    "ray_star_bent_fans_on_mm2": 54650.3,
+    "ray_star_bent_fans_off_mm2": 54650.3,
+    "ray_star_winsorised_rest_mm2": 27047.9,
+    "ray_star_winsorised_bent_fans_on_mm2": 38674.3,
+    "ray_star_winsorised_bent_fans_off_mm2": 38674.3,
+    "polygon_rest_mm2": 27505.2,
+    "polygon_bent_fans_on_mm2": 65931.6,
+    "polygon_bent_fans_off_mm2": 65931.6,
+    "polygon_closed": true,
+    "directions": {
+     "120": {
+      "plane": "apex",
+      "primary_metric": "slice_polygon",
+      "rest_primary_mm2": 27505.2,
+      "on_primary_mm2": 65931.6,
+      "off_primary_mm2": 65931.6,
+      "on_pct_of_rest": 239.71,
+      "off_pct_of_rest": 239.71,
+      "closer_than_off": true,
+      "rest_ray_mm2": 27047.9,
+      "rest_ray_winsorised_mm2": 27047.9,
+      "rest_poly_mm2": 27505.2,
+      "on_ray_mm2": 54650.3,
+      "off_ray_mm2": 54650.3,
+      "on_ray_winsorised_mm2": 38674.3,
+      "off_ray_winsorised_mm2": 38674.3,
+      "on_capped_rays": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       22,
+       23,
+       24,
+       25
+      ],
+      "off_capped_rays": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       22,
+       23,
+       24,
+       25
+      ],
+      "on_poly_mm2": 65931.6,
+      "off_poly_mm2": 65931.6,
+      "poly_closed_on": true,
+      "pass": false
+     }
+    }
+   }
+  },
+  {
+   "joint": "elbow",
+   "parent_bone": "LeftArm",
+   "child_bone": "LeftForeArm",
+   "hierarchy_parent": "LeftArm",
+   "bend_axis": "Z",
+   "bend_sign": -1,
+   "full_bend_deg": 90,
+   "centre_mm": [
+    300.0,
+    -0.0,
+    1420.0
+   ],
+   "hinge_axis": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "limb_dir": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "parent_axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "slice_offset_mm": 0.0,
+   "parent_plane_offset_mm": null,
+   "child_plane_offset_mm": null,
+   "fan_count": 5,
+   "fan_bones": [
+    {
+     "name": "megami-served_fan_LeftForeArm_000",
+     "angle_deg": 0.0,
+     "rotation_fraction": 0.0,
+     "tail_length_mm": 720.96
+    },
+    {
+     "name": "megami-served_fan_LeftForeArm_045",
+     "angle_deg": 45.0,
+     "rotation_fraction": 0.25,
+     "tail_length_mm": 720.96
+    },
+    {
+     "name": "megami-served_fan_LeftForeArm_090",
+     "angle_deg": 90.0,
+     "rotation_fraction": 0.5,
+     "tail_length_mm": 720.96
+    },
+    {
+     "name": "megami-served_fan_LeftForeArm_135",
+     "angle_deg": 135.0,
+     "rotation_fraction": 0.75,
+     "tail_length_mm": 720.96
+    },
+    {
+     "name": "megami-served_fan_LeftForeArm_180",
+     "angle_deg": 180.0,
+     "rotation_fraction": 1.0,
+     "tail_length_mm": 720.96
+    }
+   ],
+   "transition_zone": {
+    "axial_min_mm": -155.0,
+    "axial_max_mm": -59.0,
+    "radial_max_mm": 823.3,
+    "mixed_verts": 106
+   },
+   "cross_section": {
+    "plane": "apex",
+    "metric": "slice_polygon",
+    "rest_mm2": 4115.4,
+    "bent_fans_off_mm2": 9267.3,
+    "bent_fans_on_mm2": 9122.1,
+    "bent_fans_on_pct_of_rest": 221.66,
+    "bent_fans_off_pct_of_rest": 225.19,
+    "closer_than_off": true,
+    "ray_star_rest_mm2": null,
+    "ray_star_bent_fans_on_mm2": null,
+    "ray_star_bent_fans_off_mm2": null,
+    "ray_star_winsorised_rest_mm2": null,
+    "ray_star_winsorised_bent_fans_on_mm2": null,
+    "ray_star_winsorised_bent_fans_off_mm2": null,
+    "polygon_rest_mm2": 4115.4,
+    "polygon_bent_fans_on_mm2": 9122.1,
+    "polygon_bent_fans_off_mm2": 9267.3,
+    "polygon_closed": true,
+    "directions": {
+     "-90": {
+      "plane": "apex",
+      "primary_metric": "slice_polygon",
+      "rest_primary_mm2": 4115.4,
+      "on_primary_mm2": 9122.1,
+      "off_primary_mm2": 9267.3,
+      "on_pct_of_rest": 221.66,
+      "off_pct_of_rest": 225.19,
+      "closer_than_off": true,
+      "rest_ray_mm2": null,
+      "rest_ray_winsorised_mm2": null,
+      "rest_poly_mm2": 4115.4,
+      "on_ray_mm2": null,
+      "off_ray_mm2": null,
+      "on_ray_winsorised_mm2": null,
+      "off_ray_winsorised_mm2": null,
+      "on_capped_rays": [],
+      "off_capped_rays": [],
+      "on_poly_mm2": 9122.1,
+      "off_poly_mm2": 9267.3,
+      "poly_closed_on": true,
+      "pass": false
+     }
+    }
+   }
+  }
+ ]
+}

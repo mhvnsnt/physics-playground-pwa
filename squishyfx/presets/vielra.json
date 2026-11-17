@@ -1,0 +1,328 @@
+{
+ "schema": "squishyfx-native-preset/v1",
+ "model": "Vielra",
+ "licence": "CC0",
+ "note": "W17 roll-out 2026-11-16: zones measured from this model's own bone weights; collision capsules by the p25 estimator; tongue tet by convex-hull voxel fill (Adri method); FEBio BLOCKED.",
+ "zones": [
+  {
+   "zone": "breasts_L",
+   "preset": "Soft Flesh",
+   "stiffness": 0.45,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 18,
+   "rippleSpeedMs": 1.2,
+   "rippleDecay": 0.55,
+   "slapAmp": 1.0,
+   "source": "breast bones L 752 verts / R 750 verts (measured)"
+  },
+  {
+   "zone": "breasts_R",
+   "preset": "Soft Flesh",
+   "stiffness": 0.45,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 18,
+   "rippleSpeedMs": 1.2,
+   "rippleDecay": 0.55,
+   "slapAmp": 1.0,
+   "source": "breast bones R 750 verts (measured)"
+  },
+  {
+   "zone": "thighs",
+   "preset": "Soft Flesh",
+   "stiffness": 0.5,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 28,
+   "rippleSpeedMs": 1.2,
+   "rippleDecay": 0.55,
+   "slapAmp": 1.0,
+   "source": "thigh bones, 1872 verts L (measured)"
+  },
+  {
+   "zone": "glutes",
+   "preset": "Soft Flesh",
+   "stiffness": 0.5,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 28,
+   "rippleSpeedMs": 1.2,
+   "rippleDecay": 0.55,
+   "slapAmp": 1.0,
+   "source": "pelvis/thigh region mask (derived \u2014 no butt bones on this rig)"
+  },
+  {
+   "zone": "belly",
+   "preset": "Soft Flesh",
+   "stiffness": 0.5,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 28,
+   "rippleSpeedMs": 1.2,
+   "rippleDecay": 0.55,
+   "slapAmp": 1.0,
+   "source": "abdomen region mask (derived \u2014 same method as Adri belly zone)"
+  },
+  {
+   "zone": "face_cheek_R",
+   "preset": "Cheek Verlet",
+   "stiffness": 0.7,
+   "damping": 0.55,
+   "mass": 1.0,
+   "maxDispMm": 15,
+   "rippleSpeedMs": 1.2,
+   "rippleDecay": 0.55,
+   "slapAmp": 0.0,
+   "source": "body-mesh cheek patch, 1063 verts (measured, W7 box in own frame)",
+   "verlet": {
+    "stick": 0.85,
+    "fingerRadiusMm": 7,
+    "rimAmp": 0.35,
+    "rimWidthMm": 6,
+    "au": [
+     "AU13",
+     "AU14"
+    ],
+    "params": "derived from Adri's measured Verlet zone (labelled derived)",
+    "febio_skin_c1_kPa": null,
+    "febio_fat_c1_kPa": null,
+    "febio": "BLOCKED \u2014 same reason as Adri (W7 verdict); do not re-attempt"
+   }
+  }
+ ],
+ "collision": {
+  "kind": "xpbd-skin-projection",
+  "module": "docs/build-a-bitch/ceiling/w8w9/xpbd-skin.mjs",
+  "core": "docs/build-a-bitch/ceiling/w8w9/xpbd-core.mjs",
+  "source": "Rapier 0.21.0 capsules (Apache-2.0, already vendored) + three-mesh-bvh 0.7.8 depth truth (MIT, already vendored, lane 12 PR #198, directionDepth fix q.copy(hit.point) / d=hit.distance ON MAIN) + own-build JS XPBD skin projection (Macklin XPBD, Vellum-style interleaved passes; original clean-room code). The XPBD layer does NOT replace Rapier+BVH \u2014 it is the skin projection on top of them.",
+  "status": "MEASURED 2026-11-16 (W17) \u2014 13/14 capsules by the p25 estimator; FEBio BLOCKED (Adri-only, W7 verdict)",
+  "estimator": "p25 (R3): min(first-shell-gap, 25th percentile) over [0.02, 0.25] m, verts skin-weighted >= 0.1 to the link bones; NO max clamp beyond the 0.25 band. Refined limb capsules use proximal-bone-only t-windowed sampling (R3 p25 refinement).",
+  "xpbd": {
+   "anchor_stiffness": 0.02,
+   "capsule_friction_mu": 0.8,
+   "capsule_friction_note": "Position-level Coulomb friction with an anchor ADVECTED by the capsule's own motion (the contact point on the capsule moves with the capsule). Anchor only clears when the particle is genuinely clear (d > r + 2 mm) \u2014 clearing it on every zero-pen call re-sets it every frame and kills drag (measured 16.03 mm -> 0.31 mm).",
+   "edge_stiffness": 0.6,
+   "final_passes": "self-collision -> capsule solvers -> SDF contacts, run TWICE per substep (contacts last; two rounds so tooth-vs-lip wedged nodes converge)",
+   "iterations": 1,
+   "self_collision": true,
+   "self_exclusion": "1-ring neighbours (edge-connected nodes are held by edges, not by collision)",
+   "substeps": 8,
+   "vertex_ball_radius": "0.5 x mean local edge length (Blender soft-body rule)"
+  },
+  "capsules": {
+   "hips": {
+    "boneA": "DEF-spine",
+    "boneB": "DEF-spine.001",
+    "estimator": "both-bones p25",
+    "n": 2288,
+    "p25_m": 0.0287,
+    "radius_m": 0.0287,
+    "seg_len_m": 0.1379
+   },
+   "spine": {
+    "boneA": "DEF-spine.001",
+    "boneB": "DEF-spine.003",
+    "estimator": "both-bones p25",
+    "n": 1224,
+    "p25_m": 0.0574,
+    "radius_m": 0.0574,
+    "seg_len_m": 0.2191
+   },
+   "chest": {
+    "boneA": "DEF-spine.003",
+    "boneB": "DEF-spine.006",
+    "estimator": "both-bones p25",
+    "n": 956,
+    "p25_m": 0.0503,
+    "radius_m": 0.0503,
+    "seg_len_m": 0.2269
+   },
+   "neck": {
+    "boneA": "DEF-spine.006",
+    "boneB": "DEF-spine.007",
+    "estimator": "both-bones p25",
+    "radius_m": null,
+    "note": "BLOCKED: bone not found/weighted (DEF-spine.006->DEF-spine.007)"
+   },
+   "chest-uarmL": {
+    "boneA": "DEF-spine.003",
+    "boneB": "DEF-upper_arm.L",
+    "estimator": "both-bones p25",
+    "n": 808,
+    "p25_m": 0.0628,
+    "radius_m": 0.0628,
+    "seg_len_m": 0.1686
+   },
+   "uarmL": {
+    "boneA": "DEF-upper_arm.L",
+    "boneB": "DEF-forearm.L",
+    "estimator": "both-bones p25",
+    "n": 521,
+    "p25_m": 0.0303,
+    "radius_m": 0.0303,
+    "seg_len_m": 0.2194
+   },
+   "farmL": {
+    "boneA": "DEF-forearm.L",
+    "boneB": "DEF-hand.L",
+    "estimator": "both-bones p25",
+    "n": 354,
+    "p25_m": 0.0245,
+    "radius_m": 0.0245,
+    "seg_len_m": 0.2099
+   },
+   "chest-uarmR": {
+    "boneA": "DEF-spine.003",
+    "boneB": "DEF-upper_arm.R",
+    "estimator": "both-bones p25",
+    "n": 808,
+    "p25_m": 0.0627,
+    "radius_m": 0.0627,
+    "seg_len_m": 0.1686
+   },
+   "uarmR": {
+    "boneA": "DEF-upper_arm.R",
+    "boneB": "DEF-forearm.R",
+    "estimator": "both-bones p25",
+    "n": 521,
+    "p25_m": 0.0303,
+    "radius_m": 0.0303,
+    "seg_len_m": 0.2194
+   },
+   "farmR": {
+    "boneA": "DEF-forearm.R",
+    "boneB": "DEF-hand.R",
+    "estimator": "both-bones p25",
+    "n": 354,
+    "p25_m": 0.0245,
+    "radius_m": 0.0245,
+    "seg_len_m": 0.2099
+   },
+   "thighL": {
+    "boneA": "DEF-thigh.L",
+    "boneB": "DEF-shin.L",
+    "estimator": "both-bones p25",
+    "n": 1712,
+    "p25_m": 0.0787,
+    "radius_m": 0.0787,
+    "seg_len_m": 0.3781
+   },
+   "shinL": {
+    "boneA": "DEF-shin.L",
+    "boneB": "DEF-foot.L",
+    "estimator": "both-bones p25",
+    "n": 698,
+    "p25_m": 0.0322,
+    "radius_m": 0.0322,
+    "seg_len_m": 0.3636
+   },
+   "thighR": {
+    "boneA": "DEF-thigh.R",
+    "boneB": "DEF-shin.R",
+    "estimator": "both-bones p25",
+    "n": 1695,
+    "p25_m": 0.0786,
+    "radius_m": 0.0786,
+    "seg_len_m": 0.3781
+   },
+   "shinR": {
+    "boneA": "DEF-shin.R",
+    "boneB": "DEF-foot.R",
+    "estimator": "both-bones p25",
+    "n": 698,
+    "p25_m": 0.0321,
+    "radius_m": 0.0321,
+    "seg_len_m": 0.3636
+   }
+  },
+  "filter_pairs": [
+   "chest:neck",
+   "chest:uarmL",
+   "chest:uarmR",
+   "farmL:handL",
+   "farmR:handR",
+   "hips:spine",
+   "hips:thighL",
+   "hips:thighR",
+   "neck:head",
+   "shinL:footL",
+   "shinR:footR",
+   "spine:chest",
+   "thighL:shinL",
+   "thighR:shinR",
+   "uarmL:farmL",
+   "uarmL:uarmR",
+   "uarmR:farmR"
+  ],
+  "filter_note": "Parent/child + same-limb neighbours never collide (they are held by bones/edges, not by contact); arms never collide across the chest at rest pose. Filtered pairs generate NO contact by design.",
+  "regions": {
+   "hair": "EXCLUDED from active collision regions (native topology is the floor; Megami v25 is 484k verts, 79% hair \u2014 hair never collides). Adri has no such hair mass; the rule is recorded here so every model carries it."
+  },
+  "known_gaps": [
+   "Torso capsule radii still fat (spine 0.121 m, chest 0.107 m) \u2014 BVH depth is the arbiter; do not hand-shrink.",
+   "Static-capsule sliding: the capsule friction anchor persists while in contact (correct for moving colliders via advection); a capsule held static against skin pins the skin within mu*pen of first contact. Live harness capsules are bone-driven (never static long), so this is a documented gap, not a blocker."
+  ]
+ },
+ "tongue": {
+  "kind": "xpbd-tet-tongue",
+  "asset": "docs/build-a-bitch/ceiling/w8w9/vielra-tongue-tet.json",
+  "core": "docs/build-a-bitch/ceiling/w8w9/xpbd-core.mjs",
+  "module": "docs/build-a-bitch/ceiling/w8w9/xpbd-tongue.mjs",
+  "source": "Own-build JS XPBD tet-tongue (Macklin & Muller 2021 Stable Neo-Hookean + Ten Minute Physics, MIT method reference; original clean-room code). Fibre layout from ArtiSynth/Buchaillard (BSD-2, method only, no code ported). Teeth SDF baked from Adri's real teeth (2,160 tris, Blender extraction).",
+  "status": "MEASURED 2026-11-16 (W17) \u2014 tet 3958 nodes / 10740 tets, hull 60.6 cm3; node tests NOT run per model (Adri's VERIFIED status does not transfer)",
+  "tet_mesh": {
+   "method": "convex-hull of tongue surface patch + 3mm voxel fill, 6-tet Kuhn split (same method as Adri, W8W9)",
+   "nodes": 3958,
+   "tets": 10740,
+   "volume_cm3_voxel_fill": 60.6,
+   "voxel_m": 0.003,
+   "surface": "348 verts across body of elf, skinned back via surface_snap",
+   "root_pins": "derived from Adri's (nodes within 6 mm of MAX Y, posterior) \u2014 labelled derived"
+  },
+  "teeth": {
+   "contact": "exact closest-point (mode 'closest') \u2014 the tooth row is a SURFACE, not a solid; a normal-signed SDF calls the region below/behind the lower row 'inside' (raycast parity agrees) and traps nodes (measured stuck at d = -8 mm, volume +62%). Grid sample is the broadphase only.",
+   "friction_mu": 0.04,
+   "friction_note": "Saliva-lubricated: wet mucosa on enamel mu ~0.02-0.05 (published tongue/palate range). Position-level Coulomb friction, Macklin correction form (remove at most mu*penScale of tangential displacement per call; penScale = first-call pen of the substep, the substep's normal load) with world.prev as reference \u2014 a persistent anchor GLUES the tongue (measured tip -0.19 mm) and capping total displacement at mu*pen is the same error (tip 1.25 mm).",
+   "sdf_spacing_m": 0.003,
+   "upper_tris_bind": null,
+   "lower_tris_jaw_local": null,
+   "teeth_tris_total_counted": 0,
+   "teeth_meshes": [],
+   "note": "tris counted from GLB mesh names (measured); upper/lower split only where the mesh names carry it \u2014 else None (labelled, not faked). Contact/friction constants derived from Adri's verified values."
+  },
+  "lips": {
+   "capsule_radius_m": 0.0025,
+   "contact": "analytic capsule chain along the lip line (NOT an SDF \u2014 a thin open sheet ~2-4 mm flips a normal-signed SDF's sign and traps particles; measured min lip SDF -11.66 mm, volume +62%. The chain is double-sided by construction and is R2's sanctioned proxy).",
+   "friction_mu": 0.15,
+   "source": "Lips-2 mesh (204 verts / 340 tris): lower/upper halves split by bbox z-mid, each half left -> front-most -> right capsules. Live harness drives the endpoints from lip bone heads (lipLowerMiddle / lipCorner.L/R, lipUpperMiddle / lipUpperInner.L/R). (constants derived from Adri's; per-model lip bone heads drive the chain at runtime)."
+  },
+  "drive": {
+   "channels": {
+    "curl": "txTongueCurl (0.5)",
+    "lateral": "txTongueLateral (-0.42 = full reach)",
+    "roll": "txTongueRoll (-0.13 = 0.3 x lateral)",
+    "sway": "peristaltic idle wave 0.2 @ 0.36 Hz"
+   },
+   "curl_mechanism": "dorsal longitudinal fibres shorten (tip rises); ventral oppose.",
+   "gain": 0.2,
+   "lateral_mechanism": "UNILATERAL LONGITUDINAL shortening (styloglossus + superior longitudinal on one side pull the tip to that side \u2014 a beam bent by shortening one edge). The earlier transverse mechanism only narrowed one side; the volume constraint turned that into forward elongation, not a sideways bend (measured free tip travel 2.93 mm \u2014 the DRIVE was the limiter, not friction; mu=0 and mu=0.04 gave the same 1.5 mm in contact).",
+   "slew_per_frame": 0.02
+  },
+  "solver": {
+   "iterations": 2,
+   "note": "muscle-driven; gravity off",
+   "particle_radius_m": 0.0015,
+   "self_collision": true,
+   "self_exclusion": "1-ring neighbours",
+   "substeps": 8,
+   "zero_gravity": true
+  },
+  "mouth_asset": null,
+  "known_gaps": [
+   "Per-frame lip SDF rebuild deferred \u2014 the capsule chain IS the live lip representation (R2/R3 SDF item, Phase 3+).",
+   "Jaw-motion friction advection: the teeth SDF is static in the test (jaw at bind pose). The live harness must carry the jaw transform delta into the contact (same advection idea as the capsule collider) \u2014 Phase 3+ live-harness job.",
+   "Without the f244 shove the tip wedges on a tooth side wall (normal +X) and the drive bends it into the wall instead of across the teeth (diag9). The shove puts the tip in front of the teeth where it slides. A live jaw-open pose has the same effect; the wedge is a test-pose artifact, not a solver failure."
+  ]
+ }
+}

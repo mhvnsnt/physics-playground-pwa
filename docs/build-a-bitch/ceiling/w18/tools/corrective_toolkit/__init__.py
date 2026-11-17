@@ -11,13 +11,31 @@ feature list is the whole reference.
 
 Tools in this package (Spec C.6 build order: Tool 1 first, then 3, then 2):
 - Tool 1 ``corrective_keys`` — pose a joint -> capture the deformed mesh
-  as a relative shape key -> auto-create its staged driver.
+  as a relative shape key -> auto-create its staged driver.  Since v1.3.0
+  every stage key is clearance-checked against the outer layers at build
+  time (clamped so the base stays >=1 mm inside its cover — Mae knee_120
+  pushed 4 verts 1.4-3.7 mm outside the boot before this fix).  Since
+  v1.3.2 the check has a proximity gate: it only runs when a moved
+  vertex is within 20 mm of a cover surface, so a far-away mesh can
+  never zero a key (v25's knee keys were scaled to 0 by a +367 mm
+  "distance" to the hair).  Since v1.3.3 the signed distance itself
+  is measured only against covers within 20 mm of each vertex — the
+  old max-across-all-covers rule let far hair (+400 mm) swamp a real
+  near cover (the skirt at -2 mm).
 - Tool 3 ``joints_fans`` — since v1.1.0.  Helper fan bones at elbow,
   wrist, thigh, knee: each fan carries a fraction of the joint rotation
   proportional to its angular position around the hinge axis, so the
   joint cross-section keeps its area (volume preservation without
   dual-quaternion skinning).  The tool measures the area before/after bend
-  and reports it.
+  and reports it.  Since v1.3.0 the fan drivers read the joint's MEASURED
+  bend axis (v1.2.0 hard-coded ROT_X, so every Z-bend joint's fans were
+  dead in a fresh build), and the weight moves skip covered verts on
+  layered models (the layer guard — a covered inner layer must collapse
+  with its cover, not preserve volume through it).  Since v1.3.1 the
+  guard is layered-all: once ANY mixed vertex is covered at rest the
+  joint IS layered and ALL mixed vertices keep their leg weights —
+  rest-coverage understates the fold (Mae knee: 178/365 rest-covered,
+  but 108 base-first rays at 120 deg until all 365 were skipped).
 - Tool 2 ``secondary_controllers`` — since v1.2.0.  Bendy-bone twist
   controllers along limbs as an alternative/complement to corrective
   keys: 2 twist segments per limb section, heads at the measured joint
@@ -35,7 +53,7 @@ bones it creates (undoable, named).
 bl_info = {
     "name": "W18 Corrective Toolkit (Tools 1 + 3 + 2)",
     "author": "Build-A-Bitch / CEILING Phase 3 (original code)",
-    "version": (1, 2, 0),
+    "version": (1, 3, 3),
     "blender": (5, 2, 0),
     "location": "View3D > Sidebar > W18 Correctives",
     "description": "Corrective shape keys (Tool 1), joints fans for "

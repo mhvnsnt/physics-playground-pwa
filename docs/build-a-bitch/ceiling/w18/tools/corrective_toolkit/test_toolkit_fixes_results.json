@@ -1,0 +1,199 @@
+{
+  "checks": {
+    "bug1_z_driver_axis": {
+      "pass": true,
+      "detail": {
+        "adri_fan_DEF-shin.L_000": {
+          "transform_type": "ROT_Z",
+          "bone_target": "DEF-shin.L",
+          "expression": "0*bend"
+        },
+        "adri_fan_DEF-shin.L_045": {
+          "transform_type": "ROT_Z",
+          "bone_target": "DEF-shin.L",
+          "expression": "0.25*bend"
+        },
+        "adri_fan_DEF-shin.L_090": {
+          "transform_type": "ROT_Z",
+          "bone_target": "DEF-shin.L",
+          "expression": "0.5*bend"
+        },
+        "adri_fan_DEF-shin.L_135": {
+          "transform_type": "ROT_Z",
+          "bone_target": "DEF-shin.L",
+          "expression": "0.75*bend"
+        },
+        "adri_fan_DEF-shin.L_180": {
+          "transform_type": "ROT_Z",
+          "bone_target": "DEF-shin.L",
+          "expression": "1*bend"
+        }
+      },
+      "entry_driver_axis": "Z"
+    },
+    "bug1_z_fans_rotate_on_z_not_x": {
+      "pass": true,
+      "detail": {
+        "adri_fan_DEF-shin.L_000": {
+          "z_pose_got_deg": 0.0,
+          "want_deg": -0.0,
+          "err_deg": 0.0,
+          "x_pose_got_deg": 0.0
+        },
+        "adri_fan_DEF-shin.L_045": {
+          "z_pose_got_deg": -30.0,
+          "want_deg": -30.0,
+          "err_deg": 0.0,
+          "x_pose_got_deg": 0.0
+        },
+        "adri_fan_DEF-shin.L_090": {
+          "z_pose_got_deg": -60.0,
+          "want_deg": -60.0,
+          "err_deg": 0.0,
+          "x_pose_got_deg": 0.0
+        },
+        "adri_fan_DEF-shin.L_135": {
+          "z_pose_got_deg": -90.0,
+          "want_deg": -90.0,
+          "err_deg": 0.0,
+          "x_pose_got_deg": 0.0
+        },
+        "adri_fan_DEF-shin.L_180": {
+          "z_pose_got_deg": -120.0,
+          "want_deg": -120.0,
+          "err_deg": 0.0,
+          "x_pose_got_deg": 0.0
+        }
+      }
+    },
+    "bug2_guard_not_run_without_covers": {
+      "pass": true,
+      "layer_guard": {
+        "status": "not-run (no cover meshes)",
+        "cover_meshes": [],
+        "cover_source": "auto-detected siblings on armature 'Adri Rig'",
+        "cover_clearance_mm": 3.0,
+        "mixed_candidates": 349,
+        "moved_verts": 349
+      }
+    },
+    "bug2_covered_verts_skipped": {
+      "pass": true,
+      "mixed_candidates": 255,
+      "moved_verts": 0,
+      "skipped": 255,
+      "covered_at_rest": 255,
+      "skip_mode": "layered-all",
+      "layer_guard": "ran",
+      "cover_meshes": [
+        "Adri Shell Cover"
+      ]
+    },
+    "bug2_skipped_verts_keep_leg_weights": {
+      "pass": true,
+      "skipped_checked": 255,
+      "entry_layer_guard": {
+        "status": "ran",
+        "cover_meshes": [
+          "Adri Shell Cover"
+        ],
+        "cover_source": "explicitly given",
+        "cover_clearance_mm": 3.0,
+        "mixed_candidates": 255,
+        "moved_verts": 0,
+        "skipped_covered_verts": 255,
+        "covered_mixed_verts": 255,
+        "skip_mode": "layered-all"
+      },
+      "bad": {}
+    },
+    "bug3_clamp_trims_overpush": {
+      "pass": true,
+      "detail": {
+        "adri_DEF-forearm.L_elbow_45": {
+          "status": "ran",
+          "moved": 199,
+          "at_risk": 139,
+          "clamped": 139,
+          "min_scale": 0.0,
+          "live_value": 1.0
+        },
+        "adri_DEF-forearm.L_elbow_90": {
+          "status": "ran",
+          "moved": 230,
+          "at_risk": 95,
+          "clamped": 95,
+          "min_scale": 0.0,
+          "live_value": 1.0
+        }
+      }
+    },
+    "bug3_live_base_clears_shell": {
+      "pass": true,
+      "live_key_value": 1.0,
+      "worst_signed_mm": -1.0499524970555285,
+      "moved_verts": 211,
+      "violators_with_key_push": 0,
+      "bad_sample": [],
+      "verts_outside_shell": 0,
+      "note": "every moved vert: >= 1 mm inside the shell, or the key adds <= 0.1 mm there (base already within the margin without the key); none outside the shell"
+    },
+    "bug3_not_run_without_covers": {
+      "pass": true,
+      "statuses": [
+        "not-run",
+        "not-run",
+        "not-run",
+        "not-run"
+      ],
+      "reasons": [
+        "not-run (no outer-layer meshes \u2014 explicitly disabled (cover_meshes=[]))",
+        "not-run (no outer-layer meshes \u2014 explicitly disabled (cover_meshes=[]))",
+        "not-run (no outer-layer meshes \u2014 explicitly disabled (cover_meshes=[]))",
+        "not-run (no outer-layer meshes \u2014 explicitly disabled (cover_meshes=[]))"
+      ]
+    },
+    "bug1_x_control_still_works": {
+      "pass": true,
+      "detail": {
+        "adri_fan_DEF-forearm.L_000": "ROT_X rot 0.00 want -0.00",
+        "adri_fan_DEF-forearm.L_045": "ROT_X rot -22.50 want -22.50",
+        "adri_fan_DEF-forearm.L_090": "ROT_X rot -45.00 want -45.00",
+        "adri_fan_DEF-forearm.L_135": "ROT_X rot -67.50 want -67.50",
+        "adri_fan_DEF-forearm.L_180": "ROT_X rot -90.00 want -90.00"
+      },
+      "entry_driver_axis": "X"
+    },
+    "bug3_clamp_gated_when_cover_far": {
+      "pass": true,
+      "detail": {
+        "status": "not-run (no outer-layer mesh within 20.0 mm of this key's moved verts)",
+        "min_euclid_mm": 1021.836,
+        "clamped": 0,
+        "peak_before_mm": 7.833,
+        "peak_after_mm": 7.833
+      }
+    }
+  },
+  "tool": "toolkit_fixes_v1.3.0",
+  "blender_version": "5.2.3",
+  "source_glb": {
+    "path": "/home/hatch/workspace/_mouth-tongue-physics-20261109/work/harness_up/Adri_small.glb",
+    "size": 14509328,
+    "sha256": "fda4424e70f68110b1f9bc1fac6ad7e80f888d7cee5ef67a71c4d70b63bbbf2a"
+  },
+  "mesh": {
+    "name": "Adri Mesh",
+    "verts": 22852
+  },
+  "armature": {
+    "name": "Adri Rig",
+    "bones": 727
+  },
+  "cover_shell": {
+    "name": "Adri Shell Cover",
+    "offset_mm": 2.0,
+    "verts": 22852
+  },
+  "overall_pass": true
+}

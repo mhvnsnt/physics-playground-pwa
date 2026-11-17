@@ -52,8 +52,10 @@ import math
 
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 from . import jcm_manifest as jcm
+from . import layer_guard as lg
 from . import presets as preset_mod
 
 TOOL_NAME = "corrective_keys"
@@ -656,6 +658,311 @@ def driven_key_value(mesh_obj, key_name):
 
 
 # --------------------------------------------------------------------------
+# build-time clearance check (v1.3.0 — Mae Okyra knee_120, PR #228)
+# --------------------------------------------------------------------------
+
+def _mute_one_key_driver(mesh_obj, key_name, mute):
+    """Mute/unmute the driver of one shape key. Returns True if found."""
+    sk = mesh_obj.data.shape_keys
+    if sk is None or sk.animation_data is None:
+        return False
+    for fc in sk.animation_data.drivers:
+        if fc.data_path == 'key_blocks["%s"].value' % key_name:
+            fc.mute = mute
+            _update()
+            return True
+    return False
+
+
+def _signed_outer_distances(mesh_obj, outer_meshes, vert_idxs, near_mm=None):
+    """Signed base->outer distance (mm) for the given base vert indices.
+
+    Measured on the depsgraph-EVALUATED base mesh (current pose, keys
+    as currently valued) against BVHs of the EVALUATED outer meshes
+    (same pose).  Negative = the base vert is inside the outer layer
+    (behind its outward-facing surface); positive = outside it.  The
+    outer layer is what the camera sees — a base vert outside it, or
+    within the margin of it, is a poke-through.
+
+    When ``near_mm`` is given, only covers within that EUCLIDEAN
+    distance of the vertex contribute, and the returned distance is
+    the largest signed distance among THOSE (the base must clear every
+    NEAR outer layer); a vertex with no cover within ``near_mm``
+    returns None.  Without the filter the largest signed distance
+    across ALL covers is returned — which a far-away cover dominates
+    (v25 knee: the hair reads +400 mm and swamps the skirt's -2 mm),
+    so the clamp must always pass ``near_mm``.
+    """
+    _update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev_base = mesh_obj.evaluated_get(dg)
+    me_base = ev_base.to_mesh()
+    mw = mesh_obj.matrix_world
+    bvhs = []
+    for ob in outer_meshes:
+        ev_ob = ob.evaluated_get(dg)
+        me_ob = ev_ob.to_mesh()
+        bvh = BVHTree.FromPolygons(
+            [ob.matrix_world @ v.co for v in me_ob.vertices],
+            [tuple(p.vertices) for p in me_ob.polygons])
+        bvhs.append((ob, bvh, ev_ob, me_ob))
+    out = {}
+    try:
+        for i in vert_idxs:
+            bp = mw @ me_base.vertices[i].co
+            best = None
+            for _ob, bvh, _ev, _me in bvhs:
+                loc, nrm, _pi, _d = bvh.find_nearest(bp)
+                if loc is None:
+                    continue
+                if near_mm is not None and _d * 1000.0 > near_mm:
+                    continue  # too far away to be the layer this pokes
+                sd = (bp - Vector(loc)).dot(Vector(nrm)) * 1000.0
+                if best is None or sd > best:
+                    # nearest cover = the LEAST inside (most outside):
+                    # the base must clear EVERY outer layer.
+                    best = sd
+            out[i] = best
+    finally:
+        ev_base.to_mesh_clear()
+        for _ob, _bvh, ev_ob, me_ob in bvhs:
+            ev_ob.to_mesh_clear()
+    return out
+
+
+def _min_euclid_to_covers(mesh_obj, outer_meshes, vert_idxs):
+    """Minimum EUCLIDEAN base->cover distance (mm) over the given verts.
+
+    Unlike the signed distance, this is a true proximity measure: the
+    signed distance is the displacement ALONG the cover normal at the
+    nearest point, so a vertex far away sideways can still read sd ~ 0
+    (its displacement is perpendicular to the normal).  The proximity
+    gate must use the Euclidean distance, or a far-away cover reads as
+    "near".  Returns None when no cover yields a hit.
+    """
+    _update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev_base = mesh_obj.evaluated_get(dg)
+    me_base = ev_base.to_mesh()
+    mw = mesh_obj.matrix_world
+    bvhs = []
+    for ob in outer_meshes:
+        ev_ob = ob.evaluated_get(dg)
+        me_ob = ev_ob.to_mesh()
+        bvh = BVHTree.FromPolygons(
+            [ob.matrix_world @ v.co for v in me_ob.vertices],
+            [tuple(p.vertices) for p in me_ob.polygons])
+        bvhs.append((ob, bvh, ev_ob, me_ob))
+    best = None
+    try:
+        for i in vert_idxs:
+            bp = mw @ me_base.vertices[i].co
+            for _ob, bvh, _ev, _me in bvhs:
+                loc, _nrm, _pi, d = bvh.find_nearest(bp)
+                if loc is None or d is None:
+                    continue
+                dd = d * 1000.0
+                if best is None or dd < best:
+                    best = dd
+    finally:
+        ev_base.to_mesh_clear()
+        for _ob, _bvh, ev_ob, me_ob in bvhs:
+            ev_ob.to_mesh_clear()
+    return best
+
+
+def clamp_key_to_outer_layer(mesh_obj, arm_obj, key_name, joint_bone, axis,
+                             sign, stage_angle_deg, outer_meshes,
+                             margin_mm=1.0, max_iterations=3,
+                             near_mm=20.0):
+    """Clamp one corrective key's sculpt so the base stays inside its cover.
+
+    Ports the Mae knee-patch lane's post-process clamp (PR #228,
+    apply_key_clamp.py) into the toolkit as a BUILD-TIME check.  For
+    each vertex the key moves: pose the joint to the stage angle with
+    the key live (its driver must already exist — the caller creates it
+    first), measure the signed base->outer distance; re-measure with
+    the key muted + zeroed.  Where the live base is outside the outer
+    layer or within ``margin_mm`` of it, scale that vertex's key offset
+    by ``s = (clearance - margin_mm) / push`` (clamped [0, 1]), where
+    ``clearance`` is the inside depth with the key off and ``push`` the
+    key's outward movement.  The deformation is linear in the rest
+    position, so scaling the rest-space offset scales the deformed push
+    by exactly s — but the SIGNED DISTANCE to a curved cover is not
+    linear in the offset (the nearest cover point moves), so the
+    measure/scale step ITERATES (up to ``max_iterations``) until no
+    vertex violates the margin or nothing changes.  The clamp aims
+    0.05 mm inside the stated margin (``target_mm = margin_mm + 0.05``)
+    so the final state clears the margin with room rather than landing
+    exactly on the boundary where measurement noise flips the verdict.
+    A vertex whose key-off position is already within the margin cannot
+    be fixed by scaling the key — it is listed as unfixable (a
+    base/cover clearance issue, not a key over-push) rather than
+    silently passed.
+
+    PROXIMITY GATE (v1.3.1 — v25 knee): the signed distance is only
+    meaningful NEAR a cover surface.  Far from every cover it is just
+    "distance to the closest thing in the scene" (v25's knee keys
+    measured +367..+492 mm to the nearest auto-detected mesh — the
+    hair and torso garments, nowhere near the knee) and the old code
+    read that as "outside the cover" and scaled all four knee keys
+    to ZERO.  The clamp therefore runs ONLY when at least one moved
+    vertex is within ``near_mm`` (EUCLIDEAN distance — the signed
+    distance can read ~0 for a far-away vertex whose displacement is
+    perpendicular to the cover normal) of a cover surface; otherwise
+    it reports not-run and leaves the key untouched.  AND the signed
+    distance itself is measured only against covers within
+    ``near_mm`` of each vertex: the old max-across-ALL-covers rule
+    let a far cover (+400 mm hair) swamp a real near cover (the
+    skirt at -2 mm), zeroing keys the gate had correctly let
+    through — measured on v25's knee, where the Bottom skirt is
+    0.3 mm from the knee verts while the hair is 450+ mm away.
+    The key keeps its corrective purpose; only the overreach past the
+    outer layer is trimmed.
+    Returns a report dict.  Raises ValueError on a missing key/bone.
+    """
+    if axis not in ("X", "Y", "Z"):
+        raise ValueError("axis must be X/Y/Z, got %r" % axis)
+    if arm_obj.pose.bones.get(joint_bone) is None:
+        raise ValueError("bone %r does not exist on armature %r"
+                         % (joint_bone, arm_obj.name))
+    sk = mesh_obj.data.shape_keys
+    if sk is None or key_name not in sk.key_blocks:
+        raise ValueError("shape key %r does not exist on %r"
+                         % (key_name, mesh_obj.name))
+    kb = sk.key_blocks[key_name]
+    basis = sk.key_blocks["Basis"]
+    # verts this key moves (> 0.1 mm offset from Basis)
+    idxs = [v.index for v in mesh_obj.data.vertices
+            if (Vector(kb.data[v.index].co)
+                - Vector(basis.data[v.index].co)).length > 0.0001]
+    saved = _snapshot_pose(arm_obj, [joint_bone])
+    live_value = 0.0
+    iterations = []
+    total_clamped = {}
+    try:
+        pb = arm_obj.pose.bones[joint_bone]
+        pb.rotation_mode = "XYZ"
+        rot = [0.0, 0.0, 0.0]
+        rot["XYZ".index(axis)] = math.radians(sign * stage_angle_deg)
+        pb.rotation_euler = tuple(rot)
+        _update()
+        live_value = kb.value
+        target_mm = margin_mm + 0.05  # numerical guard: aim inside the
+        # stated margin so the final state clears it with room
+        gate = None  # set when the proximity gate trips (key untouched)
+        for _it in range(max_iterations):
+            live = _signed_outer_distances(mesh_obj, outer_meshes, idxs, near_mm=near_mm)
+            # mute the key driver + zero the value, re-measure
+            _mute_one_key_driver(mesh_obj, key_name, True)
+            kb.value = 0.0
+            zeroed = _signed_outer_distances(mesh_obj, outer_meshes, idxs, near_mm=near_mm)
+            _mute_one_key_driver(mesh_obj, key_name, False)
+            _update()
+            if _it == 0:
+                # proximity gate: the signed distance is meaningless
+                # far from every cover — use the EUCLIDEAN distance
+                # (a far vertex can read sd ~ 0 when its displacement
+                # is perpendicular to the cover normal).  Only run when
+                # some moved vert is within near_mm of a cover surface.
+                _min_euclid = _min_euclid_to_covers(mesh_obj, outer_meshes,
+                                                    idxs)
+                if _min_euclid is None or _min_euclid > near_mm:
+                    gate = {"min_euclid_mm":
+                            (round(_min_euclid, 3)
+                             if _min_euclid is not None else None),
+                            "near_mm": near_mm}
+                    break
+            scales = {}
+            n_out = 0
+            for i in idxs:
+                lv = live.get(i)
+                zv = zeroed.get(i)
+                if lv is None or zv is None:
+                    continue
+                if lv > -target_mm:  # outside, or within the target
+                    n_out += 1
+                    push = lv - zv  # outward movement due to the key
+                    clearance = -zv  # inside depth with the key off
+                    if push > 1e-6:
+                        s = (clearance - target_mm) / push
+                    else:
+                        s = 0.0
+                    scales[i] = max(0.0, min(1.0, s))
+            iterations.append({"at_risk_verts": n_out,
+                               "clamped_verts": len(scales),
+                               "min_scale": round(min(scales.values()), 3)
+                               if scales else 1.0})
+            if not scales:
+                break
+            for i, s in scales.items():
+                if s < 1.0:
+                    off = Vector(kb.data[i].co) - Vector(basis.data[i].co)
+                    kb.data[i].co = Vector(basis.data[i].co) + off * s
+                    total_clamped[i] = total_clamped.get(i, 1.0) * s
+            # re-measure on the next iteration; stop when clean
+        if gate is not None:
+            # proximity gate tripped on iteration 0: no scales were
+            # applied, the key is untouched — report not-run, not "ran"
+            # (the finally block restores the pose on return)
+            return {
+                "key_name": key_name,
+                "status": "not-run (no outer-layer mesh within %.1f mm "
+                          "of this key's moved verts)" % near_mm,
+                "outer_meshes": [o.name for o in outer_meshes],
+                "margin_mm": margin_mm,
+                "target_mm": target_mm,
+                "near_mm": near_mm,
+                "min_euclid_mm": gate["min_euclid_mm"],
+                "live_key_value": round(live_value, 3),
+                "moved_verts": len(idxs),
+                "at_risk_verts": 0,
+                "clamped_verts": 0,
+                "min_scale": 1.0,
+                "iterations": [],
+                "final_violators": {},
+                "scales": {},
+            }
+        # final live measurement (key live via its driver)
+        _update()
+        final_live = _signed_outer_distances(mesh_obj, outer_meshes, idxs, near_mm=near_mm)
+        _mute_one_key_driver(mesh_obj, key_name, True)
+        kb.value = 0.0
+        final_zeroed = _signed_outer_distances(mesh_obj, outer_meshes, idxs, near_mm=near_mm)
+        _mute_one_key_driver(mesh_obj, key_name, False)
+        _update()
+        violators = {}
+        for i in idxs:
+            lv = final_live.get(i)
+            zv = final_zeroed.get(i)
+            if lv is not None and lv > -margin_mm:
+                violators[i] = {"live_mm": round(lv, 3),
+                                "zeroed_mm": round(zv, 3)
+                                if zv is not None else None,
+                                "key_push_mm": (round(lv - zv, 3)
+                                                if zv is not None else None)}
+    finally:
+        _restore_pose(arm_obj, saved)
+    return {
+        "key_name": key_name,
+        "status": "ran",
+        "outer_meshes": [o.name for o in outer_meshes],
+        "margin_mm": margin_mm,
+        "target_mm": target_mm,
+        "live_key_value": round(live_value, 3),
+        "moved_verts": len(idxs),
+        "at_risk_verts": iterations[0]["at_risk_verts"] if iterations else 0,
+        "clamped_verts": len(total_clamped),
+        "min_scale": (round(min(total_clamped.values()), 3)
+                      if total_clamped else 1.0),
+        "iterations": iterations,
+        "final_violators": violators,
+        "scales": {str(i): round(s, 3) for i, s in total_clamped.items()
+                   if s < 0.999},
+    }
+
+
+# --------------------------------------------------------------------------
 # build a whole staged set from a preset (Tool 1's main entry point)
 # --------------------------------------------------------------------------
 
@@ -683,7 +990,8 @@ def _knee_test_sculpt_factory(radius_mm, push_mm):
 
 def build_corrective_set(mesh_obj, arm_obj, model, preset_name, side="L",
                          sculpt_mode="test_push", sculpt_mm=8.0,
-                         sculpt_radius_mm=120.0, manifest=None):
+                         sculpt_radius_mm=120.0, manifest=None,
+                         outer_meshes=None, clearance_margin_mm=1.0):
     """Build every stage key + driver for one preset, on one side.
 
     ``sculpt_mode``: ``"test_push"`` (procedural stand-in sculpt, recorded
@@ -691,6 +999,15 @@ def build_corrective_set(mesh_obj, arm_obj, model, preset_name, side="L",
     that still proves the machinery).  The artist's real sculpt is applied
     in the UI flow between Capture and Create Driver; this builder is the
     headless / batch path.
+
+    CLEARANCE CHECK (v1.3.0 — Mae Okyra knee_120, PR #228): after each
+    stage key's driver is created, the key's sculpt is clamped against
+    the outer layers (see :func:`clamp_key_to_outer_layer`) so the base
+    stays at least ``clearance_margin_mm`` inside the outermost cover
+    at that stage angle.  ``outer_meshes``: None = auto-detect siblings
+    on the same armature, [] = check explicitly disabled.  With no outer
+    meshes the check is recorded as not-run — never silent.  Each
+    manifest entry carries its ``clearance_check`` report.
 
     Returns (entries, reports): manifest entries + per-stage reports.
     Raises ValueError if the preset's joint does not exist on the rig.
@@ -704,6 +1021,14 @@ def build_corrective_set(mesh_obj, arm_obj, model, preset_name, side="L",
     sign = preset["sign"]
     stages = preset["stages_deg"]
     keyed_start = preset["keyed_start_deg"]
+
+    # --- outer layers for the build-time clearance check (once) ---
+    covers, cover_note = lg.resolve_cover_meshes(mesh_obj, arm_obj,
+                                                 outer_meshes)
+    clearance_note = (("ran against %s" % ", ".join(o.name for o in covers))
+                      if covers else
+                      ("not-run (no outer-layer meshes — %s)"
+                       % cover_note))
 
     sculpt = None
     sculpt_notes = "none — captured armature-only shape (no sculpt applied)"
@@ -742,6 +1067,22 @@ def build_corrective_set(mesh_obj, arm_obj, model, preset_name, side="L",
         drv = create_staged_driver(
             mesh_obj, arm_obj, key_name, joint, axis, sign,
             stage, stages, keyed_start)
+        # --- build-time clearance check (v1.3.0): clamp the key's sculpt
+        # against the outer layers at this stage angle, so the base never
+        # ships poking past its cover.  Runs after the driver exists, so
+        # the live measurement sees the key at 1.0 via its own driver.
+        if covers:
+            clearance = clamp_key_to_outer_layer(
+                mesh_obj, arm_obj, key_name, joint, axis, sign, stage,
+                covers, margin_mm=clearance_margin_mm)
+        else:
+            clearance = {"status": "not-run",
+                         "reason": clearance_note,
+                         "key_name": key_name,
+                         "outer_meshes": [],
+                         "margin_mm": clearance_margin_mm,
+                         "moved_verts": 0, "at_risk_verts": 0,
+                         "clamped_verts": 0, "min_scale": 1.0}
         entry = {
             "morph": key_name,
             "category": preset["category"],
@@ -759,11 +1100,13 @@ def build_corrective_set(mesh_obj, arm_obj, model, preset_name, side="L",
             "inverse_residual_max_mm": cap["verify_residual_max_mm"],
             "skinning_method": cap["skinning_method"],
             "skinning_model_error_mm": cap["skinning_model_error_mm"],
+            "clearance_check": clearance,
         }
         if manifest is not None:
             jcm.add_entry(manifest, entry)
         entries.append(entry)
-        reports.append({"capture": cap, "driver": drv, "entry": entry})
+        reports.append({"capture": cap, "driver": drv, "entry": entry,
+                        "clearance": clearance})
     return entries, reports
 
 
@@ -883,6 +1226,12 @@ class W18_OT_build_corrective_set(bpy.types.Operator):
                ("none", "None (capture as posed)", "")],
         default="test_push")
     sculpt_mm: bpy.props.FloatProperty(name="Test Push (mm)", default=8.0)
+    clearance_margin: bpy.props.FloatProperty(
+        name="Clearance Margin (mm)", default=1.0,
+        description="Build-time JCM clearance check: the base must stay "
+                    "at least this far inside its outer layers at each "
+                    "stage angle (v1.3.0 — auto-detected sibling meshes "
+                    "are the covers; single-layer models record not-run)")
     manifest_path: bpy.props.StringProperty(
         name="Manifest Path (jcm/v1, optional)",
         default="",
@@ -912,7 +1261,8 @@ class W18_OT_build_corrective_set(bpy.types.Operator):
             entries, _ = build_corrective_set(
                 mesh_obj, arm_obj, self.model, self.preset, self.side,
                 sculpt_mode=self.sculpt_mode, sculpt_mm=self.sculpt_mm,
-                manifest=manifest)
+                manifest=manifest,
+                clearance_margin_mm=self.clearance_margin)
         except (ValueError, KeyError) as exc:
             self.report({"ERROR"}, str(exc))
             return {"CANCELLED"}

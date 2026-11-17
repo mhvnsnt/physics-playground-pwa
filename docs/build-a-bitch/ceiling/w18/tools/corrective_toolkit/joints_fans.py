@@ -122,6 +122,7 @@ import bpy
 from mathutils import Vector
 
 from . import fan_layout as fan_man
+from . import layer_guard as lg
 
 TOOL_NAME = "joints_fans"
 ADDON_LABEL = "W18 Joints Fans (Tool 3)"
@@ -780,15 +781,24 @@ def restore_driver_mute(states):
     _update()
 
 
-def create_fan_driver(arm_obj, fan_name, child_bone, fraction):
+def create_fan_driver(arm_obj, fan_name, child_bone, fraction, axis="X"):
     """Drive one fan bone's local X rotation as ``fraction * bend``.
 
     ``bend`` is the child bone's local rotation on its bend axis
     (TRANSFORMS, LOCAL_SPACE) — the same variable Tool 1's staged
     drivers read.  The fan bone's local X IS the hinge axis (roll-aligned
     at build), so this rotates the fan about the hinge axis.
+
+    ``axis`` is the joint's MEASURED bend axis ("X"/"Y"/"Z", from the
+    preset — see ``build_fans``).  v1.2.0 hard-coded ROT_X here, so
+    every Z-bend joint's fans were dead in a fresh build (Mae's knee
+    and elbow bend about Z; both W17 lanes had to hand-retarget the
+    drivers at runtime after the build).  v1.3.0 reads the measured
+    axis, so a fresh build is correct with no retarget step.
     Returns a report dict.
     """
+    if axis not in ("X", "Y", "Z"):
+        raise ValueError("axis must be X/Y/Z, got %r" % axis)
     pb = arm_obj.pose.bones.get(fan_name)
     if pb is None:
         raise ValueError("fan pose bone %r does not exist" % fan_name)
@@ -806,14 +816,14 @@ def create_fan_driver(arm_obj, fan_name, child_bone, fraction):
     tgt = var.targets[0]
     tgt.id = arm_obj
     tgt.bone_target = child_bone
-    tgt.transform_type = "ROT_X"
+    tgt.transform_type = "ROT_" + axis
     tgt.transform_space = "LOCAL_SPACE"
     drv.expression = "%.6g*bend" % fraction
     _update()
     return {
         "fan_bone": fan_name,
         "driver_joint": child_bone,
-        "driver_axis": "X",
+        "driver_axis": axis,
         "rotation_fraction": fraction,
         "expression": drv.expression,
     }
@@ -836,7 +846,8 @@ def _deform_weights(mesh_obj, arm_obj):
     return per_vertex
 
 
-def compute_weight_moves(mesh_obj, arm_obj, joint_info, fans):
+def compute_weight_moves(mesh_obj, arm_obj, joint_info, fans,
+                         cover_meshes=None, cover_clearance_mm=3.0):
     """Work out the re-weighting for one joint (no mesh edits yet).
 
     Only vertices with MIXED parent/child weights (> 0.01) move: their
@@ -844,8 +855,42 @@ def compute_weight_moves(mesh_obj, arm_obj, joint_info, fans):
     by f_v, the unsigned angle of (vertex - centre) vs the parent-limb
     direction / 180 deg.  Total weight is preserved; every other bone's
     weights and every vertex outside the zone are untouched.
+
+    LAYER GUARD (v1.3.0 — Mae Okyra knee, PR #228): on a layered model
+    a covered mixed vertex is NEVER moved.  A covered vertex is one
+    that lies inside an outer-layer (cover) surface within
+    ``cover_clearance_mm`` of it at rest (signed distance in
+    [-clearance, 0], measured by BVH against the covers' rest pose).
+    The fan scheme holds crease verts near rest while the leg-bone-
+    skinned cover folds away — 25.6 mm separation at 120 deg on Mae's
+    knee — so the volume-preserving base pokes through the collapsing
+    cover and shows as a glossy black wedge.  On a layered model the
+    inner layer must collapse WITH its cover (same skinning).
+
+    LAYERED-ALL RULE (v1.3.1 — measured on the Mae re-run): rest-
+    coverage UNDERSTATES the verts that must fold with the cover.
+    The front-knee verts are bare at rest, but the cover closes over
+    them at bend — the guard's first version skipped only 178/365
+    mixed knee verts, and the fresh build still showed 108 base-first
+    rays at 120 deg (probe9) with a 6.9 mm mean gap to the tight
+    (probe6), vs 0 rays / 1.1 mm for the patch lane's manual restore
+    of the whole 381-vert fold region.  So once ANY mixed vertex is
+    covered at rest (the joint IS layered), ALL mixed vertices keep
+    their leg-bone weights — the inner layer folds with its cover
+    everywhere in the fold, and volume restoration on a layered joint
+    belongs on the OUTER layer, not the base.  Skipped verts are
+    listed in ``skipped_covered_verts`` (index -> cover name + signed
+    distance, or the layered-all reason for verts bare at rest).
+    ``cover_meshes``: None = auto-detect siblings on the same
+    armature, [] = guard explicitly disabled.  With no cover meshes
+    the guard is a no-op and the return records it as not-run — never
+    silent.
     Returns {"moves": {vert: {"parent_w", "child_w", "fans": [(name, w)]}},
-    "mixed_verts": n}.
+    "mixed_verts": n_moved, "mixed_candidates": n_candidates,
+    "skipped_covered_verts": {...}, "cover_meshes": [names],
+    "cover_clearance_mm": ..., "covered_mixed_verts": n_covered_at_rest,
+    "skip_mode": "layered-all"|"none",
+    "layer_guard": "ran"|"not-run"|"disabled"}.
     """
     parent = joint_info["parent_bone"]
     child = joint_info["child_bone"]
@@ -859,12 +904,54 @@ def compute_weight_moves(mesh_obj, arm_obj, joint_info, fans):
            for i in range(n)]
     per_vertex = _deform_weights(mesh_obj, arm_obj)
     fracs = [f["rotation_fraction"] for f in fans]
+    # --- layer guard: resolve covers + rest-pose BVHs (once per call) ---
+    covers, cover_note = lg.resolve_cover_meshes(mesh_obj, arm_obj,
+                                                 cover_meshes)
+    if covers:
+        bvhs = lg.cover_bvhs_at_rest(arm_obj, covers)
+        guard_status = "ran"
+        mw = mesh_obj.matrix_world
+    else:
+        bvhs = []
+        guard_status = ("disabled" if cover_meshes is not None
+                        else "not-run (no cover meshes)")
+        mw = None
     moves = {}
+    skipped = {}
+    candidates = 0
+    # pass 1: collect the mixed candidates + their rest coverage
+    mixed = []  # (index, parent_w, child_w, signed_dist_mm|None, cover|None)
     for i, items in enumerate(per_vertex):
         w = dict(items)
         wp = w.get(parent, 0.0)
         wc = w.get(child, 0.0)
         if wp <= 0.01 or wc <= 0.01:
+            continue
+        candidates += 1
+        sd = None
+        cover_name = None
+        if bvhs:
+            sd, cover_name = lg.signed_cover_distance(bvhs, mw @ pos[i])
+        mixed.append((i, wp, wc, sd, cover_name))
+    covered = [m for m in mixed
+               if m[3] is not None and -cover_clearance_mm <= m[3] <= 0.0]
+    layered = bool(covered)
+    # pass 2: layered joint -> skip ALL mixed verts (see docstring);
+    # otherwise redistribute every mixed vert over its bracketing fans
+    for (i, wp, wc, sd, cover_name) in mixed:
+        if layered:
+            if sd is not None and -cover_clearance_mm <= sd <= 0.0:
+                skipped[i] = {"cover": cover_name,
+                              "signed_dist_mm": round(sd, 3),
+                              "parent_w": wp, "child_w": wc}
+            else:
+                skipped[i] = {"cover": None,
+                              "signed_dist_mm": (round(sd, 3)
+                                                 if sd is not None else None),
+                              "reason": "layered joint: all mixed verts "
+                                        "keep leg weights (cover closes "
+                                        "over the fold at bend)",
+                              "parent_w": wp, "child_w": wc}
             continue
         rel = pos[i] - centre_m
         if rel.length < 1e-9:
@@ -889,7 +976,15 @@ def compute_weight_moves(mesh_obj, arm_obj, joint_info, fans):
                   for k, share in brackets]
         moves[i] = {"parent_w": wp, "child_w": wc, "fans": fan_ws,
                     "f_v": round(f_v, 4)}
-    return {"moves": moves, "mixed_verts": len(moves)}
+    return {"moves": moves, "mixed_verts": len(moves),
+            "mixed_candidates": candidates,
+            "skipped_covered_verts": skipped,
+            "cover_meshes": [o.name for o in covers],
+            "cover_clearance_mm": cover_clearance_mm,
+            "cover_source": cover_note,
+            "covered_mixed_verts": len(covered),
+            "skip_mode": "layered-all" if layered else "none",
+            "layer_guard": guard_status}
 
 
 def apply_weight_moves_for_joint(mesh_obj, parent_bone, child_bone, moves,
@@ -929,7 +1024,8 @@ def apply_weight_moves_for_joint(mesh_obj, parent_bone, child_bone, moves,
 # --------------------------------------------------------------------------
 
 def build_fans(mesh_obj, arm_obj, model, preset_name, side="L",
-               fan_count=FAN_COUNT_DEFAULT, manifest=None):
+               fan_count=FAN_COUNT_DEFAULT, manifest=None,
+               cover_meshes=None, cover_clearance_mm=3.0):
     """Build every fan bone + driver + weight move for one joint preset.
 
     Steps: measure the joint (rest frame + transition zone) -> compute the
@@ -939,6 +1035,13 @@ def build_fans(mesh_obj, arm_obj, model, preset_name, side="L",
     and re-weight the mixed zone -> create one driver per fan.
     The pose is restored as found.  Returns (entry, build_record).
     Raises ValueError on a missing bone or an existing fan bone.
+
+    ``cover_meshes`` / ``cover_clearance_mm`` are the layer guard (see
+    :func:`compute_weight_moves`): outer-layer meshes whose covered
+    mixed verts keep their leg-bone weights.  ``None`` auto-detects
+    sibling meshes on the same armature; ``[]`` disables the guard.
+    The fan drivers read the preset's measured bend axis (v1.3.0 fix —
+    no lane-level retarget is needed any more).
     """
     preset = resolve_fan_preset(preset_name, side)
     parent = preset["parent"]
@@ -996,19 +1099,22 @@ def build_fans(mesh_obj, arm_obj, model, preset_name, side="L",
     for fan in fans:
         coll.assign(arm_obj.data.bones[fan["name"]])
 
-    # --- re-weight the mixed zone onto the fans ---
-    weight_moves = compute_weight_moves(mesh_obj, arm_obj, joint_info, fans)
+    # --- re-weight the mixed zone onto the fans (layer-guarded) ---
+    weight_moves = compute_weight_moves(mesh_obj, arm_obj, joint_info, fans,
+                                        cover_meshes=cover_meshes,
+                                        cover_clearance_mm=cover_clearance_mm)
     for fan in fans:
         if fan["name"] not in mesh_obj.vertex_groups:
             mesh_obj.vertex_groups.new(name=fan["name"])
     apply_weight_moves_for_joint(mesh_obj, parent, child,
                                  weight_moves["moves"], "fans")
 
-    # --- one driver per fan ---
+    # --- one driver per fan (measured bend axis, v1.3.0) ---
     driver_reports = []
     for fan in fans:
         driver_reports.append(create_fan_driver(
-            arm_obj, fan["name"], child, fan["rotation_fraction"]))
+            arm_obj, fan["name"], child, fan["rotation_fraction"],
+            axis=preset["axis"]))
 
     entry = {
         "joint": preset["joint"],
@@ -1017,6 +1123,7 @@ def build_fans(mesh_obj, arm_obj, model, preset_name, side="L",
         "hierarchy_parent": joint_info["hierarchy_parent"],
         "bend_axis": preset["axis"],
         "bend_sign": preset["sign"],
+        "driver_axis": preset["axis"],
         "full_bend_deg": preset["full_bend_deg"],
         "centre_mm": joint_info["centre_mm"],
         "hinge_axis": joint_info["hinge_axis"],
@@ -1025,6 +1132,18 @@ def build_fans(mesh_obj, arm_obj, model, preset_name, side="L",
         "slice_offset_mm": preset["slice_offset_mm"],
         "parent_plane_offset_mm": preset.get("parent_plane_offset_mm"),
         "child_plane_offset_mm": preset.get("child_plane_offset_mm"),
+        "layer_guard": {
+            "status": weight_moves["layer_guard"],
+            "cover_meshes": weight_moves["cover_meshes"],
+            "cover_source": weight_moves["cover_source"],
+            "cover_clearance_mm": weight_moves["cover_clearance_mm"],
+            "mixed_candidates": weight_moves["mixed_candidates"],
+            "moved_verts": weight_moves["mixed_verts"],
+            "skipped_covered_verts": len(
+                weight_moves["skipped_covered_verts"]),
+            "covered_mixed_verts": weight_moves["covered_mixed_verts"],
+            "skip_mode": weight_moves["skip_mode"],
+        },
         "fan_count": fan_count,
         "fan_bones": [{"name": f["name"], "angle_deg": f["angle_deg"],
                        "rotation_fraction": f["rotation_fraction"],
@@ -1043,6 +1162,15 @@ def build_fans(mesh_obj, arm_obj, model, preset_name, side="L",
         "roll_reports": roll_reports,
         "driver_reports": driver_reports,
         "weight_moves": weight_moves["moves"],
+        "skipped_covered_verts": weight_moves["skipped_covered_verts"],
+        "layer_guard": {
+            "status": weight_moves["layer_guard"],
+            "cover_meshes": weight_moves["cover_meshes"],
+            "cover_source": weight_moves["cover_source"],
+            "cover_clearance_mm": weight_moves["cover_clearance_mm"],
+            "mixed_candidates": weight_moves["mixed_candidates"],
+            "moved_verts": weight_moves["mixed_verts"],
+        },
         "fan_names": [f["name"] for f in fans],
     }
     return entry, build_record
@@ -1220,7 +1348,7 @@ class W18_OT_build_fans(bpy.types.Operator):
                     "behaviour of the paid reference (methods reference "
                     "only).")
         try:
-            entry, _ = build_fans(
+            entry, rec = build_fans(
                 mesh_obj, arm_obj, self.model, self.preset, self.side,
                 fan_count=self.fan_count, manifest=manifest)
         except (ValueError, RuntimeError) as exc:
@@ -1229,8 +1357,15 @@ class W18_OT_build_fans(bpy.types.Operator):
         if manifest is not None:
             from . import fan_layout as fan_man
             fan_man.save_manifest(manifest, self.manifest_path)
-        self.report({"INFO"}, "built %d fan bones for %s (%s)"
-                    % (entry["fan_count"], self.preset, self.side))
+        self.report({"INFO"},
+                    "built %d fan bones for %s (%s); layer guard %s: "
+                    "%d moved / %d skipped covered (covers: %s)"
+                    % (entry["fan_count"], self.preset, self.side,
+                       rec["layer_guard"]["status"],
+                       rec["layer_guard"]["moved_verts"],
+                       len(rec["skipped_covered_verts"]),
+                       ", ".join(rec["layer_guard"]["cover_meshes"])
+                       or "none"))
         return {"FINISHED"}
 
 

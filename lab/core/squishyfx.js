@@ -362,6 +362,23 @@ function attach(THREE, root, preset, opts) {
     boneEngine.chains.forEach(function (ch) {
       if (ch.catId === 'belly') ch.enabled = false;
     });
+    /* 'thigh' chains rope the LEG (measured: Adri's 22 thigh chains are
+     * the DEF/ORG/MCH/fk/tweak leg bones — rigid clip-driven limb
+     * segments, not dangling tissue). A Verlet rope is a gravity-hanging
+     * rope: poseBones forces the shin to point along the rope, which
+     * hangs down under gravity and lags the clip's leg swing, so the
+     * layer RE-POSES the legs — measured 2026-11-17 (Stream D, waddle
+     * f95, full vs nojiggle): DEF-footL [0.29, -0.82, 0.90] vs the clip
+     * pose [0.15, -0.03, 0.05], median 1169 mm over 122 leg bones,
+     * worst toes 1536 mm; the proof render showed the legs folded down
+     * out of frame while the physics-off control has them extended.
+     * The thigh is structural, not jiggle flesh — the thighs SURFACE
+     * zone carries the effect. Thigh chains are disabled here;
+     * breast/butt/hair/tail/skirt chains (true appendage flesh) are
+     * untouched. Same failure class as the belly guard above. */
+    boneEngine.chains.forEach(function (ch) {
+      if (ch.catId === 'thigh') ch.enabled = false;
+    });
   }
 
   /* Reference skeleton for IBM anchors (region zones). Multi-skin GLBs

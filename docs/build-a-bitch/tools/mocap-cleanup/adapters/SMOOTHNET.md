@@ -34,6 +34,7 @@
   no login: **11,103,523 bytes, sha256
   `e466a6a697709a0b1c8644467f99de3b2923b09a8d889316b5c25a7daa297635`**,
   valid PyTorch zip archive (`data.pkl` + encoder weights).
+  Re-verified by L5a on 2026-11-17 (same bytes, same sha256).
 - The other two upstream checkpoints (3DPW-SPIN, H36M-FCN) were NOT
   re-checked.
 - The 11 MB weights are NOT in the repo — this PR carries the run
@@ -43,29 +44,62 @@
 - Torch: system python has NO torch. CPU torch 2.15.0+cpu + numpy
   2.5.5 in a venv (the `smoothnet_run.py` subprocess target).
 
-## Bake-off results (waddle, 2026-11-16) — RAN
+## Bake-off results (waddle) — RAN, re-run 2026-11-17 (L5a, C-31)
 
-jerk RMS / amplitude retention, per signal:
+jerk RMS / amplitude retention, per signal. Input: 188 frames @
+29.97 fps, raw MediaPipe world landmarks from the waddle source
+(Facebook reel 2430215264052490, squishyymama). Landed record:
+`docs/build-a-bitch/tools/mocap-cleanup/proof/waddle_body_solve.json.bakeoff.json`
+(input `waddle_body_solve.json`, same directory).
 
 | signal | One Euro | SavGol | SmoothNet |
 |---|---|---|---|
-| root | 6.0 / 0.899 | 11.4 / 0.986 | **2.4 / 1.000** |
-| ankL | 104.4 / 0.929 | 143.5 / 0.973 | 7.3 / 0.794 |
-| ankR | 60.6 / 0.908 | 84.7 / 0.997 | 8.2 / 0.880 |
-| kneeL | 8.0 / 0.885 | 15.0 / 0.985 | 2.9 / 0.853 |
-| kneeR | 8.2 / 0.929 | 15.2 / 0.994 | 3.1 / 0.892 |
+| root | 0.77 / 0.838 | 1.14 / 0.978 | **0.11 / 0.442** |
+| ankL | 123.4 / 0.950 | 169.1 / 0.968 | **18.4 / 0.811** |
+| ankR | 121.2 / 0.880 | 162.8 / 0.990 | **20.6 / 0.918** |
+| kneeL | 58.5 / 0.891 | 88.6 / 0.982 | **9.8 / 0.803** |
+| kneeR | 65.4 / 0.868 | 90.7 / 0.991 | **11.0 / 0.884** |
+
+Winners (lowest jerk at ≥90% retention): root SavGol, ankL One
+Euro, ankR SmoothNet, kneeL SavGol, kneeR SavGol.
 
 Verdict: SmoothNet wins on jerk by an order of magnitude (ankles
-104 → 7), but compresses limb amplitude below the 0.90 bar
-(0.79–0.89). It wins outright on the root (jerk 2.4, retention
-1.000) and is a candidate for slow joints, NOT a drop-in replacement
-for the limb filter under the current gate. The pipeline stays One
-Euro + plant-aware SavGol for ankles. LAFAN1 walk SmoothNet
-bake-off: SmoothNet wins jerk everywhere (root 6.5, ankles 24–26)
-but eats amplitude everywhere — root retention 0.366 (it flattens
-the 3.4 m travel), limbs 0.81–0.84 — so all winners are SavGol.
-Record: lane `out/lafan1_smoothnet_bakeoff.json` +
-`out/lafan1_smoothnet_bakeoff.log`.
+123 → 18), but compresses limb amplitude below the 0.90 bar on 4/5
+signals (root 0.442 — it flattens root travel). It wins outright
+only on ankR (jerk 20.6, retention 0.918). The pipeline stays One
+Euro + plant-aware SavGol for ankles. NOTE on the superseded
+2026-11-16 table (root 6.0 / ankL 104.4 / …): that table was
+doc-only — no bake-off JSON ever landed — and used a different
+input (the W5 body-solve, not raw MediaPipe landmarks), so its
+numbers are not comparable frame-for-frame. The table above, backed
+by the landed JSON, supersedes it. The verdict shape is unchanged.
+
+## Bake-off results (LAFAN1 walk) — RAN
+
+jerk RMS / amplitude retention, per signal. Input: 180 frames @
+30 fps, LAFAN1 walk1 BVH → body-solve. Landed record:
+`docs/build-a-bitch/tools/mocap-cleanup/proof/lafan1_walk1_body_solve.json.bakeoff.json`.
+
+| signal | One Euro | SavGol | SmoothNet |
+|---|---|---|---|
+| root | 14.2 / 0.729 | 28.1 / 0.986 | **6.5 / 0.366** |
+| ankL | 38.5 / 0.798 | 58.7 / 0.994 | **24.2 / 0.831** |
+| ankR | 40.1 / 0.803 | 62.1 / 0.996 | **25.7 / 0.836** |
+| kneeL | 25.6 / 0.777 | 42.5 / 0.988 | **16.4 / 0.808** |
+| kneeR | 29.2 / 0.769 | 46.7 / 0.990 | **17.9 / 0.815** |
+
+Winners: ALL SavGol. SmoothNet wins jerk everywhere (root 6.5,
+ankles 24–26) but eats amplitude everywhere — root retention 0.366
+(it flattens the 3.4 m travel), limbs 0.81–0.84 — so all winners are
+SavGol. Re-run 2026-11-17 (L5a) reproduced these numbers from the
+same BVH → body-solve input; the landed JSON above is that run's
+record. (The 2026-11-16 record cited `lane
+out/lafan1_smoothnet_bakeoff.json`, which never landed in the repo.)
+
+Combined verdict (both clips): SmoothNet wins jerk on 10/10
+signals but loses amplitude on 9/10 — it over-flattens. Pipeline
+stays One Euro + plant-aware SavGol; SmoothNet only for ankR-class
+cases where amplitude loss is acceptable.
 
 ## Metric gate
 
@@ -75,6 +109,9 @@ silent swaps.
 
 ## Status
 
-**RAN** (2026-11-16, waddle + LAFAN1 walk bake-offs). Previously
-"NOT YET RUN" (adapter + contract landed 2026-11-09) — that status
-is now superseded by the runs above.
+**RAN** (2026-11-16, waddle + LAFAN1 walk bake-offs; re-run and
+landed 2026-11-17 by L5a, closing C-31). Previously "NOT YET RUN"
+(adapter + contract landed 2026-11-09) — that status is now
+superseded by the runs above. Landed proof:
+`docs/build-a-bitch/tools/mocap-cleanup/proof/waddle_body_solve.json.bakeoff.json`
+and `docs/build-a-bitch/tools/mocap-cleanup/proof/lafan1_walk1_body_solve.json.bakeoff.json`.

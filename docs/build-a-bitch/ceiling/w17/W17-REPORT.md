@@ -188,7 +188,7 @@ which needs a tools re-point + re-run); Da'Ree knee joint dress-covered.
 ## Payload (this PR)
 
 - `docs/build-a-bitch/ceiling/w17/W17-REPORT.md` (this file)
-- `squishyfx/presets/{kiriko,megami-served,megami-v25,vielra,mae-okyra,daree}.json`
+- `docs/build-a-bitch/squishyfx/presets/{kiriko,megami-served,megami-v25,vielra,mae-okyra,daree}.json` (moved from repo-root squishyfx/presets/ in the path-fix PR — same bytes)
   (kiriko/megami-* overwrite the existing SquishyFX presets, extending them)
 - `docs/build-a-bitch/ceiling/w17/<model>-{jcm,fans}.json` × 6 models (12 files)
 - `docs/build-a-bitch/ceiling/w8w9/<model>-tongue-tet.json` — kiriko, v25,

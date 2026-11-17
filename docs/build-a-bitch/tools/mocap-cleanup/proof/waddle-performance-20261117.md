@@ -12,14 +12,42 @@ re-shoot, and the gates. Companion docs: `waddle-walk.motion.md` (the solve
 description) and `../performance-retarget/body-gait/REEL-STUDY.md` (the
 frame-by-frame study). W5 pipeline: PR #203.
 
-## 1. Source — found on disk, verified
+## 1. Source — found on disk, verified two ways
 
 - Facebook reel **2430215264052490**, "How I be walking around the gym on
   leg day", **squishyymama**, performer Adri, posted 2026-11-05.
+- IDENTIFIED TWO WAYS (2026-11-17): (1) live collection — the owner's saved
+  collection "dwerk and giggle" (collection 1634141741592461) on his Real M.
+  Heavensent Facebook account, page 5 of the facebook-cli saved-list scan:
+  savable_id 2430215264052490, title "squishyymama's Video", type reel,
+  saved 2026-11-08T23:11:01-05:00 (scan saved under the Stream E workdir,
+  `collection-scan/1634141741592461_reel/page05.json`). The "pools" are the
+  owner's saved collections, not a file — no Facebook URL pool file exists
+  on disk (searched: `find -iname "*pool*"`, P4 workdir, W5 docs,
+  video-downloader log, video-mocap/, _fb-reels-2, repo video-motion-study
+  15–58 pool of 44 videos, memory). (2) repo records —
+  `REEL-STUDY.md` names the same reel ID + creator + title, 188/188 frames
+  MediaPipe-tracked; `visual/practice/SOURCES.md`: "supplied by the owner
+  2026-11-08". Post read: owner squishyymama (id 61594706430932), post_id
+  122120465847490214, created 2026-11-05T21:29:27-05:00, public, 50 comments.
+  Outfit (study note): mint green fitted long-sleeve crop top, baggy gray
+  cargo pants worn low, black underwear visible above pants, beige chunky
+  sneakers. (The re-shoot renders Adri bare — the GLB has no clothes; a
+  known limit, not a lane fix.)
 - Raw file: `~/workspace/_glute-study-20261108/reel.mp4` — AV1, 1440x2560,
   29.97 fps, **188 frames**, 6.29 s, 2,409,537 B,
-  md5 `5450c221ae0e4b8495445723a2d73bf4`. Downloaded 2026-11-08 via yt-dlp
-  (Facebook connector post-read failed 404; yt-dlp succeeded).
+  md5 `5450c221ae0e4b8495445723a2d73bf4`,
+  sha256 `a6be577bf31f98944df39cf1bed4ffef092194ec2106cf2d8e0fed1f2e1e96c9`.
+  Downloaded 2026-11-08 via yt-dlp 2026.10.26 (Facebook connector post-read
+  failed 404; yt-dlp succeeded). A fresh yt-dlp attempt on the canonical URL
+  on 2026-11-17 FAILED — `[facebook] 2430215264052490: Cannot parse data`
+  (one real attempt, exact error recorded); the route that worked 2026-11-08
+  no longer parses this reel, so the Nov 8 file is the surviving copy.
+  VERIFIED as the tracked source: frames extracted from it match
+  `_glute-study-20261108/frames/` PIXEL-IDENTICAL (mean|diff| = 0.00 at
+  f0/f50/f100/f160) — it is the exact file the 188-frame MediaPipe track was
+  computed from. NOTE: `frames_adri/` in the v2 workdir are RENDER frames,
+  not source frames (viewed f0050: Adri model, textured).
 - Tracks: `landmarks.json` — MediaPipe Pose Landmarker (heavy), 188/188
   frames, all 33 points, image + world landmarks. 188 extracted frames in
   `frames/`. Full study: `~/workspace/_glute-study-20261108/STUDY.md`.

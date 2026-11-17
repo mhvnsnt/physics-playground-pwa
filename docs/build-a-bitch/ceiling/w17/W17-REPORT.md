@@ -6,7 +6,7 @@ rolled out to the other five top-ranked models. Native topology is the floor
 throughout — nothing decimated, proxied, or stripped. Video/GLB bytes are
 held at the W17 workdir, never in git.
 
-PR: TBD — filled on the branch before merge (Tool 1/2/3 amend pattern).
+PR: #221 — https://github.com/mhvnsnt/physics-playground-pwa/pull/221
 
 ## Coverage matrix (model × system)
 

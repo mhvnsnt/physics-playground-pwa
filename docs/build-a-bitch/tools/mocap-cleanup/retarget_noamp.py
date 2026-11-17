@@ -27,7 +27,7 @@ strip_secondary.py. This module removes both defects structurally:
     -> filter -> plant/IK -> this retargeter. The conversion that caused
     the wrist teleports is dead; pop_repair is its replacement.
 
-Method (FK chain mode). Two frames, selected by --frame:
+Method (FK chain mode). Three frames, selected by --frame:
   world (default, stock behaviour — Adri/Kiriko/W11 validated):
     Q_target_world(t) = Q_src_world(t) * inv(Q_src_rest_world) * A *
                         Q_target_rest_world
@@ -67,6 +67,30 @@ Method (FK chain mode). Two frames, selected by --frame:
     2.26 m frame at the same angular swing, not an error.
     Default stays world so every validated Adri/Kiriko lane reproduces
     bit-identical output unless --frame mean is passed.
+  hybrid (added 2026-11-17, Stream C, measured): per-bone split — the
+    AXIAL chain (hips/spine1/spine2/chest/neck/head) uses the mean
+    formula, the LIMBS use the world formula. WHY (measured on LAFAN1
+    walk3_subject4, retarget onto Kiriko): the source GLB's rest pose
+    is degenerate — every rest bone direction is +X (the LAFAN1 BVH is
+    X-up; the BVH import/export leaves the skeleton lying flat along
+    +X) — so the world frame's A = qbetween(dt, ds) is a bogus ~90 deg
+    rotation on the whole axial chain (spine1/spine2/chest/neck A =
+    90.0 deg exactly, hips 105.4 deg), and the per-bone A mismatches
+    bake in as constant local rotations (head 58-69 deg, neck 43-49
+    deg, abdomenLower 87.2 deg — the held defective proof video).
+    Mean mode fixes the axial chain (constant component of head/neck
+    local deltas 0.86/0.13 deg, world-orientation excursions matching
+    the source) but leaves the limbs in the target's rest pose —
+    Kiriko's rest is A-pose (upperarm 42 deg out), so mean-mode arms
+    stay out ~42 deg instead of hanging down and swinging like the
+    source. World mode gets the limbs right (segment directions match
+    the source exactly, arms down and swinging in the render) and the
+    axial chain wrong; hybrid takes each from the mode that is right
+    for it. Per-bone world orientations are set independently by each
+    formula and locals are derived top-down in ORDER, so the split is
+    exact — no merge step. Gate a hybrid retarget on: absolute-pose
+    CONSTANT component < 10 deg on axial bones, limb bone-direction
+    medians < 5 deg, MAX RESIDUAL <= ~3 deg, gait FFT match.
 Local rotation = inv(parent_world(t)) * Q_target_world(t). Root
 translation is not transferred (in-place clip — drive the character at
 foot-derived speeds, not source root speeds, or feet slide).
@@ -97,7 +121,7 @@ with anchors in the TARGET model's space. No plants file -> no IK pass.
 Usage:
   retarget_noamp.py <source.glb> <clip name> <target.glb> <out.glb>
       [--fps 30] [--name NAME] [--allow-twist-follow] [--plants FILE]
-      [--drop-frozen] [--frame {world,mean}] [--twins FILE]
+      [--drop-frozen] [--frame {world,mean,hybrid}] [--twins FILE]
 """
 import json
 import re
@@ -472,13 +496,18 @@ def main():
     ap.add_argument("--plants", default=None,
                     help="JSON file of hand-plant ranges + anchors "
                          "for the two-bone IK pass")
-    ap.add_argument("--frame", choices=["world", "mean"], default="world",
+    ap.add_argument("--frame", choices=["world", "mean", "hybrid"],
+                    default="world",
                     help="retarget frame: world = stock world-space rest-delta "
                          "(Adri/Kiriko validated default); mean = mean-pose "
                          "reference transfer (required when the source rest "
                          "pose is degenerate / the target rest does not "
                          "coincide with the source rest in world space — "
-                         "Mae Okyra)")
+                         "Mae Okyra); hybrid = axial chain (hips/spine/neck/"
+                         "head) by mean, limbs by world (Stream C LAFAN1: "
+                         "world A is bogus ~90 deg on the axial chain "
+                         "because the source rest is degenerate +X, but "
+                         "world gets limb directions exactly right)")
     ap.add_argument("--twins", default=None,
                     help="JSON file mapping a primary role to parallel-branch "
                          "node names that receive the same source world-delta "
@@ -548,8 +577,10 @@ def main():
     # Mean-pose reference: source world orientations for every frame,
     # per mapped bone, averaged. Computed once here (the main loop
     # recomputes Ws per frame; this pass only builds the reference).
+    # Needed for --frame mean (all bones) and --frame hybrid (axial only).
+    AXIAL_KEYS = {"hips", "spine1", "spine2", "chest", "neck", "head"}
     Wmean = {}
-    if a.frame == "mean":
+    if a.frame in ("mean", "hybrid"):
         for k in keys:
             si = sm[k]
             arr = np.empty((len(T), 4))
@@ -563,7 +594,14 @@ def main():
         si, ti = sm[k], tm[k]
         Rs = S.world(si)[1]
         Rt = Tg.world(ti)[1]
-        if a.frame == "mean":
+        # Per-bone frame: mean for axial keys under hybrid (world A is
+        # bogus ~90 deg there), world for limbs (A maps the rest pose
+        # onto the source directions exactly). Pure mean => mean for
+        # all; pure world => world for all. M set => mean formula for
+        # this bone; M None => world formula.
+        use_mean = (a.frame == "mean" or
+                    (a.frame == "hybrid" and k in AXIAL_KEYS))
+        if use_mean:
             # Frame map M = Rt * inv(Wmean); A unused (identity).
             A = np.array([0, 0, 0, 1.0])
             M = qmul(Rt, qinv(Wmean[k]))
@@ -576,7 +614,7 @@ def main():
         tw = []
         for tn in twins.get(k, []):
             Rt_t = Tg.world(tn)[1]
-            if a.frame == "mean":
+            if use_mean:
                 A_t = np.array([0, 0, 0, 1.0])
                 M_t = qmul(Rt_t, qinv(Wmean[k]))
             else:
@@ -601,7 +639,7 @@ def main():
             si, ti = sm[k], tm[k]
             Rs, A, Rt, M, tw = pre[k]
             Ws = S.world(si, sover)[1]
-            if a.frame == "mean":
+            if M is not None:
                 Q = qmul(M, Ws)
             else:
                 Q = qmul(qmul(qmul(Ws, qinv(Rs)), A), Rt)
@@ -619,7 +657,7 @@ def main():
             # already includes any earlier twin/primary (e.g. hand.l's
             # parent forearm.l is a twin computed earlier this frame).
             for tn, A_t, Rt_t, M_t in tw:
-                if a.frame == "mean":
+                if M_t is not None:
                     Q_t = qmul(M_t, Ws)
                 else:
                     Q_t = qmul(qmul(qmul(Ws, qinv(Rs)), A_t), Rt_t)
@@ -741,8 +779,11 @@ def main():
           "extras": {"source": f"{a.src}#{a.clip}",
                      "method": "docs/build-a-bitch/tools/mocap-cleanup/"
                                "retarget_noamp.py " +
-                               ("world-space rest-delta" if a.frame == "world"
-                                else "mean-pose-reference transfer") +
+                               {"world": "world-space rest-delta",
+                                "mean": "mean-pose-reference transfer",
+                                "hybrid": "hybrid frame (axial chain by "
+                                          "mean-pose-reference, limbs by "
+                                          "world-space rest-delta)"}[a.frame] +
                                ", AMP OFF, primary-only",
                      "frame": a.frame,
                      "twins": {k: [tj["nodes"][i].get("name") for i in ns]

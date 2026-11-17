@@ -1,0 +1,85 @@
+{
+ "engine": "workbench",
+ "resolution": [
+  1280,
+  720
+ ],
+ "fps": 24,
+ "removed_helpers": [
+  "cs_cube_solid",
+  "cs_cube_solid_offset",
+  "cs_user_c_shoulder.l",
+  "cs_user_c_shoulder.r",
+  "cs_user_c_toes_index_ik_tar.r",
+  "Icosphere",
+  "Icosphere.001",
+  "cs_cube_solid",
+  "cs_cube_solid_offset",
+  "cs_user_c_shoulder.l",
+  "cs_user_c_shoulder.r",
+  "cs_user_c_toes_index_ik_tar.r",
+  "Icosphere",
+  "Icosphere.001",
+  "cs_cube_solid",
+  "cs_cube_solid_offset",
+  "cs_user_c_shoulder.l",
+  "cs_user_c_shoulder.r",
+  "cs_user_c_toes_index_ik_tar.r",
+  "Icosphere",
+  "Icosphere.001"
+ ],
+ "textured_materials": {
+  "walk": "7/11",
+  "tools": "7/11",
+  "hand": "7/11"
+ },
+ "framing": {
+  "walk": {
+   "dist_start": 7.735,
+   "dist_final": 13.529,
+   "iterations": 5,
+   "worst_margin_overflow": 0.0,
+   "pass": true
+  },
+  "knee": {
+   "dist_start": 1.3,
+   "dist_final": 4.573,
+   "iterations": 10,
+   "worst_margin_overflow": 0.0,
+   "pass": true
+  },
+  "elbow": {
+   "dist_start": 1.3,
+   "dist_final": 2.274,
+   "iterations": 5,
+   "worst_margin_overflow": 0.0,
+   "pass": true
+  }
+ },
+ "garment_hidden_knee": [],
+ "model": "mae-okyra",
+ "frames": 81,
+ "segments": [
+  [
+   "walk LAFAN1_walk1_MaeOkyra",
+   0,
+   48
+  ],
+  [
+   "knee bent (fans+keys live)",
+   48,
+   12
+  ],
+  [
+   "elbow bent (fans+keys live)",
+   60,
+   9
+  ],
+  [
+   "hand hook-take",
+   69,
+   12
+  ]
+ ],
+ "skip_knee": false
+}

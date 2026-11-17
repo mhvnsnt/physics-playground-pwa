@@ -1,44 +1,44 @@
 mapped 20/20: ['hips', 'spine1', 'spine2', 'chest', 'neck', 'head', 'shoulder.L', 'upperarm.L', 'forearm.L', 'hand.L', 'thigh.L', 'shin.L', 'foot.L', 'shoulder.R', 'upperarm.R', 'forearm.R', 'hand.R', 'thigh.R', 'shin.R', 'foot.R']
 frames src=181 (times 0.00-6.00s)
 per-bone world-delta (median const offset, max residual deg):
-  hips: offset 158.73 residual 0.397
-  spine1: offset 21.923 residual 0.277
-  spine2: offset 6.039 residual 0.118
-  chest: offset 14.152 residual 0.218
-  neck: offset 17.338 residual 0.176
-  head: offset 89.515 residual 0.381
-  shoulder.L: offset 90.798 residual 0.257
-  upperarm.L: offset 3.258 residual 0.757
-  forearm.L: offset 5.16 residual 0.883
-  hand.L: offset 44.356 residual 0.76
-  thigh.L: offset 175.422 residual 0.887
+  hips: offset 176.163 residual 0.281
+  spine1: offset 90.393 residual 0.309
+  spine2: offset 90.451 residual 0.227
+  chest: offset 90.551 residual 0.301
+  neck: offset 96.039 residual 0.187
+  head: offset 84.851 residual 0.265
+  shoulder.L: offset 90.798 residual 0.256
+  upperarm.L: offset 3.258 residual 0.755
+  forearm.L: offset 5.16 residual 0.882
+  hand.L: offset 44.356 residual 0.758
+  thigh.L: offset 175.422 residual 0.891
   shin.L: offset 173.275 residual 0.58
   foot.L: offset 127.305 residual 2.197
-  shoulder.R: offset 163.072 residual 0.207
+  shoulder.R: offset 163.072 residual 0.201
   upperarm.R: offset 3.31 residual 0.822
   forearm.R: offset 35.698 residual 0.868
-  hand.R: offset 136.121 residual 0.854
-  thigh.R: offset 174.726 residual 1.368
+  hand.R: offset 136.121 residual 0.847
+  thigh.R: offset 174.726 residual 1.367
   shin.R: offset 166.29 residual 0.772
-  foot.R: offset 139.189 residual 1.905
+  foot.R: offset 139.19 residual 1.897
 MAX RESIDUAL (AMP check, want ~0): 2.197 deg
 gait FFT src=0.83 Hz tgt=0.83 Hz
 src foot height: L 0.098-0.282 R 0.086-0.308 (m, world Y)
-tgt foot height: L 0.066-0.283 R 0.112-0.353 (m, world Y)
+tgt foot height: L 0.075-0.291 R 0.075-0.326 (m, world Y)
 bone-direction angle src vs tgt (deg, median / max over frames):
-  hips: median 0.07 max 0.44
-  spine1: median 0.05 max 0.27
-  spine2: median 0.03 max 0.11
-  chest: median 0.03 max 0.34
-  neck: median 0.07 max 0.53
-  shoulder.L: median 0.08 max 0.42
+  hips: median 66.86 max 76.06
+  spine1: median 18.70 max 24.37
+  spine2: median 13.62 max 20.41
+  chest: median 8.98 max 16.16
+  neck: median 42.54 max 75.85
+  shoulder.L: median 0.08 max 0.43
   upperarm.L: median 0.08 max 0.49
-  forearm.L: median 0.11 max 0.59
+  forearm.L: median 0.11 max 0.60
   thigh.L: median 0.09 max 0.71
-  shin.L: median 0.13 max 1.74
+  shin.L: median 0.12 max 1.74
   shoulder.R: median 0.07 max 0.47
   upperarm.R: median 0.07 max 0.44
   forearm.R: median 0.11 max 0.66
   thigh.R: median 0.11 max 0.84
-  shin.R: median 0.11 max 2.09
-WORST median bone-direction angle: 0.13 deg (want <5)
+  shin.R: median 0.10 max 2.09
+WORST median bone-direction angle: 66.86 deg (want <5)

@@ -1,5 +1,7 @@
 # W17 Knee Fix — Mae Okyra + Megami v25 (follow-up to PR #221)
 
+**PR #223** — branch `ceiling/w17-knee-fix`.
+
 **Status: DONE, both knees bend. Videos re-shot at the proof standard
 (1280x720, 24 fps, textures on).**
 

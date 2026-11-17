@@ -162,6 +162,16 @@ function buildZoneMask(geo, boneIndexByName, zoneDef, anchorPos) {
   var found = [], missing = [];
   var si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight;
   var names = zoneDef.source || (zoneDef.region && zoneDef.region.anchors) || [];
+  /* P3 fix (2026-11-17): a zone source may be a single bone name as a
+   * STRING, or a slash-joined pair ('DEF-thigh.L/R', 'abdomenLower/Upper
+   * region mask') — the Adri preset stores them that way, and the
+   * pre-wipe staged copy handled them (the pilot's Adri glute slap
+   * rippled). The copy restored from main calls names.forEach directly
+   * and throws 'names.forEach is not a function' on a string, killing
+   * attach() for Adri (all zones) and Kiriko (face_cheek_R). Split a
+   * string on '/'; descriptive fragments simply miss the bone lookup
+   * and land in missingJoints, which is the honest outcome. */
+  if (typeof names === 'string') names = names.split('/');
   var wanted = {};
   names.forEach(function (nm) {
     /* boneIndexByName is keyed by normName(); resolve the preset's raw
@@ -169,7 +179,40 @@ function buildZoneMask(geo, boneIndexByName, zoneDef, anchorPos) {
     var idx = boneIndexByName[normName(nm)];
     if (idx == null) idx = boneIndexByName[nm];
     if (idx != null) { wanted[idx] = 1; found.push(nm); }
-    else missing.push(nm);
+    else {
+      /* P3 fix (2026-11-17): descriptive zone sources ('pelvis/thigh
+       * region mask') name a REGION, not a literal bone — the Adri
+       * preset stores them that way and the pre-wipe staged copy resolved
+       * them (the pilot's Adri glute slap rippled). The copy restored
+       * from main drops such zones entirely ('no zone glutes' at slap
+       * time), because the GLB's bones are DEF-prefixed ('DEF-pelvisL')
+       * and driver-suffixed ('abdomenLower(drv)'). Fall back to a
+       * contains-match on the normalized name: only bones that actually
+       * skin verts can contribute (the mask loop sums skin weights), so
+       * extra candidates (IK poles, drivers) are harmless. */
+      var frag = normName(nm);
+      var hits = 0;
+      if (frag.length >= 4) {
+        /* P3 fix 2 (2026-11-17): descriptive fragments like 'thigh region
+         * mask' name a region in WORDS — 'thigh' is the bone fragment,
+         * 'region'/'mask' are prose. The pelvis bones found by the plain
+         * contains-match skin NOTHING on the Adri GLB (measured: glutes
+         * weld=0 with pelvis ~4), while the thigh bones skin the
+         * gluteal fold — so match each word >= 4 chars and union them.
+         * NOTE: split the RAW name — normName() already stripped the
+         * separators, so splitting the normalized fragment finds nothing. */
+        var words = String(nm).split(/[^A-Za-z0-9]+/).map(normName).filter(function (w) { return w.length >= 4; });
+        if (!words.length) words = [frag];
+        Object.keys(boneIndexByName).forEach(function (key) {
+          if (hits >= 8) return;
+          for (var wi = 0; wi < words.length; wi++) {
+            if (key.indexOf(words[wi]) !== -1) { wanted[boneIndexByName[key]] = 1; hits++; break; }
+          }
+        });
+      }
+      if (hits) found.push(nm + ' ~' + hits);
+      else missing.push(nm);
+    }
   });
   /* NOTE (measured 2026-11-16): glTF-Transform exports interleave vertex
    * attributes, so `.array[v*4+k]` reads GARBAGE for skinIndex/skinWeight

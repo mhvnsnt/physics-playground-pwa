@@ -166,7 +166,13 @@ function stepFrame() {
   model.updateMatrixWorld(true);
   /* THE LAYER, every frame, fixed order (see body-physics.js):
    * FSMP.step -> SquishyFX.step (incl. JiggleEngine) -> XPBD skin step
-   * -> containment clamp. */
+   * -> containment clamp. On frame 0 only, warmup(30) first: attach
+   * happened at the bind pose and the clip teleports the bones to
+   * frame 0 in one setTime jump — the FSMP dynamic bodies need steps
+   * at the new pose to converge (measured: 1.31 m breast bone-rig gap
+   * on frame 0 without warmup, a visible needle spike; 30 steps at
+   * the fixed frame-0 pose closes it and frame 0 renders clean). */
+  if (i === 0) bp.warmup(30, dt);
   var report = bp.step(dt);
   bp.markRendered();
   setCamera(i);

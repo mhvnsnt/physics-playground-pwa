@@ -132,13 +132,22 @@ function zonePeakMm(zone, scaleF) {
 /* radial falloff is 0 everywhere and a region zone contributes no     */
 /* particles.                                                          */
 /*                                                                     */
-/* Shape memory: XPBDWorld anchors pull toward world.rest, and its     */
-/* Verlet predict derives velocity from (pos - prev). Both are         */
-/* re-based every frame — rest := seeded skinned positions (anchors    */
-/* hold the CURRENT posed shape, not the bind pose) and prev :=        */
-/* previous frame's seed (velocity is skeletal motion only, not last   */
-/* frame's correction). Without the re-base the anchors would drag the */
-/* skin toward the T-pose.                                             */
+/* Shape memory: XPBDWorld anchors pull toward world.rest, its edges
+ * toward their rest lengths, and its Verlet predict derives velocity
+ * from (pos - prev). All three are re-based every frame from the
+ * CURRENT seeded pose — rest := seeded skinned positions (anchors hold
+ * the CURRENT posed shape, not the bind pose), edge rests := seeded
+ * edge lengths (FIX X2, 2026-11-17: bind-length edges dragged the
+ * posed skin back toward the T-pose, 39-121 mm violations), and
+ * prev := seeded (FIX X3, 2026-11-17: prev was the PREVIOUS frame's
+ * seed, so the solver advanced particles by the skeletal velocity and
+ * the write-back baked 50-80% of each frame's skeletal displacement
+ * into the skin — metre-scale corrections on fast motion. With
+ * prev = seeded the solver starts from the exact seeded shape and the
+ * write-back is CONTACT RESPONSE ONLY — capsule pushes and
+ * self-collision, which is this layer's job; SquishyFX owns motion
+ * jiggle). Without the re-base the anchors would drag the skin
+ * toward the T-pose. */
 /*                                                                     */
 /* Write-back: the correction is added into the SquishyFX displacement */
 /* attribute AFTER sqfx.step() rewrites it each frame — ONE surface-   */
@@ -394,11 +403,33 @@ function buildXpbdAdapter(THREE, root, mesh, preset, sqfx, xpbdSkin, opts, sqfxM
       seeded[p3 * 3] = _v.x; seeded[p3 * 3 + 1] = _v.y; seeded[p3 * 3 + 2] = _v.z;
     }
     /* Re-base the solver on the current pose: anchors hold the CURRENT
-     * shape, velocity is skeletal motion only (see §4 header). */
+     * shape (see §4 header for the X2/X3 fixes and why). */
     skin.world.pos.set(seeded);
     skin.world.rest.set(seeded);
-    if (hasPrevSeed) skin.world.prev.set(prevSeed);
-    else skin.world.prev.set(seeded);
+    /* FIX X2 (2026-11-17): re-base edge rest lengths to the SEEDED
+     * (posed) lengths every frame. The edges were built with BIND rest
+     * lengths and _solveEdges enforces them forever (stiffness 0.6,
+     * 8 substeps + final passes), so the solver dragged the posed skin
+     * back toward the bind shape. With rests re-based, edges preserve
+     * the CURRENT posed shape and only resist solver-introduced
+     * distortion within the step (capsule pushes, self-collision) —
+     * pure contact-response semantics: the skeleton defines the shape,
+     * XPBD resolves contacts on top. */
+    var _edges = skin.world.edges;
+    for (var _ei = 0; _ei < _edges.length; _ei++) {
+      var _e = _edges[_ei];
+      var _ex = seeded[_e.j * 3] - seeded[_e.i * 3];
+      var _ey = seeded[_e.j * 3 + 1] - seeded[_e.i * 3 + 1];
+      var _ez = seeded[_e.j * 3 + 2] - seeded[_e.i * 3 + 2];
+      _e.rest = Math.sqrt(_ex * _ex + _ey * _ey + _ez * _ez);
+    }
+    /* FIX X3 (2026-11-17, supersedes the X1 per-substep re-base tried
+     * in isolation): zero the solver velocity every frame — prev =
+     * seeded. Measured (iso12): with prev = previous frame's seed the
+     * write-back baked 50-80% of the per-frame skeletal displacement
+     * into the skin (worst-vert frameDelta 256-525 mm -> corrections
+     * 189-389 mm). prevSeed is still tracked (kept for diagnostics). */
+    skin.world.prev.set(seeded);
     prevSeed.set(seeded);
     hasPrevSeed = true;
   }
@@ -516,7 +547,7 @@ function attach(THREE, root, preset, opts) {
     fsmp: null, xpbd: null,
     status: status, time: 0, framesStepped: 0, framesRendered: 0,
     lastReport: null, ready: null,
-    step: step, poke: poke, markRendered: markRendered,
+    step: step, warmup: warmup, poke: poke, markRendered: markRendered,
     getReport: getReport, detach: detach
   };
 
@@ -597,6 +628,28 @@ function attach(THREE, root, preset, opts) {
       physicsOffFrames: Math.max(0, handle.framesRendered - handle.framesStepped)
     };
     return handle.lastReport;
+  }
+
+  /* warmup(n, dt) — settle the dynamic subsystems at the CURRENT pose
+   * before the first rendered frame. Attach happens at the bind pose;
+   * the clip then teleports the bones to frame 0 in one setTime jump,
+   * and the FSMP dynamic bodies need steps at the new pose to converge
+   * (measured: breast bone-rig gap 1.31 m on frame 0 without warmup —
+   * a visible needle spike; 30 steps at the fixed frame-0 pose closes
+   * it and frame 0 renders clean, iso11). Steps the subsystems directly
+   * (FSMP -> SquishyFX -> XPBD), NOT through step(): warmup steps are
+   * not counted in framesStepped and produce no report. Call AFTER
+   * posing the first frame, BEFORE the first render (the proof harness
+   * does this on frame 0). */
+  function warmup(n, dt) {
+    n = (n == null ? 30 : n); dt = dt || 1 / 29.97;
+    var xpbdReport = null;
+    for (var k = 0; k < n; k++) {
+      if (handle.fsmp) { try { handle.fsmp.step(dt); } catch (e) {} }
+      try { sqfx.step(dt); } catch (e) {}
+      if (handle.xpbd) { try { xpbdReport = handle.xpbd.step(dt); } catch (e) {} }
+    }
+    return xpbdReport;
   }
 
   /* One poke fans out to every layer that can take it:

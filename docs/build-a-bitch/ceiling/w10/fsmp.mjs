@@ -765,7 +765,7 @@ export function readTransform(sys, timeStep) {
       bone.rig.updateInertiaTensor();
     } else if (bone.isKinematic()) {
       // Kinematic path: velocities derived from the pose delta (S4 §7.1
-      // step 6). The rig itself is moved by Bullet integration.
+      // step 6).
       const cur = bone.rig.getWorldTransform();
       const curQ = cur.getRotation();
       const curP = cur.getOrigin();
@@ -778,6 +778,22 @@ export function readTransform(sys, timeStep) {
       bone.rig.setAngularVelocity(ammoVec(Ammo, angVel));
       bone.rig.setInterpolationLinearVelocity(ammoVec(Ammo, linVel));
       bone.rig.setInterpolationAngularVelocity(ammoVec(Ammo, angVel));
+      // FIX F-FSMP (Stream D, 2026-11-17): ALSO seat the rig at the
+      // animated pose (all three stores, via setRigTransform). The
+      // velocities alone do NOT move a kinematic body in this Ammo
+      // build: predictUnconstraintMotion skips kinematic bodies and
+      // integrateTransforms re-derives the transform from the (stale)
+      // motion state, so without seating the rigs stay frozen at their
+      // reset (bind) pose forever - measured: breast rigs identical at
+      // [0.08, 1.32, 0.07] across every frame/combo/run while the
+      // skeleton moves metres, and writeTransform then writes ~1.5 m
+      // local offsets that JiggleEngine swings into needle spikes.
+      // The C++ teleports kinematic bodies to the animated pose each
+      // frame; the port only did the velocity half. Seating here keeps
+      // the derived velocities (solver still sees the motion) and makes
+      // the rig FOLLOW the skeleton. Must run AFTER the velocity sets
+      // above (they were derived from the pre-seat transform).
+      setRigTransform(bone, destT);
     }
     // Dynamic bones: nothing on a normal frame (S4 §7.1 step 7).
   }

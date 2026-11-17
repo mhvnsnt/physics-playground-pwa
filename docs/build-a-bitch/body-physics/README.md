@@ -14,6 +14,9 @@ ships with the physics off. Stream D, OWNER-FIXES 2026-11-17.
 var bp = BodyPhysics.attach(THREE, root, preset, opts);
 await bp.ready;            // FSMP + XPBD join asynchronously; SquishyFX is live immediately
 bp.step(dt);               // EVERY rendered frame, in this fixed order
+bp.warmup(30, dt);         // ONCE, after posing the first frame, before the
+                           // first render — settles the FSMP dynamic bodies
+                           // at the clip pose (see Spike fix below)
 bp.poke(point, dir, force01, { zone, fsmpBone });
 bp.markRendered();         // once per rendered frame — the always-on check
 bp.getReport();            // per-frame peaks, collisions, physicsOffFrames
@@ -25,7 +28,7 @@ bp.detach();               // restores the mesh exactly
 | System | Source | Role in the layer | How it is reached |
 |---|---|---|---|
 | SquishyFX surface jiggle/ripple | `lab/core/squishyfx.js` (PR #205, harness v2 #234) | Fat jiggle / ripple / slap on the mesh surface (Verlet lattice, native topology; zones from the mesh's OWN skin weights; region masks where no bone exists — glutes from pelvis/thigh weights, belly from abdomen region mask) | `SquishyFX.attach(THREE, root, preset)` — REQUIRED. Without it there is no displacement channel, so `attach()` returns `{ok:false}`. |
-| JiggleEngine bone springs | `lab/core/jiggle-engine.js` | Bone-chain ropes (breast/butt/thigh/belly/hair/tail/skirt by bone-name regex) | As `sqfx.boneEngine` — SquishyFX creates it internally from `preset.bone` (defaults stiffness 60 / damping 1.4 when the preset has no bone block). **This layer NEVER creates a second JiggleEngine.** |
+| JiggleEngine bone springs | `lab/core/jiggle-engine.js` | Bone-chain ropes (breast/butt/thigh/belly/hair/tail/skirt by bone-name regex) | As `sqfx.boneEngine` — SquishyFX creates it internally from `preset.bone` (defaults stiffness 60 / damping 1.4 when the preset has no bone block). **This layer NEVER creates a second JiggleEngine.** Thigh + belly chains are DISABLED by SquishyFX's attach guard (limb/spine segments are structural, not jiggle flesh — see Spike fix); breast/butt/hair/tail/skirt chains stay live. |
 | FSMP bone physics | `lab/core/fsmp.js` + `docs/build-a-bitch/ceiling/w10/` (PRs #224/#226/#229/#230) | Bullet rigid-body bone chains + cheek lattice + tongue SDF | `FSMP.attach(THREE, skinnedMesh, {baseUrl})`, async. **Adri-only**: the loader's assets are hardcoded Adri (`adri-fsmp.xml`, `cheek-grid.json`, `adri-cbpc.json`, `tongue-anchors.json`, `adri-teeth-sdf-probes.json`). Other models report `fsmp: 'not-configured'` until per-model XML + assets exist. Never invent an XML. GPL-3.0, LICENSE carried in `w10/`. |
 | XPBD soft-body + self-collision | `lab/core/xpbd.js` + `docs/build-a-bitch/ceiling/w8w9/xpbd-skin.mjs` + `xpbd-core.mjs` (PR #209, fix #210) | Skin response: self-collision, capsule contacts, SDF contacts, friction | The layer's **adapter** (`buildXpbdAdapter`, inside `body-physics.js`) — the ONLY new solver-adjacent code. It builds ONE skin world from the SquishyFX zone-vertex union (same zone definition, two solvers), seeds it every frame from CPU-skinned mesh-local positions, teleports capsule colliders from bones (`preset.collision.capsules`: `{boneA, boneB, radius_m}`), steps it, and writes the correction back through the SquishyFX displacement channel (ONE surface-write channel). Edges, anchors, self-collision, capsule solve and friction come from the imported modules UNCHANGED. |
 
@@ -141,16 +144,24 @@ instead of guessing (see Residuals).
 
 `proof-harness/harness.html` + `proof-harness/capture.py` — the harness
 loads the Adri GLB + the baked clip + the camera sidecar, attaches
-BodyPhysics, steps it every frame (mixer scrubbed by absolute time, no
-drift, no loop), and the capture script screenshots 188 frames @ 29.97
-fps (1280x720) via Playwright (same vehicle as the w8w9 XPBD proof
-capture), writes `proof/report.json` (per-frame zone peaks, collision
-events, physicsOffFrames) and the proof video
+BodyPhysics, calls `bp.warmup(30, dt)` after posing frame 0, steps it
+every frame (mixer scrubbed by absolute time, no drift, no loop), and
+the capture script screenshots 188 frames @ 29.97 fps (1280x720) via
+Playwright (same vehicle as the w8w9 XPBD proof capture), writes
+`proof/report.json` (per-frame zone peaks, collision events,
+physicsOffFrames) and the proof video
 `proof/adri-waddle-bodyphysics-20261117.mp4` + `proof/filmstrip.png`
 (every 6th frame, whole motion arc). The capture exits non-zero unless
-all 188 frames land AND physicsOffFrames == 0. Full-motion review
-(every 6th frame filmstrip + whole-arc watch) gates every proof video —
-sampled stills alone are NOT a gate (owner rule 2026-11-17 ~06:21 EST).
+all 188 frames land AND physicsOffFrames == 0 AND no blank frames.
+Resume: existing frames are kept and the run restarts at the first
+missing frame (fast-forwarding the harness, no screenshots); blank
+frames (solid-background readback failures) are detected with PIL,
+re-rendered + re-shot once, and recorded; a browser crash restarts the
+browser (max 3) and resumes. Frames go to a /tmp dir (direct-to-repo
+law), the video is assembled from them, streamed up, and the frames
+deleted at once. Full-motion review (every 6th frame filmstrip +
+whole-arc watch) gates every proof video — sampled stills alone are NOT
+a gate (owner rule 2026-11-17 ~06:21 EST).
 
 ## Licences (logged honestly, never a gate)
 
@@ -188,6 +199,77 @@ inventory files, not assumed)
    native `AnimationClip.parse` format; a GLB container adds nothing
    the harness needs.
 
+## Spike fix (PR #2, 2026-11-17 — the first capture mangled from frame 0)
+
+The pre-fix layer rendered giant stretched spikes from frame 0 (physics
+OFF control intact). Isolated by subsystem elimination (iso4–iso12,
+Adri waddle frames 0–4, own-eyes on every combo):
+
+- **SquishyFX: CLEAN.** sqfx-only frames 0–4 intact, zones all 0, no wild
+  bones. The spikes were not SquishyFX.
+- **FSMP root cause — kinematic rigs frozen at bind** (`w10/fsmp.mjs`,
+  FIX F-FSMP): the port's `readTransform` kinematic path only derived
+  velocities from the pose delta and never seated the transform; this
+  Ammo build re-derives a kinematic body's transform from its (stale)
+  motion state and `predictUnconstraintMotion` skips kinematic bodies.
+  Measured: breast rigs identical at [0.08, 1.32, 0.07] (bind) across
+  every frame while the skeleton moved metres. `writeTransform` then
+  wrote ~1.5 m local offsets that JiggleEngine swung into needle
+  spikes. Fix: `setRigTransform(bone, destT)` after the velocity sets
+  on all three stores — the C++ teleports kinematic bodies to the
+  animated pose each frame; the port only did the velocity half.
+- **XPBD root cause — velocity leak** (`body-physics.js`, FIX X2 + X3):
+  the adapter re-seeded `pos` from the skeleton every frame but left
+  `prev` at the previous frame's seed, so Verlet predict treated the
+  whole frame's skeletal motion as a one-substep velocity and re-added
+  it 8× per step (maxCorr 67 mm f0 → 1505 mm f1 → 3057 mm f3, metre-long
+  skin fan-shards). X2 re-bases edge rest lengths to the seeded lengths
+  each frame (bind-length edges dragged the posed skin toward the
+  T-pose, 39–121 mm violations). X3 zeroes the solver velocity each
+  frame (`prev = seeded`, superseding the X1 per-substep re-base, which
+  still baked 50–80% of each frame's skeletal displacement into the
+  skin — measured iso12: worst-vert frameDelta 256–525 mm → corrections
+  189–389 mm). With X3 the write-back is CONTACT RESPONSE ONLY
+  (capsule pushes, self-collision); SquishyFX owns motion jiggle.
+- **Warmup** (`bp.warmup(30, dt)`, called by the harness on frame 0):
+  the FSMP dynamic bodies need steps at the clip pose to converge
+  (breast bone–rig gap 1.31 m on frame 0 without warmup — the needle
+  spike); 30 steps at the fixed frame-0 pose closes it.
+
+Result (full layer, frames 0–4, warmup 30): maxCorrMm 42.7 / 55.9 /
+53.8 / 60.6 / 62.6 mm (was 801–3057 mm pre-fix), wild bones [], frame 0
+AND frame 4 own-eyes CLEAN — no spikes, no fan-shards, figure intact.
+
+### Second defect found by the full-motion gate — JiggleEngine re-poses the legs
+
+The first 188-frame capture (spike fix only) passed on numbers
+(physicsOffFrames 0, maxCorrMm max 82.6 mm) but the filmstrip showed
+the legs folded down out of frame in the second half while a
+physics-off control render has them extended. Measured at frame 95
+(full vs `?nojiggle=1`, 122 leg bones): 90 bones differ >200 mm,
+median 1169 mm, worst toes 1536 mm; DEF-footL full-mode
+[0.29, -0.82, 0.90] vs the clip pose [0.15, -0.03, 0.05]. FSMP ruled
+out (its XML has no leg bones). Mechanism: JiggleEngine's rope is a
+gravity-hanging rope anchored at the chain root, and `poseBones`
+forces the shin to point along the rope — which hangs down under
+gravity and lags the clip's leg swing. That model is right for
+dangling soft tissue (breast/hair/tail) and wrong for a rigid
+clip-driven limb on a 0.8 m lever. Fix, following the belly-chain
+precedent already in `squishyfx.js` (same failure class: the belly
+rope folded the torso 180°): thigh chains are disabled in
+SquishyFX's attach guard (`lab/core/squishyfx.js`). Thigh soft-tissue
+jiggle is carried by the SquishyFX thighs SURFACE zone, not bone
+chains. The first capture's video is SUPERSEDED — the proof video in
+`proof/` is the re-capture with the guard live.
+
+Framing note (not a defect): the second half of the clip is a deep
+bent-over/crouch pose, and under Stream E's camera (fixed lookAt
+y = 0.92, root.y ≈ 0 on all 188 frames) the figure sits low and
+partly out of frame — the physics-off control shows the same framing,
+so the proof video is faithful to the clip under the agreed camera.
+The camera was NOT changed: changing it would break the
+frame-for-frame comparability with Stream E's render.
+
 ## Residuals (open, not hidden)
 
 1. FSMP is Adri-only (hardcoded assets). Other models need per-model XML +
@@ -210,3 +292,16 @@ inventory files, not assumed)
    the repo copy before the bake runs — the tool fails loudly on a
    mismatch; the camera sidecar math is already verified (−187.1° yaw
    sweep, matching Stream E exactly).
+8. XPBD residual correction 42–70 mm/frame after the spike fix (was
+   801–3057 mm) — visually clean at frames 0/4; worst particles now in
+   dense zones with small frame deltas, likely self-collision/edge
+   settling. Tuning item, not a spike.
+9. SquishyFX zone peaks read 0 mm on every isolation frame (iso4–iso12)
+   — the jiggle layer contributes no measurable displacement on the
+   waddle clip so far; follow-up needed (the lattice may only move on
+   slap/impact, not on bone motion). Not a spike, not blocking the fix.
+10. XPBD capsules: 0 of 14 attach (bone-name mismatch) and face_cheek_R
+    contributes 0 particles — pre-existing, unchanged by the fix.
+    FSMP breast bone–rig gaps 0.13–0.48 m on frames 1–4 after the fix
+    (dynamic-body lag/ring) — bones stay in-region, no spikes; tuning
+    item for the W10 port owners.

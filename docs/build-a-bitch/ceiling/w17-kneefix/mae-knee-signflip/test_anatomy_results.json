@@ -1,0 +1,138 @@
+{
+  "checks": {
+    "forward_from_foot_is_minus_Y": {
+      "pass": true,
+      "detail": {
+        "forward": [
+          -0.1296,
+          -0.9916,
+          0.0
+        ],
+        "angle_to_minus_Y_deg": 7.45,
+        "toe_ankle_m": 0.1867
+      }
+    },
+    "head_with_face_mesh_agrees_with_feet": {
+      "pass": true,
+      "detail": {
+        "agreement_deg": 7.45,
+        "nose_mesh": "MaeOkyra_BaseFace",
+        "nose_distance_m": 0.1626
+      }
+    },
+    "body_only_head_search_is_the_old_failure": {
+      "pass": true,
+      "detail": {
+        "body_only_vs_feet_deg": 174.42,
+        "body_only_nose_mesh": "MaeOkyra_BaseModel",
+        "note": "body mesh has no nose; its farthest midline vert is the back of the skull (+Y). This is the exact 2026-11-17 failure mode."
+      }
+    },
+    "measure_forward_no_mismatch_with_face_mesh": {
+      "pass": true,
+      "detail": {
+        "agreement_deg": 7.45
+      }
+    },
+    "detect_knee_sign_is_Z_plus_1": {
+      "pass": true,
+      "detail": {
+        "axis": "Z",
+        "sign": 1,
+        "trials": {
+          "X-90": 0.1135,
+          "X+90": -0.0266,
+          "Y-90": -0.0,
+          "Y+90": -0.0,
+          "Z-90": 0.6262,
+          "Z+90": -0.5393
+        },
+        "gate": {
+          "joint": "knee",
+          "joint_bone": "leg_stretch.l",
+          "end_bone": "c_leg_twist.l",
+          "axis": "Z",
+          "sign": 1,
+          "full_bend_deg": 120,
+          "disp_along_forward_m": -0.4395,
+          "end_vs_centre_along_forward_m": -0.4829,
+          "want": "end behind joint centre (disp_along < -0.03, end_along < -0.01)",
+          "passed": true
+        }
+      }
+    },
+    "detect_elbow_sign_is_Z_minus_1": {
+      "pass": true,
+      "detail": {
+        "axis": "Z",
+        "sign": -1,
+        "trials": {
+          "X-90": 0.0322,
+          "X+90": -0.1688,
+          "Y-90": 0.0,
+          "Y+90": -0.0,
+          "Z-90": 0.2579,
+          "Z+90": -0.3944
+        },
+        "gate": {
+          "joint": "elbow",
+          "joint_bone": "forearm.l",
+          "end_bone": "hand.l",
+          "axis": "Z",
+          "sign": -1,
+          "full_bend_deg": 90,
+          "disp_along_forward_m": 0.2579,
+          "end_vs_centre_along_forward_m": 0.3261,
+          "want": "end forward of joint centre (disp_along > 0.03, end_along > 0.01)",
+          "passed": true
+        }
+      }
+    },
+    "validate_rejects_old_knee_sign": {
+      "pass": true,
+      "detail": {
+        "old_sign": -1,
+        "passed": false
+      }
+    },
+    "validate_accepts_new_knee_sign": {
+      "pass": true,
+      "detail": {
+        "new_sign": 1,
+        "passed": true
+      }
+    },
+    "validate_rejects_old_elbow_sign": {
+      "pass": true,
+      "detail": {
+        "old_sign": 1,
+        "passed": false
+      }
+    },
+    "validate_accepts_new_elbow_sign": {
+      "pass": true,
+      "detail": {
+        "new_sign": -1,
+        "passed": true
+      }
+    },
+    "old_rule_with_wrong_forward_picks_wrong_signs": {
+      "pass": true,
+      "detail": {
+        "old_knee": [
+          "Z",
+          -1,
+          -0.6291
+        ],
+        "old_elbow": [
+          "Z",
+          1,
+          0.4263
+        ],
+        "note": "displacement-only selection against a flipped forward reproduces PR #223's shipped signs."
+      }
+    }
+  },
+  "tool": "anatomy_v1.3.4",
+  "overall_pass": true
+}

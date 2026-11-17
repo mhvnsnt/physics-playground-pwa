@@ -42,73 +42,73 @@
     854.24
    ],
    "sign_trials_dy_m": {
-    "X-90": 0.1007,
-    "X+90": -0.1767,
-    "Y-90": 0.0,
-    "Y+90": 0.0,
-    "Z-90": -0.6088,
-    "Z+90": 0.5327
+    "X-90": 0.1135,
+    "X+90": -0.0266,
+    "Y-90": -0.0,
+    "Y+90": -0.0,
+    "Z-90": 0.6262,
+    "Z+90": -0.5393
    },
    "bend_axis": "Z",
-   "bend_sign": -1,
-   "sign_end_dy_m": -0.6088,
+   "bend_sign": 1,
+   "sign_end_dy_m": -0.5393,
    "sculpt_radius_mm": 113.5,
    "tool1_entries": 4,
-   "tool1_max_residual_mm": 0.000776,
+   "tool1_max_residual_mm": 0.000537,
    "driver_ramp_max_step_per_5deg": 0.3334,
    "driver_ramp_no_pop": true,
    "slab_cross_section_mm": {
     "rest": {
-     "forward_mm": 203.41,
-     "lateral_mm": 732.27,
-     "count": 867
+     "forward_mm": 124.48,
+     "lateral_mm": 741.93,
+     "count": 807
     },
     "bent_muted": {
-     "forward_mm": 203.41,
-     "lateral_mm": 732.27,
-     "count": 855
+     "forward_mm": 124.48,
+     "lateral_mm": 741.93,
+     "count": 805
     },
     "bent_live": {
-     "forward_mm": 203.41,
-     "lateral_mm": 732.27,
-     "count": 855
+     "forward_mm": 124.48,
+     "lateral_mm": 741.93,
+     "count": 805
     }
    },
-   "slab_front_restored_mm": -0.0,
+   "slab_front_restored_mm": 0.0,
    "fan_driver_axis_fix": {
     "axis": "Z",
-    "drivers_retargeted": 5
+    "drivers_retargeted": 0
    },
    "volume_sweep": {
-    "-30": {
-     "poly_on_mm2": 20908.0,
-     "poly_off_mm2": 20098.6,
-     "poly_on_pct": 99.74,
-     "poly_off_pct": 95.88,
-     "win_on_mm2": 20799.1,
-     "win_off_mm2": 19994.2
+    "30": {
+     "poly_on_mm2": 20457.2,
+     "poly_off_mm2": 20457.2,
+     "poly_on_pct": 97.59,
+     "poly_off_pct": 97.59,
+     "win_on_mm2": 20349.6,
+     "win_off_mm2": 20349.6
     },
-    "-60": {
-     "poly_on_mm2": 20793.6,
-     "poly_off_mm2": 18028.7,
-     "poly_on_pct": 99.2,
-     "poly_off_pct": 86.01,
-     "win_on_mm2": 20686.5,
-     "win_off_mm2": 17921.8
+    "60": {
+     "poly_on_mm2": 18538.7,
+     "poly_off_mm2": 18538.7,
+     "poly_on_pct": 88.44,
+     "poly_off_pct": 88.44,
+     "win_on_mm2": 18426.8,
+     "win_off_mm2": 18426.8
     },
-    "-90": {
-     "poly_on_mm2": 20623.5,
-     "poly_off_mm2": 14863.6,
-     "poly_on_pct": 98.39,
-     "poly_off_pct": 70.91,
-     "win_on_mm2": 20519.5,
-     "win_off_mm2": 14776.4
+    "90": {
+     "poly_on_mm2": 22269.7,
+     "poly_off_mm2": 22269.7,
+     "poly_on_pct": 106.24,
+     "poly_off_pct": 106.24,
+     "win_on_mm2": 16225.8,
+     "win_off_mm2": 16225.8
     }
    },
    "tool3_fans": 5,
-   "tool3_on_pct_of_rest": 97.34,
-   "tool3_off_pct_of_rest": 51.64,
-   "tool3_pass": true,
+   "tool3_on_pct_of_rest": 279.95,
+   "tool3_off_pct_of_rest": 279.95,
+   "tool3_pass": false,
    "status": "done"
   },
   "elbow": {
@@ -151,83 +151,77 @@
     2093.32
    ],
    "sign_trials_dy_m": {
-    "X-90": 0.0914,
-    "X+90": 0.275,
-    "Y-90": -0.0,
-    "Y+90": 0.0,
-    "Z-90": -0.0981,
-    "Z+90": 0.4645
+    "X-90": 0.0322,
+    "X+90": -0.1688,
+    "Y-90": 0.0,
+    "Y+90": -0.0,
+    "Z-90": 0.2579,
+    "Z+90": -0.3944
    },
    "bend_axis": "Z",
-   "bend_sign": 1,
-   "sign_end_dy_m": 0.4645,
+   "bend_sign": -1,
+   "sign_end_dy_m": 0.2579,
    "sculpt_radius_mm": 62.4,
    "tool1_entries": 2,
-   "tool1_max_residual_mm": 0.0008,
-   "driver_ramp_max_step_per_5deg": 0.166,
+   "tool1_max_residual_mm": 0.000963,
+   "driver_ramp_max_step_per_5deg": 0.1112,
    "driver_ramp_no_pop": true,
    "slab_cross_section_mm": {
     "rest": {
-     "forward_mm": 99.41,
-     "lateral_mm": 53.31,
+     "forward_mm": 92.74,
+     "lateral_mm": 44.29,
      "count": 57
     },
     "bent_muted": {
-     "forward_mm": 99.41,
-     "lateral_mm": 53.31,
-     "count": 57
+     "forward_mm": 306.23,
+     "lateral_mm": 77.39,
+     "count": 73
     },
     "bent_live": {
-     "forward_mm": 106.73,
-     "lateral_mm": 53.31,
-     "count": 57
+     "forward_mm": 306.23,
+     "lateral_mm": 77.39,
+     "count": 73
     }
    },
-   "slab_front_restored_mm": 7.31,
+   "slab_front_restored_mm": 0.0,
    "fan_driver_axis_fix": {
     "axis": "Z",
-    "drivers_retargeted": 5
+    "drivers_retargeted": 0
    },
    "volume_sweep": {
-    "30": {
-     "poly_on_mm2": 5691.4,
-     "poly_off_mm2": 5588.3,
-     "poly_on_pct": 99.57,
-     "poly_off_pct": 97.77,
-     "win_on_mm2": 5658.8,
-     "win_off_mm2": 5558.8
+    "-30": {
+     "poly_on_mm2": 5575.9,
+     "poly_off_mm2": 5575.9,
+     "poly_on_pct": 97.55,
+     "poly_off_pct": 97.55,
+     "win_on_mm2": 5544.5,
+     "win_off_mm2": 5544.5
     },
-    "60": {
-     "poly_on_mm2": 5625.6,
-     "poly_off_mm2": 5202.4,
-     "poly_on_pct": 98.42,
-     "poly_off_pct": 91.02,
-     "win_on_mm2": 5594.9,
-     "win_off_mm2": 5169.5
+    "-60": {
+     "poly_on_mm2": 5089.2,
+     "poly_off_mm2": 5089.2,
+     "poly_on_pct": 89.04,
+     "poly_off_pct": 89.04,
+     "win_on_mm2": 5059.9,
+     "win_off_mm2": 5059.9
     },
-    "90": {
-     "poly_on_mm2": 5521.2,
-     "poly_off_mm2": 4457.6,
-     "poly_on_pct": 96.59,
-     "poly_off_pct": 77.99,
-     "win_on_mm2": 5493.7,
-     "win_off_mm2": 4430.0
+    "-90": {
+     "poly_on_mm2": 7992.1,
+     "poly_off_mm2": 7992.1,
+     "poly_on_pct": 139.82,
+     "poly_off_pct": 139.82,
+     "win_on_mm2": 4254.8,
+     "win_off_mm2": 4254.8
     }
    },
    "tool3_fans": 5,
-   "tool3_on_pct_of_rest": 96.59,
-   "tool3_off_pct_of_rest": 77.99,
-   "tool3_pass": true,
+   "tool3_on_pct_of_rest": 139.82,
+   "tool3_off_pct_of_rest": 139.82,
+   "tool3_pass": false,
    "status": "done"
   }
  },
  "armature_source": "modifier",
- "face_forward_world": [
-  0.2253,
-  0.9743,
-  0.0
- ],
- "rotated_to_plus_Y_deg": -13.02,
  "pose_offsets_at_import": {
   "bones_nonzero": 0,
   "max_offset_deg": 0.0
@@ -479,5 +473,115 @@
   "LowerGoodTone": 0.0,
   "AdjustGenAndLeg": 0.0,
   "RotatedLeg_Inverse": 0.0
+ },
+ "forward_foot": {
+  "source": "foot",
+  "space": "mesh",
+  "ankle": [
+   0.1685,
+   0.0617,
+   0.2673
+  ],
+  "toe": [
+   0.1443,
+   -0.1235,
+   0.0148
+  ],
+  "toe_ankle_horizontal_m": 0.1867,
+  "candidate_verts": 1548,
+  "forward": [
+   -0.1296,
+   -0.9916,
+   0.0
+  ]
+ },
+ "forward_head": {
+  "source": "head",
+  "space": "mesh",
+  "head_bone": "head.x",
+  "nose_mesh": "MaeOkyra_BaseFace",
+  "nose_world": [
+   0.0,
+   -0.1381,
+   0.0
+  ],
+  "nose_distance_m": 0.1626,
+  "forward": [
+   0.0,
+   -1.0,
+   0.0
+  ]
+ },
+ "forward_agreement_deg": 7.45,
+ "forward_mismatch": false,
+ "forward_source": "foot",
+ "face_forward_world": [
+  -0.1296,
+  -0.9916,
+  0.0
+ ],
+ "rotated_to_plus_Y_deg": -172.55,
+ "forward_after_rotation_deg_from_plus_Y": 0.0,
+ "anatomy_sign": {
+  "knee": {
+   "joint": "knee",
+   "joint_bone": "leg_stretch.l",
+   "end_bone": "c_leg_twist.l",
+   "trials_disp_along_forward_m": {
+    "X-90": 0.1135,
+    "X+90": -0.0266,
+    "Y-90": -0.0,
+    "Y+90": -0.0,
+    "Z-90": 0.6262,
+    "Z+90": -0.5393
+   },
+   "axis": "Z",
+   "sign": 1,
+   "sign_disp_along_forward_m": -0.5393,
+   "gate": {
+    "joint": "knee",
+    "joint_bone": "leg_stretch.l",
+    "end_bone": "c_leg_twist.l",
+    "axis": "Z",
+    "sign": 1,
+    "full_bend_deg": 120,
+    "disp_along_forward_m": -0.4395,
+    "end_vs_centre_along_forward_m": -0.4829,
+    "want": "end behind joint centre (disp_along < -0.03, end_along < -0.01)",
+    "passed": true
+   },
+   "sign_flipped_by_gate": false,
+   "passed": true
+  },
+  "elbow": {
+   "joint": "elbow",
+   "joint_bone": "forearm.l",
+   "end_bone": "hand.l",
+   "trials_disp_along_forward_m": {
+    "X-90": 0.0322,
+    "X+90": -0.1688,
+    "Y-90": 0.0,
+    "Y+90": -0.0,
+    "Z-90": 0.2579,
+    "Z+90": -0.3944
+   },
+   "axis": "Z",
+   "sign": -1,
+   "sign_disp_along_forward_m": 0.2579,
+   "gate": {
+    "joint": "elbow",
+    "joint_bone": "forearm.l",
+    "end_bone": "hand.l",
+    "axis": "Z",
+    "sign": -1,
+    "full_bend_deg": 90,
+    "disp_along_forward_m": 0.2579,
+    "end_vs_centre_along_forward_m": 0.3261,
+    "want": "end forward of joint centre (disp_along > 0.03, end_along > 0.01)",
+    "passed": true
+   },
+   "sign_flipped_by_gate": false,
+   "passed": true
+  }
  }
 }

@@ -44,6 +44,16 @@ Tools in this package (Spec C.6 build order: Tool 1 first, then 3, then 2):
   rotations), Additive (additive rotation layer, exportable), Bendy-Bones
   (Blender only).  The controller is the fine-pose sculpt layer — it
   never replaces a corrective where a corrective is the measured fix.
+- Anatomy direction gate ``anatomy`` — since v1.3.4 (Mae knee fix,
+  2026-11-17).  Forward is measured from the feet (toe direction),
+  cross-checked against the head/nose search over body + face meshes;
+  bend signs are detected and validated against the anatomy gate
+  (knee: foot behind the joint; elbow: wrist forward of the joint).
+  A sign that fails the gate is rejected even if it has the largest
+  displacement — the W17 displacement-only probe picked Mae's knee
+  backwards because the forward it measured against was 180 deg wrong
+  (the nose lives on the face mesh; the body-only search found the back
+  of the skull).
 
 Blender 5.2 target.  Operators only; the add-on never edits the base rig
 except through the corrective keys / drivers / fan bones / controller
@@ -53,7 +63,7 @@ bones it creates (undoable, named).
 bl_info = {
     "name": "W18 Corrective Toolkit (Tools 1 + 3 + 2)",
     "author": "Build-A-Bitch / CEILING Phase 3 (original code)",
-    "version": (1, 3, 3),
+    "version": (1, 3, 4),
     "blender": (5, 2, 0),
     "location": "View3D > Sidebar > W18 Correctives",
     "description": "Corrective shape keys (Tool 1), joints fans for "
@@ -62,6 +72,7 @@ bl_info = {
     "category": "Rigging",
 }
 
+from . import anatomy
 from . import corrective_keys
 from . import joints_fans
 from . import secondary_controllers

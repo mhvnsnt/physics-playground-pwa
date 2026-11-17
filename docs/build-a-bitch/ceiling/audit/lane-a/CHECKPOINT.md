@@ -1,0 +1,11 @@
+# AUDIT LANE A — CHECKPOINT
+- Repo: mhvnsnt/physics-playground-pwa, branch main, HEAD c2082ba5 verified (Merge PR #235, 2026-11-17T09:01:19Z)
+- Started: 2026-11-17 ~06:31 EST — DONE 2026-11-17 ~07:00 EST
+- Step 1: workdir + checkpoint — DONE
+- Step 2: STACK-RANKED.md §2 read (20 items + extras) — DONE
+- Step 3: full main tree (19,031 paths); PR states + merge SHAs verified — DONE
+- Step 4: content checks (W7/W10/W11/W17/W8W9/W18 reports, lab/core heads, index.html + PerfLoad registry, presets, PIPELINE.md, anatomy-sources.json, PR file lists) — DONE
+- Step 5: AUDIT-GO-AHEAD.md written (31,812 bytes) — DONE
+- Deliverable: ~/workspace/_ceiling-completion-20261117/audit/lane-a/AUDIT-GO-AHEAD.md
+- RESULT: 20 items = 3 LANDED / 9 PARTIAL / 6 NOT STARTED / 0 BLOCKED / 2 NOT-A-WIRE. Extras (20) = 3 LANDED / 4 PARTIAL / 12 NOT STARTED / 1 NOT-A-WIRE.
+- Caveats: GitHub code search 403 rate-limited 2026-11-17 11:31 UTC (hard stop, no retry); 13 terms' content-mention status UNVERIFIED. Per-file history obscured by restore commits for older files. STACK-RANKED row-11 PR #10/#11 citation wrong (verified). PIPELINE.md Spec D MoMask claim refers to Bannon repo, not this one (verified: tools/mocap/ absent).

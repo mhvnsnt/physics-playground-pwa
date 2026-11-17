@@ -1,0 +1,131 @@
+{
+ "schema": "body-physics-wiring/v1",
+ "model": "adri",
+ "generated_from": "docs/build-a-bitch/squishyfx/presets/adri.json",
+ "generated_by": "stream-d gen_wiring.py (deterministic; re-run on preset change)",
+ "layer": "lab/core/body-physics.js (BodyPhysics.attach)",
+ "subsystems": {
+  "squishyfx": {
+   "status": "attached",
+   "zones": [
+    "breasts_L",
+    "breasts_R",
+    "thighs",
+    "belly",
+    "glutes",
+    "face_cheek_R"
+   ],
+   "zone_detail": [
+    {
+     "zone": "breasts_L",
+     "source": "lBreast",
+     "preset": "Soft Flesh",
+     "stiffness": 0.5,
+     "damping": 0.55,
+     "mass": 1.0,
+     "maxDispMm": 28,
+     "slapAmp": 1.0
+    },
+    {
+     "zone": "breasts_R",
+     "source": "rBreast",
+     "preset": "Soft Flesh",
+     "stiffness": 0.5,
+     "damping": 0.55,
+     "mass": 1.0,
+     "maxDispMm": 28,
+     "slapAmp": 1.0
+    },
+    {
+     "zone": "thighs",
+     "source": "DEF-thigh.L/R",
+     "preset": "Memory Foam",
+     "stiffness": 0.45,
+     "damping": 0.9,
+     "mass": 1.2,
+     "maxDispMm": 22,
+     "slapAmp": 0.8
+    },
+    {
+     "zone": "belly",
+     "source": "abdomenLower/Upper region mask",
+     "preset": "Heavy Fat",
+     "stiffness": 0.22,
+     "damping": 0.5,
+     "mass": 2.0,
+     "maxDispMm": 50,
+     "slapAmp": 1.3
+    },
+    {
+     "zone": "glutes",
+     "source": "pelvis/thigh region mask",
+     "preset": "Glute Jiggle",
+     "stiffness": 0.3,
+     "damping": 0.45,
+     "mass": 1.6,
+     "maxDispMm": 42,
+     "slapAmp": 1.2
+    },
+    {
+     "zone": "face_cheek_R",
+     "source": "prim-1 dense cheek patch, right cheek (hook lane: 328 welded verts / 551 tris in the head-frame box x -80..-15, y -105..-5, z -60..30 mm \u2014 extended to y=-5 for the f371-390 re-contact near the eye; 1 midpoint subdivision -> 1205 verts / 2180 tris for the FEM mesh; native topology, never decimated)",
+     "preset": "Cheek Tent",
+     "stiffness": 0.7,
+     "damping": 0.3,
+     "mass": 0.6,
+     "maxDispMm": 15,
+     "slapAmp": 1.0
+    }
+   ]
+  },
+  "jiggle": {
+   "status": "attached-via-squishyfx",
+   "tuning": "defaults",
+   "bone_block": null
+  },
+  "fsmp": {
+   "status": "configured",
+   "xml": "docs/build-a-bitch/ceiling/w10/adri-fsmp.xml",
+   "licence": "GPL-3.0 (w10/LICENSE) where configured"
+  },
+  "xpbd": {
+   "status": "attached-via-adapter",
+   "module": "docs/build-a-bitch/ceiling/w8w9/xpbd-skin.mjs",
+   "core": "docs/build-a-bitch/ceiling/w8w9/xpbd-core.mjs",
+   "preset_status": "VERIFIED \u2014 node tests green 2026-11-16 (press 42 mm -> deepest penetration 0.00 mm, centre deflect 47.5 mm; drag mu=0.8 16 mm; filtering holds)",
+   "capsules": 14,
+   "filter_pairs": 17,
+   "self_collision": true,
+   "known_gaps": [
+    "Torso capsule radii still fat (spine 0.121 m, chest 0.107 m) \u2014 BVH depth is the arbiter; do not hand-shrink.",
+    "Static-capsule sliding: the capsule friction anchor persists while in contact (correct for moving colliders via advection); a capsule held static against skin pins the skin within mu*pen of first contact. Live harness capsules are bone-driven (never static long), so this is a documented gap, not a blocker."
+   ]
+  },
+  "tongue": {
+   "status": "VERIFIED \u2014 node tests green 2026-11-16 (worst-case f244 recreation: min clearance -0.00 mm after solve, worst during -0.17 mm, tip lateral travel -7.91 mm while in contact, volume drift 1.16%)",
+   "solver": {
+    "iterations": 2,
+    "note": "muscle-driven; gravity off",
+    "particle_radius_m": 0.0015,
+    "self_collision": true,
+    "self_exclusion": "1-ring neighbours",
+    "substeps": 8,
+    "zero_gravity": true
+   }
+  },
+  "containment": {
+   "status": "pending-stream-b",
+   "note": "Adri cleft pip-out defect #1: layer exposes the pin mechanism (opts.containment); Stream B supplies the measured region. No region is configured until B measures it."
+  }
+ },
+ "gaps": [
+  {
+   "subsystem": "jiggle-bone-tuning",
+   "gap": "no bone block in preset \u2014 JiggleEngine runs on defaults (stiffness 60, damping 1.4); per-model tuning not yet measured"
+  }
+ ],
+ "licence_notes": {
+  "fsmp": "GPL-3.0 with LICENSE carried in docs/build-a-bitch/ceiling/w10/",
+  "preset": "Preset numbers are OUR tuning derived from BEHAVIOR-SPEC.md name-character; no vendor numbers exist publicly. Per-model, never global. The five jiggle zones below are the SquishyFX-native lane's schem"
+ }
+}

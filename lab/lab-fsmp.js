@@ -94,19 +94,26 @@ var lab = {
       ctx.toast(lastError);
       return;
     }
-    setStatus('Attaching FSMP to ' + modelName + '… (Ammo + port modules + XML)');
-    ctx.toast('Attaching FSMP to ' + modelName + '…');
+    /* RACE FIX 2026-11-17 (L1c): capture the entered name — a later
+     * exit() nulls modelName/model, and the attach promise settling
+     * after that must still report the name it attached to. */
+    var enteredName = modelName;
+    setStatus('Attaching FSMP to ' + enteredName + '… (Ammo + port modules + XML)');
+    ctx.toast('Attaching FSMP to ' + enteredName + '…');
     var opts = { assets: cfg.assets, enableCbpc: cfg.enableCbpc, enableTongue: cfg.enableTongue };
     window.FSMP.attach(ctx.THREE, mesh, opts).then(function (h) {
       handle = h;
       lastError = null;
       var bones = h.sys && h.sys.boneList ? h.sys.boneList.length : 0;
-      setStatus('FSMP LIVE on ' + modelName + ' — ' + bones + ' simulated bones (' + cfg.passes + ').');
-      ctx.toast('FSMP live on ' + modelName);
-      ctx.frameObject(model);
+      setStatus('FSMP LIVE on ' + enteredName + ' — ' + bones + ' simulated bones (' + cfg.passes + ').');
+      ctx.toast('FSMP live on ' + enteredName);
+      /* Framing must never fail the attach: if the lab was exited
+       * mid-attach, model is null and frameObject would throw, which
+       * the chained .catch would misreport as an attach failure. */
+      if (model) { try { ctx.frameObject(model); } catch (e) {} }
     }).catch(function (e) {
       lastError = String((e && e.message) || e);
-      setStatus('FSMP attach FAILED on ' + modelName + ': ' + lastError);
+      setStatus('FSMP attach FAILED on ' + enteredName + ': ' + lastError);
       ctx.toast('FSMP attach failed');
     });
     ctx.frameObject(model);

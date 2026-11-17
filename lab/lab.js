@@ -770,8 +770,14 @@ function selectModel(i) {
   exitLab();
   /* PLAY FIX 2026-11-07: only re-enter the lab when the new body
    * actually loaded — a failed swap must not re-open the lab
-   * with the previous body in her name. */
-  ensureModel(entry, function (obj) { if (obj && labName) enterLab(labName); });
+   * with the previous body in her name.
+   * RACE FIX 2026-11-17 (L1c): re-enter ONLY if no lab is active now.
+   * The load is async; a lab entered since selectModel started (e.g.
+   * the FSMP lab, entered via the test hook the moment modelEntry
+   * landed) must not be yanked back to the captured lab mid-attach —
+   * that exit nulls the entering lab's model and its attach promise
+   * then throws on frameObject(null), reporting a good attach FAILED. */
+  ensureModel(entry, function (obj) { if (obj && labName && !activeLabName) enterLab(labName); });
   markModelChips();
 }
 

@@ -121,17 +121,82 @@ documented in §Carrier adaptations.
   (missing any throws, naming the field).
 - `<collision-filter>` is DEAD in FSMP (parsed, never read) — the port
   does not implement it; CBPC `excludes` is the working equivalent.
-- This FSMP XML is Adri-only. The same pipeline (generator + XML +
-  CBPC fit + tongue SDF) extends per model; the served-Megami morph
+- This FSMP XML was Adri-only until 2026-11-17 (L1b): Kiriko is now
+  covered by `kiriko-fsmp.xml` (47 bones, 146 constraints, 0 warnings)
+  + `kiriko-cheek-grid.json` (37 virtual bones), generated from the
+  served Kiriko.glb by `gen-cheek-grid-kiriko.mjs` — the same pipeline
+  (generator + XML), per model. Kiriko ships breast chains + cheek
+  lattice only: its tongue chain and CBPC fit do NOT exist yet (the
+  tongue pass needs a Kiriko teeth SDF + tongue anchors; Adri's SDF is
+  bind-pose Adri geometry and CBPC spheres are fitted to Adri's breast
+  — reusing them for Kiriko would be wrong, so the lab attaches Kiriko
+  with `enableTongue=false, enableCbpc=false`). The served-Megami morph
   repair is the proof-quality lane's job, not this one.
+
+## C-36 close-out — the GLB bridge IS the W10 port + `lab/core/fsmp.js` (2026-11-17, L1b)
+
+C-36 (audit): "missing named GLB-bridge module OR recorded close-out
+that W10 port IS the bridge." Closed out as the latter, with the module
+named: the bridge is **two pieces, no third module needed** —
+
+1. `docs/build-a-bitch/ceiling/w10/` — the port itself (ESM, THREE-free):
+   `fsmp.mjs` + `fsmp-xml.mjs` + `fsmp-frame.mjs` + `fsmp-spring.mjs` +
+   `fsmp-collision.mjs` + `fsmp-naturalis.mjs` + `fsmp-cbpc.mjs` +
+   `fsmp-tongue.mjs`. It reads a per-model physics XML and drives
+   Ammo rigid bodies; it knows nothing about three.js or GLBs.
+2. `lab/core/fsmp.js` — the thin UMD runtime hook (`window.FSMP`,
+   `attach(THREE, skinnedMesh, options)`): the skeleton adapter
+   (three.js bones <-> port skeleton interface, incl. the virtual
+   cheek bones parented to `head`), the asset loading (XML + grid +
+   CBPC + tongue + SDF, per-model filenames via `options.assets`),
+   and the per-frame step + writeback into the three.js skeleton.
+
+The per-model evidence that this bridge generalizes (not Adri-only):
+`kiriko-fsmp.xml` + `kiriko-cheek-grid.json`, generated from the served
+Kiriko.glb (Genesis 8, 246 joints) by `gen-cheek-grid-kiriko.mjs`, and
+the live lab `lab/lab-fsmp.js` attaching FSMP to Adri AND Kiriko in
+the PWA (PerfLoad `physics` group). The generator, not a hand-written
+file, is what makes the next model a pipeline run instead of a new
+port: anchors + Face prim + output names per model, same math.
+Generalization limits (honest): Kiriko tongue + CBPC are open
+follow-ups (see Known gaps above); a model with no FSMP XML gets no
+attach — the lab says so instead of attaching the wrong model's
+physics.
+
+## C-18 decision — custom Bullet deformable build DROPPED (2026-11-17, L1b)
+
+C-18 (audit): "custom Bullet deformable build NOT STARTED, bypassed by
+FSMP — build-vs-drop decision owed." **Decision: DROP.** Evidence,
+empirical, not argued from version strings: the vendored kripken
+Ammo.js was probed live (Node probe + `lab/lab-ammo.js` + the
+`ammo: vendored build has no btDeformable classes` test in
+`fsmp.test.mjs`) — 1,723 exports, **ZERO matching /deform/i**: no
+`btDeformableBody`, `btDeformableMultiBody`, `btDeformableRigidBody`,
+`btDeformableContactProjection`. A custom Emscripten build of Bullet's
+deformable branch would be a separate toolchain project (Bullet fork
+build + bindings + maintenance), not a ceiling-item step. The
+deformable behavior the ceiling item needed is already delivered by
+other layers: FSMP rigid-body bone chains (this report), the XPBD
+skin/tongue layer (W8W9), SquishyFX fat jiggle — plus Ammo's own
+soft-body, which the vendored build DOES export (`btSoftBody`,
+`btSoftBodyHelpers` incl. CreateEllipsoid/Patch/Rope/FromTriMesh,
+`btSoftBodyWorldInfo`, `btSoftRigidDynamicsWorld`,
+`btGeneric6DofSpringConstraint`; smoke test constructs + steps clean).
+`lab/core/ammo-loader.js` (`window.AmmoLoader.load/probe`) is the
+standalone loader for that soft-body path. If a future lane needs true
+FEM-style deformables, it starts from this probe result — not from
+zero.
 
 ## Files
 
 | Path | What |
 |---|---|
 | `docs/build-a-bitch/ceiling/w10/fsmp.mjs` (+ `fsmp-xml.mjs`, `fsmp-frame.mjs`, `fsmp-spring.mjs`, `fsmp-collision.mjs`, `fsmp-naturalis.mjs`, `fsmp-cbpc.mjs`, `fsmp-tongue.mjs`) | The port (ESM, THREE-free, Node-tested) |
-| `docs/build-a-bitch/ceiling/w10/fsmp.test.mjs` | 25 tests (`node --test`) |
+| `docs/build-a-bitch/ceiling/w10/fsmp.test.mjs` | 29 tests (`node --test`) — 25 original (paths fixed to the repo layout, 2026-11-17) + 4 Kiriko/Ammo (L1b) |
 | `docs/build-a-bitch/ceiling/w10/adri-fsmp.xml` | Adri physics XML (52 bones, 158 constraints, 0 warnings) |
+| `docs/build-a-bitch/ceiling/w10/kiriko-fsmp.xml` | Kiriko physics XML, Genesis 8 (47 bones, 146 constraints, 0 warnings; breast + cheek only — no tongue/CBPC yet) |
+| `docs/build-a-bitch/ceiling/w10/kiriko-cheek-grid.json` | Kiriko cheek lattice + weights + anchor rest poses (37 virtual bones) |
+| `docs/build-a-bitch/ceiling/w10/gen-cheek-grid-kiriko.mjs` | Kiriko generator (meshopt decode + KHR dequant + full bind-pose skinning; see header) |
 | `docs/build-a-bitch/ceiling/w10/cheek-grid.json` | Cheek lattice + weights + anchor rest poses |
 | `docs/build-a-bitch/ceiling/w10/adri-cbpc.json` | CBPC spheres + dynamic radii + excludes |
 | `docs/build-a-bitch/ceiling/w10/tongue-anchors.json` | Tongue chain rest poses + radii |
@@ -142,7 +207,10 @@ documented in §Carrier adaptations.
 | `docs/build-a-bitch/ceiling/w10/LICENSE` | GPL-3.0 (FSMP) |
 | `docs/build-a-bitch/ceiling/w10/VERSION-PIN.md` | Source pins + units decision |
 | `docs/build-a-bitch/squishyfx/presets/adri.json` | Extended with the `fsmp` block (same schema, no second schema) |
-| `lab/core/fsmp.js` | Runtime hook — thin UMD loader (`window.FSMP`), `attach(THREE, skinnedMesh, options)` |
+| `lab/core/fsmp.js` | Runtime hook — thin UMD loader (`window.FSMP`), `attach(THREE, skinnedMesh, options)` — per-model `options.assets` + gated CBPC/tongue fetches (L1b 2026-11-17) |
+| `lab/lab-fsmp.js` | Live-attach lab (PerfLoad `physics` group): FSMP on Adri (all passes) + Kiriko (breast + cheek); sway / poke cheek / jiggle chest; `_state()` for the test hook |
+| `lab/core/ammo-loader.js` | Standalone Ammo.js loader + capability probe (`window.AmmoLoader.load/probe`) |
+| `lab/lab-ammo.js` | Ammo probe lab: live btDeformable verdict + soft-body smoke test, no model needed |
 
 ## Proof
 

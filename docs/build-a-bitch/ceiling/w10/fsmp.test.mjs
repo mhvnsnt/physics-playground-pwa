@@ -87,7 +87,7 @@ test('readVector3 / readTransform: defaults + unknown children skipped', () => {
 // ---------------------------------------------------------------------------
 
 test('parsePhysicsXml: tassel example — templates, groups, first-mention bones', () => {
-  const xml = readFileSync(join(HERE, '..', 'study', 'fsmp-example-tassel.xml'), 'utf8');
+  const xml = readFileSync(join(HERE, 'study', 'fsmp-example-tassel.xml'), 'utf8');
   const sys = parsePhysicsXml(xml);
   // Bones: tassel_0..tassel_4 (first mention in document order).
   assert.deepEqual(sys.bones.map((b) => b.name), ['tassel_0', 'tassel_1', 'tassel_2', 'tassel_3', 'tassel_4']);
@@ -266,7 +266,7 @@ test('scaleStiffSpring / scaleFactor: factor^3 on stiffness/damping', () => {
 // ---------------------------------------------------------------------------
 
 test('ammo integration: kinematic root follows pose, dynamic bone falls + spring holds', async () => {
-  const { default: AmmoFactory } = await import('../vendor/ammo/ammo.wasm.js');
+  const { default: AmmoFactory } = await import('./vendor/ammo/ammo.wasm.js');
   const Ammo = await AmmoFactory();
   const { createFsmpSystem, loadSystem, stepFrame, resetSystem } = await import('./fsmp.mjs');
 
@@ -349,7 +349,7 @@ import {
   tetraVolume, patchVolume, distortionScale, depthScale, attachNaturalis,
 } from './fsmp-naturalis.mjs';
 import { createFsmpSystem, loadSystem, stepFrame, resetSystem } from './fsmp.mjs';
-import AmmoFactory from '../vendor/ammo/ammo.wasm.js';
+import AmmoFactory from './vendor/ammo/ammo.wasm.js';
 
 test('naturalis: tetraVolume of a unit right tetra is 1/6', () => {
   const v = tetraVolume([0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]);
@@ -382,8 +382,8 @@ test('naturalis: depthScale rises with inward push, clamps at 1+gain', () => {
 
 test('naturalis integration: Mesh Pressure reduces volume loss under a poke', async () => {
   const Ammo = await AmmoFactory();
-  const grid = JSON.parse(readFileSync('../cheek-grid.json', 'utf8'));
-  const parsed = parsePhysicsXml(readFileSync('../adri-fsmp.xml', 'utf8'));
+  const grid = JSON.parse(readFileSync('./cheek-grid.json', 'utf8'));
+  const parsed = parsePhysicsXml(readFileSync('./adri-fsmp.xml', 'utf8'));
   function buildSystem(withNaturalis) {
     const poses = new Map();
     const identQ = { x: 0, y: 0, z: 0, w: 1 };
@@ -453,8 +453,8 @@ test('naturalis integration: Mesh Pressure reduces volume loss under a poke', as
 // non-excluded sphere at rest — an at-rest overlap would shove the flesh
 // off the body before any motion (the bug the first centroid fit had).
 test('cbpc: no dynamic bone overlaps a non-excluded sphere at rest', () => {
-  const grid = JSON.parse(readFileSync('../cheek-grid.json', 'utf8'));
-  const cbpc = JSON.parse(readFileSync('../adri-cbpc.json', 'utf8'));
+  const grid = JSON.parse(readFileSync('./cheek-grid.json', 'utf8'));
+  const cbpc = JSON.parse(readFileSync('./adri-cbpc.json', 'utf8'));
   // Rest world position of every dynamic bone: virtual lattice bones +
   // breast chain, both in cheek-grid.json (virtualBones + anchorsWorld).
   const restPos = {};
@@ -482,9 +482,9 @@ test('cbpc: no dynamic bone overlaps a non-excluded sphere at rest', () => {
 
 test('cbpc integration: a breast bone swung into the arm sphere is pushed out, and the breast does not drift at rest', async () => {
   const Ammo = await AmmoFactory();
-  const grid = JSON.parse(readFileSync('../cheek-grid.json', 'utf8'));
-  const cbpc = JSON.parse(readFileSync('../adri-cbpc.json', 'utf8'));
-  const parsed = parsePhysicsXml(readFileSync('../adri-fsmp.xml', 'utf8'));
+  const grid = JSON.parse(readFileSync('./cheek-grid.json', 'utf8'));
+  const cbpc = JSON.parse(readFileSync('./adri-cbpc.json', 'utf8'));
+  const parsed = parsePhysicsXml(readFileSync('./adri-fsmp.xml', 'utf8'));
   function buildSystem(withCbpc) {
     const poses = new Map();
     const identQ = { x: 0, y: 0, z: 0, w: 1 };
@@ -561,7 +561,7 @@ test('cbpc integration: a breast bone swung into the arm sphere is pushed out, a
 import { loadTeethSdf, threeToBlender, blenderToThree, attachTongue } from './fsmp-tongue.mjs';
 
 test('tongue: SDF sampler returns probe values exactly, gradient points away from the teeth', () => {
-  const sdf = loadTeethSdf(JSON.parse(readFileSync('../adri-teeth-sdf-probes.json', 'utf8')));
+  const sdf = loadTeethSdf(JSON.parse(readFileSync('./adri-teeth-sdf-probes.json', 'utf8')));
   // Exact probe values (trilinear at a grid node == the node value).
   // [-0.02,-0.075,1.615] is one of the 8 negative-sdf probes (inside the
   // teeth); [0,-0.065,1.6] is outside. (Earlier draft had 0.00684 for
@@ -587,10 +587,10 @@ test('tongue: SDF sampler returns probe values exactly, gradient points away fro
 
 test('tongue integration: a tongue bone driven into the teeth is pushed back out and slides sideways', async () => {
   const Ammo = await AmmoFactory();
-  const grid = JSON.parse(readFileSync('../cheek-grid.json', 'utf8'));
-  const tongueJson = JSON.parse(readFileSync('../tongue-anchors.json', 'utf8'));
-  const sdf = loadTeethSdf(JSON.parse(readFileSync('../adri-teeth-sdf-probes.json', 'utf8')));
-  const parsed = parsePhysicsXml(readFileSync('../adri-fsmp.xml', 'utf8'));
+  const grid = JSON.parse(readFileSync('./cheek-grid.json', 'utf8'));
+  const tongueJson = JSON.parse(readFileSync('./tongue-anchors.json', 'utf8'));
+  const sdf = loadTeethSdf(JSON.parse(readFileSync('./adri-teeth-sdf-probes.json', 'utf8')));
+  const parsed = parsePhysicsXml(readFileSync('./adri-fsmp.xml', 'utf8'));
   const poses = new Map();
   const identQ = { x: 0, y: 0, z: 0, w: 1 };
   const setPose = (name, p) => poses.set(name.toLowerCase(), { q: { ...identQ }, p: { x: p[0], y: p[1], z: p[2] }, scale: 1 });
@@ -644,4 +644,88 @@ test('tongue integration: a tongue bone driven into the teeth is pushed back out
   console.log(`    tongue clip: end sdf ${(endSdf * 1000).toFixed(2)} mm (rest ${(restSdf * 1000).toFixed(2)} mm, min over run ${(minSdf * 1000).toFixed(2)} mm); slide x ${(slideX * 1000).toFixed(1)} mm; collisions ${handle.lastCollisions}`);
   assert.ok(endSdf >= restSdf - 0.001, `tongue must end back at/above its rest sdf (end ${endSdf}, rest ${restSdf})`);
   assert.ok(slideX > 0.001, `tongue must slide sideways along the teeth (slide ${slideX})`);
+});
+
+// ---------------------------------------------------------------------------
+// Kiriko generalization (L1b ceiling-completion 2026-11-17): the W10 port +
+// lab/core/fsmp.js is the GLB bridge (C-36 close-out); the Kiriko XML +
+// cheek grid, generated from the served Kiriko.glb by
+// gen-cheek-grid-kiriko.mjs, is the generalization evidence. The XML has
+// NO tongue chain (the tongue pass needs a Kiriko teeth SDF + anchors;
+// Adri's are bind-pose Adri geometry) and no CBPC fit yet.
+// ---------------------------------------------------------------------------
+
+function readGlbJson(path) {
+  const buf = readFileSync(path);
+  if (buf.readUInt32LE(0) !== 0x46546c67) throw new Error('not a GLB: ' + path);
+  const jsonLen = buf.readUInt32LE(12);
+  return JSON.parse(buf.toString('utf8', 20, 20 + jsonLen));
+}
+
+test('kiriko xml: parses with 0 warnings, 47 bones / 146 constraints', () => {
+  const parsed = parsePhysicsXml(readFileSync(join(HERE, 'kiriko-fsmp.xml'), 'utf8'));
+  assert.equal(parsed.warnings.length, 0, `warnings: ${JSON.stringify(parsed.warnings)}`);
+  const names = new Set(parsed.bones.map((b) => b.name));
+  assert.equal(parsed.bones.length, 47);
+  assert.equal(parsed.constraints.length, 146);
+  // No tongue chain: tongue01-04 must NOT be in the Kiriko XML.
+  for (const n of ['tongue01', 'tongue02', 'tongue03', 'tongue04']) {
+    assert.ok(!names.has(n), `Kiriko XML must not carry ${n} (no Kiriko SDF yet)`);
+  }
+  // Genesis roots, not Rigify pectoral.L/R.
+  assert.ok(names.has('lPectoral') && names.has('rPectoral'));
+  assert.ok(!names.has('pectoral.L') && !names.has('pectoral.R'));
+});
+
+test('kiriko xml: every real bone exists in the served Kiriko.glb', () => {
+  const glbPath = join(HERE, '..', '..', '..', '..', 'examples', 'kiriko', 'Kiriko.glb');
+  const json = readGlbJson(glbPath);
+  const joints = new Set(json.skins[0].joints.map((j) => json.nodes[j].name));
+  assert.equal(joints.size, 246, 'served Kiriko.glb must carry the 246-joint Genesis 8 rig');
+  const parsed = parsePhysicsXml(readFileSync(join(HERE, 'kiriko-fsmp.xml'), 'utf8'));
+  const missing = parsed.bones.map((b) => b.name)
+    .filter((n) => !n.startsWith('fsmp_cheek_') && !joints.has(n));
+  assert.deepEqual(missing, [], `XML bones missing from the GLB: ${missing}`);
+});
+
+test('kiriko cheek grid: virtual bones match the XML lattice, weights sum to 1', () => {
+  const grid = JSON.parse(readFileSync(join(HERE, 'kiriko-cheek-grid.json'), 'utf8'));
+  assert.equal(grid.model, 'kiriko');
+  assert.equal(grid.virtualBones.length, 37);
+  const parsed = parsePhysicsXml(readFileSync(join(HERE, 'kiriko-fsmp.xml'), 'utf8'));
+  const xmlCheek = parsed.bones.map((b) => b.name).filter((n) => n.startsWith('fsmp_cheek_')).sort();
+  const gridCheek = grid.virtualBones.map((b) => b.name).sort();
+  assert.deepEqual(gridCheek, xmlCheek);
+  for (const [vi, ws] of Object.entries(grid.weights)) {
+    const sum = ws.reduce((s, x) => s + x[1], 0);
+    assert.ok(Math.abs(sum - 1) < 0.001, `vert ${vi} weights sum ${sum}`);
+    assert.ok(ws.length <= 3 && ws.length >= 1, `vert ${vi} has ${ws.length} weights`);
+  }
+  // Head-local rest poses are finite and near the head (within 0.5 m).
+  for (const b of grid.virtualBones) {
+    assert.ok(b.headLocal.every(Number.isFinite), `${b.name} headLocal not finite`);
+    assert.ok(Math.hypot(...b.headLocal) < 0.5, `${b.name} headLocal too far from head`);
+  }
+});
+
+// C-18 verdict, empirical (L1b 2026-11-17): the vendored kripken Ammo.js
+// exports NO btDeformable* class — a custom Bullet deformable build is
+// DROPPED (see W10-REPORT.md). Soft-body IS present and usable.
+test('ammo: vendored build has no btDeformable classes; soft-body present', async () => {
+  const Ammo = await AmmoFactory();
+  for (const name of ['btDeformableBody', 'btDeformableMultiBody', 'btDeformableRigidBody', 'btDeformableContactProjection']) {
+    assert.equal(typeof Ammo[name], 'undefined', `${name} must be absent from the vendored build`);
+  }
+  assert.equal(typeof Ammo.btSoftBody, 'function');
+  assert.equal(typeof Ammo.btSoftBodyHelpers, 'function');
+  assert.equal(typeof Ammo.btSoftBodyWorldInfo, 'function');
+  assert.equal(typeof Ammo.btGeneric6DofSpringConstraint, 'function');
+  const config = new Ammo.btSoftBodyRigidBodyCollisionConfiguration();
+  const world = new Ammo.btSoftRigidDynamicsWorld(
+    new Ammo.btCollisionDispatcher(config),
+    new Ammo.btDbvtBroadphase(), new Ammo.btSequentialImpulseConstraintSolver(), config);
+  const info = new Ammo.btSoftBodyWorldInfo();
+  const body = new Ammo.btSoftBodyHelpers().CreateEllipsoid(info, new Ammo.btVector3(0, 0, 0), new Ammo.btVector3(0.1, 0.1, 0.1), 10);
+  assert.ok(body, 'soft-body ellipsoid must construct');
+  world.addSoftBody(body, 1, -1);
 });

@@ -113,16 +113,42 @@ not part of this verdict.
 ## Proof video
 
 Proof legs render ON at 1280×720, 25 fps, textures on, full figure in
-frame. Videos are Playwright recordings of the live harness.
+frame. Videos are Playwright recordings of the live harness, published
+as release assets (precedent: wiring-rapier keeps stills in git, no
+videos in git):
 
-- Rapier proof: `videos-raw/` (see run log `proof-rapier-l5g2.log`)
-- Jolt proof: `videos-raw/` (see run log `proof-jolt-l5g.log`)
+- **Rapier proof:** <https://github.com/mhvnsnt/physics-playground-pwa/releases/download/l5b-jolt-proof-20261117/proof-rapier-adri-1280x720.webm>
+  (8,115,872 B, 534.72 s, sha256
+  `32d1c6c2ee8224a3e36dd83aa208aabb3bd63e03a1534edfdb8c81018635e248`)
+- **Jolt proof:** <https://github.com/mhvnsnt/physics-playground-pwa/releases/download/l5b-jolt-proof-20261117/proof-jolt-adri-1280x720.webm>
+  (6,616,581 B, 348.88 s, sha256
+  `98f82d43ea2dee8858928ff6c718354110e77a89b7620ee2d60d813f55faf952`)
 
-Own-eyes verdict on the proof stills (L5g): two full Adri figures,
-textures on, standing, facing each other on the grid floor, capsule
-wireframes (blue/orange) overlaid, HUD top-left (phase/gap/capDepth/
-contacts/stepMs). 1280×720, lit. Render path verified good; the full
-video watch-through is recorded in the lane checkpoint.
+Own-eyes verdict, whole-video review (L5g, dense frame sequences —
+Rapier 18 frames every 30 s, Jolt 10 frames every 30 s): both clips show
+the full arc — boot/loading, separate, approach, press, hold,
+separate-back — two full Adri figures, textures on, capsule wireframes
+(blue/orange) overlaid, HUD top-left (phase/gap/capDepth/contacts/
+stepMs). No broken frames, no missing textures, no T-pose, no inverted
+limbs. Anatomy gate (press harness): arms hang naturally, legs straight
+in every frame.
+
+Honest limits, stated plainly:
+
+- The **Rapier** run's driver died (target closed under box memory
+  pressure) during separate-back, just before the `done` marker — the
+  video ends with separation underway and the render-leg contact-log was
+  never written. Its metrics are the norender numbers leg (L5c), same
+  sim, same code.
+- The **Jolt** run ran to `done`, and its render leg **reproduces the
+  norender leg exactly on every contact metric** (271 frames, first touch
+  f125, press 214.02 mm, BVH 26.59 mm, 134 events / 67 starts, armTorso
+  8 starts / 146.44 mm cap) — only the timing medians moved (stepMs 3.9
+  vs 1.5, bvhMs 106.6 vs 66.9: render overhead + box contention). That
+  reproduction is itself evidence the numbers legs measure the sim, not
+  the renderer.
+- Both legs' final frames show clean separation: gapMm 1385 → 1552 mm,
+  capDepth 0, contacts 0 at f271, identical on both engines.
 
 ## Migration verdict: STAY on Rapier + own XPBD — Jolt vendored as evaluated challenger
 

@@ -21,6 +21,11 @@ from playwright.sync_api import sync_playwright
 CHROME = os.environ.get("L5B_CHROME") or None
 LAUNCH = dict(args=["--js-flags=--max-old-space-size=1024",
                     "--disable-dev-shm-usage"])
+# L5g: L5B_EXTRA_ARGS (comma-separated) appends Chrome flags — e.g.
+# "--single-process,--no-zygote" to cut process overhead on a
+# memory-starved VM. Default off.
+if os.environ.get("L5B_EXTRA_ARGS"):
+    LAUNCH["args"] = LAUNCH["args"] + [a for a in os.environ["L5B_EXTRA_ARGS"].split(",") if a]
 if CHROME:
     LAUNCH["executable_path"] = CHROME
 

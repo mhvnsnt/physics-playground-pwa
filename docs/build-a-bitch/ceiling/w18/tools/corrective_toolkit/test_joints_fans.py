@@ -272,7 +272,7 @@ for name, (j, fan) in expected_fans.items():
           and var.type == "TRANSFORMS"
           and tgt.id == arm
           and tgt.bone_target == PRESETS[j]["child"]
-          and tgt.transform_type == "ROT_X"
+          and tgt.transform_type == "ROT_" + PRESETS[j]["axis"]
           and tgt.transform_space == "LOCAL_SPACE")
     drv_ok = drv_ok and ok
     drv_detail[name] = {"expression": fc.driver.expression,

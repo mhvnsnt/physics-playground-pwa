@@ -190,6 +190,39 @@ subsides). The side-by-side proof video is assembled from the source
 reel (release `honeybebou-face-20261117`, sha `e53b3008…`) and the
 Adri capture, same pattern as the v2 side-by-side.
 
+## Cross-lane notes (Lane 5 — Universal Contact, PR #258 merged)
+
+- **Driver bug — FIXED in this harness, not gated.** The v3
+  `mouthLowerDown` driver moves the lower lip BACKWARD, not down
+  (found by measurement in this lane, 2026-11-17: the lower lip's
+  parent `lowerFaceRig` is rotated ~67° about X, so parent −y in head
+  space is (0, +0.388, −0.922) — up and back; the commanded down-move
+  produced a lipLow delta of [+1, +2, −6.4] mm). The two-hand harness
+  (`index-twohand.html`, L/R drivers) offsets along the parent-space
+  DOWN vector (0, +0.388, +0.922) instead — verified by code (offsets
+  proportional to the DOWN vector) and by measurement (f0 lip gap
+  20.4 mm → 32.7 mm after the fix). Lane 5 recorded the bug as a
+  driver-correctness gate in CONTACT-CONTRACT.md; the v3 harness
+  generally still carries it — that is the shared contract's call,
+  not this lane's. This lane's deliverable does not carry the bug.
+- **Measurement context.** Lane 5 measured this lane's clip (frozen
+  build) + harness: iteration-2 converged (tip–corner R 2.7 / L 2.8
+  mm), and consumed the L-palm conjugation method and the jaw/gape
+  findings. The final numbers here (profile11) supersede:
+  tip–corner R 1.8 / L 1.7 mm. The v2-drive lower-teeth numbers are
+  CONTAMINATED (35/157f, −5.26 pinned) because that clip's jaw is the
+  composite-gape proxy (median 0.92) vs true jaw mean 0.033 — this
+  lane's two-hand clip (jawOpen_mp, calibrated) is the authoritative
+  geometry.
+- **Blocker state (exact).** The VM write flicker that blocked
+  profiles 4–5 CLEARED 2026-11-17 ~01:00 EST and has not recurred;
+  the browser has worked continuously since. The VM restarted ~01:38
+  EST during the first full-capture attempt (/tmp wiped; the harness
+  copy was rebuilt from the v2 hook-www + lane files, shas
+  re-verified; no lane files lost). The full capture runs in resumable
+  60-frame chunks and is slow only because of post-restart CPU
+  contention — not because of the flicker or a browser failure.
+
 ## Proof video
 
 Pending the full capture (see above). When it lands, the side-by-side

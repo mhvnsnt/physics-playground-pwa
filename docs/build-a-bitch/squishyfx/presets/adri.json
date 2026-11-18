@@ -547,5 +547,109 @@
    "Served Megami / other models: this FSMP XML is Adri-only. The same pipeline (generator + XML + CBPC fit + tongue SDF) extends per model; the served-Megami morph repair is the proof-quality lane's job, not this one."
   ],
   "status": "VERIFIED by node tests (25/25, 2026-11-17) + single-zone benchmark (600f). R5 steps 1-5 complete. Proof video: see W10-REPORT.md."
+ },
+ "contact": {
+  "schema": "contact/v1",
+  "asset": "docs/build-a-bitch/ceiling/contact/adri-contact.json",
+  "contract": "docs/build-a-bitch/ceiling/contact/CONTACT-CONTRACT.md",
+  "rollout": "docs/build-a-bitch/ceiling/contact/ROLLOUT.md",
+  "law": "UNIVERSAL CONTACT (owner 2026-11-17)",
+  "status": "MEASURED \u2014 rigid fails open on all three clips (worst -4.85 mm L teeth_upper, two-hand); XPBD projection clears ALL rigid targets to >= -0.00 mm on the testbed (16 targets, max correction 6.44 mm) and the two-hand clip (86 targets, max correction 4.76 mm)",
+  "colliders": {
+   "fingers": "core-p25 radii per segment (index 10.53/8.84/5.26 mm, tip 25.5 mm past .03); both hands",
+   "lips": "W8 capsules r=2.5 mm, mu=0.15",
+   "teeth": "docs/build-a-bitch/ceiling/w8w9/adri-mouth.json (real tris)",
+   "cheek_roi": "233 verts / 600 tris per side (LATTICE SKIN)"
+  },
+  "bar_mm": -0.2,
+  "measures": {
+   "v3-hook-test-testbed-391f": {
+    "beat": [
+     144,
+     356
+    ],
+    "rigid_fails": {
+     "index3:teeth_upper": {
+      "min_mm": -4.81,
+      "p5_mm": -0.65,
+      "median_mm": 7.65,
+      "frames_lt_0": 13,
+      "frames_n": 213
+     },
+     "index3:lip_upper": {
+      "min_mm": -2.56,
+      "p5_mm": 1.13,
+      "median_mm": 5.76,
+      "frames_lt_0": 4,
+      "frames_n": 213
+     }
+    }
+   },
+   "lane4-twohand-216f": {
+    "beat": [
+     0,
+     156
+    ],
+    "rigid_fails": {
+     "index3:teeth_upper": {
+      "min_mm": -3.19,
+      "p5_mm": -2.38,
+      "median_mm": 6.93,
+      "frames_lt_0": 22,
+      "frames_n": 157
+     },
+     "index3:lip_upper": {
+      "min_mm": -1.22,
+      "p5_mm": -0.23,
+      "median_mm": 12.41,
+      "frames_lt_0": 9,
+      "frames_n": 157
+     },
+     "L-index3:teeth_upper": {
+      "min_mm": -4.85,
+      "p5_mm": -3.68,
+      "median_mm": 5.07,
+      "frames_lt_0": 39,
+      "frames_n": 157
+     },
+     "L-index3:lip_upper": {
+      "min_mm": -3.76,
+      "p5_mm": -1.54,
+      "median_mm": 15.66,
+      "frames_lt_0": 13,
+      "frames_n": 157
+     },
+     "L-index3:lip_lower": {
+      "min_mm": -1.26,
+      "p5_mm": 1.45,
+      "median_mm": 15.87,
+      "frames_lt_0": 3,
+      "frames_n": 157
+     }
+    }
+   }
+  },
+  "projection": {
+   "v3-hook-test-testbed-391f": {
+    "bar_mm": -0.2,
+    "worst_residual_mm": -0.0,
+    "max_correction_mm": 6.44,
+    "n_targets": 16
+   },
+   "lane4-twohand-216f": {
+    "bar_mm": -0.2,
+    "worst_residual_mm": -0.0,
+    "max_correction_mm": 4.76,
+    "n_targets": 86
+   }
+  },
+  "known_gaps": [
+   "fingertip taper: uniform core radius overstates tip depths ~1-2 mm",
+   "cheek ROI conflates outer cheek + nasolabial crease fold (f210: fingertip pierces exactly 1 crease tri)",
+   "tongue SDF invalid on the hook clip (W10 probe sdfValid=false 158/158); tongue XPBD residual -0.49..-1.22 mm FAILS the bar (tongue lane)",
+   "v3 mouthLowerDown driver moves the lower lip BACKWARD not down (Lane 4 finding)",
+   "v2 drive lower-teeth geometry contaminated by the composite-gape jaw proxy"
+  ],
+  "evaluator": "Lane 5 eval_finger.py (poseArm both hands + drivers + corr, world space)"
  }
 }

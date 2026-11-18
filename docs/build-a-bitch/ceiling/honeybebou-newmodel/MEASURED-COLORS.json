@@ -1,0 +1,661 @@
+{
+ "source": "reel 2375345066557785 key frames f0/36/72/108/144/180/215 (1440x2560)",
+ "method": "median of landmark-guided patches (MediaPipe 478-pt, tracked.json); color-search medians for dots/glitter/clips; f36 landmarks from nearest tracked frame",
+ "per_frame": {
+  "0": {
+   "frame_file": "key_f01.png",
+   "landmarks_from_frame": 2,
+   "colors_hex": {
+    "white_base_forehead": "#DCC7CC",
+    "white_base_cheek_L": "#E8D2DA",
+    "white_base_cheek_R": "#E8CCD3",
+    "pink_browline_L": "#957C8E",
+    "pink_browline_R": "#25141F",
+    "shadow_pink_L": "#6C6161",
+    "shadow_pink_R": "#C1B9C0",
+    "shadow_orange_L": "#F0D2D9",
+    "shadow_orange_R": "#E7D1DB",
+    "cyan_nose_tip": "#495982",
+    "lip_hot_pink_upper": "#F34F7E",
+    "lip_hot_pink_lower": "#F34F78",
+    "blue_teardrop_L": "#635385",
+    "blue_teardrop_R": "#57417D",
+    "black_outer_dot_L": "#433B42",
+    "black_outer_dot_R": "#220828",
+    "silver_glitter_L": "#ECDBE8",
+    "silver_glitter_R": "#EF98AF",
+    "tongue_green_center": "#085506",
+    "tongue_green_upper": "#034D02",
+    "tongue_pink_edge_L": "#1F6A02",
+    "tongue_pink_edge_R": "#478D12",
+    "tongue_tip_y": 1946,
+    "tongue_green_px": 159133,
+    "hair_brown": "#5B2A1A",
+    "flower_clip_pink": "#C46A84",
+    "collar_white": "#DFC6D8",
+    "collar_pink_lining": "#C5859B",
+    "skin_neck_chest": "#AE5B45",
+    "braces_metal_upper": "#FADBFF"
+   }
+  },
+  "36": {
+   "frame_file": "key_f02.png",
+   "landmarks_from_frame": 26,
+   "colors_hex": {
+    "white_base_forehead": "#D4BFC1",
+    "white_base_cheek_L": "#EFDADF",
+    "white_base_cheek_R": "#E8CACC",
+    "pink_browline_L": "#E7BDD5",
+    "pink_browline_R": "#DD8AB2",
+    "shadow_pink_L": "#22171F",
+    "shadow_pink_R": "#20151D",
+    "shadow_orange_L": "#F0DAE4",
+    "shadow_orange_R": "#E3CDDB",
+    "cyan_nose_tip": "#42090B",
+    "lip_hot_pink_upper": "#991125",
+    "lip_hot_pink_lower": "#A0182A",
+    "blue_teardrop_L": "#6D7499",
+    "blue_teardrop_R": "#584786",
+    "black_outer_dot_L": "#3A323D",
+    "black_outer_dot_R": "#3B2639",
+    "silver_glitter_L": "#CABBC8",
+    "silver_glitter_R": "#E1D4E3",
+    "tongue_green_center": "#0A5100",
+    "tongue_green_upper": "#0A4E00",
+    "tongue_pink_edge_L": "#4B7F00",
+    "tongue_pink_edge_R": "#60A037",
+    "tongue_tip_y": 1873,
+    "tongue_green_px": 146086,
+    "hair_brown": "#573025",
+    "flower_clip_pink": "#C53266",
+    "collar_white": "#E3D7E6",
+    "collar_pink_lining": "#C2899B",
+    "skin_neck_chest": "#BE6B58",
+    "braces_metal_upper": "#FFD9FF"
+   }
+  },
+  "72": {
+   "frame_file": "key_f03.png",
+   "landmarks_from_frame": 72,
+   "colors_hex": {
+    "white_base_forehead": "#C09C97",
+    "white_base_cheek_L": "#EACCCC",
+    "white_base_cheek_R": "#ECCED2",
+    "pink_browline_L": "#E4B4CF",
+    "pink_browline_R": "#E1CEEC",
+    "shadow_pink_L": "#E0BFC2",
+    "shadow_pink_R": "#DEA8B2",
+    "shadow_orange_L": "#E9D4D9",
+    "shadow_orange_R": "#ECD6E2",
+    "cyan_nose_tip": "#168BBE",
+    "lip_hot_pink_upper": "#C0A98F",
+    "lip_hot_pink_lower": "#F28C9B",
+    "blue_teardrop_L": "#635C8C",
+    "blue_teardrop_R": "#604C8F",
+    "black_outer_dot_L": "#2E2130",
+    "black_outer_dot_R": "#1C0B12",
+    "silver_glitter_L": "#CAB6C0",
+    "silver_glitter_R": "#CABACA",
+    "hair_brown": "#532A26",
+    "flower_clip_pink": "#BE4561",
+    "collar_white": "#E4C5E4",
+    "collar_pink_lining": "#C76C86",
+    "skin_neck_chest": "#CC7152",
+    "braces_metal_upper": "#CCC7AD"
+   }
+  },
+  "108": {
+   "frame_file": "key_f04.png",
+   "landmarks_from_frame": 108,
+   "colors_hex": {
+    "white_base_forehead": "#ECE0E8",
+    "white_base_cheek_L": "#E3CBD4",
+    "white_base_cheek_R": "#EDD1D8",
+    "pink_browline_L": "#E5E2EA",
+    "pink_browline_R": "#E499C6",
+    "shadow_pink_L": "#CC6B8D",
+    "shadow_pink_R": "#A8A7AE",
+    "shadow_orange_L": "#CC7192",
+    "shadow_orange_R": "#EDD5E2",
+    "cyan_nose_tip": "#30A5DA",
+    "lip_hot_pink_upper": "#FA65A5",
+    "lip_hot_pink_lower": "#FA5E92",
+    "blue_teardrop_L": "#19007A",
+    "blue_teardrop_R": "#5B4081",
+    "black_outer_dot_L": "#1A0E18",
+    "black_outer_dot_R": "#1F0819",
+    "silver_glitter_L": null,
+    "silver_glitter_R": "#DB9EB1",
+    "tongue_green_center": "#145A10",
+    "tongue_green_upper": "#4A7200",
+    "tongue_pink_edge_L": "#276107",
+    "tongue_pink_edge_R": "#8C883C",
+    "tongue_tip_y": 1803,
+    "tongue_green_px": 116246,
+    "hair_brown": "#532621",
+    "flower_clip_pink": null,
+    "collar_white": "#E2CBE0",
+    "collar_pink_lining": "#CD5A7A",
+    "skin_neck_chest": "#C96B51",
+    "braces_metal_upper": "#F6DFDE"
+   }
+  },
+  "144": {
+   "frame_file": "key_f05.png",
+   "landmarks_from_frame": 144,
+   "colors_hex": {
+    "white_base_forehead": "#D0A4A1",
+    "white_base_cheek_L": "#F3DDE5",
+    "white_base_cheek_R": "#EFCED3",
+    "pink_browline_L": "#EA5DC9",
+    "pink_browline_R": "#D5A5BE",
+    "shadow_pink_L": "#E7A0C2",
+    "shadow_pink_R": "#8B737E",
+    "shadow_orange_L": "#EFC7D1",
+    "shadow_orange_R": "#EDD3DE",
+    "cyan_nose_tip": "#198DCA",
+    "lip_hot_pink_upper": "#FB74A3",
+    "lip_hot_pink_lower": "#FB74A3",
+    "blue_teardrop_L": "#6E74A5",
+    "blue_teardrop_R": "#634E98",
+    "black_outer_dot_L": "#312029",
+    "black_outer_dot_R": "#322034",
+    "silver_glitter_L": "#D7C1C9",
+    "silver_glitter_R": "#D1BBC9",
+    "tongue_green_center": "#105607",
+    "tongue_green_upper": "#0A2F03",
+    "tongue_pink_edge_L": "#5E7A0B",
+    "tongue_pink_edge_R": "#7CA642",
+    "tongue_tip_y": 1847,
+    "tongue_green_px": 119962,
+    "hair_brown": "#512D28",
+    "flower_clip_pink": "#C24C75",
+    "collar_white": "#E4C2D3",
+    "collar_pink_lining": "#CC8AA2",
+    "skin_neck_chest": "#D4795A",
+    "braces_metal_upper": "#FAD8E3"
+   }
+  },
+  "180": {
+   "frame_file": "key_f06.png",
+   "landmarks_from_frame": 180,
+   "colors_hex": {
+    "white_base_forehead": "#7F4539",
+    "white_base_cheek_L": "#E8C7CC",
+    "white_base_cheek_R": "#E3C1C9",
+    "pink_browline_L": "#EBDEED",
+    "pink_browline_R": "#E7DAF2",
+    "shadow_pink_L": "#D17E9D",
+    "shadow_pink_R": "#B66084",
+    "shadow_orange_L": "#F1D8DE",
+    "shadow_orange_R": "#ECCDD7",
+    "cyan_nose_tip": "#1878AE",
+    "lip_hot_pink_upper": "#A12343",
+    "lip_hot_pink_lower": "#99142A",
+    "blue_teardrop_L": "#654AA3",
+    "blue_teardrop_R": "#5F4095",
+    "black_outer_dot_L": "#190D1C",
+    "black_outer_dot_R": "#211526",
+    "silver_glitter_L": "#D6C8CC",
+    "silver_glitter_R": "#D8C2D0",
+    "hair_brown": "#4F2620",
+    "flower_clip_pink": "#B15E7D",
+    "collar_white": "#DFD8EA",
+    "collar_pink_lining": "#C9778F",
+    "skin_neck_chest": "#D28265",
+    "braces_metal_upper": "#FFD9FF"
+   }
+  },
+  "215": {
+   "frame_file": "key_f07.png",
+   "landmarks_from_frame": 215,
+   "colors_hex": {
+    "white_base_forehead": "#6F2E24",
+    "white_base_cheek_L": "#E7C6CB",
+    "white_base_cheek_R": "#E1BFC7",
+    "pink_browline_L": "#EDE2EC",
+    "pink_browline_R": "#EBE2F4",
+    "shadow_pink_L": "#D290A2",
+    "shadow_pink_R": "#BF7690",
+    "shadow_orange_L": "#EDD6DC",
+    "shadow_orange_R": "#EDD0DA",
+    "cyan_nose_tip": "#1570A4",
+    "lip_hot_pink_upper": "#90192E",
+    "lip_hot_pink_lower": "#B12843",
+    "blue_teardrop_L": "#1A008C",
+    "blue_teardrop_R": "#584095",
+    "black_outer_dot_L": "#130814",
+    "black_outer_dot_R": "#231323",
+    "silver_glitter_L": "#CAB9C0",
+    "silver_glitter_R": "#DAC8D8",
+    "hair_brown": "#533E3E",
+    "flower_clip_pink": null,
+    "collar_white": "#E0BACC",
+    "collar_pink_lining": "#CD8A95",
+    "skin_neck_chest": "#D2775A",
+    "braces_metal_upper": null
+   }
+  }
+ },
+ "aggregate_median_rgb": {
+  "black_outer_dot_L": [
+   46,
+   32,
+   41
+  ],
+  "black_outer_dot_R": [
+   34,
+   19,
+   38
+  ],
+  "blue_teardrop_L": [
+   99,
+   83,
+   140
+  ],
+  "blue_teardrop_R": [
+   91,
+   65,
+   143
+  ],
+  "braces_metal_upper": [
+   250,
+   217,
+   241
+  ],
+  "collar_pink_lining": [
+   201,
+   133,
+   149
+  ],
+  "collar_white": [
+   226,
+   198,
+   224
+  ],
+  "cyan_nose_tip": [
+   25,
+   120,
+   174
+  ],
+  "flower_clip_pink": [
+   194,
+   76,
+   117
+  ],
+  "hair_brown": [
+   83,
+   42,
+   37
+  ],
+  "lip_hot_pink_lower": [
+   242,
+   79,
+   120
+  ],
+  "lip_hot_pink_upper": [
+   192,
+   79,
+   126
+  ],
+  "pink_browline_L": [
+   231,
+   189,
+   213
+  ],
+  "pink_browline_R": [
+   225,
+   165,
+   198
+  ],
+  "shadow_orange_L": [
+   239,
+   212,
+   217
+  ],
+  "shadow_orange_R": [
+   236,
+   209,
+   219
+  ],
+  "shadow_pink_L": [
+   209,
+   126,
+   157
+  ],
+  "shadow_pink_R": [
+   182,
+   118,
+   144
+  ],
+  "silver_glitter_L": [
+   208,
+   190,
+   200
+  ],
+  "silver_glitter_R": [
+   218,
+   187,
+   202
+  ],
+  "skin_neck_chest": [
+   204,
+   113,
+   88
+  ],
+  "tongue_green_center": [
+   13,
+   85,
+   6
+  ],
+  "tongue_green_upper": [
+   10,
+   77,
+   1
+  ],
+  "tongue_pink_edge_L": [
+   57,
+   114,
+   4
+  ],
+  "tongue_pink_edge_R": [
+   110,
+   150,
+   57
+  ],
+  "white_base_cheek_L": [
+   232,
+   204,
+   212
+  ],
+  "white_base_cheek_R": [
+   232,
+   204,
+   210
+  ],
+  "white_base_forehead": [
+   208,
+   164,
+   161
+  ]
+ },
+ "aggregate_hex": {
+  "black_outer_dot_L": "#2E2029",
+  "black_outer_dot_R": "#221326",
+  "blue_teardrop_L": "#63538C",
+  "blue_teardrop_R": "#5B418F",
+  "braces_metal_upper": "#FAD9F1",
+  "collar_pink_lining": "#C98595",
+  "collar_white": "#E2C6E0",
+  "cyan_nose_tip": "#1978AE",
+  "flower_clip_pink": "#C24C75",
+  "hair_brown": "#532A25",
+  "lip_hot_pink_lower": "#F24F78",
+  "lip_hot_pink_upper": "#C04F7E",
+  "pink_browline_L": "#E7BDD5",
+  "pink_browline_R": "#E1A5C6",
+  "shadow_orange_L": "#EFD4D9",
+  "shadow_orange_R": "#ECD1DB",
+  "shadow_pink_L": "#D17E9D",
+  "shadow_pink_R": "#B67690",
+  "silver_glitter_L": "#D0BEC8",
+  "silver_glitter_R": "#DABBCA",
+  "skin_neck_chest": "#CC7158",
+  "tongue_green_center": "#0D5506",
+  "tongue_green_upper": "#0A4D01",
+  "tongue_pink_edge_L": "#397204",
+  "tongue_pink_edge_R": "#6E9639",
+  "white_base_cheek_L": "#E8CCD4",
+  "white_base_cheek_R": "#E8CCD2",
+  "white_base_forehead": "#D0A4A1"
+ },
+ "refined_pass2": {
+  "note": "Pass 2 fixes contaminated pass-1 samples (see method). tongue_pink_rim: pink-dominant search in tongue bbox. blue_teardrop_strict: B>R+40, B>G+15. shadow_orange_lid: 8-18px below lower lid. braces_metal_grey: low-saturation mid-grey in teeth band.",
+  "per_frame": {
+   "0": {
+    "tongue_pink_rim": [
+     186,
+     112,
+     47
+    ],
+    "tongue_pink_rim_n": 3194,
+    "tongue_green_bright_p95": "#8EE284",
+    "blue_teardrop_strict_L": [
+     106,
+     103,
+     154
+    ],
+    "blue_teardrop_strict_n_L": 5811,
+    "blue_teardrop_strict_R": [
+     79,
+     68,
+     130
+    ],
+    "blue_teardrop_strict_n_R": 10513,
+    "shadow_orange_lid_L": null,
+    "shadow_orange_lid_R": [
+     204,
+     119,
+     146
+    ],
+    "braces_metal_grey": [
+     179,
+     175,
+     156
+    ],
+    "braces_metal_grey_n": 532
+   },
+   "36": {
+    "tongue_pink_rim": [
+     185,
+     117,
+     30
+    ],
+    "tongue_pink_rim_n": 3861,
+    "tongue_green_bright_p95": "#6EBC68",
+    "blue_teardrop_strict_L": [
+     109,
+     115,
+     160
+    ],
+    "blue_teardrop_strict_n_L": 2967,
+    "blue_teardrop_strict_R": [
+     77,
+     60,
+     121
+    ],
+    "blue_teardrop_strict_n_R": 1189,
+    "shadow_orange_lid_L": null,
+    "shadow_orange_lid_R": null,
+    "braces_metal_grey": [
+     173,
+     168,
+     146
+    ],
+    "braces_metal_grey_n": 715
+   },
+   "72": {
+    "blue_teardrop_strict_L": [
+     96,
+     89,
+     137
+    ],
+    "blue_teardrop_strict_n_L": 522,
+    "blue_teardrop_strict_R": [
+     86,
+     70,
+     136
+    ],
+    "blue_teardrop_strict_n_R": 1957,
+    "shadow_orange_lid_L": null,
+    "shadow_orange_lid_R": null,
+    "braces_metal_grey": [
+     143,
+     138,
+     116
+    ],
+    "braces_metal_grey_n": 30
+   },
+   "108": {
+    "tongue_pink_rim": [
+     187,
+     125,
+     24
+    ],
+    "tongue_pink_rim_n": 11070,
+    "tongue_green_bright_p95": "#7DBA61",
+    "blue_teardrop_strict_L": [
+     25,
+     0,
+     124
+    ],
+    "blue_teardrop_strict_n_L": 24341,
+    "blue_teardrop_strict_R": [
+     87,
+     70,
+     136
+    ],
+    "blue_teardrop_strict_n_R": 8699,
+    "shadow_orange_lid_L": null,
+    "shadow_orange_lid_R": [
+     195,
+     138,
+     156
+    ],
+    "braces_metal_grey": [
+     166,
+     165,
+     148
+    ],
+    "braces_metal_grey_n": 109
+   },
+   "144": {
+    "tongue_pink_rim": [
+     148,
+     98,
+     21
+    ],
+    "tongue_pink_rim_n": 4304,
+    "tongue_green_bright_p95": "#8AC55F",
+    "blue_teardrop_strict_L": [
+     113,
+     106,
+     156
+    ],
+    "blue_teardrop_strict_n_L": 874,
+    "blue_teardrop_strict_R": [
+     90,
+     67,
+     141
+    ],
+    "blue_teardrop_strict_n_R": 1915,
+    "shadow_orange_lid_L": null,
+    "shadow_orange_lid_R": null,
+    "braces_metal_grey": [
+     179,
+     176,
+     152
+    ],
+    "braces_metal_grey_n": 5
+   },
+   "180": {
+    "blue_teardrop_strict_L": [
+     98,
+     66,
+     161
+    ],
+    "blue_teardrop_strict_n_L": 10310,
+    "blue_teardrop_strict_R": [
+     83,
+     56,
+     124
+    ],
+    "blue_teardrop_strict_n_R": 2893,
+    "shadow_orange_lid_L": null,
+    "shadow_orange_lid_R": null,
+    "braces_metal_grey": [
+     145,
+     121,
+     136
+    ],
+    "braces_metal_grey_n": 45
+   },
+   "215": {
+    "blue_teardrop_strict_L": [
+     26,
+     0,
+     138
+    ],
+    "blue_teardrop_strict_n_L": 17608,
+    "blue_teardrop_strict_R": [
+     83,
+     56,
+     145
+    ],
+    "blue_teardrop_strict_n_R": 6967,
+    "shadow_orange_lid_L": null,
+    "shadow_orange_lid_R": null,
+    "braces_metal_grey": [
+     156,
+     130,
+     139
+    ],
+    "braces_metal_grey_n": 8
+   }
+  },
+  "aggregate_hex": {
+   "tongue_green_bright_p95": "#83C064",
+   "shadow_orange_manual_L": "#EA8C6E",
+   "shadow_orange_manual_R": "#E37D75",
+   "tongue_pink_rim": "#B9721B",
+   "blue_teardrop_strict_L": "#62599A",
+   "blue_teardrop_strict_R": "#534388",
+   "braces_metal_grey": "#A6A592"
+  },
+  "trimmed_aggregates_hex": {
+   "cyan_nose_tip_f72_215": "#188BBE",
+   "white_base_forehead_f0_144": "#D4BFC1",
+   "lip_hot_pink_upper_f0_108_144": "#FA65A3"
+  },
+  "dropped_outliers": {
+   "cyan_nose_tip": "f0 #495982 + f36 #42090B dropped \u2014 landmark offset (f0 used f2 landmarks, f36 used f26; head moved)",
+   "white_base_forehead": "f180 #7F4539 + f215 #6F2E24 dropped \u2014 forehead covered by hair in final frames",
+   "lip_hot_pink": "f36/f180/f215 dropped \u2014 landmark fell on teeth/dark mouth interior",
+   "tongue_pink_edge_L_R_pass1": "superseded \u2014 samples landed on green/yellow transition, not the pink rim",
+   "shadow_orange_pass1": "superseded \u2014 midway lid-to-cheek point landed on white base, not the orange band",
+   "braces_metal_upper_pass1": "superseded \u2014 teeth-band box caught pink lip highlights"
+  },
+  "aggregate_fix_note": "pass-2 aggregates recomputed (tuple/list bug in first aggregate pass dropped tuple values); orange sampled by eye-guided box on f01 (orange patch below lower lashes)."
+ },
+ "canonical_palette": {
+  "white_base": "#E8CCD2",
+  "white_base_shaded_forehead": "#D4BFC1",
+  "pink_browline": "#E87EC2",
+  "shadow_pink": "#D17E9D",
+  "shadow_purple_outer": "#8A6FA8",
+  "shadow_orange_under_eye": "#E88670",
+  "cyan_nose_tip": "#188BBE",
+  "lip_hot_pink": "#FA65A3",
+  "lip_corner_extension_orange_red": "#E8563F",
+  "blue_teardrop": "#57468A",
+  "blue_teardrop_dark_center": "#1A007C",
+  "black_outer_dot": "#1A1420",
+  "silver_glitter_lower_lid": "#D0BEC8",
+  "hair_brown": "#532A25",
+  "flower_clip_pink": "#C24C75",
+  "collar_white_as_photographed": "#E2C6E0",
+  "collar_pink_lining": "#C98595",
+  "skin_neck_chest": "#CC7158",
+  "tongue_green_base": "#0D5506",
+  "tongue_green_bright": "#83C064",
+  "tongue_rim_amber": "#BA7018",
+  "braces_metal": "#A6A592"
+ },
+ "palette_notes": {
+  "shadow_purple_outer": "not directly sampled (outer shadow reads purple in f01 by eye); set from shadow_pink darkened toward violet - flagged APPROX, verify against render",
+  "lip_corner_extension_orange_red": "orange-red painted smile extensions at corners in final pose (STUDY.md); set from orange family - flagged APPROX, verify against key_f06/f07",
+  "collar_white_as_photographed": "reads lavender-pink under the reel's purple/blue stage light; TRUE collar is white #FFFFFF - the asset uses true white, this value is the as-photographed read",
+  "tongue_rim_amber": "pass-2 pink-rim search returned amber #BA7018 - the rim reads amber-orange in-frame (green->pink transition under light); STUDY says pink at edges; texture uses amber transition + pink outer rim",
+  "white_base": "cheek median, 7-frame consistent #E8CCD2; forehead shaded variant #D4BFC1"
+ }
+}

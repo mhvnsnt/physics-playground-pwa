@@ -540,6 +540,60 @@ function attach(THREE, root, preset, opts) {
        * edge particles (low mask) are near-pinned. */
       z.restoreK = new Float32Array(z.n);
       for (var j = 0; j < z.n; j++) z.restoreK[j] = sp.springK * (1.05 - z.maskArr[j]);
+      /* ---- MOTION DRIVE (2026-11-17, waddle re-shoot v2) ----
+       * The lattice lived in BIND space with its spring pulling to the
+       * bind rest pose and nothing coupling bone motion in — on a mocap
+       * clip with no slap, pos == rest forever and the zone peak read
+       * 0 mm (Stream D residual 9). The drive couples the skeleton in:
+       * every frame the seed is the particle's CURRENT CPU-skinned
+       * position (mesh-local, same math as the XPBD adapter's
+       * seedLocalPositions), the spring pulls toward the seed, edge
+       * rests re-base to the seeded lengths, and the scatter writes
+       * the deviation from the seed (rotated into bind space by the
+       * dominant bone's inverse relative quaternion, same mapping as
+       * the XPBD writeBack). The peak is the deviation from the CURRENT
+       * posed surface — the jiggle — not the skeletal motion.
+       * On a STATIC pose the seed == the posed surface and the lattice
+       * sits on it, so slap behaviour is unchanged (the spring is the
+       * same restoreK; driveGain defaults to 1.0, preserving the P3
+       * slap calibration — tuning the drive is a preset change, not a
+       * spring change). The first drive pass SNAPS pos = prev = seed
+       * (no velocity transient; the harness warmup then settles it).
+       * motionDrive: false on a zone opts out (default true). */
+      z.motionDrive = zd.motionDrive !== false;
+      z.driveGain = zd.driveGain != null ? zd.driveGain : 1.0;
+      z.driveK = new Float32Array(z.n);
+      for (var dk = 0; dk < z.n; dk++) z.driveK[dk] = z.restoreK[dk] * z.driveGain;
+      z.seed = new Float32Array(z.n * 3);
+      z.devRot = new Float32Array(z.n * 3);
+      z.edgeSeedRest = new Float32Array(ed.rest.length);
+      z.domQuatInv = new Float32Array(z.n * 4);
+      z.driveInit = false;
+      z.vertOfParticle = new Int32Array(z.n).fill(-1);
+      z.domBone = new Int32Array(z.n).fill(-1);
+      for (var vv = 0; vv < weld.particleOfVert.length; vv++) {
+        var pi2 = weld.particleOfVert[vv];
+        if (pi2 < 0) continue;
+        if (z.vertOfParticle[pi2] < 0) z.vertOfParticle[pi2] = vv;
+      }
+      var _si = geo.attributes.skinIndex, _sw = geo.attributes.skinWeight;
+      for (var pi3 = 0; pi3 < z.n; pi3++) {
+        z.seed[pi3 * 3] = z.rest[pi3 * 3];
+        z.seed[pi3 * 3 + 1] = z.rest[pi3 * 3 + 1];
+        z.seed[pi3 * 3 + 2] = z.rest[pi3 * 3 + 2];
+        z.domQuatInv[pi3 * 4] = 0; z.domQuatInv[pi3 * 4 + 1] = 0;
+        z.domQuatInv[pi3 * 4 + 2] = 0; z.domQuatInv[pi3 * 4 + 3] = 1;
+        var fv = z.vertOfParticle[pi3];
+        if (fv >= 0 && _si && _sw) {
+          var bestW = 0, bestB = -1;
+          for (var kk2 = 0; kk2 < 4; kk2++) {
+            var w2 = attrComp(_sw, fv, kk2);
+            if (w2 > bestW) { bestW = w2; bestB = attrComp(_si, fv, kk2); }
+          }
+          z.domBone[pi3] = bestB;
+        }
+      }
+      for (var er = 0; er < ed.rest.length; er++) z.edgeSeedRest[er] = ed.rest[er];
       z.peakDispMm = 0;
       z.settledAt = -1;
       z.waves = [];
@@ -637,6 +691,105 @@ function attach(THREE, root, preset, opts) {
   report.bindHeightM = Math.round(bindHeight * 1000) / 1000;
   report.scaleF = Math.round(scaleF * 10000) / 10000;
   report.enabledBoneChains = boneEngine ? boneEngine.chains.filter(function (c) { return c.enabled !== false; }).length : 0;
+
+  /* ---- motion drive scratch (see the drive note at the restoreK block) ---- */
+  var _dm = new THREE.Matrix4(), _dmInv = new THREE.Matrix4(), _dv = new THREE.Vector3();
+  var _dq = new THREE.Quaternion(), _dq2 = new THREE.Quaternion();
+  /* Drive one zone from the CURRENT skeleton pose: seed = CPU-skinned
+   * particle positions (mesh-local), edge rests re-based to the seeded
+   * lengths, dominant-bone inverse relative quats cached for scatter.
+   * Same skinning math as the XPBD adapter's seedLocalPositions
+   * (bone.matrixWorld x boneInverse, pulled back through the inverse
+   * mesh matrix). Called once per step(), before the substeps; the
+   * seed is fixed within the frame. First call snaps pos = prev =
+   * seed (no velocity transient at attach/teleport).
+   * NOTE: invMesh uses its OWN matrix (_dmInv) — the bone-blend
+   * scratch (_dm) must not alias it, or the seed is garbage. */
+  function driveZone(z) {
+    if (!z.motionDrive) return;
+    var mesh = z.mesh, geo = mesh.geometry;
+    var skel = mesh.skeleton;
+    if (!skel || !skel.bones) return;
+    var bones = skel.bones, boneInverses = skel.boneInverses;
+    var posAttr = geo.attributes.position;
+    var si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight;
+    var invMesh = _dmInv.copy(mesh.matrixWorld).invert();
+    var n = z.n, seed = z.seed;
+    for (var i = 0; i < n; i++) {
+      var vi = z.vertOfParticle[i];
+      if (vi < 0) continue;
+      var x = posAttr.getX(vi), y = posAttr.getY(vi), zz = posAttr.getZ(vi);
+      var sx = 0, sy = 0, sz = 0;
+      if (si && sw && boneInverses) {
+        for (var k = 0; k < 4; k++) {
+          var w = attrComp(sw, vi, k);
+          if (!w) continue;
+          var bi = attrComp(si, vi, k);
+          var bone = bones[bi];
+          if (!bone) continue;
+          _dm.multiplyMatrices(bone.matrixWorld, boneInverses[bi]);
+          sx += w * (_dm.elements[0] * x + _dm.elements[4] * y + _dm.elements[8] * zz + _dm.elements[12]);
+          sy += w * (_dm.elements[1] * x + _dm.elements[5] * y + _dm.elements[9] * zz + _dm.elements[13]);
+          sz += w * (_dm.elements[2] * x + _dm.elements[6] * y + _dm.elements[10] * zz + _dm.elements[14]);
+        }
+      } else { sx = x; sy = y; sz = zz; }
+      _dv.set(sx, sy, sz).applyMatrix4(invMesh);
+      seed[i * 3] = _dv.x; seed[i * 3 + 1] = _dv.y; seed[i * 3 + 2] = _dv.z;
+    }
+    /* Re-base edge rest lengths to the seeded (posed) lengths — same
+     * FIX X2 reasoning as the XPBD adapter: bind-length edges would
+     * drag the posed lattice back toward the T-pose. */
+    var edges = z.edges, eRest = z.edgeSeedRest;
+    for (var e = 0; e < eRest.length; e++) {
+      var a = edges[e * 2], b = edges[e * 2 + 1];
+      var ex = seed[b * 3] - seed[a * 3];
+      var ey = seed[b * 3 + 1] - seed[a * 3 + 1];
+      var ez = seed[b * 3 + 2] - seed[a * 3 + 2];
+      eRest[e] = Math.sqrt(ex * ex + ey * ey + ez * ez) || 1e-6;
+    }
+    /* Dominant-bone inverse relative quats for scatter (same mapping
+     * as the XPBD writeBack: qRel^-1, qRel = qMesh^-1 * qBone). */
+    mesh.getWorldQuaternion(_dq2).invert();
+    for (var p = 0; p < n; p++) {
+      var db = z.domBone[p];
+      if (db >= 0 && bones[db]) {
+        bones[db].getWorldQuaternion(_dq);
+        _dq.premultiply(_dq2);
+        _dq.invert();
+        z.domQuatInv[p * 4] = _dq.x; z.domQuatInv[p * 4 + 1] = _dq.y;
+        z.domQuatInv[p * 4 + 2] = _dq.z; z.domQuatInv[p * 4 + 3] = _dq.w;
+      } else {
+        z.domQuatInv[p * 4] = 0; z.domQuatInv[p * 4 + 1] = 0;
+        z.domQuatInv[p * 4 + 2] = 0; z.domQuatInv[p * 4 + 3] = 1;
+      }
+    }
+    if (!z.driveInit) {
+      z.pos.set(seed);
+      z.prev.set(seed);
+      z.driveInit = true;
+    }
+    /* Seed movement diagnostic (motion drive): max per-frame seed
+     * displacement for this zone, in bind units. Exposed via
+     * api.seedMoveMm(). A healthy drive on a mocap clip moves the seed
+     * a few mm/frame; a jump of tens of mm means the seed teleported
+     * (stale bone matrices at the snap, or a bad skinning). */
+    if (!z.prevSeed) {
+      z.prevSeed = new Float32Array(z.n * 3);
+      z.prevSeed.set(seed);
+      z.seedMove = 0;
+    } else {
+      var sm = 0;
+      for (var mi = 0; mi < n; mi++) {
+        var mdx = seed[mi * 3] - z.prevSeed[mi * 3];
+        var mdy = seed[mi * 3 + 1] - z.prevSeed[mi * 3 + 1];
+        var mdz = seed[mi * 3 + 2] - z.prevSeed[mi * 3 + 2];
+        var md = Math.sqrt(mdx * mdx + mdy * mdy + mdz * mdz);
+        if (md > sm) sm = md;
+      }
+      z.seedMove = sm;
+      z.prevSeed.set(seed);
+    }
+  }
 
   var api = {
     ok: true,
@@ -748,26 +901,58 @@ function attach(THREE, root, preset, opts) {
     step: function (dt) {
       var t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
       api.time += dt;
+      /* Motion drive (2026-11-17): seed every zone from the current
+       * skeleton pose BEFORE the substeps, once per frame. Refresh the
+       * whole model matrixWorld first — FSMP.step (which runs before
+       * this in body-physics.js) moved bones after the harness's own
+       * updateMatrixWorld, and the drive's skinning needs current
+       * bone.matrixWorld values. The seed is fixed within the frame;
+       * stepZone then integrates the lattice toward the moving seed
+       * (the lag/overshoot IS the jiggle). */
+      root.updateMatrixWorld(true);
+      zones.forEach(function (z) { driveZone(z); });
       var sub = dt > 0.025 ? 2 : 1;
       var sdt = dt / sub;
       for (var s = 0; s < sub; s++) {
         zones.forEach(function (z) { stepZone(z, sdt, api.time); });
       }
       if (boneEngine) { try { boneEngine.step(dt); } catch (e) {} }
-      /* scatter particle displacement -> per-vertex attribute */
+      /* scatter particle displacement -> per-vertex attribute.
+       * With the drive, the displacement is the deviation from the
+       * CURRENT seeded surface, rotated into bind space by the
+       * dominant bone's inverse relative quaternion (same mapping as
+       * the XPBD writeBack); without it, the legacy pos - rest. */
+      var _sq = new THREE.Quaternion(), _sv = new THREE.Vector3();
       attachedMeshes.forEach(function (mesh) {
         var rec = mesh.userData.__sqfx;
         if (!rec) return;
         rec.disp.fill(0);
         var maxD2 = 0;
         rec.meshZones.forEach(function (z) {
+          var driving = z.motionDrive && z.driveInit;
+          var devRot = z.devRot;
+          if (driving) {
+            for (var di = 0; di < z.n; di++) {
+              var ddx = z.pos[di * 3] - z.seed[di * 3];
+              var ddy = z.pos[di * 3 + 1] - z.seed[di * 3 + 1];
+              var ddz = z.pos[di * 3 + 2] - z.seed[di * 3 + 2];
+              _sq.set(z.domQuatInv[di * 4], z.domQuatInv[di * 4 + 1], z.domQuatInv[di * 4 + 2], z.domQuatInv[di * 4 + 3]);
+              _sv.set(ddx, ddy, ddz).applyQuaternion(_sq);
+              devRot[di * 3] = _sv.x; devRot[di * 3 + 1] = _sv.y; devRot[di * 3 + 2] = _sv.z;
+            }
+          }
           var pov = z.particleOfVert;
           for (var v = 0; v < pov.length; v++) {
             var pi = pov[v];
             if (pi < 0) continue;
-            var dx = z.pos[pi * 3] - z.rest[pi * 3];
-            var dy = z.pos[pi * 3 + 1] - z.rest[pi * 3 + 1];
-            var dz = z.pos[pi * 3 + 2] - z.rest[pi * 3 + 2];
+            var dx, dy, dz;
+            if (driving) {
+              dx = devRot[pi * 3]; dy = devRot[pi * 3 + 1]; dz = devRot[pi * 3 + 2];
+            } else {
+              dx = z.pos[pi * 3] - z.rest[pi * 3];
+              dy = z.pos[pi * 3 + 1] - z.rest[pi * 3 + 1];
+              dz = z.pos[pi * 3 + 2] - z.rest[pi * 3 + 2];
+            }
             rec.disp[v * 3] = dx; rec.disp[v * 3 + 1] = dy; rec.disp[v * 3 + 2] = dz;
             var d2 = dx * dx + dy * dy + dz * dz;
             if (d2 > maxD2) maxD2 = d2;
@@ -804,14 +989,18 @@ function attach(THREE, root, preset, opts) {
 
     /* Peak displacement right now (mm, real-world scale) per zone +
      * overall; used by the harness gate (force scaling, settle,
-     * residual jitter). Bind units are divided back out by scaleF. */
+     * residual jitter). Bind units are divided back out by scaleF.
+     * With the motion drive, the peak is the deviation from the
+     * CURRENT seeded surface (the jiggle) — measuring from the bind
+     * rest would report the skeletal motion as jiggle. */
     peakNowMm: function () {
       var out = {}, overall = 0;
       var sf = api.scaleF || 1;
       zones.forEach(function (z) {
+        var ref = (z.motionDrive && z.driveInit) ? z.seed : z.rest;
         var peak = 0;
         for (var i = 0; i < z.n; i++) {
-          var dx = z.pos[i * 3] - z.rest[i * 3], dy = z.pos[i * 3 + 1] - z.rest[i * 3 + 1], dz = z.pos[i * 3 + 2] - z.rest[i * 3 + 2];
+          var dx = z.pos[i * 3] - ref[i * 3], dy = z.pos[i * 3 + 1] - ref[i * 3 + 1], dz = z.pos[i * 3 + 2] - ref[i * 3 + 2];
           var d = Math.sqrt(dx * dx + dy * dy + dz * dz) * 1000 / sf;
           if (d > peak) peak = d;
         }
@@ -823,6 +1012,87 @@ function attach(THREE, root, preset, opts) {
         if (peak > overall) overall = peak;
       });
       out._overall = Math.round(overall * 10) / 10;
+      return out;
+    },
+
+    /* Max per-frame seed displacement (mm, real-world scale) per zone —
+     * the motion-drive diagnostic: how far the skeleton moved the
+     * seeded surface since the last drive pass. */
+    seedMoveMm: function () {
+      var out = {};
+      var sf = api.scaleF || 1;
+      zones.forEach(function (z) {
+        var sm = (z.seedMove || 0) * 1000 / sf;
+        out[z.zone] = Math.round(Math.max(out[z.zone] || 0, sm) * 10) / 10;
+      });
+      return out;
+    },
+
+    /* Per-side lateral deviation (mm) of one zone, split by the sign of
+     * the particle's BIND x (mesh-local left/right). Returns the signed
+     * mean lateral (x) deviation of (pos - seed) per side + the peak
+     * |x| deviation per side. The waddle gate reads the glutes zone:
+     * the two cheeks must move differentially (per-side >= +/-1.4 cm
+     * on the source). Keyed negX/posX — the caller labels L/R from
+     * the thigh-bone bind positions. Null when the zone has no drive. */
+    lateralBySide: function (zoneName) {
+      var out = null;
+      var sf = api.scaleF || 1;
+      zones.forEach(function (z) {
+        if (z.zone !== zoneName || out) return;
+        if (!z.motionDrive || !z.driveInit) return;
+        var neg = { sum: 0, n: 0, peak: 0 }, pos = { sum: 0, n: 0, peak: 0 };
+        for (var i = 0; i < z.n; i++) {
+          var dx = (z.pos[i * 3] - z.seed[i * 3]) * 1000 / sf;
+          var side = z.rest[i * 3] < 0 ? neg : pos;
+          side.sum += dx; side.n++;
+          var ax = Math.abs(dx);
+          if (ax > side.peak) side.peak = ax;
+        }
+        out = {
+          negX: { meanMm: neg.n ? Math.round(neg.sum / neg.n * 10) / 10 : 0, peakMm: Math.round(neg.peak * 10) / 10, n: neg.n },
+          posX: { meanMm: pos.n ? Math.round(pos.sum / pos.n * 10) / 10 : 0, peakMm: Math.round(pos.peak * 10) / 10, n: pos.n },
+          diffMm: Math.round(Math.abs((neg.n ? neg.sum / neg.n : 0) - (pos.n ? pos.sum / pos.n : 0)) * 10) / 10
+        };
+      });
+      return out;
+    },
+
+    /* Per-side SEED position (mm) of one zone, split by the sign of the
+     * particle's BIND x. The seed is the CPU-skinned (posed) vertex
+     * position — i.e. the actual glute landmark position from the
+     * MOCAP (bones), not the lattice lag. Returns the per-side mean
+     * seed (x, y, z) + the per-axis difference between the sides.
+     * The waddle source number "per-side glute differential >= +/-1.4
+     * cm" is a MOCAP number (pelvis sway 6.6-6.8 cm + roll 10-10.7 deg
+     * moving the two glute landmarks differently) — it lives in the
+     * SEED differential, not in the lattice-lag differential that
+     * lateralBySide measures. The pelvis translation cancels in the
+     * L-R difference, isolating the differential (roll + asymmetric
+     * thigh motion). Null when the zone has no drive. */
+    seedLateralBySide: function (zoneName) {
+      var out = null;
+      var sf = api.scaleF || 1;
+      zones.forEach(function (z) {
+        if (z.zone !== zoneName || out) return;
+        if (!z.motionDrive || !z.driveInit) return;
+        var neg = { sx: 0, sy: 0, sz: 0, n: 0 }, pos = { sx: 0, sy: 0, sz: 0, n: 0 };
+        for (var i = 0; i < z.n; i++) {
+          var side = z.rest[i * 3] < 0 ? neg : pos;
+          side.sx += z.seed[i * 3]; side.sy += z.seed[i * 3 + 1]; side.sz += z.seed[i * 3 + 2]; side.n++;
+        }
+        var k = 1000 / sf;
+        var nm = neg.n ? { x: neg.sx / neg.n * k, y: neg.sy / neg.n * k, z: neg.sz / neg.n * k } : { x: 0, y: 0, z: 0 };
+        var pm = pos.n ? { x: pos.sx / pos.n * k, y: pos.sy / pos.n * k, z: pos.sz / pos.n * k } : { x: 0, y: 0, z: 0 };
+        var r1 = function (v) { return Math.round(v * 10) / 10; };
+        out = {
+          negX: { x: r1(nm.x), y: r1(nm.y), z: r1(nm.z), n: neg.n },
+          posX: { x: r1(pm.x), y: r1(pm.y), z: r1(pm.z), n: pos.n },
+          diffXmm: r1(Math.abs(nm.x - pm.x)),
+          diffYmm: r1(Math.abs(nm.y - pm.y)),
+          diffZmm: r1(Math.abs(nm.z - pm.z))
+        };
+      });
       return out;
     },
 
@@ -852,6 +1122,15 @@ function attach(THREE, root, preset, opts) {
 
 function stepZone(z, dt, time) {
   var n = z.n, pos = z.pos, prev = z.prev, rest = z.rest;
+  /* Motion drive (2026-11-17): when the drive is live, the spring
+   * target is the CURRENT seeded surface (not the bind rest), the edge
+   * rests are the seeded lengths, and the spring is driveK — so the
+   * lattice trails the moving skeleton and the lag/overshoot is the
+   * jiggle. When the drive is off (or before its first snap), this is
+   * exactly the original bind-space behaviour. */
+  var driving = z.motionDrive && z.driveInit;
+  var tgt = driving ? z.seed : z.rest;
+  var kkArr = driving ? z.driveK : z.restoreK;
   var retain = z.sp.retain;
   var maxDisp = z.maxDisp != null ? z.maxDisp : z.maxDispMm / 1000;
   var i, i3;
@@ -864,14 +1143,14 @@ function stepZone(z, dt, time) {
     var vy = (pos[i3 + 1] - prev[i3 + 1]) * retain;
     var vz = (pos[i3 + 2] - prev[i3 + 2]) * retain;
     prev[i3] = pos[i3]; prev[i3 + 1] = pos[i3 + 1]; prev[i3 + 2] = pos[i3 + 2];
-    var k = z.restoreK[i];
-    pos[i3] += vx + (rest[i3] - pos[i3]) * k;
-    pos[i3 + 1] += vy + (rest[i3 + 1] - pos[i3 + 1]) * k;
-    pos[i3 + 2] += vz + (rest[i3 + 2] - pos[i3 + 2]) * k;
+    var k = kkArr[i];
+    pos[i3] += vx + (tgt[i3] - pos[i3]) * k;
+    pos[i3 + 1] += vy + (tgt[i3 + 1] - pos[i3 + 1]) * k;
+    pos[i3 + 2] += vz + (tgt[i3 + 2] - pos[i3 + 2]) * k;
   }
   /* Edge distance constraints: this coupling is what propagates the
    * ripple across the surface (spec §2.1/2.5). */
-  var edges = z.edges, edgeRest = z.edgeRest, relax = z.sp.relax;
+  var edges = z.edges, edgeRest = driving ? z.edgeSeedRest : z.edgeRest, relax = z.sp.relax;
   for (var it = 0; it < z.sp.iters; it++) {
     for (var e = 0; e < edgeRest.length; e++) {
       var a = edges[e * 2], b = edges[e * 2 + 1];
@@ -913,16 +1192,18 @@ function stepZone(z, dt, time) {
       prev[i3 + 2] -= wv.dz * push;
     }
   }
-  /* Clamp throw to the preset max (spec: throw depth is a preset property). */
+  /* Clamp throw to the preset max (spec: throw depth is a preset property).
+   * Measured from the drive target when driving (the deviation from the
+   * current posed surface), from bind rest otherwise. */
   for (i = 0; i < n; i++) {
     i3 = i * 3;
-    var ex = pos[i3] - rest[i3], ey = pos[i3 + 1] - rest[i3 + 1], ez = pos[i3 + 2] - rest[i3 + 2];
+    var ex = pos[i3] - tgt[i3], ey = pos[i3 + 1] - tgt[i3 + 1], ez = pos[i3 + 2] - tgt[i3 + 2];
     var len = Math.sqrt(ex * ex + ey * ey + ez * ez);
     if (len > maxDisp) {
       var f = maxDisp / len;
-      pos[i3] = rest[i3] + ex * f;
-      pos[i3 + 1] = rest[i3 + 1] + ey * f;
-      pos[i3 + 2] = rest[i3 + 2] + ez * f;
+      pos[i3] = tgt[i3] + ex * f;
+      pos[i3 + 1] = tgt[i3 + 1] + ey * f;
+      pos[i3 + 2] = tgt[i3 + 2] + ez * f;
     }
   }
 }
@@ -932,6 +1213,6 @@ return {
   attach: attach,
   solverParams: solverParams,
   buildZoneMask: buildZoneMask,
-  VERSION: 'squishyfx-native/1 (2026-11-16)'
+  VERSION: 'squishyfx-native/1 (2026-11-16; motion drive 2026-11-17)'
 };
 }));

@@ -91,14 +91,18 @@ function firstSkinnedMesh(THREE, root) {
 /* Peak displacement of one SquishyFX zone, in mm.
  * Zone particle positions are bind units; the module itself converts with
  * peakMm = bindDisp * 1000 / scaleF (see squishyfx.js slap(), line ~703:
- * "Bind units are divided back out by scaleF"). Same formula here. */
+ * "Bind units are divided back out by scaleF"). Same formula here.
+ * With the motion drive live, the peak is the deviation from the CURRENT
+ * seeded surface (zone.seed) — the jiggle — not the skeletal motion
+ * (measuring from bind rest would report the pose as jiggle). */
 function zonePeakMm(zone, scaleF) {
   if (!zone || !zone.pos || !zone.rest || !zone.n) return 0;
+  var ref = (zone.motionDrive && zone.driveInit && zone.seed) ? zone.seed : zone.rest;
   var sf = scaleF || 1, maxD2 = 0;
   for (var i = 0; i < zone.n; i++) {
-    var dx = zone.pos[i * 3] - zone.rest[i * 3];
-    var dy = zone.pos[i * 3 + 1] - zone.rest[i * 3 + 1];
-    var dz = zone.pos[i * 3 + 2] - zone.rest[i * 3 + 2];
+    var dx = zone.pos[i * 3] - ref[i * 3];
+    var dy = zone.pos[i * 3 + 1] - ref[i * 3 + 1];
+    var dz = zone.pos[i * 3 + 2] - ref[i * 3 + 2];
     var d2 = dx * dx + dy * dy + dz * dz;
     if (d2 > maxD2) maxD2 = d2;
   }
@@ -312,15 +316,22 @@ function buildXpbdAdapter(THREE, root, mesh, preset, sqfx, xpbdSkin, opts, sqfxM
     selfCollide: xp.self_collision !== false
   });
 
-  /* Capsule colliders from preset.collision.capsules {id: {boneA, boneB, radius_m}}. */
+  /* Capsule colliders from preset.collision.capsules {id: {boneA, boneB, radius_m}}.
+   * FIX 2026-11-17 (waddle re-shoot v2): boneByName was keyed by RAW
+   * runtime names only, while the preset writes raw glTF spellings —
+   * the runtime rig strips dots (DEF-thigh.L -> DEF-thighL) and adds
+   * (drv) suffixes, so ALL 14 capsules missed (0 attach, D residual
+   * 10, measured on the web AND the workhorse GLB). Key by normName
+   * too and look up through it, exactly as buildZoneMask does. */
   var colliders = [];
   var boneByName = {};
-  bones.forEach(function (b) { boneByName[b.name] = b; });
+  bones.forEach(function (b) { boneByName[b.name] = b; boneByName[normName(b.name)] = b; });
   var caps = (preset.collision && preset.collision.capsules) || {};
   var mu = xp.capsule_friction_mu != null ? xp.capsule_friction_mu : 0.8;
   Object.keys(caps).forEach(function (id) {
     var c = caps[id];
-    var bA = boneByName[c.boneA], bB = boneByName[c.boneB];
+    var bA = boneByName[c.boneA] || boneByName[normName(c.boneA)];
+    var bB = boneByName[c.boneB] || boneByName[normName(c.boneB)];
     if (!bA || !bB) return; /* missing bone: capsule skipped, recorded below */
     colliders.push({
       id: id, boneA: bA, boneB: bB, radius: c.radius_m,
@@ -496,7 +507,21 @@ function buildXpbdAdapter(THREE, root, mesh, preset, sqfx, xpbdSkin, opts, sqfxM
       colliders.forEach(function (c) {
         if (c.col.maxPen > maxPenMm) maxPenMm = c.col.maxPen;
       });
-      var maxCorrMm = writeBack();
+      /* xpbdWriteBack gate (2026-11-17, waddle re-shoot v2): the
+       * adapter's writeBack bakes the XPBD particle-to-seed correction
+       * into the SquishyFX displacement attribute. Measured on the
+       * waddle clip: maxCorrMm 360-449 mm EVERY frame (36-45 cm) with
+       * maxPenMm 63-73 mm and 38-55 contacts — the particles sit
+       * 36-45 cm from their seeds, so the correction shreds the mesh
+       * into angular plates (visible in every capture frame until this
+       * gate; the figure is destroyed, upper body worst). The capsule
+       * seeding is not valid for full-body mocap; until it is fixed,
+       * a preset can opt out of the mesh write-back (the adapter still
+       * simulates + reports contacts, the SquishyFX jiggle still drives
+       * the visible soft body). Set preset.collision.xpbd.writeBack =
+       * false to opt out. Default (absent/true) is the original
+       * behaviour. */
+      var maxCorrMm = (xp.writeBack === false) ? 0 : writeBack();
       var contacts = 0;
       colliders.forEach(function (c) { contacts += c.col.contacts; });
       return { contacts: contacts, maxPenMm: maxPenMm * 1000, maxCorrMm: maxCorrMm };

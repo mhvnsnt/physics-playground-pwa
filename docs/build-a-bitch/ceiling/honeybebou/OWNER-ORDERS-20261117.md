@@ -69,3 +69,45 @@ model's tongue is green like the source.
 - v2 residuals this order answers (`HONEYBEBOW-REPORT.md`): no vergence /
   cross-eye does not read; right-index-only press, not a hook; kinematic
   pink tongue; jaw-drop oval gape; slightly open final smile.
+
+## Waddle videos — owner verdicts (20:46–20:49 EST)
+
+### Stream D waddle video — REJECTED (20:46 EST)
+
+The parent gate PASS was wrong. The D video is worse than the earlier
+versions: a stiff sideways statue with the white crotch blob (the GP
+triangle, pre-restore model). The D video stays as a layer record only —
+it proves the physics layer doesn't explode. It is NOT a waddle proof and
+must never be presented as one. PR #251's code fixes (spike fix +
+leg re-pose) stand; the video does not.
+
+### Stream E waddle video — REJECTED (20:49 EST)
+
+Three counts, all correct:
+
+1. White crotch blob STILL there — the E re-shoot used the pre-restore
+   model; the GP back piece shows at the cleft in motion.
+2. NO new physics — the E video ran the OLD tissue.js bone-spring port,
+   none of the new stack (FSMP / XPBD / SquishyFX-native / unified layer
+   PR #251).
+3. Mocap not good enough vs the source — phases sync on paper but the
+   movement doesn't read like hers.
+
+### Waddle re-shoot v2 — new job (20:49 EST)
+
+- GP-RESTORED model (PR #253, skin, no white anywhere).
+- The NEW unified body-physics layer live (PR #251 stack) — must
+  contribute visible sway/bounce; 0 mm = FAIL.
+- Mocap fidelity judged side-by-side against the source numbers: sway
+  6.6–6.8 cm, roll 10–10.7°, bounce 3.9–4.3 cm, per-side >= ±1.4 cm.
+
+### Honeybebou lane 5 — landed (20:54 EST)
+
+Universal contact contract (contact/v1) + Adri hook asset merged as
+PR #258 (merge 99fec08, 17/17 blobs verified on main by the overnight
+pipeline). Rigid pairs FAIL kinematically on all 3 clips; XPBD projection
+clears everything; coupled teeth+lip frames need the joint solve; cheek
+contact is lattice-absorbed demand, not a defect. Cross-lane fixes owed:
+qmul typo in tongue lane's eval_tongue.py → Lane 3; v3 mouthLowerDown
+driver moves lower lip BACKWARD not down → Lane 4. Lanes 1–4 still
+running; coordinator alive (20:56 EST).

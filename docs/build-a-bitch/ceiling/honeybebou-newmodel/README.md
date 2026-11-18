@@ -52,11 +52,18 @@ UV/scale ONLY and are labeled STAND-IN, never the likeness.
 | Pleated ruff collar (white / pink lining) | `honeybebou_collar.glb` (release) | Stand-in render vs key_f01 |
 | Braces (upper + lower brackets + wire) | `honeybebou_braces.glb` (release) | Mouth close-up stand-in render |
 | Green tongue texture (new model only) | `honeybebou_tongue_texture.png` (release) + `TONGUE-TEXTURE-SPEC.json` | Measured green `#0D5506` / bright `#83C064`, rim amber `#B9721B`; Lane 3 confirms UV mapping on their tongue mesh |
-| UV anchors + measurements | `UV-ANCHORS.json`, `NECK-JAW.json` | Blender 4.0.2 headless off the de-meshopted Kiriko GLB |
-| Stack-compat contract | `STACK-COMPAT.md` | Bone names + attach points for Lanes 2–5 (eye, tongue01–04, lip corners, 246-joint skeleton) |
+| UV anchors + measurements | `UV-ANCHORS.json`, `NECK-JAW.json` | Blender 4.0.2 headless off the de-meshopted Kiriko GLB — **v2 corrected 2026-11-17 ~22:30 EST**: v1 read EDIT bones (rest pose) and was ~5–8 cm too high in z; v2 uses POSE bones + evaluated mesh (eyes z~1.61, mouth z~1.544). All v4+ assets + camera targets use v2. |
 
 Release assets (GLBs, textures, stand-in renders): release
-`honeybebou-newmodel-20261117`.
+`honeybebou-newmodel-20261117` — v6 hair (25,308 verts, crown covered),
+v4 collar + braces (true positions), v6 front/3-4/side renders, v4 mouth
+close-up (jaw open, braces on the teeth) + braces standalone. Stand-in
+renders are LABELED stand-in (Kiriko mesh for UV/scale only), never the
+likeness. Residuals, named honestly: ear islands unpainted; purple-outer
++ lip-corner-extension colors APPROX; pink tongue rim APPROX; curls are
+procedural spheres (helical tube curls would read more real); collar
+pleats are flat triangles; a small sparse patch remains at the front-top
+of the hair; lips are puffy (stand-in geometry).
 
 ## Verification notes (honest)
 

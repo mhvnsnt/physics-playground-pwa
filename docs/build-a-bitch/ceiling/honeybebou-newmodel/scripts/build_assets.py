@@ -50,17 +50,21 @@ def clean_scene():
 def build_hair():
     clean_scene()
     browns = [mat("HairBrown", hx(PAL["hair_brown"]), 0.9),
-              mat("HairBrownLight", (0.42, 0.23, 0.15, 1.0), 0.9),
+              mat("HairBrownLight", (0.30, 0.16, 0.11, 1.0), 0.9),  # v3 fix: 0.42 was washing to pale pink under the Sun
               mat("HairBrownDark", (0.24, 0.12, 0.10, 1.0), 0.9)]
-    C = Vector((0.0, 0.0175, 1.645))
-    R = Vector((0.128, 0.128, 0.135))
+    # v5: cap center = TRUE geometric head center (crown 1.7488 + chin
+    # 1.5171)/2 = 1.633 — NOT the head bone (1.5789, at the skull base).
+    # v4 used the head bone and left the crown bald. R_xy 0.12 keeps the
+    # shell just inside the head (true crown p95 0.1272); curls sit outside.
+    C = Vector((-0.0034, 0.0069, 1.633))
+    R = Vector((0.12, 0.12, 0.135))
     bm = bmesh.new()
     # cap: ellipsoid shell, face opening cut (front-lower quadrant removed)
     cap = bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=28, radius=1.0)
     for v in cap["verts"]:
         v.co = Vector((v.co.x * R.x + C.x, v.co.y * R.y + C.y, v.co.z * R.z + C.z))
     kill = [f for f in bm.faces
-            if f.calc_center_median().y < -0.01 and f.calc_center_median().z < 1.715]
+            if f.calc_center_median().y < -0.01 and f.calc_center_median().z < 1.66]
     bmesh.ops.delete(bm, geom=kill, context='FACES')
     # curl clusters on the shell (fibonacci directions, upper + sides + back)
     n_cl = 170
@@ -82,22 +86,26 @@ def build_hair():
         n = d.normalized()
         t = Vector((-n.y, n.x, 0)).normalized() if abs(n.z) < 0.9 else Vector((1, 0, 0))
         mi = random.randrange(3)
-        for k, (off, rr) in enumerate(((n * 0.006, 0.017), (n * 0.014 + t * 0.009, 0.013),
-                                       (n * 0.004 - t * 0.010, 0.012))):
+        # v5: smaller curls + tighter offsets — v4's outer surface sat
+        # ~3 cm beyond the head (afro-big); a bob is ~1.5 cm of volume.
+        for k, (off, rr) in enumerate(((n * 0.004, 0.013), (n * 0.009 + t * 0.006, 0.0095),
+                                       (n * 0.003 - t * 0.007, 0.0085))):
             add_icosphere(bm, rr, Matrix.Translation(p + off), mi)
         placed += 1
-    # bang fringe: curls along the front hairline
+    # bang fringe: curls along the front hairline (true brows z~1.64)
     for k in range(14):
         t = -0.75 + k * (1.5 / 13.0)
         x = t * 0.095
-        z = 1.735 - 0.012 * (x / 0.095) ** 2
-        p = Vector((x, -0.088, z))
+        z = 1.66 - 0.012 * (x / 0.095) ** 2
+        p = Vector((x, -0.095, z))
         mi = random.randrange(3)
-        add_icosphere(bm, 0.015, Matrix.Translation(p), mi)
-    # extra crown clusters: fibonacci thins near the pole — fill the top
-    for i in range(42):
+        add_icosphere(bm, 0.013, Matrix.Translation(p), mi)
+    # extra crown clusters: fibonacci thins near the pole — fill the top.
+    # v6: 42 -> 80 clusters, spread 0.045 -> 0.06 — v5 left a bare patch
+    # at the crown/front-top where the head skin showed through.
+    for i in range(80):
         a = i * 2.39996
-        rr = 0.045 * math.sqrt(random.random())
+        rr = 0.06 * math.sqrt(random.random())
         x, y = math.cos(a) * rr, math.sin(a) * rr
         z = math.sqrt(max(0.0, 1.0 - (x * x + y * y) / 1.0))
         d = Vector((x, y, 0.55 + 0.45 * z))
@@ -105,7 +113,7 @@ def build_hair():
         n = d.normalized()
         t = Vector((-n.y, n.x, 0)).normalized() if abs(n.z) < 0.9 else Vector((1, 0, 0))
         mi = random.randrange(3)
-        for off, rrr in ((n * 0.006, 0.017), (n * 0.014 + t * 0.009, 0.013)):
+        for off, rrr in ((n * 0.004, 0.013), (n * 0.009 + t * 0.006, 0.0095)):
             add_icosphere(bm, rrr, Matrix.Translation(p + off), mi)
     print("hair clusters placed:", placed)
     me = bpy.data.meshes.new("HoneybebouHair")
@@ -119,9 +127,9 @@ def build_hair():
     for m in browns:
         me.materials.append(m)
     # flower clips: 5-petal flowers (pink L front, orange R front, yellow top)
-    flowers = [("FlowerPink", hx(PAL["flower_clip_pink"]), Vector((-0.105, -0.055, 1.715)), 0.016),
-               ("FlowerOrange", (0.91, 0.53, 0.44, 1.0), Vector((0.105, -0.055, 1.715)), 0.015),
-               ("FlowerYellow", (0.91, 0.78, 0.29, 1.0), Vector((-0.055, -0.075, 1.745)), 0.013)]
+    flowers = [("FlowerPink", hx(PAL["flower_clip_pink"]), Vector((-0.105, -0.095, 1.645)), 0.016),
+               ("FlowerOrange", (0.91, 0.53, 0.44, 1.0), Vector((0.105, -0.095, 1.645)), 0.015),
+               ("FlowerYellow", (0.91, 0.78, 0.29, 1.0), Vector((-0.055, -0.10, 1.675)), 0.013)]
     for name, color, pos, pr in flowers:
         fm = mat(name, color, 0.6)
         fbm = bmesh.new()
@@ -150,11 +158,11 @@ def build_collar():
     pink = mat("CollarPinkLining", hx(PAL["collar_pink_lining"]), 0.9)
     bm = bmesh.new()
     N = 28
-    z0 = 1.5565            # neckLower height
-    r_in = 0.064
+    z0 = 1.5028           # TRUE neckLower height (pose bone, NECK-JAW-v2)
+    r_in = 0.085           # TRUE neckLower radius median 0.0781 + margin
     r_out = 0.145          # reel: ruff spans ~1.6x face width, not 3.5x
-    z_out = 1.512          # outer edge drops just below the neck
-    cx, cy = 0.0, 0.030    # neck axis
+    z_out = 1.47           # outer edge drops just below the neck
+    cx, cy = 0.0, 0.0336   # TRUE neck axis (neckLower x,y)
     for i in range(N):
         a0 = i * 2 * math.pi / N
         a1 = (i + 1) * 2 * math.pi / N
@@ -190,27 +198,33 @@ def build_braces():
     metal = mat("BracesMetal", hx(PAL["braces_metal"]), 0.35, 0.9)
     wire_m = mat("BracesWire", (0.75, 0.75, 0.78, 1.0), 0.25, 1.0)
     xs = [-0.0225, -0.0135, -0.0045, 0.0045, 0.0135, 0.0225]
-    bm = bmesh.new()
+    # UPPER and LOWER are separate meshes so the lower can follow the jaw
+    # when the mouth opens. v4: TRUE (pose) positions — LipUpperMiddle
+    # z=1.545, LipLowerMiddle z=1.5321, jaw pivot (-0.0047,-0.0147,1.5875)
+    # (NECK-JAW-v2). v1-v3 braces sat ~8 cm too high (at the nose).
+    up_bm, lo_bm = bmesh.new(), bmesh.new()
     centers_u, centers_l = [], []
     for x in xs:
-        # upper row: front teeth z~1.6275, front face y~-0.0805, arc curves back
-        y = -0.0805 + 0.006 * (x / 0.0275) ** 2
-        centers_u.append(Vector((x, y - 0.0012, 1.6275)))
-        bmesh.ops.create_cube(bm, size=1.0,
-                              matrix=Matrix.Translation((x, y, 1.6275)) @
+        # upper row: front teeth z~1.540, front face y~-0.088, arc curves back
+        y = -0.088 + 0.006 * (x / 0.0275) ** 2
+        centers_u.append(Vector((x, y - 0.0012, 1.540)))
+        bmesh.ops.create_cube(up_bm, size=1.0,
+                              matrix=Matrix.Translation((x, y, 1.540)) @
                               Matrix.Diagonal(Vector((0.0075, 0.0025, 0.0045, 1.0))))
         # lower row
-        yl = -0.0795 + 0.006 * (x / 0.0275) ** 2
-        centers_l.append(Vector((x, yl - 0.0012, 1.6135)))
-        bmesh.ops.create_cube(bm, size=1.0,
-                              matrix=Matrix.Translation((x, yl, 1.6135)) @
+        yl = -0.082 + 0.006 * (x / 0.0275) ** 2
+        centers_l.append(Vector((x, yl - 0.0012, 1.528)))
+        bmesh.ops.create_cube(lo_bm, size=1.0,
+                              matrix=Matrix.Translation((x, yl, 1.528)) @
                               Matrix.Diagonal(Vector((0.007, 0.0025, 0.004, 1.0))))
-    me = bpy.data.meshes.new("HoneybebouBraces")
-    bm.to_mesh(me)
-    bm.free()
-    ob = bpy.data.objects.new("HoneybebouBraces", me)
-    bpy.context.scene.collection.objects.link(ob)
-    me.materials.append(metal)
+    for bm, name in ((up_bm, "HoneybebouBracesUpper"), (lo_bm, "HoneybebouBracesLower")):
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        ob = bpy.data.objects.new(name, me)
+        bpy.context.scene.collection.objects.link(ob)
+        me.materials.append(metal)
+    print("BRACES brackets upper+lower verts:", 96)
     # wires: thin tubes through the bracket centers
     for name, centers in (("BraceWireUpper", centers_u), ("BraceWireLower", centers_l)):
         cu = bpy.data.curves.new(name, 'CURVE')
@@ -228,7 +242,7 @@ def build_braces():
         cu.materials.append(wire_m)
     bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, "honeybebou_braces.glb"),
                               export_format='GLB')
-    print("BRACES exported; bracket verts:", len(me.vertices))
+    print("BRACES exported (upper+lower bracket meshes + 2 wires)")
 
 build_hair()
 build_collar()

@@ -87,9 +87,9 @@ What changes vs the v2 clip (each step measured, stated plainly):
      f156 (profile3: tips 20-41 mm off at f151-155, leaving 5 frames
      early). The baked f150-160 release is undone and re-applied at
      f156-166; curls frozen at the f149 hook curls through f155.
-  5. FINAL SMILE f180-215: mouthClose ramps 0 -> 0.65 over f180-190
+  5. FINAL SMILE f180-215: mouthClose ramps 0 -> 0.65 over f165-175
      (lips together, no teeth), mouthSmile L/R floored at 0.30 from
-     f185 (measured smile collapses to ~0.005 @f202 — tracking noise,
+     f170 (measured smile collapses to ~0.005 @f202 — tracking noise,
      not a real frown). jawOpen stays ~0.006 (measured mp). Stretch
      kept as measured (~0.01-0.13). (Iteration 4: close 1.0 + smile
      0.45 PURSED the lips into a small "o" at f202 — own-eyes; 0.65 /
@@ -103,7 +103,12 @@ What changes vs the v2 clip (each step measured, stated plainly):
      pose is a closed-lip smile, so mouthPucker and mouthFunnel are
      zeroed f180-215 and the line-smile comes from mouthClose + the
      smile floor. f156-179 keeps the measured pucker — the release
-     transition reads fine at f170.)
+     transition reads fine at f170.) (Iteration 6: the close ramp was
+     f180-190 — the side-by-side showed Adri's mouth still open with
+     teeth at f162-179 while the source is already closed-smiling (a
+     ~15-frame lag in the release-to-smile transition). The source's
+     mouth closes AS the hands leave, so the ramp moves to f165-175
+     and the smile floor to f170.)
   6. Tongue: UNCHANGED from v2 (kinematic v3 drivers; Lane 3 owns
      tongue biology). Adri's tongue stays PINK — no color/material
      edit anywhere in this lane.
@@ -258,12 +263,15 @@ for f in drive['frames']:
     # (iteration 5: zero mouthPucker + mouthFunnel f180-215 — the
     # measured pucker (0.477 @f202) is the tracker misreading the
     # closed-lip smile; see docstring step 5)
-    if i >= 180:
-        s = smoothstep((i - 180) / 10.0)
+    # (iteration 6: close ramp f165-175 + smile floor from f170 — the
+    # source's mouth closes AS the hands leave, not at f180)
+    if i >= 165:
+        s = smoothstep((i - 165) / 10.0)
         ch['mouthClose'] = float(0.65 * s)
-        ch['mouthPucker'] = 0.0
-        ch['mouthFunnel'] = 0.0
-        if i >= 185:
+        if i >= 180:
+            ch['mouthPucker'] = 0.0
+            ch['mouthFunnel'] = 0.0
+        if i >= 170:
             ch['mouthSmileLeft'] = max(ch['mouthSmileLeft'], 0.30)
             ch['mouthSmileRight'] = max(ch['mouthSmileRight'], 0.30)
     # 3. left corr = mirror of right corr (world-x negated)

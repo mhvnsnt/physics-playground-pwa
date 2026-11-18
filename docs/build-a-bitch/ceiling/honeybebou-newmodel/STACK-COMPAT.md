@@ -9,6 +9,7 @@ re-implements a mechanic; it names the attach points.
 
 ## Status
 
+- **MEASUREMENT CORRECTION (2026-11-17 ~22:30 EST):** `NECK-JAW.json` v1 was WRONG by ~5–8 cm in z — it read EDIT bones (GLB rest pose); the imported armature's POSE bones sit lower, and the render uses the pose/evaluated mesh. Marker spheres in the render proved eyes at z~1.61, lips at z~1.55 (v1 claimed 1.683/1.6195). All attach-point positions in this doc are the CORRECTED v2 (pose-bone) values; v4 assets + renders use them. The v1 numbers placed hair/collar/braces ~7 cm too high (braces at the nose, not the teeth).
 - DAZ G8F base (.duf/.dsf) is BLOCKED on the login-gated unblock (see
   CHECKPOINT.md step 1). The likeness morphs + ARKit→G8F mapping do not
   exist yet. Everything in this lane is built to G8F-standard UVs, bone
@@ -21,9 +22,9 @@ re-implements a mechanic; it names the attach points.
 
 | System (lane) | Attach point on the new model | Measured value |
 |---|---|---|
-| Eye + iris mocap (Lane 2) | `lEye` / `rEye` bones; eyelid bones `lEyelidUpper/Lower`, `rEyelidUpper/Lower` (+ Inner/Outer variants) | Eyes at (±0.0345, -0.0524, 1.6834); vergence = per-eye rotation, no geometry change needed |
-| Tongue biology (Lane 3) | `tongue01`–`tongue04` bone chain; tongue texture `honeybebou_tongue_texture.png` | tongue01 (0,-0.033,1.6104) → tongue04 (0,-0.0644,1.6177); green top / pink edges per TONGUE-TEXTURE-SPEC.json (Lane 3 confirms UV mapping) |
-| Two-hand hook (Lane 4) | `lLipCorner` / `rLipCorner` bones; mouth width | Corners (±0.0298, -0.0686, 1.6195); mouth width 0.0595 m; lip anchors in PAINT-SPEC.json |
+| Eye + iris mocap (Lane 2) | `lEye` / `rEye` bones; eyelid bones `lEyelidUpper/Lower`, `rEyelidUpper/Lower` (+ Inner/Outer variants) | Eyes at (0.0261, -0.0748, 1.6112) / (-0.0428, -0.0717, 1.6079) — POSE bones, NECK-JAW.json v2 (v1's 1.6834 was the wrong rest-pose value) |
+| Tongue biology (Lane 3) | `tongue01`–`tongue04` bone chain; tongue texture `honeybebou_tongue_texture.png` | tongue01 (-0.0036,-0.0362,1.544) → tongue04 (-0.005,-0.0684,1.5432); green top / pink edges per TONGUE-TEXTURE-SPEC.json (Lane 3 confirms UV mapping) |
+| Two-hand hook (Lane 4) | `lLipCorner` / `rLipCorner` bones; mouth width | Corners (0.0246,-0.0743,1.5453) / (-0.0348,-0.0717,1.5423); mouth width 0.0595 m; mouth center (-0.0051,-0.073,1.5438); lip anchors in PAINT-SPEC.json |
 | Universal contact (Lane 5) | Full G8F skeleton (246 joints, DAZ names) + per-part collision meshes | Hair/collar/braces are separate GLBs with their own meshes — include them in the collision set as rigid/attached parts (hair follows head bone, collar follows neckLower, braces follow lowerJaw/teeth) |
 | Face paint (this lane) | `honeybebou_paint_rgba.png` — toggleable RGBA overlay on the G8F face UV | Toggle = swap face material map between `face_D` (bare) and alpha-composite (painted), or bind as a second transparent material; same mechanism as the Megami glam hub (`gnm_glam_makeup_rgba.png`) |
 | ARKit-52 → G8F mapping (gated) | Needs the DAZ morph library (FACS/visemes/JCMs) from the unblocked base | BLOCKED with the base; the mapping table source names come from `import_daz.api.get_morphs` on the imported figure |
@@ -33,9 +34,9 @@ re-implements a mechanic; it names the attach points.
 | Asset | File | Seats on |
 |---|---|---|
 | Face-paint layer | `honeybebou_paint_rgba.png` (+ `PAINT-SPEC.json`) | G8F face UV (1024²) |
-| Curly bob + flower clips | `honeybebou_hair.glb` | Head — center (0, 0.0175, 1.645), shell r ~0.128; bob to z ≈ 1.47 |
-| Pleated ruff collar | `honeybebou_collar.glb` | Neck — `neckLower` (0, 0.0394, 1.5557), inner r 0.064, outer r 0.190 |
-| Braces | `honeybebou_braces.glb` | Teeth — upper z 1.6275 / lower z 1.6135, x ±0.0225, front y ≈ -0.080 |
+| Curly bob + flower clips | `honeybebou_hair.glb` | Head — center (-0.0034, 0.0069, 1.591), shell r ~0.13; bob to z ≈ 1.46; bangs z 1.66, flowers z 1.645/1.675 |
+| Pleated ruff collar | `honeybebou_collar.glb` | Neck — `neckLower` (0, 0.0336, 1.5028), inner r 0.085, outer r 0.145 |
+| Braces | `honeybebou_braces.glb` | Teeth — upper z 1.540 / lower z 1.528, x ±0.0225, front y ≈ -0.088/-0.082; lower mesh follows `lowerJaw` pivot (-0.0047,-0.0147,1.5875) |
 | Tongue texture | `honeybebou_tongue_texture.png` (+ `TONGUE-TEXTURE-SPEC.json`) | Lane 3's tongue mesh (UVs to confirm) |
 
 ## What the mechanics lanes must NOT assume

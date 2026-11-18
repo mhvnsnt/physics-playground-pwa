@@ -9,7 +9,14 @@ the green tongue is the new model's aesthetic (separate asset). Adri's tongue st
 - [x] Zero ADDED interpenetration vs rest on the RENDERED mesh: fitted-mesh exact closest-point clearance min 0.001 mm, 0/216 frames < 0 mm (see §8). (Tet-node clearance grazes — see §7/§12; the tet is not the rendered surface.)
 - [x] Deformation reads: extension envelope, wiggle f108–143, retract f156–179 — see §9. THINNING NOT ACHIEVED (see §9/§12) — the hydrostat thinning is the known shortfall.
 - [x] Tongue close-up video (source vs Adri-XPBD, full 216f) watched whole by the lane — see §9.
-- [ ] PR + readback (next step after this report)
+- [x] PR + readback — PR #263 MERGED 2026-11-18T04:20:11Z (merge commit
+  f8d691f184467295dd184db7cf9c1f00ab12e9be); post-merge readback 13/13
+  PASS (every payload file read back from main by sha256, no sampling).
+  Videos on release `honeybebou-tongue-20261117`. NOTE: the Vercel check
+  was red at merge time due to an account deployment rate limit
+  ("Deployment rate limited — retry in 24 hours"), not a failure of this
+  docs-only change; main was green at branch time and the PR was
+  mergeable with no conflicts (no branch protection enforces the check).
 
 Run history: run #1 REJECTED (seedTipErr 70.7 mm, §6). Run #2 died silently with no trace (2026-11-18 ~01:06–01:25 UTC; cause unknown — likely runtime reaping under load; NOT the reboot). Run #3 killed by the VM reboot ~01:37 UTC 2026-11-18 (which also wiped /tmp). Run #4 (see §7) is the completed run. A SECOND pair of reboots ~03:38/03:40 UTC 2026-11-18 wiped /tmp again (run #4's raw outputs xpbd_eval_honey.json + skinned_honey.json are unrecoverable without a re-run; all analysed numbers are recorded in §7 and CHECKPOINT.md, and the fit had already consumed them — NOT re-running XPBD for the raw JSONs).
 

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adri FSMP physics — ANUS extension (sphincter_ring zone + Rectum/Colon chain).
+     EXTENSION to docs/build-a-bitch/ceiling/w10/adri-fsmp.xml (W10, GPL-3.0).
+     Merge rule (parent PR): append these <bone> entries to the main XML's bone
+     list and these constraints to its <constraint-group>; do NOT duplicate the
+     <bone-default> block (the main file already carries it).
+     Units: metres, three.js Y-up. All bone fields explicit (W10 rule: no Bullet
+     defaults are invented). Values copied verbatim from the W10 cheek lattice /
+     tongue chain unless labelled DERIVED below.
+     Source geometry: build/adri-anus-orifice.glb sha256 b694ea40ef1e48283b034cdb400ec4ffd7194f21d502a646fb6e7dffff376b92.
+     Virtual-bone rest poses: physics/anus-grid.json (DEF-spine-local, translation-only,
+     mirroring cheek-grid.json headLocal = world - anchor).
+     Control: txAnusOpen (0..1) drives the 4 sphincter rim bones radially outward via
+     positional drive() (lab/core/fsmp.js) — see physics/CONTROL-txAnusOpen.md. A 6DoF
+     with linear limits 0 eats a central force: the Rectum/Colon chain is moved by
+     drive(), never by poke(), and the open angle is ADDED to the rim bones' rest pose
+     (the W10 jaw pattern — never overwrite the rest rotation).
+     Containment (spec section 4g): the cleft/rectum sliding pass mirrors fsmp-tongue.mjs —
+     Rectum/Colon + lattice spheres against the cleft SDF (physics/adri-cleft-sdf-probes.json),
+     REST-BASELINE rule mandatory (only penetration BEYOND the rest contact is corrected:
+     the tube-axis probes read s0 +4.6 mm at the opening down to s100 -30.6 mm deep — the
+     tube rests INSIDE the shell per raycast parity, and an absolute contact would shove it
+     off at rest). Tangential loss at most mu*vnRemoved, mu = 0.3 (the tongue value).
+     WARNING (measured, spec 4g-3): do NOT reuse the existing `hips` capsule
+     (DEF-spine->DEF-spine.001, radius 45.8 mm) as the containment volume — it swallows
+     the cleft and the tube. Fit dedicated cheek spheres from three-mesh-bvh depth.
+     The merged GLB adds a 35-vert occluder cap at the tube back (s=100 mm); the cap is
+     static occluder geometry, NOT simulated — the tet covers the tube only.
+     NOT included (follow-up, not silently dropped): the spec's "+4 virtual bones along
+     the tube" — this lane's brief specifies 8 ring bones; the tube is carried by the
+     Rectum/Colon dynamic bones + the XPBD tet (physics/xpbd-rectum.mjs). -->
+<system>
+  <bone-default><mass>0.5</mass><inertia x="20" y="20" z="20"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>1</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone-default>
+  <!-- Kinematic anchors (mass 0): the real skeleton drives them. -->
+  <bone name="DEF-spine"><mass>0</mass><inertia x="20" y="20" z="20"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>1</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="sphincterTop"><mass>0</mass><inertia x="20" y="20" z="20"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>1</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="sphincterBottom"><mass>0</mass><inertia x="20" y="20" z="20"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>1</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="sphincterLeft"><mass>0</mass><inertia x="20" y="20" z="20"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>1</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="sphincterRight"><mass>0</mass><inertia x="20" y="20" z="20"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>1</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <!-- Rectum/Colon chain (real bones, DERIVED-AND-LABELLED). -->
+  <!-- Mass 0.05 kg each (spec section 4e: the rectum is heavier than the 0.015 kg
+       tongue bones). Inertia 1, same as the tongue chain (same small-internal-bone
+       class; the chain is translation-locked so inertia only affects swing response,
+       which angularStiffness 10 holds). gravity-factor 1 (the rectum genuinely hangs).
+       Chain: DEF-spine (kinematic, mass 0) -> Rectum -> Colon. -->
+  <bone name="Rectum"><mass>0.05</mass><inertia x="1" y="1" z="1"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>1</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="Colon"><mass>0.05</mass><inertia x="1" y="1" z="1"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>1</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <!-- Sphincter ring lattice (virtual bones, DERIVED mass/inertia: 0.1 kg / 5 — the
+       cheek lattice values verbatim). 8 bones around the rim at 45 deg sectors,
+       parented to DEF-spine (the pelvis anchor, mirroring the cheek lattice's head
+       parent). DEF-spine head (GLB): [-8e-05, 0.88905, 0.01244]. Rest poses in anus-grid.json. -->
+  <bone name="fsmp_sphincter_r0"><mass>0.1</mass><inertia x="5" y="5" z="5"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>0</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="fsmp_sphincter_r1"><mass>0.1</mass><inertia x="5" y="5" z="5"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>0</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="fsmp_sphincter_r2"><mass>0.1</mass><inertia x="5" y="5" z="5"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>0</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="fsmp_sphincter_r3"><mass>0.1</mass><inertia x="5" y="5" z="5"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>0</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="fsmp_sphincter_r4"><mass>0.1</mass><inertia x="5" y="5" z="5"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>0</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="fsmp_sphincter_r5"><mass>0.1</mass><inertia x="5" y="5" z="5"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>0</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="fsmp_sphincter_r6"><mass>0.1</mass><inertia x="5" y="5" z="5"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>0</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <bone name="fsmp_sphincter_r7"><mass>0.1</mass><inertia x="5" y="5" z="5"/><linearDamping>0.65</linearDamping><angularDamping>0.65</angularDamping><friction>0.2</friction><restitution>0</restitution><gravity-factor>0</gravity-factor><margin-multiplier>0.2</margin-multiplier></bone>
+  <constraint-group>
+  <!-- Sphincter ring: each virtual bone -> DEF-spine (cheek lattice numbers verbatim:
+       linear +/-10 mm, angular +/-0.2 rad, linearStiffness 20, linearDamping 2). -->
+  <generic-constraint bodyA="fsmp_sphincter_r0" bodyB="DEF-spine"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="-0.01" y="-0.01" z="-0.01"/><linearUpperLimit x="0.01" y="0.01" z="0.01"/><angularLowerLimit x="-0.2" y="-0.2" z="-0.2"/><angularUpperLimit x="0.2" y="0.2" z="0.2"/><linearStiffness x="20" y="20" z="20"/><angularStiffness x="0" y="0" z="0"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <generic-constraint bodyA="fsmp_sphincter_r1" bodyB="DEF-spine"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="-0.01" y="-0.01" z="-0.01"/><linearUpperLimit x="0.01" y="0.01" z="0.01"/><angularLowerLimit x="-0.2" y="-0.2" z="-0.2"/><angularUpperLimit x="0.2" y="0.2" z="0.2"/><linearStiffness x="20" y="20" z="20"/><angularStiffness x="0" y="0" z="0"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <generic-constraint bodyA="fsmp_sphincter_r2" bodyB="DEF-spine"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="-0.01" y="-0.01" z="-0.01"/><linearUpperLimit x="0.01" y="0.01" z="0.01"/><angularLowerLimit x="-0.2" y="-0.2" z="-0.2"/><angularUpperLimit x="0.2" y="0.2" z="0.2"/><linearStiffness x="20" y="20" z="20"/><angularStiffness x="0" y="0" z="0"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <generic-constraint bodyA="fsmp_sphincter_r3" bodyB="DEF-spine"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="-0.01" y="-0.01" z="-0.01"/><linearUpperLimit x="0.01" y="0.01" z="0.01"/><angularLowerLimit x="-0.2" y="-0.2" z="-0.2"/><angularUpperLimit x="0.2" y="0.2" z="0.2"/><linearStiffness x="20" y="20" z="20"/><angularStiffness x="0" y="0" z="0"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <generic-constraint bodyA="fsmp_sphincter_r4" bodyB="DEF-spine"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="-0.01" y="-0.01" z="-0.01"/><linearUpperLimit x="0.01" y="0.01" z="0.01"/><angularLowerLimit x="-0.2" y="-0.2" z="-0.2"/><angularUpperLimit x="0.2" y="0.2" z="0.2"/><linearStiffness x="20" y="20" z="20"/><angularStiffness x="0" y="0" z="0"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <generic-constraint bodyA="fsmp_sphincter_r5" bodyB="DEF-spine"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="-0.01" y="-0.01" z="-0.01"/><linearUpperLimit x="0.01" y="0.01" z="0.01"/><angularLowerLimit x="-0.2" y="-0.2" z="-0.2"/><angularUpperLimit x="0.2" y="0.2" z="0.2"/><linearStiffness x="20" y="20" z="20"/><angularStiffness x="0" y="0" z="0"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <generic-constraint bodyA="fsmp_sphincter_r6" bodyB="DEF-spine"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="-0.01" y="-0.01" z="-0.01"/><linearUpperLimit x="0.01" y="0.01" z="0.01"/><angularLowerLimit x="-0.2" y="-0.2" z="-0.2"/><angularUpperLimit x="0.2" y="0.2" z="0.2"/><linearStiffness x="20" y="20" z="20"/><angularStiffness x="0" y="0" z="0"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <generic-constraint bodyA="fsmp_sphincter_r7" bodyB="DEF-spine"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="-0.01" y="-0.01" z="-0.01"/><linearUpperLimit x="0.01" y="0.01" z="0.01"/><angularLowerLimit x="-0.2" y="-0.2" z="-0.2"/><angularUpperLimit x="0.2" y="0.2" z="0.2"/><linearStiffness x="20" y="20" z="20"/><angularStiffness x="0" y="0" z="0"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <!-- Rectum/Colon chain (tongue chain numbers verbatim: translation LOCKED,
+       swing +/-0.6 rad, angularStiffness 10, linearDamping 2). -->
+  <generic-constraint bodyA="DEF-spine" bodyB="Rectum"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="0" y="0" z="0"/><linearUpperLimit x="0" y="0" z="0"/><angularLowerLimit x="-0.6" y="-0.6" z="-0.6"/><angularUpperLimit x="0.6" y="0.6" z="0.6"/><linearStiffness x="0" y="0" z="0"/><angularStiffness x="10" y="10" z="10"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <generic-constraint bodyA="Rectum" bodyB="Colon"><frameInB><basis x="0" y="0" z="0" w="1"/><origin x="0" y="0" z="0"/></frameInB><useLinearReferenceFrameA>false</useLinearReferenceFrameA><linearLowerLimit x="0" y="0" z="0"/><linearUpperLimit x="0" y="0" z="0"/><angularLowerLimit x="-0.6" y="-0.6" z="-0.6"/><angularUpperLimit x="0.6" y="0.6" z="0.6"/><linearStiffness x="0" y="0" z="0"/><angularStiffness x="10" y="10" z="10"/><linearDamping x="2" y="2" z="2"/><angularDamping x="0" y="0" z="0"/><linearEquilibrium x="0" y="0" z="0"/><angularEquilibrium x="0" y="0" z="0"/></generic-constraint>
+  <!-- Sphincter ring stiff springs: adjacent pairs + next-nearest pairs (the diagonal
+       analog of the cheek grid's diagonal springs — a ring has no rows, so the
+       second-neighbour springs carry the shear). Cheek numbers verbatim. -->
+  <stiffspring-constraint bodyA="fsmp_sphincter_r0" bodyB="fsmp_sphincter_r1"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r1" bodyB="fsmp_sphincter_r2"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r2" bodyB="fsmp_sphincter_r3"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r3" bodyB="fsmp_sphincter_r4"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r4" bodyB="fsmp_sphincter_r5"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r5" bodyB="fsmp_sphincter_r6"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r6" bodyB="fsmp_sphincter_r7"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r7" bodyB="fsmp_sphincter_r0"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r0" bodyB="fsmp_sphincter_r2"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r1" bodyB="fsmp_sphincter_r3"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r2" bodyB="fsmp_sphincter_r4"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r3" bodyB="fsmp_sphincter_r5"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r4" bodyB="fsmp_sphincter_r6"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r5" bodyB="fsmp_sphincter_r7"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r6" bodyB="fsmp_sphincter_r0"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="fsmp_sphincter_r7" bodyB="fsmp_sphincter_r1"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <!-- Rectum/Colon chain springs (consecutive links, tongue pattern). -->
+  <stiffspring-constraint bodyA="DEF-spine" bodyB="Rectum"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  <stiffspring-constraint bodyA="Rectum" bodyB="Colon"><minDistanceFactor>0.9</minDistanceFactor><maxDistanceFactor>1.1</maxDistanceFactor><stiffness>50</stiffness><damping>2</damping><equilibrium>0.5</equilibrium></stiffspring-constraint>
+  </constraint-group>
+</system>

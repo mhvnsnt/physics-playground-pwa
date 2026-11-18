@@ -28,12 +28,21 @@ What moved to `draft/`: `honeybebou_paint_on_face.png`,
 `PAINT-SPEC.json`, `MEASURED-COLORS.json`. The build scripts stay in
 `scripts/` as the record of how the draft was made.
 
-The replacement is **source-extracted paint** (paint-source lane):
-her actual painted face unwrapped from source frames with MediaPipe
-Face Mesh into G8F UV space, median-composited — every pixel from a
-source frame, no drawn shapes, no invented colors. It lands in this
-same directory (NOT in `draft/`) when it is ready. Until then there is
-no current paint asset here — the draft is not a substitute.
+The replacement is **source-extracted paint** (paint-source lane): her actual
+painted face unwrapped from source frames with MediaPipe Face Mesh into G8F
+UV space, median-composited — every pixel from a source frame, no drawn
+shapes, no invented colors. **It has landed in this same directory (NOT in
+`draft/`):** `honeybebou_paint_source.png` (1024² RGB, sha256 `078ae3de…`) +
+`honeybebou_paint_source_rgba.png` (1024² RGBA overlay, sha256 `23fe341b…`),
+with `SOURCE-FRAMES.md` (every frame, why chosen, anchor verification) and
+`honeybebou_paint_comparison.png` (draft vs source-extracted vs source still).
+Anchor verification: brow arches ≤10px, nose dot 9px, teardrop R 3px, iris R
+13px off their UV-ANCHORS.json positions. Pipeline scripts in `scripts/`:
+`run_facemesh.py`, `extract_dense.py`, `final_tps.py`. Honest residuals are
+in SOURCE-FRAMES.md (teardrop hues differ per side, left iris reddish-dark,
+median softer than a single frame, left teardrop at the oval edge,
+stray-hair streaks above the hairline). The texture waits for the DAZ base
+(still BLOCKED) before it can be seated on the model.
 
 ## ⚠️ BLOCKED — the DAZ base (read first)
 

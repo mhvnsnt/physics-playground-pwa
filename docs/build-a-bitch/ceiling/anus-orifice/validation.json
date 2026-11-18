@@ -1,0 +1,31 @@
+{
+  "model": "adri",
+  "date": "2026-11-18",
+  "method": "fresh world per run, 60 frames @ 8 substeps / 2 iterations, sway 0.2 @ 0.36 Hz, ring capsules follow open, rest-baseline cleft contact (mu 0.15). No shove -- the shove worst case is xpbd-rectum.test.mjs.",
+  "tet": {
+    "nodes": 1203,
+    "tets": 4698,
+    "volume_cm3_voxel_fill": 32.5
+  },
+  "closed": {
+    "open": 0,
+    "peak_displacement_mm": 0.74,
+    "front_station_spread_mm": 1,
+    "mean_rim_radius_mm": 2.89,
+    "min_clearance_after_mm": -1.47,
+    "min_clearance_worst_during_mm": -1.5,
+    "volume_drift_pct": 0.07,
+    "contacts_baselined": 923
+  },
+  "opened": {
+    "open": 1,
+    "peak_displacement_mm": 4.08,
+    "front_station_spread_mm": 1.39,
+    "mean_rim_radius_mm": 3.46,
+    "min_clearance_after_mm": -1.48,
+    "min_clearance_worst_during_mm": -1.5,
+    "volume_drift_pct": 0.19,
+    "contacts_baselined": 923
+  },
+  "elapsed_ms": 986722
+}

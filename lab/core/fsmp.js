@@ -148,6 +148,7 @@ async function attach(THREE, skinnedMesh, options) {
   var cbpcJson = await fetchJson(join('adri-cbpc.json'));
   var tongueJson = await fetchJson(join('tongue-anchors.json'));
   var sdfJson = await fetchJson(join('adri-teeth-sdf-probes.json'));
+  var anusGrid = await fetchJson(join('anus-grid.json'));
 
   // 4. Skeleton adapter.
   var bones = skinnedMesh.skeleton.bones;
@@ -165,6 +166,22 @@ async function attach(THREE, skinnedMesh, options) {
       scale: 1,
     };
   });
+  // Virtual sphincter-ring bones: rest poses are DEF-spine-local in anus-grid.json.
+  // Their CURRENT world pose = DEF-spine's current world pose * spine-local rest.
+  // Tolerant: if the skeleton has no DEF-spine (a model without the orifice
+  // build), the ring bones are simply not seated — loadSystem creates unseated
+  // bones at identity and skips them, and the cheek/tongue sim is unaffected.
+  var spineBone = byNorm[normName('DEF-spine')];
+  if (spineBone) {
+    (anusGrid.virtualBones || []).forEach(function (vb) {
+      virtualRest[normName(vb.name)] = {
+        q: { x: 0, y: 0, z: 0, w: 1 },
+        p: { x: vb.headLocal[0], y: vb.headLocal[1], z: vb.headLocal[2] },
+        scale: 1,
+        anchor: 'spine',
+      };
+    });
+  }
   function boneWorldPose(bone) {
     // three.js bone world position/quaternion (updates the world matrix).
     bone.updateWorldMatrix(true, false);
@@ -175,10 +192,11 @@ async function attach(THREE, skinnedMesh, options) {
     return { q: threeQuatToObj(q), p: { x: p.x, y: p.y, z: p.z }, scale: 1 };
   }
   function headWorldPose() { return boneWorldPose(headBone); }
+  function spineWorldPose() { return boneWorldPose(spineBone); }
   var skeleton = {
     getBonePose: function (name) {
       var n = normName(name);
-      if (virtualRest[n]) return composePose(headWorldPose(), virtualRest[n]);
+      if (virtualRest[n]) return composePose(virtualRest[n].anchor === 'spine' ? spineWorldPose() : headWorldPose(), virtualRest[n]);
       var b = byNorm[n];
       if (!b) return null;
       return boneWorldPose(b);

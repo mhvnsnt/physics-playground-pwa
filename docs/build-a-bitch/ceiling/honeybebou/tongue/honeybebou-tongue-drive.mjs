@@ -86,6 +86,71 @@ export function createProtrusionDriver(tongue) {
   return { drive, scales, GAIN, SLEW };
 }
 
+// ---------------------------------------------------------------------------
+// HYDROSTAT DRIVER (Lane B, 2026-11-18) — activation from MEASURED stretch.
+// The old driver above shortens transverse edges by GAIN*ext only, leaving
+// longitudinal rests at bind length: the volume constraint then cannot
+// extend the tongue along Y, so it restores volume by WIDENING (seed-free
+// test: width +68%, tip UP — the negative result). This driver instead
+// takes the per-edge longitudinal stretch lam (measured from the bone chain
+// per frame by the runner: lam = seeded inter-bone distance / bind
+// distance, per station) and sets each edge's rest to EXACTLY the length
+// that edge has under the volume-preserving deformation with transverse
+// scale s = 1/sqrt(lam) and longitudinal scale lam:
+//   target = sqrt(s^2 * wCross + lam^2 * wLong),
+//   wCross = dx^2+dz^2, wLong = dy^2 (edge dir components, unit vector).
+// The volume constraint is then satisfied by construction and the solver
+// reconciles instead of fighting. At lam = 1 the driver is identity.
+// lam is clamped >= 1 (extension only; retraction is the seed returning).
+// The factor composes multiplicatively on driveTongue's rest (same as the
+// old driver — driveTongue rewrites rests from bind each frame, so there
+// is no compounding across frames). Slew 0.10/frame: the target follows
+// the smooth clip, so this is only a guard against a tracking-glitch
+// frame, not a muscle ramp (the old 0.02 slew would lag a 4x stretch by
+// ~150 frames — longer than a beat).
+// ---------------------------------------------------------------------------
+const SLEW_H = 0.10;
+const MIN_H = 0.45; // transverse at lam = 4.9
+const MAX_H = 4.5;  // longitudinal at lam = 4.5
+
+export function createHydrostatDriver(tongue) {
+  const { edgeList, world } = tongue;
+  const scales = new Float32Array(edgeList.length).fill(1);
+  // drive({ lambda }): lambda is a Float32Array over edges, the local
+  // longitudinal stretch at that edge (>= 1). Returns the mean applied
+  // factor (diagnostic: 1 = no deformation).
+  function drive({ lambda }) {
+    let sum = 0;
+    for (let i = 0; i < edgeList.length; i++) {
+      const lam = Math.max(1.0, lambda[i]);
+      const s = 1 / Math.sqrt(lam);
+      const [dx, dy, dz] = edgeList[i].dir;
+      const wCross = dx * dx + dz * dz, wLong = dy * dy;
+      const target = Math.max(MIN_H, Math.min(MAX_H, Math.sqrt(s * s * wCross + lam * lam * wLong)));
+      const cur = scales[i];
+      const next = cur + Math.max(-SLEW_H, Math.min(SLEW_H, target - cur));
+      scales[i] = next;
+      sum += next;
+      world.edges[i].rest = world.edges[i].rest * next;
+    }
+    return sum / edgeList.length;
+  }
+  return { drive, scales };
+}
+
+// One-shot convenience wrapper (no slew state).
+export function driveTongueHydrostat(tongue, { lambda }) {
+  const { edgeList, world } = tongue;
+  for (let i = 0; i < edgeList.length; i++) {
+    const lam = Math.max(1.0, lambda[i]);
+    const s = 1 / Math.sqrt(lam);
+    const [dx, dy, dz] = edgeList[i].dir;
+    const wCross = dx * dx + dz * dz, wLong = dy * dy;
+    const f = Math.max(MIN_H, Math.min(MAX_H, Math.sqrt(s * s * wCross + lam * lam * wLong)));
+    world.edges[i].rest = world.edges[i].rest * f;
+  }
+}
+
 // One-shot convenience wrapper (no slew state — the caller owns the driver
 // for ramped use; use createProtrusionDriver for per-frame runs).
 export function driveTongueProtrusion(tongue, { ext = 0 }) {

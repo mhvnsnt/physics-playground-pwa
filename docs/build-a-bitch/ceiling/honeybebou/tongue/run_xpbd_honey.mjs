@@ -17,7 +17,18 @@
 // Includes the 20-frame checkpoint writes (a killed run leaves a resumable partial).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { buildTongueWorld, driveTongue, buildMouthSDFs, buildLipCapsules, skinTongue } from './w8w9/xpbd-tongue.mjs';
-import { createProtrusionDriver } from './honeybebou-tongue-drive.mjs';
+import { createHydrostatDriver } from './honeybebou-tongue-drive.mjs';
+
+// RUN #5 (Lane B, 2026-11-18) — fixes A + B vs run #4:
+//   (A) volume-preserving seed: per-station hydrostat narrowing of the
+//       seeded nodes (s = 1/sqrt(λ), λ = measured bone-chain stretch).
+//   (B) hydrostat-consistent activation: the old protrusion driver (transverse
+//       shortening only, longitudinal rests at bind) is REPLACED by the
+//       hydrostat driver — per-edge λ from the bone chain, rests set to the
+//       exact volume-preserving lengths. The old driver is NOT called here.
+//   Everything else (anchors k=0.3, SDF teeth, lip capsules, 2-step frames,
+//   20-frame checkpoints) is identical to run #4, so run #5 is a clean
+//   A/B comparison against run #4's recorded numbers.
 
 const W = '/tmp/honey-tongue/';
 const tet = JSON.parse(readFileSync(W + 'w8w9/adri-tongue-tet.json', 'utf8'));
@@ -58,8 +69,37 @@ for (let i = 0; i < nodeRest.length; i++) {
 const nodeBone = new Int32Array(tet.nodes.length);
 for (let i = 0; i < nodeRest.length; i++) nodeBone[i] = nodeSkin[i][0][0];
 const tongue = buildTongueWorld(tet, {});
-const { world } = tongue;
-const { drive: protrude } = createProtrusionDriver(tongue);
+const { world, edgeList } = tongue;
+const { drive: hydrostat } = createHydrostatDriver(tongue);
+// FIX (A) — bind-space chain axes (positions only, no rotation
+// conventions): per bone, the direction to its neighbour(s) along the
+// chain. A node's rest offset from its primary bone's rest position is
+// decomposed along this axis; the transverse part is scaled by
+// s = 1/sqrt(λ_station) before skinning, so the seeded tet is
+// volume-preserving instead of +132% fat.
+const BONE_AXIS = {};
+{
+  const rp = (b) => rest[b].pBlender;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  BONE_AXIS.tongue01 = norm(sub(rp('tongue02'), rp('tongue01')));
+  BONE_AXIS.tongue02 = norm(sub(rp('tongue03'), rp('tongue01')));
+  BONE_AXIS.tongue03 = norm(sub(rp('tongue04'), rp('tongue02')));
+  BONE_AXIS.tongue04 = norm(sub(rp('tongue04'), rp('tongue03')));
+  BONE_AXIS.lowerJaw = BONE_AXIS.tongue01;
+  BONE_AXIS.lowerTeeth = BONE_AXIS.tongue01;
+}
+// Per-frame station λ: segment stretch starting at each bone
+// (inter-bone distance in the frame / at bind). tongue04 rides the
+// tongue03->04 segment; jaw/teeth are un-stretched (λ = 1).
+function stationLambda(bm) {
+  const d = (a, b) => Math.hypot(bm[a].pBlender[0] - bm[b].pBlender[0], bm[a].pBlender[1] - bm[b].pBlender[1], bm[a].pBlender[2] - bm[b].pBlender[2]);
+  const d0 = (a, b) => Math.hypot(rest[a].pBlender[0] - rest[b].pBlender[0], rest[a].pBlender[1] - rest[b].pBlender[1], rest[a].pBlender[2] - rest[b].pBlender[2]);
+  const l12 = d('tongue02', 'tongue01') / d0('tongue02', 'tongue01');
+  const l23 = d('tongue03', 'tongue02') / d0('tongue03', 'tongue02');
+  const l34 = d('tongue04', 'tongue03') / d0('tongue04', 'tongue03');
+  return { tongue01: l12, tongue02: l23, tongue03: l34, tongue04: l34, lowerJaw: 1, lowerTeeth: 1 };
+}
 // root-pin nodes ride the jaw: force their skin to lowerJaw only
 for (let i = 0; i < world.n; i++) if (world.invMass[i] === 0) nodeSkin[i] = [[ALLB.indexOf('lowerJaw'), 1]];
 for (let i = 0; i < world.n; i++) if (world.invMass[i] !== 0) world.setAnchor(i, ANCHOR_K);
@@ -132,24 +172,60 @@ const skins = [];
 let seedTipErrMax = 0;
 const tStart = Date.now();
 const LIMIT = +(process.env.LIMIT || 0);
-const OUT = process.env.OUT || (W + 'xpbd_eval_honey.json');
-const SKIN_OUT = process.env.SKIN_OUT || (W + 'skinned_honey.json');
+const OUT = process.env.OUT || (W + 'xpbd_eval_honey5.json');
+const SKIN_OUT = process.env.SKIN_OUT || (W + 'skinned_honey5.json');
 const ONLY = (process.env.FRAMES || '').split(',').filter(Boolean).map(Number);
 const _frames = ONLY.length ? raw.frames.filter((f) => ONLY.includes(f.frame)) : raw.frames.slice(0, LIMIT || undefined);
 for (const fr of _frames) {
   const fno = fr.frame;
   const ch = clip.frames[fno].ch;
   const bm = boneMats.frames[String(fno)];
+  // FIX (A): per-node station λ (skin-weight mean of its two bones' λ),
+  // then the volume-preserving narrowed rest nodes for this frame.
+  const lamSt = stationLambda(bm);
+  const nodeLam = new Float32Array(world.n);
+  for (let i = 0; i < world.n; i++) {
+    // skin-weight mean over ALL skin entries (pinned root nodes have a
+    // single lowerJaw entry — nodeSkin[i][1] is undefined for them).
+    let lam = 0;
+    for (const [bi, w] of nodeSkin[i]) lam += w * lamSt[ALLB[bi]];
+    nodeLam[i] = lam;
+  }
+  const narrowed = new Float32Array(world.n * 3);
+  for (let i = 0; i < world.n; i++) {
+    const bname = ALLB[nodeSkin[i][0][0]];
+    const axis = BONE_AXIS[bname];
+    const s = 1 / Math.sqrt(Math.max(1, nodeLam[i]));
+    const ox = nodeRest[i][0] - rest[bname].pBlender[0];
+    const oy = nodeRest[i][1] - rest[bname].pBlender[1];
+    const oz = nodeRest[i][2] - rest[bname].pBlender[2];
+    const along = ox * axis[0] + oy * axis[1] + oz * axis[2];
+    const tx = ox - along * axis[0], ty = oy - along * axis[1], tz = oz - along * axis[2];
+    narrowed[i * 3] = rest[bname].pBlender[0] + along * axis[0] + tx * s;
+    narrowed[i * 3 + 1] = rest[bname].pBlender[1] + along * axis[1] + ty * s;
+    narrowed[i * 3 + 2] = rest[bname].pBlender[2] + along * axis[2] + tz * s;
+  }
   const seeded = new Float32Array(world.n * 3);
   for (let i = 0; i < world.n; i++) {
     let x = 0, y = 0, z = 0;
+    const np = [narrowed[i * 3], narrowed[i * 3 + 1], narrowed[i * 3 + 2]];
     for (const [bi, w] of nodeSkin[i]) {
       const { R, t } = bm[ALLB[bi]];
-      const p = applyMat(R, t, nodeRest[i]);
+      const p = applyMat(R, t, np);
       x += w * p[0]; y += w * p[1]; z += w * p[2];
     }
     seeded[i * 3] = x; seeded[i * 3 + 1] = y; seeded[i * 3 + 2] = z;
   }
+  // Seeded width (free nodes, x-extent) — fix (A) check: the narrowed seed
+  // should be THINNER than the fat run-#4 seed at the same extension.
+  let sxMin = Infinity, sxMax = -Infinity;
+  for (let i = 0; i < world.n; i++) {
+    if (world.invMass[i] === 0) continue;
+    const x = seeded[i * 3];
+    if (x < sxMin) sxMin = x;
+    if (x > sxMax) sxMax = x;
+  }
+  const widthSeedMm = (sxMax - sxMin) * 1000;
   // seeding validation: seeded tip DISPLACEMENT vs bone tip displacement
   const tipSeed = [seeded[tip * 3], seeded[tip * 3 + 1], seeded[tip * 3 + 2]];
   const dSeed = [tipSeed[0] - tipRest[0], tipSeed[1] - tipRest[1], tipSeed[2] - tipRest[2]];
@@ -176,7 +252,14 @@ for (const fr of _frames) {
     lateral: ch.txTongueLateral ?? 0, curl: ch.txTongueCurl ?? 0,
     roll: ch.txTongueRoll ?? 0, sway: ch.txTongueSway ?? 0, phase: ch.txTonguePhase ?? 0,
   });
-  const protrScale = protrude({ ext: ch.tongueOut ?? 0 });
+  // FIX (B): hydrostat activation — per-edge λ from the bone chain
+  // (mean of the two endpoint nodes' station λ). Replaces the old
+  // transverse-only protrusion driver; the old driver is not called.
+  const lambdaEdge = new Float32Array(edgeList.length);
+  for (let e = 0; e < edgeList.length; e++) {
+    lambdaEdge[e] = (nodeLam[edgeList[e].i] + nodeLam[edgeList[e].j]) / 2;
+  }
+  const hydroScale = hydrostat({ lambda: lambdaEdge });
   world.step(1 / 30, 8, 2);
   world.step(1 / 30, 8, 2);
   const after = minClearance(teethGrid);
@@ -205,7 +288,8 @@ for (const fr of _frames) {
     volDriftVsBindPct: +((Math.abs(v1 - v0) / v0) * 100).toFixed(3),
     volDriftVsSeedPct: +((Math.abs(v1 - volSeeded) / volSeeded) * 100).toFixed(3),
     volSeedVsBindPct: +((Math.abs(volSeeded - v0) / v0) * 100).toFixed(3),
-    protrScaleMean: +protrScale.toFixed(4),
+    widthSeedMm: +widthSeedMm.toFixed(2),
+    hydroScaleMean: +hydroScale.toFixed(4),
     tipDispMm: tipDisp.map((v) => +v.toFixed(2)),
     tipDispMagMm: +Math.hypot(...tipDisp).toFixed(2),
     widthFreeMm: +((xMax - xMin) * 1000).toFixed(2),

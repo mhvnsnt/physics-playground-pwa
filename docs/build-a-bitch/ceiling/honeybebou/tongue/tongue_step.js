@@ -76,6 +76,14 @@
       if (!b || !bp) continue;
       b.position.set(bp.p[0], bp.p[1], bp.p[2]);
       b.quaternion.set(bp.q[0], bp.q[1], bp.q[2], bp.q[3]);
+      // FIX (C, Lane B) — per-bone transverse scale (local X/Z, Y untouched):
+      // the solved tet's measured width ratio at this station, as a LOCAL
+      // scale (world ratio / parent world ratio). Absent on old JSONs — then
+      // the render is the Lane 3 behaviour (no thinning channel).
+      if (fr.scales && fr.scales[n]) {
+        var sc = fr.scales[n];
+        b.scale.set(sc[0], sc[1], sc[2]);
+      }
     }
     // Verify the write landed: world position of tongue03 after the set.
     var t3 = bones['tongue03'];
@@ -101,6 +109,8 @@
       fitResidualMaxMm: fr.fitResidualMaxMm !== undefined ? fr.fitResidualMaxMm : null,
       fitResidualMeanMm: fr.fitResidualMeanMm !== undefined ? fr.fitResidualMeanMm : null,
       corrMaxMm: fr.corrMaxMm !== undefined ? fr.corrMaxMm : null,
+      widthRatio: fr.widthRatio || null,
+      scales: fr.scales || null,
     };
   };
 })();

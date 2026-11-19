@@ -40,8 +40,8 @@ WORK = '/home/hatch/workspace/_honeybebou-newmodel-20261117/tongue'
 GLB = '/home/hatch/workspace/_honeybebou-face-20261117/render/hook-www/Adri.glb'
 TET = '/home/hatch/workspace/_hook-fsmp-test-20261117/tongue/w8w9/adri-tongue-tet.json'
 BONE_MATS = WORK + '/bone_matrices_honey.json'
-XPBD_EVAL = '/tmp/honey-tongue/xpbd_eval_honey.json'
-SKINNED = '/tmp/honey-tongue/skinned_honey.json'
+XPBD_EVAL = WORK + '/xpbd_eval_honey5.json'
+SKINNED = WORK + '/skinned_honey5.json'
 OUT = WORK + '/tongue_corrected.json'
 
 C = np.array([[1., 0., 0.], [0., 0., -1.], [0., 1., 0.]])  # three -> Blender rotation
@@ -242,8 +242,42 @@ def frame_M_blender(nm, bm):
     return RB0, pB0
 
 # ---------- per-frame fit ----------
+# FIX (C) — render width channel (Lane B): per-bone transverse scale from
+# the SOLVED tet (RMS transverse radius of the skinned surface vs rest,
+# per bone group, in Blender bind space). The scale is measured from the
+# sim per frame — never a hand-tuned curve vs tongueOut. Stored as LOCAL
+# scales (world target / parent world target) because three.js bone scale
+# composes down the chain: local(tongue01) = r1, local(tongue02) = r2/r1,
+# local(tongue03) = r3/r2, local(tongue04) = r4/r3, so the composed world
+# scale at each station equals the tet-measured ratio. Applied on the
+# bone's local X/Z only (local Y is the chain axis — length untouched).
+# Transverse axis per bone (positions only): direction to its neighbour(s)
+# along the chain at bind.
+_rest_p = boneMats['rest']
+def _sub(a, b): return np.array([a[0] - b[0], a[1] - b[1], a[2] - b[2]])
+def _norm(v):
+    n = np.linalg.norm(v)
+    return v / n if n > 0 else v
+AXIS_B = {
+    'tongue01': _norm(_sub(_rest_p['tongue02']['pBlender'], _rest_p['tongue01']['pBlender'])),
+    'tongue02': _norm(_sub(_rest_p['tongue03']['pBlender'], _rest_p['tongue01']['pBlender'])),
+    'tongue03': _norm(_sub(_rest_p['tongue04']['pBlender'], _rest_p['tongue02']['pBlender'])),
+    'tongue04': _norm(_sub(_rest_p['tongue04']['pBlender'], _rest_p['tongue03']['pBlender'])),
+}
+# dominant joint (max weight) per valid slot -> bone group
+_dom_joint = np.array([joint_names[j_v[s, np.argmax(w_v[s])]] for s in range(NV)])
+def transverse_rms(verts, axis):
+    if len(verts) < 3:
+        return None
+    c = verts.mean(axis=0)
+    off = verts - c
+    along = off @ axis
+    trans = off - np.outer(along, axis)
+    return float(np.sqrt((trans ** 2).sum(axis=1).mean()))
+SCALE_CLAMP = (0.4, 1.15)  # guard against fit noise, not tuning
 out_frames = {}
 res_max_all, res_mean_all, corr_max_all, fit_clear_all = [], [], [], []
+ratio_by_frame = {}
 for fno in range(216):
     bm = boneMats['frames'][str(fno)]
     target = skin_frames[fno][valid_idx]  # (NV,3) Blender, metres — masked slots excluded
@@ -296,6 +330,40 @@ for fno in range(216):
             dmin, dmin_slot = d, int(valid_idx[s])
             dmin_which = 'upper' if du < dl else 'lower'
     fit_clear_all.append(dmin * 1000)
+    # ---- FIX (C): per-bone transverse scale from the SOLVED surface ----
+    # RMS transverse radius of the skinned (solved) surface vs the rest
+    # surface, per bone group (dominant joint). The transverse plane is
+    # perpendicular to the LOCAL chain axis AT THAT FRAME (from the fitted
+    # bone positions) — using the fixed bind axis would leak longitudinal
+    # spread into the transverse RMS wherever the chain curves at
+    # protrusion (worst at tongue02, the bend point). Rest RMS uses the
+    # bind chain axes (AXIS_B). The ratio is orientation/curvature-free.
+    _fit_pos = {nm: tj_kin[nm] + t_fit[nm] for nm in FIT_BONES}
+    _fit_pos['lowerTeeth'] = tj_kin['lowerTeeth']
+    def _axis_at(nm):
+        _seq = ['lowerTeeth', 'tongue01', 'tongue02', 'tongue03', 'tongue04']
+        _i = _seq.index(nm)
+        _a = _fit_pos[_seq[max(0, _i - 1)]]
+        _b = _fit_pos[_seq[min(len(_seq) - 1, _i + 1)]]
+        return _norm(_b - _a)
+    ratio_raw, ratio = {}, {}
+    for nm in FIT_BONES:
+        g = np.where(_dom_joint == nm)[0]
+        r_rest = transverse_rms(pos_rest_B[valid_idx[g]], AXIS_B[nm])
+        r_solv = transverse_rms(target[g], _axis_at(nm))
+        if r_rest is None or r_solv is None or r_rest <= 0:
+            ratio_raw[nm] = None; ratio[nm] = 1.0
+        else:
+            ratio_raw[nm] = r_solv / r_rest
+            ratio[nm] = min(SCALE_CLAMP[1], max(SCALE_CLAMP[0], ratio_raw[nm]))
+    ratio_by_frame[fno] = ratio
+    # local scales (world ratio / parent world ratio), X/Z only
+    scales_out = {}
+    _prev = 1.0
+    for nm in FIT_BONES:
+        _loc = ratio[nm] / _prev
+        _prev = ratio[nm]
+        scales_out[nm] = [round(float(_loc), 4), 1.0, round(float(_loc), 4)]
     # ---- parent-local conversion (chain order, three.js space) ----
     # world rotations (kinematic, three) + world translations (Blender->three)
     # BUG FIX 2026-11-18 (found by own-eyes gate: the render showed the tongue
@@ -350,7 +418,8 @@ for fno in range(216):
         'contacts': xr['contacts'], 'tipCorrectionMm': xr['tipCorrectionMm'],
         'tipDispMm': xr['tipDispMm'], 'tipDispMagMm': xr['tipDispMagMm'],
         'widthFreeMm': xr['widthFreeMm'], 'volDriftVsBindPct': xr['volDriftVsBindPct'],
-        'volDriftVsSeedPct': xr['volDriftVsSeedPct'], 'protrScaleMean': xr['protrScaleMean'],
+        'volDriftVsSeedPct': xr['volDriftVsSeedPct'], 'hydroScaleMean': xr['hydroScaleMean'],
+        'widthSeedMm': xr['widthSeedMm'],
         'fitResidualMaxMm': round(float(resid.max()), 4),
         'fitResidualMeanMm': round(float(resid.mean()), 4),
         'corrMaxMm': round(float(corr.max()), 4),
@@ -358,11 +427,15 @@ for fno in range(216):
         'minFitClearMm': round(float(dmin * 1000), 4),
         'minFitClearSlot': dmin_slot,
         'minFitClearTeeth': dmin_which,
+        'scales': scales_out,
+        'widthRatio': {nm: round(float(ratio[nm]), 4) for nm in FIT_BONES},
+        'widthRatioRaw': {nm: (round(float(ratio_raw[nm]), 4) if ratio_raw[nm] is not None else None) for nm in FIT_BONES},
     }
     if fno in (0, 19, 142, 180):
         print(f"  f{fno}: fitRes max {resid.max():.3f} mean {resid.mean():.3f} mm | "
               f"corr max {corr.max():.2f} mean {corr.mean():.2f} mm | "
-              f"tipDisp {xr['tipDispMagMm']:.1f} mm")
+              f"tipDisp {xr['tipDispMagMm']:.1f} mm | "
+              f"widthRatio { {nm: round(ratio[nm], 3) for nm in FIT_BONES} }")
         # where is the residual? top-5 worst slots + their rest position
         # (tip = large -y / low z in Blender bind; root = near jaw)
         _w = np.argsort(-resid)[:5]
@@ -380,7 +453,10 @@ out = {'frames': out_frames,
                         'tet-tongue skinned surface; p/q are parent-local THREE.js space for '
                         'tongue_step.js. Rotations stay kinematic by design. 13/143 surface '
                         'slots have no snapped tet nodes (skinTongue (0,0,0)) and are masked '
-                        'out of the fit; fit uses the 130 snapped slots.'}}
+                        'out of the fit; fit uses the 130 snapped slots. FIX (C, Lane B): '
+                        'per-frame per-bone transverse scales (local, X/Z) measured from the '
+                        'solved tet (RMS transverse radius solved/rest per bone group); '
+                        'widthRatio is the world ratio at each station.'}}
 json.dump(out, open(OUT, 'w'), indent=1)
 print(f'\n== fit done: 216 frames -> {OUT} ==')
 print('fit residual max over all frames: %.4f mm' % max(res_max_all))
@@ -393,3 +469,13 @@ print('min fitted clearance overall: %.3f mm (0 = touching; <0 = INTERPENETRATIO
 print('frames with fitted clearance < 1.5mm:', sum(1 for v in fit_clear_all if v < 1.5))
 print('frames with fitted clearance < 0.5mm:', sum(1 for v in fit_clear_all if v < 0.5))
 print('frames with fitted clearance < 0mm (CLIPPING):', sum(1 for v in fit_clear_all if v < 0.0))
+# FIX (C) gate summary: mean world width ratio at rest (tongueOut < 0.1)
+# vs full protrusion (tongueOut > 0.9) — the rendered thinning measure.
+_rest_f = [f for f in range(216) if xpbd_rows[f]['tongueOut'] < 0.1]
+_ext_f = [f for f in range(216) if xpbd_rows[f]['tongueOut'] > 0.9]
+print('== width ratio (solved/rest transverse RMS, per bone) ==')
+for nm in FIT_BONES:
+    _r0 = np.mean([ratio_by_frame[f][nm] for f in _rest_f]) if _rest_f else float('nan')
+    _r1 = np.mean([ratio_by_frame[f][nm] for f in _ext_f]) if _ext_f else float('nan')
+    print(f'  {nm}: rest { _r0:.3f} (n={len(_rest_f)}) -> full protrusion {_r1:.3f} (n={len(_ext_f)}) = {(_r1 - 1) * 100:+.1f}%')
+print('  (target ~29% thinning at full protrusion: ratio ~0.71)')

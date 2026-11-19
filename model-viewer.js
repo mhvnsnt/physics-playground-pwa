@@ -459,28 +459,43 @@ function selectModel(i) {
     var nm = decodeURIComponent(u.split(/[\\/]/).pop().split('?')[0]).toLowerCase();
     return entry.files[nm] || u;
   });
-  if (isGLB && window.THREE.GLTFLoader) { loader = new THREE.GLTFLoader(mgr); }
-  if (isGLB && loader && window.MeshoptDecoder) { try { loader.setMeshoptDecoder(window.MeshoptDecoder); } catch (e) {} }
-  else { loader = new THREE.FBXLoader(mgr); }
-  loader.load(modelURL,
-    function (obj) {
-      if (isGLB && obj && obj.scene) { obj.scene.animations = obj.animations || []; obj = obj.scene; }
-      onModelLoaded(obj, entry);
-    },
-    function (xhr) {
-      if (xhr.total) {
-        var p = Math.round(xhr.loaded / xhr.total * 100);
-        loadBar.style.width = p + '%'; loadPct.textContent = p + '%';
-      }
-    },
-    function (err) {
-      loadEl.classList.add('is-hidden');
-      if (viewerHead) viewerHead.textContent = 'Load failed';
-      window.__viewerLastError = { name: entry.name, message: String((err && err.message) || err || 'unknown error') };
-      if (window.__perfError) window.__perfError('Could not load ' + entry.name,
-        'The file failed to load (' + window.__viewerLastError.message + '). Tap Retry to try again, or load the file from this device.');
-      else mtoast('Could not load ' + entry.name);
-    });
+  function failLoad(err) {
+    loadEl.classList.add('is-hidden');
+    if (viewerHead) viewerHead.textContent = 'Load failed';
+    window.__viewerLastError = { name: entry.name, message: String((err && err.message) || err || 'unknown error') };
+    if (window.__perfError) window.__perfError('Could not load ' + entry.name,
+      'The file failed to load (' + window.__viewerLastError.message + '). Tap Retry to try again, or load the file from this device.');
+    else mtoast('Could not load ' + entry.name);
+  }
+  function startLoad() {
+    try {
+      if (isGLB && window.THREE.GLTFLoader) { loader = new THREE.GLTFLoader(mgr); }
+      if (isGLB && loader && window.MeshoptDecoder) { try { loader.setMeshoptDecoder(window.MeshoptDecoder); } catch (e) {} }
+      else { loader = new THREE.FBXLoader(mgr); }
+    } catch (e) { failLoad(e); return; }
+    loader.load(modelURL,
+      function (obj) {
+        if (isGLB && obj && obj.scene) { obj.scene.animations = obj.animations || []; obj = obj.scene; }
+        onModelLoaded(obj, entry);
+      },
+      function (xhr) {
+        if (xhr.total) {
+          var p = Math.round(xhr.loaded / xhr.total * 100);
+          loadBar.style.width = p + '%'; loadPct.textContent = p + '%';
+        }
+      },
+      function (err) { failLoad(err); });
+  }
+  /* FBX 2026-11-19: .fbx models on this tab used to crash with
+   * 'THREE.FBXLoader is not a constructor' unless the Lab tab had
+   * already loaded the physics group. PerfLoad.ensureFBXLoader is
+   * the one path that knows where the loader lives — wait for it
+   * when it is missing, then start the load. If PerfLoad is absent
+   * (a standalone page without the boot script), start anyway and
+   * let the failure surface through the readable error above. */
+  if (!isGLB && !(window.THREE && window.THREE.FBXLoader) && window.PerfLoad && window.PerfLoad.ensureFBXLoader) {
+    window.PerfLoad.ensureFBXLoader().then(startLoad, startLoad);
+  } else { startLoad(); }
   /* Retry helper, used by the Play path and the error panel: */
   window.__viewerRetry = function () { if (currentEntry) { var i = MODELS.indexOf(currentEntry); if (i >= 0) selectModel(i); } };
 }

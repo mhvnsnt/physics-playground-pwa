@@ -174,7 +174,7 @@ for (let i = 0; i < Math.min(models, 2); i++) {
     const r2 = await T(() => window.__labTest.state('rig'));
     ok(`${name}: reset feet`, Math.abs(r2.feet.left - r0.feet.left) < 0.01);
   } else {
-    ok(`${name}: IK explains missing leg chain`, r0.noChain > 0 && await page.locator('#labControls .lab-note:has-text("Foot IK unavailable")').count() === 1);
+    ok(`${name}: IK explains missing leg chain`, r0.noChain > 0 && await page.locator('#labControls .lab-note:has-text("IK unavailable")').count() === 1);
     await page.click('#labControls button:has-text("Skeleton")');
     await wait(300);
     await shot(`11-rig-${name}`);

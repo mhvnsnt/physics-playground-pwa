@@ -18,6 +18,16 @@ const wait = ms => page.waitForTimeout(ms);
 const shot = n => page.screenshot({ path: `${shots}/${n}.png`, timeout: 120000 }).catch(e => console.log("WARN | screenshot " + n + " | " + String(e).slice(0, 80)));
 
 await page.goto(base, { waitUntil: 'load' });
+// BOOT GATE (lab-mainmenu-v2.js): the v2 boot screen sits over the
+// top-left of the viewport until a user dismisses it, covering the Lab
+// canvas's capture bar — the Snap button is untappable while it is up.
+// Dismiss it like a real user ("Go to the app" hides the menu root
+// entirely) before doing anything. Absent = already dismissed or v2
+// failed to load; proceed either way.
+if (await page.locator('#pl2-boot-app').count()) {
+  await page.click('#pl2-boot-app');
+  await wait(300);
+}
 await page.click('.tab-btn[data-tab="tab-lab"]');
 await wait(500);
 // GLASS ENTRY (lab/lab-glass-entry.js): the first Lab tab click

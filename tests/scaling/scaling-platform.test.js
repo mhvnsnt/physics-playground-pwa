@@ -37,7 +37,7 @@ function loadLab() {
   const documentStub = { createElement: (tag) => makeStub(tag) };
   const sandbox = { window: windowStub, document: documentStub, console };
   vm.createContext(sandbox);
-  const code = fs.readFileSync(path.join(__dirname, 'lab-scaling-platform.js'), 'utf8');
+  const code = fs.readFileSync(path.join(__dirname, '..', '..', 'lab', 'lab-scaling-platform.js'), 'utf8');
   vm.runInContext(code, sandbox);
   return sandbox.window.PhysicsLab;
 }

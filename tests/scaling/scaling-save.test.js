@@ -25,7 +25,7 @@ function makeElement(tag) {
 }
 
 function loadLab() {
-  const code = fs.readFileSync(path.join(__dirname, 'lab-scaling-save.js'), 'utf8');
+  const code = fs.readFileSync(path.join(__dirname, '..', '..', 'lab', 'lab-scaling-save.js'), 'utf8');
   const labs = {};
   const sandbox = {
     console,

@@ -20,6 +20,18 @@ const shot = n => page.screenshot({ path: `${shots}/${n}.png`, timeout: 120000 }
 await page.goto(base, { waitUntil: 'load' });
 await page.click('.tab-btn[data-tab="tab-lab"]');
 await wait(500);
+// GLASS ENTRY (lab/lab-glass-entry.js): the first Lab tab click
+// auto-enters the Live World v6 lab (menusv6), which hides the picker —
+// the lab buttons stay in the DOM but are display:none until you step
+// back. Wait for that entry to land, then go back to the picker before
+// choosing labs. If menusv6 never enters (lazy load failed), the picker
+// stays visible and the labBack step is skipped.
+await page.waitForFunction(() => window.__labTest && window.__labTest.active() === 'menusv6', null, { timeout: 10000 }).catch(() => {});
+await wait(300);
+if (await page.locator('#labPicker.is-hidden').count()) {
+  await page.click('#labBack');
+  await wait(300);
+}
 const labs = await T(() => window.__labTest.labs());
 ok('all labs registered', ['jiggle','softbody','fluid','ragdoll','face','rig','moveset'].every(l => labs.includes(l)), labs.join(','));
 ok('capture bar present', await page.locator('.cap-btn[data-cap="snap"]').isVisible());

@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 function loadLab() {
-  const code = fs.readFileSync(path.join(__dirname, 'lab-scaling-studio.js'), 'utf8');
+  const code = fs.readFileSync(path.join(__dirname, '..', '..', 'lab', 'lab-scaling-studio.js'), 'utf8');
   function makeEl(tag) {
     return {
       tagName: tag, children: [], textContent: '', value: '', checked: false,

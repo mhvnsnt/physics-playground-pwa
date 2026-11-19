@@ -2,16 +2,16 @@
  * staged behaviour in code; headed live proof is a separate step
  * (stage/headed/PROCEDURE.md, NOT-PROVEN-LIVE from this job). */
 const assert = require('assert');
-const Touch = require('../stage/lab/gameplay-touch.js');
-const Haptics = require('../stage/lab/gameplay-haptics.js');
-const Pushout = require('../stage/lab/gameplay-pushout.js');
-const Switch = require('../stage/lab/gameplay-switch.js');
-const Phys = require('../stage/lab/gameplay-physics.js');
-const Preview = require('../stage/lab/gameplay-preview.js');
-const Save = require('../stage/lab/gameplay-save.js');
-const Senses = require('../stage/lab/gameplay-senses.js');
-const World = require('../stage/lab/gameplay-world.js');
-const Blend = require('../stage/lab/gameplay-blend.js');
+const Touch = require('../lab/gameplay-touch.js');
+const Haptics = require('../lab/gameplay-haptics.js');
+const Pushout = require('../lab/gameplay-pushout.js');
+const Switch = require('../lab/gameplay-switch.js');
+const Phys = require('../lab/gameplay-physics.js');
+const Preview = require('../lab/gameplay-preview.js');
+const Save = require('../lab/gameplay-save.js');
+const Senses = require('../lab/gameplay-senses.js');
+const World = require('../lab/gameplay-world.js');
+const Blend = require('../lab/gameplay-blend.js');
 let n = 0; const ok = (c, msg) => { assert(c, msg); n++; console.log('PASS:', msg); };
 
 // Touch (research thresholds)
@@ -88,15 +88,20 @@ const px2 = Senses.createParallax({ granted: false });
 ok(px2.tilt(0, 5).x === 0, 'no permission = no parallax (silent no-op)');
 
 // World: lots, smart slots, interactables, placement, props
-ok(World.LOTS.length === 7 && World.LOTS[0].id === 'town-square', '7 lots, same ids as live v6');
+// Lots must match the live v6 WORLD_LOTS exactly (ids in order) — the world
+// has grown past the 7 lots this check was written against (now 12), so the
+// source of truth is lab-menus-v6-world.js, not a hardcoded count.
+const v6src = require('fs').readFileSync(require('path').join(__dirname, '..', 'lab', 'lab-menus-v6-world.js'), 'utf8');
+const v6ids = [...v6src.match(/WORLD_LOTS = \[([\s\S]*?)\];/)[1].matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]);
+ok(JSON.stringify(World.LOTS.map((l) => l.id)) === JSON.stringify(v6ids) && World.LOTS[0].id === 'town-square', 'lots match live v6 WORLD_LOTS ids, in order');
 const slots = World.SMART_SLOTS();
 ok(World.claimSlot(slots, 'cafe-counter', 'Adri').ok, 'smart slot claim works');
 ok(World.claimSlot(slots, 'cafe-counter', 'Kiriko').reason === 'full', 'smart slot capacity enforced');
 ok(World.releaseSlot(slots, 'cafe-counter', 'Adri').ok && World.claimSlot(slots, 'cafe-counter', 'Kiriko').ok, 'released slot can be reclaimed');
 const inter = World.createInteractables();
-ok(inter.focused({ x: 8, z: -5 }).id === 'cafe-counter-use', 'interactable focused within radius');
+ok(inter.focused({ x: 48, z: -36 }).id === 'cafe-counter-use', 'interactable focused within radius');
 ok(inter.focused({ x: 0, z: 0 }) === null, 'no interactable focused far away');
-ok(inter.interact(inter.focused({ x: 8, z: -5 }), 'Adri').event === 'OnInteract', 'OnInteract event fires on use');
+ok(inter.interact(inter.focused({ x: 48, z: -36 }), 'Adri').event === 'OnInteract', 'OnInteract event fires on use');
 const blds = [{ minX: -12, maxX: -8, minY: -7, maxY: -3, name: 'House 1' }];
 ok(World.validatePlacement({ x: -10, y: -5 }, blds, []).reason === 'inside-building', 'placement inside building rejected');
 ok(World.validatePlacement({ x: 0, y: 0 }, blds, []).ok, 'placement in open town accepted');

@@ -659,5 +659,66 @@
    "v2 drive lower-teeth geometry contaminated by the composite-gape jaw proxy"
   ],
   "evaluator": "Lane 5 eval_finger.py (poseArm both hands + drivers + corr, world space)"
+ },
+ "anus": {
+  "asset": "docs/build-a-bitch/ceiling/w8w9/adri-rectum-tet.json",
+  "cleft": {
+   "contact": "REST-BASELINE (buildCleftContact, spec 4g-1 / fsmp-tongue.mjs pattern): each node stores its rest closest-distance dRest to the cleft surface; only penetration BEYOND rest is corrected (pen = max(0, dRest - d), push along (p - closest)). The plain absolute SDF contact (world.addSDF 'closest') must NOT be used here: the tube rests INSIDE the shell (axis probes s0 +4.7 mm down to s100 -30.6 mm), so an absolute contact shoves it off at rest. Broadphase: the grid's signed sample (|s.d| is the distance to the nearest surface); exact closestPoint narrowphase only when |s.d| < dRest.",
+   "friction_mu": 0.15,
+   "friction_note": "Position-level Coulomb friction, Macklin correction form (remove at most mu*penScale of tangential displacement per call; penScale = first-call pen of the substep) with world.prev as reference -- the core's _solveSDFContacts form, verbatim.",
+   "grid": "38 x 44 x 45 @ 0.003 m spacing, built from adri-cleft-patch.json (Torso-3 all comps + ring, 4,230 verts / 8,647 tris within 60 mm of the spot). 830 / 1,273 nodes baselined (rest closest-distance recorded).",
+   "probes": "adri-cleft-sdf-probes.json: 5 x 6 x 4 = 120 probes, 10 mm spacing, min -20.27 mm / max +15.71 mm. Tube-axis probes (rest baseline): s0 +4.7 mm -> s100 -30.6 mm.",
+   "ring_capsules": "4 capsules, radius 2.5 mm, mu 0.15 -- the task's 'ring capsule chain', mirroring buildLipCapsules. Top->Right->Bottom->Left->Top around the rim circle, endpoints at the measured sphincter bone heads (Top (0, 0.16597, 0.93597), Bottom (0, 0.16923, 0.91623), Left (-0.01, 0.1676, 0.9261), Right (0.01, 0.1676, 0.9261) Blender). updateRingCapsules scales the endpoints radially with txAnusOpen (1 + open x 0.75) -- a static loop would fight the opening. The earlier cleft-floor-line chain ran THROUGH the tube lumen (capsule points on the tube axis at s=13 mm) and had to be replaced: a collider that pierces the body it contains shoves rest nodes ~4 mm in a noise direction."
+  },
+  "core": "docs/build-a-bitch/ceiling/w8w9/xpbd-core.mjs",
+  "drive": {
+   "channels": {
+    "open": "txAnusOpen (0..1) -- PRIMARY. 0 = closed slit ~0-1 mm; 1 = ~15-20 mm open [DESIGN]. Drives the 4 sphincter rim bones radially outward from the centreline (open x 7.5 mm in the cleft plane) AND the tet rim anchor drive (radial scale 1 + open x 0.75, slewed 0.05/frame). See CONTROL-txAnusOpen.md.",
+    "stretch": "txAnusStretch (0..1) -- circumferential lengthening near the rim -> the ring circumference grows -> radial stretch.",
+    "sway": "peristaltic idle wave 0.2 @ 0.36 Hz travelling along the tube"
+   },
+   "gain": 0.2,
+   "open_mechanism": "TWO DOCUMENTED DEVIATIONS from the mouth-study spec section 4e, both measured. (a) The spec says 'circumferential fibre shortening -> the ring dilates'. That is backwards for a hydrostat: shortening circumferential fibres CONSTRICTS the tube and the volume constraint turns the constriction into AXIAL ELONGATION. Dilation comes from LONGITUDINAL fibre shortening near the rim: the tube shortens axially -> the volume constraint forces the cross-section to EXPAND -> the slit opens. (b) Fibre activation ALONE does not open the slit -- measured 60 frames of drive-only open=1 left the front-station spread frozen at 0.42 mm (diag_rectum.mjs). The slit opening is a BOUNDARY motion, not a bulk hydrostat deformation. The mouth's analog: the mouth opens by the JAW + LIP BONES (kinematic), never by the tongue tet. So the tet's rim nodes get a KINEMATIC ANCHOR DRIVE (shape-memory anchors k = 0.02, the skin world's default, toward open-adjusted rest positions) -- the anchor IS the opening, the fibre activation is the soft-tissue follow-through. The GEOMETRIC opening (1 mm -> ~16 mm) comes from the 4 rim bones driving the ring mesh (FSMP), never from the tet alone.",
+   "slew_per_frame": 0.02
+  },
+  "fsmp_zone": {
+   "bones_dynamic": "Rectum + Colon, mass 0.05 kg each [DERIVED, spec 4e], inertia 1",
+   "bones_kinematic": "DEF-spine (anchor, mass 0) + 4 sphincter rim bones sphincterTop/Bottom/Left/Right (animator controls, mass 0)",
+   "bones_virtual": "8 fsmp_sphincter_r0-r7 around the ring, 45 deg sectors, parent DEF-spine, mass 0.1 kg / inertia 5 / gravity-factor 0, headLocal = world - DEF-spine head (translation-only, mirroring cheek-grid.json)",
+   "constraints": "28 total: 10 generic (8 ring->DEF-spine +/-10 mm linear / +/-0.2 rad / stiffness 20 / damping 2 [cheek verbatim] + 2 chain translation-locked / swing +/-0.6 rad / angularStiffness 10 [tongue verbatim]) + 18 stiff-spring (8 adjacent + 8 next-nearest ring pairs + 2 chain links, 0.9/1.1 / 50 / 2 / 0.5). All bone fields explicit (W10 rule: no Bullet defaults invented). Validated with the shipped W10 reader (fsmp-xml.mjs parsePhysicsXml): 15 bones, 28 constraints, 0 warnings.",
+   "xml": "docs/build-a-bitch/ceiling/w10/adri-fsmp-anus.xml (extension of docs/build-a-bitch/ceiling/w10/adri-fsmp.xml; merge rule: append entries, do not duplicate bone-default)",
+   "zone": "sphincter_ring"
+  },
+  "kind": "xpbd-tet-rectum",
+  "known_gaps": [
+   "The skinned front-station spread is NOT the opening bar: the front slit is ~1 mm wide, thinner than the 3 mm voxel, so the front verts have no nearby nodes and follow their nearest rim node plus a rest offset. Measured tet follow-through is small (spread 8.88 -> 9.48 mm drive-only, +0.60 mm; mean rim radius 3.48 -> 4.25 mm, +0.77 mm). The spread rest value is 8.88 mm (was 7.82 in round 1, 1.00 originally) because the denser 64-station PCHIP tube puts 5 stations under the s<=15 mm cutoff and the metric catches the fatter flare -- the tube surface is the smooth PCHIP profile. The rim-node set grew 5 -> 9 (denser tet, more nodes in the s<15 mm zone), so the mean rest radius rose 2.85 -> 3.48 mm. The geometric 1 -> ~16 mm opening comes from the rim BONES (FSMP sphincter_ring zone). The test asserts the rim-radius gain, not the spread.",
+   "Isolated voxel nodes (in the hull but in no complete 2x2x2 cell: no tets, no edges) are DROPPED by the extract filter -- 17 of 1,290. An unconnected particle escapes ballistically on the first contact push (measured nodes 682 and 889 at 24.6 and 9.2 mm/frame). The shipped tongue tet carries the same latent defect (13 of 1,130 isolated) and its test passes only because none of them ever gets pushed -- flagged, not fixed here (out of scope).",
+   "Per-frame cleft SDF rebuild deferred -- the rest-baseline contact grid is built once at bind pose. The live harness must carry the pelvis/DEF-spine transform delta into the contact (same advection idea as the capsule collider) -- Phase 3+ live-harness job.",
+   "The 35-vert occluder cap at the tube back (merged GLB) is STATIC, not simulated -- it closes the tube end so the interior reads black. It is not part of the tet.",
+   "The spec's +4 tube virtual bones (section 4e) are NOT included -- the brief for this lane specifies 8 ring bones. The tube is carried by the Rectum/Colon dynamic bones + the XPBD tet. Recorded as a follow-up, not silently dropped.",
+   "Hips capsule warning: the 45.8 mm hips capsule from the body-collision set SWALLOWS the cleft -- do not reuse it for the anus. The ring loop (4 x 2.5 mm capsules) is the live representation.",
+   "SHOVE-TEST RIM OVERSHOOT (smooth round 3): the worst-case shove test now reports mean rim radius 3.48 -> 16.35 mm (gain +12.87 mm) and front-station spread 8.88 -> 12.89 mm -- this is CONTACT-PROJECTION OVERSHOOT from the denser cleft patch SDF under the extreme shove, NOT the drive. The anchor drive alone is 3.48 -> 4.25 mm (gain +0.77 mm, diag_anchor.mjs, at parity with round 2 +0.75 mm) and the no-shove validation rim is 3.49 -> 3.89 mm (gain +0.40 mm, at parity with round 2 +0.42 mm). The denser patch (4,230v vs 1,437v) makes the SDF project shoved rim nodes to a far surface instead of the near wall. The test still PASSES its bars (containment IMPROVED: min clearance rest -1.44 -> after +2.05 mm, no penetration at all; volume drift 2.50%). Do NOT quote 16.35 mm as the opening -- the honest opening numbers are the drive-only 4.25 mm rim (tet follow-through) and the spread re-shoot 32.81 mm diameter (rim BONES + spread shape key). Same class of artifact as the old 6.82 mm mis-record; recorded here so it is never repeated as a headline."
+  ],
+  "module": "docs/build-a-bitch/ceiling/w8w9/xpbd-rectum.mjs",
+  "solver": {
+   "iterations": 2,
+   "note": "muscle-driven; gravity off",
+   "particle_radius_m": 0.0015,
+   "self_collision": true,
+   "self_exclusion": "1-ring neighbours",
+   "substeps": 8,
+   "zero_gravity": true
+  },
+  "source": "Own-build JS XPBD tet-rectum (Macklin & Muller 2021 Stable Neo-Hookean + Ten Minute Physics, MIT method reference; original clean-room code, mirroring xpbd-tongue.mjs function for function). Cleft SDF baked from Adri's real torso/ring (18,257 tris, Blender extraction).",
+  "status": "VERIFIED (smooth round 3: cleft subdivide + relax; ring + PCHIP tube unchanged) -- node tests green 2026-11-19 ~05:30 EST (3/3 pass, 244 s): world 1,273 nodes / 5,028 tets / 7,828 edges / 92 deep-end pins / 9 rim nodes; SDF 38x44x45; worst case (4 mm rearward + 2 mm down shove, open=1, 60f @ 8 substeps / 2 iter): min clearance rest -1.44 mm -> after +2.05 mm (worst during -1.18 mm -- containment IMPROVED, no penetration at all after the solve, vs -1.39 mm in round 2), mean rim radius 3.48 -> 16.35 mm (gain +12.87 mm -- CONTACT-PROJECTION OVERSHOOT from the denser patch SDF under the extreme shove, see known_gaps; the drive alone is +0.77 mm), front-station spread 8.88 -> 12.89 mm (gain +4.01 mm, informational, same overshoot), volume drift 2.50% (PASS < 3%). Drive-only diag (no shove, no SDF): rim 3.48 -> 4.25 mm (gain +0.77 mm, at parity with round 2 +0.75 mm). Validation run: see smooth/physics/validation.json (open=0 peak 0.73 mm / rim 3.49 / drift 0.03%; open=1 peak 4.52 mm / rim 3.89 / drift 0.21% -- at parity with round 2). The tet is IDENTICAL to round 2 (1,273 nodes / 5,028 tets, volume 34.4 cm^3); only the cleft patch grew (4,230v/8,647t, shell 18,257 tris).",
+  "tet_mesh": {
+   "method": "convex-hull of rectal tube surface (2,176 verts, open shell of Adri Mesh) + 3 mm voxel fill, 6-tet Kuhn split. Hull is a volumetric approximation of the tube; the tube itself is an open shell, not a closed solid (same approximation as the tongue tet). Isolated nodes (in no tet) are DROPPED -- see known_gaps.",
+   "nodes": 1273,
+   "root_pins": "nodes within 6 mm of the max-s plane (deep end, s ~ 100 mm, the open back) -- 92 pins measured pre-filter; the deep end is unaffected by the isolated-node filter",
+   "surface": "2,176 verts / 4,284 tris (rectal tube, Mouth-2.002), skinned back via surface_snap; 1,207 surface verts have no snapped node (front slit thinner than the voxel) and follow their nearest node plus a rest offset (skinFallback / skinFallbackOffset)",
+   "tets": 5028,
+   "volume_cm3_voxel_fill": 34.4,
+   "voxel_m": 0.003
+  }
  }
 }

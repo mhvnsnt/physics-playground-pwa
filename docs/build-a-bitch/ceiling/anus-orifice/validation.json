@@ -3,29 +3,29 @@
   "date": "2026-11-18",
   "method": "fresh world per run, 60 frames @ 8 substeps / 2 iterations, sway 0.2 @ 0.36 Hz, ring capsules follow open, rest-baseline cleft contact (mu 0.15). No shove -- the shove worst case is xpbd-rectum.test.mjs.",
   "tet": {
-    "nodes": 1203,
-    "tets": 4698,
-    "volume_cm3_voxel_fill": 32.5
+    "nodes": 1273,
+    "tets": 5028,
+    "volume_cm3_voxel_fill": 34.4
   },
   "closed": {
     "open": 0,
-    "peak_displacement_mm": 0.74,
-    "front_station_spread_mm": 1,
-    "mean_rim_radius_mm": 2.89,
-    "min_clearance_after_mm": -1.47,
+    "peak_displacement_mm": 0.73,
+    "front_station_spread_mm": 8.9,
+    "mean_rim_radius_mm": 3.49,
+    "min_clearance_after_mm": -1.49,
     "min_clearance_worst_during_mm": -1.5,
-    "volume_drift_pct": 0.07,
-    "contacts_baselined": 923
+    "volume_drift_pct": 0.03,
+    "contacts_baselined": 830
   },
   "opened": {
     "open": 1,
-    "peak_displacement_mm": 4.08,
-    "front_station_spread_mm": 1.39,
-    "mean_rim_radius_mm": 3.46,
-    "min_clearance_after_mm": -1.48,
-    "min_clearance_worst_during_mm": -1.5,
-    "volume_drift_pct": 0.19,
-    "contacts_baselined": 923
+    "peak_displacement_mm": 4.52,
+    "front_station_spread_mm": 9.35,
+    "mean_rim_radius_mm": 3.89,
+    "min_clearance_after_mm": -1.41,
+    "min_clearance_worst_during_mm": -1.43,
+    "volume_drift_pct": 0.21,
+    "contacts_baselined": 830
   },
-  "elapsed_ms": 986722
+  "elapsed_ms": 261665
 }

@@ -43,4 +43,10 @@ jobs:
           # intake work alongside local-models.js.
       - uses: actions/upload-artifact@v4
         if: always()
+        # Screenshots are diagnostic: a failed upload (e.g. the repo's
+        # artifact storage quota is full, 2026-11-19) must not fail a
+        # job whose tests all passed. The upload is still attempted and
+        # succeeds once quota frees up; deleting old artifacts to free
+        # quota is a separate decision, not this PR's.
+        continue-on-error: true
         with: { name: e2e-screenshots, path: e2e-shots }

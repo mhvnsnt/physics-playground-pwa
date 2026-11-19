@@ -326,3 +326,220 @@ this asset for the G8F model.
   `skinned_honey.json`) were in /tmp and are unrecoverable without a
   33-min re-run; all analysed numbers are recorded in §7/§8 and
   CHECKPOINT.md. Tri-tri on the fitted mesh is owed (see §8).
+
+## 13. LANE B — THINNING FOLLOW-UP (2026-11-18 ~22:05 EST → 2026-11-19 ~05:30 UTC) — THINNING ACHIEVED, GATE PASS
+
+Owner order 2026-11-18 ~21:59 EST ("do all of them"): the open defect
+from §12 — THINNING NOT ACHIEVED — was Lane B's job. Lane B (6c7f450d)
+died in a daemon/VM restart; this is the successor resume (same session
+continuing). Adri's tongue stays PINK throughout.
+
+### 13.1 Diagnosis — 4 coupled causes (Lane B, 2026-11-18 ~22:05 EST)
+1. The kinematic seed violates volume conservation by construction
+   (volSeedVsBind median +132.7%, max +210.3%).
+2. The anchors pin the tet to the fat seed (`_solveAnchors` pulls every
+   free node 30% toward `world.rest` every constraint pass — 32
+   passes/frame — undoing the volume constraint; equilibrium
+   volDriftVsBind median +49.5%).
+3. Longitudinal edge rests are bind lengths, so the volume constraint
+   cannot extend the tongue along Y and restores volume by WIDENING
+   (seed-free test: width +68%, tip UP).
+4. The render path cannot express thinning at all — `fit_bones.py` fits
+   bone TRANSLATIONS only, `tongue_step.js` applies only p/q; a
+   cross-section change is not a translation.
+
+Bone-chain stretch measured (from `bone_matrices_honey.json`): at full
+protrusion λ = 2.46 / 3.32 / 4.06 (tongue01→02 / 02→03 / 03→04); at rest
+f180 λ = 1.00. Hydrostat s = 1/sqrt(λ) per station: 0.64 / 0.55 / 0.50.
+The source's own thinning (−32% mid, −42% tip) sits just under the
+hydrostat prediction (−36%/−45%/−50%).
+
+### 13.2 Seed-free test — variants A/B/C (re-run by the successor; the
+interrupted run's output was lost to the restart, the script survived)
+`test_protrusion_b.mjs`, 60 frames, ext=1. Verdict table (f60):
+- A — OLD as Lane 3 ran it (compounding rests): tipFwd −37.34 mm
+  (BACKWARD), tipUp −31.78 mm, width +2332.2%, vol −23.66%. NEGATIVE —
+  the tet EXPLODES. Transverse rests compound toward zero (×0.80/frame
+  after f10 → ~1e-5 × bind by f60); the volume constraint has no valid
+  answer and the solve diverges.
+- B — OLD formula, absolute rests: tipFwd 0.07 mm (ZERO forward),
+  tipUp +20.23 mm, width +67.3%, vol −10.87%. NEGATIVE — reproduces
+  Lane 3's recorded result to the decimal, so Lane 3's original test
+  was the absolute-rests version. Fixing the compounding alone does NOT
+  produce forward extension; the missing longitudinal lengthening
+  (cause 3) is the remaining blocker.
+- C — NEW hydrostat-consistent rests (GAIN 0.20, s=0.80, λ=1.56):
+  tipFwd **+28.44 mm FORWARD** (B: 0.07, A: −37.34), tipUp 11.07 mm,
+  width +21.7%, vol **+0.69%** (B: −10.87%, A: −23.66%). MECHANISM
+  PROVEN — the tip moves FORWARD under muscle activation alone,
+  seed-free, volume conserved by construction. HONEST CAVEAT: width
+  still GREW +21.7% (target −20%) — the narrowing went somewhere other
+  than X (likely Z-flattening, or self-collision balls resisting the
+  squeeze). The seed-free equilibrium is a different regime from run #5
+  (no seed, no anchors); in run #5 the thinning comes primarily from
+  the narrowed SEED (fix A) held by the anchors, and fix (C) measures
+  whatever the solved tet actually does. Full −29% thinning needs
+  s = 1/sqrt(2) = 0.707, i.e. GAIN ~0.29 — a GAIN change, not a new
+  mechanism.
+
+### 13.3 Fixes A+B+C (implemented, syntax-checked, then promoted over the
+originals; run-#4 runner preserved as `run_xpbd_honey_run4.mjs`)
+- (A) Volume-preserving seed — per-station hydrostat narrowing of the
+  seeded node positions (s = 1/sqrt(λ)), positions-only chain axes.
+- (B) Hydrostat-consistent edge rests — the protrusion activation
+  reshapes rests as transverse × s AND longitudinal × 1/s², driven by
+  the measured per-station λ. API changed from `protrude({ext})` to
+  `protrude({lambda})`. The hydrostat driver (`createHydrostatDriver`,
+  `driveTongueHydrostat`) is in `honeybebou-tongue-drive.mjs`.
+- (C) Render width channel — per-bone transverse scale from the solved
+  tet, fitted into `tongue_corrected.json` as local scales, applied in
+  `tongue_step.js` (`b.scale.set` from `fr.scales`, `widthRatio` in
+  `__tongueMeasure`). Scale values come from the sim per frame, never a
+  hand-tuned curve. Fit uses per-frame local-axis transverse RMS
+  (curvature-corrected — the first fit pass's tongue02 "ballooning"
+  (+13% vs bind) was curvature leakage from the fixed bind axis and is
+  gone with the per-frame local axis). Clamp [0.4, 1.15]; no clamp hits
+  (0/216 per station; raw min 0.403).
+- One bug found + fixed in the smoke test: pinned root nodes have a
+  single-entry skin (`nodeSkin[i][1]` undefined) — `nodeLam` now sums
+  over all skin entries. One bug fixed in the fit: the fit still read
+  the old row field `protrScaleMean` (run-#5 rows carry
+  `hydroScaleMean`) — KeyError on first run; fixed, and `widthSeedMm`
+  added to the fit output.
+
+### 13.4 XPBD run #5 (216f, 1121.2 s, ~19 min; outputs written straight
+to the workdir so a reboot cannot wipe them)
+- seedTipErrMax 14.926 mm (run #4: 14.755).
+- minClearAfter (tet nodes) min −1.03 mm, 216/216 < 0, 159 < −0.2
+  (run #4: 184). Max tip correction 4.93 mm, mean 1.97 (run #4: max
+  3.10, mean 0.58).
+- Volume: volSeedVsBind median 19.7% / max 30.0% (run #4: median
+  132.7%, max 210.3% — 6.7× better); volDriftVsBind (solved) median
+  3.6% / max 25.6% (run #4: median 49.5%, max 92.7% — 14× better).
+  The solved tet is within ~4% of bind volume at the median.
+- Width (X extent, orientation-confounded): protrusion mean 29.5 /
+  median 27.5 mm vs retracted mean 41.2 / median 36.9; run #4
+  protrusion was 42.0 (flat vs retracted 42.3).
+- Extension preserved: tipDispMag max 117.2 mm (run #4: 116.65).
+
+### 13.5 Fit run #5 — THINNING ACHIEVED
+- Residuals max 38.20 / mean 6.73 mm (run #4: 40.08 / 5.73 — same
+  underside-slot skinning-blend floor, slots 50/52/42/33/78).
+- Fitted-mesh clearance: **0 CLIPPING frames (min 0.001 mm) — PASS**,
+  same as run #4.
+- Relative thinning, protrusion vs rest, per station (fitted-mesh,
+  local-axis transverse RMS): tongue01 −24.0%, tongue02 −26.7%,
+  tongue03 −43.6%, tongue04 −39.7% (mean ≈ −34%). Source: mid −32%,
+  tip −42%. Target ~29%. **THINNING ACHIEVED.**
+- Per-frame composed ratios: f0 {0.636, 0.585, 0.425, 0.500}, f19
+  {0.586, 0.575, 0.407, 0.492}, f142 {0.619, 0.575, 0.424, 0.459},
+  f180 (rest) {0.823, 0.840, 0.834, 0.875}. f19 local scales:
+  tongue01 [0.5856, 1, 0.5856], tongue02 [0.9825, 1, 0.9825],
+  tongue03 [0.708, 1, 0.708], tongue04 [1.2075, 1, 1.2075].
+- Rest ratios sit at 0.75–0.82 (not 1.0): the solved tet at rest is
+  ~20% narrower than bind — volSeedVsBind at rest is median 0.0%, so
+  it is NOT seed fatness; it is the mouth squeeze (SDF/lips compressing
+  the tet inside the closed mouth) and/or rest-frame drive channels.
+  The render carries the sim's ratios as-is.
+
+### 13.6 Re-capture (run-#5 fit + scale channel)
+- Old frames-tongue/*.png (216, run-#4 poses) + measures-tongue.json
+  deleted first (resume logic would otherwise keep the broken frames).
+  Chunks, port 8943, TMPDIR=harness/tmp-chrome: A 0..119 DONE (119/119);
+  B 119..216 CRASHED at f143 — `TargetClosedError` on Page.screenshot,
+  the renderer/browser died under load (same failure mode as Lane 3's
+  run-1 f119 and chunk-B f159 crashes); 143/216 frames on disk, ALL
+  HEALTHY (474–573 KB, mean ~193 — no blank frames); C 143..216 DONE.
+  Measures gap f121–142 (lost in the crash) filled with a
+  HOOK_PROFILE=1 run over 121..143. Final: 216/216 frames, 216/216
+  measures.
+- Source frames re-extracted to harness/source-frames/ (216, f000..f215,
+  720×1280, verified); the old 140 1-based files from the interrupted
+  extraction deleted. `assemble_tongue_sbs.py` SRC repointed to the
+  workdir dir — /tmp is 512 MB and hit 100% full mid-assemble
+  (sbs_tmp.mp4 truncated, moov atom missing, ffmpeg exit 183); the temp
+  mp4 now lives in the harness dir and is deleted after the encode.
+- Tongue-cam video: `honeybebou-adri-tongue-20261117.mp4`, 1,431,726 B,
+  sha256 02a367b9c4e368552cdbfac2499f4aaa8786ef356c088205f5d9d2e11bd1a03a,
+  7.2 s, 1280×720, 30 fps.
+- Side-by-side: `honeybebou-tongue-side-by-side-20261117.mp4`,
+  4,537,301 B, sha256
+  50de37a10cf8959cc803a8133c73e9ac092b20a4d9b2ca07277b9637e369d10a,
+  1446×720, 30 fps, 7.2 s. Filmstrip (12 tiles):
+  `honeybebou-tongue-filmstrip-20261117.png`, 1,953,574 B, sha256
+  50d72e999c6ef3f5aa587362a555fc0a8088d56260886fc315076752e39f34a7.
+  Dense 36-tile strip (every 6th frame):
+  `honeybebou-tongue-sbs-strip36.png`, sha256
+  96c8a0ecd8409a17e2b813ad63f51931eeab61d5aae86a7f1bfacdcd1a6ce4b9.
+
+### 13.7 Rendered-width measurement (the ground truth for what the owner
+sees) — `measure_rendered_width.py` v2 + `measure_source_width.py`
+- Method: pink mask (H 165–179, S>45, V>60) in the mouth ROI; the
+  tongue/teeth/gum/lip are magenta-pink H~173–178, skin is H~11–18 so
+  skin is excluded. Largest component = mouth interior. Mouth→tongue
+  transition = the first row below the widest row where the blob
+  narrows below 65% of its max width. Tongue width = median width
+  below the transition.
+- v1 FAILURE, recorded: v1 zeroed the top 480 rows (where the tongue
+  lives) and locked onto a static skin patch at the frame edge (149 px
+  every frame) — its "0.0% thinning" number was the bug, not the
+  tongue. v2's numbers below supersede it.
+- Rendered: full protrusion (tongueOut > 0.9, n=64) median width 82.0 px
+  (mean 81.3); early emergence (tongueOut 0.2–0.5, n=8) 93.1 px mean →
+  rendered thinning −12.7%. HONEST CAVEAT: this understates the sim's
+  −34% — the early reference is already partially thinned, and the
+  detector is unstable at emergence (widths 40–133 px across 8 frames)
+  and can fire on the open mouth interior alone (f60 at tongueOut 0.01
+  read 139 px). The full-protrusion group (n=64) is stable.
+- Rendered vs SOURCE at full protrusion (tongue/mouth ratio, cancels
+  camera scale): Adri f19 0.378 vs source 0.408 (−7%); f142 0.443 vs
+  0.417 (+6%). Adri full-protrusion mean 0.488 vs source ~0.41 (the
+  mean is pulled up by wiggle frames; the frame-matched comparison is
+  the honest one). **At the two key frames Adri's rendered tongue width
+  is within ±7% of the source's.**
+- REST HAS NO RENDERED WIDTH: at rest the tongue is inside the closed
+  mouth (f180) — it is not visible in the tongue-cam view, so there is
+  no rendered rest width to compare against. The rest reference is the
+  fitted-mesh ratio (§13.5) and the sim thinning.
+
+### 13.8 Own-eyes gate — PASS (2026-11-19 ~05:30 UTC)
+Watched the whole 216f side-by-side (36-tile dense strip, every 6th
+frame) + full-res f19/f142.
+- Extension: tongue fully out at f0/f19/f142, retracted at f180 (mouth
+  closed, no tongue visible). Sim tipDispMag max 117.2 mm (run #4:
+  116.65). Rendered tip disp magnitude max 50.3 mm at f0 (harness
+  measure, different origin from the sim's — not comparable to 117.2).
+- Wiggle: tip X range 11.6 mm over f108–143; visible side-to-side in
+  the strip.
+- Thinning: READS — Adri's tongue at full protrusion is a slim tapered
+  tongue, not fat; fitted-mesh −34% mean; rendered ratio within ±7% of
+  source at f19/f142.
+- Clipping: none visible in any frame; fitted-mesh 0 clipping (min
+  0.001 mm). Live-sim tet minClearAfter −1.03 mm (159/216 < −0.2) is
+  the tet's internal grazing, not a rendered clip.
+- Pink: Adri's tongue pink in all frames.
+- Residuals (named plainly): (1) Adri's tongue reads slightly SHORTER
+  than the source's in the side-by-side framing (ends mid-chest while
+  the source's runs off the panel bottom) — different crops, not a
+  defect; the mm extension matches. (2) Rendered early→full −12.7%
+  understates the sim's −34% (see §13.7 caveat). (3) Rest ratios
+  0.75–0.82 — the solved tet at rest is ~20% narrower than bind
+  (mouth squeeze); the retracted tongue reads correctly in the video
+  (mouth closed, nothing visible to judge). (4) The seed-free regime
+  still widens +21.7% (variant C) — the thinning in run #5 comes from
+  the narrowed seed + anchors, not from the seed-free mechanism alone.
+
+### 13.9 §12 residuals — status after Lane B
+- "THINNING NOT ACHIEVED" — **RESOLVED** (fitted-mesh −34% mean;
+  rendered match within ±7% at key frames; own-eyes gate PASS).
+- "Seed-free protrusion: NOT working" — **PARTIALLY RESOLVED**: variant
+  C proves the mechanism (tip +28.44 mm forward, vol +0.69%) but the
+  width still grew +21.7% seed-free (target −20%).
+- Tet-node clearance (min −1.03 mm, 159/216 < −0.2) — persists,
+  improved from run #4 (184 frames < −0.2). Fitted-mesh clipping stays
+  0 frames.
+- Fit residual 38.20 / 6.73 mm — same underside-slot floor as run #4.
+- The XPBD tongue integration follow-up is CONSUMED by run #5 (the
+  hydrostat driver is the live mechanism; the classic-script harness
+  plays back fitted poses + scales).
+

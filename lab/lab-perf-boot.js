@@ -73,7 +73,13 @@
     'lab-menus': ['lab/lab-panel-manager.js', 'lab/core/jiggle-engine.js', 'lab/core/xpbd.js', 'lab/lab-living-mind.js', 'lab/lab-body-loop.js', 'lab/lab-tissue-lattice.js', 'lab/lab-drive-loop.js', 'lab/core/viewer-camera.js', 'lab/lab-menus-v6-world.js'], /* v5 world menus UNREGISTERED 2026-11-08 (owner playtest rejection): v6 is the current world menu set; v5 registered a second generation of world panels that stacked with v6's. File kept in repo, out of the live path. PanelManager loads first so v6 panels open under the one-panel rule. */
     'menus-legacy': ['lab/lab-menus-v3.js', 'lab/lab-menus-v3-scaling.js',
       'lab/lab-menus-v4-world.js', 'lab/lab-menus-v4-life.js'],
-    'physics': ['lab/core/xpbd.js', 'lab/core/moveset.js', 'lab/core/humanoid.js',
+    'physics': ['vendor/three/FBXLoader.js', /* FBX 2026-11-19: perf v45
+       pulled FBXLoader out of boot with the same never-wired 'lazy'
+       promise as capture/face — it was in NO group, so selecting any
+       FBX model (Warrior, or an imported .fbx) crashed with
+       'THREE.FBXLoader is not a constructor'. It loads first here so
+       it exists before any lab model selection. */
+      'lab/core/xpbd.js', 'lab/core/moveset.js', 'lab/core/humanoid.js',
       'lab/core/jiggle-engine.js', 'lab/core/squishyfx.js', /* SQUISHYFX-NATIVE 2026-11-16:
          surface jiggle core (extends jiggle-engine bone ropes; load after it) */
       /* 'lab/core/studio-card.js' HELD 2026-11-05 —

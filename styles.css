@@ -634,8 +634,12 @@ body {
 .vis-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .08s linear; }
 .model-chip-import { border-style: dashed; color: var(--accent); }
 .seg-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
-/* keep "‹ Labs" + title reachable while the control sheet scrolls */
-.lab-side .lab-bar { position: sticky; top: -10px; z-index: 3; background: var(--panel); padding-top: 8px; padding-bottom: 6px; }
+/* keep "‹ Labs" + title reachable while the control sheet scrolls.
+ * z-index 7 sits ABOVE the Live World v6 glass panels (highest is
+ * .v6-people at 6): in portrait the glass window overlaps the bar's
+ * band, and at z-index 3 its D-pad card covered the ‹ Labs button and
+ * ate every tap — a phone user could not leave the glass world. */
+.lab-side .lab-bar { position: sticky; top: -10px; z-index: 7; background: var(--panel); padding-top: 8px; padding-bottom: 6px; }
 .lab-side .lab-bar .btn-back { margin-bottom: 0; }
 /* ---------- archive (legacy 2D) ---------- */
 .tab-bar .archive-tab { display: none; }

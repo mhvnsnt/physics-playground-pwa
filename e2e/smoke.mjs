@@ -68,7 +68,11 @@ await page.click('#labControls [data-engine="xpbd"]');
 await page.click('#labBack');
 
 // Capture: snapshot + record
-const [dl1] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), page.click('.cap-btn[data-cap="snap"]')]);
+// 30 s download wait: the snapshot renders a fresh frame then PNG-encodes
+// the canvas in software (SwiftShader on the runner), which can take
+// several seconds under load — the old 8 s wait flaked (passed 3 runs,
+// timed out once with no error, only a late download).
+const [dl1] = await Promise.all([page.waitForEvent('download', { timeout: 30000 }).catch(() => null), page.click('.cap-btn[data-cap="snap"]')]);
 ok('snapshot downloads PNG', !!dl1 && /\.png$/.test(dl1.suggestedFilename()), dl1 && dl1.suggestedFilename());
 const hasRec = await page.locator('.cap-btn[data-cap="rec"]').count();
 if (hasRec) {

@@ -34,7 +34,13 @@ jobs:
           sleep 1
           node e2e/smoke.mjs http://127.0.0.1:8123/ e2e-shots
           node e2e/nav.mjs e2e-shots
-          node e2e/local.mjs e2e-shots
+          # local.mjs NOT run: it tests the device file loader, which the
+          # owner unwired from the player path 2026-11-08 (MODELS SHIP IN
+          # THE GAME LAW — index.html: local-models.js "stays in the repo
+          # for intake work, it is simply not part of the game"). The
+          # loader's markup and script are gone from the root page, so
+          # the test cannot pass there; the file stays in the repo for
+          # intake work alongside local-models.js.
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: e2e-screenshots, path: e2e-shots }

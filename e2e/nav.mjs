@@ -7,6 +7,13 @@ await p.goto('http://127.0.0.1:8123/');
 const r = [];
 r.push(['default tab models', await p.isVisible('#tab-models')]);
 r.push(['demos/drills not in nav', !(await p.isVisible('.tab-btn[data-tab="tab-demos"]')) && !(await p.isVisible('.tab-btn[data-tab="tab-drills"]'))]);
+// BOOT GATE (lab-mainmenu-v2.js): the v2 boot screen sits over the
+// top-left viewport until dismissed, and its "Go to the app" button
+// covers the archive cards — dismiss it like a real user before any
+// clicks. (The two visibility checks above run first: they need no
+// clicks, so the boot panel does not affect them, and 'default tab
+// models' still reads the true default before dismissal switches tabs.)
+if (await p.locator('#pl2-boot-app').count()) { await p.click('#pl2-boot-app'); await p.waitForTimeout(300); }
 await p.click('.tab-btn[data-tab="tab-archive"]'); await p.screenshot({path:out+'/nav-archive.png'});
 await p.click('.archive-card[data-goto="tab-demos"]'); r.push(['archive->demos', await p.isVisible('#world')]);
 await p.waitForTimeout(800); await p.screenshot({path:out+'/nav-demos.png'});

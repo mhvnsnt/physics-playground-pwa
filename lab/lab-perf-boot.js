@@ -156,7 +156,11 @@
        * Lab picker was built once at boot, before any lab registered, and
        * was never rebuilt. Rebuild it once the groups finish loading, so
        * Lab buttons actually appear. A script load alone is not proof. */
-      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('biology'), loadGroup('capture')]) /* studio group HELD, see above */.then(function () {
+      /* FACE 2026-11-19: same gap as capture — the 'face' group existed
+       * but nothing loaded it, so the Face / Visemes lab never
+       * registered and its picker button never appeared (the e2e
+       * smoke test waited 30s for a button that did not exist). */
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('biology'), loadGroup('capture'), loadGroup('face')]) /* studio group HELD, see above */.then(function () {
         refreshLabPicker();
       });
     }

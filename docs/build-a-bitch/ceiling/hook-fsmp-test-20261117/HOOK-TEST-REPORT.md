@@ -5,10 +5,7 @@ W5-cleaned arm and the v3 tongue drivers. Owner order: show if it actually works
 this time — cheek tent, arm/hand de-jittered, tongue sliding out over teeth/lips
 with zero clipping.
 
-**Status: VIDEO GATE PENDING.** The physics profile passes and the 4-cam capture is
-running (other session owns it; full → wide → face → tongue). The own-eyes
-whole-video verdict per defect goes in §7 after the videos land. Nothing in this
-report claims a defect fixed until that gate is done.
+**Status: VIDEO GATE PENDING — capture DEAD, not running.** The physics profile passes. The 4-cam capture died OOM 2026-11-17 ~12:39 UTC (single-process browser, ~25 frames/cam) and its successor relaunch also died; frames on disk are partial only (full 69 / wide 19 / face 22 / tongue 1 of 391 each; measures hold frame 0 only) and NO videos exist yet. `capture_chunked.sh` (30-frame chunks, fresh browser per chunk) is the prescribed resume path for the successor — do NOT re-run the single-process full-range capture. The own-eyes whole-video verdict per defect goes in §7 after the videos land. Nothing in this report claims a defect fixed until that gate is done.
 
 ## 1. What was tested (the five defects)
 

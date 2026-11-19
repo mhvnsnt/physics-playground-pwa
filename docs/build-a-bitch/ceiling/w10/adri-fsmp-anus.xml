@@ -7,7 +7,7 @@
      Units: metres, three.js Y-up. All bone fields explicit (W10 rule: no Bullet
      defaults are invented). Values copied verbatim from the W10 cheek lattice /
      tongue chain unless labelled DERIVED below.
-     Source geometry: build/adri-anus-orifice.glb sha256 b694ea40ef1e48283b034cdb400ec4ffd7194f21d502a646fb6e7dffff376b92.
+     Source geometry: smooth/adri-anus-orifice-smooth.glb sha256 4e6992bc660b6a6d30111b138a795764b8a53290e587ea10b29b81e2d5fdfb1d.
      Virtual-bone rest poses: physics/anus-grid.json (DEF-spine-local, translation-only,
      mirroring cheek-grid.json headLocal = world - anchor).
      Control: txAnusOpen (0..1) drives the 4 sphincter rim bones radially outward via

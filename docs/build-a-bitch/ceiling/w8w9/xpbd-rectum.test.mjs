@@ -57,8 +57,8 @@ test('rectum world builds from the extracted tet', () => {
   const rectum = buildRectumWorld(tet, {});
   const { world } = rectum;
   console.log(`rectum world: ${tet.nodes.length} nodes, ${tet.tets.length} tets, ${rectum.edgeCount} edges, ${rectum.pinned} deep-end pins, ${rectum.rimNodes.length} rim nodes`);
-  assert.equal(tet.nodes.length, 1203); // 1,224 voxel nodes minus 21 isolated (no tet) dropped by the extract filter
-  assert.equal(tet.tets.length, 4698);
+  assert.equal(tet.nodes.length, 1273); // 1,290 voxel nodes minus 17 isolated (no tet) dropped by the extract filter (smooth round 2: 64-station PCHIP tube -> denser hull; round 3 cleft subdivide leaves the tet identical)
+  assert.equal(tet.tets.length, 5028); // smooth round 2/3: 1,273 nodes / 5,028 tets (round 1: 1,209 / 4,734; orig: 1,203 / 4,698)
   assert.ok(rectum.pinned > 0, 'deep-end pins exist');
   assert.ok(rectum.rimNodes.length > 0, 'rim nodes exist');
   assert.ok(rectum.edgeCount > 0);

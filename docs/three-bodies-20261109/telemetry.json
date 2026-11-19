@@ -1,0 +1,692 @@
+{
+ "generated": "sim-three.mjs — identical schedules, three profiles",
+ "women": [
+  {
+   "woman": "Adri",
+   "limits": {
+    "gastricComfortMl": 800,
+    "gastricCapacityMl": null,
+    "bladderCapacityMl": 320,
+    "bladderUrgeMl": 112,
+    "vomitThreshold": 0.45,
+    "rectalUrgencyMl": 239.156388800356
+   },
+   "scenarios": {
+    "meal": {
+     "peakFillMl": 619,
+     "peakBulgeMm": 12.6,
+     "gastrocolicFired": true,
+     "gastrocolicAtMin": 15,
+     "endFillMl": 503,
+     "series": [
+      {
+       "min": 0,
+       "stomach_ml": 325,
+       "bulge_mm": 0.1,
+       "satiety": 0.3
+      },
+      {
+       "min": 2.8,
+       "stomach_ml": 314,
+       "bulge_mm": 1.9,
+       "satiety": 0.3
+      },
+      {
+       "min": 5.6,
+       "stomach_ml": 303,
+       "bulge_mm": 3.5,
+       "satiety": 0.29
+      },
+      {
+       "min": 8.4,
+       "stomach_ml": 617,
+       "bulge_mm": 5,
+       "satiety": 0.58
+      },
+      {
+       "min": 11.2,
+       "stomach_ml": 596,
+       "bulge_mm": 6.8,
+       "satiety": 0.57
+      },
+      {
+       "min": 13.9,
+       "stomach_ml": 576,
+       "bulge_mm": 8.4,
+       "satiety": 0.55
+      },
+      {
+       "min": 16.7,
+       "stomach_ml": 557,
+       "bulge_mm": 9.8,
+       "satiety": 0.53
+      },
+      {
+       "min": 19.5,
+       "stomach_ml": 538,
+       "bulge_mm": 10.9,
+       "satiety": 0.52
+      },
+      {
+       "min": 22.3,
+       "stomach_ml": 520,
+       "bulge_mm": 11.8,
+       "satiety": 0.5
+      }
+     ]
+    },
+    "workout": {
+     "hrPeak": 126,
+     "sweatOnsetFired": true,
+     "sweatLatencyMin": 2.9,
+     "fatigueEnd": 3.2,
+     "fatigueCeiling": 48,
+     "series": [
+      {
+       "min": 0,
+       "hr": 72,
+       "fatigue": 0,
+       "sweat_ml": 0
+      },
+      {
+       "min": 0.7,
+       "hr": 112,
+       "fatigue": 0,
+       "sweat_ml": 0
+      },
+      {
+       "min": 1.4,
+       "hr": 126,
+       "fatigue": 0.4,
+       "sweat_ml": 0
+      },
+      {
+       "min": 2.1,
+       "hr": 126,
+       "fatigue": 0.9,
+       "sweat_ml": 0
+      },
+      {
+       "min": 2.8,
+       "hr": 126,
+       "fatigue": 1.4,
+       "sweat_ml": 0
+      },
+      {
+       "min": 3.5,
+       "hr": 126,
+       "fatigue": 1.8,
+       "sweat_ml": 0
+      },
+      {
+       "min": 4.2,
+       "hr": 126,
+       "fatigue": 2.3,
+       "sweat_ml": 3
+      },
+      {
+       "min": 4.9,
+       "hr": 126,
+       "fatigue": 2.8,
+       "sweat_ml": 6
+      },
+      {
+       "min": 5.6,
+       "hr": 115,
+       "fatigue": 3.2,
+       "sweat_ml": 8
+      }
+     ]
+    },
+    "bug": {
+     "prodromeSeen": true,
+     "prodromeAtMin": 15.5,
+     "retches": 4,
+     "retchPressures": [
+      63,
+      75,
+      83,
+      72
+     ],
+     "expulsionCount": 3,
+     "expulsions": [
+      {
+       "vol_ml": 716,
+       "colour": "green meal",
+       "vel_m_s": 2.5,
+       "press_mmhg": 83
+      },
+      {
+       "vol_ml": 129,
+       "colour": "green meal",
+       "vel_m_s": 2.5,
+       "press_mmhg": 92
+      },
+      {
+       "vol_ml": 42,
+       "colour": "green meal",
+       "vel_m_s": 2.5,
+       "press_mmhg": 81
+      }
+     ],
+     "totalExpelledMl": 887,
+     "peakLoad": 0.53,
+     "refractorySeen": true,
+     "endPhase": "idle"
+    },
+    "road": {
+     "urgeSeen": true,
+     "urgeAtMin": 6.1,
+     "fullSeen": true,
+     "fullAtMin": 145.1,
+     "peakBladderMl": 295,
+     "capacityMl": 320,
+     "peakFrac": 0.92,
+     "voluntaryVoidMl": 272,
+     "series": [
+      {
+       "min": 0,
+       "bladder_ml": 106,
+       "frac": 0.33
+      },
+      {
+       "min": 16.6,
+       "bladder_ml": 125,
+       "frac": 0.39
+      },
+      {
+       "min": 33.1,
+       "bladder_ml": 144,
+       "frac": 0.45
+      },
+      {
+       "min": 49.7,
+       "bladder_ml": 163,
+       "frac": 0.51
+      },
+      {
+       "min": 66.2,
+       "bladder_ml": 182,
+       "frac": 0.57
+      },
+      {
+       "min": 82.8,
+       "bladder_ml": 201,
+       "frac": 0.63
+      },
+      {
+       "min": 99.3,
+       "bladder_ml": 220,
+       "frac": 0.69
+      },
+      {
+       "min": 115.9,
+       "bladder_ml": 239,
+       "frac": 0.75
+      },
+      {
+       "min": 132.4,
+       "bladder_ml": 258,
+       "frac": 0.81
+      },
+      {
+       "min": 149,
+       "bladder_ml": 277,
+       "frac": 0.87
+      }
+     ]
+    }
+   }
+  },
+  {
+   "woman": "Megami",
+   "limits": {
+    "gastricComfortMl": 1000,
+    "gastricCapacityMl": null,
+    "bladderCapacityMl": 420,
+    "bladderUrgeMl": 168,
+    "vomitThreshold": 0.78,
+    "rectalUrgencyMl": 208.74116833970783
+   },
+   "scenarios": {
+    "meal": {
+     "peakFillMl": 613,
+     "peakBulgeMm": 12.5,
+     "gastrocolicFired": true,
+     "gastrocolicAtMin": 15,
+     "endFillMl": 479,
+     "series": [
+      {
+       "min": 0,
+       "stomach_ml": 325,
+       "bulge_mm": 0.1,
+       "satiety": 0.24
+      },
+      {
+       "min": 2.8,
+       "stomach_ml": 312,
+       "bulge_mm": 1.9,
+       "satiety": 0.24
+      },
+      {
+       "min": 5.6,
+       "stomach_ml": 299,
+       "bulge_mm": 3.5,
+       "satiety": 0.23
+      },
+      {
+       "min": 8.4,
+       "stomach_ml": 611,
+       "bulge_mm": 5,
+       "satiety": 0.46
+      },
+      {
+       "min": 11.2,
+       "stomach_ml": 586,
+       "bulge_mm": 6.8,
+       "satiety": 0.45
+      },
+      {
+       "min": 13.9,
+       "stomach_ml": 563,
+       "bulge_mm": 8.4,
+       "satiety": 0.43
+      },
+      {
+       "min": 16.7,
+       "stomach_ml": 541,
+       "bulge_mm": 9.7,
+       "satiety": 0.42
+      },
+      {
+       "min": 19.5,
+       "stomach_ml": 519,
+       "bulge_mm": 10.8,
+       "satiety": 0.4
+      },
+      {
+       "min": 22.3,
+       "stomach_ml": 498,
+       "bulge_mm": 11.7,
+       "satiety": 0.39
+      }
+     ]
+    },
+    "workout": {
+     "hrPeak": 126,
+     "sweatOnsetFired": true,
+     "sweatLatencyMin": 2.9,
+     "fatigueEnd": 3.2,
+     "fatigueCeiling": 66,
+     "series": [
+      {
+       "min": 0,
+       "hr": 90,
+       "fatigue": 0,
+       "sweat_ml": 0
+      },
+      {
+       "min": 0.7,
+       "hr": 112,
+       "fatigue": 0,
+       "sweat_ml": 0
+      },
+      {
+       "min": 1.4,
+       "hr": 126,
+       "fatigue": 0.4,
+       "sweat_ml": 0
+      },
+      {
+       "min": 2.1,
+       "hr": 126,
+       "fatigue": 0.9,
+       "sweat_ml": 0
+      },
+      {
+       "min": 2.8,
+       "hr": 126,
+       "fatigue": 1.4,
+       "sweat_ml": 0
+      },
+      {
+       "min": 3.5,
+       "hr": 126,
+       "fatigue": 1.8,
+       "sweat_ml": 0
+      },
+      {
+       "min": 4.2,
+       "hr": 126,
+       "fatigue": 2.3,
+       "sweat_ml": 5
+      },
+      {
+       "min": 4.9,
+       "hr": 126,
+       "fatigue": 2.8,
+       "sweat_ml": 9
+      },
+      {
+       "min": 5.6,
+       "hr": 115,
+       "fatigue": 3.2,
+       "sweat_ml": 14
+      }
+     ]
+    },
+    "bug": {
+     "prodromeSeen": false,
+     "prodromeAtMin": null,
+     "retches": 0,
+     "retchPressures": [],
+     "expulsionCount": 0,
+     "expulsions": [],
+     "totalExpelledMl": 0,
+     "peakLoad": 0.08,
+     "refractorySeen": false,
+     "endPhase": "idle"
+    },
+    "road": {
+     "urgeSeen": true,
+     "urgeAtMin": 43,
+     "fullSeen": false,
+     "fullAtMin": null,
+     "peakBladderMl": 347,
+     "capacityMl": 420,
+     "peakFrac": 0.83,
+     "voluntaryVoidMl": 319,
+     "series": [
+      {
+       "min": 0,
+       "bladder_ml": 106,
+       "frac": 0.25
+      },
+      {
+       "min": 16.6,
+       "bladder_ml": 130,
+       "frac": 0.31
+      },
+      {
+       "min": 33.1,
+       "bladder_ml": 154,
+       "frac": 0.37
+      },
+      {
+       "min": 49.7,
+       "bladder_ml": 178,
+       "frac": 0.42
+      },
+      {
+       "min": 66.2,
+       "bladder_ml": 203,
+       "frac": 0.48
+      },
+      {
+       "min": 82.8,
+       "bladder_ml": 227,
+       "frac": 0.54
+      },
+      {
+       "min": 99.3,
+       "bladder_ml": 251,
+       "frac": 0.6
+      },
+      {
+       "min": 115.9,
+       "bladder_ml": 275,
+       "frac": 0.65
+      },
+      {
+       "min": 132.4,
+       "bladder_ml": 300,
+       "frac": 0.71
+      },
+      {
+       "min": 149,
+       "bladder_ml": 324,
+       "frac": 0.77
+      }
+     ]
+    }
+   }
+  },
+  {
+   "woman": "Kiriko",
+   "limits": {
+    "gastricComfortMl": 980,
+    "gastricCapacityMl": null,
+    "bladderCapacityMl": 395,
+    "bladderUrgeMl": 158,
+    "vomitThreshold": 0.5,
+    "rectalUrgencyMl": 205.7142857142857
+   },
+   "scenarios": {
+    "meal": {
+     "peakFillMl": 612,
+     "peakBulgeMm": 12.4,
+     "gastrocolicFired": true,
+     "gastrocolicAtMin": 15,
+     "endFillMl": 474,
+     "series": [
+      {
+       "min": 0,
+       "stomach_ml": 325,
+       "bulge_mm": 0.1,
+       "satiety": 0.25
+      },
+      {
+       "min": 2.8,
+       "stomach_ml": 311,
+       "bulge_mm": 1.9,
+       "satiety": 0.24
+      },
+      {
+       "min": 5.6,
+       "stomach_ml": 298,
+       "bulge_mm": 3.5,
+       "satiety": 0.23
+      },
+      {
+       "min": 8.4,
+       "stomach_ml": 609,
+       "bulge_mm": 5,
+       "satiety": 0.47
+      },
+      {
+       "min": 11.2,
+       "stomach_ml": 584,
+       "bulge_mm": 6.8,
+       "satiety": 0.45
+      },
+      {
+       "min": 13.9,
+       "stomach_ml": 560,
+       "bulge_mm": 8.4,
+       "satiety": 0.44
+      },
+      {
+       "min": 16.7,
+       "stomach_ml": 537,
+       "bulge_mm": 9.7,
+       "satiety": 0.42
+      },
+      {
+       "min": 19.5,
+       "stomach_ml": 515,
+       "bulge_mm": 10.8,
+       "satiety": 0.41
+      },
+      {
+       "min": 22.3,
+       "stomach_ml": 494,
+       "bulge_mm": 11.7,
+       "satiety": 0.4
+      }
+     ]
+    },
+    "workout": {
+     "hrPeak": 126,
+     "sweatOnsetFired": true,
+     "sweatLatencyMin": 2.9,
+     "fatigueEnd": 3.2,
+     "fatigueCeiling": 60,
+     "series": [
+      {
+       "min": 0,
+       "hr": 90,
+       "fatigue": 0,
+       "sweat_ml": 0
+      },
+      {
+       "min": 0.7,
+       "hr": 112,
+       "fatigue": 0,
+       "sweat_ml": 0
+      },
+      {
+       "min": 1.4,
+       "hr": 126,
+       "fatigue": 0.4,
+       "sweat_ml": 0
+      },
+      {
+       "min": 2.1,
+       "hr": 126,
+       "fatigue": 0.9,
+       "sweat_ml": 0
+      },
+      {
+       "min": 2.8,
+       "hr": 126,
+       "fatigue": 1.4,
+       "sweat_ml": 0
+      },
+      {
+       "min": 3.5,
+       "hr": 126,
+       "fatigue": 1.8,
+       "sweat_ml": 0
+      },
+      {
+       "min": 4.2,
+       "hr": 126,
+       "fatigue": 2.3,
+       "sweat_ml": 5
+      },
+      {
+       "min": 4.9,
+       "hr": 126,
+       "fatigue": 2.8,
+       "sweat_ml": 9
+      },
+      {
+       "min": 5.6,
+       "hr": 115,
+       "fatigue": 3.2,
+       "sweat_ml": 14
+      }
+     ]
+    },
+    "bug": {
+     "prodromeSeen": true,
+     "prodromeAtMin": 15.5,
+     "retches": 4,
+     "retchPressures": [
+      84,
+      70,
+      64,
+      68
+     ],
+     "expulsionCount": 3,
+     "expulsions": [
+      {
+       "vol_ml": 875,
+       "colour": "green meal",
+       "vel_m_s": 2.5,
+       "press_mmhg": 83
+      },
+      {
+       "vol_ml": 158,
+       "colour": "green meal",
+       "vel_m_s": 2.5,
+       "press_mmhg": 286
+      },
+      {
+       "vol_ml": 52,
+       "colour": "green meal",
+       "vel_m_s": 2.5,
+       "press_mmhg": 77
+      }
+     ],
+     "totalExpelledMl": 1085,
+     "peakLoad": 0.51,
+     "refractorySeen": true,
+     "endPhase": "idle"
+    },
+    "road": {
+     "urgeSeen": true,
+     "urgeAtMin": 36.4,
+     "fullSeen": true,
+     "fullAtMin": 158.9,
+     "peakBladderMl": 345,
+     "capacityMl": 395,
+     "peakFrac": 0.87,
+     "voluntaryVoidMl": 317,
+     "series": [
+      {
+       "min": 0,
+       "bladder_ml": 106,
+       "frac": 0.27
+      },
+      {
+       "min": 16.6,
+       "bladder_ml": 130,
+       "frac": 0.33
+      },
+      {
+       "min": 33.1,
+       "bladder_ml": 154,
+       "frac": 0.39
+      },
+      {
+       "min": 49.7,
+       "bladder_ml": 178,
+       "frac": 0.45
+      },
+      {
+       "min": 66.2,
+       "bladder_ml": 202,
+       "frac": 0.51
+      },
+      {
+       "min": 82.8,
+       "bladder_ml": 226,
+       "frac": 0.57
+      },
+      {
+       "min": 99.3,
+       "bladder_ml": 250,
+       "frac": 0.63
+      },
+      {
+       "min": 115.9,
+       "bladder_ml": 274,
+       "frac": 0.69
+      },
+      {
+       "min": 132.4,
+       "bladder_ml": 298,
+       "frac": 0.75
+      },
+      {
+       "min": 149,
+       "bladder_ml": 322,
+       "frac": 0.82
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

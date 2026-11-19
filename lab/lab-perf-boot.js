@@ -88,7 +88,12 @@
       'lab/lab-softbody.js', 'lab/lab-fluid.js', 'lab/lab-ragdoll.js',
       'lab/lab-rapier-bridge.js', 'lab/core/rapier-loader.js', 'lab/lab-morph.js',
       'lab/lab-inspect.js', 'lab/lab-rig.js', 'lab/lab-moveset.js',
-      'lab/lab-fight.js', 'lab/core/fight-ai.js', 'lab/lab-exertion.js',
+      'lab/core/fight-ai.js', 'lab/lab-fight.js', /* FIGHT-ORDER 2026-11-19:
+         fight-ai MUST load before lab-fight: the lab's guard returns
+         early unless window.FightCore exists, and the old order
+         (lab first, core second) meant the Fight & AI lab never
+         registered and its picker button never appeared. */
+      'lab/lab-exertion.js',
       'lab/lab-bulge.js', 'lab/lab-biomech.js'],
     /* HELD 2026-11-05 (PR #49 decision): 'studio': ['lab/lab-adult-studio.js'] —
        Adult Studio loads Madelyn with breathing-only life, which the source-first

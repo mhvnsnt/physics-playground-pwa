@@ -29,8 +29,7 @@ function findClip(obj, res) {
 function makeVisual(obj) {
   var v = { obj: obj, mixer: null, clips: {}, cur: null, curKey: '', bones: {}, rest: {} };
   if (obj.animations && obj.animations.length) {
-    v.mixer = new THREE.AnimationMixer(obj);
-    v.clips = {
+    var clips = {
       idle: findClip(obj, [/Idle_Attacking|Attacking_Idle/i, /Idle$/i, /idle/i]),
       walk: findClip(obj, [/\|Walk$/i, /walk/i]),
       punch: findClip(obj, [/Punch/i, /attack/i]),
@@ -39,7 +38,19 @@ function makeVisual(obj) {
       hit: findClip(obj, [/RecieveHit$|ReceiveHit$/i, /hit/i]),
       ko: findClip(obj, [/Death/i, /die/i])
     };
-  } else if (RC) {
+    /* FIGHT-CLIPS 2026-11-19: a mixer is only useful if the model has at
+     * least one real fight move (attack, hit or KO). A rig with only
+     * idle/walk clips (e.g. Scarlett: ScarlettIdle + ScarlettWalk)
+     * would play its idle clip for every punch, hit and KO — the old
+     * rule took the mixer path for ANY animation, so it never fought
+     * procedurally. With no fight clip it falls through to the
+     * clipless procedural branch below, as the lab promises. */
+    if (clips.punch || clips.heavy || clips.low || clips.hit || clips.ko) {
+      v.mixer = new THREE.AnimationMixer(obj);
+      v.clips = clips;
+    }
+  }
+  if (!v.mixer && RC) {
     var names = {}; obj.traverse(function (o) { if (o.isBone && !names[o.name]) names[o.name] = o; });
     var map = RC.analyze(Object.keys(names));
     ['rightUpperArm', 'rightLowerArm', 'leftUpperArm', 'spine', 'chest', 'rightUpperLeg'].forEach(function (r) {

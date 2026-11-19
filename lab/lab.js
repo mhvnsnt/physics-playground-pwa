@@ -18,7 +18,7 @@ if (!window.THREE) return;
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
 /* RESTORE-GLASS 2026-11-03 (staged, not pushed): Live World v6 first in the picker, so a phone opening Lab lands on the glass world, not on a long list ending in it. menusv3scaling is removed from the picker: its script lives only in the never-loaded menus-legacy group, and menusv4's file 404s on the live site, so both were dead picker rows. v3 itself is handled in lab-menus-v3.js (launch button removed, stub scene labelled NOT WIRED). */
-Lab.order = ['menusv6', 'menusv5', 'inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'buildabitch', 'biology', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers', 'top5', 'liveminis', 'allmenus', 'livemenu', 'animlib', 'expansion', 'gamestart', 'laezelmodes', 'scalinglife', 'scalingworld', 'scalingadult', 'scalingstudio', 'scalingphysics', 'scalingface', 'scalingsave', 'scalingplatform', 'menusorganized'];
+Lab.order = ['menusv6', 'menusv5', 'menusv4', 'inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'buildabitch', 'biology', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers', 'top5', 'liveminis', 'allmenus', 'livemenu', 'animlib', 'expansion', 'gamestart', 'laezelmodes', 'scalinglife', 'scalingworld', 'scalingadult', 'scalingstudio', 'scalingphysics', 'scalingface', 'scalingsave', 'scalingplatform', 'menusorganized'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
   softbody: 'Soft Body',
@@ -715,9 +715,10 @@ function buildPicker() {
     retry.textContent = 'Retry loading labs';
     retry.addEventListener('click', function () {
       if (window.PerfLoad && window.PerfLoad.loadGroup) {
-        window.PerfLoad.loadGroup('lab-menus');
-        window.PerfLoad.loadGroup('physics');
-        window.PerfLoad.loadGroup('biology');
+        /* RETRY 2026-11-19: reload every lab group, not just the three
+         * the picker used to need — a failed lazy load can strand
+         * any group, and the retry must recover all of them. */
+        ['lab-menus', 'physics', 'biology', 'capture', 'face', 'anatomy', 'scaling', 'extras', 'menus-legacy'].forEach(function (g) { window.PerfLoad.loadGroup(g); });
         setTimeout(buildPicker, 500);
       } else { buildPicker(); }
     });

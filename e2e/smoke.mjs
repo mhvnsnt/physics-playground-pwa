@@ -34,6 +34,9 @@ if (await page.locator('#labPicker.is-hidden').count()) {
 }
 const labs = await T(() => window.__labTest.labs());
 ok('all labs registered', ['jiggle','softbody','fluid','ragdoll','face','rig','moveset'].every(l => labs.includes(l)), labs.join(','));
+// The capture bar loads async with the 'capture' group on the Lab tab
+// click — wait for it instead of sampling the instant after the click.
+await page.waitForSelector('.cap-btn[data-cap="snap"]', { timeout: 15000 }).catch(() => {});
 ok('capture bar present', await page.locator('.cap-btn[data-cap="snap"]').isVisible());
 await shot('00-lab-picker');
 

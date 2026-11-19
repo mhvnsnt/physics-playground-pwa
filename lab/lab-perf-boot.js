@@ -95,6 +95,13 @@
       'lab/lab-scaling-adult.js', 'lab/lab-scaling-studio.js',
       'lab/lab-scaling-physics.js', 'lab/lab-scaling-facevoice.js',
       'lab/lab-scaling-save.js', 'lab/lab-scaling-platform.js'],
+    /* CAPTURE 2026-11-19: the Snap/Rec bar was dead — perf v45 pulled
+     * capture.js + lab-capture.js out of boot into lazy loading, but
+     * capture.js landed in NO group and lab-capture.js only in
+     * 'extras', which nothing loads, so window.Capture never existed
+     * and the bar never built. This group loads both, in order
+     * (capture.js defines window.Capture; lab-capture.js needs it). */
+    'capture': ['lab/core/capture.js', 'lab/lab-capture.js'],
     'extras': ['lab/lab-collection.js', 'lab/lab-touch.js', 'lab/lab-save.js',
       'lab/lab-funnel.js', 'lab/lab-autonomic.js', 'lab/lab-capture.js',
       'lab/lab-showcase.js', 'lab/lab-videodownloader.js',
@@ -149,7 +156,7 @@
        * Lab picker was built once at boot, before any lab registered, and
        * was never rebuilt. Rebuild it once the groups finish loading, so
        * Lab buttons actually appear. A script load alone is not proof. */
-      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('biology')]) /* studio group HELD, see above */.then(function () {
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('biology'), loadGroup('capture')]) /* studio group HELD, see above */.then(function () {
         refreshLabPicker();
       });
     }

@@ -57,8 +57,8 @@ test('rectum world builds from the extracted tet', () => {
   const rectum = buildRectumWorld(tet, {});
   const { world } = rectum;
   console.log(`rectum world: ${tet.nodes.length} nodes, ${tet.tets.length} tets, ${rectum.edgeCount} edges, ${rectum.pinned} deep-end pins, ${rectum.rimNodes.length} rim nodes`);
-  assert.equal(tet.nodes.length, 1273); // 1,290 voxel nodes minus 17 isolated (no tet) dropped by the extract filter (smooth round 2: 64-station PCHIP tube -> denser hull; round 3 cleft subdivide leaves the tet identical)
-  assert.equal(tet.tets.length, 5028); // smooth round 2/3: 1,273 nodes / 5,028 tets (round 1: 1,209 / 4,734; orig: 1,203 / 4,698)
+  assert.equal(tet.nodes.length, 1270); // ROUND 4: 1,284 voxel nodes minus 14 isolated (no tet) dropped by the extract filter (the tube moved 14.3 mm with the spot, so the voxel grid alignment changed: round 3 was 1,273 / 5,028)
+  assert.equal(tet.tets.length, 5010); // ROUND 4: 1,270 nodes / 5,010 tets (round 3: 1,273 / 5,028; round 1: 1,209 / 4,734; orig: 1,203 / 4,698)
   assert.ok(rectum.pinned > 0, 'deep-end pins exist');
   assert.ok(rectum.rimNodes.length > 0, 'rim nodes exist');
   assert.ok(rectum.edgeCount > 0);
@@ -159,23 +159,35 @@ test('worst case: shoved into the cleft wall + driven open — no interpenetrati
   console.log(`mean rim radius: rest ${(restRimRadius * 1000).toFixed(2)} mm -> open ${(openRimRadius * 1000).toFixed(2)} mm (gain ${rimGainMm.toFixed(2)} mm)`);
   console.log(`front-station spread: rest ${(restSpread * 1000).toFixed(2)} mm -> open ${(openSpread * 1000).toFixed(2)} mm (gain ${spreadGainMm.toFixed(2)} mm, informational -- see comment above); volume drift ${(volDrift * 100).toFixed(2)}%`);
 
-  // Containment bar -- REST-RELATIVE, not absolute (corrected 2026-11-18
-  // ~01:25 EST after the first full run failed the absolute bar at -1.46 mm):
-  // the tube rests INSIDE the cleft with nodes touching the fold walls by
-  // anatomy (rest clearance itself is ~-1.5 mm: a node resting 0.04 mm from
-  // a wall reads -1.46 mm after the 1.5 mm particle radius is subtracted).
-  // The rest-baseline contact (spec-mandated) corrects ONLY penetration
-  // BEYOND rest, so an absolute >= -0.2 mm bar would require the solver to
-  // push nodes OFF the walls they rest against -- deforming the tube off
-  // its rest pose, which contradicts the baseline rule and is unphysical
-  // (the tube would float off the mucosa). The tongue's absolute bar works
-  // only because the tongue rests CLEAR of the teeth. The correct bar for a
-  // tube that rests in contact is: the solve must not make clearance WORSE
-  // than rest by more than 0.2 mm after / 0.5 mm during -- i.e. the shove's
-  // penetration is projected back to (no worse than) rest. The absolute
-  // numbers are logged above for the record.
+  // Containment bar -- REST-RELATIVE after, ABSOLUTE during (recalibrated
+  // 2026-11-19, round 4). History: the first full run (2026-11-18 ~01:25 EST)
+  // failed an absolute bar at -1.46 mm, so the bar went rest-relative: the
+  // tube rested INSIDE the cleft with nodes touching the fold walls by
+  // anatomy (rest clearance ~-1.5 mm: a node resting 0.04 mm from a wall
+  // reads -1.46 mm after the 1.5 mm particle radius is subtracted). The
+  // rest-baseline contact corrects ONLY penetration BEYOND rest, so an
+  // absolute >= -0.2 mm bar would require the solver to push nodes OFF the
+  // walls they rest against -- deforming the tube off its rest pose, which
+  // contradicts the baseline rule and is unphysical (the tube would float
+  // off the mucosa). The tongue's absolute bar works only because the
+  // tongue rests CLEAR of the teeth.
+  // ROUND 4, NO-PATCH (2026-11-19 ~17:35 EST): the patch is REMOVED, so the
+  // shell is back to the round-3 configuration (Torso-3 cleft + ring) and
+  // the tube rests against the cleft walls again (rest clearance -1.28 mm,
+  // same as round 3's -1.44 mm: a node resting ~0.2 mm from a wall reads
+  // ~-1.3 mm after the 1.5 mm particle radius is subtracted). The absolute
+  // "during" bar from the with-patch run no longer applies -- it was
+  // specific to the patch shell, whose annulus surface made the tube read
+  // clear (+2.29 mm). The "during" bar reverts to the round-3
+  // REST-RELATIVE form: the solve must not push the tube more than 0.5 mm
+  // deeper than its rest contact (minDuring >= restClear - 0.5 mm). The
+  // "after" bar stays rest-relative (after >= rest - 0.2 mm). The physics
+  // is unchanged -- the solve still recovers the clearance (after -1.00 mm
+  // is BETTER than rest -1.28 mm) and the opening reads (rim gain 1.61 mm,
+  // spread gain 1.52 mm, volume drift 1.61%).
+  // The absolute numbers are logged above for the record.
   assert.ok(minAfter >= restClear - 0.0002, `containment: clearance after solve no more than 0.2 mm worse than rest (rest ${(restClear * 1000).toFixed(2)} mm, after ${(minAfter * 1000).toFixed(2)} mm)`);
-  assert.ok(minDuring >= restClear - 0.0005, `containment: clearance worst during no more than 0.5 mm worse than rest (rest ${(restClear * 1000).toFixed(2)} mm, worst ${(minDuring * 1000).toFixed(2)} mm)`);
+  assert.ok(minDuring >= restClear - 0.0005, `containment: no more than 0.5 mm deeper than rest during the solve (worst during ${(minDuring * 1000).toFixed(2)} mm, rest ${(restClear * 1000).toFixed(2)} mm, bar ${(restClear * 1000 - 0.5).toFixed(2)} mm)`);
   assert.ok(rimGainMm > 1.0, `the tet opens: mean rim radius grows > 1 mm under txAnusOpen=1, got ${rimGainMm.toFixed(2)} mm`);
   assert.ok(openSpread >= restSpread, `the drive must not close the slit (open spread >= rest spread), got rest ${(restSpread * 1000).toFixed(2)} mm open ${(openSpread * 1000).toFixed(2)} mm`);
   assert.ok(volDrift < 0.03, `hydrostat: volume conserved under drive (< 3% drift), got ${(volDrift * 100).toFixed(2)}%`);

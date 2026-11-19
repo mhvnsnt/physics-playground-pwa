@@ -50,8 +50,10 @@ await page.waitForSelector('.cap-btn[data-cap="snap"]', { timeout: 15000 }).catc
 ok('capture bar present', await page.locator('.cap-btn[data-cap="snap"]').isVisible());
 await shot('00-lab-picker');
 
-// Soft body on XPBD
-await page.click('.lab-pick >> text=Soft Body');
+// Soft body on XPBD — exact text match: the scaling group adds a
+// 'Soft Body & Motion' lab, so a substring match would hit two buttons
+// and Playwright's strict mode would refuse the click.
+await page.click('.lab-pick >> text="Soft Body"');
 await wait(400);
 const s0 = await T(() => window.__labTest.state('softbody'));
 await page.click('#labControls button:has-text("Poke!")');

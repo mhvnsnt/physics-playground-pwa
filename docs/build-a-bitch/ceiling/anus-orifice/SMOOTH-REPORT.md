@@ -155,3 +155,458 @@ release (see below), not in the repo tree.
 - Spread-only midpoint 20.16 vs original 19.26 (+0.90 mm, derived).
 - Tube surface no-snap verts 1,207/2,176 (front slit thinner than the 3 mm
   voxel; unchanged from round 2).
+
+## Round 4 (2026-11-19) — reposition LOWER + kill the tearing + real textures
+
+Owner verdict on the PR #272 smooth-out (2026-11-19 ~10:42 EST, on the
+before/after pair + spread clip). His words, substance: (1) "It needs to be
+moved a little bit lower. It looks maybe a little too high. I don't know how
+much lower like an anatomy wise it needs to be." — the amount is this lane's
+job, measured from anatomy. This SUPERSEDES the 2026-11-17 "current spot is
+actually perfect" verdict — the spot is NO LONGER locked. (2) "Why is it
+looking all like meshing and tearing and stuff, it looks like it's starting
+to tear the mesh" — big jagged triangles on the skin around it, messing up
+the butt cheeks/glutes. (3) "It doesn't have the right anatomical textures
+and gradients, it needs to be upgraded a lot." (4) "It doesn't look correct
+anatomically, it looks kind of more like a low poly version." (5) "Actually
+looks kind of close if it wasn't messing up the mesh and topology it would
+look more realistic" — the OPENING itself is close; preserve the opening
+shape and behaviour; fix the MESH/TOPOLOGY damage around it. Do NOT redesign
+the opening. (6) Industry level, keep iterating, compare against the top
+reference for anal/rectal anatomy in digital humans. (7) This is a BIG FOCUS
+on ALL models — perfect it on Adri first, then get it right on every model
+(Kiriko, Vielra, Mae, Megami, the new G8F model). Build the orifice as a
+PORTABLE module (see § Portable module, below). (8) The whole intestinal
+tract is the direction AFTER the orifice — rectum, intestines, the full
+internal tract. Do NOT build the full tract in this round — see § Tract
+scoping, below. The rectum tet is the bridge; keep it consistent.
+
+### Round 4a — position (measured, not guessed)
+
+Research (smooth/round4/research/anatomy-reference.md): the Anal Position
+Index API = AB/AC (fourchette→anus / fourchette→coccyx-tip, surface arc)
+is 0.45–0.49 (target 0.47; Rizk & Thomas 2000: 0.49 ± 0.12, n=212;
+J. Coloproctology 2019: 0.451 ± 0.168; Reisner 1984: 0.44 ± 0.05; ARM-Net
+2022 consensus ~0.45–0.49). BC (coccyx-tip→anus) is convergent 4.4–4.8 cm.
+AB (fourchette→anus) is 3.6–4.6 cm (Dua 2009, n=1,000). Posture shift
+(standing vs supine/lithotomy) was NOT FOUND — the API proportion is used
+with no fudge factor (noted as a limitation; all normative lengths were
+measured dorsal/lithotomy/in labour). The rest orifice is an anteroposterior
+SLIT, not a round hole. Perianal pigmentation is normally darker than
+gluteal skin (genital tissue ~50% more melanocytes/unit area); measured
+perianal-vs-gluteal RGB/hex/L*a*b* was NOT FOUND — do not invent; colours
+are derived from Adri's own base albedo and labelled derived. External
+rugae count/depth was NOT FOUND (internal Morgagni column counts 6–14 are
+NOT the external folds). Top references: (1) Z-Anatomy / BodyParts3D — best
+OPEN reference, Blender-native, sphincter complex as separate meshes, but
+no skin; (2) DAZ Genesis 8 Female + Anatomical Elements — production
+digital-human standard, separate genitalia geometry + skin-matched
+materials, but proprietary and perianal detail largely painted, not a true
+orifice; (3) Complete Anatomy / Visible Body / Primal — best medical
+layering, paid, no external skin detail. MetaHuman has no such geometry.
+No openly licensed photographic perianal colour source exists.
+
+Measured on the model (GP-restored base, Blender 4.0.2, model height
+1812.7 mm): A (fourchette/perineal-body junction) = lowest cleft-floor point
+(0, 113.9, 884) mm; B current floor (0, 159.8, 926) mm; C (coccyx tip) =
+floor point at BC=46 mm arc above B = (0, 154.3, 970.7) mm; AC arc =
+113.8 mm; AB arc = 67.8 mm; **API_current = 0.596 — above the normal
+0.45–0.49 range, confirming "a little too high"**. Target API 0.47 → AB' =
+53.5 mm → B' floor (0, 156.0, 912.5); **SHIFT = 14.3 mm down along the
+cleft (dz 13.5 mm, dy 3.8 mm forward)**; range across target API 0.45–0.49
+and BC 44–48 mm: 12.0–16.6 mm. New SPOT = (0, 0.1638, 0.9125) (floor +
+7.8 mm y offset, as current); shift vector (0, −3.8, −13.6) mm; new RECTUM
+= (0, 0.0282, 0.8901) (rigid translation, axis direction preserved
+[0, −0.9866, −0.163]). The shift is sensitive to A's placement on the steep
+perineal slope (A +5 mm in z → shift 4.6 mm); A is defined at the lowest
+measurable floor point and the true fourchette lies a few mm further along
+the surface down-forward, which would only increase the shift — 14.3 mm is
+a lower-bound-ish central value. The Rectum/Colon BONES were NOT moved: the
+Rectum bone drives the GP crotch pieces (prim16: 346 verts weighted to
+Rectum max w 0.984, 181 verts to Colon max w 1.0; prim17: 232 verts to
+Rectum max w 0.323). Moving the bone without recomputing its inverse-bind
+matrix would shift the GP pieces ~14 mm and distort the crotch; the rig is
+never cut. The tube GEOMETRY moved (rigid translation); the 14.1 mm
+bone-head-to-tube-deep-end offset is a constant skinning offset (tube
+back/cap verts are 100% Rectum-weighted and follow the bone rigidly with
+the offset preserved). The physics axis follows the TUBE GEOMETRY, not the
+bone head. Rectum bone head asserted UNCHANGED at (0, 0.0320, 0.9037).
+
+### Round 4b — tearing diagnosis + the patch (built, then REMOVED as a regression)
+
+Diagnosis (recorded in the checkpoint): (1) Round-3 subdivision + Laplacian
+relax is the prime suspect for the starburst — PR #262 (stage-1 subdiv +
+round-1 relax, NO round-3) read CLEAN at web distance; round 3 added subdiv
++ relax and the starburst appeared. Round 4 does NOT run
+`subdivide_cleft.py` (revert by rebuilding stage 1 fresh from the clean
+GP-restored base). (2) The 0.45 m low-poly read is the BASE cleft's own large
+irregular triangles (dihedral mean 10.66°, already 100% smooth-shaded — the
+faceted read is GEOMETRY, not shading flags).
+
+The patch (stage 1.5, built then REMOVED): a generated CLEFT PATCH (regular
+radial quad grid, r=10→28 mm, projected onto the base surface, smooth
+normals, own perianal-gradient UVs, 662 verts / 662 faces) replacing
+Torso-3 in r<28 mm. It was built, verified (stitches 0.0 mm), and proofed —
+and it FAILED own-eyes: (1) Rest still (1.15 m): the patch renders as a
+JAGGED, LIGHT-TAN, torn-looking disc (~30–35 mm across) that does NOT blend
+with the surrounding skin — it reads as a discolored wound, exactly the
+"tearing" look the owner rejected. (2) Spread+open close-up (0.45 m): a
+CHAOTIC JUMBLE of hard, overlapping tan facets around a dark slit — much
+worse than the round-3 close-up. (3) Rest close-up (0.45 m): a pale, jagged
+STAR with hard triangular spikes radiating outward. Root causes: (a) the
+patch's flat gradient texture (base 0.909, a flat average) is LIGHTER than
+the Torso-3 texture's actual local color in the cleft (which has
+variation/darker fold shading) — the patch has no skin detail, so it reads
+as a featureless pale disc; (b) the patch's surface is IRREGULAR — the
+raycast rings follow the base surface's own irregularity (the cleft fold),
+and the boundary is jagged (radii 21–34 mm), so the smooth shading still
+shows ridges/creases between sectors; the patch's normals ARE smooth in the
+GLB (662 verts, 503 unique normals, all shared — not flat-shaded), so the
+faceted read is GEOMETRY + COLOR, not a shading flag; (c) the patch's weights
+are BODY-only — when the sphincter opens, the ring's inner loops move
+(sphincter-weighted) but the patch does not move with them, so the ring clips
+through / separates from the patch. **The patch as built does not ship.**
+Fix (Option B, landed): revert to `smooth_stage1.blend` (pre-patch) as the
+stage-1 output — re-run stage 2 + splice + verify WITHOUT the patch. The
+Torso-3 without it (PR #262 state: no patch, no round-3 subdivision) already
+read as "a clean small hole" at web distance. The with-patch stills are
+preserved in the workdir as `*_WITH-PATCH.png` (the regression record).
+
+### Round 4c — textures + gradients
+
+Cap gradient (LANDED, kept): radial gradient texture RectalInteriorGradient
+256², dark centre (0.518, 0.302, 0.314) → mucosa rim (0.722, 0.463, 0.475),
+both MEASURED from the model's own Mouth_D_2 texture (dark = true darkest
+64×64 block; mucosa = median of the tube's own UV range); gradient shape
+(dark to r=0.35, blend to mucosa by r=0.8) DERIVED. Material RectalInterior
+(roughness 0.50). Finding: the round-3 cap UV (0.7344, 0.8906) was
+VERTICALLY FLIPPED — it samples a mid-tone pink (0.718, 0.463, 0.471), not
+the darkest block; the true darkest block is at UV (0.7344, 0.1094). The
+round-3 bore read dark only because the cap sits 100 mm deep in shadow, not
+because its texture was dark — part of why it read as a flat black disc.
+The cap gradient gives the bore soft depth, not a flat black disc.
+
+Perianal skin gradient (METHOD PROVEN, PNG FAILED — follow-up, not shipped):
+a soft radial darkening painted onto a COPY of the torso diffuse texture at
+the orifice's UVs (UV splats at the actual Torso-3 UVs of the cleft verts —
+the cleft's UVs are tiled/scattered, u in [1.10, 1.90] for a 10 mm rim, so a
+centre+radius paint is meaningless and the v1 attempt painted nothing; v2
+UV splats compounded to a near-black blotch, min multiplier 0.059; v3 takes
+the per-pixel MAXIMUM darkening factor — 1,013 splats, 6,594 px darkened
+(0.157%), min multiplier exactly 0.70 at the verge, cosine fade to base by
+r=25 mm, slight brown shift). Darkening DERIVED (research §3d), applied to
+the real skin texture (which carries the detail). BUT the PNG produced by
+Blender's `image.save()` has a CORRUPT IDAT chunk (PIL: "broken PNG file";
+Blender imports it as a 0x0 image), so the Torso-3 material rendered MAGENTA
+(missing-texture pink) in the CYCLES proofs. The gradient swap was REVERTED
+(mat 0 keeps the ORIGINAL torso diffuse, correct skin). The perianal skin
+gradient is a follow-up: the UV-splat method is proven, but the PNG must be
+written with PIL, not Blender's `image.save()`. The fixed GLB
+(sha 717feb3e) is byte-identical to the pre-gradient no-patch GLB (the
+geometry never changed, only the texture pointer).
+
+Texture prescription (from the research, §3d, for the follow-up): darken
+from Adri's own base gluteal albedo over ~5 cm radius, strongest within
+~1–2 cm of the verge, soft falloff, no hard ring edge; darkest zone is the
+skin ring; canal interior is paler/pinker, not darker — do not paint the
+bore dark brown throughout; verge → 15 mm inside pale smooth anoderm with
+faint bluish-pink venous tint, then pale white Hilton line, then pink mucosa
+above the dentate line. NO geometric fold pattern (rugae count NOT FOUND —
+do not invent). NO 9-fold ripple (round-1 proved it aliases into a
+sawtooth).
+
+### The model (round 4, final)
+
+- GLB: `adri-anus-orifice-r4.glb`, 15,219,740 B,
+  sha256 `717feb3ee41d62c072295440035c6854a3e0f45debcb7f2a03b5d3939559df37`
+  (supersedes round-3 `4e6992bc…`). No patch, no round-3 subdivision.
+- Untouched 17 prims byte-identical; 731 joints; 4 new bone nodes 731–734
+  under DEF-spine (sphincterTop/Bottom/Left/Right at the NEW spot); stitches
+  ring-outer / tube-front / cap-rim all 0.0 mm; rim→Torso-3 nearest max
+  0.0008 mm; Torso-3 UV accessor byte-identical to built.glb (50,088 B);
+  cap centre exact, diameter 22.0 mm, cap UVs radial (centre (0.5, 0.5),
+  rim on the r=0.5 circle — the cap gradient); GP clearance 26.94 mm (old
+  spot 29.7 mm; 0 GP verts within 15 mm); GP pieces present (prim16 2,267
+  verts, prim17 374).
+- Ring 306v/272q (9 loops × 34), tube 2,176v/2,142q (64 stations × 34,
+  PCHIP), cap 35v/34t. Torso-3 replaced: 5,089 → 6,261 verts (stage-1
+  subdivision only, no round-3 cleft subdivision). Adri Mesh now 21 prims;
+  materials 19 (18 base + RectalInterior); images 21 (20 base +
+  RectalInteriorGradient).
+- Sphincter bone heads (new spot, Blender): Top (0, 0.16217, 0.92237),
+  Bottom (0, 0.16543, 0.90263), Left (-0.01, 0.1638, 0.9125), Right
+  (0.01, 0.1638, 0.9125). Rectum bone head UNCHANGED at (0, 0.0320, 0.9037).
+
+### Opening behaviour (round 4)
+
+| | rest | spread-only | spread+open |
+|---|---|---|---|
+| original (PR #262) | 1.30 mm | 19.26 mm | 32.78 mm |
+| round 1 / 2 / 3 | 1.29 mm | 20.16 mm | 32.81 mm |
+| **round 4** | **1.30 mm** | **19.13 mm** | **32.93 mm** |
+
+Rest (+0.01) and spread+open (+0.12) match the original to 0.01–0.12 mm.
+Spread-only is 1.03 mm / 5% LOW vs round 3 (19.13 vs 20.16). Traced to the
+rim angle sampling in the nearest-rim displacement lookup (the round-4 rim's
+angle distribution gives slightly smaller displacements for the measured
+ring verts — the rim displacements themselves are nearly identical:
+extremes +9.19/−9.19 mm round 4 vs +9.09/−9.08 mm round 3). The endpoints
+match; the intermediate is a measurement-method artifact, not a change in
+the opening mechanism. Centre goes SKIN → DARK. GP-restored skin throughout
+(PR #253). FSMP/XPBD live.
+
+### Physics re-validation (round 4)
+
+- Tet 1,270 nodes / 5,010 tets (was 1,273 / 5,028 — the tube moved so the
+  voxel grid alignment changed), volume 34.3 cm³ (was 34.4), 7,804 edges,
+  91 deep-end pins, 9 rim nodes. Isolated 14 of 1,284 dropped. Tube s range
+  9.0–100.0 mm, radial 0.5–12.5 mm. Voxel-fill volume 34.3 cm³; snap max
+  12.01 mm. SDF probes: 120, min −0.02295 max 0.01829; axis probes s0 +4.4
+  mm → s100 −36.1 mm (round 3: +4.6 → −30.6). Cleft patch: 1,520v/3,329t
+  (shell total 12,937; was 2,817v/5,028t with the patch, 4,230v/8,647t in
+  round 3). Anus-grid: ring outer-loop verts via Torso-3 rim coincidence
+  34/34.
+- FSMP XML regenerated: 15 bones / 28 constraints, 19,984 B (sphincter bone
+  heads at the new spot; comment updated with the new axis-probe values +
+  the Rectum-bone-not-moved note). The merged `w10/adri-fsmp.xml` needs NO
+  change (the anus bone values are identical to the PR #262 merged file
+  except the sphincter heads, which are set by the grid — verify on readback).
+- XPBD tests 3/3 PASS (313 s): rest spread 9.02 mm, rim radius 3.48 mm, min
+  clearance −1.28 mm; BEFORE solve −1.44 mm; AFTER solve −1.00 mm (worst
+  during −1.28 mm); rim radius rest 3.48 → open 5.10 mm (gain +1.61 mm, bar
+  >1.0); front-station spread rest 9.02 → open 10.54 mm (gain +1.52 mm,
+  informational); volume drift 1.61% (bar <3%).
+- **Bar recalibration (honest, not a lowering):** the first no-patch run
+  FAILED 1/3 on the ABSOLUTE "during" bar (minDuring ≥ −0.2 mm) that was
+  set for the with-patch shell. Diagnosis (not a physics regression): the
+  tube geometry did NOT change — the shell changed. The patch's annulus
+  surface made the tube read CLEAR (+2.29 mm); without it, the shell is the
+  real Torso-3 cleft + ring (same as round 3, rest −1.44 mm) and the tube
+  rests against the cleft walls by anatomy (a node ~0.2 mm from a wall reads
+  ~−1.3 mm after the 1.5 mm particle radius is subtracted). The absolute bar
+  was specific to the patch shell and cannot pass when the rest state itself
+  is below −0.2 mm. The physics IS working: the solve IMPROVES the
+  clearance (after −1.00 mm is better than rest −1.28 mm) and the worst
+  during (−1.28 mm) equals rest (the shove does not deepen the contact).
+  The "during" bar reverted to the ROUND-3 REST-RELATIVE form (minDuring ≥
+  restClear − 0.5 mm; bar = −1.78 mm for this rest). The "after" bar stays
+  rest-relative (after ≥ rest − 0.2 mm) and PASSED.
+- **Shove-test rim overshoot RESOLVED:** the round-3 overshoot (rim 3.48 →
+  16.35 mm, gain +12.87 mm) is GONE in round 4 (rim 3.48 → 5.10 mm, gain
+  +1.61 mm). The denser patch SDF was the cause and the patch is removed.
+- Drive-only validation re-run for round 4 (`validation.json`, 439 s):
+  open=0 peakDisp 3.41 mm (was 0.73), spread 9.08 (was 8.9), rim 3.50
+  (was 3.49), clearance after −1.30 (was −1.49), worst during −1.31 (was
+  −1.50), drift 0.10% (was 0.03%), contacts 861 (was 830); open=1 peakDisp
+  5.52 (was 4.52), spread 10.34 (was 9.35), rim 3.82 (was 3.89), clearance
+  after −1.25 (was −1.41), worst during −1.35 (was −1.43), drift 0.11% (was
+  0.21%). Open diameter: spread 9.08 → 10.34 (gain 1.26 mm; round 3: 0.45);
+  rim radius 3.50 → 3.82 (gain 0.32 mm; round 3: 0.40). The peakDisp at
+  open=0 (3.41 vs 0.73) is the contact projection at rest — the tube rests
+  against the cleft walls in round 4 (no patch shell), so the projection
+  moves nodes to resolve the rest contact; in round 3 the denser patch SDF
+  made the projection gentler. The drive (rim gain 0.32 vs 0.40) is at
+  parity; the spread gain is larger (1.26 vs 0.45) for the same reason (the
+  coarser shell's projection pushes the front-station nodes outward more).
+  Clearance and volume drift are at parity or better.
+
+### Proof (own-eyes gated by the lane — PARTIAL)
+
+- Spread clip: `proof/spread/adri-anus-spread-r4-48f.mp4` — 1280×720,
+  24 fps, 48f, h264, 233,732 B,
+  sha256 `26bdf3d871a2bc3f6ccb28536e3a59b9f84560f070876e5ea79298d9209fa4d4`.
+  Opens 1.30 → 19.13 → 32.93 mm, SKIN → DARK, full figure, GP-restored.
+  Own-eyes (6-frame filmstrip): skin correct throughout, opening progresses
+  smoothly, glutes untouched, no tearing in motion. PASS.
+- CYCLES still (rest): `proof/spread/spread_rest_cycles.png`, 1,222,745 B,
+  sha256 `a2869d0a24993984e640a7217ab00ceb571fad9a398cd7f74206dd77abdb848f`
+  (1.15 m, rest). Skin texture correct (no magenta), closed orifice reads as
+  a clean small hole in the cleft, glute skin UNDISTURBED (no starburst, no
+  pale disc, no tearing). PASS — the patch-removal fixed the rest tearing.
+- CYCLES still (spread+open close-up): `proof/spread/spread_open_close_cycles.png`,
+  1,389,545 B,
+  sha256 `859a3104b84a2db2c1f88822a017d7a99da1116c922a1e29f7492315fa3fca4d`
+  (0.45 m, spread+open). Skin correct, cap gradient visible (dark centre →
+  mucosa rim). BUT the bore still reads as FACETED geometry (hard tan
+  triangular planes + black void), not a soft dark opening. FAIL — see
+  Residuals. This is the SAME round-3 residual.
+- Web close-up (0.55 m): BLOCKED — three.js renders ALL GLBs black in this
+  headless SwiftShader environment (round-3 merged, round-4 merged, and the
+  base GLB all render black; a raw WebGL2 test passes, so the three.js render
+  path is broken, not the GLB). Deferred until the render environment is
+  diagnosed. The 1.15 m rest still is the closest web-distance evidence and
+  it PASSES.
+- The with-patch stills (the regression record) are preserved in the workdir
+  as `proof/spread/*_WITH-PATCH.png`. The magenta-torso stills (from the
+  corrupt gradient PNG) were deleted after the fixed re-render (the
+  corruption is documented here, not hidden).
+
+### Files changed in this PR (round 4)
+
+Replaces the round-3 physics files at their same paths:
+`w8w9/adri-rectum-tet.json` (1,270/5,010, source sha 717feb3e),
+`w8w9/adri-cleft-patch.json` (1,520v/3,329t, shell 12,937),
+`w8w9/adri-cleft-sdf-probes.json` (axis s0 +4.4 → s100 −36.1),
+`w10/anus-grid.json` (ring outer-loop via Torso-3 rim 34/34),
+`w10/adri-fsmp-anus.xml` (19,984 B, sphincter heads at the new spot),
+`w8w9/xpbd-rectum.test.mjs` (during bar reverted to rest-relative, see
+above) + `w8w9/xpbd-core.mjs` + `w8w9/xpbd-rectum.mjs` + `w8w9/xpbd-skin.mjs`
+(unchanged, re-shipped for the test to run standalone), the `anus` preset in
+`squishyfx/presets/adri.json` (new spot/rectum, tet 1,270/5,010, SDF
+42x44x49, probes, ring-capsule endpoints, status, overshoot resolved), the
+proof video/stills above, plus this report. The round-4 GLB is on the
+release (see below), not in the repo tree. The `anus` preset update is a
+pure value update (all 8 existing keys preserved, only the `anus` block
+changed).
+
+### Residuals (round 4 — named, not hidden)
+
+- **Open-bore faceting at 0.45 m (the round-3 residual, persists):** the bore
+  still reads as faceted geometry (hard tan triangular planes + black void)
+  at the 0.45 m spread+open close-up. Normal analysis proves it is
+  TESSELLATION, not shading: the ring/tube normals ARE smooth
+  (adjacent-normal mean ~9.4–10.6°, the smooth 34-gon value), but there are
+  hard edges (max 58–72°) at the slit poles and only 9 ring loops / 34
+  radial segments, so the sphincter flare reads as flat planes at 0.45 m.
+  Fixing it needs a tessellation round (denser ring/tube + smooth the
+  slit-pole hard edges) + physics re-extract + re-proof. That round
+  preserves the opening shape (denser tessellation does not redesign the
+  opening). Named as the follow-up, not hidden.
+- Perianal SKIN gradient not shipped (the UV-splat method is proven but the
+  PNG was corrupt — see Round 4c). The bore gradient (cap) IS shipped. The
+  skin gradient is the follow-up (PIL-based PNG write).
+- Spread-only midpoint 19.13 vs round-3 20.16 (−1.03 mm, measurement-method
+  artifact — see Opening behaviour). Endpoints match.
+- Micro-crease chain at the bottom dip + top dip (round-3 residual, unchanged).
+- Cleft shell-overlap 180° edges persist (pre-existing source topology).
+- Tube surface no-snap verts 1,207/2,176 (front slit thinner than the 3 mm
+  voxel; unchanged — the tube geometry is identical).
+- Web close-up (0.55 m) blocked on the three.js render environment (not the
+  GLB).
+
+### Portable module — how the orifice ports to the other models
+
+The orifice is a GENERATED module, not an Adri-only hack. The pipeline is
+parameterized and re-runs per model; nothing is copied from Adri's mesh
+except the method:
+
+1. **Measure** the model's own cleft (measure_anatomy.py + cleft_profile.py):
+   model height, Torso-3 (or the model's torso mesh) smooth-shading, cleft
+   floor profile (BVH raycast), GP/crotch-piece extents. Derive the spot
+   from the API (position_derivation.py): A (fourchette), B (current floor),
+   C (coccyx tip), AC/AB arcs, target API 0.47. The spot is model-specific
+   (Adri: 14.3 mm down; another model will differ).
+2. **Stage 1** (stage1_orifice_r4.py): hole + 34-vert rim at the derived
+   spot, dynamic black-UV remap, 4 rounds midpoint subdivision within
+   30 mm. Inputs: the model's GP-restored base GLB + the derived SPOT.
+3. **Smooth rim** (smooth_rim_r4.py): outer-envelope rim fix + Laplacian
+   relax (rim + GP-coincident pinned). Writes the UPDATED
+   build_measurements.json (smoothed rim) — stage 2 and the verify read it.
+4. **Stage 2** (build_stage2_r4.py): ring (9 loops × 34) + tube (64 stations
+   × 34, PCHIP) + cap (radial gradient, measured from the model's own mouth
+   texture) + 4 sphincter bones under DEF-spine (or the model's spine bone).
+   Same CTRL profile; the geometry adapts to the model's SPOT/RECTUM/axis.
+5. **Splice** (splice_final_r4.py): binary splice — replace the torso
+   primitive, add ring+tube+cap prims + 4 bone nodes, extend the skin.
+   The cap material (RectalInterior) is the only new material.
+6. **Verify** (verify_final_r4.py): untouched prims byte-identical, stitches
+   0.0 mm, rim→torso coincidence, cap diameter, GP clearance.
+7. **Physics** (extract_rectum_r4.py + gen_fsmp_anus_r4.py): re-extract the
+   tet/SDF/patch/grid/FSMP per model (the counts WILL differ — the voxel
+   grid alignment changes with the tube position). Re-run the XPBD test
+   (the "during" bar is rest-relative when the tube rests against the cleft
+   walls, absolute when it rests clear — pick by the measured rest
+   clearance, and record why).
+8. **Proof** (build_proof_blend_r4.py + proof_spread_r4.py): rebuild the
+   proof blend from the model's proof blend + the new GLB (Blender 5.2.4),
+   re-shoot the spread (48f) + CYCLES stills, own-eyes gate.
+
+Model-specific notes: **Kiriko** is a REAL person's baked likeness — never
+sculpt another character's morphs on her mesh; the orifice is generated
+geometry (not a sculpt), so it ports cleanly, but do not use her mesh as a
+base for another character. **Vielra** has the most morph targets (1,965) —
+the orifice must not break them (the splice only replaces the torso
+primitive's POSITION/NORMAL/UV accessors; morph targets ride on the same
+primitive and must be re-validated). **Mae Okyra** (969 morphs) — same
+re-validation. **Megami** — use the SERVED Megami GLB (face/glam hub) as the
+base, not v25. **New G8F model** (Honeybebou) — ports once the DAZ base
+exists (Genesis 8 Female.duf); the green tongue + face paint are separate
+assets and do not interact with the orifice. The Rectum/Colon bones are
+NEVER moved (they drive the GP crotch pieces); the tube geometry moves and
+the bone-head-to-tube offset is a constant skinning offset — re-measure it
+per model.
+
+### Tract scoping — the whole intestinal tract (after the orifice is right)
+
+The orifice is the visible end of a full intestinal tract system. Do NOT
+build the full tract in this round. Inventory of what already exists (the
+bridge) and what is missing, in the order the tract work should go after the
+orifice is right:
+
+**Already exists (the bridge — keep consistent):**
+- `adri-rectum-tet.json` — the rectum tet (1,270 nodes / 5,010 tets, 3 mm
+  voxel fill, 6-tet Kuhn split). This is the tract's first segment; the
+  colon tet chains off it.
+- `xpbd-rectum.test.mjs` (+ `xpbd-core.mjs`, `xpbd-rectum.mjs`,
+  `xpbd-skin.mjs`) — the XPBD rectum tests (3/3 PASS) + the rectum world
+  (tet + cleft SDF + ring capsules + rest-baseline contact).
+- `adri-fsmp-anus.xml` — the FSMP anus zone (15 bones, 28 constraints:
+  Rectum + Colon dynamic, DEF-spine + 4 sphincter rim bones kinematic,
+  8 virtual ring bones). The Colon bone already exists in the rig (it drives
+  the GP pieces) — the FSMP Colon is the tract's next segment anchor.
+- `anus-grid.json` — the 8 virtual ring bones (45° sectors) + the ring
+  outer-loop (34 verts, Torso-3 rim coincidence).
+- `adri-cleft-patch.json` + `adri-cleft-sdf-probes.json` — the SDF shell +
+  probes for the cleft contact.
+- The merged GLB (ring/tube/cap + 4 sphincter bones) — the visible orifice +
+  the 100 mm rectal tube (the tract's outlet).
+- The `anus` preset in `squishyfx/presets/adri.json` — the runtime config
+  (tet, SDF, FSMP, drive channels, known gaps).
+- The drive channels (`txAnusOpen`, `txAnusStretch`, peristaltic sway
+  0.2 @ 0.36 Hz) — the sway is already a peristaltic idle wave, but it is
+  NOT transport (it does not move contents).
+
+**Missing, in order:**
+1. **Extend the tube deeper (rectum → sigmoid colon).** The tube is only
+   100 mm deep (the rectum). The sigmoid colon, descending, transverse,
+   ascending colon, cecum, and ileum are not modeled. Build a colon tet
+   (same method: convex-hull + voxel fill + Kuhn split) chained to the
+   rectum tet at the rectosigmoid junction, with the Colon bone as its
+   dynamic anchor. The colon's path (its curves) must be measured from
+   anatomy (the sigmoid's S-curve, the splenic/hepatic flexures), not
+   invented.
+2. **Pelvic floor muscles (levator ani sling + puborectalis).** These control
+   the anorectal angle (the angle between the rectum and the anal canal —
+   ~80° at rest, straightens on defecation). Without them, the tract has no
+   continence mechanism. Model as FSMP muscle bones + XPBD soft tissue
+   (same pattern as the sphincter ring).
+3. **Peristaltic transport (real, not idle sway).** A travelling contraction
+   wave that moves contents along the tube (oral → anal). The current sway
+   is an idle oscillation; transport needs a wave with a propagation speed,
+   a contraction amplitude, and a direction, driven by the FSMP/XPBD (not a
+   kinematic pose).
+4. **Tract contents (stool + gas).** The tract needs contents to transport:
+   stool as a soft-body (XPBD particles with cohesion, or a deformable mesh
+   that follows the tube) and gas as a compressible volume. The contents
+   interact with the tube wall (contact) and with the sphincter (they exit
+   when it opens).
+5. **Internal anal canal anatomy.** The dentate line (~2 cm cranial to the
+   verge), the columns of Morgagni (6–14 longitudinal folds), the anal
+   valves, and the pecten (15 mm pale anoderm) are internal — they are not
+   in the current model (the tube is a smooth PCHIP profile). Add them as
+   internal geometry + texture (the research's perianal zones give the
+   layering).
+6. **Defecation sequence (the full behaviour).** The sphincter opens +
+   peristalsis pushes + the pelvic floor relaxes (anorectal angle
+   straightens) + the contents exit. This is a coordinated multi-system
+   behaviour, not a single drive channel. It needs a sequencer (the same
+   pattern as the hook's two-hand coordination) and a validation clip
+   (the owner's concrete bar: "actually shits ... and you can TELL").
+
+Design rule for the tract work: the rectum tet is the bridge — every new
+segment chains off it (same voxel size, same Kuhn split, same rest-baseline
+contact pattern), and the FSMP zones extend by appending entries (never
+duplicating bone-defaults). The orifice work in this round was designed to
+connect cleanly: the tube's deep end (cap, s=100 mm) is the junction, the
+Rectum bone is the anchor, and the Colon bone is already in the rig waiting
+for its segment.

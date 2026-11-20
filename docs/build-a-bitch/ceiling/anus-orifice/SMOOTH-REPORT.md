@@ -874,3 +874,39 @@ changed).
   topology). Tube surface no-snap verts 8,600/9,792 (the dense surface vs
   the 3 mm voxel tet; the front slit is thinner than the voxel — same
   mechanism as round 4's 1,207/2,176, scaled by the denser tube).
+
+## APPROVED BASELINE v1 — the round-5 opening (owner order 2026-11-20 ~12:20 EST)
+
+The owner, on the round-5 spread clip: "The way it was was really
+realistic… save that as the best one, the most approved one so far of how
+that works so we can always get back to it if we need to, and so the next
+versions will just be like V2s, V3s, like upgrades of it — the activity
+and the lifelikeness and the opening of things like that."
+
+**The round-5 opening is the APPROVED BASELINE v1 — the version of record
+for how the orifice opens. Future rounds are V2/V3 UPGRADES of it, never a
+redesign from scratch. Nothing in round 6 or later changes the opening
+behaviour without a new owner order.**
+
+- GLB: `adri-anus-orifice-r5.glb`, 17,293,510 B,
+  sha256 `9c74377fe27a995122d85958d9177f16871f8913342833c319cc995df7c0b2c0`
+  (release `adri-anus-orifice-r5-20261120`; parent pull-back verified).
+- Opening (spread re-shoot, 48f, same harness): **1.00 → 19.40 → 34.17 mm**
+  (f1 rest → f24 spread-only → f40 spread+open).
+- Spread clip: `adri-anus-spread-r5-48f.mp4`,
+  sha256 `1892294eb3f545fe35303643e37e3dddbd7feed39aaf93316aed9bf56814ae09`.
+- Spot: (0, 0.1638, 0.9125) — round-4 position, unchanged in round 5.
+- Physics: XPBD 3/3 PASS (round 5).
+- Merged: PR #282 (9b9e245a), 2026-11-20.
+
+**What is frozen:** the opening behaviour — how it forms, opens, and
+moves, the spot, the spread numbers, the physics. **What is NOT frozen
+and is the round-6 defect:** the perianal skin gradient. The owner's
+verdict on the round-5 rest still (2026-11-20 ~12:15–12:16 EST) — the
+gradient reads as a big X, two dark lines going out to the sides at ~45°
+instead of falling straight up the cleft at 90° — supersedes the round-5
+residual line that the gradient "passed the rest gate" and "reads as
+shading (not a pattern)". The gradient is the only remaining defect on
+the approved opening; round 6 phase 1 researched it (reference pack:
+`docs/build-a-bitch/ceiling/anus-orifice/round6-reference-pack/REFERENCE-PACK.md`),
+and the fix waits for the owner's approval of those references.

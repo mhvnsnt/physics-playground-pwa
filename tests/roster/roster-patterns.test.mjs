@@ -5,7 +5,7 @@ import {
   createRoom, createEmoteWheel, createMeter, createGuideWind, createTraitCombo,
   createNeeds, createAwareness, createCrops, createSchedule, createPersonality,
   createFlags, createModRegistry, demo,
-} from '../integrated-rebuild/modules/roster-patterns.js';
+} from '../../integrated-rebuild/modules/roster-patterns.js';
 
 let n = 0; const ok = (c, name) => { assert.ok(c, name); n += 1; console.log(`PASS ${n}: ${name}`); };
 

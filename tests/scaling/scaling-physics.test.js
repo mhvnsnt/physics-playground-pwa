@@ -6,7 +6,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 function loadLogic() {
-  const code = fs.readFileSync(path.join(__dirname, 'lab-scaling-physics.js'), 'utf8');
+  const code = fs.readFileSync(path.join(__dirname, '..', '..', 'lab', 'lab-scaling-physics.js'), 'utf8');
   function makeEl(tag) {
     const el = {
       tagName: String(tag).toUpperCase(), children: [], style: {},

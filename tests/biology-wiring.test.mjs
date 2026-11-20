@@ -84,7 +84,8 @@ check('lab.js: biology title', labJs.includes("biology: 'Biology — Body State'
 check('lab.js: biology is a model lab', /MODEL_LABS = \{[^}]*biology: 1/.test(labJs));
 check('perf-boot: biology group loads the lab', boot.includes("'biology': ['lab/lab-biology.js']"));
 check('perf-boot: Lab tab loads biology group', boot.includes("loadGroup('biology')"));
-check('sw: cache bumped to v67', sw.includes("const CACHE = 'physics-playground-v67';"));
+const swVersion = Number((sw.match(/const CACHE = 'physics-playground-v(\d+)';/) || [])[1] || 0);
+check('sw: cache bumped to v67 or later', swVersion >= 67);
 
 console.log(fails ? '\n' + fails + ' FAILURES' : '\nALL WIRING CHECKS PASSED');
 process.exit(fails ? 1 : 0);

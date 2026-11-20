@@ -1,7 +1,7 @@
 // Studio v1 pure-logic tests (no DOM, no THREE). Run: node --test tests/studio-v1.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LIGHT_PRESETS, CAMERA_PRESETS, pickPoseClip, photoFilename, applyLightPreset, applyCameraPreset } from '../modules/studio-v1.js';
+import { LIGHT_PRESETS, CAMERA_PRESETS, pickPoseClip, photoFilename, applyLightPreset, applyCameraPreset } from '../../tools/toolchain/studio-v1.js';
 
 test('light presets: bright/warm/cool all present', () => {
   assert.deepEqual(Object.keys(LIGHT_PRESETS).sort(), ['bright', 'cool', 'warm']);

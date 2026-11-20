@@ -28,7 +28,7 @@ function loadLab() {
   const sandbox = { window, document, console };
   sandbox.window = window;
   vm.createContext(sandbox);
-  const code = fs.readFileSync(path.join(__dirname, 'lab-scaling-adult.js'), 'utf8');
+  const code = fs.readFileSync(path.join(__dirname, '..', '..', 'lab', 'lab-scaling-adult.js'), 'utf8');
   vm.runInContext(code, sandbox);
   return { window, document };
 }

@@ -2,7 +2,7 @@
 // and buildControls runs without throwing (stub DOM, Lab.ui undefined -> fallback).
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const assert = require('assert');
-const stage = path.join(__dirname, 'stage');
+const stage = path.join(__dirname, '..', '..'); // repo root (labs live in lab/)
 const labJs = fs.readFileSync(path.join(stage, 'lab/lab.js'), 'utf8');
 const KEYS = ['scalinglife','scalingworld','scalingadult','scalingstudio','scalingphysics','scalingface','scalingsave','scalingplatform'];
 const TITLES = {'scalinglife':'Daily Life','scalingworld':'Town & Quests','scalingadult':'Relationships & Scenes','scalingstudio':'Pose & Photo Studio','scalingphysics':'Soft Body & Motion','scalingface':'Face & Voice','scalingsave':'Saves & Collection','scalingplatform':'Add-ons & Worlds'};

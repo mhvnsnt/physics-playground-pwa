@@ -5,6 +5,7 @@
 'use strict';
 var Lab = window.PhysicsLab, C = window.Capture;
 if (!Lab || !Lab.ctx || !C) return;
+if (document.querySelector('.cap-bar')) return; // idempotent: never build a second bar
 var ctx = Lab.ctx, wrap = ctx.wrap, canvas = ctx.canvas;
 var bar = document.createElement('div');
 bar.className = 'cap-bar';

@@ -35,7 +35,7 @@ function makeElement(tag) {
 }
 
 function loadLab() {
-  const code = fs.readFileSync(path.join(__dirname, 'lab-scaling-world.js'), 'utf8');
+  const code = fs.readFileSync(path.join(__dirname, '..', '..', 'lab', 'lab-scaling-world.js'), 'utf8');
   const windowObj = { PhysicsLab: { labs: {} } };
   const sandbox = {
     window: windowObj,

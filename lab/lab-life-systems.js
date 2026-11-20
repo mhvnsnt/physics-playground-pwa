@@ -3,7 +3,12 @@
 // Breath: chest scale/rotation sine. Blink: eyelid morph/rotation pulse.
 // Gaze: eye bone target jumps. Jiggle: Verlet rope with lag/settle.
 // Saturation/heat/heart/breath: Lae'zel biomechanics numbers, measured.
-export const LIFE = {
+// CLASSIC SCRIPT (2026-11-19): PerfLoad loads this file as a plain
+// <script>, so it must not use module syntax — `export const LIFE`
+// threw "Unexpected token 'export'" and popped the load-error panel
+// over the Lab tab. Consumers (lab-body-loop.js) read the bare
+// global LIFE, so a top-level var is the whole wiring.
+var LIFE = {
   breathRest: 14, breathExerted: 18, // breaths per minute
   heartRest: 72, heartMax: 100, // bpm at S=0 / S=1
   heatBase: 37, heatMax: 40.5, // C, heat = 37 + 3.5*S^2

@@ -21,7 +21,7 @@ function makeEl() {
 }
 
 function loadLab() {
-  const code = fs.readFileSync(path.join(__dirname, 'lab-scaling-life.js'), 'utf8');
+  const code = fs.readFileSync(path.join(__dirname, '..', '..', 'lab', 'lab-scaling-life.js'), 'utf8');
   const container = makeEl();
   const sandbox = {
     window: { PhysicsLab: { labs: {} } },

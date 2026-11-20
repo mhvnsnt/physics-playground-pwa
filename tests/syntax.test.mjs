@@ -16,7 +16,9 @@ const files = walk('.');
 
 for (const f of files.filter(f => f.endsWith('.js') && !f.startsWith('tests'))) {
   test(`parses: ${f}`, () => {
-    const src = readFileSync(f, 'utf8');
+    // Shebang is valid in a node script (node --check and vm accept it)
+    // but `new Function` does not — strip it before the parse check.
+    const src = readFileSync(f, 'utf8').replace(/^#!.*\n/, '');
     if (/^\s*(import|export)\s/m.test(src)) return; // ES module: checked by node --check in CI
     assert.doesNotThrow(() => new Function(src));
   });

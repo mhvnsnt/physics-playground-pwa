@@ -1,0 +1,48 @@
+name: face-hub-render
+# L3i: render Vielra OpenFaceFX proof chunks on GitHub-hosted runners.
+# Alternative route per the NEVER-BLOCKED law — the local VM cannot hold a
+# Blender EEVEE render beside the other lanes (10 OOM kills). Runners have
+# 16 GB RAM, so the ~2.6 GB Blender peak fits; EEVEE falls back to software
+# GL (llvmpipe) with no GPU, slower per frame but the matrix parallelises it.
+# Scratch branch only (ceiling/face-hub-render-ci) — NOT part of the PR.
+on:
+  workflow_dispatch:
+    inputs:
+      chunk_starts:
+        description: 'JSON array of chunk start frames (each chunk = 8 frames, e.g. [8] or [8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,136,144,152,160,168,176,184])'
+        required: true
+        default: '[8]'
+        type: string
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        start: ${{ fromJSON(inputs.chunk_starts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Install Blender 5.2.3
+        run: |
+          curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.3-linux-x64.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp
+          /tmp/blender-5.2.3-linux-x64/blender --version
+      - name: Render chunk
+        run: |
+          END=$(( ${{ matrix.start }} + 7 ))
+          mkdir -p frames
+          xvfb-run -a /tmp/blender-5.2.3-linux-x64/blender -b --factory-startup -noaudio --python tools/face/render_vielra.py -- examples/vielra/Vielra.glb audit/docs_build-a-bitch_ceiling_w15_arkit52_vielra.json proof/track-transcript.json frames ${{ matrix.start }} $END
+          ls -la frames/
+      - name: Upload chunk artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ format('vielra-chunk-{0}-{1}', matrix.start, matrix.start + 7) }}
+          path: |
+            frames/
+            vielra-gnm-track.json
+          if-no-files-found: warn
+          retention-days: 14

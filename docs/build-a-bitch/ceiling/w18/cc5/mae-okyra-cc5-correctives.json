@@ -1,0 +1,3332 @@
+{
+ "schema": "cc5-correctives/v1",
+ "model": "mae-okyra",
+ "source_architecture": "Reallusion CC5 HD Facial Profile: 262 expression + 128 corrective + 52 non-linear sliders (manual + magazine, 2026-11-17). The 128 slots below are OUR OWN set built to that published architecture \u2014 Reallusion does not publish the individual slider names, so no slot-by-slot Reallusion mapping is claimed. Generation rule: deterministic pairwise products of ARKit-52 expressions per region (mouth 64, eye 32, brow/cheek/nose 32); see build_cc5.py.",
+ "expression_correctives_128": [
+  {
+   "slot": 1,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawOpen",
+     "jawForward"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 2,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawForward",
+     "jawLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Aa1",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 3,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawLeft",
+     "jawRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 4,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawRight",
+     "mouthClose"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 5,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthClose",
+     "mouthFunnel"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Uu",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 6,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFunnel",
+     "mouthPucker"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Oo",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 7,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPucker",
+     "mouthLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_UuOo",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 8,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLeft",
+     "mouthRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 9,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRight",
+     "mouthSmileLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 10,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileLeft",
+     "mouthSmileRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh1",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 11,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileRight",
+     "mouthFrownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh1",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 12,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFrownLeft",
+     "mouthFrownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 13,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFrownRight",
+     "mouthDimpleLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 14,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthDimpleLeft",
+     "mouthDimpleRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh2",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 15,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthDimpleRight",
+     "mouthStretchLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh2",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 16,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthStretchLeft",
+     "mouthStretchRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Ee",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 17,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthStretchRight",
+     "mouthRollLower"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Ee",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 18,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRollLower",
+     "mouthRollUpper"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_L_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 19,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRollUpper",
+     "mouthShrugLower"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_L_Up",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 20,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthShrugLower",
+     "mouthShrugUpper"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_L_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 21,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthShrugUpper",
+     "mouthPressLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_L_Up",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 22,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPressLeft",
+     "mouthPressRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 23,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPressRight",
+     "mouthLowerDownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 24,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLowerDownLeft",
+     "mouthLowerDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 25,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLowerDownRight",
+     "mouthUpperUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 26,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthUpperUpLeft",
+     "mouthUpperUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 27,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthUpperUpRight",
+     "tongueOut"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 28,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawOpen",
+     "jawLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 29,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawForward",
+     "jawRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Aa1",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 30,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawLeft",
+     "mouthClose"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 31,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawRight",
+     "mouthFunnel"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 32,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthClose",
+     "mouthPucker"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Uu",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 33,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFunnel",
+     "mouthLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Oo",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 34,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPucker",
+     "mouthRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_UuOo",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 35,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLeft",
+     "mouthSmileLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 36,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRight",
+     "mouthSmileRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 37,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileLeft",
+     "mouthFrownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh1",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 38,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileRight",
+     "mouthFrownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh1",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 39,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFrownLeft",
+     "mouthDimpleLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 40,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFrownRight",
+     "mouthDimpleRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 41,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthDimpleLeft",
+     "mouthStretchLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh2",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 42,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthDimpleRight",
+     "mouthStretchRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh2",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 43,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthStretchLeft",
+     "mouthRollLower"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Ee",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 44,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthStretchRight",
+     "mouthRollUpper"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Ee",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 45,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRollLower",
+     "mouthShrugLower"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_L_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 46,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRollUpper",
+     "mouthShrugUpper"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_L_Up",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 47,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthShrugLower",
+     "mouthPressLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_L_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 48,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthShrugUpper",
+     "mouthPressRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_L_Up",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 49,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPressLeft",
+     "mouthLowerDownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 50,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPressRight",
+     "mouthLowerDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 51,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLowerDownLeft",
+     "mouthUpperUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 52,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLowerDownRight",
+     "mouthUpperUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 53,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthUpperUpLeft",
+     "tongueOut"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 54,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawOpen",
+     "jawRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Down",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 55,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawForward",
+     "mouthClose"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Aa1",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 56,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawLeft",
+     "mouthFunnel"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 57,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawRight",
+     "mouthPucker"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 58,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthClose",
+     "mouthLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Uu",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 59,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFunnel",
+     "mouthRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Oo",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 60,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPucker",
+     "mouthSmileLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_UuOo",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 61,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLeft",
+     "mouthSmileRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Left",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 62,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRight",
+     "mouthFrownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Right",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 63,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileLeft",
+     "mouthFrownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh1",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 64,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileRight",
+     "mouthDimpleLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Mth_Laugh1",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 65,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkLeft",
+     "eyeBlinkRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_Close",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 66,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkRight",
+     "eyeLookDownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_Close",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 67,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownLeft",
+     "eyeLookDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look down",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookDownLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 68,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownRight",
+     "eyeLookInLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look down",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookDownRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 69,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInLeft",
+     "eyeLookInRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look inward (nose)",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookInLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 70,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInRight",
+     "eyeLookOutLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look inward (nose)",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookInRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 71,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutLeft",
+     "eyeLookOutRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look outward",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookOutLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 72,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutRight",
+     "eyeLookUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look outward",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookOutRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 73,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookUpLeft",
+     "eyeLookUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look up",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookUpLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 74,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookUpRight",
+     "eyeSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look up",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookUpRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 75,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeSquintLeft",
+     "eyeSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_HalfClose",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 76,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeSquintRight",
+     "eyeWideLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_HalfClose",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 77,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeWideLeft",
+     "eyeWideRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_Open",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 78,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkLeft",
+     "eyeLookDownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_Close",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 79,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkRight",
+     "eyeLookDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_Close",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 80,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownLeft",
+     "eyeLookInLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look down",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookDownLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 81,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownRight",
+     "eyeLookInRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look down",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookDownRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 82,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInLeft",
+     "eyeLookOutLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look inward (nose)",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookInLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 83,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInRight",
+     "eyeLookOutRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look inward (nose)",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookInRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 84,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutLeft",
+     "eyeLookUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look outward",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookOutLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 85,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutRight",
+     "eyeLookUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look outward",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookOutRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 86,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookUpLeft",
+     "eyeSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look up",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookUpLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 87,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookUpRight",
+     "eyeSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look up",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookUpRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 88,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeSquintLeft",
+     "eyeWideLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_HalfClose",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 89,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeSquintRight",
+     "eyeWideRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_HalfClose",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 90,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkLeft",
+     "eyeLookDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_Close",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 91,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkRight",
+     "eyeLookInLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "morph",
+    "morph": "Fac_Eye_Close",
+    "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json (face morph, served GLB)"
+   },
+   "status": "built_morph"
+  },
+  {
+   "slot": 92,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownLeft",
+     "eyeLookInRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look down",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookDownLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 93,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownRight",
+     "eyeLookOutLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look down",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookDownRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 94,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInLeft",
+     "eyeLookOutRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look inward (nose)",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookInLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 95,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInRight",
+     "eyeLookUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "action": "look inward (nose)",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookInRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 96,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutLeft",
+     "eyeLookUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "action": "look outward",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[eyeLookOutLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 97,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "browDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.L",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 98,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "browInnerUp"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.R",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 99,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browInnerUp",
+     "browOuterUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "action": "raise inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browInnerUp].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 100,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpLeft",
+     "browOuterUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L.003",
+    "action": "raise outer brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browOuterUpLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 101,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpRight",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R.003",
+    "action": "raise outer brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browOuterUpRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 102,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekPuff",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "action": "push cheek out",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[cheekPuff].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 103,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintLeft",
+     "cheekSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.T.L",
+    "action": "raise cheek",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[cheekSquintLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 104,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintRight",
+     "noseSneerLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.T.R",
+    "action": "raise cheek",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[cheekSquintRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 105,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "noseSneerLeft",
+     "noseSneerRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-nose.L.001",
+    "action": "raise nostril wing",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[noseSneerLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 106,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "browInnerUp"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.L",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 107,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "browOuterUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.R",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 108,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browInnerUp",
+     "browOuterUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "action": "raise inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browInnerUp].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 109,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpLeft",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L.003",
+    "action": "raise outer brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browOuterUpLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 110,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpRight",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R.003",
+    "action": "raise outer brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browOuterUpRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 111,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekPuff",
+     "cheekSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "action": "push cheek out",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[cheekPuff].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 112,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintLeft",
+     "noseSneerLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.T.L",
+    "action": "raise cheek",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[cheekSquintLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 113,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintRight",
+     "noseSneerRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.T.R",
+    "action": "raise cheek",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[cheekSquintRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 114,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "browOuterUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.L",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 115,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "browOuterUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.R",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 116,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browInnerUp",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "action": "raise inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browInnerUp].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 117,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpLeft",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L.003",
+    "action": "raise outer brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browOuterUpLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 118,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpRight",
+     "cheekSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R.003",
+    "action": "raise outer brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browOuterUpRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 119,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekPuff",
+     "noseSneerLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "action": "push cheek out",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[cheekPuff].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 120,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintLeft",
+     "noseSneerRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.T.L",
+    "action": "raise cheek",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[cheekSquintLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 121,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "browOuterUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.L",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 122,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.R",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 123,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browInnerUp",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "action": "raise inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browInnerUp].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 124,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpLeft",
+     "cheekSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L.003",
+    "action": "raise outer brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browOuterUpLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 125,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpRight",
+     "noseSneerLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R.003",
+    "action": "raise outer brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browOuterUpRight].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 126,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekPuff",
+     "noseSneerRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "action": "push cheek out",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[cheekPuff].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 127,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.L",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownLeft].bones[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 128,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.B.R",
+    "action": "lower inner brow",
+    "gain": 1.0,
+    "source": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json mapping[browDownRight].bones[0]"
+   },
+   "status": "built_bone"
+  }
+ ],
+ "pose_correctives": [
+  {
+   "morph": "pJCMAbdomen2Fwd_40",
+   "driver_class": "joint_pose",
+   "joint": "Abdomen",
+   "angle_deg": 40,
+   "angles_deg": [
+    2,
+    40
+   ],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)",
+   "angle_note": "Multi-number JCM: angle_deg is the last number; angles_deg lists all numbers (first is a segment index or a second axis angle)."
+  },
+  {
+   "morph": "pJCMAbdomen2Side_24_L",
+   "driver_class": "joint_pose",
+   "joint": "Abdomen",
+   "angle_deg": 24,
+   "angles_deg": [
+    2,
+    24
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)",
+   "angle_note": "Multi-number JCM: angle_deg is the last number; angles_deg lists all numbers (first is a segment index or a second axis angle)."
+  },
+  {
+   "morph": "pJCMAbdomen2Side_24_R",
+   "driver_class": "joint_pose",
+   "joint": "Abdomen",
+   "angle_deg": 24,
+   "angles_deg": [
+    2,
+    24
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)",
+   "angle_note": "Multi-number JCM: angle_deg is the last number; angles_deg lists all numbers (first is a segment index or a second axis angle)."
+  },
+  {
+   "morph": "pJCMAbdomenFwd_35",
+   "driver_class": "joint_pose",
+   "joint": "Abdomen",
+   "angle_deg": 35,
+   "angles_deg": [
+    35
+   ],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMAbdomenLowerFwd_Navel",
+   "driver_class": "joint_pose",
+   "joint": "Abdomen",
+   "angle_deg": null,
+   "angles_deg": [],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMAbdomenUpperFwd_Navel",
+   "driver_class": "joint_pose",
+   "joint": "Abdomen",
+   "angle_deg": null,
+   "angles_deg": [],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMBigToeDown_45_L",
+   "driver_class": "joint_pose",
+   "joint": "BigToe",
+   "angle_deg": 45,
+   "angles_deg": [
+    45
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMBigToeDown_45_R",
+   "driver_class": "joint_pose",
+   "joint": "BigToe",
+   "angle_deg": 45,
+   "angles_deg": [
+    45
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMChestFwd_35",
+   "driver_class": "joint_pose",
+   "joint": "Chest",
+   "angle_deg": 35,
+   "angles_deg": [
+    35
+   ],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMChestSide_20_L",
+   "driver_class": "joint_pose",
+   "joint": "Chest",
+   "angle_deg": 20,
+   "angles_deg": [
+    20
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMChestSide_20_R",
+   "driver_class": "joint_pose",
+   "joint": "Chest",
+   "angle_deg": 20,
+   "angles_deg": [
+    20
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMCollarTwist_n30_L",
+   "driver_class": "joint_pose",
+   "joint": "Collar",
+   "angle_deg": 30,
+   "angles_deg": [
+    30
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMCollarTwist_n30_R",
+   "driver_class": "joint_pose",
+   "joint": "Collar",
+   "angle_deg": 30,
+   "angles_deg": [
+    30
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMCollarTwist_p30_L",
+   "driver_class": "joint_pose",
+   "joint": "Collar",
+   "angle_deg": 30,
+   "angles_deg": [
+    30
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMCollarTwist_p30_R",
+   "driver_class": "joint_pose",
+   "joint": "Collar",
+   "angle_deg": 30,
+   "angles_deg": [
+    30
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMCollarUp_50_L",
+   "driver_class": "joint_pose",
+   "joint": "Collar",
+   "angle_deg": 50,
+   "angles_deg": [
+    50
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMCollarUp_50_R",
+   "driver_class": "joint_pose",
+   "joint": "Collar",
+   "angle_deg": 50,
+   "angles_deg": [
+    50
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMForeArmFwd_135_L",
+   "driver_class": "joint_pose",
+   "joint": "ForeArm",
+   "angle_deg": 135,
+   "angles_deg": [
+    135
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMForeArmFwd_135_R",
+   "driver_class": "joint_pose",
+   "joint": "ForeArm",
+   "angle_deg": 135,
+   "angles_deg": [
+    135
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMForeArmFwd_75_L",
+   "driver_class": "joint_pose",
+   "joint": "ForeArm",
+   "angle_deg": 75,
+   "angles_deg": [
+    75
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMForeArmFwd_75_R",
+   "driver_class": "joint_pose",
+   "joint": "ForeArm",
+   "angle_deg": 75,
+   "angles_deg": [
+    75
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMHandDwn_70_L",
+   "driver_class": "joint_pose",
+   "joint": "Hand",
+   "angle_deg": 70,
+   "angles_deg": [
+    70
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMHandDwn_70_R",
+   "driver_class": "joint_pose",
+   "joint": "Hand",
+   "angle_deg": 70,
+   "angles_deg": [
+    70
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMHandUp_80_L",
+   "driver_class": "joint_pose",
+   "joint": "Hand",
+   "angle_deg": 80,
+   "angles_deg": [
+    80
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMHandUp_80_R",
+   "driver_class": "joint_pose",
+   "joint": "Hand",
+   "angle_deg": 80,
+   "angles_deg": [
+    80
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMHeadBack_27",
+   "driver_class": "joint_pose",
+   "joint": "Head",
+   "angle_deg": 27,
+   "angles_deg": [
+    27
+   ],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMHeadFwd_25",
+   "driver_class": "joint_pose",
+   "joint": "Head",
+   "angle_deg": 25,
+   "angles_deg": [
+    25
+   ],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMNeckBack_27",
+   "driver_class": "joint_pose",
+   "joint": "Neck",
+   "angle_deg": 27,
+   "angles_deg": [
+    27
+   ],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMNeckFwd_35",
+   "driver_class": "joint_pose",
+   "joint": "Neck",
+   "angle_deg": 35,
+   "angles_deg": [
+    35
+   ],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMNeckLowerSide_40_L",
+   "driver_class": "joint_pose",
+   "joint": "Neck",
+   "angle_deg": 40,
+   "angles_deg": [
+    40
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMNeckLowerSide_40_R",
+   "driver_class": "joint_pose",
+   "joint": "Neck",
+   "angle_deg": 40,
+   "angles_deg": [
+    40
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMNeckTwist_22_L",
+   "driver_class": "joint_pose",
+   "joint": "Neck",
+   "angle_deg": 22,
+   "angles_deg": [
+    22
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMNeckTwist_22_R",
+   "driver_class": "joint_pose",
+   "joint": "Neck",
+   "angle_deg": 22,
+   "angles_deg": [
+    22
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMNeckTwist_Leverse",
+   "driver_class": "joint_pose",
+   "joint": "Neck",
+   "angle_deg": null,
+   "angles_deg": [],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)",
+   "name_note": "Source name carries 'Leverse' (sic \u2014 likely 'Reverse'); kept verbatim from the served GLB."
+  },
+  {
+   "morph": "pJCMNeckTwist_Reverse",
+   "driver_class": "joint_pose",
+   "joint": "Neck",
+   "angle_deg": null,
+   "angles_deg": [],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMPelvisFwd_25",
+   "driver_class": "joint_pose",
+   "joint": "Pelvis",
+   "angle_deg": 25,
+   "angles_deg": [
+    25
+   ],
+   "side": null,
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShinBend_155_L",
+   "driver_class": "joint_pose",
+   "joint": "Shin",
+   "angle_deg": 155,
+   "angles_deg": [
+    155
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShinBend_155_R",
+   "driver_class": "joint_pose",
+   "joint": "Shin",
+   "angle_deg": 155,
+   "angles_deg": [
+    155
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShinBend_90_L",
+   "driver_class": "joint_pose",
+   "joint": "Shin",
+   "angle_deg": 90,
+   "angles_deg": [
+    90
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShinBend_90_R",
+   "driver_class": "joint_pose",
+   "joint": "Shin",
+   "angle_deg": 90,
+   "angles_deg": [
+    90
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShldrDown_75_L",
+   "driver_class": "joint_pose",
+   "joint": "Shldr",
+   "angle_deg": 75,
+   "angles_deg": [
+    75
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShldrDown_75_R",
+   "driver_class": "joint_pose",
+   "joint": "Shldr",
+   "angle_deg": 75,
+   "angles_deg": [
+    75
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShldrFwdDwn_110_75_L",
+   "driver_class": "joint_pose",
+   "joint": "Shldr",
+   "angle_deg": 75,
+   "angles_deg": [
+    110,
+    75
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)",
+   "angle_note": "Multi-number JCM: angle_deg is the last number; angles_deg lists all numbers (first is a segment index or a second axis angle)."
+  },
+  {
+   "morph": "pJCMShldrFwdDwn_110_75_R",
+   "driver_class": "joint_pose",
+   "joint": "Shldr",
+   "angle_deg": 75,
+   "angles_deg": [
+    110,
+    75
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)",
+   "angle_note": "Multi-number JCM: angle_deg is the last number; angles_deg lists all numbers (first is a segment index or a second axis angle)."
+  },
+  {
+   "morph": "pJCMShldrFwd_95_L",
+   "driver_class": "joint_pose",
+   "joint": "Shldr",
+   "angle_deg": 95,
+   "angles_deg": [
+    95
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShldrFwd_95_R",
+   "driver_class": "joint_pose",
+   "joint": "Shldr",
+   "angle_deg": 95,
+   "angles_deg": [
+    95
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShldrUp_35_L",
+   "driver_class": "joint_pose",
+   "joint": "Shldr",
+   "angle_deg": 35,
+   "angles_deg": [
+    35
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMShldrUp_35_R",
+   "driver_class": "joint_pose",
+   "joint": "Shldr",
+   "angle_deg": 35,
+   "angles_deg": [
+    35
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMThighBack_35_L",
+   "driver_class": "joint_pose",
+   "joint": "Thigh",
+   "angle_deg": 35,
+   "angles_deg": [
+    35
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMThighBack_35_R",
+   "driver_class": "joint_pose",
+   "joint": "Thigh",
+   "angle_deg": 35,
+   "angles_deg": [
+    35
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMThighFwd_115_L",
+   "driver_class": "joint_pose",
+   "joint": "Thigh",
+   "angle_deg": 115,
+   "angles_deg": [
+    115
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMThighFwd_115_R",
+   "driver_class": "joint_pose",
+   "joint": "Thigh",
+   "angle_deg": 115,
+   "angles_deg": [
+    115
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMThighSide_85_L",
+   "driver_class": "joint_pose",
+   "joint": "Thigh",
+   "angle_deg": 85,
+   "angles_deg": [
+    85
+   ],
+   "side": "L",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  },
+  {
+   "morph": "pJCMThighSide_85_R",
+   "driver_class": "joint_pose",
+   "joint": "Thigh",
+   "angle_deg": 85,
+   "angles_deg": [
+    85
+   ],
+   "side": "R",
+   "status": "built",
+   "source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json corrective[] (DAZ pJCM in the served GLB)"
+  }
+ ],
+ "coverage": {
+  "built_morph": 75,
+  "built_bone": 53,
+  "built_bone_candidate": 0,
+  "gap": 0
+ }
+}

@@ -1,0 +1,74 @@
+# Vendored: 3DDFA_V2
+
+- **Package:** `3DDFA_V2` — `cleardusk/3DDFA_V2`, HEAD `1b6c67601abffc1e9f248b291708aef0e43b55ae`.
+- **Licence:** MIT (GitHub API + README badge). Full text vendored as `LICENSE`.
+- **Weights (in-repo, MIT):** `weights/mb1_120x120.pth` 13,755,269 B, `weights/mb05_120x120.pth` 3,752,462 B, `weights/FaceBoxesProd.pth` 4,072,492 B. BFM: `configs/bfm_noneck_v3.pkl` 24,393,598 B, `configs/tri.pkl` 913,040 B, `configs/param_mean_std_62d_120x120.pkl` 713 B.
+- **Files + sha256:**
+  - `FaceBoxes/.gitignore` — 33 B — `86e69ec5131f378ea139d7e05ddd4d36087068806c3247706420d70917daf8ff`
+  - `FaceBoxes/FaceBoxes.py` — 4,748 B — `c7b5df2d328a84fba909380de16b294d6c0267e6083e2b45e283874f7062378b`
+  - `FaceBoxes/FaceBoxes_ONNX.py` — 4,817 B — `f5dc5808355a056fdb805c17ee6f07d74dc8e4b312b2e29a84f96bc91230a5da`
+  - `FaceBoxes/__init__.py` — 33 B — `f1f3c1ee25edf445cd049ddc9417d1ca1e8329b0d4ff80fc5b4eb2d4bdf5ce7c`
+  - `FaceBoxes/build_cpu_nms.sh` — 51 B — `a931ac041f138db5d7117ca2297dc5f35d7aee03cbcf178f20ad493f5ebeb479`
+  - `FaceBoxes/models/__init__.py` — 0 B — `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+  - `FaceBoxes/models/faceboxes.py` — 5,407 B — `844f5a8afe395e1e74277de332adf2321c8167cf9c3dbdaccdb4b8dbb44e315c`
+  - `FaceBoxes/onnx.py` — 946 B — `e4d959448c79c7fe753d7bf5b438b8e452a8733e85da5de9d93c50816f23f859`
+  - `FaceBoxes/readme.md` — 256 B — `0b7ff65c4d10286a3aa60c640367c69b41ff4046446d544fb7407765372a7f12`
+  - `FaceBoxes/utils/.gitignore` — 44 B — `19ab18e9995218b006477c4d61af26c7751bfa993acc402732d6b776388fa17d`
+  - `FaceBoxes/utils/__init__.py` — 0 B — `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+  - `FaceBoxes/utils/box_utils.py` — 10,547 B — `dc0824e717730d48432bf8a0c0d2801dbef097636ab541237f1ceb53b94893db`
+  - `FaceBoxes/utils/build.py` — 1,564 B — `3915631ca2897f53be1da4b7a14478f51bcce6caeee944247d5498a15795b83a`
+  - `FaceBoxes/utils/config.py` — 174 B — `9a98f5fd78b29d127cd9b89846e2256ddf5e1d13b00407b56d736a746c1feba6`
+  - `FaceBoxes/utils/functions.py` — 1,847 B — `1bcc2995d73709f70e3f83f59c202653d611be43341e65e18b3cde77838ad4f1`
+  - `FaceBoxes/utils/nms/.gitignore` — 9 B — `fdb2735f783078acf908ae9df6814b44ee8e40402f03765fed9a6d5f10c92c3f`
+  - `FaceBoxes/utils/nms/__init__.py` — 0 B — `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+  - `FaceBoxes/utils/nms/cpu_nms.pyx` — 5,287 B — `2228da9a9f759ecd954b697d76c26fe41aefec5723c476d7bf957bb3e98e3d18`
+  - `FaceBoxes/utils/nms/py_cpu_nms.py` — 1,051 B — `d9f6e53641524e2a77d44af4c880dca4f82006967a5b46063375639a47535336`
+  - `FaceBoxes/utils/nms_wrapper.py` — 513 B — `cee252072a4d94de85b5ab2699a67ea56d20324d4988363237168ef8ff4365ac`
+  - `FaceBoxes/utils/prior_box.py` — 2,148 B — `e2f287acbb6be4c744eddc9b588e1fe86e572549781600ad3d8486ab9217bf90`
+  - `FaceBoxes/utils/timer.py` — 1,124 B — `fee1e71a1d6fc7ac2996d79b062e74788a014379d7b50b9d3a80b571c3ed29a7`
+  - `LICENSE` — 1,212 B — `4e8e329d78d0dbd3be980d979f773d0c554b5deed5276c12d0de442cfecc2c24`
+  - `README.md` — 11,488 B — `82dde221541e6f9376062c5f231f837419e677107183b6f3c435464fe6801f43`
+  - `TDDFA.py` — 4,960 B — `812ef8437b33ef9a19c74631fe3aa2c5c6540c1b32b7c8d3d630383af8b163dc`
+  - `TDDFA_ONNX.py` — 4,291 B — `d6dd000db9e64f7e6e80387cd983b4c334460f157f83077833b6f84777e70de4`
+  - `bfm/.gitignore` — 6 B — `f849d6a7f3c55343255c38b2dbca62bae82b9e879b81c4d822f6af030eb59038`
+  - `bfm/__init__.py` — 25 B — `b186e357907c4090bc426d3458fdc4cc7d4dcbd99822127ca0d821cdfeea1f36`
+  - `bfm/bfm.py` — 1,279 B — `31d496e37041af052036dbc0a96700c85330c4238604e39b1cd98b6ae065c4f8`
+  - `bfm/bfm_onnx.py` — 3,281 B — `363521b395c94d02507c0512229e4c160fe2323c03dbbbdd278126e8c1cb9e0e`
+  - `bfm/readme.md` — 868 B — `bede476b19b5006f3f4f7c806f85546b3aa3ee39bf98bba0bf55269a42f67d68`
+  - `configs/bfm_noneck_v3.pkl` — 24,393,598 B — `89ac96480eddc331120f2c8401737c55a5fcc97b10f8a64574e63976c3d246ca`
+  - `configs/mb05_120x120.yml` — 183 B — `ff688d1e8336fccbd314714cd8638a9b8def425e4dbf46ecc5854b2e33f56a41`
+  - `configs/mb1_120x120.yml` — 183 B — `97aa41cf8782750152123adf07c13ee016c2dbae6af3fead3aa431aa0e60f65b`
+  - `configs/param_mean_std_62d_120x120.pkl` — 713 B — `090d7150f77cb66c29ddae21e4508fbde59123dcd1dea7facc24a7ed06d1c795`
+  - `configs/tri.pkl` — 913,040 B — `0562a594d8369f7d1c86306522ff76fd3a2c81cf90ba9443893c1191ad0abbb8`
+  - `examples/inputs/emma.jpg` — 758,624 B — `c85bf90c207c3ae5645dd6d47a7e7b35af9f43f2db16038e97e28b9b5cc42119`
+  - `models/__init__.py` — 77 B — `0332c9a6196914b36775b406840669a6ffd09059f45c7224efaf6aba08f286cb`
+  - `models/mobilenet_v1.py` — 5,416 B — `b05dcb4349b2be5b0e9cb479a6c8baf7e8626f4f8aca3386aafbeeef40354cbb`
+  - `models/mobilenet_v3.py` — 8,322 B — `0ba681b9c74416c274eb5a14aee1c10fa00e2f626d0473940b793c03fda839be`
+  - `models/resnet.py` — 4,441 B — `3d3de829e9571a0a34497a186c66b9972e4b860f56ba81f7f78e1e6dc4186fd3`
+  - `requirements.txt` — 161 B — `e7ca402acaee8164a7f40980e48ebb342e8e953c75a07f885f91d6b73b3131fa`
+  - `utils/__init__.py` — 0 B — `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+  - `utils/asset/.gitignore` — 5 B — `5c9aff029b0659718ea8f6aa03e67b46c9d9311d3bb06d216d33eeac9546140c`
+  - `utils/asset/build_render_ctypes.sh` — 49 B — `42c61ecd8b5f9fee35f1a422e05a483e69029d5eb0e0055cc58c420762d5be5e`
+  - `utils/asset/render.c` — 7,371 B — `ad41e72fef2e120a8107cc1e1326699a873fb3e4630d934507e1cc8f834b552f`
+  - `utils/depth.py` — 863 B — `89f5da50024df3fefdac858496726d671b5e3ffa475f4fbd59d9492a46c8dfe1`
+  - `utils/functions.py` — 5,455 B — `4245b8c58d77e1952de5f9c1a10be381c7a9c34e1f1bcc5317c591f86c524790`
+  - `utils/io.py` — 1,307 B — `e5d5274bb0fa2be16e195b3a9459a3a9121a64b52068c44e4eee2b821ce99d37`
+  - `utils/onnx.py` — 929 B — `50ba62ad8360c4a19fbbab14ef4b392cc7dab3516776552fe382b17adb9b58f0`
+  - `utils/pncc.py` — 1,394 B — `64d45df9366a19559a22fe0f0ff36b6f29fd496dff19afd9c25d2c5c92805e26`
+  - `utils/pose.py` — 4,326 B — `de06e37481647149db70c6c23b35906d8cb0a14d7d0283bbfaef83bbe6890731`
+  - `utils/render.py` — 1,095 B — `e95d6fb275134b369670f34d56ea29383f3a118715b7de562a044af4b7ed829f`
+  - `utils/render_ctypes.py` — 2,462 B — `1b789c3ca7a058bcde64eff2e6a6a3a9cf85050298b64c6ebb2f8caf236c3368`
+  - `utils/serialization.py` — 4,234 B — `85cad9701b658cc6257d474c98db83b5a553b6de3c8ec2b4359b1e796ef088d1`
+  - `utils/tddfa_util.py` — 2,765 B — `21a2031a612d1ab6e0a4863f68bf83acff7ee28bc3e653df429c9c9009eed880`
+  - `utils/uv.py` — 2,924 B — `dc613c869e986802673a5223a56965fd7f28424bddb9df432208ed65fa1f3688`
+  - `weights/FaceBoxesProd.pth` — 4,072,492 B — `c0cb2b1e40710c0aa5fc32a8759b1496a0fe0a126c907ca0ffe35b4bd0709d09`
+  - `weights/mb05_120x120.pth` — 3,752,462 B — `f93ed7f1c4c0382b16d7c18480a5f67473c1917a47475a9823924f38aeb27280`
+  - `weights/mb1_120x120.pth` — 13,755,269 B — `a45a946c6e9b16f8d3cf2e69376da9560a7cf9afae671bebceb7e437a405ea79`
+- **ONNX (regenerable, NOT shipped):** no pre-converted `.onnx` exists in the upstream repo (Google Drive / Baidu only). The repo's own converters generate them on first use — `utils/onnx.py::convert_to_onnx` (`.pth` → `.onnx`) and `bfm/bfm_onnx.py::convert_bfm_to_onnx` (BFM `.pkl` → `.onnx`). Regenerated + verified on this lane with torch CPU + onnxruntime CPU (see `docs/build-a-bitch/face-tools/3ddfa-onnx-verify.md` for the exact commands, outputs and hashes):
+  - `mb1_120x120.onnx` — sha256: PENDING-CONVERSION
+  - `mb05_120x120.onnx` — sha256: PENDING-CONVERSION
+  - `bfm_noneck_v3.onnx` — sha256: PENDING-CONVERSION
+  Verification: onnxruntime CPU inference on `examples/inputs/emma.jpg` (upstream's own demo input) + a frame of the Adri waddle reel — 68 landmarks + 3DMM params out, overlay rendered, proof in `face-tools/proof/`.
+- **NOT vendored:** `Sim3DR/` (Cython software renderer — only used by `utils/render.py`/`depth.py`/`pncc.py`/`uv.py`, not by the ONNX path), `demo.py` / `demo_video.py` / `demo_video_smooth.py` / `demo_webcam_smooth.py` / `gradio_demo.py` / `latency.py` / `speed_cpu.py` (demo/bench scripts), `demo.ipynb`, `examples/videos/` + `examples/results/` (18 MB `214.avi` + result frames), `docs/` images, `build.sh`.
+- **Role:** 3D dense face alignment — single-image 68-landmark + 3DMM (shape/expression/pose) reconstruction, the headshot/face-transfer fitting stage. Consumes the same face crops the MediaPipe landmarker produces; outputs drive the GNM morph targets.
+- **Status: VENDORED, NOT YET WIRED.** No app code loads these files yet. Wiring = `face-tools/` harness + `3ddfa-onnx-verify.md`.

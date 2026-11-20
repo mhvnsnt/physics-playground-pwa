@@ -909,4 +909,12 @@ TWEEN.Interpolation = {
 
 };
 
-export default TWEEN;
+/* CLASSIC-SCRIPT ADAPTATION (2026-11-19): this vendored file is the
+ * ES-module build of Tween.js, whose tail was `export default TWEEN;`.
+ * PerfLoad loads it as a plain <script>, where `export` is a syntax
+ * error — it threw "Unexpected token 'export'" and popped the
+ * load-error panel over the Lab tab. TWEEN is already a top-level
+ * var (line 83), so it is global in a classic script; this line just
+ * makes that explicit for the window.TWEEN readers (lab-menus-v3.js).
+ * Nothing else in the vendored file is changed. */
+window.TWEEN = TWEEN;

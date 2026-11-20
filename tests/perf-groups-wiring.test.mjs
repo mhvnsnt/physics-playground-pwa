@@ -11,6 +11,10 @@
 // already loaded it; (6) menusv4 joins the picker order;
 // (7) every file the groups name exists on disk (in a full
 // checkout; sparse checkouts skip files whose top dir is absent).
+// (8) no grouped file uses top-level module syntax — PerfLoad loads
+// every group file as a plain <script>, where `export`/`import`
+// is a syntax error that pops the load-error panel over the Lab
+// tab (2026-11-19: lab-life-systems.js + tween-18.0.0.js).
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -70,6 +74,28 @@ groupFiles.forEach(function (f) {
 });
 check('perf-boot: every grouped file exists on disk', missing.length === 0,
   missing.length ? ('missing: ' + missing.join(', ')) : (skipped.length ? ('skipped ' + skipped.length + ' (sparse checkout)') : 'all present'));
+
+/* --- 8. no grouped file uses top-level module syntax --- */
+// PerfLoad loads group files as classic <script> tags. A top-level
+// `export` or `import ... from` in any of them is a SyntaxError at
+// parse time: the file never runs AND the error panel pops over the
+// Lab tab, blocking every tap under it. (2026-11-19: two extras
+// files did exactly that.) A line starting with `export`/`import`
+// plus a module keyword is the tripwire; the words inside comments
+// or strings do not match because they never start the line.
+const moduleSyntax = [];
+groupFiles.forEach(function (f) {
+  if (!existsSync(join(root, f))) return;
+  const lines = readFileSync(join(root, f), 'utf8').split('\n');
+  lines.forEach(function (ln, i) {
+    if (/^\s*export\s+(\{|\*|default|class|function|const|let|var|async)/.test(ln) ||
+        /^\s*import\s+[^'"]+from\s+['"]/.test(ln)) {
+      moduleSyntax.push(f + ':' + (i + 1));
+    }
+  });
+});
+check('perf-boot: no grouped file uses top-level module syntax', moduleSyntax.length === 0,
+  moduleSyntax.length ? ('module syntax in: ' + moduleSyntax.join(', ')) : 'all classic scripts');
 
 console.log(fails ? '\n' + fails + ' FAILURES' : '\nALL PERF-GROUP WIRING CHECKS PASSED');
 process.exit(fails ? 1 : 0);

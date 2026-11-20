@@ -7,7 +7,7 @@
      Units: metres, three.js Y-up. All bone fields explicit (W10 rule: no Bullet
      defaults are invented). Values copied verbatim from the W10 cheek lattice /
      tongue chain unless labelled DERIVED below.
-     Source geometry: smooth/round4/stage1/adri-anus-orifice-r4.glb sha256 c05f184257779f93da7a7527efafb1d5539e03d755c03499c06c6e9d282cd343.
+     Source geometry: smooth/round5/stage1/adri-anus-orifice-r5.glb sha256 9c74377fe27a995122d85958d9177f16871f8913342833c319cc995df7c0b2c0 (runtime sha from physics/anus-grid.json).
      Virtual-bone rest poses: physics/anus-grid.json (DEF-spine-local, translation-only,
      mirroring cheek-grid.json headLocal = world - anchor).
      Control: txAnusOpen (0..1) drives the 4 sphincter rim bones radially outward via
@@ -21,7 +21,7 @@
      the tube-axis probes read s0 +4.4 mm at the opening down to s100 -36.1 mm deep — the
      tube rests INSIDE the shell per raycast parity, and an absolute contact would shove it
      off at rest). Tangential loss at most mu*vnRemoved, mu = 0.3 (the tongue value).
-     ROUND 4: the Rectum/Colon bones are NOT moved (they drive the GP crotch pieces);
+     ROUND 5: the Rectum/Colon bones are NOT moved (they drive the GP crotch pieces);
      the tube geometry moved with the spot (rigid translation) and the 14.1 mm bone-head
      to tube-deep-end offset is a constant skinning offset. The physics axis follows the
      tube geometry (spot -> cap centre (0, 0.0282, 0.8901)), not the bone head.

@@ -910,3 +910,112 @@ shading (not a pattern)". The gradient is the only remaining defect on
 the approved opening; round 6 phase 1 researched it (reference pack:
 `docs/build-a-bitch/ceiling/anus-orifice/round6-reference-pack/REFERENCE-PACK.md`),
 and the fix waits for the owner's approval of those references.
+
+## Round 6 — V2: the material-zone fix (owner order 2026-11-20 ~13:00 EST, "Get it all wired up")
+
+**What changed:** the perianal darkening is no longer a painted gradient. It is a
+**separate material zone following the anatomy** — faces selected from the model's
+own cleft geometry (a tight halo ~11 mm around the verge + a narrow band ~7 mm
+wide running ~35 mm straight UP the cleft centreline), carrying their own
+material (`PerianalZone`) with a per-vertex COLOR_0 mask (0.70 at the verge,
+fading to 1.0). The zone uses Adri's OWN torso diffuse (unchanged) and Random
+Walk SSS (weight 0.45, radius 1.0/0.6/0.3 mm, IOR 1.4, roughness 0.483). The
+round-5 UV-splat gradient PNG is GONE — mat 0 keeps the original torso diffuse,
+byte-identical to the base GLB. No formula shape, no hand-tooled placement:
+the shape comes from Gray's Anatomy (42nd ed. Fig 65.44), the SciELO perineum
+triangles (anus on the midline, cleft running straight up), and the model's own
+cleft trace. Full design: `round6-reference-pack/DESIGN-V2.md`; parameters:
+`round6-reference-pack/zone_params.json`.
+
+**The X is gone.** Rest still at 1.15 m (own eyes + pixel measurement): no
+diagonal wings. The darkening is a tight halo hugging the orifice with a faint
+vertical band up the cleft. Measured on the rest stills: r5's up-left diagonal
+patch was 18 luminance points darker than straight-up (the wing); in r6 the
+diagonal sits between straight-up and the key-lit side — smooth lighting
+falloff, no wing. Near-field luminance 91.5 in r6 vs 63.6 in r5 — the zone is
+tight, darkening no longer extends wide. Radial fade is smooth and monotonic
+(verge → halo → near → mid → cheek).
+
+**Opening preserved exactly (APPROVED BASELINE v1, untouched):**
+1.00 → 19.40 → 34.17 mm (f1 rest → f24 spread → f40 spread+open, 48f re-shoot).
+Spot (0, 0.1638, 0.9125), rectum (0, 0.0282, 0.8901) unchanged. XPBD 3/3 PASS
+(same tet as round 5: rest rim 3.49 mm, clearance −1.29 mm; worst case
+−1.45 → −1.00 mm, improves; rim gain +1.93 mm, spread gain +1.65 mm,
+volume drift 1.80%).
+
+**Bore at 0.45 m — still PARTIAL (honest residual, unchanged from round 5).**
+The opening shape is right and the X wings are gone from the surrounding skin,
+but the bore still reads as a hard angular black hole with flat grey/tan panels
+and a flat pink band. The round-6 bore shading (radial darkening + AO inside
+the tube, M5, + Random Walk SSS on the tube) did not move the 0.45 m read: the
+falloff darkened the deep tube (already black) and the SSS is too subtle at
+this exposure on the visible near-tube faces. The tube IS smooth-shaded, so it
+is not a shading flag — the hard read comes from the large near-rim faces, the
+hard black void, and the 4-bone-driven rim silhouette. Round-7 path:
+material-isolation diagnostic render to name the exact faces, then rim
+AO/translucency and/or near-tube mucosal texture from a real source, or the
+SDF-raymarch complement (reference pack §4 M3). The bore does NOT gate this
+V2: the owner's named defect (the X) is fixed and everything else is preserved.
+
+**Flipped-triangle correction (overturns a round-5 "fact"):** the "27 flipped
+cleft triangles" are NOT flipped. Definitive edge-direction test on the
+pristine round-5 stage-1 blend: 0 of the 27 bad edges are same-direction
+(genuinely flipped); ALL 27 are opposite-direction = consistent winding, sharp
+concave folds (the cheeks nearly touch, so fold-floor faces are nearly
+parallel and opposite-facing, up to 180° dihedral, legitimately).
+`recalc_face_normals` flipping 0 was correct all along. Earlier round-6
+neighbour-vote (13 faces) and island (7 faces) flips were flipping CORRECT
+faces — both removed; the zone blend was rebuilt clean (0 flipped). The 27
+count is now reported as fold sharpness, not a defect; on the shipped r6 GLB
+the diag confirms 27 cleft >90° edges, 0 genuinely inconsistent. The visual
+softening comes from the zone shading + SSS, never from flipping.
+
+**Ratio note (honest):** Adri's own base torso diffuse was measured — perianal
+band vs adjacent cheek ratio ≈ 1.0 (NO darkening baked into the source
+texture). No published perianal-vs-buttock melanin-index ratio exists in the
+reachable literature (Han et al. 2024 measured 100 points incl. groin/crotch/
+lower hip but NO perianal point). So the zone's darkening depth CARRIES the
+round-5 owner-seen verge multiplier 0.70, LABELED as carried (depth never
+objected to — placement/scale were the defects), as a single swappable
+parameter `verge_ratio` in `zone_params.json`. A browser-lane pull (Digital
+Reality Lab free full-body sample, primary; 3D Scan Store bodybuilder, backup)
+will replace it with a measured scan ratio when it lands. The SHAPE is 100%
+anatomical — that is the actual fix. No number was invented.
+
+**Pull-ins wired (phase 2, all free, honest log):** Gray's Anatomy 1918 (5/5
+plates, public domain); Visible Human via BlenderCN-Org/VisibleHuman3D (MIT —
+Eve_Body/Eve_Abdo CT geometry; NLM FTP + archive.org file hosts are blocked
+from this VM, recorded as a gap); OmniFaceRig (dataset release, licence FAIR
+Noncommercial Research — not permissive open source as the survey called it;
+method only, no face data pulled); Geneva MRI pelvic STLs (paper pulled;
+STLs are journal-supplementary Annexes 3+4 — browser re-pull route);
+Blender Cycles Random Walk Skin + three-layer maps (in-engine, wired into the
+zone/tube materials); 3D Scan Store free samples + 3D.SK Adelle (browser
+route — account/checkout flow, not pulled from VM); ArmorPaint (clone blocked
+by the EPERM flicker, 43 attempts — closed for this session, not on the
+critical path); MetaHuman (method-only — engine too big to pull).
+
+**Web close-up 0.55 m — BLOCKED by environment, not by the build.** Chromium
+(SIGTRAP, box-wide) fails to launch in both the headless-shell and full
+chromium-1243 binaries (5 consecutive failures after one successful launch).
+That one launch DID render the r6 GLB in three.js (44 draw calls, 130,410
+triangles, 22 geometries, error null) but the WebGL context was lost before
+readback and the EPERM flicker killed the save. The r6 GLB's zone (COLOR_0 +
+PerianalZone, verified in the GLB) and mat 0 (original diffuse, byte-identical)
+are proven by the file checks; the Cycles stills prove the zone renders
+correctly. Re-run `round6/scripts/web_capture_r6.py` after Chromium recovers
+— the script now retries writes through the flicker and falls back to the
+full chromium binary.
+
+**V2 GLB:** `adri-anus-orifice-r6.glb`, 18,528,668 B,
+sha256 `83133230cc5564efe6917c261b77e736af445cd72419b9cf1486a3b893195c99`
+(release `adri-anus-orifice-r6-20261120`). 22 primitives (18 base +
+ring/tube/cap/zone), 21 materials, skin 731 joints. Zone: 217 faces, 167 blend
+verts (173 in GLB), 651 indices, COLOR_0 0.700–1.000 (mean 0.9093). Verify:
+untouched prims byte-identical; stitches 0.0 mm; cap centre err 0.0 mm,
+dia 22.0 mm; GP clearance 26.94 mm (unchanged); dense rim → Torso-3+zone
+surface max 0.0004 mm (BVH). Proofs: rest still `proof/spread_rest_cycles_r6.png`,
+open close-up `proof/spread_open_close_cycles_r6.png`, spread clip
+`proof/adri-anus-spread-r6-48f.mp4` (sha256
+`774dd0de477960b393e7106b4d9d5960ca05965c5743646b7ee8a562a5c562e6`),
+metrics `proof/spread_metrics_r6.json`.

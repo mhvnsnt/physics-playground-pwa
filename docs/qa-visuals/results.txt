@@ -1,0 +1,42 @@
+PASS | FBXLoader absent before Lab tab (lazy, as designed) | false
+PASS | ensureFBXLoader loads FBXLoader on the Models tab | true
+PASS | Monk.fbx parses + shows in the Models viewer | {"ok":true,"head":"Monk.fbx — 2 meshes, 11 clips"}
+PASS | Scarlett loads on the Models tab | Scarlett — 15 meshes, 2 clips
+PASS | all 30 newly-wired labs registered | 48 labs total
+PASS | RGBELoader present after Lab tab load | 
+PASS | capture bar present | 
+PASS | lab opens: Anatomy Reference | active=anatomy title=Anatomy Reference
+PASS | lab opens: Anatomy Layers | active=anatomylayers title=Anatomy Layers
+PASS | lab opens: Daily Life | active=scalinglife title=Daily Life
+PASS | lab opens: Town & Quests | active=scalingworld title=Town & Quests
+PASS | lab opens: Relationships & Scenes | active=scalingadult title=Relationships & Scenes
+PASS | lab opens: Pose & Photo Studio | active=scalingstudio title=Pose & Photo Studio
+PASS | lab opens: Soft Body & Motion | active=scalingphysics title=Soft Body & Motion
+PASS | lab opens: Face & Voice | active=scalingface title=Face & Voice
+PASS | lab opens: Saves & Collection | active=scalingsave title=Saves & Collection
+PASS | lab opens: Add-ons & Worlds | active=scalingplatform title=Add-ons & Worlds
+PASS | lab opens: Props & Scenes | active=collection title=Props & Scenes
+PASS | lab opens: Touch & Poke | active=touch title=Touch & Poke
+PASS | lab opens: Save & Load | active=save title=Save & Load
+PASS | lab opens: Funnel Sandbox | active=funnel title=Funnel Sandbox
+PASS | lab opens: Autonomic & Bio | active=autonomic title=Autonomic & Bio
+PASS | lab opens: Video Study | active=showcase title=Video Study console=Failed to load resource: the server responded with a status of 404 (File not found)
+PASS | lab opens: Physique Lab Video Downloader | active=videodownloader title=Physique Lab Video Downloader
+PASS | lab opens: Original Viewer | active=originalviewer title=Original Viewer
+PASS | lab opens: Mobile GLB Check | active=glbimport title=Mobile GLB Check
+PASS | lab opens: Animation Library | active=animlib title=Animation Library
+PASS | lab opens: Expansion Layers | active=expansion title=Expansion Layers
+PASS | lab opens: Game Start | active=gamestart title=Game Start
+PASS | lab opens: Lae’zel Modes | active=laezelmodes title=Lae’zel Modes
+PASS | lab opens: Organized Menus | active=menusorganized title=Organized Menus
+PASS | lab opens: Top Five Systems | active=top5 title=Top Five Systems
+PASS | lab opens: Live Minis | active=liveminis title=Live Minis
+PASS | lab opens: All Menus | active=allmenus title=All Menus
+PASS | lab opens: Live Menu | active=livemenu title=Live Menu
+PASS | lab opens: Scaling Menus | active=menusv3scaling title=Scaling Menus
+PASS | lab opens: Live World Windows | active=menusv4 title=Live World Windows
+PASS | Soft Body responds to Poke | {"engine":"xpbd","y":0.36236506700515747,"n":362,"finite":true}
+PASS | Fight & AI simulates | {"frame":33,"hpA":100,"hpB":88,"xA":-0.5266666666666674,"xB":0.42000000000000076,"over":false,"winner":null,"events":2,"clipsA":true,"clipsB":true,"running":true,"batch":null}
+PASS | capture bar Snap downloads a snapshot | playground-1795135721572.png
+PASS | video recorded | /home/ubuntu/ppp-visuals/out/28f7519fe9719089a693d7b00b7470d6.webm
+FAIL | console error | Failed to load resource: the server responded with a status of 404 (File not found)

@@ -610,3 +610,267 @@ duplicating bone-defaults). The orifice work in this round was designed to
 connect cleanly: the tube's deep end (cap, s=100 mm) is the junction, the
 Rectum bone is the anchor, and the Colon bone is already in the rig waiting
 for its segment.
+
+## Round 5 (2026-11-20) — tessellation + skin gradient + web close-up (owner: "do all of that")
+
+Owner order 2026-11-20 ~09:30 EST, on the round-4 spread clip + open
+close-up: "do all of that" — the tessellation round, the skin gradient, all
+of it — "so we can get it looking more real and realistic". And on the open
+close-up: "that looks all glitched and deformed, it doesn't look how it's
+supposed to". Follow-up ~09:35 EST, sharpening the standard: "it's not
+anatomically like soft tissue there's a lot of stuff incorrect about that"
+— the gate is not just "facets gone", the whole perianal region has to read
+as SOFT TISSUE anatomy (the way real tissue folds, drapes, and gradients),
+not just a smoother version of the same geometry. If it still reads as hard
+geometry with a texture on it, it fails, even if the facet count dropped.
+This round does all three round-4 follow-ups in one round, and gates every
+proof against that soft-tissue bar.
+
+### Round 5a — tessellation (kill the glitched/deformed open bore)
+
+The 0.45 m open close-up still read as faceted geometry in round 4 (hard
+tan triangular planes + black void). Proven cause: tessellation, not
+shading (ring/tube normals ARE smooth, adjacent-normal mean ~9.4–10.6°,
+but hard edges max 58–72° at the slit poles, only 9 ring loops / 34 radial
+segments). The fix: ANG_N 34 → 102 (3×, closed Catmull-Rom through the 34
+smoothed rim points — position + UV + weights, passes through all measured
+points exactly; sagitta max 0.436 / mean 0.093 mm), RING_LOOPS 9 → 13,
+TUBE_ST 64 → 96. Counts: ring 13×102 = 1,326 verts; tube 96×102 = 9,792;
+cap 1 + 3×102 = 307 verts (centre + 2 intermediate rings r=1/3, 2/3 + rim,
+306 faces). CTRL profile, slit ellipse (rx 0.5 / rz 6 mm), SPOT/RECTUM/AXIS,
+bones, weight logic IDENTICAL to round 4 — the opening is not redesigned.
+
+Dihedral (verify_softness, same method as the round-4 normal analysis):
+ring mean 28.1° → **2.56°**, p90 89.4° → **4.5°**, p99 33.67°, max 70.12°
+(56 edges >25°, 27 >40°, pole sector mean 6.27°); tube mean **1.45°**, p90
+4.14°, p99 8.96°, max 66.19° (9 >25°, 4 >40°); cap max **0.01°** (perfect).
+The means collapsed; the max did NOT reach the <25° target — the slit-pole
+fold (a genuine 180° turn over a short arc) still concentrates 66–70° on a
+few edges. The render is the gate (see Proof).
+
+Two verify flags, resolved by a dedicated diagnostic (diag_surface_r5.py,
+BVH closest-point, not nearest-vertex):
+- "Dense rim → Torso-3 nearest: max 1.6986 mm (expect < 0.1 mm)" is NOT a
+  defect. Dense rim → Torso-3 SURFACE distance: max **0.0004 mm**, mean
+  0.0003 mm, 0/102 over 0.5 mm. The ring sits EXACTLY on the Torso-3
+  surface. The verify number is distance-to-nearest-VERTEX, which is
+  dominated by the local mesh resolution, not by the ring/Torso-3 gap. The
+  verify check should measure surface distance, not vertex distance. The
+  seam is exact; no gap. (The verify script's threshold is wrong, not the
+  geometry — recorded here so the next round does not chase it.)
+- Cleft annulus: **27 edges with dihedral > 90° (up to 180.0°)** — REAL, in
+  the Torso-3 subdivided cleft, NOT the ring/tube. Clusters: the rim at
+  [±11.2–11.4, 175.4–176.1, 910.2–910.6] (175–176°, face areas 0.34–0.93
+  mm²) and the deep fold at [−1.6–−1.7, 138.8–143.1, 899.5–903.9]
+  (169–180°, areas 0.15–1.38 mm²). Tiny flipped triangles (sub-mm faces)
+  — the "meshing and tearing / jagged triangles" the owner named, in the
+  cleft around the rim. Same stage-1 subdivision + smooth_rim as round 4,
+  so these likely existed in round 4 too (round 4's gate passed rest at
+  1.15 m; the open close-up failed on the bore, not the cleft). Whether
+  they READ at 0.45 m is the render gate's call; if they do, the planned
+  fix is a gentle in-place Laplacian smooth of the Torso-3 annulus
+  (boundary + rim pinned, small factor) — NOT another patch.
+
+Build notes (Blender 4.0.2, not 5.2.4 — the 5.2.4 download loop proved
+ineffective against the EPERM gate, and 4.0.2 was found on disk):
+`MeshVertex.link_faces` does not exist in 4.0.2 (5.2 added it) — stage 2
+was fixed with a polygon-built vert→material map. The round-3 proof blend
+is Zstd-compressed 5.2.4 format, unreadable in 4.0.2, and the round-4 proof
+blend is gone — the proof blend is now a MINIMAL 4.0.2 build (GLB import +
+731-bone rig + 4 sphincter bones, no SQFX; the spread pass mutes SQFX and
+needs none of it). Pillow was missing from Blender 4.0.2's Python (installed
+12.3.0). The EPERM child-write flicker persisted all round — the copier,
+retry wrappers (open/save, 600 s), and the in-memory/pipe pattern carried
+the pipeline through it.
+
+### Round 5b — skin gradient (PIL write, and the dots)
+
+The UV-splat method is proven (1,013 splats, f_map max 1.0 → min
+multiplier 0.70, cosine fade to base by r=25 mm, brown shift) but round 4's
+`image.save()` wrote a CORRUPT IDAT chunk (magenta torso) and the swap was
+reverted. Round 5 writes the PNG with PIL (never Blender's `image.save()`):
+`PerianalGradientTorso.png` 1,469,878 B, 2048×2048 RGB, PIL opens + full
+decodes (valid IDAT). Verge spot-check: output R=167 / source R=238, ratio
+**0.702** (expect ~0.70). The gradient swap is restored in the splice (mat
+0 baseColorTexture → new texture 37 / image 21, mimeType image/png — the
+original torso diffuse is a JPEG, not a PNG; the first splice attempt read
+PNG IHDR bytes out of a JPEG and got garbage dimensions, fixed by decoding
+the original with PIL). The cap gradient stays.
+
+**Render finding — the gradient read as DOTS.** The first render showed the
+gradient as discrete dots (a stippled fan around the orifice, visible even
+at 1.15 m), not a smooth darkening: the 3px splat kernel left gaps between
+the Torso-3 verts' UV positions (pre-blur coverage only 6,594 px / 44% of
+the affected disc). A Gaussian blur of f_map was tried first — it merged
+the dots but diluted the verge peak (1.000 → 0.553, ratio 0.878, assert
+failed) and would have needed a profile-distorting renormalize; REVERTED.
+The clean fix: SPLAT_R_PX 3 → 8 (sigma 4px) — neighbouring splats overlap
+and fill the gaps, and the max-based accumulation keeps the verge peak at
+exactly 1.000. Result: 12,007 px darkened, f_map max 1.000, min multiplier
+0.700, verge ratio 0.702. The re-render shows a smooth, soft perianal
+darkening (no dots). The dots were a first-render finding, fixed in-round,
+not shipped.
+
+Two bugs found and fixed in the gradient script itself (both mine, in the
+r5 PIL rewrite): `u8_topdown` was never defined (the r4 script saved via
+Blender and never needed it) — the retry loop wasted 600 s retrying a
+deterministic NameError before the fix landed; the retry wrapper now
+retries ONLY OSError (the gate) and fails fast on programming errors.
+
+### Round 5c — web close-up (the environment works; round 4 was wrong)
+
+Round 4 concluded "three.js renders ALL GLBs black in the headless
+SwiftShader environment (not the GLB)". That conclusion is WRONG. The
+round-4 web dir had LOST its JS dependencies in the quota crunch (no
+three.module.min.js, no GLTFLoader.js — the imports 404'd, the viewer never
+loaded, and the screenshots captured a blank canvas; the two round-4 PNGs
+are byte-identical and contain exactly ONE colour). The round-5 diagnostic
+viewer (fixed web dir, JS present, `?glb=` param, `__diag` with readPixels
+ground truth) renders the round-4 GLB fine: loaded=true, contextLost=false,
+95,458 triangles, 21 geometries, 20 textures, readPixelsNonBg 403,447 /
+921,600, __shot 602,928 B / 25,312 unique colours, compositor identical.
+Chrome headless shell + WebGL2 + SwiftShader work — no SIGTRAP here.
+
+The 0.55 m web close-up pair is now produced (same camera, same distance):
+r4 control (`proof/web_rear_close_r4.png`, 602,928 B) vs r5
+(`proof/web_rear_close_r5.png`, 608,416 B, 26,304 unique colours, 130,410
+triangles, 21 textures). Both render. The r5 shot shows the anus as a small
+dark slit with the smooth perianal darkening; the r4 shot has no gradient.
+Job (c) is done — the web close-up is no longer unproven.
+
+### The model (round 5, final)
+
+`adri-anus-orifice-r5.glb`, 17,293,510 B,
+sha256 `9c74377fe27a995122d85958d9177f16871f8913342833c319cc995df7c0b2c0`.
+Ring 1,326 verts / tube 9,792 / cap 307 (dense counts). Torso-3 replaced
+6,261 verts (was 5,089 — the subdivided cleft). Adri Mesh 21 prims,
+materials 19, images 21 (gradient texture added), skin joints 731,
+sphincter bones 731–734. Gradient applied (mat 0 → PerianalGradientTorso).
+Verify: all structural checks PASS (prims 18→21, untouched prims
+byte-identical, ring-outer vs dense rim 0.0 mm, tube-front vs ring-inner
+0.0, cap-rim vs tube-back 0.0, cap centre exact, cap UV rings 0.1667 /
+0.3333 exact, GP_Back clearance 26.94 mm = round 4, GP pieces present).
+The only verify flag is the 1.7 mm vertex-distance number, resolved above
+(not a defect).
+
+### Opening behaviour (round 5 — preserved, measurement corrected)
+
+Spread re-shoot (48f, same harness): **1.00 → 19.40 → 34.17 mm**
+(f1 rest → f24 spread-only → f40 spread+open). Round 4 recorded 1.30 →
+19.13 → 32.93. The shift is a MEASUREMENT artifact, proven, not a
+regression: measuring the R4 GLB and the R5 GLB with the SAME 102-angle
+method gives rest x=1.00 for BOTH (r4 z=11.75, r5 z=11.84 — 0.09 mm
+apart, within the 0.1 mm bar). Round 4's 1.30 was its own 34-angle method
+snapping to verts 0.15 mm outside the slit on each side. The rest geometry
+is IDENTICAL; the r5 numbers are the more accurate measurement of the same
+geometry (rest x=1.00 exactly matches the design slit rx 0.5 mm). The
+spread/full-open shifts (+0.27 / +1.24 mm) are the same sampling effect
+(the 102-angle method catches the true pole extremes the 34-angle method
+missed). Axis probes identical to round 4 (s0 +4.4 → s100 −36.1), profile
+identical, SPOT/RECTUM unchanged — behaviour preserved. The `anus` preset's
+"honest opening numbers" are updated to 34.17 mm.
+
+### Physics re-validation (round 5)
+
+Re-extracted from the final GLB (source sha 9c74377f… in all four JSONs):
+tet 1,298 voxel nodes → **1,281** after dropping 17 isolated (5,064 tets);
+tube 9,792 / 19,380 tris; ring 1,326 / 2,448; ring outer-loop 102/102 via
+rim_dense match; axis probes identical to round 4; voxel-fill volume 34.6
+cm³ (hull 35.3). Patch 2,540 verts / 7,137 tris, shell total 16,745 tris
+(was 1,520 / 3,329, shell 12,937 — the subdivided cleft + denser ring).
+SDF grid 42×44×49, 867/1,281 nodes baselined (was 861/1,270). FSMP XML
+regenerated (15 bones / 28 constraints, source comment carries the r5 sha).
+
+XPBD tests **3/3 PASS** (89 s, node --test): rest front-station spread
+8.98 mm, mean rim radius 3.49 mm, min clearance −1.29 mm; worst case (4 mm
+rearward + 2 mm down shove, open=1): min clearance BEFORE −1.45 mm →
+AFTER **−1.00 mm** (worst during −1.39 mm) — the solve IMPROVES the
+clearance (rest-relative bar is ≤0.2 mm worse; it improved by 0.29 mm, so
+PASS); mean rim radius 3.49 → **5.42 mm (gain +1.93 mm**, was +1.61 in
+round 4); front-station spread 8.98 → 10.63 mm (gain +1.65 mm); volume
+drift **1.80%** (PASS < 3%). The test's hardcoded node/tet counts were
+updated for round 5 (1,281 / 5,064, was 1,270 / 5,010) — the first run
+failed on the count, not on physics.
+
+### Proof (own-eyes gated by the lane — PARTIAL)
+
+- Spread clip: `proof/adri-anus-spread-r5-48f.mp4` — 1280×720, 24 fps,
+  48f, h264, 174,136 B,
+  sha256 `1892294eb3f545fe35303643e37e3dddbd7feed39aaf93316aed9bf56814ae09`.
+  Opens 1.00 → 19.40 → 34.17 mm. Own-eyes (24-frame filmstrip at 8 fps):
+  the spread progresses smoothly, the opening widens monotonically, the
+  gradient is smooth in motion (no dots), no tearing, no flicker, no
+  glitches. PASS.
+- CYCLES still (rest): `proof/spread_rest_cycles_r5.png`, 1,038,674 B,
+  sha256 `c876eef72332f5b495c9c13ea87f6df5978af9939cfc2ae8af3b963b654f7361`
+  (1.15 m, rest). The anus reads as a clean small dark slit, no tearing,
+  no starburst, glute skin undisturbed. The gradient is now a smooth, soft
+  perianal darkening (the dots are gone). PASS.
+- CYCLES still (spread+open close-up): `proof/spread_open_close_cycles_r5.png`,
+  1,417,603 B,
+  sha256 `69662df882a420d06d1337dfdabd47323fe5169e427487df064ea36172059094`
+  (0.45 m, spread+open). The chaotic torn-paper facets of round 4 are GONE
+  — the bore is a clean dark hole with smooth surrounding skin, and the
+  gradient is smooth. BUT it does not yet read as SOFT TISSUE: the black
+  hole's outline is angular (hexagonal, straight edges), a flat grey/tan
+  panel sits above the hole (the upper tube wall catching light flat), and
+  a flat pink band sits below it. The tessellation moved it from
+  "glitched/deformed" to "clean but angular". PARTIAL — see Residuals.
+  This is the gate the owner set at 09:35 EST, and it is not yet met at
+  0.45 m.
+- Web close-up (0.55 m): PASS — the pair renders (see Round 5c). The r5
+  shot shows the small dark slit + smooth darkening; the r4 control has no
+  gradient. The web distance the owner sees is now proven.
+
+### Files changed in this PR (round 5)
+
+Replaces the round-4 physics files at their same paths:
+`w8w9/adri-rectum-tet.json` (1,281/5,064, source sha 9c74377f),
+`w8w9/adri-cleft-patch.json` (2,540v/7,137t, shell 16,745),
+`w8w9/adri-cleft-sdf-probes.json` (axis s0 +4.4 → s100 −36.1, unchanged),
+`w10/anus-grid.json` (ring outer-loop via dense rim 102/102, ring 1,326),
+`w10/adri-fsmp-anus.xml` (20,006 B, 15 bones / 28 constraints, source sha
+9c74377f), the `anus` preset in `squishyfx/presets/adri.json` (tet
+1,281/5,064, volume 34.6, surface 9,792/19,380, patch 2,540/7,137, SDF
+42x44x49, 867/1,281 baselined, rim gain +1.93, spread 8.98 → 10.63,
+opening 34.17 mm, status), `gradient_uv_r5.json` (new; the r4 file stays),
+the proof video/stills above, plus this report. The round-5 GLB is on the
+release (see below), not in the repo tree. The `anus` preset update is a
+pure value update (all 8 existing keys preserved, only the `anus` block
+changed).
+
+### Residuals (round 5 — named, not hidden)
+
+- **Open bore still angular at 0.45 m (the soft-tissue bar, not met):** the
+  bore went from "glitched/deformed" (round 4) to "clean but angular"
+  (round 5) — the chaotic facets are gone, the means collapsed (ring
+  28.1° → 2.56°), but the hole's outline is still hexagonal, the upper
+  tube wall reads as a flat grey/tan panel, and the mucosa band reads as a
+  flat pink strip. It does not yet read as soft tissue. The remaining hard
+  edges are the slit-pole fold (66–70°, a genuine 180° turn) and the flat
+  tube walls. More angular sampling has diminishing returns here — the next
+  step is a soft-tissue shading/profile change (e.g. a radial darkening
+  gradient inside the tube so the depth reads as soft darkness rather than
+  flat panels, and/or a re-profiled flare), which is a design change for
+  the owner's call, not another tessellation round. Named as the follow-up,
+  not hidden.
+- **27 flipped cleft triangles (up to 180°)** in the Torso-3 subdivided
+  cleft around the rim (see Round 5a). They did not read as a defect at
+  1.15 m rest or in the spread clip; whether they read at 0.45 m is
+  unproven as a separate defect (the open close-up's angularity is
+  dominated by the bore, not the cleft). Planned fix if they read: a
+  gentle in-place Laplacian smooth of the Torso-3 annulus (boundary + rim
+  pinned), NOT another patch.
+- **Gradient wing shape:** the smooth darkening follows the cleft's UV
+  layout, so it reads as two soft wings radiating from the orifice. It
+  reads as shading (not a pattern) and passed the rest gate, but the shape
+  is distinctive — a future pass could reshape the falloff to a rounder
+  halo if the owner wants it.
+- The verify script's "dense rim → Torso-3 nearest 1.7 mm" threshold is
+  wrong (measures vertex distance, not surface distance) — recorded in
+  Round 5a so the next round does not chase it.
+- Micro-crease chain at the bottom dip + top dip (round-3 residual,
+  unchanged). Cleft shell-overlap 180° edges persist (pre-existing source
+  topology). Tube surface no-snap verts 8,600/9,792 (the dense surface vs
+  the 3 mm voxel tet; the front slit is thinner than the voxel — same
+  mechanism as round 4's 1,207/2,176, scaled by the denser tube).

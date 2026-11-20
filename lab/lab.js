@@ -648,7 +648,16 @@ function enterLab(name) {
     if (modelListEl) modelListEl.style.display = MODEL_LABS[name] ? '' : 'none';
     if (ctx.model) ctx.model.visible = !!MODEL_LABS[name];
     ctx.setHint(lab.hint || '');
-    try { lab.enter(ctx); } catch (e) { labToast('Lab failed to start'); }
+    /* ENTER HOOK IS OPTIONAL (2026-11-19): panel-only labs (all 8
+     * scaling labs, Animation Library, Expansion Layers, Lae'zel
+     * Modes, Organized Menus, Scaling Menus) define buildControls
+     * and no enter function — their whole UI is the panel. Calling
+     * lab.enter unconditionally threw a TypeError for every one of
+     * them and popped a "Lab failed to start" toast over a lab that
+     * had in fact opened fine. Only a lab that HAS an enter hook
+     * which throws is a failed start. Same shape as the
+     * buildControls guard above. */
+    if (lab.enter) { try { lab.enter(ctx); } catch (e) { labToast('Lab failed to start'); } }
     fitLab();
   }
   if (name === 'menusv6') {

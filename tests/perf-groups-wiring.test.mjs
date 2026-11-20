@@ -15,6 +15,10 @@
 // every group file as a plain <script>, where `export`/`import`
 // is a syntax error that pops the load-error panel over the Lab
 // tab (2026-11-19: lab-life-systems.js + tween-18.0.0.js).
+// (9) enterLab only calls a lab's enter hook when it exists —
+// panel-only labs (the 8 scaling labs + 5 more) define no enter
+// function, and an unguarded call threw a TypeError that popped a
+// "Lab failed to start" toast over a lab that had opened fine.
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -96,6 +100,14 @@ groupFiles.forEach(function (f) {
 });
 check('perf-boot: no grouped file uses top-level module syntax', moduleSyntax.length === 0,
   moduleSyntax.length ? ('module syntax in: ' + moduleSyntax.join(', ')) : 'all classic scripts');
+
+/* --- 9. enterLab guards the optional enter hook --- */
+// enterLab calls lab.enter(ctx) for the lab being opened. Panel-only
+// labs have no enter function, so the call must be guarded —
+// otherwise every panel-only lab throws a TypeError and shows a
+// "Lab failed to start" toast over a lab that opened fine.
+check('lab.js: enterLab guards the optional enter hook',
+  labJs.includes('if (lab.enter)') && labJs.includes("labToast('Lab failed to start')"));
 
 console.log(fails ? '\n' + fails + ' FAILURES' : '\nALL PERF-GROUP WIRING CHECKS PASSED');
 process.exit(fails ? 1 : 0);

@@ -6,10 +6,18 @@ name: face-hub-render
 # GL (llvmpipe) with no GPU, slower per frame but the matrix parallelises it.
 # Scratch branch only (ceiling/face-hub-render-ci) — NOT part of the PR.
 on:
+  # workflow_dispatch kept for later use, but the current PAT lacks the
+  # `workflow` scope (dispatch 403s) — runs are triggered by PUSH to this
+  # branch. The matrix is a literal list edited per run: [8] = test chunk,
+  # full list = all remaining chunks 8..184.
+  push:
+    branches: [ceiling/face-hub-render-ci]
+    paths:
+      - '.github/workflows/face-hub-render.yml'
   workflow_dispatch:
     inputs:
       chunk_starts:
-        description: 'JSON array of chunk start frames (each chunk = 8 frames, e.g. [8] or [8,16,24,32,40,48,56,64,72,80,88,96,104,112,120,128,136,144,152,160,168,176,184])'
+        description: 'JSON array of chunk start frames (each chunk = 8 frames)'
         required: true
         default: '[8]'
         type: string
@@ -20,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        start: ${{ fromJSON(inputs.chunk_starts) }}
+        start: [8]
     steps:
       - uses: actions/checkout@v4
         with:

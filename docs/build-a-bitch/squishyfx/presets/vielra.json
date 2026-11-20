@@ -2,7 +2,7 @@
  "schema": "squishyfx-native-preset/v1",
  "model": "Vielra",
  "licence": "CC0",
- "note": "W17 roll-out 2026-11-16: zones measured from this model's own bone weights; collision capsules by the p25 estimator; tongue tet by convex-hull voxel fill (Adri method); FEBio BLOCKED.",
+ "note": "W17 roll-out 2026-11-16: zones measured from this model's own bone weights; collision capsules by the p25 estimator; tongue tet by convex-hull voxel fill (Adri method); FEBio BLOCKED. L4 2026-11-17: `physbones` block added (VRCPhysBone v1.1 parameter model verbatim; values our tuning).",
  "zones": [
   {
    "zone": "breasts_L",
@@ -262,6 +262,282 @@
   "known_gaps": [
    "Torso capsule radii still fat (spine 0.121 m, chest 0.107 m) \u2014 BVH depth is the arbiter; do not hand-shrink.",
    "Static-capsule sliding: the capsule friction anchor persists while in contact (correct for moving colliders via advection); a capsule held static against skin pins the skin within mu*pen of first contact. Live harness capsules are bone-driven (never static long), so this is a documented gap, not a blocker."
+  ]
+ },
+ "physbones": {
+  "version": "1.1",
+  "source": "VRChat VRCPhysBone v1.1 (PhysBones + SquishyBones) \u2014 parameter model copied VERBATIM (names + ranges) from the public VRChat Creator docs, https://creators.vrchat.com/common-components/physbones/ (read 2026-11-17). PhysBones is a FREE native VRChat SDK component (not paid); our implementation is original JS in lab/core/jiggle-engine.js (clean-room, no VRChat code). All VALUES below are our own per-model tuning derived from this preset's measured zones (stiffness/damping) and collision capsules (p25 estimator) \u2014 never VRChat's. Schema stays squishyfx-native-preset/v1: same file, same schema string (W7/W8/W9 precedent: collision/tongue/fsmp top-level keys).",
+  "defaults": {
+   "integrationType": "Simplified",
+   "pull": 0.5,
+   "spring": 0.5,
+   "momentum": 0.5,
+   "stiffness": 0.0,
+   "gravity": 0.35,
+   "gravityFalloff": 0.5,
+   "immobileType": "All Motion",
+   "immobile": 0.1,
+   "limitType": "Angle",
+   "maxAngle": 45,
+   "maxPitch": 180,
+   "maxYaw": 90,
+   "rotation": {
+    "pitch": 0,
+    "yaw": 0,
+    "roll": 0
+   },
+   "radius": 0.03,
+   "allowCollision": "True",
+   "colliders": [],
+   "stretchMotion": 0.5,
+   "maxStretch": 1.12,
+   "maxSquish": 0.88,
+   "allowGrabbing": "True",
+   "allowPosing": "True",
+   "grabMovement": 0.5,
+   "snapToHand": false,
+   "parameter": "",
+   "isAnimated": false,
+   "resetWhenDisabled": false,
+   "multiChildType": "Ignore",
+   "ignoreOtherPhysBones": true,
+   "endpointPosition": [
+    0,
+    0,
+    0
+   ]
+  },
+  "chains": [
+   {
+    "rootTransform": "DEF-breast.L",
+    "zone": "breasts_L",
+    "parameter": "BreastL",
+    "integrationType": "Simplified",
+    "pull": 0.45,
+    "spring": 0.45,
+    "momentum": 0.45,
+    "gravity": 0.35,
+    "gravityFalloff": 0.5,
+    "immobileType": "All Motion",
+    "immobile": 0.1,
+    "limitType": "Angle",
+    "maxAngle": 45,
+    "radius": 0.04,
+    "allowCollision": "True",
+    "colliders": [
+     "chest",
+     "spine",
+     "hips"
+    ],
+    "stretchMotion": 0.6,
+    "maxStretch": 1.15,
+    "maxSquish": 0.85,
+    "allowGrabbing": "True",
+    "allowPosing": "True",
+    "grabMovement": 0.5,
+    "snapToHand": false,
+    "isAnimated": false,
+    "resetWhenDisabled": false,
+    "source": "DEF-breast.L chain; zone breasts_L stiffness 0.45/damping 0.55 (preset). Breast verts: preset says L 752 / R 750; W15 measured 761 / 757 \u2014 9-vert method difference, recorded, not resolved by hand."
+   },
+   {
+    "rootTransform": "DEF-breast.R",
+    "zone": "breasts_R",
+    "parameter": "BreastR",
+    "integrationType": "Simplified",
+    "pull": 0.45,
+    "spring": 0.45,
+    "momentum": 0.45,
+    "gravity": 0.35,
+    "gravityFalloff": 0.5,
+    "immobileType": "All Motion",
+    "immobile": 0.1,
+    "limitType": "Angle",
+    "maxAngle": 45,
+    "radius": 0.04,
+    "allowCollision": "True",
+    "colliders": [
+     "chest",
+     "spine",
+     "hips"
+    ],
+    "stretchMotion": 0.6,
+    "maxStretch": 1.15,
+    "maxSquish": 0.85,
+    "allowGrabbing": "True",
+    "allowPosing": "True",
+    "grabMovement": 0.5,
+    "snapToHand": false,
+    "isAnimated": false,
+    "resetWhenDisabled": false,
+    "source": "DEF-breast.R chain; mirror of breasts_L."
+   },
+   {
+    "rootTransform": "DEF-thigh.L",
+    "zone": "thighs",
+    "parameter": "ThighL",
+    "integrationType": "Simplified",
+    "pull": 0.6,
+    "spring": 0.4,
+    "momentum": 0.4,
+    "gravity": 0.2,
+    "gravityFalloff": 0.6,
+    "immobileType": "All Motion",
+    "immobile": 0.2,
+    "limitType": "Angle",
+    "maxAngle": 35,
+    "radius": 0.05,
+    "allowCollision": "True",
+    "colliders": [
+     "thighL",
+     "hips"
+    ],
+    "stretchMotion": 0.3,
+    "maxStretch": 1.08,
+    "maxSquish": 0.92,
+    "allowGrabbing": "False",
+    "allowPosing": "False",
+    "grabMovement": 0.0,
+    "snapToHand": false,
+    "isAnimated": true,
+    "resetWhenDisabled": false,
+    "source": "DEF-thigh.L chain; zone thighs stiffness 0.5/damping 0.55, 1872 verts L (W15). isAnimated is ON: the thigh carries animation, and PhysBones requires Is Animated for animated bones. VRChat cautions against humanoid bones as PhysBone roots \u2014 this chain roots on the DEF thigh (not a VRChat avatar root); the caution is logged, the chain stays."
+   },
+   {
+    "rootTransform": "DEF-thigh.R",
+    "zone": "thighs",
+    "parameter": "ThighR",
+    "integrationType": "Simplified",
+    "pull": 0.6,
+    "spring": 0.4,
+    "momentum": 0.4,
+    "gravity": 0.2,
+    "gravityFalloff": 0.6,
+    "immobileType": "All Motion",
+    "immobile": 0.2,
+    "limitType": "Angle",
+    "maxAngle": 35,
+    "radius": 0.05,
+    "allowCollision": "True",
+    "colliders": [
+     "thighR",
+     "hips"
+    ],
+    "stretchMotion": 0.3,
+    "maxStretch": 1.08,
+    "maxSquish": 0.92,
+    "allowGrabbing": "False",
+    "allowPosing": "False",
+    "grabMovement": 0.0,
+    "snapToHand": false,
+    "isAnimated": true,
+    "resetWhenDisabled": false,
+    "source": "DEF-thigh.R chain; mirror of thigh_L."
+   }
+  ],
+  "colliders": [
+   {
+    "name": "chest",
+    "shape": "capsule",
+    "bone": "DEF-spine.003",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "radius": 0.0503,
+    "height": 0.2269,
+    "source": "Preset collision.capsules.chest (p25 estimator, n=956): DEF-spine.003 -> DEF-spine.006, radius_m 0.0503, seg_len_m 0.2269."
+   },
+   {
+    "name": "spine",
+    "shape": "sphere",
+    "bone": "DEF-spine.001",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "radius": 0.0574,
+    "source": "Preset collision.capsules.spine radius_m 0.0574 (sphere form; the capsule axis is not measured for this entry)."
+   },
+   {
+    "name": "hips",
+    "shape": "sphere",
+    "bone": "DEF-spine",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "radius": 0.0287,
+    "source": "Preset collision.capsules.hips radius_m 0.0287 (sphere form)."
+   },
+   {
+    "name": "thighL",
+    "shape": "capsule",
+    "bone": "DEF-thigh.L",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "radius": 0.0787,
+    "height": 0.3781,
+    "source": "Preset collision.capsules.thighL (p25, n=1712): DEF-thigh.L -> DEF-shin.L, radius_m 0.0787, seg_len_m 0.3781."
+   },
+   {
+    "name": "thighR",
+    "shape": "capsule",
+    "bone": "DEF-thigh.R",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": {
+     "pitch": 0,
+     "yaw": 0,
+     "roll": 0
+    },
+    "radius": 0.0786,
+    "height": 0.3781,
+    "source": "Preset collision.capsules.thighR (p25, n=1695): DEF-thigh.R -> DEF-shin.R, radius_m 0.0786, seg_len_m 0.3781."
+   },
+   {
+    "name": "floor",
+    "shape": "plane",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "radius": 0.0,
+    "source": "Ground plane y=0, normal +Y (model space; the model stands on it). No bone \u2014 absolute position."
+   }
+  ],
+  "notes": [
+   "Immobile 'World' is a recorded approximation in our engine: the engine has no separate locomotion channel, so World damps the same root delta as All Motion (see lab/core/jiggle-engine.js step()).",
+   "Per-component hard limit in VRChat is 256 transforms; our longest chain is 4 bones, far under it. Quest hard limits do not apply to this engine; noted for parity.",
+   "Capsule colliders below use world +Y as the capsule axis at rest (rotation 0). The axis does not track bone rotation \u2014 a known approximation, logged here; the collider CENTRE is bone-anchored and does track the bone.",
+   "A sustained hard shove can flip a short chain segment inside-out; set an Angle limit (as the breast/thigh chains below do) where that must not happen. See the engine test (jiggle-engine.physbones.test.mjs \u00a73 note).",
+   "Zones with NO PhysBone chain (region masks, not bone chains): glutes (no butt bones on this rig \u2014 W15 confirms R6 gap 3), belly (abdomen region mask), face_cheek_R (body-mesh cheek patch, 1063 verts). Their motion stays on the SquishyFX zone sim; if butt bones are ever added, add chains here \u2014 do not wire a chain onto a mask.",
+   "Neck capsule omitted: preset collision.capsules.neck carries no radius_m (null) \u2014 no value invented."
   ]
  },
  "tongue": {

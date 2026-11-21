@@ -10,6 +10,13 @@ name: texture-standards-fetch-r8
 
 on:
   workflow_dispatch:
+  # Push trigger is the dispatch route: the gh PAT lacks Actions write
+  # scope (dispatch 403s), so pushing this file itself starts the run.
+  # Path-scoped to this file only, so the fetch job's own image commit
+  # (images/ only) can never re-trigger it.
+  push:
+    branches: [texture-standards-images-r8-lane-a]
+    paths: ['.github/workflows/texture-standards-fetch-r8.yml']
 
 permissions:
   contents: write

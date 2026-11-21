@@ -216,6 +216,146 @@ window.PROPS_DATA = {
       "physics_class": "rigid"
     },
     {
+      "name": "drawer_cabinet",
+      "label": "Drawer Cabinet",
+      "author": "Ulan Cabanilla",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/drawer_cabinet",
+      "intended_test": "bedroom dresser: standing/collision footprint",
+      "file": "content/props/drawer_cabinet.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "modern_ceiling_lamp_01",
+      "label": "Modern Ceiling Lamp 01",
+      "author": "James Ray Cock",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/modern_ceiling_lamp_01",
+      "intended_test": "ceiling lamp: hanging mount, room lighting dressing",
+      "file": "content/props/modern_ceiling_lamp_01.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "potted_plant_04",
+      "label": "Potted Plant 04",
+      "author": "James Ray Cock",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/potted_plant_04",
+      "intended_test": "small plant dressing: corner placement, collision footprint",
+      "file": "content/props/potted_plant_04.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "sofa_02",
+      "label": "Sofa 02",
+      "author": "Kirill Sannikov",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/sofa_02",
+      "intended_test": "second sofa: seating/collision footprint, living-room layout",
+      "file": "content/props/sofa_02.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "coffee_table_round_01",
+      "label": "Coffee Table (Round) 01",
+      "author": "Ulan Cabanilla",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/coffee_table_round_01",
+      "intended_test": "round coffee table: flat-surface stacking, collision footprint",
+      "file": "content/props/coffee_table_round_01.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "modern_wooden_cabinet",
+      "label": "Modern Wooden Cabinet",
+      "author": "Patrik Pangerl",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/modern_wooden_cabinet",
+      "intended_test": "kitchen low cabinet: standing/collision footprint",
+      "file": "content/props/modern_wooden_cabinet.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "painted_wooden_cabinet_02",
+      "label": "Painted Wooden Cabinet 02",
+      "author": "Kirill Sannikov",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/painted_wooden_cabinet_02",
+      "intended_test": "tall kitchen cabinet: standing/collision footprint",
+      "file": "content/props/painted_wooden_cabinet_02.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "street_lamp_01",
+      "label": "Street Lamp 01",
+      "author": "Josh Dean",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/street_lamp_01",
+      "intended_test": "street lamp: tall standing prop, sidewalk placement",
+      "file": "content/props/street_lamp_01.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "modular_street_seating",
+      "label": "Modular Street Seating",
+      "author": "Stuart Attenborrow",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/modular_street_seating",
+      "intended_test": "street seating: long bench, sidewalk collision",
+      "file": "content/props/modular_street_seating.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "rollershutter_door",
+      "label": "Rollershutter Door",
+      "author": "MP",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/rollershutter_door",
+      "intended_test": "shop shutter door: facade placement, doorway scale reference",
+      "file": "content/props/rollershutter_door.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "Shelf_01",
+      "label": "Shelf 01",
+      "author": "Gabriel Radić",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/Shelf_01",
+      "intended_test": "shop shelving: standing/collision footprint",
+      "file": "content/props/Shelf_01.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "GothicCabinet_01",
+      "label": "Gothic Cabinet 01",
+      "author": "Kirill Sannikov",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/GothicCabinet_01",
+      "intended_test": "display cabinet: standing/collision footprint, store layout",
+      "file": "content/props/GothicCabinet_01.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "Barrel_01",
+      "label": "Barrel 01",
+      "author": "Jorge Camacho",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/Barrel_01",
+      "intended_test": "shop/street barrel: rolling/collision footprint",
+      "file": "content/props/Barrel_01.glb",
+      "physics_class": "rigid"
+    },
+    {
+      "name": "hanging_industrial_lamp",
+      "label": "Hanging Industrial Lamp",
+      "author": "Kuutti Siitonen",
+      "license": "CC0 (Poly Haven)",
+      "source_url": "https://polyhaven.org/a/hanging_industrial_lamp",
+      "intended_test": "hallway hanging lamp: ceiling mount, corridor dressing",
+      "file": "content/props/hanging_industrial_lamp.glb",
+      "physics_class": "rigid"
+    },
+    {
       "name": "Sofa_01",
       "label": "Sofa 01",
       "author": "Kirill Sannikov",

@@ -1,0 +1,576 @@
+{
+ "lane": "L6c CEILING-COMPLETION",
+ "date": "2026-11-17",
+ "base": "origin/main 82417c6 (#239)",
+ "shells": [
+  {
+   "file": "docs/build-a-bitch/realism-stack/rooms/room-bedroom.glb",
+   "bytes": 10083340,
+   "sha256": "0d1d4ea039cf24d63eb89693d8e83a3e1156513df5c6ed3880cf7ad6770086d5",
+   "dims_m": [
+    5.0,
+    4.0,
+    3.0
+   ],
+   "objects": 10,
+   "source": "scripted Blender 4.0.2 build (tools/build_shells.py), ambientCG PBR embedded",
+   "licence": "CC0 (ambientCG textures) \u2014 shell geometry is original scripted architecture"
+  },
+  {
+   "file": "docs/build-a-bitch/realism-stack/rooms/room-living.glb",
+   "bytes": 5059504,
+   "sha256": "8713d96effe02b91d3dc87e3f7a27bdf77b2ac0ea38756a8c9aca69464833e49",
+   "dims_m": [
+    6.0,
+    5.0,
+    3.0
+   ],
+   "objects": 10,
+   "source": "scripted Blender 4.0.2 build (tools/build_shells.py), ambientCG PBR embedded",
+   "licence": "CC0 (ambientCG textures) \u2014 shell geometry is original scripted architecture"
+  },
+  {
+   "file": "docs/build-a-bitch/realism-stack/rooms/room-kitchen.glb",
+   "bytes": 12550652,
+   "sha256": "e3e994df017bb884d799ecd0759a735e0f4e981b367ae6c6cd4b606c07471e89",
+   "dims_m": [
+    5.0,
+    4.0,
+    3.0
+   ],
+   "objects": 18,
+   "source": "scripted Blender 4.0.2 build (tools/build_shells.py), ambientCG PBR embedded",
+   "licence": "CC0 (ambientCG textures) \u2014 shell geometry is original scripted architecture"
+  },
+  {
+   "file": "docs/build-a-bitch/realism-stack/rooms/room-street.glb",
+   "bytes": 16846680,
+   "sha256": "30c431fae506b12a7fad46dccb4b609f717204f63d77a549c3566aec15aaaad4",
+   "dims_m": [
+    20.0,
+    8.0,
+    3.0
+   ],
+   "objects": 9,
+   "source": "scripted Blender 4.0.2 build (tools/build_shells.py), ambientCG PBR embedded",
+   "licence": "CC0 (ambientCG textures) \u2014 shell geometry is original scripted architecture"
+  },
+  {
+   "file": "docs/build-a-bitch/realism-stack/rooms/room-store.glb",
+   "bytes": 14125072,
+   "sha256": "4dee73d316db576f9fc5252f700eea7decdd2f235ffa6d51d8951434bf5b829b",
+   "dims_m": [
+    6.0,
+    5.0,
+    3.4
+   ],
+   "objects": 9,
+   "source": "scripted Blender 4.0.2 build (tools/build_shells.py), ambientCG PBR embedded",
+   "licence": "CC0 (ambientCG textures) \u2014 shell geometry is original scripted architecture"
+  },
+  {
+   "file": "docs/build-a-bitch/realism-stack/rooms/room-hallway.glb",
+   "bytes": 12927588,
+   "sha256": "227d481477dad31592ee2a6a22ad8368c7c14273d90e341ac8882f2b7dbdfbf3",
+   "dims_m": [
+    8.0,
+    1.6,
+    2.8
+   ],
+   "objects": 14,
+   "source": "scripted Blender 4.0.2 build (tools/build_shells.py), ambientCG PBR embedded",
+   "licence": "CC0 (ambientCG textures) \u2014 shell geometry is original scripted architecture"
+  }
+ ],
+ "props_new": [
+  {
+   "file": "content/props/drawer_cabinet.glb",
+   "bytes": 1180580,
+   "sha256": "849dd0eddf7d99aeb809e85f05c0ca90cc7b062b115f99fdf6d230fa71bb6033",
+   "tris": 26406,
+   "size_m": [
+    1.1411,
+    1.8813,
+    0.4881
+   ],
+   "source": "https://polyhaven.org/a/drawer_cabinet",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/modern_ceiling_lamp_01.glb",
+   "bytes": 471220,
+   "sha256": "b72f67122bc5c352b68556d6eaf44a8d97bc06ccae1c1c2e0123ef609b4b3a1f",
+   "tris": 5602,
+   "size_m": [
+    0.4316,
+    0.9516,
+    0.4317
+   ],
+   "source": "https://polyhaven.org/a/modern_ceiling_lamp_01",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/potted_plant_04.glb",
+   "bytes": 1012692,
+   "sha256": "e4ceb08d7198285532aa55f48b469d034cc6a84bfbd792ec938954ace964e966",
+   "tris": 8929,
+   "size_m": [
+    0.1679,
+    0.2675,
+    0.1848
+   ],
+   "source": "https://polyhaven.org/a/potted_plant_04",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/sofa_02.glb",
+   "bytes": 476188,
+   "sha256": "0d849ce9eb98f583df34708eedad99c8174f98489b358c3028d3add0878c8e7a",
+   "tris": 2728,
+   "size_m": [
+    1.8072,
+    0.7095,
+    0.8178
+   ],
+   "source": "https://polyhaven.org/a/sofa_02",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/coffee_table_round_01.glb",
+   "bytes": 635428,
+   "sha256": "1d7c1a423c7c089f7104af31e747738a61969ffef99e534fabed38c7bd541e42",
+   "tris": 4044,
+   "size_m": [
+    1.3013,
+    0.491,
+    1.3013
+   ],
+   "source": "https://polyhaven.org/a/coffee_table_round_01",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/modern_wooden_cabinet.glb",
+   "bytes": 1740288,
+   "sha256": "f5b63c40df5aa270b9cc7113987a2972503afe1f024f0f0cf82631eda8853c82",
+   "tris": 24976,
+   "size_m": [
+    2.44,
+    0.6802,
+    0.6844
+   ],
+   "source": "https://polyhaven.org/a/modern_wooden_cabinet",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/painted_wooden_cabinet_02.glb",
+   "bytes": 581004,
+   "sha256": "e48eb8fdb31e749d3df348933b054602dab7cbda11ca10a083ce2429d6c4a838",
+   "tris": 966,
+   "size_m": [
+    1.068,
+    3.0043,
+    0.6544
+   ],
+   "source": "https://polyhaven.org/a/painted_wooden_cabinet_02",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/street_lamp_01.glb",
+   "bytes": 1257068,
+   "sha256": "a04b372899bcf23a31fc456ab186f004d49c4055e70fd526af4ae68a729ff580",
+   "tris": 30610,
+   "size_m": [
+    0.7043,
+    3.8706,
+    0.3865
+   ],
+   "source": "https://polyhaven.org/a/street_lamp_01",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/modular_street_seating.glb",
+   "bytes": 3220240,
+   "sha256": "38b735fccd4184f689c012bb2136fba2a07ccd753b92335e0c780a01edcd1095",
+   "tris": 25156,
+   "size_m": [
+    1.8624,
+    0.7334,
+    1.1694
+   ],
+   "source": "https://polyhaven.org/a/modular_street_seating",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/rollershutter_door.glb",
+   "bytes": 950256,
+   "sha256": "74b1d77bc2f0b65636bfe45fd684c20c1d870cbb7f7e96dcad1cf651ca91d26d",
+   "tris": 1104,
+   "size_m": [
+    1.08,
+    2.4,
+    0.3001
+   ],
+   "source": "https://polyhaven.org/a/rollershutter_door",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/Shelf_01.glb",
+   "bytes": 688868,
+   "sha256": "8ce98931e7d58cdb02332623727388f7d838e1a1efba09bee0682f806450b33c",
+   "tris": 182,
+   "size_m": [
+    1.0034,
+    2.0803,
+    0.257
+   ],
+   "source": "https://polyhaven.org/a/Shelf_01",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/GothicCabinet_01.glb",
+   "bytes": 1068560,
+   "sha256": "cacc79e03c4e8126cc5ed5ad0fd6881b7d622b7fd840ac208b84213cf97ce838",
+   "tris": 12170,
+   "size_m": [
+    1.7191,
+    2.8096,
+    1.0156
+   ],
+   "source": "https://polyhaven.org/a/GothicCabinet_01",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/Barrel_01.glb",
+   "bytes": 776180,
+   "sha256": "2ce5562c426007d4f1d529f40ff6c8a364622c98f7a7272a30d55f0ea9389349",
+   "tris": 2682,
+   "size_m": [
+    0.563,
+    0.88,
+    0.563
+   ],
+   "source": "https://polyhaven.org/a/Barrel_01",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  },
+  {
+   "file": "content/props/hanging_industrial_lamp.glb",
+   "bytes": 1398968,
+   "sha256": "d6e142cd95cf9605d1d0b82a2b282ba9fd2cf919d2e58c59e38d970b16bb76da",
+   "tris": 9530,
+   "size_m": [
+    0.5496,
+    1.3554,
+    0.5496
+   ],
+   "source": "https://polyhaven.org/a/hanging_industrial_lamp",
+   "licence": "CC0 1.0",
+   "conversion": "three r147 GLTFExporter {binary:true}, 1K textures, headless Chromium"
+  }
+ ],
+ "props_already_on_main": [
+  {
+   "file": "content/props/side_table_01.glb",
+   "bytes_on_main": 552728,
+   "sha256_on_main": "e0ece0c5085371faa5c14075e23dd1c3a298193760d255ab043039b5a91a0696",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/ornate_mirror_01.glb",
+   "bytes_on_main": 710140,
+   "sha256_on_main": "9685c18e32b2bd8ec194de4be27263d1273a399ab37cccfaff2d37c0a3865c48",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/modern_coffee_table_01.glb",
+   "bytes_on_main": 604028,
+   "sha256_on_main": "5d3afd48c2ececd38220e2b8afb95c4320edd6228e585c9c5801c7edfd2f4389",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/dining_table.glb",
+   "bytes_on_main": 2282336,
+   "sha256_on_main": "be7cdeddc632eeddfd0826c14a56d1dec827a1f470acc75ec2611c8dd8dbc8e3",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/dining_chair_02.glb",
+   "bytes_on_main": 920096,
+   "sha256_on_main": "3b548b21fb89defc5708db46c0e9a048497b014329d510cbf8e7eb3ce1bbffa3",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/wooden_bookshelf_worn.glb",
+   "bytes_on_main": 1334964,
+   "sha256_on_main": "002e1a4b8a224ebdd6c0c6ae68ec8f85068d860736bed8918e46739de4502610",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/GothicBed_01.glb",
+   "bytes_on_main": 1154248,
+   "sha256_on_main": "ce29970391705a13553c3c1ad886b205696c60a41174004cc612a5f19865452e",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/Sofa_01.glb",
+   "bytes_on_main": 516996,
+   "sha256_on_main": "15c4e0560fcdc0f8d0f09aea5d0e7748e9c36eb3a3fe69448c72235b67345e28",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/lampRoundTable.glb",
+   "bytes_on_main": 6604,
+   "sha256_on_main": "75bb644caaa3da003b4fcad7a931722dd61cd2858aab70cf660021d5061fa1b2",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/throw_pillows_01.glb",
+   "bytes_on_main": 1192668,
+   "sha256_on_main": "69d40a8d6d475014ea0c8efb2246799e87a1b4f944e1ed3c17a9e3ede8ffede7",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/ArmChair_01.glb",
+   "bytes_on_main": 768184,
+   "sha256_on_main": "b94c509feec89be4895529807d6c0258124f656d9bee91088d0e260c3c529a26",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  },
+  {
+   "file": "content/props/ceramic_vase_01.glb",
+   "bytes_on_main": 417476,
+   "sha256_on_main": "87084135ff033291b7f2958d00e5a4f963706d393eed1b2039a8712ed7de2f71",
+   "note": "already on main \u2014 verified present, NOT re-landed; L6c conversion matches by tris+bbox"
+  }
+ ],
+ "gso": [
+  {
+   "file": "content/props/dishware_mug_a01.glb",
+   "bytes": 161552,
+   "sha256": "a9239eb518b79ef9f1863aaaaf063d25e5cd8b39b11130bfb2835e5e52461794",
+   "sha256_on_main": "a9239eb518b79ef9f1863aaaaf063d25e5cd8b39b11130bfb2835e5e52461794",
+   "match_main": true,
+   "tris": 11876,
+   "size_m": [
+    0.1144,
+    0.08,
+    0.0902
+   ],
+   "source": "https://huggingface.co/datasets/g-ronimo/objects (Google Scanned Objects)",
+   "licence": "CC BY 4.0",
+   "note": "HF mirror file as-downloaded by W19 (PR #202); L6c copies sha-match W19 measurements.json AND main"
+  },
+  {
+   "file": "content/props/dishware_bowl_a01.glb",
+   "bytes": 208848,
+   "sha256": "78c502fabc8454349a29ff523aac878397dc4d8e7d4db064072c65497f4a028f",
+   "sha256_on_main": "78c502fabc8454349a29ff523aac878397dc4d8e7d4db064072c65497f4a028f",
+   "match_main": true,
+   "tris": 11008,
+   "size_m": [
+    0.1627,
+    0.0548,
+    0.1627
+   ],
+   "source": "https://huggingface.co/datasets/g-ronimo/objects (Google Scanned Objects)",
+   "licence": "CC BY 4.0",
+   "note": "HF mirror file as-downloaded by W19 (PR #202); L6c copies sha-match W19 measurements.json AND main"
+  },
+  {
+   "file": "content/props/dishware_cup_tea_a01.glb",
+   "bytes": 115872,
+   "sha256": "2f7bf341abbdb9048b4a6cbedeb86bbba14892affb5c52e96f8a498767375b9c",
+   "sha256_on_main": "2f7bf341abbdb9048b4a6cbedeb86bbba14892affb5c52e96f8a498767375b9c",
+   "match_main": true,
+   "tris": 6760,
+   "size_m": [
+    0.1188,
+    0.1019,
+    0.0842
+   ],
+   "source": "https://huggingface.co/datasets/g-ronimo/objects (Google Scanned Objects)",
+   "licence": "CC BY 4.0",
+   "note": "HF mirror file as-downloaded by W19 (PR #202); L6c copies sha-match W19 measurements.json AND main"
+  },
+  {
+   "file": "content/props/dishware_glass_8oz_a01.glb",
+   "bytes": 34556,
+   "sha256": "9c3795d4fff534688935cfe2dcfb96f624dca40d68f39013b1a799d278a431e1",
+   "sha256_on_main": "9c3795d4fff534688935cfe2dcfb96f624dca40d68f39013b1a799d278a431e1",
+   "match_main": true,
+   "tris": 11520,
+   "size_m": [
+    0.0662,
+    0.1004,
+    0.0662
+   ],
+   "source": "https://huggingface.co/datasets/g-ronimo/objects (Google Scanned Objects)",
+   "licence": "CC BY 4.0",
+   "note": "HF mirror file as-downloaded by W19 (PR #202); L6c copies sha-match W19 measurements.json AND main"
+  },
+  {
+   "file": "content/props/dishware_plastic_smallPlate_a01.glb",
+   "bytes": 66584,
+   "sha256": "2ddff6c74e67f4f9b578a1e39ad9dd89913e7c1b259b51baf1c16cfaf87c1193",
+   "sha256_on_main": "2ddff6c74e67f4f9b578a1e39ad9dd89913e7c1b259b51baf1c16cfaf87c1193",
+   "match_main": true,
+   "tris": 18160,
+   "size_m": [
+    0.0992,
+    0.0455,
+    0.0992
+   ],
+   "source": "https://huggingface.co/datasets/g-ronimo/objects (Google Scanned Objects)",
+   "licence": "CC BY 4.0",
+   "note": "HF mirror file as-downloaded by W19 (PR #202); L6c copies sha-match W19 measurements.json AND main"
+  },
+  {
+   "file": "content/props/food_beverage_beerBottle_a01.glb",
+   "bytes": 122192,
+   "sha256": "515f7c7477103320845e8d1313caa06bc8bd555c20d6f7aea0af7045d55fca44",
+   "sha256_on_main": "515f7c7477103320845e8d1313caa06bc8bd555c20d6f7aea0af7045d55fca44",
+   "match_main": true,
+   "tris": 8856,
+   "size_m": [
+    0.06,
+    0.2215,
+    0.06
+   ],
+   "source": "https://huggingface.co/datasets/g-ronimo/objects (Google Scanned Objects)",
+   "licence": "CC BY 4.0",
+   "note": "HF mirror file as-downloaded by W19 (PR #202); L6c copies sha-match W19 measurements.json AND main"
+  }
+ ],
+ "ambientcg_sources": [
+  {
+   "file": "Asphalt031_1K-JPG.zip",
+   "sha256": "f98114b8fb083fc65925c3b4568b131e37c9a23357d432a16e59676dbc69f964",
+   "source": "https://ambientcg.com/get?file=Asphalt031_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Bricks060_1K-JPG.zip",
+   "sha256": "e8dce6fd843fce863bd60aa118ae904d52cef020b4db7d343a2e389fc489ac6f",
+   "source": "https://ambientcg.com/get?file=Bricks060_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Concrete048_1K-JPG.zip",
+   "sha256": "af13b985a7a72c89f2a8e0c8ef5651a8f13126bf792b5ca5f6a0861712156df6",
+   "source": "https://ambientcg.com/get?file=Concrete048_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Fabric019_1K-JPG.zip",
+   "sha256": "a6a9310516750214fc4e3e9e05269035d76670223c45d7810f3d89ad67b46562",
+   "source": "https://ambientcg.com/get?file=Fabric019_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Fabric030_1K-JPG.zip",
+   "sha256": "82d4d00ccf901cf4707c5489005945ab8574933fc60437e26c6737f0436699e0",
+   "source": "https://ambientcg.com/get?file=Fabric030_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Marble012_1K-JPG.zip",
+   "sha256": "b04384c6d49ce73baeb70db7ea4abfe9948fc9b74b9fd92c3766970662bf2c43",
+   "source": "https://ambientcg.com/get?file=Marble012_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Metal009_1K-JPG.zip",
+   "sha256": "1b1970219b40fe707e7194b28702f1a65b0d227bbea56da69dfbc8d8b5cfcb5e",
+   "source": "https://ambientcg.com/get?file=Metal009_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "PavingStones070_1K-JPG.zip",
+   "sha256": "84be05ad935c2a8ea0dd3b82dd18c9e1faf7eeae222b85d96beb14ed16276132",
+   "source": "https://ambientcg.com/get?file=PavingStones070_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Plaster001_1K-JPG.zip",
+   "sha256": "944b4831016e42ace4a89422e4e7190912ca2f7fed6f561354c48ec7bb54d3a4",
+   "source": "https://ambientcg.com/get?file=Plaster001_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Plaster002_1K-JPG.zip",
+   "sha256": "99d88bd74b8b764eb376f5bb52b5c4a432ff13b989e72882be517c9b2fa13a03",
+   "source": "https://ambientcg.com/get?file=Plaster002_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Tiles036_1K-JPG.zip",
+   "sha256": "247cd994a4376d6bc3136f122f218d0833d597ee43e13147a4c99ddf6615ef14",
+   "source": "https://ambientcg.com/get?file=Tiles036_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Tiles074_1K-JPG.zip",
+   "sha256": "28a40cb36d3c265f17c798c52aa3ea7cdcb8c949b80c49692b0a855e9637c677",
+   "source": "https://ambientcg.com/get?file=Tiles074_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Tiles107_1K-JPG.zip",
+   "sha256": "ec41de6439d087cbd4b88ecd373cf240206715a3b3e022c0d556f9eb677940d0",
+   "source": "https://ambientcg.com/get?file=Tiles107_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "Wood096_1K-JPG.zip",
+   "sha256": "3aa0d5cddd866f5993c03a1a9bb036c1f7e82695cdf40f765cbea9faf91684ef",
+   "source": "https://ambientcg.com/get?file=Wood096_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "WoodFloor043_1K-JPG.zip",
+   "sha256": "0bd1309b36c9a0add6fd9b4108f8cba73ba475afb6fb824c42bb05080c01403b",
+   "source": "https://ambientcg.com/get?file=WoodFloor043_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  },
+  {
+   "file": "WoodFloor051_1K-JPG.zip",
+   "sha256": "3f493484eab1ec5e1c466b90e515003b286fc6d7f84ff8ff6485900bfc26cef5",
+   "source": "https://ambientcg.com/get?file=WoodFloor051_1K-JPG.zip",
+   "licence": "CC0 1.0",
+   "note": "1K-JPG; Color+NormalGL+Roughness extracted to pulls/acg-x/ and embedded in shell GLBs"
+  }
+ ],
+ "notes": [
+  "potted_plant_04: catalogue polycount said 6,097; measured file tris = 8,929 \u2014 measured value is authoritative.",
+  "The 6 already-on-main PH props were re-converted by L6c for verification: geometry identical to main (same tris, bbox, mesh count); GLB sha differs because GLTFExporter output is not byte-deterministic across runs \u2014 main's copies are NOT overwritten.",
+  "Main's dining_table.glb is 2,282,336 B vs L6c's 1K conversion 921,316 B (same 1,048 tris / bbox) \u2014 main's copy carries larger embedded textures from the lane that landed it; not overwritten.",
+  "Ceramic/mirror: ambientCG has no Ceramic-prefixed and no mirror material in the 2,938-item index (0 hits) \u2014 ceramic uses glazed Tiles074/Tiles107, mirror uses brushed Metal009 + ornate_mirror_01 prop.",
+  "Megascans/Fab NOT attempted (login-gated, parked). Sketchfab food/bathroom NOT attempted (Download API 401, blocked). Real car interior: no verified CC0 source (open gap)."
+ ]
+}

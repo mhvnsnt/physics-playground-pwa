@@ -136,7 +136,7 @@ for v in eval_body.data.vertices:
     if d < best_d:
         best_d, best_i = d, v.index
 print('chin landmark: DEF-chin head world', tuple(round(x, 4) for x in chin_rest),
-      'nearest body vertex', best_i, 'dist %.4f m' % best_d, flush=True)
+      'nearest body vertex', best_i, 'dist %.4f m' % best_d)
 rest_world = mw @ eval_body.data.vertices[best_i].co
 
 os.makedirs(outdir, exist_ok=True)
@@ -185,7 +185,7 @@ for fi in range(first, last + 1):
     bpy.ops.render.render(write_still=True)
     if fi % 24 == 0 or fi == last:
         print('rendered frame %d jawOpen %.3f -> chin %.2f mm down, %.2f mm fwd'
-              % (fi, w.get('jawOpen', 0), jaw_mm, d.y * 1000.0), flush=True)
+              % (fi, w.get('jawOpen', 0), jaw_mm, d.y * 1000.0))
 
 # summary + jaw-direction anatomy gate
 jaw_vals = [(f['weights'].get('jawOpen', 0), f['measured']['jawOpen_mm']) for f in out_frames]
@@ -213,6 +213,23 @@ gnm = {
     'fps': 30,
     'frames': out_frames,
 }
-with open(os.path.join(os.path.dirname(outdir.rstrip('/')), 'vielra-gnm-track.json'), 'w') as f:
-    json.dump(gnm, f)
-print('WROTE vielra-gnm-track.json')
+def write_retry(path, data, tries=30, delay=10):
+    """Write with retries: the sandbox child-write wall (EPERM) flickers —
+    a write that fails now may land seconds later. Never lose the track."""
+    import time
+    last = None
+    for i in range(tries):
+        try:
+            with open(path, 'w') as f:
+                f.write(data)
+            print('WROTE', path, 'attempt', i + 1)
+            return
+        except OSError as e:
+            last = e
+            print('write attempt %d failed: %s — retrying in %ds'
+                  % (i + 1, e, delay))
+            time.sleep(delay)
+    raise last
+
+write_retry(os.path.join(os.path.dirname(outdir.rstrip('/')), 'vielra-gnm-track.json'),
+            json.dumps(gnm))

@@ -85,7 +85,8 @@ jobs:
           cd docs/build-a-bitch/ceiling/texture-standards/images
           git config user.name "muse-lane-a"
           git config user.email "lane-a@local"
-          git add 01-substance-painter-skin.png 02-texturingxyz-macro.jpg 03-metahuman-creator.png 04-tlou2-ellie.jpg 05-aloy-horizon.jpg 06-scanstore-split.jpg 07-anatomage-table.jpg 09-mari-5-hero.jpg 10-zbrush-polypaint.jpg 11-cyberpunk-v.png 12-mouth-interior.jpg 13-zygote-body.jpg 14-renderpeople-jade.jpg 16-vam-render.jpeg
+          # -f: root .gitignore ignores *.png/*.jpg; images/ is negated in .gitignore (round 8 fix) — -f is belt-and-suspenders
+          git add -f 01-substance-painter-skin.png 02-texturingxyz-macro.jpg 03-metahuman-creator.png 04-tlou2-ellie.jpg 05-aloy-horizon.jpg 06-scanstore-split.jpg 07-anatomage-table.jpg 09-mari-5-hero.jpg 10-zbrush-polypaint.jpg 11-cyberpunk-v.png 12-mouth-interior.jpg 13-zygote-body.jpg 14-renderpeople-jade.jpg 16-vam-render.jpeg
           echo "--- git ls-files (must list all 14) ---"
           git ls-files
           missing=0

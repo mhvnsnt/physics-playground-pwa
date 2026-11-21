@@ -1,4 +1,8 @@
 name: face-hub-bisect
+# L3k retry 1 (02:0x UTC): identical job, re-fired — run 44852573419 got a job
+# but died 2 min in with checkout stuck in_progress (runner lost contact).
+# This push tests whether checkout on oracle-ppp is flaky-transient or
+# deterministically broken. No matrix in this file (bisect-B).
 on:
   push:
     branches: [ceiling/face-hub-render-ci]

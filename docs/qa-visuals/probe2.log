@@ -1,0 +1,32 @@
+AT BOOT:
+  FBXLoader present: false
+  RGBELoader present: false
+  active tab: tab-models
+  tab-models visible: true
+  model chips: 62
+  first chip visible: true
+  boot button present: 1
+  plError visible: 0
+AFTER BOOT DISMISS:
+  FBXLoader present: true
+  active tab: tab-lab
+  tab-models visible: false
+  first chip visible: false
+  viewerName: Adri — 18 meshes, 3 clips
+AFTER DISMISS +10s (Lab tab auto-opened by dismiss):
+  plError visible: 0
+  groups loaded: [
+  'lab-menus',
+  'physics',
+  'biology',
+  'capture',
+  'face',
+  'anatomy',
+  'scaling',
+  'extras',
+  'menus-legacy'
+]
+  labs registered: biology,scalinglife,anatomy,collection,anatomylayers,scalingworld,touch,menusv3scaling,face,scalingadult,save,menusv4,faceparams,funnel,scalingstudio,autonomic,scalingphysics,mocap,showcase,scalingface,jiggle,menusv6,videodownloader,scalingsave,squishyfx,scalingplatform,originalviewer,softbody,glbimport,fluid,ragdoll,animlib,expansion,morph,gamestart,inspect,laezelmodes,rig,moveset,menusorganized,fight,exertion,bulge,biomech,top5,liveminis,allmenus,livemenu
+  active lab: menusv6
+CONSOLE/PAGE ERRORS (0):
+FAILED REQUESTS (0):

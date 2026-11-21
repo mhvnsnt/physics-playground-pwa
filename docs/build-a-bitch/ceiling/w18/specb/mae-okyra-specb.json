@@ -6,170 +6,6 @@
  "licence_note": "specb/v1 \u2014 mae-okyra CC BY-NC-ND 4.0 \u2014 derivative GLBs stay in the workdir, NEVER in the PR. Spec B sculpts are our own original fields.",
  "entries": [
   {
-   "morph": "mae-okyra_forearm.l_elbow_45",
-   "category": "B-3",
-   "category_name": "elbow",
-   "driver_joint": "forearm.l",
-   "driver_axis": "Z",
-   "driver_sign": 1,
-   "stage_deg": 45,
-   "stage_angles_deg": [
-    45,
-    90
-   ],
-   "keyed_start_deg": 0,
-   "strength_default": 1.0,
-   "measured_bend_deg": 25.24,
-   "sculpt_notes": "Spec B anatomical elbow sculpt: volume restoration + flexor-mass bulge + antecubital crease; supersedes W17 test push.",
-   "inverse_residual_max_mm": 0.000763,
-   "skinning_method": "normalised",
-   "skinning_model_error_mm": 0.000718,
-   "driver_check": {
-    "value_at_rest": 0.0,
-    "value_at_stage": 1.0
-   },
-   "clearance_check": {
-    "key_name": "mae-okyra_forearm.l_elbow_45",
-    "status": "ran",
-    "outer_meshes": [
-     "_BackHair.002",
-     "BackHair",
-     "FrontHair",
-     "FrontSideHair",
-     "MaeOkyra_BaseModel_Inner",
-     "MaeOkyra_Earring",
-     "MaeOkyra_Gaunlet",
-     "MaeOkyra_Horn2",
-     "MaeOkyra_LegRing",
-     "MaeOkyra_LobgBoot",
-     "MaeOkyra_Mask",
-     "MaeOkyra_SuitJacket",
-     "MaeOkyra_TightUndie",
-     "MaeOkyra_Undie",
-     "SideHair1",
-     "SideHair2",
-     "SideHair3",
-     "UnderStrand"
-    ],
-    "margin_mm": 1.0,
-    "target_mm": 1.05,
-    "live_key_value": 1.0,
-    "moved_verts": 162,
-    "at_risk_verts": 1,
-    "clamped_verts": 1,
-    "min_scale": 0.0,
-    "iterations": [
-     {
-      "at_risk_verts": 1,
-      "clamped_verts": 1,
-      "min_scale": 0.0
-     },
-     {
-      "at_risk_verts": 1,
-      "clamped_verts": 1,
-      "min_scale": 0.0
-     },
-     {
-      "at_risk_verts": 1,
-      "clamped_verts": 1,
-      "min_scale": 0.0
-     }
-    ],
-    "final_violators": {
-     "12972": {
-      "live_mm": 0.269,
-      "zeroed_mm": 0.269,
-      "key_push_mm": 0.0
-     }
-    },
-    "scales": {
-     "12972": 0.0
-    }
-   }
-  },
-  {
-   "morph": "mae-okyra_forearm.l_elbow_90",
-   "category": "B-3",
-   "category_name": "elbow",
-   "driver_joint": "forearm.l",
-   "driver_axis": "Z",
-   "driver_sign": 1,
-   "stage_deg": 90,
-   "stage_angles_deg": [
-    45,
-    90
-   ],
-   "keyed_start_deg": 0,
-   "strength_default": 1.0,
-   "measured_bend_deg": 70.24,
-   "sculpt_notes": "Spec B anatomical elbow sculpt: volume restoration + flexor-mass bulge + antecubital crease; supersedes W17 test push.",
-   "inverse_residual_max_mm": 0.000791,
-   "skinning_method": "normalised",
-   "skinning_model_error_mm": 0.000718,
-   "driver_check": {
-    "value_at_rest": 0.0,
-    "value_at_stage": 1.0
-   },
-   "clearance_check": {
-    "key_name": "mae-okyra_forearm.l_elbow_90",
-    "status": "ran",
-    "outer_meshes": [
-     "_BackHair.002",
-     "BackHair",
-     "FrontHair",
-     "FrontSideHair",
-     "MaeOkyra_BaseModel_Inner",
-     "MaeOkyra_Earring",
-     "MaeOkyra_Gaunlet",
-     "MaeOkyra_Horn2",
-     "MaeOkyra_LegRing",
-     "MaeOkyra_LobgBoot",
-     "MaeOkyra_Mask",
-     "MaeOkyra_SuitJacket",
-     "MaeOkyra_TightUndie",
-     "MaeOkyra_Undie",
-     "SideHair1",
-     "SideHair2",
-     "SideHair3",
-     "UnderStrand"
-    ],
-    "margin_mm": 1.0,
-    "target_mm": 1.05,
-    "live_key_value": 1.0,
-    "moved_verts": 170,
-    "at_risk_verts": 1,
-    "clamped_verts": 1,
-    "min_scale": 0.0,
-    "iterations": [
-     {
-      "at_risk_verts": 1,
-      "clamped_verts": 1,
-      "min_scale": 0.0
-     },
-     {
-      "at_risk_verts": 1,
-      "clamped_verts": 1,
-      "min_scale": 0.0
-     },
-     {
-      "at_risk_verts": 1,
-      "clamped_verts": 1,
-      "min_scale": 0.0
-     }
-    ],
-    "final_violators": {
-     "12972": {
-      "live_mm": 0.269,
-      "zeroed_mm": 0.269,
-      "key_push_mm": 0.0
-     }
-    },
-    "scales": {
-     "12972": 0.0
-    }
-   }
-  },
-  {
    "morph": "mae-okyra_c_forearm_twist.l_carpal_pos_30",
    "category": "B-3",
    "category_name": "carpal",
@@ -200918,6 +200754,170 @@
      "19299": 0.0
     }
    }
+  },
+  {
+   "morph": "mae-okyra_forearm.l_elbow_45",
+   "category": "B-3",
+   "category_name": "elbow",
+   "driver_joint": "forearm.l",
+   "driver_axis": "Z",
+   "driver_sign": -1,
+   "stage_deg": 45,
+   "stage_angles_deg": [
+    45,
+    90
+   ],
+   "keyed_start_deg": 0,
+   "strength_default": 1.0,
+   "measured_bend_deg": 64.76,
+   "sculpt_notes": "Spec B anatomical elbow sculpt: volume restoration + flexor-mass bulge + antecubital crease; supersedes W17 test push.",
+   "inverse_residual_max_mm": 0.000745,
+   "skinning_method": "normalised",
+   "skinning_model_error_mm": 0.00074,
+   "driver_check": {
+    "value_at_rest": 0.0,
+    "value_at_stage": 1.0
+   },
+   "clearance_check": {
+    "key_name": "mae-okyra_forearm.l_elbow_45",
+    "status": "ran",
+    "outer_meshes": [
+     "_BackHair.002",
+     "BackHair",
+     "FrontHair",
+     "FrontSideHair",
+     "MaeOkyra_BaseModel_Inner",
+     "MaeOkyra_Earring",
+     "MaeOkyra_Gaunlet",
+     "MaeOkyra_Horn2",
+     "MaeOkyra_LegRing",
+     "MaeOkyra_LobgBoot",
+     "MaeOkyra_Mask",
+     "MaeOkyra_SuitJacket",
+     "MaeOkyra_TightUndie",
+     "MaeOkyra_Undie",
+     "SideHair1",
+     "SideHair2",
+     "SideHair3",
+     "UnderStrand"
+    ],
+    "margin_mm": 1.0,
+    "target_mm": 1.05,
+    "live_key_value": 1.0,
+    "moved_verts": 162,
+    "at_risk_verts": 1,
+    "clamped_verts": 1,
+    "min_scale": 0.0,
+    "iterations": [
+     {
+      "at_risk_verts": 1,
+      "clamped_verts": 1,
+      "min_scale": 0.0
+     },
+     {
+      "at_risk_verts": 1,
+      "clamped_verts": 1,
+      "min_scale": 0.0
+     },
+     {
+      "at_risk_verts": 1,
+      "clamped_verts": 1,
+      "min_scale": 0.0
+     }
+    ],
+    "final_violators": {
+     "12972": {
+      "live_mm": 0.269,
+      "zeroed_mm": 0.269,
+      "key_push_mm": 0.0
+     }
+    },
+    "scales": {
+     "12972": 0.0
+    }
+   }
+  },
+  {
+   "morph": "mae-okyra_forearm.l_elbow_90",
+   "category": "B-3",
+   "category_name": "elbow",
+   "driver_joint": "forearm.l",
+   "driver_axis": "Z",
+   "driver_sign": -1,
+   "stage_deg": 90,
+   "stage_angles_deg": [
+    45,
+    90
+   ],
+   "keyed_start_deg": 0,
+   "strength_default": 1.0,
+   "measured_bend_deg": 109.76,
+   "sculpt_notes": "Spec B anatomical elbow sculpt: volume restoration + flexor-mass bulge + antecubital crease; supersedes W17 test push.",
+   "inverse_residual_max_mm": 0.000999,
+   "skinning_method": "normalised",
+   "skinning_model_error_mm": 0.000718,
+   "driver_check": {
+    "value_at_rest": 0.0,
+    "value_at_stage": 1.0
+   },
+   "clearance_check": {
+    "key_name": "mae-okyra_forearm.l_elbow_90",
+    "status": "ran",
+    "outer_meshes": [
+     "_BackHair.002",
+     "BackHair",
+     "FrontHair",
+     "FrontSideHair",
+     "MaeOkyra_BaseModel_Inner",
+     "MaeOkyra_Earring",
+     "MaeOkyra_Gaunlet",
+     "MaeOkyra_Horn2",
+     "MaeOkyra_LegRing",
+     "MaeOkyra_LobgBoot",
+     "MaeOkyra_Mask",
+     "MaeOkyra_SuitJacket",
+     "MaeOkyra_TightUndie",
+     "MaeOkyra_Undie",
+     "SideHair1",
+     "SideHair2",
+     "SideHair3",
+     "UnderStrand"
+    ],
+    "margin_mm": 1.0,
+    "target_mm": 1.05,
+    "live_key_value": 1.0,
+    "moved_verts": 170,
+    "at_risk_verts": 1,
+    "clamped_verts": 1,
+    "min_scale": 0.0,
+    "iterations": [
+     {
+      "at_risk_verts": 1,
+      "clamped_verts": 1,
+      "min_scale": 0.0
+     },
+     {
+      "at_risk_verts": 1,
+      "clamped_verts": 1,
+      "min_scale": 0.0
+     },
+     {
+      "at_risk_verts": 1,
+      "clamped_verts": 1,
+      "min_scale": 0.0
+     }
+    ],
+    "final_violators": {
+     "12972": {
+      "live_mm": 0.269,
+      "zeroed_mm": 0.269,
+      "key_push_mm": 0.0
+     }
+    },
+    "scales": {
+     "12972": 0.0
+    }
+   }
   }
  ],
  "spec": "NATIVE-PACKS-CLEAN-ROOM-SPEC.md \u00a7B (five categories B-1..B-5)",
@@ -200990,9 +200990,9 @@
   "toolkit": "corrective_keys capture + staged drivers",
   "blender": "5.2.3",
   "source_glb": "/tmp/l4h-mae-base.glb",
-  "elapsed_s": 142.2,
+  "elapsed_s": 57.1,
   "export_glb": "/home/hatch/workspace/_ceiling-completion-20261117/closing/l4-deform-spec/build/specb/mae-okyra-specb.glb",
-  "export_bytes": 350147156
+  "export_bytes": 350153060
  },
  "counts": {
   "B-3": 12,

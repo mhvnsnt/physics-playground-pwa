@@ -1,0 +1,92 @@
+name: texture-standards-fetch-r8
+
+# Round 8 lane A (replacement): pull the 14 missing texture-standards
+# reference images from their verbatim public URLs into
+# docs/build-a-bitch/ceiling/texture-standards/images/ and commit them.
+# Direct curl from the VM is dead (http 000); the Actions runner has egress.
+# THE GITIGNORE LESSON (2026-11-16): the run MUST verify every image
+# actually lands in the commit (git ls-files after add) and FAIL if any
+# of the 14 is missing from the index — never silently succeed with fewer.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: texture-standards-images-r8-lane-a
+
+      - name: Fetch the 14 reference images
+        run: |
+          set -u
+          cd docs/build-a-bitch/ceiling/texture-standards/images
+          fetch() {
+            local out="$1"; local url="$2"
+            echo "== $out <= $url"
+            # -f fails on HTTP errors, -L follows redirects, 3 retries
+            curl -fSL --retry 3 --retry-delay 5 --connect-timeout 20 --max-time 120 -o "$out" "$url" \
+              && echo "OK $out $(stat -c%s "$out") bytes" \
+              || echo "FAIL $out (curl exit $?)"
+          }
+          fetch 01-substance-painter-skin.png "https://d3stdg5so273ei.cloudfront.net/thomasantipoff/2023-06-01/326224/3840xAUTO/substance2Capture-thomasantipoff.PNG"
+          fetch 02-texturingxyz-macro.jpg "https://cdn.shopify.com/s/files/1/0962/2878/files/macro.jpg?10936625175339392629"
+          fetch 03-metahuman-creator.png "https://3dvf.com/wp-content/uploads/2021/02/MetaHuman_Unreal_Engine_06-1024x576.png"
+          fetch 04-tlou2-ellie.jpg "https://www.gamespot.com/wp-content/uploads/original/1585/15855271/3584903-tlou2-ellie.jpg"
+          fetch 05-aloy-horizon.jpg "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/03/aloy-face-close-up-horizon-forbidden-west.jpg"
+          fetch 06-scanstore-split.jpg "https://www.3dscanstore.com/image/cache/data/Colour%20Male%2001/thumb-4-800x800h.jpg"
+          fetch 07-anatomage-table.jpg "https://healthprofessions.ucf.edu/wp-content/uploads/sites/2/2015/09/AnatomageTable.jpg"
+          fetch 09-mari-5-hero.jpg "https://www.elephorm.com/sites/default/files/articles/Mari-5.0-Hero-Asset-with-Logo-1920x1080_.jpg"
+          fetch 10-zbrush-polypaint.jpg "https://cdna.artstation.com/p/assets/images/images/075/494/454/4k/brx-myers-zbrush-polypaint.jpg?1714690293"
+          fetch 11-cyberpunk-v.png "https://www.gamespecifications.com/wp-content/uploads/2020/11/Cyberpunk-V-character-appearance.png"
+          fetch 12-mouth-interior.jpg "https://blenderartists.org/uploads/default/original/4X/b/5/2/b52644f955aadec5f2be9523401ca2b70a6fe577.jpeg"
+          fetch 13-zygote-body.jpg "https://allthingsgym.com/wp-content/uploads/2012/03/Zygote-Body-Google-Body-Browser-Anatomy-3d-atlas.jpg"
+          fetch 14-renderpeople-jade.jpg "https://renderpeople.com/wp-content/uploads/rp_images/product/rigged/rp_jade_rigged_007_A.jpg"
+          fetch 16-vam-render.jpeg "https://s1.imagehub.cc/images/2024/04/10/3b881beaca7d2e42132f7aece3385035.jpeg"
+          echo "--- verification: real image bytes only ---"
+          ls -l
+          fail=0
+          for f in 01-substance-painter-skin.png 02-texturingxyz-macro.jpg 03-metahuman-creator.png 04-tlou2-ellie.jpg 05-aloy-horizon.jpg 06-scanstore-split.jpg 07-anatomage-table.jpg 09-mari-5-hero.jpg 10-zbrush-polypaint.jpg 11-cyberpunk-v.png 12-mouth-interior.jpg 13-zygote-body.jpg 14-renderpeople-jade.jpg 16-vam-render.jpeg; do
+            if [ ! -s "$f" ]; then echo "MISSING/EMPTY $f"; fail=1; continue; fi
+            mime=$(file -b --mime-type "$f")
+            case "$mime" in
+              image/png|image/jpeg) echo "OK $f $mime $(stat -c%s "$f") bytes sha256=$(sha256sum "$f" | cut -d' ' -f1)" ;;
+              *) echo "NOT-AN-IMAGE $f mime=$mime — deleting"; rm -f "$f"; fail=1 ;;
+            esac
+          done
+          echo "--- sha256 summary ---"
+          sha256sum 01-substance-painter-skin.png 02-texturingxyz-macro.jpg 03-metahuman-creator.png 04-tlou2-ellie.jpg 05-aloy-horizon.jpg 06-scanstore-split.jpg 07-anatomage-table.jpg 09-mari-5-hero.jpg 10-zbrush-polypaint.jpg 11-cyberpunk-v.png 12-mouth-interior.jpg 13-zygote-body.jpg 14-renderpeople-jade.jpg 16-vam-render.jpeg 2>/dev/null || true
+          if [ "$fail" -ne 0 ]; then
+            echo "RESULT: one or more images failed or were not real image bytes — NOT committing a partial set silently; failing the run so the manifest can record exact errors."
+            exit 1
+          fi
+          echo "RESULT: all 14 are real image bytes."
+
+      - name: Commit the 14 images (index-verified)
+        run: |
+          set -euo pipefail
+          cd docs/build-a-bitch/ceiling/texture-standards/images
+          git config user.name "muse-lane-a"
+          git config user.email "lane-a@local"
+          git add 01-substance-painter-skin.png 02-texturingxyz-macro.jpg 03-metahuman-creator.png 04-tlou2-ellie.jpg 05-aloy-horizon.jpg 06-scanstore-split.jpg 07-anatomage-table.jpg 09-mari-5-hero.jpg 10-zbrush-polypaint.jpg 11-cyberpunk-v.png 12-mouth-interior.jpg 13-zygote-body.jpg 14-renderpeople-jade.jpg 16-vam-render.jpeg
+          echo "--- git ls-files (must list all 14) ---"
+          git ls-files
+          missing=0
+          for f in 01-substance-painter-skin.png 02-texturingxyz-macro.jpg 03-metahuman-creator.png 04-tlou2-ellie.jpg 05-aloy-horizon.jpg 06-scanstore-split.jpg 07-anatomage-table.jpg 09-mari-5-hero.jpg 10-zbrush-polypaint.jpg 11-cyberpunk-v.png 12-mouth-interior.jpg 13-zygote-body.jpg 14-renderpeople-jade.jpg 16-vam-render.jpeg; do
+            git ls-files --error-unmatch "$f" >/dev/null 2>&1 || { echo "NOT IN INDEX (gitignore swallowed it?): $f"; missing=1; }
+          done
+          if [ "$missing" -ne 0 ]; then echo "FAIL: files missing from git index"; exit 1; fi
+          git status --short
+          git commit -m "Round 8 lane A: pull 14 texture-standards reference images via Actions
+
+          Fetched from verbatim public URLs in IMAGES.md by the
+          texture-standards-fetch-r8 workflow; all 14 verified as real
+          image bytes (file magic) before commit. Reference-only,
+          copyright their owners; Ten24 SP-6M exclusion stands."
+          git push origin HEAD:texture-standards-images-r8-lane-a
+          echo "PUSHED $(git rev-parse HEAD)"

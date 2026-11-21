@@ -1,7 +1,7 @@
 # L8 — CEILING-COMPLETION: LAFAN1 completion + Megami motbin (C-82)
 
 **Date:** 2026-11-17. **Lane:** L8 (closing lane). **Repo:** `mhvnsnt/physics-playground-pwa`.
-**Audit baseline:** main HEAD `c2082ba53d8d4f7adf081d0a11a0a991bb7f8f5c` (PR #235 merge). Main moved once during the lane — PR #239 (VIDEO-LIBRARY.md + W20 pull-round, commit `82417c6a7a8a094d37b23a850feff9e241e89581`); the diff `c2082ba5..82417c6` touches NO LAFAN1 / `examples/` / moveset files, so the audit stands. PR branch cut from `4265cc4` (PR #284; main moved again by L8d resume, 2026-11-20 — #240 then #284 — neither touches LAFAN1/examples/moveset files; see §7).
+**Audit baseline:** main HEAD `c2082ba53d8d4f7adf081d0a11a0a991bb7f8f5c` (PR #235 merge). Main moved once during the lane — PR #239 (VIDEO-LIBRARY.md + W20 pull-round, commit `82417c6a7a8a094d37b23a850feff9e241e89581`); the diff `c2082ba5..82417c6` touches NO LAFAN1 / `examples/` / moveset files, so the audit stands. PR branch cut from `7d71890b` (PR #292; L8e updated 2026-11-21 — was `4265cc4` at L8d, `2153d36` at L8c; see §7).
 **Licence:** LAFAN1 is CC BY-NC-ND 4.0 — internal proof only, never shipped commercial content. Moveset data is in-repo Western Heart data. Licence status never gates pulling in or using material; it is logged honestly here.
 
 ## 1. The gap, as audited against main
@@ -68,6 +68,7 @@ Per the owner law, archive.org was checked FIRST, live, with each item's actual 
   sibling lane's in-progress 5.2.3 download in the shared tools/ dir (read-only, same
   version/path the shooter expects). Remaining proof shoots resume-skip from existing frames.
 - Side-knee stills at max-flexion times (walk1 L f124 t=4.133 s, R f16 t=0.533 s; run1 L f80 t=2.667 s, R f92 t=3.067 s) — 4 stills × 4 models — for the anatomy-direction gate (knee: shin folds backward, heel toward buttocks).
+- **L8e update (2026-11-21): side-knee stills COMPLETE — 16/16 judged PASS (own-eyes, L8e).** All 16 stills are release assets on tag `l8-lafan1-motbin` (`<Model>-<clip>-<leg>-side-knee.png`; sizes + sha256 in `RELEASE-ASSETS.md`): Vielra 4/4, DaRee 4/4, MegamiV25 4/4, Adri 4/4 — every flexed knee folds backward (heel toward buttock), no hyperextension. Two DaRee walk1 stills first rendered FRONT-on (camera-side bug) and were judged FAIL; re-shot from the correct side and PASS. Camera-side fix in `src/shoot_l8.py` (SIDE arg): the four models do not share a world facing — Vielra/Adri profile from the -Y side, DaRee from +X, MegamiV25 from -X. Numeric backup: knee-direction probes on the GLBs (facing from anatomical L/R; hinge-axis test calibrated on walk1) give CORRECT flexion for all models, walk1 + run1, both legs, at max flexion (walk1 ankle-behind-knee 0.11–0.38 m; run1 hinge-test dots −0.03 to −0.43). The anatomy-direction gate is CLOSED by these stills + the numeric test (see §7).
 - Verified frame (own-eyes): `proof/test4-vielra-walk1/f0000.png` — full figure head-to-shoes, textures ON (maid outfit, skin, hair), grey background. Framing good.
 - Known renderer bug hit and fixed in-lane: a patch inserted `scene.render.use_persistent_data = True` before `scene` was assigned (NameError → Blender quit, 0 frames on 7 segments). Fixed by moving the line after `scene = bpy.context.scene`; batch re-run after a 13-frame verification.
 - Proof-quality gate: each video probed (ffprobe) and watched whole; knee direction judged on the side stills, never numbers alone.
@@ -79,6 +80,6 @@ Per the owner law, archive.org was checked FIRST, live, with each item's actual 
 ## 7. Honest limits
 
 - No Jun/T7 motbin clips exist to pull: Jun is not in Tekken 7. The TTT2 archive.org source is identified but NOT pulled (13.4 GB + a full teardown lane). Megami's 250 attack moves remain data-only; only locomotion is animated.
-- Gate `overall_pass:false` stands solely on the wrist-p95 hook bar (free-swinging clips) — the same framing as W5/W11. Knee angles are exact at the joint level, but the anatomy-direction gate still requires the own-eyes side-still verdict (see §5).
+- Gate `overall_pass:false` stands solely on the wrist-p95 hook bar (free-swinging clips) — the same framing as W5/W11. Knee angles are exact at the joint level, and the anatomy-direction gate is now CLOSED by the own-eyes side-still verdicts (16/16 PASS, see §5) plus the numeric hinge-axis test (all CORRECT).
 - W17's mean-frame walk1 GLBs (Vielra/Da'Ree/v25) are SUPERSEDED by the world-frame rebuilds in this PR; the old files are not landed anywhere.
 - Sibling lane PR #240 (W17 Mae knee sign-flip: heel-behind anatomy fix + toolkit anatomy gate v1.3.4) landed during this lane; it touches only `ceiling/w17-kneefix/` and `ceiling/w18/tools/corrective_toolkit/`. It is a reminder that knee ANGLE magnitude (what the probe measures) is not knee DIRECTION — the L8 side-still gate (§5) is the direction check for these 4 models.

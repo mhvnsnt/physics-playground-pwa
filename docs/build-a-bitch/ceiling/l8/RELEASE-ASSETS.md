@@ -68,3 +68,33 @@ yet — a future re-shoot must replace them). Shas recorded from pull-back
 | MegamiV25-walk1-front34.mp4 (old, bad framing) | 624644 | 105d9544cb5589a0ae07127efd750d06cf464cf8d5df42050e96fbb49183c51f |
 | MegamiV25-run1-front34.mp4 (old, bad framing) | 703096 | 200607c0b31a1f470c55dd668b7e81485861b633b85411a7a051c8dd510fc119 |
 | MegamiV25-sprint1-front34.mp4 (old, bad framing) | 659800 | 7e122a7b4ddb897b6a9f8d74b5e799d1eb71eb382b5d5c4def6e4ba56e0399c4 |
+
+## Side-knee stills (16)
+
+Own-eyes knee-direction gate: 16/16 PASS (L8e, 2026-11-21) — every flexed knee
+folds backward (heel toward buttock), no hyperextension. Numeric backup: hinge-axis
+test on the GLBs, all CORRECT (walk1 + run1, both legs, max flexion). Camera side
+per model (the four models do not share a world facing): Vielra/Adri -Y, DaRee +X,
+MegamiV25 -X. Two DaRee walk1 stills first rendered front-on from the wrong side,
+were judged FAIL, and were re-shot from +X (the bad ones were NOT uploaded; they
+sit in /tmp only as `*-badY`). All 16 below verified on the release by size
+(`gh release view` 2026-11-21); shas are the uploaded PNGs.
+
+| File | Bytes | sha256 | Own-eyes verdict |
+|---|---|---|---|
+| Vielra-walk1-L124-side-knee.png | 948076 | 556530e9bf25b886dbc5cd3d1871c59f075a47b41c102cdb11c21b453f8392da | PASS (L8e) |
+| Vielra-walk1-R016-side-knee.png | 949215 | c3b8c33c5bd03f0bbe05b47652e0f7a9f03086eaec8857a4962403083c1082f2 | PASS (L8e) |
+| Vielra-run1-L080-side-knee.png | 932119 | 608b292a9faadfbd582f8a1c8349f5311ada47e87d2c80c6a914b77dbc6a5926 | PASS (L8e) |
+| Vielra-run1-R092-side-knee.png | 921306 | a2df17e684930d48f0cfe03b2c196c4b3bbe91e3f6670c4ac7c0c10b5ce53eed | PASS (L8e) |
+| DaRee-walk1-L124-side-knee.png | 1123900 | f101c23e5854fed0eae3137d0ccbb3367ca75b66ab25c58e7ce68eaab19ffef0 | PASS (L8e, +X re-shoot) |
+| DaRee-walk1-R016-side-knee.png | 1122059 | 49b28f61de6138ff1efb7cf069d29d46d9f4b5e015442b8bf78d516331c7191b | PASS (L8e, +X) |
+| DaRee-run1-L080-side-knee.png | 1110763 | ac4bf5c7d3a183c32faef1990bc5de3c3cd644f353d7a6c82b62a4d0aaf21c34 | PASS (L8e, +X) |
+| DaRee-run1-R092-side-knee.png | 1110228 | 3ebdf0ea631316aa28bcc43bb84ecbcef5372fb46f06c27f4ce25dee1865ec26 | PASS (L8e, +X) |
+| MegamiV25-walk1-L124-side-knee.png | 962359 | 38de93fbbd72051ce95551979cd85b8d0787190a34fe81118e5f3df271d6e13e | PASS (L8e, -X) |
+| MegamiV25-walk1-R016-side-knee.png | 953427 | ca8fd349097a6f9a6157a7c6f8c2b272668da1dbdc2995cfbbc2470aed674135 | PASS (L8e, -X) |
+| MegamiV25-run1-L080-side-knee.png | 989838 | b30f3a6d376fcfc8220e6336033aad083e58509cf679967e3877a111e2e2745d | PASS (L8e, -X) |
+| MegamiV25-run1-R092-side-knee.png | 1012497 | 2ce5821a8a98a0f4265fafb7a49c980ca2a562e22bd4567a4c880b62cb7ff83e | PASS (L8e, -X) |
+| Adri-walk1-L124-side-knee.png | 915993 | 1235b96f1274e5c0df77f85d91f4946da1bcdf9ad2626a9123fd30b6196628c5 | PASS (L8e) |
+| Adri-walk1-R016-side-knee.png | 925324 | ee1b028decc30721b6dd7908a906d50e714ddd1507d9ba51e88c6fd21f28529d | PASS (L8e) |
+| Adri-run1-L080-side-knee.png | 919469 | f972bf59650bd7c6a261d39cf27e75fd936be206b95eee3716b2791fdfc7dff4 | PASS (L8e) |
+| Adri-run1-R092-side-knee.png | 918787 | ff19eafea0465dc0cc635f8da7f7b6e08678b3e173ad46486d722eae5c258ccb | PASS (L8e) |

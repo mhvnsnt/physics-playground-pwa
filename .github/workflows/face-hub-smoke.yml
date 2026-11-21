@@ -1,0 +1,11 @@
+name: face-hub-smoke
+on:
+  push:
+    branches: [ceiling/face-hub-render-ci]
+    paths:
+      - '.github/workflows/face-hub-smoke.yml'
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo SMOKE-OK

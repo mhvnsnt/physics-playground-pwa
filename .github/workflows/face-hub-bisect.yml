@@ -1,0 +1,39 @@
+name: face-hub-bisect
+on:
+  push:
+    branches: [ceiling/face-hub-render-ci]
+    paths:
+      - '.github/workflows/face-hub-bisect.yml'
+jobs:
+  render:
+    runs-on: self-hosted
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Install Blender 5.2.3
+        run: |
+          curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.2/blender-5.2.3-linux-x64.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp
+          /tmp/blender-5.2.3-linux-x64/blender --version
+      - name: Render chunk
+        run: |
+          END=$(( ${{ matrix.start }} + 7 ))
+          mkdir -p frames
+          xvfb-run -a /tmp/blender-5.2.3-linux-x64/blender -b --factory-startup -noaudio --python tools/face/render_vielra.py -- examples/vielra/Vielra.glb audit/docs_build-a-bitch_ceiling_w15_arkit52_vielra.json proof/track-transcript.json frames ${{ matrix.start }} $END
+          ls -la frames/
+      - name: Upload chunk artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ format('vielra-chunk-{0}-{1}', matrix.start, matrix.start + 7) }}
+          path: |
+            frames/
+            vielra-gnm-track.json
+          if-no-files-found: warn
+          retention-days: 14

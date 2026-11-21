@@ -1,0 +1,222 @@
+{
+ "model": "vielra",
+ "clip": "sprint1",
+ "source": "dl/LAFAN1_sprint1_mixamo.glb",
+ "target": "out/LAFAN1_sprint1_Vielra.glb",
+ "animation": "STUDY_v5_bvh__retarget_noamp",
+ "mapped": {
+  "hips": "hips",
+  "spine1": "DEF-spine.001",
+  "spine2": "DEF-spine.002",
+  "chest": "DEF-spine.003",
+  "neck": "DEF-spine.004",
+  "head": "DEF-spine.006",
+  "shoulder.L": "DEF-shoulder.L",
+  "upperarm.L": "DEF-upper_arm.L",
+  "forearm.L": "DEF-forearm.L",
+  "hand.L": "DEF-hand.L",
+  "thigh.L": "DEF-thigh.L",
+  "shin.L": "DEF-shin.L",
+  "foot.L": "DEF-foot.L",
+  "shoulder.R": "DEF-shoulder.R",
+  "upperarm.R": "DEF-upper_arm.R",
+  "forearm.R": "DEF-forearm.R",
+  "hand.R": "DEF-hand.R",
+  "thigh.R": "DEF-thigh.R",
+  "shin.R": "DEF-shin.R",
+  "foot.R": "DEF-foot.R"
+ },
+ "channels": 32,
+ "gait_fft_hz": {
+  "source": 1.978021978021978,
+  "target": 1.978021978021978
+ },
+ "skate": {
+  "source": {
+   "mixamorig:LeftFoot": {
+    "plant_pct": 28.6,
+    "skate_rms_m_s": 1.0705,
+    "drive_speed_m_s": 0.8507,
+    "foot_min_h_m": 0.074,
+    "foot_h_range_m": [
+     0.074,
+     0.514
+    ]
+   },
+   "mixamorig:RightFoot": {
+    "plant_pct": 20.9,
+    "skate_rms_m_s": 0.5609,
+    "drive_speed_m_s": 0.4462,
+    "foot_min_h_m": 0.073,
+    "foot_h_range_m": [
+     0.073,
+     0.568
+    ]
+   }
+  },
+  "target": {
+   "DEF-foot.L": {
+    "plant_pct": 5.5,
+    "skate_rms_m_s": 3.3072,
+    "drive_speed_m_s": 3.2994,
+    "foot_min_h_m": 0.215,
+    "foot_h_range_m": [
+     0.215,
+     0.704
+    ]
+   },
+   "DEF-foot.R": {
+    "plant_pct": 12.1,
+    "skate_rms_m_s": 3.5354,
+    "drive_speed_m_s": 3.4695,
+    "foot_min_h_m": 0.21,
+    "foot_h_range_m": [
+     0.21,
+     0.649
+    ]
+   }
+  }
+ },
+ "wrist_p95_mm": {
+  "DEF-hand.L": {
+   "p95_mm": 79.02,
+   "max_mm": 87.61
+  },
+  "DEF-hand.R": {
+   "p95_mm": 110.71,
+   "max_mm": 123.89
+  }
+ },
+ "excursion_ratio": {
+  "hips": {
+   "source_deg": 163.4,
+   "target_deg": 163.4,
+   "ratio": 1.0
+  },
+  "spine1": {
+   "source_deg": 158.1,
+   "target_deg": 158.1,
+   "ratio": 1.0
+  },
+  "spine2": {
+   "source_deg": 156.9,
+   "target_deg": 156.9,
+   "ratio": 1.0
+  },
+  "chest": {
+   "source_deg": 165.4,
+   "target_deg": 165.4,
+   "ratio": 1.0
+  },
+  "neck": {
+   "source_deg": 150.9,
+   "target_deg": 150.9,
+   "ratio": 1.0
+  },
+  "head": {
+   "source_deg": 137.7,
+   "target_deg": 137.7,
+   "ratio": 1.0
+  },
+  "shoulder.L": {
+   "source_deg": 156.1,
+   "target_deg": 156.1,
+   "ratio": 1.0
+  },
+  "upperarm.L": {
+   "source_deg": 162.7,
+   "target_deg": 162.7,
+   "ratio": 1.0
+  },
+  "forearm.L": {
+   "source_deg": 161.8,
+   "target_deg": 161.8,
+   "ratio": 1.0
+  },
+  "hand.L": {
+   "source_deg": 170.4,
+   "target_deg": 170.4,
+   "ratio": 1.0
+  },
+  "thigh.L": {
+   "source_deg": 180.0,
+   "target_deg": 180.0,
+   "ratio": 1.0
+  },
+  "shin.L": {
+   "source_deg": 179.9,
+   "target_deg": 179.9,
+   "ratio": 1.0
+  },
+  "foot.L": {
+   "source_deg": 179.8,
+   "target_deg": 179.8,
+   "ratio": 1.0
+  },
+  "shoulder.R": {
+   "source_deg": 157.6,
+   "target_deg": 157.6,
+   "ratio": 1.0
+  },
+  "upperarm.R": {
+   "source_deg": 180.0,
+   "target_deg": 180.0,
+   "ratio": 1.0
+  },
+  "forearm.R": {
+   "source_deg": 179.9,
+   "target_deg": 179.9,
+   "ratio": 1.0
+  },
+  "hand.R": {
+   "source_deg": 179.9,
+   "target_deg": 179.9,
+   "ratio": 1.0
+  },
+  "thigh.R": {
+   "source_deg": 179.8,
+   "target_deg": 179.8,
+   "ratio": 1.0
+  },
+  "shin.R": {
+   "source_deg": 179.8,
+   "target_deg": 179.8,
+   "ratio": 1.0
+  },
+  "foot.R": {
+   "source_deg": 179.9,
+   "target_deg": 179.9,
+   "ratio": 1.0
+  }
+ },
+ "worst_ratio_deviation": 0.0,
+ "teleport_frames_gt25mm": {
+  "DEF-hand.L": 79,
+  "DEF-hand.R": 86
+ },
+ "gate": {
+  "skate_source_vs_ceiling": [
+   false,
+   false
+  ],
+  "skate_source_values_m_s": [
+   1.0705,
+   0.5609
+  ],
+  "skate_target_in_place_m_s": [
+   3.3072,
+   3.5354
+  ],
+  "skate_target_note": "in-place treadmill value \u2014 NOT scored vs the ceiling; drive at foot-derived speeds",
+  "drive_speed_m_s": {
+   "DEF-foot.L": 3.2994,
+   "DEF-foot.R": 3.4695
+  },
+  "amplitude_retention": 1.0,
+  "amplitude_note": "no filter applied to the as-shipped clip; retention = 1.0 by construction",
+  "wrist_p95_hook_bar": "NOT APPLICABLE \u2014 free-swinging clip (W5 PROOF.md s3 / W11 framing); reported only",
+  "fft_match": true,
+  "amp_check_max_deviation": 0.0,
+  "overall_pass": false
+ }
+}

@@ -402,15 +402,31 @@ def twist_spec(centre, long_dir, amin_mm, amax_mm, rmax_mm, stage, full, shear=2
 def verify_sign(joint, axis, sign, centre, radius, expect_dir, test_deg=30):
     """Pose the joint; return the sign whose distal region moves along
     expect_dir (unit). Flips the sign if the measured move is opposite.
-    Anatomy gate: knee must fold posterior, elbow anterior, thigh forward."""
+    Anatomy gate: knee must fold posterior, elbow anterior, thigh forward.
+    L4i fix: measure the joint bone TAIL displacement, not the mesh
+    centroid near a probe centre. The old mesh probe returned dot 0.00
+    for Mae's elbow (the distal verts near the probe centre are
+    hand-weighted and barely move), so it defaulted to +1 — which flexes
+    Mae's LEFT elbow backward (measured tail dot_ant -0.866) while +1 is
+    correct for the right (+0.411). The bone tail always moves with the
+    hinge, immune to skinning weights."""
     for s in (sign, -sign):
-        cd, mx, n = region_displacement(mesh, arm, joint, axis, s * test_deg,
-                                        centre, radius)
-        if cd is None:
-            continue
-        dot = cd.normalized().dot(expect_dir) if cd.length > 1e-6 else 0.0
-        log("direction probe %s %s %+d: distal dot %.2f (n=%d)" %
-            (joint, axis, s * test_deg, dot, n))
+        saved = ck._snapshot_pose(arm, [joint])
+        ck._update()
+        pb = arm.pose.bones[joint]
+        to_mesh = mesh.matrix_world.inverted() @ arm.matrix_world
+        t0 = to_mesh @ pb.tail
+        pb.rotation_mode = "XYZ"
+        rot = [0.0, 0.0, 0.0]
+        rot["XYZ".index(axis)] = math.radians(s * test_deg)
+        pb.rotation_euler = tuple(rot)
+        ck._update()
+        t1 = to_mesh @ pb.tail
+        ck._restore_pose(arm, saved)
+        d = t1 - t0
+        dot = d.normalized().dot(expect_dir) if d.length > 1e-6 else 0.0
+        log("direction probe %s %s %+d: tail dot %.2f (|disp|=%.1fmm)" % (
+            joint, axis, s * test_deg, dot, d.length * 1000.0))
         if dot > 0.5:
             return s, dot
     return sign, 0.0

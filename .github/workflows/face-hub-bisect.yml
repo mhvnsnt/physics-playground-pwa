@@ -1,8 +1,11 @@
 name: face-hub-bisect
-# L3k retry 2 (03:0x UTC): attempt 1 died mid-checkout (runner lost contact
-# after 2 min); retry 1 failed "Set up job" in 2 s. oracle-ppp is FLAKY at
-# setup AND mid-job, not deterministically broken (smoke passed 00:44).
-# Re-firing to sample the success rate.
+# L3k bisect-C (03:1x UTC): matrix block BACK, but NO matrix-context use
+# anywhere (literal 8/15 in run step, literal artifact name). Bisect-B
+# (no matrix) got jobs; bisect-A (matrix + matrix.start uses) got 0 jobs.
+# If C gets a job -> the matrix BLOCK is fine; the poison was a
+# matrix-context expression (format(...matrix.start + 7) in the artifact
+# name, or matrix.start in the run step). If C gets 0 jobs -> the matrix
+# block itself is the poison and the render workflow must drop it.
 on:
   push:
     branches: [ceiling/face-hub-render-ci]
@@ -12,6 +15,10 @@ jobs:
   render:
     runs-on: self-hosted
     timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [8]
     steps:
       - uses: actions/checkout@v4
         with:

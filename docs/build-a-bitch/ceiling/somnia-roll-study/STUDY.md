@@ -35,7 +35,8 @@ What this video's bar requires that we do NOT have at all:
 5. SHELL-AS-RESISTANCE. Our models treat the exterior as the visual layer; here the exterior is a physical load (thickness/flexibility/resistance → mobility + energy). That is a modelling distinction, not just a visual one.
 Honest score: on the five items above we are at 0/5 as systems. The waddle proves we can do pelvis roll and glute deformation in the air; nothing proves floor contact, rolling, or contact wrinkling. The bar is "body rolls on the floor and the floor pushes back visibly" — we have not attempted that motion once.
 
-## 6. KEY FRAMES (in /tmp/_fb-reel-somnia-20261121/frames/, 2 fps)
+## 6. KEY FRAMES (2 fps pass over the release video; frame fNNNN ~ (N-1)*0.5 s)
+Frames live in this folder as contact_s1–s6.png (full-video sheets) and dense_shell.png / dense_skel_a.png / dense_skel_b.png (dense roll sheets); the video is on release somnia-roll-study-20261121.
 - f0001–f0007: shell prone rear view (the start pose).
 - f0008–f0013: inset shell roll (the move, small window).
 - f0031–f0037: skeleton top-down, Shoulders/Torso/Hips/Legs labels.

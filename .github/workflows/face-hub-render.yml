@@ -21,9 +21,12 @@ on:
         required: true
         default: '[8]'
         type: string
+# L3j 00:47 UTC: self-hosted oracle-ppp is the ONLY working runner class —
+# GitHub-hosted ubuntu-24.04 jobs get NO runner (die in ~2 s, runner_id 0).
+# Smoke on self-hosted PASSED (run 44846478458). Render runs on oracle-ppp.
 jobs:
   render:
-    runs-on: ubuntu-24.04
+    runs-on: self-hosted
     timeout-minutes: 360
     strategy:
       fail-fast: false

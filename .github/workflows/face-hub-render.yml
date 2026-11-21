@@ -1,13 +1,23 @@
 name: face-hub-render
-# L3i: render Vielra OpenFaceFX proof chunks on GitHub-hosted runners.
-# Alternative route per the NEVER-BLOCKED law — the local VM cannot hold a
-# Blender EEVEE render beside the other lanes (10 OOM kills). Runners have
-# 16 GB RAM, so the ~2.6 GB Blender peak fits; EEVEE falls back to software
+# L3i: render Vielra OpenFaceFX proof chunks on the self-hosted runner.
+# Alternative route per the NEVER-BLOCKED law - the local VM cannot hold a
+# Blender EEVEE render beside the other lanes (10 OOM kills). oracle-ppp
+# has the RAM for the ~2.6 GB Blender peak; EEVEE falls back to software
 # GL (llvmpipe) with no GPU, slower per frame but the matrix parallelises it.
-# Scratch branch only (ceiling/face-hub-render-ci) — NOT part of the PR.
+# Scratch branch only (ceiling/face-hub-render-ci) - NOT part of the PR.
+# L3m 2026-11-21: BISECTION RESULT - matrix block is FINE (bisect-C got a
+# job), matrix.start in a run: step is FINE (bisect-D got a job). The only
+# matrix-context use left unexonerated is format() in the artifact name,
+# so NO matrix expression appears in any with: value here: one static
+# artifact name (per-leg files are distinct; the GNM track is renamed per
+# leg in the run step before upload). Track path fixed: the transcript
+# lives at docs/build-a-bitch/ceiling/face-hub/proof/, not proof/ - the
+# wrong path made bisect-C/D render 0 frames while "succeeding" (Blender
+# exits 0 on a script exception). The frame-count gate below makes that
+# silent no-op impossible from here on.
 on:
   # workflow_dispatch kept for later use, but the current PAT lacks the
-  # `workflow` scope (dispatch 403s) — runs are triggered by PUSH to this
+  # `workflow` scope (dispatch 403s) - runs are triggered by PUSH to this
   # branch. The matrix is a literal list edited per run: [8] = test chunk,
   # full list = all remaining chunks 8..184.
   push:
@@ -21,7 +31,7 @@ on:
         required: true
         default: '[8]'
         type: string
-# L3j 00:47 UTC: self-hosted oracle-ppp is the ONLY working runner class —
+# L3j 00:47 UTC: self-hosted oracle-ppp is the ONLY working runner class -
 # GitHub-hosted ubuntu-24.04 jobs get NO runner (die in ~2 s, runner_id 0).
 # Smoke on self-hosted PASSED (run 44846478458). Render runs on oracle-ppp.
 jobs:
@@ -43,17 +53,21 @@ jobs:
           /tmp/blender-5.2.3-linux-x64/blender --version
       - name: Render chunk
         run: |
-          END=$(( ${{ matrix.start }} + 7 ))
+          START=${{ matrix.start }}
+          END=$(( START + 7 ))
           mkdir -p frames
-          xvfb-run -a /tmp/blender-5.2.3-linux-x64/blender -b --factory-startup -noaudio --python tools/face/render_vielra.py -- examples/vielra/Vielra.glb audit/docs_build-a-bitch_ceiling_w15_arkit52_vielra.json proof/track-transcript.json frames ${{ matrix.start }} $END
+          xvfb-run -a /tmp/blender-5.2.3-linux-x64/blender -b --factory-startup -noaudio --python tools/face/render_vielra.py -- examples/vielra/Vielra.glb audit/docs_build-a-bitch_ceiling_w15_arkit52_vielra.json docs/build-a-bitch/ceiling/face-hub/proof/track-transcript.json frames $START $END
+          mv vielra-gnm-track.json frames/vielra-gnm-track-$START.json
+          COUNT=$(ls frames/*.png 2>/dev/null | wc -l)
+          echo "frames rendered: $COUNT (expected 8)"
+          test "$COUNT" -eq 8
+          test -f frames/vielra-gnm-track-$START.json
           ls -la frames/
       - name: Upload chunk artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ format('vielra-chunk-{0}-{1}', matrix.start, matrix.start + 7) }}
-          path: |
-            frames/
-            vielra-gnm-track.json
+          name: vielra-chunk-frames
+          path: frames/
           if-no-files-found: warn
           retention-days: 14

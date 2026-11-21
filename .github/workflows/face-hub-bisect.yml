@@ -1,11 +1,9 @@
 name: face-hub-bisect
-# L3k bisect-C (03:1x UTC): matrix block BACK, but NO matrix-context use
-# anywhere (literal 8/15 in run step, literal artifact name). Bisect-B
-# (no matrix) got jobs; bisect-A (matrix + matrix.start uses) got 0 jobs.
-# If C gets a job -> the matrix BLOCK is fine; the poison was a
-# matrix-context expression (format(...matrix.start + 7) in the artifact
-# name, or matrix.start in the run step). If C gets 0 jobs -> the matrix
-# block itself is the poison and the render workflow must drop it.
+# L3m bisect-D: matrix block back + matrix.start used ONLY in the run step
+# (artifact name stays literal). Bisect-C (literals everywhere) GOT A JOB,
+# so the poison is a matrix-context expression. If D gets a job -> the
+# run-step use is fine and the poison was format() in the artifact name.
+# If D gets 0 jobs -> matrix.start in the run step is the poison.
 on:
   push:
     branches: [ceiling/face-hub-render-ci]
@@ -30,9 +28,9 @@ jobs:
           /tmp/blender-5.2.3-linux-x64/blender --version
       - name: Render chunk
         run: |
-          END=$(( 8 + 7 ))
+          END=$(( ${{ matrix.start }} + 7 ))
           mkdir -p frames
-          xvfb-run -a /tmp/blender-5.2.3-linux-x64/blender -b --factory-startup -noaudio --python tools/face/render_vielra.py -- examples/vielra/Vielra.glb audit/docs_build-a-bitch_ceiling_w15_arkit52_vielra.json proof/track-transcript.json frames 8 $END
+          xvfb-run -a /tmp/blender-5.2.3-linux-x64/blender -b --factory-startup -noaudio --python tools/face/render_vielra.py -- examples/vielra/Vielra.glb audit/docs_build-a-bitch_ceiling_w15_arkit52_vielra.json proof/track-transcript.json frames ${{ matrix.start }} $END
           ls -la frames/
       - name: Upload chunk artifacts
         if: always()

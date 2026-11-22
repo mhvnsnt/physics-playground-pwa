@@ -50,3 +50,14 @@ tooling vendored). License files verified in each upstream repo at pull time
   with gltfpack). Without it those files fail with "setMeshoptDecoder must be
   called before loading compressed files".
 - RGBELoader.js: examples/js UMD loader from the same r147 release — Radiance .hdr (HDRI) loading for the Props & Scenes lab scenes.
+## WebGL-Fluid-Simulation — live in-browser fluid (MIT)
+- Source: https://github.com/PavelDoGreat/WebGL-Fluid-Simulation @ a2d292931f19d9b3b9f564e23e6c32729d2121c3
+- License: MIT — see `webgl-fluid-simulation/LICENSE`
+- Files: `webgl-fluid-simulation/index.html` + `script.js` (vendored whole 2026-11-22, Lane G, PULL-100%)
+- Used for: live 2D fluid layer (biology/fluids display); full source log in `webgl-fluid-simulation/SOURCE.md`
+
+## Motion-Matching — orangeduck (MIT)
+- Source: https://github.com/orangeduck/Motion-Matching @ 57b7250e0d34a4e456a34d47e24c2f05fdcc711e
+- License: MIT — see `tools/motion-matching/LICENSE`
+- Files: `tools/motion-matching/` (code + resources whole except four prebuilt data .bins: database.bin 64MB, features.bin 5.7MB, latent.bin 6.8MB, projector.bin 3.3MB — regenerable via train scripts; blob POST resets above ~1.3MB through this egress)
+- Used for: motion-matching query port into the PWA animation layer; full source log in `tools/motion-matching/SOURCE.md`

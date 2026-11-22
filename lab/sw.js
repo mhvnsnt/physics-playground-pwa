@@ -1,5 +1,5 @@
 /* Physics Playground service worker — offline app shell */
-const CACHE = 'physics-playground-v19';
+const CACHE = 'physics-playground-v20';
 const ASSETS = [
   './',
   'index.html',
@@ -36,6 +36,10 @@ const ASSETS = [
   'lab/lab-touch.js',
   'lab/lab-save.js',
   'lab/lab-rapier-bridge.js',
+  'lab/core/contact-rig.js',
+  'lab/core/contact-bvh.js',
+  'lab/lab-contact.js',
+  'vendor/three-mesh-bvh/index.umd.cjs',
   'content/movesets/index.json',
   'content/movesets/sample-brawler.json',
   'content/movesets/pond.json',

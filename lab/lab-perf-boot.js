@@ -100,6 +100,10 @@
          early unless window.FightCore exists, and the old order
          (lab first, core second) meant the Fight & AI lab never
          registered and its picker button never appeared. */
+      'lab/core/contact-rig.js', 'lab/core/contact-bvh.js',
+      'vendor/three-mesh-bvh/index.umd.cjs', 'lab/lab-contact.js', /* CONTACT-WIRING 2026-11-22:
+         contact-rig/bvh + three-mesh-bvh UMD MUST load before lab-contact.js (its
+         header load order); rapier-loader is already earlier in this group. */
       'lab/lab-exertion.js',
       'lab/lab-bulge.js', 'lab/lab-biomech.js'],
     /* HELD 2026-11-05 (PR #49 decision): 'studio': ['lab/lab-adult-studio.js'] —

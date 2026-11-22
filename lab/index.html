@@ -273,5 +273,10 @@
 <script src="lab/lab-touch.js"></script>
 <script src="lab/lab-save.js"></script>
 <script src="lab/lab-rapier-bridge.js"></script>
+<!-- CONTACT-WIRING 2026-11-22: contact-rig/bvh + three-mesh-bvh UMD load before lab-contact.js (its header load order); rapier-loader is already above. -->
+<script src="lab/core/contact-rig.js"></script>
+<script src="lab/core/contact-bvh.js"></script>
+<script src="vendor/three-mesh-bvh/index.umd.cjs"></script>
+<script src="lab/lab-contact.js"></script>
 </body>
 </html>

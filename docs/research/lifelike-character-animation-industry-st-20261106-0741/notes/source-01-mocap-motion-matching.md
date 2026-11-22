@@ -1,6 +1,0 @@
-Read 2026-11-06, index + live opens.
-- UE forums State Machine vs Motion Matching, UE5.7 GASP vs BGP: motion matching selection 0.25ms vs 0.008ms (~31x), worker 0.50 vs 0.43ms/char. https://forums.unrealengine.com/t/state-machine-vs-motion-matching-demo-performance-analysis-share/2721152
-- GASP UE5.7 update, opened live: first released 5.4, 500+ anims, 400 new in 5.7, Mover plugin, Simple Spring / Smooth Walking, Smart Objects, Pose Search Column in Choosers, Footplacement Control Rig node, UAF in 5.8. https://www.unrealengine.com/tech-blog/explore-the-updates-to-the-game-animation-sample-project-in-ue-5-7
-- Motion matching devlog Lyra: enable Motion Trajectory + Chooser plugins, Pose Search Schema/Database, Lyra unarmed anims at content/characters/heroes/mannequin/animations/locomotion/unarmed. https://unreal-mmo-dev.com/2024/06/10/devlog-58-how-to-add-the-new-motion-matching-to-our-ue5-project/
-- Blender mocap: Auto-Rig Pro $40, Rigify, Rokoko plugin, foot sliding fix, Graph Editor smoothing, NLA additive layers. https://cgiacademyhub.com/blog/motion-capture-blender?lang=en ; https://mocaponline.com/blogs/mocap-news/blender-motion-capture-guide ; https://rebusfarm.net/blog/how-to-do-motion-capture-in-blender-quick-guide
-- Mocap cleanup hours per minute, MotionBuilder/Maya HumanIK. https://encyclopedia.ambient.tech/articles/game_animation_techniques.html

@@ -79,7 +79,9 @@
       'lab/lab-inspect.js', 'lab/lab-rig.js', 'lab/lab-moveset.js',
       'lab/lab-fight.js', 'lab/core/fight-ai.js', 'lab/lab-exertion.js',
       'lab/lab-bulge.js', 'lab/lab-biomech.js'],
+    // webgl-adapter.js: proven headless FaceTracker port (face-tools/) — loads window.FaceWebGLAdapter for the face lab.
     'face': ['lab/core/face.js', 'lab/core/face-landmarker.js',
+      'docs/build-a-bitch/face-tools/webgl-adapter.js',
       'lab/lab-face.js', 'lab/lab-faceparams.js', 'lab/lab-mocap.js'],
     'anatomy': ['lab/lab-anatomy.js', 'lab/lab-anatomy-layers.js'],
     'scaling': ['lab/lab-scaling-life.js', 'lab/lab-scaling-world.js',

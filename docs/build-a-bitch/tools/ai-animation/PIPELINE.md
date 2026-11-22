@@ -89,6 +89,26 @@ is baked into the gates: the v01 Kiriko bake drove spine/hips/legs
 only because its pose data had no elbow/wrist drive — arms at rest are
 recorded as a gap, not dressed up as a full-body clip.
 
+### Alternate retarget path — Rokoko Vision (Spec A)
+
+Rank 1 of the 6 AI-mocap systems surveyed 2026-11-16: video→motion
+and text→motion in the browser, FBX export on the free Starter tier
+with a Mixamo skeleton preset — the PP standard. It bypasses Stages
+1–2: the motion arrives as a Mixamo FBX from Rokoko Studio, and only
+the Blender leg (this stage) runs here. Full runbook:
+[`rokoko/SPEC-A.md`](rokoko/SPEC-A.md); machine config
+[`rokoko/rokoko.json`](rokoko/rokoko.json); step-5 driver
+[`rokoko/retarget_vision_fbx.py`](rokoko/retarget_vision_fbx.py),
+whose operator calls mirror the proven
+`tools/blender/verify_rokoko_addon.py` (PR #245) exactly. Source
+labels: Vision video→motion clips are `RETARGETED`; Create
+text-to-motion clips are `GENERATED`. The vendored Rokoko addon lives
+at `tools/blender/rokoko-studio-live-blender/` (v1.4.4, LGPL-3.0,
+verified PR #245). Status 2026-11-22: wiring validated (driver syntax,
+config parse, operator cross-check vs the vendored addon source); the
+end-to-end run on a real Vision FBX is NOT yet run — the exact
+follow-up command is in [`rokoko/PROOF.md`](rokoko/PROOF.md).
+
 ## Stage 4 — Measure (the library counting rules)
 
 A clip counts only when it is a skinned, multi-keyframe animation
@@ -146,3 +166,10 @@ the Wan workflow's structure (validator, 11 nodes / 14 links, clean).
 Unproven — named gaps, in [README.md](README.md#named-gaps): the first
 GPU run of the Wan workflow from this tree, and the first end-to-end
 GENERATED clip (generate → track → bake → measure → count).
+
+Rokoko Vision (added 2026-11-22): the wiring is validated — the
+step-5 driver mirrors the proven verify script's operator calls, the
+config parses, and the operators exist in the vendored addon on main.
+The end-to-end Vision run (account → phone takes → Create → Studio →
+driver on a real Vision FBX) is unproven; see
+[`rokoko/PROOF.md`](rokoko/PROOF.md) for the exact follow-up command.

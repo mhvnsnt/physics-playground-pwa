@@ -13,6 +13,7 @@ the clip — nothing is faked, borrowed, or silently filled.
 |---|---|
 | [`PIPELINE.md`](PIPELINE.md) | The six stages end to end: ingest → control passes → generation → retarget bake → measure → export → runtime, plus the procedural/physics layers |
 | [`LICENSES.md`](LICENSES.md) | Licence ledger: every component pulled, referenced, or deliberately not pulled, with pins |
+| [`rokoko/`](rokoko/) | Rokoko Vision Spec A (rank 1 of 6 AI-mocap systems): runbook (`SPEC-A.md`), machine config (`rokoko.json`), step-5 Blender driver (`retarget_vision_fbx.py`), follow-up proof spec (`PROOF.md`), verify evidence + manifest (`evidence/`) |
 | [`control-passes/`](control-passes/) | Body / face-expression / gesture pass definitions (`physique-lab.control-passes/1`) — extractors, outputs, AnimStack layer roles, quality gates |
 | [`workflows/`](workflows/) | ComfyUI workflow JSONs for the generation stage (Wan 2.1 I2V on a T4) + the T4 runbook |
 | [`export/`](export/) | `export_to_library.py` (pipeline index → game-library delta, `physique-lab.animation-library/1`) and `validate_workflow.py`, with the recorded smoke run |
@@ -37,6 +38,18 @@ the clip — nothing is faked, borrowed, or silently filled.
   earns a `GENERATED` library label only by passing the same
   measurement rules.
 
+## What it can do now — Rokoko Vision (2026-11-22)
+
+- **Retarget a Vision FBX onto Adri/Kiriko** through the vendored
+  Rokoko addon: the runbook, machine config, and step-5 driver are
+  wired in [`rokoko/`](rokoko/) and the Stage-3 alternate path is
+  documented in [`PIPELINE.md`](PIPELINE.md). Wiring validated without
+  a Blender run (driver syntax clean, config parses, operator ids
+  cross-checked against the vendored addon source on main, mirroring
+  the proven PR #245 verify script). The end-to-end run on a real
+  Vision FBX is the named gap below — see
+  [`rokoko/PROOF.md`](rokoko/PROOF.md) for the exact follow-up command.
+
 ## Named gaps
 
 1. **No GPU run yet.** The Wan workflow has never been executed from
@@ -55,6 +68,10 @@ the clip — nothing is faked, borrowed, or silently filled.
    defines the DWPose control sequence; the workflow JSON that
    conditions Wan generation on it is not in `workflows/` yet.
 5. ~~HunyuanVideo not wired~~ **Wired 2026-11-09** as alternate engine via fetch-at-pin (see `hunyuan/README.md`); a GPU run of it is still unexecuted — same status as the Wan workflow's first run.
+6. **No end-to-end Rokoko Vision run yet (2026-11-22).** Steps 1–4
+   need a Rokoko account + the two phone takes + Create/Studio, and
+   step 5 needs the driver run on the real Vision FBX in a lane with
+   disk-write ability. Exact command: [`rokoko/PROOF.md`](rokoko/PROOF.md).
 
 ## Neighbours
 

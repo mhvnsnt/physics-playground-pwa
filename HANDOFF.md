@@ -1,7 +1,7 @@
 # HANDOFF — Physics Playground PWA
 
-**Last updated: 2026-11-22 (America/New_York).**
-**Repo:** `mhvnsnt/physics-playground-pwa` (PRIVATE), default branch `main`.
+**Last updated: 2026-11-23 (America/New_York).**
+**Repo:** `mhvnsnt/physics-playground-pwa` (PRIVATE), default branch `main`, main tip 6da2bf7 (#301, 2026-11-22).
 **Purpose of this file:** any agent that picks up work here reads this FIRST, then the linked docs. It states what we've done, where we're at, and what we're working toward — so the owner can say "go to this repo, pick up the work" and you just know. Update this file in the same PR whenever the state changes (add, don't delete).
 
 ## 1. What this repo is
@@ -13,6 +13,9 @@ Top five models, ranked by rig/facial capability (resolved 2026-11-16 by measure
 ## 2. Where we're at
 
 ### DONE
+- **Nov 22 landing wave (verified on main 2026-11-23, main tip 6da2bf7).** #299 CMU 143_01 Run retarget onto Kiriko_full (1bcc190) · #300 orangeduck MotionMatching TS port: database + search + inertialization (ad610cc) · #301 Rokoko Vision Spec A wired into tools/ai-animation — runbook, config, retarget driver, evidence (6da2bf7). #302 was this HANDOFF.md landing (352dd79). Open PRs: 26 as of 2026-11-23, including #294 / #290 / #293 owner-held (see §6).
+- **Adri Round 7 V3 LANDED — PARTIAL (2026-11-21, PR #287 merged, 05572f6).** "Round 7 (V3): Adri anus — hole closed, bore still hard (PARTIAL)". The hole is closed; the bore still reads hard, not soft tissue — the soft-tissue follow-up is still owed, shown to him as pictures first. This supersedes the "Round 7 ordered" line that was in IN PROGRESS.
+- **Megami combine-proof render FINISHED (2026-11-23 sweep).** The proof render is done — the "zero frames exist yet after the box ran out of memory six times" state is OVER. The release is `megami-final-combine-20261120` on **mhvnsnt/western-heart** (not this repo — verified 404 on this repo's releases): created 2026-11-19, 19 assets — `megami-final-combine-v1.glb` + `v2.glb`, `COMBINE-REPORT.md`, `PROOF-REPORT.md`, `megami-v2-turnaround.mp4`, 13 proof images, plus `model-rigged-parvati.glb` and `megami-final-combine-switching.json`. The Megami combine itself (v2, V25 head only, v8 lashes) was built and verified 26 of 26 before the render. Also on this repo: release `megami-afro-v4-render-20261122` (2026-11-22).
 - **PULL-100% lanes (2026-11-22).** Lane G: vendor WebGL-Fluid-Simulation + Motion-Matching (PR #298 merged, aae9e3b). Lane B L3a: vendored face tools wired, MediaPipe paths fixed, WebGL loads (PR #296 merged, eda981e).
 - **Adri-first mechanics proven on Adri (Honeybebou split, settled):** eye + iris mocap with per-eye vergence; tongue biology with fattening, thinning, widening under live physics; two-hand hook into both mouth corners with lateral stretch; universal contact so no body part ever phases through another. Example videos shot on Adri.
 - **Adri tongue thinning landed** — mean ~−34%, zero clipping frames.
@@ -21,16 +24,16 @@ Top five models, ranked by rig/facial capability (resolved 2026-11-16 by measure
 - **Releases (2026-11-21/22):** `owner-fixes-stream-a-orig-glbs-20261117`, `owner-fixes-stream-a-fixed-glbs-20261117`, `somnia-roll-study-20261121`.
 
 ### IN PROGRESS
-- **Round 7 — bore reads like soft tissue (ordered).** Upgrade in the top industry-standard way from pulled-in systems, never from scratch or hand-tooled; the same system then rolls across the rest of the body. The hand-tooled gradient that made the X is NOT trusted — any soft-tissue fix comes from real references and pulled-in systems, shown to him as pictures first.
+- **Round 7 follow-up — bore reads like soft tissue (still owed).** R7 V3 landed PARTIAL (#287, see DONE): hole closed, bore still hard. Upgrade in the top industry-standard way from pulled-in systems, never from scratch or hand-tooled; the same system then rolls across the rest of the body. The hand-tooled gradient that made the X is NOT trusted — any soft-tissue fix comes from real references and pulled-in systems, shown to him as pictures first.
 - **Anus verdict (supersedes the 2026-11-17 approved-as-is state, owner Round 4, 2026-11-19):** moved lower, meshing and tearing must go, textures and gradients need a big upgrade to real anatomical ones, it reads low-poly, the opening itself is close. Big focus on all models, perfected on Adri first, then every model, with the whole intestinal tract after the orifice. Round 4 moved it lower and cleared the tearing; the inside is still faceted, gradient follow-up owed.
 - **Honeybebou parked.** Everything saved in the repo and on release. The new Genesis 8 Female Honeybebou model carries the LOOK (green tongue on top with pink edges, face paint, curly hair, collar, braces); Adri's tongue stays pink.
-- **Megami final combine v2 built and verified 26 of 26** (V25 head only, v8 lashes) — proof still deferred: the model is proven good but zero frames exist yet after the box ran out of memory six times rendering.
+- **Megami final combine v2 built and verified 26 of 26** (V25 head only, v8 lashes) — and the proof render is now DONE (see DONE above: release `megami-final-combine-20261120` on western-heart, 19 assets). The old "proof still deferred / zero frames after six OOMs" state is superseded.
 - **Qhala → Live World v6 readiness-gated flow (v47)** — open PRs #42/#43/#45 carry it; deploy + CI fixes (public-dist allowlist, boot-overlay e2e entry, cache v57) in #45.
 
 ### BLOCKED
 - **PR #246 is NOT merge-ready.** Its test passes on re-run while its e2e fails the stats-shown smoke check. No e2e re-runs until the Scarlett viseme failure is understood: main and #294 fail the same Scarlett check while Madelyn passes it on the same run.
 - **The instruction-gate does not run in this repo at all** — it is a western-heart gate. Do not cite it as a signal here.
-- **Megami proof frames blocked on memory** (box OOM six times rendering). Needs a GPU route (Kaggle / Colab / Lightning / Oracle — check his compute first, never claim "no GPU") or a lighter render path.
+- **Megami proof frames blocked on memory** (box OOM six times rendering). Needs a GPU route (Kaggle / Colab / Lightning / Oracle — check his compute first, never claim "no GPU") or a lighter render path. **Update 2026-11-23: the proof render FINISHED — see DONE (release `megami-final-combine-20261120` on western-heart). This block is closed; the remaining Megami question is his verdict on the proof, not the render.**
 
 ## 3. What we're working toward
 

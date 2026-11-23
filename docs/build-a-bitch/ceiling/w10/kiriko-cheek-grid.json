@@ -1,0 +1,2655 @@
+{
+ "model": "kiriko",
+ "source": "Kiriko.glb served build (sha256 69cbf08ed48e…), Genesis 8 Female, 246 joints",
+ "units": "m",
+ "space": "three.js Y-up scene space; virtual-bone rest poses are head-local",
+ "grid": {
+  "cols": 5,
+  "rows": 4,
+  "patchRadiusMm": 32,
+  "lipExcludeMm": 12
+ },
+ "anchorsWorld": {
+  "head": [
+   -0.000012,
+   1.63335,
+   -0.01751
+  ],
+  "neckLower": [
+   -0.00003,
+   1.55566,
+   -0.039427
+  ],
+  "lCheekUpper": [
+   0.054035,
+   1.6574,
+   0.06379
+  ],
+  "rCheekUpper": [
+   -0.05409,
+   1.65724,
+   0.063495
+  ],
+  "lCheekLower": [
+   0.053637,
+   1.62432,
+   0.050235
+  ],
+  "rCheekLower": [
+   -0.053656,
+   1.62435,
+   0.050144
+  ],
+  "lLipCorner": [
+   0.029787,
+   1.619539,
+   0.068639
+  ],
+  "rLipCorner": [
+   -0.029702,
+   1.61947,
+   0.068669
+  ],
+  "lNasolabialMouthCorner": [
+   0.040126,
+   1.62137,
+   0.064777
+  ],
+  "rNasolabialMouthCorner": [
+   -0.040073,
+   1.62131,
+   0.064645
+  ],
+  "lowerJaw": [
+   0.000016,
+   1.64709,
+   0.001216
+  ],
+  "chestLower": [
+   0.000081,
+   1.25802,
+   0.011644
+  ],
+  "chestUpper": [
+   0.000101,
+   1.38075,
+   -0.018427
+  ],
+  "lPectoral": [
+   0.029873,
+   1.3394,
+   -0.075234
+  ],
+  "rPectoral": [
+   -0.029625,
+   1.33938,
+   -0.075234
+  ],
+  "lBreast": [
+   0.042935,
+   1.30329,
+   0.081669
+  ],
+  "rBreast": [
+   -0.042662,
+   1.30322,
+   0.081712
+  ],
+  "lAreola": [
+   0.136678,
+   1.31475,
+   0.277922
+  ],
+  "rAreola": [
+   -0.13665,
+   1.31481,
+   0.27802
+  ],
+  "lNipple": [
+   0.143525,
+   1.31834,
+   0.292321
+  ],
+  "rNipple": [
+   -0.143424,
+   1.31838,
+   0.292452
+  ]
+ },
+ "virtualBones": [
+  {
+   "name": "fsmp_cheek_L_r0_c0",
+   "parent": "head",
+   "side": "L",
+   "row": 0,
+   "col": 0,
+   "headLocal": [
+    0.021231,
+    -0.013127,
+    0.096904
+   ],
+   "world": [
+    0.021219,
+    1.619045,
+    0.079228
+   ],
+   "nVerts": 6
+  },
+  {
+   "name": "fsmp_cheek_L_r0_c2",
+   "parent": "head",
+   "side": "L",
+   "row": 0,
+   "col": 2,
+   "headLocal": [
+    0.043155,
+    -0.015949,
+    0.080231
+   ],
+   "world": [
+    0.043143,
+    1.616426,
+    0.062522
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_L_r0_c3",
+   "parent": "head",
+   "side": "L",
+   "row": 0,
+   "col": 3,
+   "headLocal": [
+    0.050457,
+    -0.013549,
+    0.071314
+   ],
+   "world": [
+    0.050445,
+    1.618934,
+    0.053634
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_L_r0_c4",
+   "parent": "head",
+   "side": "L",
+   "row": 0,
+   "col": 4,
+   "headLocal": [
+    0.056062,
+    -0.013548,
+    0.056303
+   ],
+   "world": [
+    0.056051,
+    1.619118,
+    0.038624
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_L_r1_c0",
+   "parent": "head",
+   "side": "L",
+   "row": 1,
+   "col": 0,
+   "headLocal": [
+    0.024504,
+    -0.002112,
+    0.098218
+   ],
+   "world": [
+    0.024492,
+    1.630044,
+    0.080675
+   ],
+   "nVerts": 4
+  },
+  {
+   "name": "fsmp_cheek_L_r1_c1",
+   "parent": "head",
+   "side": "L",
+   "row": 1,
+   "col": 1,
+   "headLocal": [
+    0.0353,
+    -0.000733,
+    0.094061
+   ],
+   "world": [
+    0.035288,
+    1.631473,
+    0.076535
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_L_r1_c2",
+   "parent": "head",
+   "side": "L",
+   "row": 1,
+   "col": 2,
+   "headLocal": [
+    0.044722,
+    -0.00133,
+    0.087448
+   ],
+   "world": [
+    0.044711,
+    1.630956,
+    0.069916
+   ],
+   "nVerts": 2
+  },
+  {
+   "name": "fsmp_cheek_L_r1_c3",
+   "parent": "head",
+   "side": "L",
+   "row": 1,
+   "col": 3,
+   "headLocal": [
+    0.054458,
+    -0.002547,
+    0.073798
+   ],
+   "world": [
+    0.054447,
+    1.629905,
+    0.056252
+   ],
+   "nVerts": 2
+  },
+  {
+   "name": "fsmp_cheek_L_r1_c4",
+   "parent": "head",
+   "side": "L",
+   "row": 1,
+   "col": 4,
+   "headLocal": [
+    0.059418,
+    -0.000479,
+    0.06341
+   ],
+   "world": [
+    0.059407,
+    1.632099,
+    0.045889
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_L_r2_c0",
+   "parent": "head",
+   "side": "L",
+   "row": 2,
+   "col": 0,
+   "headLocal": [
+    0.025103,
+    0.010098,
+    0.099148
+   ],
+   "world": [
+    0.025091,
+    1.642241,
+    0.081754
+   ],
+   "nVerts": 6
+  },
+  {
+   "name": "fsmp_cheek_L_r2_c1",
+   "parent": "head",
+   "side": "L",
+   "row": 2,
+   "col": 1,
+   "headLocal": [
+    0.033788,
+    0.008512,
+    0.096124
+   ],
+   "world": [
+    0.033776,
+    1.640692,
+    0.078711
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_L_r2_c2",
+   "parent": "head",
+   "side": "L",
+   "row": 2,
+   "col": 2,
+   "headLocal": [
+    0.044999,
+    0.011429,
+    0.090299
+   ],
+   "world": [
+    0.044987,
+    1.643679,
+    0.072921
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_L_r2_c3",
+   "parent": "head",
+   "side": "L",
+   "row": 2,
+   "col": 3,
+   "headLocal": [
+    0.055067,
+    0.010651,
+    0.08094
+   ],
+   "world": [
+    0.055055,
+    1.643016,
+    0.063554
+   ],
+   "nVerts": 1
+  },
+  {
+   "name": "fsmp_cheek_L_r2_c4",
+   "parent": "head",
+   "side": "L",
+   "row": 2,
+   "col": 4,
+   "headLocal": [
+    0.061004,
+    0.010846,
+    0.069689
+   ],
+   "world": [
+    0.060993,
+    1.643347,
+    0.052306
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_L_r3_c1",
+   "parent": "head",
+   "side": "L",
+   "row": 3,
+   "col": 1,
+   "headLocal": [
+    0.034533,
+    0.020984,
+    0.095419
+   ],
+   "world": [
+    0.034521,
+    1.653172,
+    0.078158
+   ],
+   "nVerts": 5
+  },
+  {
+   "name": "fsmp_cheek_L_r3_c2",
+   "parent": "head",
+   "side": "L",
+   "row": 3,
+   "col": 2,
+   "headLocal": [
+    0.046658,
+    0.024277,
+    0.0891
+   ],
+   "world": [
+    0.046647,
+    1.656541,
+    0.071879
+   ],
+   "nVerts": 4
+  },
+  {
+   "name": "fsmp_cheek_L_r3_c3",
+   "parent": "head",
+   "side": "L",
+   "row": 3,
+   "col": 3,
+   "headLocal": [
+    0.056321,
+    0.023117,
+    0.080973
+   ],
+   "world": [
+    0.056309,
+    1.65548,
+    0.063739
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_L_r3_c4",
+   "parent": "head",
+   "side": "L",
+   "row": 3,
+   "col": 4,
+   "headLocal": [
+    0.064028,
+    0.02088,
+    0.066875
+   ],
+   "world": [
+    0.064017,
+    1.653415,
+    0.049614
+   ],
+   "nVerts": 2
+  },
+  {
+   "name": "fsmp_cheek_R_r0_c0",
+   "parent": "head",
+   "side": "R",
+   "row": 0,
+   "col": 0,
+   "headLocal": [
+    -0.056011,
+    -0.013401,
+    0.056228
+   ],
+   "world": [
+    -0.056023,
+    1.619266,
+    0.038551
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_R_r0_c1",
+   "parent": "head",
+   "side": "R",
+   "row": 0,
+   "col": 1,
+   "headLocal": [
+    -0.050405,
+    -0.013552,
+    0.071129
+   ],
+   "world": [
+    -0.050417,
+    1.618934,
+    0.05345
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_R_r0_c2",
+   "parent": "head",
+   "side": "R",
+   "row": 0,
+   "col": 2,
+   "headLocal": [
+    -0.04303,
+    -0.016025,
+    0.080048
+   ],
+   "world": [
+    -0.043041,
+    1.616352,
+    0.062337
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_R_r0_c4",
+   "parent": "head",
+   "side": "R",
+   "row": 0,
+   "col": 4,
+   "headLocal": [
+    -0.020995,
+    -0.013089,
+    0.096996
+   ],
+   "world": [
+    -0.021007,
+    1.619081,
+    0.07932
+   ],
+   "nVerts": 6
+  },
+  {
+   "name": "fsmp_cheek_R_r1_c0",
+   "parent": "head",
+   "side": "R",
+   "row": 1,
+   "col": 0,
+   "headLocal": [
+    -0.059367,
+    -0.000444,
+    0.063262
+   ],
+   "world": [
+    -0.059378,
+    1.632136,
+    0.045742
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_R_r1_c1",
+   "parent": "head",
+   "side": "R",
+   "row": 1,
+   "col": 1,
+   "headLocal": [
+    -0.054462,
+    -0.002549,
+    0.073633
+   ],
+   "world": [
+    -0.054474,
+    1.629905,
+    0.056086
+   ],
+   "nVerts": 2
+  },
+  {
+   "name": "fsmp_cheek_R_r1_c2",
+   "parent": "head",
+   "side": "R",
+   "row": 1,
+   "col": 2,
+   "headLocal": [
+    -0.044726,
+    -0.001442,
+    0.087339
+   ],
+   "world": [
+    -0.044738,
+    1.630846,
+    0.069805
+   ],
+   "nVerts": 2
+  },
+  {
+   "name": "fsmp_cheek_R_r1_c3",
+   "parent": "head",
+   "side": "R",
+   "row": 1,
+   "col": 3,
+   "headLocal": [
+    -0.034188,
+    0.000362,
+    0.094675
+   ],
+   "world": [
+    -0.0342,
+    1.632561,
+    0.077162
+   ],
+   "nVerts": 4
+  },
+  {
+   "name": "fsmp_cheek_R_r1_c4",
+   "parent": "head",
+   "side": "R",
+   "row": 1,
+   "col": 4,
+   "headLocal": [
+    -0.023285,
+    -0.002409,
+    0.098758
+   ],
+   "world": [
+    -0.023297,
+    1.629739,
+    0.081212
+   ],
+   "nVerts": 5
+  },
+  {
+   "name": "fsmp_cheek_R_r2_c0",
+   "parent": "head",
+   "side": "R",
+   "row": 2,
+   "col": 0,
+   "headLocal": [
+    -0.060953,
+    0.010695,
+    0.069396
+   ],
+   "world": [
+    -0.060964,
+    1.6432,
+    0.052011
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_R_r2_c1",
+   "parent": "head",
+   "side": "R",
+   "row": 2,
+   "col": 1,
+   "headLocal": [
+    -0.055015,
+    0.010538,
+    0.08072
+   ],
+   "world": [
+    -0.055027,
+    1.642905,
+    0.063333
+   ],
+   "nVerts": 1
+  },
+  {
+   "name": "fsmp_cheek_R_r2_c2",
+   "parent": "head",
+   "side": "R",
+   "row": 2,
+   "col": 2,
+   "headLocal": [
+    -0.045021,
+    0.011316,
+    0.090079
+   ],
+   "world": [
+    -0.045033,
+    1.643569,
+    0.0727
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_R_r2_c3",
+   "parent": "head",
+   "side": "R",
+   "row": 2,
+   "col": 3,
+   "headLocal": [
+    -0.033884,
+    0.012496,
+    0.096187
+   ],
+   "world": [
+    -0.033896,
+    1.644675,
+    0.078822
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_R_r2_c4",
+   "parent": "head",
+   "side": "R",
+   "row": 2,
+   "col": 4,
+   "headLocal": [
+    -0.025162,
+    0.010061,
+    0.099093
+   ],
+   "world": [
+    -0.025174,
+    1.642204,
+    0.081698
+   ],
+   "nVerts": 6
+  },
+  {
+   "name": "fsmp_cheek_R_r3_c0",
+   "parent": "head",
+   "side": "R",
+   "row": 3,
+   "col": 0,
+   "headLocal": [
+    -0.064032,
+    0.020765,
+    0.066489
+   ],
+   "world": [
+    -0.064044,
+    1.653305,
+    0.049227
+   ],
+   "nVerts": 2
+  },
+  {
+   "name": "fsmp_cheek_R_r3_c1",
+   "parent": "head",
+   "side": "R",
+   "row": 3,
+   "col": 1,
+   "headLocal": [
+    -0.056306,
+    0.022929,
+    0.08068
+   ],
+   "world": [
+    -0.056318,
+    1.655296,
+    0.063444
+   ],
+   "nVerts": 3
+  },
+  {
+   "name": "fsmp_cheek_R_r3_c2",
+   "parent": "head",
+   "side": "R",
+   "row": 3,
+   "col": 2,
+   "headLocal": [
+    -0.04669,
+    0.024163,
+    0.088825
+   ],
+   "world": [
+    -0.046702,
+    1.65643,
+    0.071603
+   ],
+   "nVerts": 4
+  },
+  {
+   "name": "fsmp_cheek_R_r3_c3",
+   "parent": "head",
+   "side": "R",
+   "row": 3,
+   "col": 3,
+   "headLocal": [
+    -0.03546,
+    0.022049,
+    0.094743
+   ],
+   "world": [
+    -0.035472,
+    1.654245,
+    0.077494
+   ],
+   "nVerts": 4
+  },
+  {
+   "name": "fsmp_cheek_R_r3_c4",
+   "parent": "head",
+   "side": "R",
+   "row": 3,
+   "col": 4,
+   "headLocal": [
+    -0.026361,
+    0.019385,
+    0.098537
+   ],
+   "world": [
+    -0.026372,
+    1.651535,
+    0.081256
+   ],
+   "nVerts": 1
+  }
+ ],
+ "weights": {
+  "279": [
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.6205
+   ],
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.2035
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.176
+   ]
+  ],
+  "282": [
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.5924
+   ],
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.2307
+   ],
+   [
+    "fsmp_cheek_L_r3_c3",
+    0.1769
+   ]
+  ],
+  "284": [
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.5303
+   ],
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.2834
+   ],
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.1864
+   ]
+  ],
+  "285": [
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.7312
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.1388
+   ],
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.13
+   ]
+  ],
+  "286": [
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.4239
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.2964
+   ],
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.2797
+   ]
+  ],
+  "287": [
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.5548
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.2269
+   ],
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.2183
+   ]
+  ],
+  "288": [
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.5432
+   ],
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.2313
+   ],
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.2254
+   ]
+  ],
+  "289": [
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.4774
+   ],
+   [
+    "fsmp_cheek_L_r3_c3",
+    0.2707
+   ],
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.2519
+   ]
+  ],
+  "290": [
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.602
+   ],
+   [
+    "fsmp_cheek_L_r3_c3",
+    0.2434
+   ],
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.1546
+   ]
+  ],
+  "291": [
+   [
+    "fsmp_cheek_L_r3_c3",
+    0.5166
+   ],
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.308
+   ],
+   [
+    "fsmp_cheek_L_r2_c3",
+    0.1754
+   ]
+  ],
+  "292": [
+   [
+    "fsmp_cheek_L_r3_c3",
+    0.5785
+   ],
+   [
+    "fsmp_cheek_L_r2_c3",
+    0.2341
+   ],
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.1874
+   ]
+  ],
+  "293": [
+   [
+    "fsmp_cheek_L_r3_c3",
+    0.5128
+   ],
+   [
+    "fsmp_cheek_L_r3_c4",
+    0.2588
+   ],
+   [
+    "fsmp_cheek_L_r2_c3",
+    0.2285
+   ]
+  ],
+  "303": [
+   [
+    "fsmp_cheek_L_r3_c4",
+    0.5339
+   ],
+   [
+    "fsmp_cheek_L_r3_c3",
+    0.2474
+   ],
+   [
+    "fsmp_cheek_L_r2_c4",
+    0.2187
+   ]
+  ],
+  "304": [
+   [
+    "fsmp_cheek_L_r2_c4",
+    0.4653
+   ],
+   [
+    "fsmp_cheek_L_r2_c3",
+    0.3299
+   ],
+   [
+    "fsmp_cheek_L_r3_c4",
+    0.2048
+   ]
+  ],
+  "305": [
+   [
+    "fsmp_cheek_L_r2_c3",
+    0.8633
+   ],
+   [
+    "fsmp_cheek_L_r3_c3",
+    0.0689
+   ],
+   [
+    "fsmp_cheek_L_r2_c4",
+    0.0678
+   ]
+  ],
+  "306": [
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.4768
+   ],
+   [
+    "fsmp_cheek_L_r2_c3",
+    0.3236
+   ],
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.1997
+   ]
+  ],
+  "307": [
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.5933
+   ],
+   [
+    "fsmp_cheek_L_r3_c2",
+    0.2148
+   ],
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.1919
+   ]
+  ],
+  "308": [
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.4749
+   ],
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.2925
+   ],
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.2326
+   ]
+  ],
+  "309": [
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.5055
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.2729
+   ],
+   [
+    "fsmp_cheek_L_r1_c2",
+    0.2215
+   ]
+  ],
+  "310": [
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.8264
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.0875
+   ],
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.0862
+   ]
+  ],
+  "311": [
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.4223
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.3635
+   ],
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.2141
+   ]
+  ],
+  "312": [
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.5208
+   ],
+   [
+    "fsmp_cheek_L_r3_c1",
+    0.2397
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.2395
+   ]
+  ],
+  "326": [
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.5686
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.2366
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.1948
+   ]
+  ],
+  "327": [
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.6962
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.1636
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.1401
+   ]
+  ],
+  "328": [
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.5903
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.248
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.1617
+   ]
+  ],
+  "329": [
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.4335
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.3147
+   ],
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.2518
+   ]
+  ],
+  "330": [
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.4621
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.2811
+   ],
+   [
+    "fsmp_cheek_L_r1_c2",
+    0.2568
+   ]
+  ],
+  "331": [
+   [
+    "fsmp_cheek_L_r1_c2",
+    0.595
+   ],
+   [
+    "fsmp_cheek_L_r2_c2",
+    0.2171
+   ],
+   [
+    "fsmp_cheek_L_r2_c3",
+    0.1878
+   ]
+  ],
+  "332": [
+   [
+    "fsmp_cheek_L_r1_c3",
+    0.4782
+   ],
+   [
+    "fsmp_cheek_L_r2_c3",
+    0.2956
+   ],
+   [
+    "fsmp_cheek_L_r1_c2",
+    0.2262
+   ]
+  ],
+  "333": [
+   [
+    "fsmp_cheek_L_r1_c3",
+    0.4077
+   ],
+   [
+    "fsmp_cheek_L_r2_c4",
+    0.3052
+   ],
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.287
+   ]
+  ],
+  "334": [
+   [
+    "fsmp_cheek_L_r2_c4",
+    0.5081
+   ],
+   [
+    "fsmp_cheek_L_r3_c4",
+    0.3428
+   ],
+   [
+    "fsmp_cheek_L_r2_c3",
+    0.1491
+   ]
+  ],
+  "392": [
+   [
+    "fsmp_cheek_L_r3_c4",
+    0.5599
+   ],
+   [
+    "fsmp_cheek_L_r2_c4",
+    0.2812
+   ],
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.1589
+   ]
+  ],
+  "393": [
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.4097
+   ],
+   [
+    "fsmp_cheek_L_r2_c4",
+    0.3888
+   ],
+   [
+    "fsmp_cheek_L_r1_c3",
+    0.2015
+   ]
+  ],
+  "394": [
+   [
+    "fsmp_cheek_L_r1_c3",
+    0.4265
+   ],
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.289
+   ],
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.2845
+   ]
+  ],
+  "395": [
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.3965
+   ],
+   [
+    "fsmp_cheek_L_r1_c3",
+    0.3881
+   ],
+   [
+    "fsmp_cheek_L_r0_c2",
+    0.2154
+   ]
+  ],
+  "396": [
+   [
+    "fsmp_cheek_L_r0_c2",
+    0.4452
+   ],
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.2817
+   ],
+   [
+    "fsmp_cheek_L_r1_c2",
+    0.2731
+   ]
+  ],
+  "398": [
+   [
+    "fsmp_cheek_L_r1_c2",
+    0.5765
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.2634
+   ],
+   [
+    "fsmp_cheek_L_r0_c2",
+    0.16
+   ]
+  ],
+  "399": [
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.8408
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.0861
+   ],
+   [
+    "fsmp_cheek_L_r1_c2",
+    0.0731
+   ]
+  ],
+  "400": [
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.5001
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.3054
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.1944
+   ]
+  ],
+  "401": [
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.473
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.2911
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.2359
+   ]
+  ],
+  "402": [
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.4279
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.3413
+   ],
+   [
+    "fsmp_cheek_L_r2_c1",
+    0.2308
+   ]
+  ],
+  "469": [
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.5122
+   ],
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.2775
+   ],
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.2104
+   ]
+  ],
+  "470": [
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.6116
+   ],
+   [
+    "fsmp_cheek_L_r2_c0",
+    0.2253
+   ],
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.1631
+   ]
+  ],
+  "471": [
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.8075
+   ],
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.097
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.0955
+   ]
+  ],
+  "474": [
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.489
+   ],
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.3494
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.1617
+   ]
+  ],
+  "476": [
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.5146
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.3366
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.1488
+   ]
+  ],
+  "477": [
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.7603
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.1516
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.088
+   ]
+  ],
+  "478": [
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.8709
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.0815
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.0476
+   ]
+  ],
+  "479": [
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.535
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.3143
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.1507
+   ]
+  ],
+  "512": [
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.5121
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.3389
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.1489
+   ]
+  ],
+  "513": [
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.4969
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.3576
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.1454
+   ]
+  ],
+  "514": [
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.8668
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.0857
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.0475
+   ]
+  ],
+  "515": [
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.7544
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.1575
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.0881
+   ]
+  ],
+  "516": [
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.5116
+   ],
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.3337
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.1547
+   ]
+  ],
+  "517": [
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.5669
+   ],
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.2493
+   ],
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.1838
+   ]
+  ],
+  "553": [
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.6476
+   ],
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.1978
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.1546
+   ]
+  ],
+  "554": [
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.4404
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.3404
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.2192
+   ]
+  ],
+  "555": [
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.5607
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.2355
+   ],
+   [
+    "fsmp_cheek_R_r3_c4",
+    0.2037
+   ]
+  ],
+  "900": [
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.6191
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.2168
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.1641
+   ]
+  ],
+  "901": [
+   [
+    "fsmp_cheek_L_r0_c0",
+    0.6168
+   ],
+   [
+    "fsmp_cheek_L_r1_c0",
+    0.2172
+   ],
+   [
+    "fsmp_cheek_L_r1_c1",
+    0.166
+   ]
+  ],
+  "959": [
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.6134
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.2223
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.1643
+   ]
+  ],
+  "960": [
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.6166
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.2214
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.162
+   ]
+  ],
+  "979": [
+   [
+    "fsmp_cheek_L_r0_c2",
+    0.6215
+   ],
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.204
+   ],
+   [
+    "fsmp_cheek_L_r1_c2",
+    0.1745
+   ]
+  ],
+  "980": [
+   [
+    "fsmp_cheek_L_r0_c2",
+    0.6536
+   ],
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.2251
+   ],
+   [
+    "fsmp_cheek_L_r1_c3",
+    0.1213
+   ]
+  ],
+  "981": [
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.559
+   ],
+   [
+    "fsmp_cheek_L_r0_c2",
+    0.2808
+   ],
+   [
+    "fsmp_cheek_L_r1_c3",
+    0.1602
+   ]
+  ],
+  "982": [
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.5263
+   ],
+   [
+    "fsmp_cheek_L_r0_c4",
+    0.2747
+   ],
+   [
+    "fsmp_cheek_L_r1_c3",
+    0.199
+   ]
+  ],
+  "983": [
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.6338
+   ],
+   [
+    "fsmp_cheek_L_r0_c4",
+    0.1858
+   ],
+   [
+    "fsmp_cheek_L_r1_c3",
+    0.1805
+   ]
+  ],
+  "984": [
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.3635
+   ],
+   [
+    "fsmp_cheek_L_r2_c4",
+    0.3579
+   ],
+   [
+    "fsmp_cheek_L_r3_c4",
+    0.2787
+   ]
+  ],
+  "985": [
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.4976
+   ],
+   [
+    "fsmp_cheek_L_r0_c4",
+    0.2819
+   ],
+   [
+    "fsmp_cheek_L_r2_c4",
+    0.2205
+   ]
+  ],
+  "986": [
+   [
+    "fsmp_cheek_L_r0_c4",
+    0.6488
+   ],
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.1799
+   ],
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.1713
+   ]
+  ],
+  "993": [
+   [
+    "fsmp_cheek_L_r0_c4",
+    0.5604
+   ],
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.2515
+   ],
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.1882
+   ]
+  ],
+  "994": [
+   [
+    "fsmp_cheek_L_r0_c4",
+    0.5433
+   ],
+   [
+    "fsmp_cheek_L_r1_c4",
+    0.2801
+   ],
+   [
+    "fsmp_cheek_L_r0_c3",
+    0.1766
+   ]
+  ],
+  "1135": [
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.7057
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.1502
+   ],
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.1441
+   ]
+  ],
+  "1136": [
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.3999
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.3654
+   ],
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.2347
+   ]
+  ],
+  "1137": [
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.6171
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.2207
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.1622
+   ]
+  ],
+  "1138": [
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.6392
+   ],
+   [
+    "fsmp_cheek_R_r3_c4",
+    0.2071
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.1537
+   ]
+  ],
+  "1139": [
+   [
+    "fsmp_cheek_R_r3_c4",
+    0.4568
+   ],
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.3508
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.1924
+   ]
+  ],
+  "1387": [
+   [
+    "fsmp_cheek_R_r0_c0",
+    0.5391
+   ],
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.2838
+   ],
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.1771
+   ]
+  ],
+  "1412": [
+   [
+    "fsmp_cheek_R_r0_c0",
+    0.5568
+   ],
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.2544
+   ],
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.1888
+   ]
+  ],
+  "1413": [
+   [
+    "fsmp_cheek_R_r0_c0",
+    0.6509
+   ],
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.179
+   ],
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.1701
+   ]
+  ],
+  "1415": [
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.5239
+   ],
+   [
+    "fsmp_cheek_R_r0_c0",
+    0.2771
+   ],
+   [
+    "fsmp_cheek_R_r1_c1",
+    0.199
+   ]
+  ],
+  "1487": [
+   [
+    "fsmp_cheek_R_r3_c0",
+    0.5336
+   ],
+   [
+    "fsmp_cheek_R_r3_c1",
+    0.2472
+   ],
+   [
+    "fsmp_cheek_R_r2_c0",
+    0.2192
+   ]
+  ],
+  "1488": [
+   [
+    "fsmp_cheek_R_r3_c1",
+    0.5123
+   ],
+   [
+    "fsmp_cheek_R_r3_c0",
+    0.2576
+   ],
+   [
+    "fsmp_cheek_R_r2_c1",
+    0.23
+   ]
+  ],
+  "1489": [
+   [
+    "fsmp_cheek_R_r3_c1",
+    0.5191
+   ],
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.3055
+   ],
+   [
+    "fsmp_cheek_R_r2_c1",
+    0.1754
+   ]
+  ],
+  "1515": [
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.598
+   ],
+   [
+    "fsmp_cheek_R_r3_c1",
+    0.2448
+   ],
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.1571
+   ]
+  ],
+  "1516": [
+   [
+    "fsmp_cheek_R_r3_c1",
+    0.5791
+   ],
+   [
+    "fsmp_cheek_R_r2_c1",
+    0.2329
+   ],
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.188
+   ]
+  ],
+  "1517": [
+   [
+    "fsmp_cheek_R_r2_c0",
+    0.4686
+   ],
+   [
+    "fsmp_cheek_R_r2_c1",
+    0.327
+   ],
+   [
+    "fsmp_cheek_R_r3_c0",
+    0.2044
+   ]
+  ],
+  "1518": [
+   [
+    "fsmp_cheek_R_r2_c0",
+    0.5152
+   ],
+   [
+    "fsmp_cheek_R_r3_c0",
+    0.3362
+   ],
+   [
+    "fsmp_cheek_R_r2_c1",
+    0.1486
+   ]
+  ],
+  "1519": [
+   [
+    "fsmp_cheek_R_r3_c0",
+    0.5595
+   ],
+   [
+    "fsmp_cheek_R_r2_c0",
+    0.2797
+   ],
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.1609
+   ]
+  ],
+  "1523": [
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.3645
+   ],
+   [
+    "fsmp_cheek_R_r2_c0",
+    0.3578
+   ],
+   [
+    "fsmp_cheek_R_r3_c0",
+    0.2777
+   ]
+  ],
+  "1524": [
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.4965
+   ],
+   [
+    "fsmp_cheek_R_r0_c0",
+    0.2807
+   ],
+   [
+    "fsmp_cheek_R_r2_c0",
+    0.2228
+   ]
+  ],
+  "1525": [
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.6379
+   ],
+   [
+    "fsmp_cheek_R_r0_c0",
+    0.1835
+   ],
+   [
+    "fsmp_cheek_R_r1_c1",
+    0.1786
+   ]
+  ],
+  "1526": [
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.4136
+   ],
+   [
+    "fsmp_cheek_R_r2_c0",
+    0.387
+   ],
+   [
+    "fsmp_cheek_R_r1_c1",
+    0.1993
+   ]
+  ],
+  "1527": [
+   [
+    "fsmp_cheek_R_r1_c1",
+    0.4099
+   ],
+   [
+    "fsmp_cheek_R_r2_c0",
+    0.3025
+   ],
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.2876
+   ]
+  ],
+  "1528": [
+   [
+    "fsmp_cheek_R_r1_c1",
+    0.4289
+   ],
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.2888
+   ],
+   [
+    "fsmp_cheek_R_r1_c0",
+    0.2823
+   ]
+  ],
+  "1529": [
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.5575
+   ],
+   [
+    "fsmp_cheek_R_r0_c2",
+    0.2822
+   ],
+   [
+    "fsmp_cheek_R_r1_c1",
+    0.1602
+   ]
+  ],
+  "1530": [
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.4033
+   ],
+   [
+    "fsmp_cheek_R_r1_c1",
+    0.3821
+   ],
+   [
+    "fsmp_cheek_R_r0_c2",
+    0.2147
+   ]
+  ],
+  "1531": [
+   [
+    "fsmp_cheek_R_r0_c2",
+    0.6565
+   ],
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.2231
+   ],
+   [
+    "fsmp_cheek_R_r1_c2",
+    0.1204
+   ]
+  ],
+  "1532": [
+   [
+    "fsmp_cheek_R_r0_c2",
+    0.6198
+   ],
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.2042
+   ],
+   [
+    "fsmp_cheek_R_r1_c2",
+    0.176
+   ]
+  ],
+  "1545": [
+   [
+    "fsmp_cheek_R_r0_c2",
+    0.445
+   ],
+   [
+    "fsmp_cheek_R_r0_c1",
+    0.2834
+   ],
+   [
+    "fsmp_cheek_R_r1_c2",
+    0.2716
+   ]
+  ],
+  "1546": [
+   [
+    "fsmp_cheek_R_r1_c2",
+    0.5922
+   ],
+   [
+    "fsmp_cheek_R_r2_c2",
+    0.2188
+   ],
+   [
+    "fsmp_cheek_R_r2_c1",
+    0.189
+   ]
+  ],
+  "1547": [
+   [
+    "fsmp_cheek_R_r1_c1",
+    0.4797
+   ],
+   [
+    "fsmp_cheek_R_r2_c1",
+    0.2977
+   ],
+   [
+    "fsmp_cheek_R_r1_c2",
+    0.2226
+   ]
+  ],
+  "1548": [
+   [
+    "fsmp_cheek_R_r2_c1",
+    0.8632
+   ],
+   [
+    "fsmp_cheek_R_r3_c1",
+    0.0693
+   ],
+   [
+    "fsmp_cheek_R_r2_c0",
+    0.0675
+   ]
+  ],
+  "1549": [
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.4806
+   ],
+   [
+    "fsmp_cheek_R_r3_c1",
+    0.2679
+   ],
+   [
+    "fsmp_cheek_R_r2_c2",
+    0.2514
+   ]
+  ],
+  "1550": [
+   [
+    "fsmp_cheek_R_r2_c2",
+    0.4792
+   ],
+   [
+    "fsmp_cheek_R_r2_c1",
+    0.3218
+   ],
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.199
+   ]
+  ],
+  "1551": [
+   [
+    "fsmp_cheek_R_r2_c2",
+    0.5879
+   ],
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.2119
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.2001
+   ]
+  ],
+  "1552": [
+   [
+    "fsmp_cheek_R_r2_c2",
+    0.5214
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.25
+   ],
+   [
+    "fsmp_cheek_R_r1_c2",
+    0.2287
+   ]
+  ],
+  "1553": [
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.6611
+   ],
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.1787
+   ],
+   [
+    "fsmp_cheek_R_r2_c2",
+    0.1602
+   ]
+  ],
+  "1554": [
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.4831
+   ],
+   [
+    "fsmp_cheek_R_r1_c2",
+    0.2856
+   ],
+   [
+    "fsmp_cheek_R_r2_c2",
+    0.2313
+   ]
+  ],
+  "1555": [
+   [
+    "fsmp_cheek_R_r1_c2",
+    0.5989
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.2334
+   ],
+   [
+    "fsmp_cheek_R_r0_c2",
+    0.1677
+   ]
+  ],
+  "1557": [
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.7684
+   ],
+   [
+    "fsmp_cheek_R_r1_c2",
+    0.1218
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.1098
+   ]
+  ],
+  "1558": [
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.5176
+   ],
+   [
+    "fsmp_cheek_R_r1_c4",
+    0.2904
+   ],
+   [
+    "fsmp_cheek_R_r0_c4",
+    0.192
+   ]
+  ],
+  "1559": [
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.4572
+   ],
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.2719
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.2709
+   ]
+  ],
+  "1560": [
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.5096
+   ],
+   [
+    "fsmp_cheek_R_r1_c3",
+    0.2672
+   ],
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.2233
+   ]
+  ],
+  "1561": [
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.4098
+   ],
+   [
+    "fsmp_cheek_R_r3_c4",
+    0.3278
+   ],
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.2624
+   ]
+  ],
+  "1562": [
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.4779
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.3186
+   ],
+   [
+    "fsmp_cheek_R_r2_c2",
+    0.2035
+   ]
+  ],
+  "1563": [
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.5338
+   ],
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.2408
+   ],
+   [
+    "fsmp_cheek_R_r2_c2",
+    0.2254
+   ]
+  ],
+  "1564": [
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.5751
+   ],
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.2532
+   ],
+   [
+    "fsmp_cheek_R_r3_c1",
+    0.1717
+   ]
+  ],
+  "1591": [
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.4416
+   ],
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.3489
+   ],
+   [
+    "fsmp_cheek_R_r3_c4",
+    0.2095
+   ]
+  ],
+  "1592": [
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.5969
+   ],
+   [
+    "fsmp_cheek_R_r3_c2",
+    0.2282
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.1749
+   ]
+  ],
+  "1593": [
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.5233
+   ],
+   [
+    "fsmp_cheek_R_r3_c4",
+    0.2651
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.2116
+   ]
+  ],
+  "1594": [
+   [
+    "fsmp_cheek_R_r3_c4",
+    0.8305
+   ],
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.0882
+   ],
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.0813
+   ]
+  ],
+  "1595": [
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.4055
+   ],
+   [
+    "fsmp_cheek_R_r2_c4",
+    0.3585
+   ],
+   [
+    "fsmp_cheek_R_r3_c4",
+    0.236
+   ]
+  ],
+  "1598": [
+   [
+    "fsmp_cheek_R_r3_c3",
+    0.5716
+   ],
+   [
+    "fsmp_cheek_R_r3_c4",
+    0.2446
+   ],
+   [
+    "fsmp_cheek_R_r2_c3",
+    0.1837
+   ]
+  ]
+ },
+ "patchVerts": {
+  "L": [
+   279,
+   282,
+   284,
+   285,
+   286,
+   287,
+   288,
+   289,
+   290,
+   291,
+   292,
+   293,
+   303,
+   304,
+   305,
+   306,
+   307,
+   308,
+   309,
+   310,
+   311,
+   312,
+   326,
+   327,
+   328,
+   329,
+   330,
+   331,
+   332,
+   333,
+   334,
+   392,
+   393,
+   394,
+   395,
+   396,
+   398,
+   399,
+   400,
+   401,
+   402,
+   469,
+   470,
+   471,
+   474,
+   476,
+   477,
+   478,
+   479,
+   900,
+   901,
+   979,
+   980,
+   981,
+   982,
+   983,
+   984,
+   985,
+   986,
+   993,
+   994
+  ],
+  "R": [
+   512,
+   513,
+   514,
+   515,
+   516,
+   517,
+   553,
+   554,
+   555,
+   959,
+   960,
+   1135,
+   1136,
+   1137,
+   1138,
+   1139,
+   1387,
+   1412,
+   1413,
+   1415,
+   1487,
+   1488,
+   1489,
+   1515,
+   1516,
+   1517,
+   1518,
+   1519,
+   1523,
+   1524,
+   1525,
+   1526,
+   1527,
+   1528,
+   1529,
+   1530,
+   1531,
+   1532,
+   1545,
+   1546,
+   1547,
+   1548,
+   1549,
+   1550,
+   1551,
+   1552,
+   1553,
+   1554,
+   1555,
+   1557,
+   1558,
+   1559,
+   1560,
+   1561,
+   1562,
+   1563,
+   1564,
+   1591,
+   1592,
+   1593,
+   1594,
+   1595,
+   1598
+  ]
+ }
+}

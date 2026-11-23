@@ -34,16 +34,18 @@
   }
 
   function tryEnterV6() {
-    /* ENTRY GATE (live-proof fix 2026-11-09): an enter call only
-     * counts once menusv6 is actually REGISTERED. enterLab() no-ops
-     * silently on an unregistered lab, so calling it before the lazy
-     * lab-menus group lands proved nothing — yet this function used
-     * to report success anyway, which stopped the retry loop and the
-     * loadGroup chain in attempt() and stranded the player on the
-     * Lab picker instead of the glass world (verified live: labs
-     * registered, entered flag set, world never opened). With the
-     * gate, a cold first Lab click keeps the load + retry chain
-     * alive until the registration is really there. */
+    /* YANK-BACK FIX 2026-11-17 (L1c): never force menusv6 over a lab
+     * that is already active. This function's retry chain (attempt 0-6
+     * + loadGroup.then + setTimeout 400) can fire seconds after the
+     * Lab-tab click — by then the player (or the test hook) may have
+     * deliberately entered another lab (e.g. FSMP mid-attach). The
+     * file's standing intent is "a player who deliberately picks
+     * another lab afterwards is not forced back" — the delayed
+     * retries violated it. If any lab is active, report success so
+     * the retry chain stops, and leave that lab alone. */
+    try {
+      if (window.__labTest && typeof window.__labTest.active === 'function' && window.__labTest.active()) return true;
+    } catch (e) {}
     try {
       var labs = window.PhysicsLab && window.PhysicsLab.labs;
       if (!labs || !labs.menusv6) return false;

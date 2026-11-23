@@ -18,9 +18,11 @@ if (!window.THREE) return;
 var Lab = window.PhysicsLab = window.PhysicsLab || {};
 Lab.labs = Lab.labs || {};
 /* RESTORE-GLASS 2026-11-03 (staged, not pushed): Live World v6 first in the picker, so a phone opening Lab lands on the glass world, not on a long list ending in it. menusv3scaling is removed from the picker: its script lives only in the never-loaded menus-legacy group, and menusv4's file 404s on the live site, so both were dead picker rows. v3 itself is handled in lab-menus-v3.js (launch button removed, stub scene labelled NOT WIRED). */
-Lab.order = ['menusv6', 'menusv5', 'menusv4', 'inspect', 'jiggle', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'buildabitch', 'biology', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers', 'top5', 'liveminis', 'allmenus', 'livemenu', 'animlib', 'expansion', 'gamestart', 'laezelmodes', 'scalinglife', 'scalingworld', 'scalingadult', 'scalingstudio', 'scalingphysics', 'scalingface', 'scalingsave', 'scalingplatform', 'menusorganized'];
+Lab.order = ['menusv6', 'menusv5', 'inspect', 'jiggle', 'fsmp', 'ammo', 'softbody', 'fluid', 'ragdoll', 'face', 'faceparams', 'buildabitch', 'biology', 'morph', 'rig', 'mocap', 'moveset', 'fight', 'funnel', 'autonomic', 'collection', 'touch', 'save', 'exertion', 'bulge', 'glbimport', 'biomech', 'showcase', 'originalviewer', 'videodownloader', 'anatomy', 'anatomylayers', 'top5', 'liveminis', 'allmenus', 'livemenu', 'animlib', 'expansion', 'gamestart', 'laezelmodes', 'scalinglife', 'scalingworld', 'scalingadult', 'scalingstudio', 'scalingphysics', 'scalingface', 'scalingsave', 'scalingplatform', 'menusorganized'];
 Lab.titles = {
   jiggle: 'Jiggle Bones',
+  fsmp: 'FSMP Bones',
+  ammo: 'Ammo Probe',
   softbody: 'Soft Body',
   fluid: 'Fluids',
   ragdoll: 'Ragdoll',
@@ -272,7 +274,7 @@ Lab.models = MODELS;
   Lab.servedFileFor = function (name) { return window.PhysiqueLabChain.fileFor(name); };
 })();
 var modelCache = {}; // name -> Group (rest pose snapshotted in userData)
-var MODEL_LABS = { jiggle: 1, ragdoll: 1, face: 1, faceparams: 1, buildabitch: 1, biology: 1, rig: 1, inspect: 1, morph: 1, mocap: 1, menusv6: 1 };
+var MODEL_LABS = { jiggle: 1, fsmp: 1, ragdoll: 1, face: 1, faceparams: 1, buildabitch: 1, biology: 1, rig: 1, inspect: 1, morph: 1, mocap: 1, menusv6: 1 };
 
 var ctx = {
   THREE: THREE,
@@ -648,16 +650,7 @@ function enterLab(name) {
     if (modelListEl) modelListEl.style.display = MODEL_LABS[name] ? '' : 'none';
     if (ctx.model) ctx.model.visible = !!MODEL_LABS[name];
     ctx.setHint(lab.hint || '');
-    /* ENTER HOOK IS OPTIONAL (2026-11-19): panel-only labs (all 8
-     * scaling labs, Animation Library, Expansion Layers, Lae'zel
-     * Modes, Organized Menus, Scaling Menus) define buildControls
-     * and no enter function — their whole UI is the panel. Calling
-     * lab.enter unconditionally threw a TypeError for every one of
-     * them and popped a "Lab failed to start" toast over a lab that
-     * had in fact opened fine. Only a lab that HAS an enter hook
-     * which throws is a failed start. Same shape as the
-     * buildControls guard above. */
-    if (lab.enter) { try { lab.enter(ctx); } catch (e) { labToast('Lab failed to start'); } }
+    try { lab.enter(ctx); } catch (e) { labToast('Lab failed to start'); }
     fitLab();
   }
   if (name === 'menusv6') {
@@ -724,10 +717,9 @@ function buildPicker() {
     retry.textContent = 'Retry loading labs';
     retry.addEventListener('click', function () {
       if (window.PerfLoad && window.PerfLoad.loadGroup) {
-        /* RETRY 2026-11-19: reload every lab group, not just the three
-         * the picker used to need — a failed lazy load can strand
-         * any group, and the retry must recover all of them. */
-        ['lab-menus', 'physics', 'biology', 'capture', 'face', 'anatomy', 'scaling', 'extras', 'menus-legacy'].forEach(function (g) { window.PerfLoad.loadGroup(g); });
+        window.PerfLoad.loadGroup('lab-menus');
+        window.PerfLoad.loadGroup('physics');
+        window.PerfLoad.loadGroup('biology');
         setTimeout(buildPicker, 500);
       } else { buildPicker(); }
     });
@@ -778,8 +770,14 @@ function selectModel(i) {
   exitLab();
   /* PLAY FIX 2026-11-07: only re-enter the lab when the new body
    * actually loaded — a failed swap must not re-open the lab
-   * with the previous body in her name. */
-  ensureModel(entry, function (obj) { if (obj && labName) enterLab(labName); });
+   * with the previous body in her name.
+   * RACE FIX 2026-11-17 (L1c): re-enter ONLY if no lab is active now.
+   * The load is async; a lab entered since selectModel started (e.g.
+   * the FSMP lab, entered via the test hook the moment modelEntry
+   * landed) must not be yanked back to the captured lab mid-attach —
+   * that exit nulls the entering lab's model and its attach promise
+   * then throws on frameObject(null), reporting a good attach FAILED. */
+  ensureModel(entry, function (obj) { if (obj && labName && !activeLabName) enterLab(labName); });
   markModelChips();
 }
 

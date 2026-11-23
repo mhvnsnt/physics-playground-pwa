@@ -73,34 +73,22 @@
     'lab-menus': ['lab/lab-panel-manager.js', 'lab/core/jiggle-engine.js', 'lab/core/xpbd.js', 'lab/lab-living-mind.js', 'lab/lab-body-loop.js', 'lab/lab-tissue-lattice.js', 'lab/lab-drive-loop.js', 'lab/core/viewer-camera.js', 'lab/lab-menus-v6-world.js'], /* v5 world menus UNREGISTERED 2026-11-08 (owner playtest rejection): v6 is the current world menu set; v5 registered a second generation of world panels that stacked with v6's. File kept in repo, out of the live path. PanelManager loads first so v6 panels open under the one-panel rule. */
     'menus-legacy': ['lab/lab-menus-v3.js', 'lab/lab-menus-v3-scaling.js',
       'lab/lab-menus-v4-world.js', 'lab/lab-menus-v4-life.js'],
-    'physics': ['vendor/three/FBXLoader.js', /* FBX 2026-11-19: perf v45
-       pulled FBXLoader out of boot with the same never-wired 'lazy'
-       promise as capture/face — it was in NO group, so selecting any
-       FBX model (Warrior, or an imported .fbx) crashed with
-       'THREE.FBXLoader is not a constructor'. It loads first here so
-       it exists before any lab model selection. */
-      'vendor/three/RGBELoader.js', /* RGBE 2026-11-19: the same
-       never-loaded status FBXLoader had — the file sat in
-       vendor/three with no group loading it, so ModelPrep.envHDRI
-       always fell back to the procedural room and the Collection
-       lab's HDRI scenes could never relight the stage. It loads
-       here, next to FBXLoader, so it exists before any lab enter
-       (the v6 world and Collection call envHDRI on enter). */
-      'lab/core/xpbd.js', 'lab/core/moveset.js', 'lab/core/humanoid.js',
+    'physics': ['lab/core/xpbd.js', 'lab/core/moveset.js', 'lab/core/humanoid.js',
       'lab/core/jiggle-engine.js', 'lab/core/squishyfx.js', /* SQUISHYFX-NATIVE 2026-11-16:
          surface jiggle core (extends jiggle-engine bone ropes; load after it) */
+      'lab/core/fsmp.js', /* FSMP 2026-11-17 (L1b ceiling #10): W10 bone-chain
+         runtime hook (window.FSMP) — load before lab-fsmp.js below */
+      'lab/core/ammo-loader.js', /* AMMO 2026-11-17 (L1b ceiling #15):
+         standalone Ammo.js loader + probe (window.AmmoLoader) */
       /* 'lab/core/studio-card.js' HELD 2026-11-05 —
          branch-only file, Adult Studio card module; restore with #49 decision */
       'lab/lab-jiggle.js', 'lab/lab-squishyfx.js', /* SQUISHYFX-NATIVE 2026-11-16: lab UI */
+      'lab/lab-fsmp.js', /* FSMP 2026-11-17 (L1b): live-attach lab (Adri + Kiriko) */
+      'lab/lab-ammo.js', /* AMMO 2026-11-17 (L1b): probe lab (btDeformable verdict) */
       'lab/lab-softbody.js', 'lab/lab-fluid.js', 'lab/lab-ragdoll.js',
       'lab/lab-rapier-bridge.js', 'lab/core/rapier-loader.js', 'lab/lab-morph.js',
       'lab/lab-inspect.js', 'lab/lab-rig.js', 'lab/lab-moveset.js',
-      'lab/core/fight-ai.js', 'lab/lab-fight.js', /* FIGHT-ORDER 2026-11-19:
-         fight-ai MUST load before lab-fight: the lab's guard returns
-         early unless window.FightCore exists, and the old order
-         (lab first, core second) meant the Fight & AI lab never
-         registered and its picker button never appeared. */
-      'lab/lab-exertion.js',
+      'lab/lab-fight.js', 'lab/core/fight-ai.js', 'lab/lab-exertion.js',
       'lab/lab-bulge.js', 'lab/lab-biomech.js'],
     /* HELD 2026-11-05 (PR #49 decision): 'studio': ['lab/lab-adult-studio.js'] —
        Adult Studio loads Madelyn with breathing-only life, which the source-first
@@ -113,13 +101,6 @@
       'lab/lab-scaling-adult.js', 'lab/lab-scaling-studio.js',
       'lab/lab-scaling-physics.js', 'lab/lab-scaling-facevoice.js',
       'lab/lab-scaling-save.js', 'lab/lab-scaling-platform.js'],
-    /* CAPTURE 2026-11-19: the Snap/Rec bar was dead — perf v45 pulled
-     * capture.js + lab-capture.js out of boot into lazy loading, but
-     * capture.js landed in NO group and lab-capture.js only in
-     * 'extras', which nothing loads, so window.Capture never existed
-     * and the bar never built. This group loads both, in order
-     * (capture.js defines window.Capture; lab-capture.js needs it). */
-    'capture': ['lab/core/capture.js', 'lab/lab-capture.js'],
     'extras': ['lab/lab-collection.js', 'lab/lab-touch.js', 'lab/lab-save.js',
       'lab/lab-funnel.js', 'lab/lab-autonomic.js', 'lab/lab-capture.js',
       'lab/lab-showcase.js', 'lab/lab-videodownloader.js',
@@ -128,46 +109,18 @@
       'lab/lab-life-systems.js', 'lab/lab-expansion.js', 'lab/lab-gamestart.js',
       'lab/lab-laezel-modes.js', 'lab/lab-immersive-menus.js',
       'lab/lab-menus-organized.js', 'lab/vendor/tween-18.0.0.js',
-      'lab/lab-cleanui.js', 'lab/lab-top5.js',
-      /* MAINMENU 2026-11-19: lab-mainmenu-v2.js is deliberately NOT in
-       * this group — it is a boot script (index.html loads it on every
-       * boot), it has no double-load guard, and it registers no lab.
-       * Loading it here would rebuild the whole main menu a second
-       * time: duplicate overlay nodes and double-fired handlers. */
+      'lab/lab-cleanui.js', 'lab/lab-top5.js', 'lab/lab-mainmenu-v2.js',
       'lab/lab-live-minis.js', 'lab/lab-all-menus.js', 'lab/lab-livemenu.js']
   };
   var loadedGroups = {};
-  /* SCRIPT-DEDUP 2026-11-19: several files sit in more than one group
-   * (lab-capture.js in capture + extras, jiggle-engine/xpbd in
-   * lab-menus + physics). Groups were cached, scripts were not — so a
-   * file in two groups executed twice. Dedup by src: the same script
-   * loads once, and concurrent requests share the in-flight promise.
-   * A failed load clears the entry so a retry can run. */
-  var loadedScripts = {};
   function loadScript(src) {
-    if (loadedScripts[src]) return loadedScripts[src];
-    var p = new Promise(function (resolve, reject) {
+    return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
       s.src = src;
       s.onload = resolve;
       s.onerror = function () { reject(new Error('Could not load ' + src)); };
       document.body.appendChild(s);
     });
-    loadedScripts[src] = p;
-    p.catch(function () { delete loadedScripts[src]; });
-    return p;
-  }
-  /* FBX-ENSURE 2026-11-19: the Models-tab viewer needs FBXLoader for
-   * .fbx models but must not depend on the Lab tab having been
-   * clicked first (that is how the viewer crashed before the physics
-   * group existed). This is the one place that knows the loader's
-   * path: resolve at once when it already exists, else load just
-   * that file. The physics group still lists it first, so a later
-   * Lab-tab load reuses the deduped script instead of loading it
-   * twice. */
-  function ensureFBXLoader() {
-    if (window.THREE && window.THREE.FBXLoader) return Promise.resolve();
-    return loadScript('vendor/three/FBXLoader.js');
   }
   function loadGroup(name) {
     if (loadedGroups[name]) return loadedGroups[name];
@@ -188,7 +141,6 @@
   window.PerfLoadRefreshLabPicker = refreshLabPicker;
   window.PerfLoad = {
     loadGroup: loadGroup, loadScript: loadScript, groups: GROUPS, refreshLabPicker: refreshLabPicker,
-    ensureFBXLoader: ensureFBXLoader,
     loaded: function () { return Object.keys(loadedGroups); }
   };
 
@@ -203,17 +155,7 @@
        * Lab picker was built once at boot, before any lab registered, and
        * was never rebuilt. Rebuild it once the groups finish loading, so
        * Lab buttons actually appear. A script load alone is not proof. */
-      /* FACE 2026-11-19: same gap as capture — the 'face' group existed
-       * but nothing loaded it, so the Face / Visemes lab never
-       * registered and its picker button never appeared (the e2e
-       * smoke test waited 30s for a button that did not exist). */
-      /* GROUPS 2026-11-19: anatomy, scaling, extras and menus-legacy
-       * had the same never-loaded status — the groups existed but no
-       * code path loaded them, so their 30 labs never appeared in
-       * the picker even though Lab.order already listed them. They
-       * load here with the rest, on the first Lab tab click; the
-       * picker rebuilds once all of them finish. */
-      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('biology'), loadGroup('capture'), loadGroup('face'), loadGroup('anatomy'), loadGroup('scaling'), loadGroup('extras'), loadGroup('menus-legacy')]) /* studio group HELD, see above */.then(function () {
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('biology')]) /* studio group HELD, see above */.then(function () {
         refreshLabPicker();
       });
     }

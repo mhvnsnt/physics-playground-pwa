@@ -1,0 +1,3148 @@
+{
+ "schema": "cc5-correctives/v1",
+ "model": "vielra",
+ "source_architecture": "Reallusion CC5 HD Facial Profile: 262 expression + 128 corrective + 52 non-linear sliders (manual + magazine, 2026-11-17). The 128 slots below are OUR OWN set built to that published architecture \u2014 Reallusion does not publish the individual slider names, so no slot-by-slot Reallusion mapping is claimed. Generation rule: deterministic pairwise products of ARKit-52 expressions per region (mouth 64, eye 32, brow/cheek/nose 32); see build_cc5.py.",
+ "expression_correctives_128": [
+  {
+   "slot": 1,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawOpen",
+     "jawForward"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0109,
+    "measured_mm_per_0.01m": 6.45,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawOpen].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 2,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawForward",
+     "jawLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw_master",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.008,
+    "measured_mm_per_0.01m": 5.0,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawForward].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 3,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawLeft",
+     "jawRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0077,
+    "measured_mm_per_0.01m": 6.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 4,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawRight",
+     "mouthClose"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": -0.0077,
+    "measured_mm_per_0.01m": -6.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 5,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthClose",
+     "mouthFunnel"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.004,
+    "measured_mm_per_0.01m": -7.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthClose].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 6,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFunnel",
+     "mouthPucker"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0053,
+    "measured_mm_per_0.01m": -5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthFunnel].glb_def[0]"
+   },
+   "status": "built_bone_candidate"
+  },
+  {
+   "slot": 7,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPucker",
+     "mouthLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.007,
+    "measured_mm_per_0.01m": -5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthPucker].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 8,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLeft",
+     "mouthRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0053,
+    "measured_mm_per_0.01m": 5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 9,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRight",
+     "mouthSmileLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0053,
+    "measured_mm_per_0.01m": -5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 10,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileLeft",
+     "mouthSmileRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0054,
+    "measured_mm_per_0.01m": 5.58,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthSmileLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 11,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileRight",
+     "mouthFrownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0062,
+    "measured_mm_per_0.01m": 4.84,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthSmileRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 12,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFrownLeft",
+     "mouthFrownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0079,
+    "measured_mm_per_0.01m": 5.09,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthFrownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 13,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFrownRight",
+     "mouthDimpleLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0091,
+    "measured_mm_per_0.01m": 4.4,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthFrownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 14,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthDimpleLeft",
+     "mouthDimpleRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.006,
+    "measured_mm_per_0.01m": -4.97,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthDimpleLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 15,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthDimpleRight",
+     "mouthStretchLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.006,
+    "measured_mm_per_0.01m": -5.04,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthDimpleRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 16,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthStretchLeft",
+     "mouthStretchRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.007,
+    "measured_mm_per_0.01m": 5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthStretchLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 17,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthStretchRight",
+     "mouthRollLower"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0081,
+    "measured_mm_per_0.01m": 4.91,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthStretchRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 18,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRollLower",
+     "mouthRollUpper"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.B.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0067,
+    "measured_mm_per_0.01m": 5.97,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthRollLower].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 19,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRollUpper",
+     "mouthShrugLower"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0061,
+    "measured_mm_per_0.01m": -6.57,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthRollUpper].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 20,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthShrugLower",
+     "mouthShrugUpper"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.B.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0046,
+    "measured_mm_per_0.01m": -6.46,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthShrugLower].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 21,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthShrugUpper",
+     "mouthPressLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.004,
+    "measured_mm_per_0.01m": 7.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthShrugUpper].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 22,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPressLeft",
+     "mouthPressRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0027,
+    "measured_mm_per_0.01m": -7.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthPressLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 23,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPressRight",
+     "mouthLowerDownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0031,
+    "measured_mm_per_0.01m": -6.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthPressRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 24,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLowerDownLeft",
+     "mouthLowerDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.B.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0062,
+    "measured_mm_per_0.01m": -6.46,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthLowerDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 25,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLowerDownRight",
+     "mouthUpperUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.B.R.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0083,
+    "measured_mm_per_0.01m": -4.81,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthLowerDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 26,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthUpperUpLeft",
+     "mouthUpperUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0053,
+    "measured_mm_per_0.01m": 7.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthUpperUpLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 27,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthUpperUpRight",
+     "tongueOut"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0062,
+    "measured_mm_per_0.01m": 6.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthUpperUpRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 28,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawOpen",
+     "jawLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0109,
+    "measured_mm_per_0.01m": 6.45,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawOpen].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 29,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawForward",
+     "jawRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw_master",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.008,
+    "measured_mm_per_0.01m": 5.0,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawForward].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 30,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawLeft",
+     "mouthClose"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0077,
+    "measured_mm_per_0.01m": 6.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 31,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawRight",
+     "mouthFunnel"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": -0.0077,
+    "measured_mm_per_0.01m": -6.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 32,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthClose",
+     "mouthPucker"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.004,
+    "measured_mm_per_0.01m": -7.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthClose].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 33,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFunnel",
+     "mouthLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0053,
+    "measured_mm_per_0.01m": -5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthFunnel].glb_def[0]"
+   },
+   "status": "built_bone_candidate"
+  },
+  {
+   "slot": 34,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPucker",
+     "mouthRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.007,
+    "measured_mm_per_0.01m": -5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthPucker].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 35,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLeft",
+     "mouthSmileLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0053,
+    "measured_mm_per_0.01m": 5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 36,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRight",
+     "mouthSmileRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0053,
+    "measured_mm_per_0.01m": -5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 37,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileLeft",
+     "mouthFrownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0054,
+    "measured_mm_per_0.01m": 5.58,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthSmileLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 38,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileRight",
+     "mouthFrownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0062,
+    "measured_mm_per_0.01m": 4.84,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthSmileRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 39,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFrownLeft",
+     "mouthDimpleLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0079,
+    "measured_mm_per_0.01m": 5.09,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthFrownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 40,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFrownRight",
+     "mouthDimpleRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0091,
+    "measured_mm_per_0.01m": 4.4,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthFrownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 41,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthDimpleLeft",
+     "mouthStretchLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.006,
+    "measured_mm_per_0.01m": -4.97,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthDimpleLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 42,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthDimpleRight",
+     "mouthStretchRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.006,
+    "measured_mm_per_0.01m": -5.04,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthDimpleRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 43,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthStretchLeft",
+     "mouthRollLower"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.007,
+    "measured_mm_per_0.01m": 5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthStretchLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 44,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthStretchRight",
+     "mouthRollUpper"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0081,
+    "measured_mm_per_0.01m": 4.91,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthStretchRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 45,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRollLower",
+     "mouthShrugLower"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.B.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0067,
+    "measured_mm_per_0.01m": 5.97,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthRollLower].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 46,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRollUpper",
+     "mouthShrugUpper"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0061,
+    "measured_mm_per_0.01m": -6.57,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthRollUpper].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 47,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthShrugLower",
+     "mouthPressLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.B.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0046,
+    "measured_mm_per_0.01m": -6.46,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthShrugLower].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 48,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthShrugUpper",
+     "mouthPressRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.004,
+    "measured_mm_per_0.01m": 7.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthShrugUpper].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 49,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPressLeft",
+     "mouthLowerDownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0027,
+    "measured_mm_per_0.01m": -7.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthPressLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 50,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPressRight",
+     "mouthLowerDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0031,
+    "measured_mm_per_0.01m": -6.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthPressRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 51,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLowerDownLeft",
+     "mouthUpperUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.B.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0062,
+    "measured_mm_per_0.01m": -6.46,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthLowerDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 52,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLowerDownRight",
+     "mouthUpperUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.B.R.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.0083,
+    "measured_mm_per_0.01m": -4.81,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthLowerDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 53,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthUpperUpLeft",
+     "tongueOut"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0053,
+    "measured_mm_per_0.01m": 7.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthUpperUpLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 54,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawOpen",
+     "jawRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0109,
+    "measured_mm_per_0.01m": 6.45,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawOpen].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 55,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawForward",
+     "mouthClose"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw_master",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.008,
+    "measured_mm_per_0.01m": 5.0,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawForward].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 56,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawLeft",
+     "mouthFunnel"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0077,
+    "measured_mm_per_0.01m": 6.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 57,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "jawRight",
+     "mouthPucker"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-jaw",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": -0.0077,
+    "measured_mm_per_0.01m": -6.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[jawRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 58,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthClose",
+     "mouthLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": -0.004,
+    "measured_mm_per_0.01m": -7.48,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthClose].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 59,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthFunnel",
+     "mouthRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0053,
+    "measured_mm_per_0.01m": -5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthFunnel].glb_def[0]"
+   },
+   "status": "built_bone_candidate"
+  },
+  {
+   "slot": 60,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthPucker",
+     "mouthSmileLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.007,
+    "measured_mm_per_0.01m": -5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthPucker].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 61,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthLeft",
+     "mouthSmileRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0053,
+    "measured_mm_per_0.01m": 5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 62,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthRight",
+     "mouthFrownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0053,
+    "measured_mm_per_0.01m": -5.68,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 63,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileLeft",
+     "mouthFrownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.L.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0054,
+    "measured_mm_per_0.01m": 5.58,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthSmileLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 64,
+   "region": "mouth",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "mouthSmileRight",
+     "mouthDimpleLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lip.T.R.001",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0062,
+    "measured_mm_per_0.01m": 4.84,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[mouthSmileRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 65,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkLeft",
+     "eyeBlinkRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.T.L",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0067,
+    "measured_mm_per_0.01m": 5.94,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeBlinkLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 66,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkRight",
+     "eyeLookDownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.T.R",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": -0.0067,
+    "measured_mm_per_0.01m": -5.99,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeBlinkRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 67,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownLeft",
+     "eyeLookDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 68,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownRight",
+     "eyeLookInLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 69,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInLeft",
+     "eyeLookInRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookInLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 70,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInRight",
+     "eyeLookOutLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookInRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 71,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutLeft",
+     "eyeLookOutRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookOutLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 72,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutRight",
+     "eyeLookUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookOutRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 73,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookUpLeft",
+     "eyeLookUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookUpLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 74,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookUpRight",
+     "eyeSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookUpRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 75,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeSquintLeft",
+     "eyeSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.B.L",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0084,
+    "measured_mm_per_0.01m": 3.59,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeSquintLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 76,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeSquintRight",
+     "eyeWideLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.B.R",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0081,
+    "measured_mm_per_0.01m": 3.71,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeSquintRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 77,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeWideLeft",
+     "eyeWideRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.T.L",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": -0.0067,
+    "measured_mm_per_0.01m": -5.94,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeWideLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 78,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkLeft",
+     "eyeLookDownLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.T.L",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0067,
+    "measured_mm_per_0.01m": 5.94,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeBlinkLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 79,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkRight",
+     "eyeLookDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.T.R",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": -0.0067,
+    "measured_mm_per_0.01m": -5.99,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeBlinkRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 80,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownLeft",
+     "eyeLookInLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 81,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownRight",
+     "eyeLookInRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 82,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInLeft",
+     "eyeLookOutLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookInLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 83,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInRight",
+     "eyeLookOutRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookInRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 84,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutLeft",
+     "eyeLookUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookOutLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 85,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutRight",
+     "eyeLookUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookOutRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 86,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookUpLeft",
+     "eyeSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookUpLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 87,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookUpRight",
+     "eyeSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookUpRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 88,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeSquintLeft",
+     "eyeWideLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.B.L",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0084,
+    "measured_mm_per_0.01m": 3.59,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeSquintLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 89,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeSquintRight",
+     "eyeWideRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.B.R",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0081,
+    "measured_mm_per_0.01m": 3.71,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeSquintRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 90,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkLeft",
+     "eyeLookDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.T.L",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0067,
+    "measured_mm_per_0.01m": 5.94,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeBlinkLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 91,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeBlinkRight",
+     "eyeLookInLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-lid.T.R",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": -0.0067,
+    "measured_mm_per_0.01m": -5.99,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeBlinkRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 92,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownLeft",
+     "eyeLookInRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 93,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookDownRight",
+     "eyeLookOutLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "X",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 94,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInLeft",
+     "eyeLookOutRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": 0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookInLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 95,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookInRight",
+     "eyeLookUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.R",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookInRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 96,
+   "region": "eye",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "eyeLookOutLeft",
+     "eyeLookUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-eye.L",
+    "mode": "rotate",
+    "axis": "Z",
+    "gain_rad": -0.2,
+    "measured_mm_per_0.01m": null,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[eyeLookOutLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 97,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "browDownRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 98,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "browInnerUp"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.67,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 99,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browInnerUp",
+     "browOuterUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0089,
+    "measured_mm_per_0.01m": 5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browInnerUp].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 100,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpLeft",
+     "browOuterUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0089,
+    "measured_mm_per_0.01m": 5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browOuterUpLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 101,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpRight",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0088,
+    "measured_mm_per_0.01m": 5.67,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browOuterUpRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 102,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekPuff",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0039,
+    "measured_mm_per_0.01m": 5.1,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[cheekPuff].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 103,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintLeft",
+     "cheekSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0078,
+    "measured_mm_per_0.01m": 5.13,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[cheekSquintLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 104,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintRight",
+     "noseSneerLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.R",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0077,
+    "measured_mm_per_0.01m": 5.19,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[cheekSquintRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 105,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "noseSneerLeft",
+     "noseSneerRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-nose.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0051,
+    "measured_mm_per_0.01m": -5.94,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[noseSneerLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 106,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "browInnerUp"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 107,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "browOuterUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.67,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 108,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browInnerUp",
+     "browOuterUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0089,
+    "measured_mm_per_0.01m": 5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browInnerUp].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 109,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpLeft",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0089,
+    "measured_mm_per_0.01m": 5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browOuterUpLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 110,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpRight",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0088,
+    "measured_mm_per_0.01m": 5.67,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browOuterUpRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 111,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekPuff",
+     "cheekSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0039,
+    "measured_mm_per_0.01m": 5.1,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[cheekPuff].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 112,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintLeft",
+     "noseSneerLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0078,
+    "measured_mm_per_0.01m": 5.13,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[cheekSquintLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 113,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintRight",
+     "noseSneerRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.R",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0077,
+    "measured_mm_per_0.01m": 5.19,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[cheekSquintRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 114,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "browOuterUpLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 115,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "browOuterUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.67,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 116,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browInnerUp",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0089,
+    "measured_mm_per_0.01m": 5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browInnerUp].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 117,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpLeft",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0089,
+    "measured_mm_per_0.01m": 5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browOuterUpLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 118,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpRight",
+     "cheekSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0088,
+    "measured_mm_per_0.01m": 5.67,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browOuterUpRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 119,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekPuff",
+     "noseSneerLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0039,
+    "measured_mm_per_0.01m": 5.1,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[cheekPuff].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 120,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekSquintLeft",
+     "noseSneerRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "mode": "translate",
+    "axis": "Z",
+    "gain_m": 0.0078,
+    "measured_mm_per_0.01m": 5.13,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[cheekSquintLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 121,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "browOuterUpRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 122,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.67,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 123,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browInnerUp",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0089,
+    "measured_mm_per_0.01m": 5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browInnerUp].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 124,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpLeft",
+     "cheekSquintRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0089,
+    "measured_mm_per_0.01m": 5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browOuterUpLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 125,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browOuterUpRight",
+     "noseSneerLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": 0.0088,
+    "measured_mm_per_0.01m": 5.67,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browOuterUpRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 126,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "cheekPuff",
+     "noseSneerRight"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-cheek.B.L",
+    "mode": "translate",
+    "axis": "X",
+    "gain_m": 0.0039,
+    "measured_mm_per_0.01m": 5.1,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[cheekPuff].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 127,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownLeft",
+     "cheekPuff"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.L",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.6,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownLeft].glb_def[0]"
+   },
+   "status": "built_bone"
+  },
+  {
+   "slot": 128,
+   "region": "brow_cheek_nose",
+   "driver": {
+    "class": "expression_combination",
+    "expressions": [
+     "browDownRight",
+     "cheekSquintLeft"
+    ],
+    "rule": "product",
+    "rule_note": "Corrective fires on the COMBINATION of the two expression sliders (CC5 manual: correctives 'mainly correct the animation flaws by different combination of expression sliders, especially the mouth'). Weight = w(a) * w(b) * slot_weight."
+   },
+   "slot_weight": 1.0,
+   "target": {
+    "kind": "bone",
+    "bone": "DEF-brow.T.R",
+    "mode": "translate",
+    "axis": "Y",
+    "gain_m": -0.0071,
+    "measured_mm_per_0.01m": -5.67,
+    "source": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json mapping[browDownRight].glb_def[0]"
+   },
+   "status": "built_bone"
+  }
+ ],
+ "pose_correctives": [
+  {
+   "morph": "XtPM_PussyAv_ThighBwd_L_35_FIX",
+   "driver_class": "joint_pose",
+   "joint": "thigh",
+   "direction": "backward",
+   "angle_deg": 35,
+   "side": "L",
+   "status": "built",
+   "source": "examples/vielra/Vielra.glb targetNames (sha256 2e2890c6...) \u2014 genuine pose JCM"
+  },
+  {
+   "morph": "XtPM_PussyAv_ThighBwd_R_35_FIX",
+   "driver_class": "joint_pose",
+   "joint": "thigh",
+   "direction": "backward",
+   "angle_deg": 35,
+   "side": "R",
+   "status": "built",
+   "source": "examples/vielra/Vielra.glb targetNames (sha256 2e2890c6...) \u2014 genuine pose JCM"
+  }
+ ],
+ "coverage": {
+  "built_morph": 0,
+  "built_bone": 125,
+  "built_bone_candidate": 3,
+  "gap": 0
+ },
+ "anatomy_variants_reclassified": {
+  "note": "The W15 audit counted 37 'corrective' morphs. Verified by name from the served GLB: only 2 are joint-bend JCMs (the ThighBwd 35 FIX pair, listed under pose_correctives). The other 33 XtPM_* are genital anatomy-variant morphs (Default / PullOut / PushIn per size class) and the 2 '* Fix' morphs are local fixes \u2014 they are NOT pose correctives and are reclassified here, not counted as JCMs.",
+  "count": 35,
+  "morphs": [
+   "Labia Majora_Front Fix",
+   "Urethra_Wide Open_Clit Fix",
+   "XtPM_AnusHugePullOut",
+   "XtPM_AnusHugePushIn",
+   "XtPM_AnusTinyDefault",
+   "XtPM_PussyAverageDefault",
+   "XtPM_PussyAveragePullOut",
+   "XtPM_PussyAveragePushIn",
+   "XtPM_PussyBigDefault",
+   "XtPM_PussyBigPullOut",
+   "XtPM_PussyBigPushIn",
+   "XtPM_PussyDoubleHDefault",
+   "XtPM_PussyDoubleHPullOut",
+   "XtPM_PussyDoubleHPushIn",
+   "XtPM_PussyDoubleHWDefault",
+   "XtPM_PussyDoubleHWPullOut",
+   "XtPM_PussyDoubleHWPushIn",
+   "XtPM_PussyDoubleVDefault",
+   "XtPM_PussyDoubleVPullOut",
+   "XtPM_PussyDoubleVPushIn",
+   "XtPM_PussyDoubleVWDefault",
+   "XtPM_PussyDoubleVWPullOut",
+   "XtPM_PussyDoubleVWPushIn",
+   "XtPM_PussyHugeDefault",
+   "XtPM_PussyHugePullOut",
+   "XtPM_PussyHugePushIn",
+   "XtPM_PussyTinyDefault",
+   "XtPM_PussyTinyPullOut",
+   "XtPM_PussyTinyPushIn",
+   "XtPM_PussyTripleDefault",
+   "XtPM_PussyTripleInvertedDefault",
+   "XtPM_PussyTripleInvertedPullOut",
+   "XtPM_PussyTripleInvertedPushIn",
+   "XtPM_PussyTriplePullOut",
+   "XtPM_PussyTriplePushIn"
+  ]
+ }
+}

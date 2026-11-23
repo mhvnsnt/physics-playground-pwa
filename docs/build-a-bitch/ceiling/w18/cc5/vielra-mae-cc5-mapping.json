@@ -1,0 +1,97 @@
+{
+ "schema": "cc5-mapping/v1",
+ "source": {
+  "cc5_architecture": "Reallusion Character Creator 5, HD Facial Profile: 262 Facial Expression Morph sliders + 128 Corrective Expression sliders + 52 Non-linear sliders = 390 headline total. Sources: https://manual.reallusion.com/Character-Creator-5/Content/ENU/5.0/05-HD-Character/HD-Facial-Profile-Intro.htm and https://magazine.reallusion.com/2025/10/31/cc5-big-step-up-for-beginners-pros/ (read 2026-11-17).",
+  "counts_note": "The iClone Facial Profile page counts 146 expression + 128 corrective for CC5 HD, 'neck and head movements excluded' \u2014 the 262 figure includes neck/head sliders (262-146=116, arithmetic from the two pages, not a Reallusion statement). The public manual lists COUNTS, not slider names: no per-region CC5 counts and no slot-by-slot Reallusion mapping are claimed anywhere in this file.",
+  "licence": "CC5 is a paid product ($299); this mapping studies its PUBLIC architecture only (methods reference). No CC5 file, preset, or morph was pulled. Our sets are original data on our own models."
+ },
+ "architecture": {
+  "expression_slots": 262,
+  "corrective_slots": 128,
+  "nonlinear_slots": 52,
+  "total_headline": 390,
+  "corrective_rule": "A corrective-expression slot fires on the COMBINATION of expression sliders (product of driver weights), especially the mouth \u2014 per the CC5 manual. Implemented in cc5-correctives.mjs (evaluateCC5Correctives).",
+  "nonlinear_note": "The 52 non-linear sliders enhance expression detail and fix flaws by facial-feature expression combinations. They are mapped as a CLASS, not slot-by-slot: on these models their role is carried by the same 128-slot corrective set (same driver rule, finer weights) \u2014 no separate 52-slot table is claimed, because the public manual does not enumerate them."
+ },
+ "models": {
+  "vielra": {
+   "served_glb": "examples/vielra/Vielra.glb (20,993,740 B, sha256 2e2890c6... \u2014 W15 record)",
+   "licence": "CC0 1.0 (BBiyagi via SmutBase)",
+   "inventory_verified": {
+    "raw_morphs": 1965,
+    "unique_morphs": 219,
+    "expression_morphs": 0,
+    "mouth_adjacent_morphs": 1,
+    "body_morphs": 179,
+    "corrective_role_morphs": 37,
+    "orphan_morphs": 2,
+    "corrective_reclassification": "37 = 2 genuine pose JCMs (XtPM_PussyAv_ThighBwd_L/R_35_FIX) + 33 genital anatomy-variant morphs (XtPM Default/PullOut/PushIn) + 2 local Fix morphs. Verified by name from the served GLB; the audit's 'corrective 37' is NOT 37 joint correctives.",
+    "arkit52": "51 mapped + 1 candidate (mouthFunnel) of 52, bone-driven (DEF translations/rotations, W15 probes). 0 face morphs.",
+    "inventory_source": "docs/build-a-bitch/ceiling/w15/vielra_measure.md + GLB targetNames extraction (this builder)"
+   },
+   "expression_262": {
+    "mapped_bone_arkit52": 51,
+    "candidate_bone": 1,
+    "mapped_morph": 0,
+    "gap": 210,
+    "method": "Vielra has 0 face morphs, so the 262 expression slots map onto her ARKit-52 bone-driven face (51 mapped + 1 candidate). The remaining 210 slots have no ARKit-52 equivalent on this model \u2014 CC5's 262 includes per-feature micro-sliders with no ARKit counterpart \u2014 and are logged as GAP, not faked.",
+    "arkit52_table": "docs/build-a-bitch/ceiling/w15/arkit52_vielra.json"
+   },
+   "corrective_128": {
+    "built_bone": 125,
+    "built_bone_candidate": 3,
+    "built_morph": 0,
+    "gap": 0,
+    "method": "All 128 slots defined with driver rules; targets are bone drivers from the W15 ARKit table (0 face morphs exist). Slots whose primary driver is the candidate mapping (mouthFunnel) are flagged built_bone_candidate.",
+    "set_file": "docs/build-a-bitch/ceiling/w18/cc5/vielra-cc5-correctives.json"
+   },
+   "pose_correctives_native": {
+    "count": 2,
+    "morphs": [
+     "XtPM_PussyAv_ThighBwd_L_35_FIX",
+     "XtPM_PussyAv_ThighBwd_R_35_FIX"
+    ],
+    "note": "Her only genuine pose JCMs. The 33 XtPM anatomy variants + 2 Fix morphs are listed under anatomy_variants_reclassified in the set file, not as pose correctives."
+   }
+  },
+  "mae-okyra": {
+   "served_glb": "examples/maeokyra/MaeOkyra-main.glb (6,563,484 B, sha256 35c3d900... \u2014 W16 record)",
+   "licence": "CC BY-NC-ND 4.0 (baloonyboi via SmutBase) \u2014 ND: derivative GLBs held at the workdir, never in the PR",
+   "inventory_verified": {
+    "raw_morphs": 969,
+    "unique_morphs": 341,
+    "expression_morphs": 14,
+    "mouth_adjacent_morphs": 25,
+    "body_morphs": 223,
+    "corrective_pose_jcms": 54,
+    "orphan_morphs": 25,
+    "arkit52": "52 slots with drivers (26 morph-backed + 52 bone-backed); status PARTIALLY VERIFIED (W16: jawOpen bone-verified; mouthSmile partial \u2014 DEF-cheek.T.L creases at rx 0.5, wrong axis; eyeBlink NOT verified \u2014 lid bones are ~1 cm stubs; tongueOut NOT verified \u2014 tongue bones are ~1 cm stubs). Verification caveats carried, not hidden.",
+    "inventory_source": "docs/build-a-bitch/ceiling/w16/morph-audit-mae.json + docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json"
+   },
+   "expression_262": {
+    "mapped_morph": 39,
+    "mapped_bone_arkit52": 52,
+    "gap": 210,
+    "method": "39 face morphs (14 expression + 25 Fac_Mth visemes) + the 52-slot ARKit bone/morph table. The remaining 210 slots have no ARKit-52 equivalent on this model and are GAP. The 39 morphs are the expression-side targets; the ARKit table is the driver side.",
+    "arkit52_table": "docs/build-a-bitch/ceiling/w16/arkit52-mae-mapping.json"
+   },
+   "corrective_128": {
+    "built_morph": 75,
+    "built_bone": 53,
+    "built_bone_candidate": 0,
+    "gap": 0,
+    "method": "All 128 slots defined with driver rules; targets resolve by priority morph-then-bone (see build_cc5.py). Mouth/eye slots take her Fac_Mth/Fac_Eye morphs; brow/cheek/nose/eye-look slots take bone drivers from the W16 ARKit table.",
+    "set_file": "docs/build-a-bitch/ceiling/w18/cc5/mae-okyra-cc5-correctives.json"
+   },
+   "pose_correctives_native": {
+    "count": 54,
+    "note": "54 genuine DAZ pJCMs in her source (thigh/shin/shoulder/collar/neck/head/hand). These are JOINT-pose correctives (Spec B role), a different driver class from CC5's 128 expression-combination correctives \u2014 both live in the set file and both are evaluated by cc5-correctives.mjs."
+   }
+  }
+ },
+ "not_built": {
+  "adri": "0 morphs served (W1-blocked) \u2014 no CC5 set until her morphs land.",
+  "kiriko": "Gated on the W12 morph gate / DAZ .duf (login-gated, blocked) \u2014 Spec B lane owns it, not this lane.",
+  "cc5_transformer_path": "The CC4\u2192CC5 Transformer path itself is untested (no Reallusion run; the reported import bug is untested in-repo). This mapping does not claim it."
+ }
+}

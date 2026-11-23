@@ -1,0 +1,161 @@
+{
+ "passed": 31,
+ "failed": 0,
+ "checks": [
+  {
+   "name": "product rule 0.5*0.8=0.4 x2 slots -> 0.8",
+   "pass": true,
+   "detail": "{\"SmileFix\":0.8}"
+  },
+  {
+   "name": "one driver zero -> off",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "slot_weight 0.5 + gain_m",
+   "pass": true,
+   "detail": "[{\"bone\":\"DEF-lid.T.L\",\"mode\":\"translate\",\"axis\":\"X\",\"slot\":2,\"driver\":\"eyeBlinkLeft*eyeBlinkRight\",\"value\":0.00335,\"unit\":\"m\"}]"
+  },
+  {
+   "name": "morph sum clamps at 1.0",
+   "pass": true,
+   "detail": "{\"SmileFix\":1}"
+  },
+  {
+   "name": "gap slot reported",
+   "pass": true,
+   "detail": "[{\"slot\":3,\"reason\":\"no target\"}]"
+  },
+  {
+   "name": "neutral -> zeros",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pose below first stage ramps",
+   "pass": true,
+   "detail": "{\"ThighFwd_35\":0.5}"
+  },
+  {
+   "name": "pose between stages",
+   "pass": true,
+   "detail": "{\"ThighFwd_35\":1,\"ThighFwd_70\":0.5}"
+  },
+  {
+   "name": "pose above top stage holds",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "angle-less pose entry is manual, not auto-fired",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "morph not in inventory -> gap",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "vielra: schema",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "vielra: 128 expression slots",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "vielra: slot numbers 1..128",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "vielra: region budgets 64/32/32",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "vielra: coverage sums to 128",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "vielra: every slot has a driver rule",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "vielra: evaluator runs, no gaps on sample input",
+   "pass": true,
+   "detail": "fired=3 gaps=[]"
+  },
+  {
+   "name": "mae-okyra: schema",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mae-okyra: 128 expression slots",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mae-okyra: slot numbers 1..128",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mae-okyra: region budgets 64/32/32",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mae-okyra: coverage sums to 128",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mae-okyra: every slot has a driver rule",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mae-okyra: evaluator runs, no gaps on sample input",
+   "pass": true,
+   "detail": "fired=3 gaps=[]"
+  },
+  {
+   "name": "vielra: all bone targets exist in GLB nodes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mae: all morph targets exist in verified inventory",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mae: 54 pose correctives = her 54 pJCMs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "vielra: 2 pose correctives = her 2 ThighBwd FIX JCMs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mapping: schema cc5-mapping/v1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "mapping: corrective counts match set files",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

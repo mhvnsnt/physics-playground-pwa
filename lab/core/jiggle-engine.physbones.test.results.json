@@ -1,0 +1,182 @@
+{
+ "date": "2026-11-20T19:12:28.320Z",
+ "engine": "lab/core/jiggle-engine.js",
+ "checks": [
+  {
+   "name": "back-compat: one breast chain detected",
+   "pass": true,
+   "detail": "breast_0"
+  },
+  {
+   "name": "back-compat: 60 steps, all points finite",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "back-compat: segment lengths stay at rest (<=2%)",
+   "pass": true,
+   "detail": "0.1000/0.1000 0.1000/0.1000 0.1000/0.1000"
+  },
+  {
+   "name": "back-compat: no pb state without config",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "stretch: lenF rises above 1 under axial motion",
+   "pass": true,
+   "detail": "lenF=1.0533,1.1448,1.4168"
+  },
+  {
+   "name": "stretch: lenF clamped at maxStretch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "stretch: effective segment length exceeds rest",
+   "pass": true,
+   "detail": "0.1417 vs rest 0.1000"
+  },
+  {
+   "name": "stretch: readout _Stretch in (0,1]",
+   "pass": true,
+   "detail": "stretch=0.834"
+  },
+  {
+   "name": "squish: lenF falls below 1 under axial compression",
+   "pass": true,
+   "detail": "lenF=0.9990,0.9823,1.0172"
+  },
+  {
+   "name": "squish: lenF clamped at maxSquish",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "squish: readout _Squish in (0,1]",
+   "pass": true,
+   "detail": "squish=0.035"
+  },
+  {
+   "name": "stretchMotion 0: lenF stays 1.0",
+   "pass": true,
+   "detail": "lenF=1,1,1"
+  },
+  {
+   "name": "limit Angle: segment angle clamped to <=30deg (+2 tol)",
+   "pass": true,
+   "detail": "angle=29.53"
+  },
+  {
+   "name": "limit Hinge: out-of-plane component removed",
+   "pass": true,
+   "detail": "dz/len=0.0000"
+  },
+  {
+   "name": "limit Polar: pitch <=20 (+2 tol)",
+   "pass": true,
+   "detail": "pitch=16.04"
+  },
+  {
+   "name": "limit Polar: yaw <=10 (+2 tol)",
+   "pass": true,
+   "detail": "yaw=0.00"
+  },
+  {
+   "name": "collider sphere: point pushed outside radius+chain radius (-0.01 tol)",
+   "pass": true,
+   "detail": "dist=0.1200"
+  },
+  {
+   "name": "collider capsule: point pushed outside radius+chain radius (-0.01 tol)",
+   "pass": true,
+   "detail": "radial=0.0700"
+  },
+  {
+   "name": "collider plane: point pushed above the plane",
+   "pass": true,
+   "detail": "y=1.0238"
+  },
+  {
+   "name": "grab: nearest point found",
+   "pass": true,
+   "detail": "{\"chain\":\"breast_0\",\"pointIndex\":2}"
+  },
+  {
+   "name": "grab movement 1: point snaps to grab target",
+   "pass": true,
+   "detail": "dist=0.0000"
+  },
+  {
+   "name": "grab: readout _IsGrabbed true",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pose: chain holds position (tip moves <5mm in 30 steps)",
+   "pass": true,
+   "detail": "dy=0.0002"
+  },
+  {
+   "name": "pose: readout _IsPosed true",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "gravityFalloff: falloff 1 sags less than falloff 0 at rest",
+   "pass": true,
+   "detail": "drop0=0.2998 drop1=0.0000"
+  },
+  {
+   "name": "immobile 0: child follows the root",
+   "pass": true,
+   "detail": "move=0.1147"
+  },
+  {
+   "name": "immobile 1: child barely moves",
+   "pass": true,
+   "detail": "move=0.0000"
+  },
+  {
+   "name": "normalize: pull clamped to 1",
+   "pass": true,
+   "detail": "pull=1"
+  },
+  {
+   "name": "normalize: maxStretch floored at 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "normalize: maxSquish clamped to 1",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "normalize: bad limitType falls back to None",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "normalize: maxAngle clamped to 180",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "profile: chain matched by rootTransform",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "profile: parameter prefix kept",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "profile: state exposes parameter prefix",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "failures": 0
+}

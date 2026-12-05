@@ -6,7 +6,7 @@ on:
 concurrency: { group: pages-deploy, cancel-in-progress: true }
 jobs:
   deploy:
-    runs-on: self-hosted
+    runs-on: [self-hosted, physics-pwa]
     if: ${{ github.repository == 'mhvnsnt/physics-playground-pwa' }}
     steps:
       - uses: actions/checkout@v4

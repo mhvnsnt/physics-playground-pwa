@@ -6,10 +6,16 @@
   },
   "character": "Kiriko",
   "jiggle": {
-    "damping": 1.4,
-    "gravity": -9.8,
-    "note": "Served-lab defaults, reused from the live Lae'zel draft profile — not a new guess. Per-character tuning only after Jay's preview.",
-    "stiffness": 60
+    "stiffness": 44.2,
+    "damping": 1.29,
+    "gravity": 1.0,
+    "sizes": {
+      "breast": 0.591,
+      "butt": 1.997,
+      "thigh": 0.537,
+      "belly": 1.244
+    },
+    "_note": "Engine summary (lab/core/jiggle-engine.js applyProfile format; gravity is the engine scale, 1.0 = -9.8 m/s^2). Medians of her measured per-chain values; per-category sizes = her measured chain length / Daldri reference chain length, clamped to engine range 0.5-2.5."
   },
   "jiggle_chains_in_rig": {
     "chains": null,
@@ -18,19 +24,19 @@
   "render": "Full original .blend + textures folder is the textured reference; phone GLB alone is body-only.",
   "rig": {
     "note": "Original Kiriko: Rigify 624 bones driving a Genesis rig of 246 bones via Copy Transforms (for example lThighBend copies DEF-thigh.L, head copies DEF-spine.007). Body mesh 20,516 verts, 175 vertex groups, 20,516/20,516 verts weighted.",
-    "phone_glb": "Body-only, bald — hair, eyebrows, lashes and eyes come from the full original .blend + textures folder, not from the phone GLB alone.",
-    "test_order": "Test-first model after Adri, second favourite, before Qhala — tests start once her file is downloaded and checked; no test is claimed done here."
+    "phone_glb": "Body-only, bald \u2014 hair, eyebrows, lashes and eyes come from the full original .blend + textures folder, not from the phone GLB alone.",
+    "test_order": "Test-first model after Adri, second favourite, before Qhala \u2014 tests start once her file is downloaded and checked; no test is claimed done here."
   },
   "schema": "physique-lab.profile/1",
-  "served_entry": "NOT in live content/models-data.js — local/device-only model. A Pages link alone will not load it.",
+  "served_entry": "NOT in live content/models-data.js \u2014 local/device-only model. A Pages link alone will not load it.",
   "softbody": {
     "damping": 0.12,
     "note": "Served-lab XPBD defaults, reused from the live Lae'zel draft profile.",
     "pressure": 0.8,
     "xpbd_stiffness": 12
   },
-  "status": "LIVE DEFAULT (staging payload for parent's single push — NOT yet in repo HEAD; see profiles-live-defaults.md)",
-  "which_kiriko": "Original / normal Kiriko (SultryRenders) — Jay's favourite version. NOT the Kiriko curvy version (HentaicoreR18, Ultimate Kiriko). Label the original as the favourite one.",
+  "status": "LIVE DEFAULT (staging payload for parent's single push \u2014 NOT yet in repo HEAD; see profiles-live-defaults.md)",
+  "which_kiriko": "Original / normal Kiriko (SultryRenders) \u2014 Jay's favourite version. NOT the Kiriko curvy version (HentaicoreR18, Ultimate Kiriko). Label the original as the favourite one.",
   "live_default": {
     "jiggle": {
       "stiffness": 60,
@@ -48,5 +54,262 @@
   },
   "served_profile_file": "content/profiles/kiriko.json (new file on parent push)",
   "served_entry_patch": null,
-  "model_entry_note": "No models-data.js entry is created by this payload: Kiriko has no served model entry at HEAD and its phone GLB is body-only/local-only. Adding a model entry is separate work and is NOT claimed here. Jiggle chains remain NULL — no Genesis bone names invented."
+  "model_entry_note": "No models-data.js entry is created by this payload: Kiriko has no served model entry at HEAD and its phone GLB is body-only/local-only. Adding a model entry is separate work and is NOT claimed here. Jiggle chains remain NULL \u2014 no Genesis bone names invented.",
+  "jiggle_measured": {
+    "date": "2026-12-05",
+    "method": "tools/daldri/build2.py spring-damper bake replicated exactly (calibration: reproduces Daldri record max_deg 6.55/5.54/3.18/2.38 exactly); per-chain stiff/damp/scale length-scaled from Daldri reference config by her real chain length measured in her GLB. See MEASUREMENT_METHOD.md.",
+    "source_file": "served examples/kiriko/Kiriko.glb",
+    "joints_in_file": 246,
+    "chains_measured": 17,
+    "record_file": "docs/kiriko-jiggle-2026-12-05.json",
+    "chains": {
+      "lBreast": {
+        "stiff": 52.0,
+        "damp": 1.29,
+        "gravity": -9.8,
+        "max_rad": 0.1056,
+        "max_deg": 6.05,
+        "bones": [
+          "lBreast",
+          "lAreola",
+          "lNipple"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.2341,
+        "settle_frames_10fps": 5
+      },
+      "rBreast": {
+        "stiff": 51.9,
+        "damp": 1.29,
+        "gravity": -9.8,
+        "max_rad": 0.1057,
+        "max_deg": 6.05,
+        "bones": [
+          "rBreast",
+          "rAreola",
+          "rNipple"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.2343,
+        "settle_frames_10fps": 5
+      },
+      "lPectoral": {
+        "stiff": 99.2,
+        "damp": 1.78,
+        "gravity": -9.8,
+        "max_rad": 0.063,
+        "max_deg": 3.61,
+        "bones": [
+          "lPectoral"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.1227,
+        "settle_frames_10fps": 9
+      },
+      "rPectoral": {
+        "stiff": 99.2,
+        "damp": 1.78,
+        "gravity": -9.8,
+        "max_rad": 0.063,
+        "max_deg": 3.61,
+        "bones": [
+          "rPectoral"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.1227,
+        "settle_frames_10fps": 9
+      },
+      "lPectoral(drv)": {
+        "stiff": 99.2,
+        "damp": 1.78,
+        "gravity": -9.8,
+        "max_rad": 0.063,
+        "max_deg": 3.61,
+        "bones": [
+          "lPectoral(drv)"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.1227,
+        "settle_frames_10fps": 9
+      },
+      "rPectoral(drv)": {
+        "stiff": 99.2,
+        "damp": 1.78,
+        "gravity": -9.8,
+        "max_rad": 0.063,
+        "max_deg": 3.61,
+        "bones": [
+          "rPectoral(drv)"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.1227,
+        "settle_frames_10fps": 9
+      },
+      "lCheekLower": {
+        "stiff": 29.0,
+        "damp": 0.99,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "lCheekLower"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.0761,
+        "settle_frames_10fps": 11
+      },
+      "rCheekLower": {
+        "stiff": 29.0,
+        "damp": 0.99,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "rCheekLower"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.0761,
+        "settle_frames_10fps": 11
+      },
+      "lCheekUpper": {
+        "stiff": 22.0,
+        "damp": 0.86,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "lCheekUpper"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.1005,
+        "settle_frames_10fps": 15
+      },
+      "rCheekUpper": {
+        "stiff": 22.0,
+        "damp": 0.86,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "rCheekUpper"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.1003,
+        "settle_frames_10fps": 15
+      },
+      "lCheekLower(drv)": {
+        "stiff": 29.0,
+        "damp": 0.99,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "lCheekLower(drv)"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.0761,
+        "settle_frames_10fps": 11
+      },
+      "rCheekLower(drv)": {
+        "stiff": 29.0,
+        "damp": 0.99,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "rCheekLower(drv)"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.0761,
+        "settle_frames_10fps": 11
+      },
+      "lCheekUpper(drv)": {
+        "stiff": 22.0,
+        "damp": 0.86,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "lCheekUpper(drv)"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.1005,
+        "settle_frames_10fps": 15
+      },
+      "rCheekUpper(drv)": {
+        "stiff": 22.0,
+        "damp": 0.86,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "rCheekUpper(drv)"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.1003,
+        "settle_frames_10fps": 15
+      },
+      "lThighBend": {
+        "stiff": 120.0,
+        "damp": 2.17,
+        "gravity": -9.8,
+        "max_rad": 0.0318,
+        "max_deg": 1.82,
+        "bones": [
+          "lThighBend",
+          "lThighTwist"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.223,
+        "settle_frames_10fps": 8
+      },
+      "rThighBend": {
+        "stiff": 120.0,
+        "damp": 2.17,
+        "gravity": -9.8,
+        "max_rad": 0.0318,
+        "max_deg": 1.82,
+        "bones": [
+          "rThighBend",
+          "rThighTwist"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.2228,
+        "settle_frames_10fps": 8
+      },
+      "abdomenLower": {
+        "stiff": 44.2,
+        "damp": 1.34,
+        "gravity": -9.8,
+        "max_rad": 0.0473,
+        "max_deg": 2.71,
+        "bones": [
+          "abdomenLower",
+          "abdomenUpper",
+          "chestLower",
+          "chestUpper"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri belly chain.",
+        "cat": "belly",
+        "chain_length_m": 0.2688,
+        "settle_frames_10fps": 7
+      }
+    }
+  }
 }

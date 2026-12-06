@@ -318,6 +318,28 @@ function loadProfileFor(entry) {
       Lab.currentProfile = p;
       if (Lab.labs.jiggle && Lab.labs.jiggle.applyProfile) Lab.labs.jiggle.applyProfile(p);
       if (Lab.labs.softbody && Lab.labs.softbody.applyProfile) Lab.labs.softbody.applyProfile(p);
+      /* Measured jiggle (2026-12-05): announce + chip + land it on any
+       * live bone engine. Per-chain application itself lives in
+       * lab/core/measured-profile.js and runs in the Live Physics lab
+       * and on SquishyFX attach; here we make sure it is never silent:
+       * console log, toast, and a persistent chip under the model list. */
+      if (window.MeasuredProfile && window.MeasuredProfile.isMeasured(p)) {
+        var mmsg = window.MeasuredProfile.summaryText(p);
+        if (typeof console !== 'undefined') console.log('[profile] ' + mmsg + ' — ' + (entry.name || entry.profile));
+        labToast(mmsg);
+        var mchip = document.getElementById('measuredProfileChip');
+        if (!mchip && modelListEl && modelListEl.parentNode) {
+          mchip = document.createElement('div');
+          mchip.id = 'measuredProfileChip';
+          mchip.className = 'lab-note';
+          modelListEl.parentNode.insertBefore(mchip, modelListEl.nextSibling);
+        }
+        if (mchip) mchip.textContent = mmsg;
+        if (window.__squishyfx && window.__squishyfx.boneEngine) {
+          window.MeasuredProfile.applyToEngine(window.__squishyfx.boneEngine, p);
+        }
+        if (Lab.labs.livePhysics && Lab.labs.livePhysics.applyMeasured) Lab.labs.livePhysics.applyMeasured();
+      }
     })
     .catch(function () {});
 }

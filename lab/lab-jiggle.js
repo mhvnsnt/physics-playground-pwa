@@ -208,6 +208,20 @@ var lab = {
       buildRope(ctx.THREE, chain, model);
       chains.push(chain);
     });
+    /* Measured per-chain values (2026-12-05): if her profile carries
+     * jiggle_measured, her chains step with HER stiff/damp here too —
+     * the shared JiggleEngine enforces the swing cap as well. */
+    if (window.MeasuredProfile && Lab.currentProfile && window.MeasuredProfile.isMeasured(Lab.currentProfile)) {
+      var ov = window.MeasuredProfile.overridesFor(Lab.currentProfile);
+      var nMeas = 0;
+      chains.forEach(function (ch) {
+        var o = ov[ch.bones[0].name];
+        if (o && (typeof o.stiff === 'number' || typeof o.damp === 'number')) { ch.measured = o; nMeas++; }
+      });
+      if (nMeas && typeof console !== 'undefined') {
+        console.log('[jiggle] ' + window.MeasuredProfile.summaryText(Lab.currentProfile) + ' — ' + nMeas + ' chains');
+      }
+    }
     ctx.toast(chains.length ? chains.length + ' jiggle chains' : 'No chains detected');
     ctx.frameObject(model);
     refreshChips();
@@ -255,16 +269,17 @@ var lab = {
       model.position.y = model.userData.basePos.y + Math.abs(Math.sin(elapsed * 1.3)) * 0.04;
       model.updateMatrixWorld(true);
     }
-    var iters = Math.max(1, Math.round(params.stiffness / 10));
-    var dampF = Math.max(0.5, 1 - params.damping * 0.09);
     var sub = dt > 0.025 ? 2 : 1;
     var sdt = dt / sub;
     for (var c = 0; c < chains.length; c++) {
       var ch = chains[c];
       if (!ch.enabled) continue;
+      var baseStiff = ch.measured && typeof ch.measured.stiff === 'number' ? ch.measured.stiff : params.stiffness;
+      var baseDamp = ch.measured && typeof ch.measured.damp === 'number' ? ch.measured.damp : params.damping;
+      var iters = Math.max(1, Math.round(baseStiff / 10));
       var sf = sizeFactors(ch.id.split('_')[0]);
       var cIters = Math.max(1, Math.round(iters * sf.iterMul));
-      var cDamp = Math.min(0.995, Math.max(0.5, 1 - params.damping * 0.09 * sf.dampMul));
+      var cDamp = Math.min(0.995, Math.max(0.5, 1 - baseDamp * 0.09 * sf.dampMul));
       /* anchor follows the live chain-root bone */
       ch.bones[0].getWorldPosition(ch.pts[0].p);
       ch.pts[0].pp.copy(ch.pts[0].p);

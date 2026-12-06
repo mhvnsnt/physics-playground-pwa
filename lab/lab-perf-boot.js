@@ -91,7 +91,13 @@
          surface jiggle core (extends jiggle-engine bone ropes; load after it) */
       /* 'lab/core/studio-card.js' HELD 2026-11-05 —
          branch-only file, Adult Studio card module; restore with #49 decision */
+      'lab/core/measured-profile.js', 'lab/core/live-dials.js',
+      'lab/core/vrm-springbone.js', 'lab/core/mediapipe-pose.js',
+      /* LIVE-PHYSICS 2026-12-05: measured-profile glue + dials + format
+         adapters load with the physics group, before the labs that use
+         them (live-physics lab registers below). */
       'lab/lab-jiggle.js', 'lab/lab-squishyfx.js', /* SQUISHYFX-NATIVE 2026-11-16: lab UI */
+      'lab/lab-live-physics.js', /* LIVE-PHYSICS 2026-12-05: hands-on lab */
       'lab/lab-softbody.js', 'lab/lab-fluid.js', 'lab/lab-ragdoll.js',
       'lab/lab-rapier-bridge.js', 'lab/core/rapier-loader.js', 'lab/lab-morph.js',
       'lab/lab-inspect.js', 'lab/lab-rig.js', 'lab/lab-moveset.js',

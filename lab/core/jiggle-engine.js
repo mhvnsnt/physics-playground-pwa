@@ -138,8 +138,10 @@ function temps(THREE) {
     _q1 = new THREE.Quaternion();
   }
 }
+var _v1 = null;
 function poseBones(THREE, chain) {
   temps(THREE);
+  if (!_v1) _v1 = new THREE.Vector3();
   var bones = chain.bones, pts = chain.pts, n = bones.length;
   for (var i = 0; i < n; i++) {
     var bone = bones[i];
@@ -148,6 +150,23 @@ function poseBones(THREE, chain) {
     var l = _v0.length();
     if (l < 1e-6) continue;
     _v0.multiplyScalar(1 / l);
+    /* Measured swing cap (2026-12-05): a chain with a measured profile
+     * (setChainOverrides) never swings past its measured max_rad — the
+     * cap Daldri's bake recorded for her own chains, now per model.
+     * Slerp the rope direction back toward the rest direction. */
+    if (chain.measured && typeof chain.measured.maxRad === 'number' && chain.measured.maxRad > 0) {
+      var rest = chain.restDirs[i];
+      var cosA = Math.max(-1, Math.min(1, rest.x * _v0.x + rest.y * _v0.y + rest.z * _v0.z));
+      var ang = Math.acos(cosA);
+      if (ang > chain.measured.maxRad && ang > 1e-6) {
+        var t = chain.measured.maxRad / ang;
+        var sinA = Math.sin(ang) || 1e-6;
+        var wa = Math.sin((1 - t) * ang) / sinA, wb = Math.sin(t * ang) / sinA;
+        _v1.set(rest.x * wa + _v0.x * wb, rest.y * wa + _v0.y * wb, rest.z * wa + _v0.z * wb);
+        var ll = _v1.length();
+        if (ll > 1e-6) _v0.copy(_v1.multiplyScalar(1 / ll));
+      }
+    }
     _q0.setFromUnitVectors(chain.restDirs[i], _v0);
     _q1.copy(_q0).multiply(chain.restQuats[i]);
     bone.parent.getWorldQuaternion(_q0);
@@ -173,10 +192,56 @@ function create(THREE, root, opts) {
     buildRope(THREE, chain);
     chains.push(chain);
   });
+  /* Live dial scales (2026-12-05, lab/core/live-dials.js): multipliers
+   * over the base params AND over measured per-chain values. _effSizes
+   * is sizes x squish, refreshed here — never per frame. */
+  var dialScales = { stiffness: 1, mass: 1, squish: 1 };
+  var effSizes = Object.assign({}, sizes);
+  function refreshEffSizes() {
+    for (var k in sizes) {
+      effSizes[k] = Math.min(2.5, Math.max(0.5, sizes[k] * dialScales.squish));
+    }
+  }
+  refreshEffSizes();
   return {
     params: params,
     sizes: sizes,
     chains: chains,
+    dialScales: dialScales,
+    effectiveSizes: function () { return effSizes; },
+    setDialScales: function (d) {
+      if (!d) return dialScales;
+      if (typeof d.stiffness === 'number') dialScales.stiffness = d.stiffness;
+      if (typeof d.mass === 'number') dialScales.mass = d.mass;
+      if (typeof d.squish === 'number') dialScales.squish = d.squish;
+      refreshEffSizes();
+      return dialScales;
+    },
+    /* Per-chain MEASURED overrides (2026-12-05, measured jiggle pass):
+     * overrides = { rootBoneName: {stiff, damp, maxRad, maxDeg, cat} }
+     * from lab/core/measured-profile.js. A chain whose root bone name
+     * matches gets chain.measured and steps with HER stiff/damp and
+     * her swing cap instead of the shared defaults. Returns the list
+     * of matched root bone names. */
+    setChainOverrides: function (overrides) {
+      var matched = [];
+      if (!overrides) return matched;
+      chains.forEach(function (ch) {
+        var rootName = ch.bones && ch.bones[0] && ch.bones[0].name;
+        var o = rootName && overrides[rootName];
+        if (o && (typeof o.stiff === 'number' || typeof o.damp === 'number')) {
+          ch.measured = {
+            stiff: typeof o.stiff === 'number' ? o.stiff : null,
+            damp: typeof o.damp === 'number' ? o.damp : null,
+            maxRad: typeof o.maxRad === 'number' ? o.maxRad : null,
+            maxDeg: typeof o.maxDeg === 'number' ? o.maxDeg : null,
+            cat: o.cat || ch.catId
+          };
+          matched.push(rootName);
+        }
+      });
+      return matched;
+    },
     applyProfile: function (p) {
       if (!p || !p.jiggle) return;
       var j = p.jiggle;
@@ -184,6 +249,7 @@ function create(THREE, root, opts) {
       if (typeof j.damping === 'number') params.damping = j.damping;
       if (typeof j.gravity === 'number') params.gravity = j.gravity;
       if (j.sizes) for (var k in j.sizes) if (typeof j.sizes[k] === 'number' && k in sizes) sizes[k] = j.sizes[k];
+      refreshEffSizes();
     },
     kickAt: function (point, dir, power, radius) {
       power = power || 0.055; radius = radius || 0.45;
@@ -215,18 +281,26 @@ function create(THREE, root, opts) {
     },
     step: function (dt) {
       if (!chains.length) return;
-      var iters = Math.max(1, Math.round(params.stiffness / 10));
       var sub = dt > 0.025 ? 2 : 1;
       var sdt = dt / sub;
+      var massMul = 0.6 + 0.4 * dialScales.mass;
       for (var c = 0; c < chains.length; c++) {
         var ch = chains[c];
         if (!ch.enabled) continue;
-        var sf = sizeFactors(sizes, ch.catId);
+        /* Per-chain measured values win over the shared defaults; the
+         * live dial scales multiply whichever base applies. */
+        var baseStiff = ch.measured && typeof ch.measured.stiff === 'number'
+          ? ch.measured.stiff : params.stiffness;
+        var baseDamp = ch.measured && typeof ch.measured.damp === 'number'
+          ? ch.measured.damp : params.damping;
+        var iters = Math.max(1, Math.round(baseStiff * dialScales.stiffness / 10));
+        var sf = sizeFactors(effSizes, ch.catId);
         var cIters = Math.max(1, Math.round(iters * sf.iterMul));
-        var cDamp = Math.min(0.995, Math.max(0.5, 1 - params.damping * 0.09 * sf.dampMul));
+        var cDamp = Math.min(0.995, Math.max(0.5,
+          1 - baseDamp * 0.09 * sf.dampMul / Math.sqrt(dialScales.mass)));
         ch.bones[0].getWorldPosition(ch.pts[0].p);
         ch.pts[0].pp.copy(ch.pts[0].p);
-        for (var s = 0; s < sub; s++) stepRope(ch, sdt, cIters, cDamp, params.gravity * sf.gravMul);
+        for (var s = 0; s < sub; s++) stepRope(ch, sdt, cIters, cDamp, params.gravity * sf.gravMul * massMul);
         poseBones(THREE, ch);
       }
     }

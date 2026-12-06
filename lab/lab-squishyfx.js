@@ -111,6 +111,17 @@ var lab = {
         sqfx = null;
         return;
       }
+      /* Measured jiggle auto-apply (2026-12-05): her measured chains
+       * land on the always-on bone engine the moment it attaches —
+       * logged, never silent. */
+      if (sqfx.boneEngine && window.MeasuredProfile && Lab.currentProfile &&
+          window.MeasuredProfile.isMeasured(Lab.currentProfile)) {
+        var mrep = window.MeasuredProfile.applyToEngine(sqfx.boneEngine, Lab.currentProfile);
+        if (mrep.chainsMeasured && typeof console !== 'undefined') {
+          console.log('[squishyfx] ' + window.MeasuredProfile.summaryText(Lab.currentProfile) +
+            ' — ' + mrep.chainsMeasured + '/' + mrep.chainsTotal + ' bone chains');
+        }
+      }
       /* expose for the Models-tab poke path (model-viewer.js). */
       if (model) model.userData.squishyfx = sqfx;
       window.__squishyfx = sqfx;

@@ -120,13 +120,29 @@ test('VRM spring-bone mapping round-trips her measured chains', () => {
   const springs = vrm.extensions.VRMC_springBone.springs;
   const n = Object.keys(adri.jiggle_measured.chains).length;
   assert.equal(springs.length, n, 'one spring per measured chain');
+  // Pulled adapter rules (docs/game-pulls/measured-to-vrm-springbone.json):
+  // stiffness direct carry, dragForce by the damping-ratio formula,
+  // cap rides the VRMC_springBone_limit cone extension.
+  const s0 = springs[0];
+  const c0 = adri.jiggle_measured.chains[s0.name];
+  assert.equal(s0.joints[0].stiffness, c0.stiff, 'stiffness is a direct carry');
+  assert.ok(Math.abs(s0.joints[0].dragForce - c0.damp / (2 * Math.sqrt(c0.stiff))) < 1e-9, 'dragForce formula');
+  if (c0.max_rad) {
+    assert.equal(s0.joints[0].extensions.VRMC_springBone_limit.limit.cone.angle, c0.max_rad, 'cap on the limit extension');
+  }
   const back = VRMSpringBone.vrmToOverrides(vrm);
   for (const rootName of Object.keys(adri.jiggle_measured.chains)) {
     const want = adri.jiggle_measured.chains[rootName];
     assert.ok(back[rootName], `${rootName} survives the round trip`);
-    assert.ok(Math.abs(back[rootName].stiff - want.stiff) < 0.6, `${rootName} stiff ${back[rootName].stiff} vs ${want.stiff}`);
+    assert.ok(Math.abs(back[rootName].stiff - want.stiff) < 0.01, `${rootName} stiff ${back[rootName].stiff} vs ${want.stiff}`);
     assert.ok(Math.abs(back[rootName].damp - want.damp) < 0.05, `${rootName} damp`);
+    if (want.max_rad) assert.ok(Math.abs(back[rootName].maxRad - want.max_rad) < 1e-9, `${rootName} cap`);
   }
+  // Colliders: XPBD capsules become VRMC capsule colliders.
+  const withCol = VRMSpringBone.profileToVRM(adri, { capsules: [{ node: 'hips', offset: [0, 0, 0], radius: 0.14, tail: [0, 0.2, 0] }] });
+  const col = withCol.extensions.VRMC_springBone.colliders[0];
+  assert.equal(col.shape.capsule.radius, 0.14);
+  assert.deepEqual(col.shape.capsule.tail, [0, 0.2, 0]);
 });
 
 test('MediaPipe adapter lands in canonical joint space', () => {

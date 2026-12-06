@@ -20,6 +20,17 @@
  *     content/drills labs (01 pose playground / 02 jiggle bone lab).
  *   - Rigid-body backend chips switch PhysicsLab.rapierBridge
  *     (native <-> rapier) and report its status honestly.
+ *   - Toribash drill (2026-12-05 fold-in, total-pull job): pose her
+ *     joint by joint with Toribash's state model (extend / contract /
+ *     hold / relax — content/drills/toribash-joint-map.json, published
+ *     spec data) through lab/core/toribash-drill.js; grips follow the
+ *     Gang Beasts feel targets (grip = state + break force, grabbed
+ *     bodies stay fully physics — the drag below is a SPRING pull,
+ *     never a pin, and it tears past the break distance).
+ *   - Overgrowth rule (Apache-2.0 source, pulled): a hard hit loosens
+ *     the controller — chain stiffness halves and recovers over ~1 s
+ *     instead of the skeleton changing owner. No animated/ragdoll
+ *     mode switch anywhere: clips propose, physics disposes.
  * Same lab shape as lab-jiggle.js / lab-squishyfx.js. Own code. */
 (function () {
 'use strict';
@@ -33,8 +44,12 @@ var _ctx = null, _THREE = null;
 var dials = window.LiveDials ? window.LiveDials.create() : null;
 var rig = { mode: null, t: 0, vy: 0 };
 var basePos = null;
-var drag = null; /* {chain, idx, plane, last, vel} */
+var drag = null; /* {chain, idx, plane, target, vel, last} */
 var measuredReport = null;
+var loosen = 0; /* seconds of hit-loosen recovery left (Overgrowth rule) */
+var drillMap = null, drillPose = {}; /* ppBone -> {mode, angle} */
+var drillBones = {}; /* ppBone -> {bone, rest} */
+var grips = null;
 
 function applyMeasured() {
   measuredReport = null;
@@ -89,12 +104,20 @@ var lab = {
     ctx.toast(engine.chains.length ? engine.chains.length + ' chains live' : 'No chains detected on this model');
     ctx.frameObject(model);
     wireHands(ctx);
+    /* Toribash drill map (published spec data, shipped in-repo). */
+    if (window.ToribashDrill && !drillMap) {
+      fetch('content/drills/toribash-joint-map.json')
+        .then(function (r) { return r.json(); })
+        .then(function (m) { drillMap = m; grips = window.ToribashDrill.createGrips(1.0); buildDrillBones(); refreshDrillNote(); })
+        .catch(function () {});
+    } else if (drillMap) { buildDrillBones(); }
   },
 
   exit: function () {
     unwireHands();
     if (model && basePos) { model.position.copy(basePos); model.updateMatrixWorld(true); }
     engine = null; model = null; drag = null; rig.mode = null;
+    drillPose = {}; drillBones = {}; loosen = 0;
   },
 
   buildControls: function (el, ctx) {
@@ -127,6 +150,57 @@ var lab = {
       UI.chip(rigRow, e[1], false, function (on) { setRig(on ? e[0] : null); });
     });
 
+    /* Toribash drill controls: joint select + state chips + grips. */
+    if (window.ToribashDrill) {
+      var dNoteRow = UI.row(el);
+      var dNote = document.createElement('div');
+      dNote.id = 'liveDrillNote';
+      dNote.className = 'lab-note';
+      dNoteRow.appendChild(dNote);
+      var selRow = UI.row(el);
+      var sel = document.createElement('select');
+      sel.id = 'liveDrillJoint';
+      sel.className = 'lab-range';
+      selRow.appendChild(sel);
+      var fillSel = function () {
+        if (!drillMap || sel.options.length) return;
+        drillMap.joints.forEach(function (j) {
+          var o = document.createElement('option');
+          o.value = j.tb_id; o.textContent = j.tb_name + ' (' + j.pp_bone + ')';
+          sel.appendChild(o);
+        });
+      };
+      fillSel();
+      sel.addEventListener('focus', fillSel);
+      var stRow = UI.row(el, 'chip-row');
+      [['1', 'Extend'], ['2', 'Contract'], ['3', 'Hold'], ['4', 'Relax']].forEach(function (e) {
+        UI.chip(stRow, e[1], false, function () {
+          if (!drillMap) { ctx.toast('Drill map still loading'); return; }
+          var j = window.ToribashDrill.jointById(drillMap, Number(sel.value || 0));
+          if (!j) return;
+          var drives = window.ToribashDrill.poseDrives(drillMap, { [j.tb_id]: Number(e[0]) });
+          if (drives.length) {
+            drillPose[j.pp_bone] = { mode: drives[0].mode, angle: drives[0].angle };
+            ctx.toast(j.tb_name + ': ' + drives[0].stateName);
+          }
+        });
+      });
+      var gRow = UI.row(el, 'chip-row');
+      ['L', 'R'].forEach(function (hand) {
+        UI.chip(gRow, 'Grip ' + hand, false, function (on) {
+          if (!grips) grips = window.ToribashDrill.createGrips(1.0);
+          window.ToribashDrill.setGrip(grips, hand, on);
+          ctx.toast('Grip ' + hand + (on ? ' on (break force ' + grips[hand].breakForce + ')' : ' off'));
+        });
+      });
+      UI.button(UI.row(el), 'Clear pose', function () {
+        drillPose = {};
+        Object.keys(drillBones).forEach(function (pp) { drillBones[pp].bone.quaternion.copy(drillBones[pp].rest); });
+        if (model) model.updateMatrixWorld(true);
+      });
+      refreshDrillNote();
+    }
+
     var beRow = UI.row(el, 'chip-row');
     var bridge = window.PhysicsLab && window.PhysicsLab.rapierBridge;
     if (bridge) {
@@ -145,6 +219,15 @@ var lab = {
     if (!engine || !model) return;
     var sdt = dials ? window.LiveDials.stepDt(dials, dt) : dt;
     runRig(sdt, dt);
+    applyDragSpring();
+    applyDrillPose(sdt);
+    if (loosen > 0 && dials) {
+      /* Overgrowth hit-loosen: stiffness recovers 0.5x -> 1x. */
+      loosen = Math.max(0, loosen - dt);
+      var f = 0.5 + 0.5 * (1 - loosen / 0.9);
+      engine.setDialScales({ stiffness: dials.stiffness * f, mass: dials.mass, squish: dials.squish });
+      if (loosen === 0) syncDials();
+    }
     if (sdt > 0) engine.step(sdt);
   },
 
@@ -153,6 +236,63 @@ var lab = {
 
 function syncDials() {
   if (engine && dials && window.LiveDials) window.LiveDials.applyToEngine(engine, dials);
+}
+
+/* ---- Toribash drill ---- */
+function buildDrillBones() {
+  drillBones = {};
+  if (!model || !drillMap) return;
+  var bones = [];
+  model.traverse(function (o) { if (o.isBone) bones.push(o); });
+  drillMap.joints.forEach(function (j) {
+    var pp = j.pp_bone;
+    var hit = null;
+    for (var i = 0; i < bones.length; i++) {
+      var n = bones[i].name;
+      if (n === pp || n.endsWith(pp) || n.toLowerCase().indexOf(pp.toLowerCase().replace('.', '')) !== -1) { hit = bones[i]; break; }
+    }
+    if (hit) drillBones[pp] = { bone: hit, rest: hit.quaternion.clone() };
+  });
+}
+function refreshDrillNote() {
+  var el = document.getElementById('liveDrillNote');
+  if (!el) return;
+  if (!drillMap) { el.textContent = 'Toribash drill map not loaded.'; return; }
+  var n = Object.keys(drillBones).length;
+  el.textContent = 'Toribash drill: ' + n + ' of ' + drillMap.joints.length +
+    ' joints matched bones on this rig. Pose applies before the physics step (mocap slot).';
+}
+function applyDrillPose(sdt) {
+  if (!sdt || !Object.keys(drillPose).length || !_THREE) return;
+  Object.keys(drillPose).forEach(function (pp) {
+    var slot = drillBones[pp], d = drillPose[pp];
+    if (!slot || !d) return;
+    if (d.mode === 'relax') {
+      slot.bone.quaternion.slerp(slot.rest, 0.2);
+    } else if (d.mode === 'hold') {
+      /* hold = stay exactly where the joint is */
+    } else {
+      var q = new _THREE.Quaternion().setFromAxisAngle(new _THREE.Vector3(1, 0, 0), d.angle);
+      var target = slot.rest.clone().multiply(q);
+      slot.bone.quaternion.slerp(target, 0.25);
+    }
+  });
+  model.updateMatrixWorld(true);
+}
+
+/* ---- grab: spring pull, tears past break distance (Gang Beasts targets) ---- */
+function applyDragSpring() {
+  if (!drag || !engine) return;
+  var pt = drag.chain.pts[drag.idx];
+  var dist = pt.p.distanceTo(drag.target);
+  if (dist > 0.9) {
+    if (_ctx) _ctx.toast('Grip torn — pull beat the break force');
+    drag = null;
+    return;
+  }
+  var prev = pt.p.clone();
+  pt.p.lerp(drag.target, 0.35);
+  pt.pp.copy(prev); /* velocity follows the spring, so release throws */
 }
 
 function runRig(sdt, rawDt) {
@@ -230,7 +370,7 @@ function wireHands(ctx) {
         plane.setFromNormalAndCoplanarPoint(
           ctx.camera.getWorldDirection(new THREE.Vector3()).negate(),
           downInfo.hit.point);
-        drag = { chain: near.chain, idx: near.idx, plane: plane, vel: new THREE.Vector3(), last: null };
+        drag = { chain: near.chain, idx: near.idx, plane: plane, target: downInfo.hit.point.clone() };
       }
     }
     if (drag) {
@@ -241,27 +381,23 @@ function wireHands(ctx) {
         -((e.clientY - r.top) / r.height) * 2 + 1
       ), ctx.camera);
       var target = new THREE.Vector3();
-      if (rc.ray.intersectPlane(drag.plane, target)) {
-        var pt = drag.chain.pts[drag.idx];
-        if (drag.last) drag.vel.copy(target).sub(drag.last);
-        drag.last = target.clone();
-        pt.p.copy(target);
-        pt.pp.copy(target).addScaledVector(drag.vel, -0.4);
-      }
+      if (rc.ray.intersectPlane(drag.plane, target)) drag.target.copy(target);
     }
   };
   _pu = function (e) {
     if (drag) {
-      /* Throw: the release velocity stays in the rope point. */
-      var pt = drag.chain.pts[drag.idx];
-      pt.pp.copy(pt.p).addScaledVector(drag.vel, -2.5);
+      /* Throw: the spring's last velocity stays in the rope point —
+       * applyDragSpring already wrote it into pp. */
       drag = null;
     } else if (downInfo && downInfo.hit && engine) {
       var moved = Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y);
-      if (moved <= 10 && performance.now() - downInfo.t < 450) {
+      var dtms = performance.now() - downInfo.t;
+      if (moved <= 10 && dtms < 450) {
         engine.kickAt(downInfo.hit.point, downInfo.hit.dir, 0.055, 0.45);
         var sq = model.userData && model.userData.squishyfx;
         if (sq && sq.slap) { try { sq.slap(downInfo.hit.point, downInfo.hit.dir, 0.6, {}); } catch (err) {} }
+        /* Hard hit loosens the controller (Overgrowth rule). */
+        if (dtms < 120) loosen = 0.9;
       }
     }
     downInfo = null;

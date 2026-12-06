@@ -93,6 +93,8 @@
          branch-only file, Adult Studio card module; restore with #49 decision */
       'lab/core/measured-profile.js', 'lab/core/live-dials.js',
       'lab/core/vrm-springbone.js', 'lab/core/mediapipe-pose.js',
+      'lab/core/toribash-drill.js', 'lab/core/pmx-fsmp-adapter.js',
+      /* GAME-PULLS 2026-12-05: drill core + PMX adapter join the group */
       /* LIVE-PHYSICS 2026-12-05: measured-profile glue + dials + format
          adapters load with the physics group, before the labs that use
          them (live-physics lab registers below). */

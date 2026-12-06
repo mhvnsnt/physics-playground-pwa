@@ -1,1 +1,390 @@
-{"character":"Poppy","id":"poppy","jiggle":{"chainsDetectedOnCurrentRig":[],"damping":1.6,"gravity":1,"sizes":{"belly":0.7,"breast":0.7,"butt":0.8,"hair":1.2,"skirt":1,"tail":1,"thigh":0.85},"stiffness":76},"notes":"Light/petite build — the contrast case vs Essi (intake test brief: low-mass spring profile). FAN MODEL: League of Legends yordle character by BigGreen — NOT a World of Vaira original; label kept truthful per the corrected manifest entry. 465-bone rig, 308 shape keys in source.","ragdoll":{"friction":0.6,"massScale":0.7,"restitution":0.25},"softbody":{"damping":0.14,"pressure":0.7,"stiffness":14},"source":"Intake manifest intended_test + audited build (465 bones, 134K tris); scaled per lab-jiggle/lab-softbody parameter meanings, same scale as content/profiles/pond.json."}
+{
+  "character": "Poppy",
+  "id": "poppy",
+  "jiggle": {
+    "stiffness": 65.0,
+    "damping": 1.47,
+    "gravity": 1.0,
+    "sizes": {
+      "breast": 0.5,
+      "butt": 2.462,
+      "thigh": 0.5,
+      "belly": 0.5,
+      "hair": 1.729,
+      "tail": 2.5
+    },
+    "_note": "Engine summary (lab/core/jiggle-engine.js applyProfile format; gravity is the engine scale, 1.0 = -9.8 m/s^2). Medians of her measured per-chain values; per-category sizes = her measured chain length / Daldri reference chain length, clamped to engine range 0.5-2.5."
+  },
+  "notes": "Light/petite build \u2014 the contrast case vs Essi (intake test brief: low-mass spring profile). FAN MODEL: League of Legends yordle character by BigGreen \u2014 NOT a World of Vaira original; label kept truthful per the corrected manifest entry. 465-bone rig, 308 shape keys in source.",
+  "ragdoll": {
+    "friction": 0.6,
+    "massScale": 0.7,
+    "restitution": 0.25
+  },
+  "softbody": {
+    "damping": 0.14,
+    "pressure": 0.7,
+    "stiffness": 14
+  },
+  "source": "Intake manifest intended_test + audited build (465 bones, 134K tris); scaled per lab-jiggle/lab-softbody parameter meanings, same scale as content/profiles/pond.json.",
+  "jiggle_measured": {
+    "date": "2026-12-05",
+    "method": "tools/daldri/build2.py spring-damper bake replicated exactly (calibration: reproduces Daldri record max_deg 6.55/5.54/3.18/2.38 exactly); per-chain stiff/damp/scale length-scaled from Daldri reference config by her real chain length measured in her GLB. See MEASUREMENT_METHOD.md.",
+    "source_file": "served examples/poppy/Poppy.glb",
+    "joints_in_file": 465,
+    "chains_measured": 23,
+    "record_file": "docs/poppy-jiggle-2026-12-05.json",
+    "chains": {
+      "breast.L": {
+        "stiff": 45.0,
+        "damp": 1.2,
+        "gravity": -9.8,
+        "max_rad": 0.1143,
+        "max_deg": 6.55,
+        "bones": [
+          "DEF-breast.L"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.0,
+        "settle_frames_10fps": 6
+      },
+      "breast.R": {
+        "stiff": 45.0,
+        "damp": 1.2,
+        "gravity": -9.8,
+        "max_rad": 0.1143,
+        "max_deg": 6.55,
+        "bones": [
+          "DEF-breast.R"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.0,
+        "settle_frames_10fps": 6
+      },
+      "Butt.L": {
+        "stiff": 28.2,
+        "damp": 0.98,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "Butt.L"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.0783,
+        "settle_frames_10fps": 11
+      },
+      "Butt.R": {
+        "stiff": 28.2,
+        "damp": 0.98,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "Butt.R"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.0783,
+        "settle_frames_10fps": 11
+      },
+      "Balls.000": {
+        "stiff": 20.0,
+        "damp": 0.82,
+        "gravity": -9.8,
+        "max_rad": 0.1124,
+        "max_deg": 6.44,
+        "bones": [
+          "Balls.000",
+          "Balls.001"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri cheek chain.",
+        "cat": "butt",
+        "chain_length_m": 0.1698,
+        "settle_frames_10fps": 16
+      },
+      "thigh.L": {
+        "stiff": 120.0,
+        "damp": 2.17,
+        "gravity": -9.8,
+        "max_rad": 0.0237,
+        "max_deg": 1.36,
+        "bones": [
+          "DEF-thigh.L"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.1171,
+        "settle_frames_10fps": 8
+      },
+      "thigh.R": {
+        "stiff": 120.0,
+        "damp": 2.17,
+        "gravity": -9.8,
+        "max_rad": 0.0237,
+        "max_deg": 1.36,
+        "bones": [
+          "DEF-thigh.R"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.1171,
+        "settle_frames_10fps": 8
+      },
+      "thigh.L.001": {
+        "stiff": 120.0,
+        "damp": 2.17,
+        "gravity": -9.8,
+        "max_rad": 0.0237,
+        "max_deg": 1.36,
+        "bones": [
+          "DEF-thigh.L.001",
+          "DEF-shin.L"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.1154,
+        "settle_frames_10fps": 8
+      },
+      "thigh.R.001": {
+        "stiff": 120.0,
+        "damp": 2.17,
+        "gravity": -9.8,
+        "max_rad": 0.0237,
+        "max_deg": 1.36,
+        "bones": [
+          "DEF-thigh.R.001",
+          "DEF-shin.R"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.1154,
+        "settle_frames_10fps": 8
+      },
+      "Thigh_jigg.L": {
+        "stiff": 120.0,
+        "damp": 2.17,
+        "gravity": -9.8,
+        "max_rad": 0.0237,
+        "max_deg": 1.36,
+        "bones": [
+          "Thigh_jigg.L"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.0308,
+        "settle_frames_10fps": 8
+      },
+      "Thigh_jigg.R": {
+        "stiff": 120.0,
+        "damp": 2.17,
+        "gravity": -9.8,
+        "max_rad": 0.0237,
+        "max_deg": 1.36,
+        "bones": [
+          "Thigh_jigg.R"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.0308,
+        "settle_frames_10fps": 8
+      },
+      "thigh_tweak.L": {
+        "stiff": 65.0,
+        "damp": 1.6,
+        "gravity": -9.8,
+        "max_rad": 0.0556,
+        "max_deg": 3.18,
+        "bones": [
+          "thigh_tweak.L"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.0,
+        "settle_frames_10fps": 3
+      },
+      "thigh_tweak.R": {
+        "stiff": 65.0,
+        "damp": 1.6,
+        "gravity": -9.8,
+        "max_rad": 0.0556,
+        "max_deg": 3.18,
+        "bones": [
+          "thigh_tweak.R"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.0,
+        "settle_frames_10fps": 3
+      },
+      "thigh_tweak.L.001": {
+        "stiff": 65.0,
+        "damp": 1.6,
+        "gravity": -9.8,
+        "max_rad": 0.0556,
+        "max_deg": 3.18,
+        "bones": [
+          "thigh_tweak.L.001"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.0,
+        "settle_frames_10fps": 3
+      },
+      "thigh_tweak.R.001": {
+        "stiff": 65.0,
+        "damp": 1.6,
+        "gravity": -9.8,
+        "max_rad": 0.0556,
+        "max_deg": 3.18,
+        "bones": [
+          "thigh_tweak.R.001"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri thigh chain.",
+        "cat": "thigh",
+        "chain_length_m": 0.0,
+        "settle_frames_10fps": 3
+      },
+      "Belly": {
+        "stiff": 120.0,
+        "damp": 2.22,
+        "gravity": -9.8,
+        "max_rad": 0.0234,
+        "max_deg": 1.34,
+        "bones": [
+          "Belly"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri belly chain.",
+        "cat": "belly",
+        "chain_length_m": 0.0657,
+        "settle_frames_10fps": 8
+      },
+      "Hair.Front.000": {
+        "stiff": 67.9,
+        "damp": 1.47,
+        "gravity": -9.8,
+        "max_rad": 0.0876,
+        "max_deg": 5.02,
+        "bones": [
+          "Hair.Front.000",
+          "Hair.Front.001"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "hair",
+        "chain_length_m": 0.1793,
+        "settle_frames_10fps": 3
+      },
+      "Hair.Front.L.000": {
+        "stiff": 20.4,
+        "damp": 0.81,
+        "gravity": -9.8,
+        "max_rad": 0.1144,
+        "max_deg": 6.56,
+        "bones": [
+          "Hair.Front.L.000",
+          "Hair.Front.L.001",
+          "Hair.Front.L.002",
+          "Hair.Front.L.003"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "hair",
+        "chain_length_m": 0.5974,
+        "settle_frames_10fps": 16
+      },
+      "Hair.Front.R.000": {
+        "stiff": 20.4,
+        "damp": 0.81,
+        "gravity": -9.8,
+        "max_rad": 0.1144,
+        "max_deg": 6.56,
+        "bones": [
+          "Hair.Front.R.000",
+          "Hair.Front.R.001",
+          "Hair.Front.R.002",
+          "Hair.Front.R.003"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "hair",
+        "chain_length_m": 0.5974,
+        "settle_frames_10fps": 16
+      },
+      "Hair.FrontC.L.000": {
+        "stiff": 24.6,
+        "damp": 0.89,
+        "gravity": -9.8,
+        "max_rad": 0.12,
+        "max_deg": 6.88,
+        "bones": [
+          "Hair.FrontC.L.000",
+          "Hair.FrontC.L.001",
+          "Hair.FrontC.L.002",
+          "Hair.FrontC.L.003"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "hair",
+        "chain_length_m": 0.4956,
+        "settle_frames_10fps": 14
+      },
+      "Tail.L.000": {
+        "stiff": 20.0,
+        "damp": 0.8,
+        "gravity": -9.8,
+        "max_rad": 0.1133,
+        "max_deg": 6.49,
+        "bones": [
+          "Tail.L.000",
+          "Tail.L.001",
+          "Tail.L.002",
+          "Tail.L.003",
+          "Tail.L.004",
+          "Tail.L.005",
+          "Tail.L.006"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "tail",
+        "chain_length_m": 1.6145,
+        "settle_frames_10fps": 16
+      },
+      "Tail.R.000": {
+        "stiff": 20.0,
+        "damp": 0.8,
+        "gravity": -9.8,
+        "max_rad": 0.1133,
+        "max_deg": 6.49,
+        "bones": [
+          "Tail.R.000",
+          "Tail.R.001",
+          "Tail.R.002",
+          "Tail.R.003",
+          "Tail.R.004",
+          "Tail.R.005",
+          "Tail.R.006"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "tail",
+        "chain_length_m": 1.6145,
+        "settle_frames_10fps": 16
+      },
+      "Cow.Tail.000": {
+        "stiff": 67.4,
+        "damp": 1.47,
+        "gravity": -9.8,
+        "max_rad": 0.0879,
+        "max_deg": 5.04,
+        "bones": [
+          "Cow.Tail.000",
+          "Cow.Tail.001",
+          "Cow.Tail.002",
+          "Cow.Tail.003"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "tail",
+        "chain_length_m": 0.1805,
+        "settle_frames_10fps": 3
+      }
+    }
+  }
+}

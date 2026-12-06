@@ -71,5 +71,52 @@
     "waist_m": 1.0967982113348453,
     "hip_m": 1.8989763029335383,
     "volume_slice_m3": 0.17189586641134097
+  },
+  "jiggle": {
+    "stiffness": 106.2,
+    "damping": 1.84,
+    "gravity": 1.0,
+    "sizes": {
+      "breast": 0.5
+    },
+    "_note": "Engine summary (lab/core/jiggle-engine.js applyProfile format; gravity is the engine scale, 1.0 = -9.8 m/s^2). Medians of her measured per-chain values; per-category sizes = her measured chain length / Daldri reference chain length, clamped to engine range 0.5-2.5."
+  },
+  "jiggle_measured": {
+    "date": "2026-12-05",
+    "method": "tools/daldri/build2.py spring-damper bake replicated exactly (calibration: reproduces Daldri record max_deg 6.55/5.54/3.18/2.38 exactly); per-chain stiff/damp/scale length-scaled from Daldri reference config by her real chain length measured in her GLB. See MEASUREMENT_METHOD.md.",
+    "source_file": "served examples/tobi/Tobi.glb",
+    "joints_in_file": 73,
+    "chains_measured": 2,
+    "record_file": "docs/tobi-jiggle-2026-12-05.json",
+    "chains": {
+      "LeftBreast": {
+        "stiff": 106.2,
+        "damp": 1.84,
+        "gravity": -9.8,
+        "max_rad": 0.0587,
+        "max_deg": 3.36,
+        "bones": [
+          "LeftBreast"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.1145,
+        "settle_frames_10fps": 9
+      },
+      "RightBreast": {
+        "stiff": 106.2,
+        "damp": 1.84,
+        "gravity": -9.8,
+        "max_rad": 0.0587,
+        "max_deg": 3.36,
+        "bones": [
+          "RightBreast"
+        ],
+        "note": "Measured 2026-12-05: build2.py spring-damper bake (driver=hips sway 0/+4/-4/0 deg, frames 1-31 @10fps, clamp 0.12 rad); stiff/damp/scale length-scaled from Daldri reference (tools/daldri/build2.py) by her real chain length vs Daldri breast chain.",
+        "cat": "breast",
+        "chain_length_m": 0.1145,
+        "settle_frames_10fps": 9
+      }
+    }
   }
 }

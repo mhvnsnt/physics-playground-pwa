@@ -37,3 +37,22 @@ Step by step. This file sits **under** `AGENTS.md` (the repo's law book) and `HA
 
 - You hit a rate limit, a missing secret, or a permission wall: stop, write down exactly where, and report. Do not route around a hard stop.
 - A step would delete, replace, or ship something the laws above protect: stop and ask the owner.
+
+
+---
+
+## RIGHT FIRST TIME — THE LAW (boss order, 2026-12-05)
+
+`RIGHT_FIRST_TIME.md` in this folder is standing law over all work here: sources arrive perfect (damage is our pipeline's fault, never the source's), full-system checklist before starting and before presenting, nothing half-finished presented as done, no excuses — and pull proven tools/systems first (commercial-grade, open source, community reverse-engineered). Hand-tooling is allowed only when the boss asks for innovation, when the thing genuinely does not exist yet, or as glue between proven systems. Where a proven tool exists, a homemade substitute is a rule violation.
+
+
+## Enforcement pack (boss's order, 2026-12-05)
+
+The full pack lives in `law/` in this folder: the law itself
+(`law/RIGHT_FIRST_TIME.md`), the mandatory handoff structure
+(`law/HANDOFF_TEMPLATE.md`), the deliverables verifier
+(`law/verify_deliverables.py`), and the CI workflow
+(`law/enforcement.yml`, ready to copy into `.github/workflows/`).
+Rules for every job in this project: handoffs follow
+`law/HANDOFF_TEMPLATE.md`; deliverables must pass
+`law/verify_deliverables.py` before they are presented as done.

@@ -1,0 +1,4 @@
+# Skyrim SE / Fallout 3 — SOURCE
+- Status: STUDY-ONLY for formats; mod kits are official but content stays inside those games (Bethesda kit terms).
+- What we take as format reference: the decoded Havok behaviour/ragdoll stack the community documented — .hkx animation/behaviour files and bhk* ragdoll collision shapes (sphere/box/capsule/constraint) inside NIF. The lesson for us: a mature ragdoll format separates (a) collision shapes, (b) constraints with limits, (c) behaviour graphs — the same three layers our profile format already has (capsules / chain caps / movesets). No Bethesda files pulled.
+- Wiring: format-layer check for content/profiles — when a profile format change is proposed, it must keep the three layers separate, like bhk/HKX do. No adapter built: PMX (pulled) covers the importable-format job better.

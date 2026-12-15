@@ -4,39 +4,22 @@ on:
 jobs:
   pull:
     runs-on: [self-hosted, oracle]
+    timeout-minutes: 10
     steps:
-      - name: Host, disk and staged-path check (abort if wrong host or low space)
+      - name: Probe host disk staged
         shell: bash
         run: |
           set -euo pipefail
           echo "host=$(hostname) user=$(whoami) runner=$RUNNER_NAME"
           df -h / /data 2>/dev/null || df -h /
           SRC=/data/2k/extracted/2k26-subsets/bakedfile03
-          if [ ! -d "$SRC" ]; then echo "::error::staged dir not found on this host: $SRC"; exit 1; fi
-          COUNT=$(find "$SRC" -name '*.clips' -type f | wc -l)
-          SIZE=$(du -sb "$SRC" | cut -f1)
-          echo "clips_count=$COUNT clips_bytes=$SIZE"
-          FREE=$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1 | tr -d ' ')
-          echo "runner_temp_free_bytes=$FREE"
-          if [ "$FREE" -lt $((SIZE + 2147483648)) ]; then echo "::error::insufficient free space for tar"; exit 1; fi
-      - name: Tar staged .clips (read-only source, temp output only)
-        shell: bash
-        run: |
-          set -euo pipefail
-          SRC=/data/2k/extracted/2k26-subsets/bakedfile03
-          OUT="$RUNNER_TEMP/oracle-staged-bf03-clips.tar.gz"
-          find "$SRC" -name '*.clips' -type f -printf '%P\n' | sort > "$RUNNER_TEMP/clips-list.txt"
+          if [ ! -d "$SRC" ]; then echo "::error::staged dir not found: $SRC"; exit 1; fi
+          find "$SRC" -name '*.clips' -type f -printf '%s %P\n' | sort -k2 > "$RUNNER_TEMP/clips-list.txt"
           wc -l "$RUNNER_TEMP/clips-list.txt"
-          tar -czf "$OUT" -C "$SRC" -T "$RUNNER_TEMP/clips-list.txt"
-          sha256sum "$OUT" | tee "$RUNNER_TEMP/oracle-staged-bf03-clips.sha256"
-          ls -lh "$OUT"
-          find /data/2k -name 'MirrorMoves.jsfb' -type f 2>/dev/null | head -5 || true
+          awk '{s+=$1} END {print "clips_bytes="s}' "$RUNNER_TEMP/clips-list.txt"
+          head -20 "$RUNNER_TEMP/clips-list.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: oracle-staged-bf03-clips
-          path: |
-            ${{ runner.temp }}/oracle-staged-bf03-clips.tar.gz
-            ${{ runner.temp }}/oracle-staged-bf03-clips.sha256
-            ${{ runner.temp }}/clips-list.txt
+          name: oracle-staged-probe
+          path: ${{ runner.temp }}/clips-list.txt
           retention-days: 7
-          if-no-files-found: error

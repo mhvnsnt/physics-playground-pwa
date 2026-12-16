@@ -1,0 +1,80 @@
+{
+  "original_filename": "cammy.glb",
+  "total_size_bytes": 292049484,
+  "sha256": "d3f06bf81dadc55c2d101e5617ec294f72125476d23c6fd7501dca6c57cab165",
+  "piece_size_bytes": 20971520,
+  "piece_count": 14,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "09deb4075ae414ccd07c46837ea55e872f3e4abba168c794a06f3afea79d266b"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "f6eae4a95e8271c26de05ec183e8c2d85a307f69943d3eda72f2010c50ca24c9"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "9bc5bac297eed99bea4060302bbf102a99740323fa2c08810b6c7e6978cbfa91"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "e679bbcc95bc2ae81a6ec89f7c467fb97651d5c1fe9769faaef6cd01c45cc8d8"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "b371ab962b2b8f8de6b870d936470e025777b8a82a0f40499ed3e79a10f78a9e"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "deff2a6dabc0697d7d6f740ed5ebc4ad14c754d6fa72e7358e7c86855b2365f8"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "005a7b9ea550653a332813ec7417daf8bc06dff53e50491bc37366d5245f1436"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "aa88a4c2bb629121431c7a59ad0d19465fe760e5853289f54ec22e2c591183e5"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "e3f8c3b8a3530f40870e5204f2045b71ef063dd148a019810d2e3f1eaca2430c"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "bb6213a09ade366f6f6e5b8bea99a1dbe65ba3912b53adf76b2d67ac9388a03f"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "df268b11c5fe8b45ea5d21c0fef775a393721e6b340c99a752d8c5bcac12cc10"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "a48b96070ed3c4349cbb036616976860ab460484bc40f21de22dc079dfd2954c"
+    },
+    {
+      "name": "piece-012",
+      "size": 20971520,
+      "sha256": "49cfa738622d25b91e8c3f98099e8346fa6ded5813a2ea1e09746b9a0010955a"
+    },
+    {
+      "name": "piece-013",
+      "size": 19419724,
+      "sha256": "8ae41b761cd55c5e3ee82f278d4e060545009ad14643521b9c0d3e6e9aa5c824"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > cammy.glb), then verify sha256 matches this manifest."
+}

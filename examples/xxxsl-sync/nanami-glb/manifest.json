@@ -1,0 +1,23 @@
+{
+ "landed": "2026-12-10",
+ "original_filename": "nanami.glb",
+ "piece_count": 2,
+ "piece_size_bytes": 20971520,
+ "pieces": [
+  {
+   "name": "piece-000",
+   "sha256": "06e55b4d0944c5258431416c0bb5718c2d9a1932051072cb2123ad40ac739455",
+   "size": 20971520
+  },
+  {
+   "name": "piece-001",
+   "sha256": "1ef64dec2fccb246d7b1457851275deb5abc5c4fdab48c2879829552106790f9",
+   "size": 9980984
+  }
+ ],
+ "reassemble": "cat piece-* > nanami.glb",
+ "sha256": "17877185d601ef8c3db17ab4ceeaac3a06c62e0fec9f5b6d6d00ee0012ba1c06",
+ "source": "Built on this machine 2026-12-10 from the repo-landed source pack + Genesis 8 Female Starter Essentials base (IM00042071-01). Blender 5.3.1 + Diffeomorphic 5.3.0 import, morphs built from the maker's .dsf delta tables and baked at 1.0 with in-script verification, Principled material rebuild (skin bound by DAZ texture naming convention; the packs' MAT presets carry no image references), Khronos glTF export.",
+ "total_size_bytes": 30952504,
+ "what": "Nanami (Voyage, G8F) game-ready body GLB: 16,556 verts, 188-bone rig (167 vertex groups), Body+Head morphs baked at 1.0 (verified mean vertex delta 0.0105 m / max 0.0482 m vs base figure, matching the maker's .dsf tables), embedded texture images, Principled materials. Height in game 1.79 m. D0 captures: review/signings2/d0-nanami.png (Cycles) and review/signings2/ingame-d0-nanami.png (Godot). Build record: reports/G8F_QUEUE_BUILD_2026-12-10.md. Known gaps (all girls): no hair/lash geometry in these packs (D0 is bald by design), ERC bone formulas not applied, physics wiring still owed."
+}

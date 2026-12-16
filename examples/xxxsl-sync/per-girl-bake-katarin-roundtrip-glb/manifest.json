@@ -1,0 +1,72 @@
+{
+  "original_filename": "control_roundtrip.glb",
+  "total_size_bytes": 233085724,
+  "sha256": "3eee23c746ded4f5098626c88f1643b1d4700093ee895aa325e98f413cc2d4c6",
+  "piece_size_bytes": 20971520,
+  "piece_count": 12,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "46f3d055679e6a538a0a4f72d7aed461c7ddf35424b704892fe1186fb8f0834d"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "6d559e09acc9ba088ff1087f4bc007a498f16a8cd6428169fcf85c6b0d038746"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "bedb8fa6a69c4af540b6163b7afd3cd66caeccb8ba1eab03b168c59569c37121"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "d9adc0553b657c426d767c4ebbcb7a5493e6b8461e8c936758451f68c0023a70"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "b3a7563cb7d2a559fbc1dcc336f18b34873e2c5ef8690897efb3b81cf23e0d0b"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "9ec252d2e769e20322cf13384f12f391ed2d512d65be6018c223967b100c0339"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "5ba85256e2d12d6ff0c8418931e056b96a382b120c9e930d0adb7a1cb4af23ec"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "1d7553cec89fca49e4b5718771811a206610a62d899ef34c9203912e86ec4e83"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "53bf37f55ff6251c2a6f7992ac43b79ff1cb0260d293d657c6cf92c694f3adc5"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "fcb48e881b07866c6f4ef9a0d9995c9707f8dff4461a3c3551f1584f4e8ae2ba"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "7b126e48f01a1458b86295b9792080840fdba94ad9679e423d1f04efeb99bac2"
+    },
+    {
+      "name": "piece-011",
+      "size": 2399004,
+      "sha256": "1b0bb317a3a5b6e78a3f06bb8e7beb5a82830ab3c44283c5d6c1a9a48dbe7fef"
+    }
+  ],
+  "reassemble": "cat piece-* > control_roundtrip.glb",
+  "landed": "2026-12-09",
+  "what": "Per-girl-bake control roundtrip GLB for Katarin (preservation check output), Dec 9, 2026. Over the 100MB whole-file limit; landed as pieces by the Dec 9 offload lane."
+}

@@ -1,0 +1,55 @@
+{
+  "original_filename": "valentina.glb",
+  "total_size_bytes": 176689040,
+  "sha256": "c170a8b3dc7f5fc4fd99c7e8c2a34fb583c51dd17e00cb5bb55fb3c3e00138b1",
+  "piece_size_bytes": 20971520,
+  "piece_count": 9,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "394546af67a0c1d1bc66f3ba03be5a5a9947dfdcf1d8793161186a142e68fa18"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "e47fd692aa8c7ea74ad3f00545ae5c998ce8d941bc8d8f8db20c58cbfd4feb11"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "6a00746dc8aca4eb64bc01a7928241576870899a735a31a0f1d08dd87d7c97c1"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "af4144b46a47ac962009a3c693a654d2012dd9381bdc0e0aea4160ef2cde71ae"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "6bafc3c2934ca768753204d7b8617c4640259d96b9afd9833fbdd4396f0e534b"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "8cecf2ddeaae38335c7f31e21e94270f09f88c9464851c6a56f33dfb97e6cf41"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "e7b5a9496bdca7c5e6bd385282429f8c923fa3ef759756b3b596a86aa8e49427"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "297f156590b229e69a154af3804a9a5ebf5dda107748c2b5966d29dccca46530"
+    },
+    {
+      "name": "piece-008",
+      "size": 8916880,
+      "sha256": "637a5c218410092ddc189996b676b6c427c9fdcdf219cc8eed0ad47a1a7ed13e"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > valentina.glb), then verify sha256 matches this manifest."
+}

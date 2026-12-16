@@ -1,0 +1,60 @@
+{
+  "original_filename": "malevola.glb",
+  "total_size_bytes": 197490084,
+  "sha256": "5a0dc7c4b63e353d782a527e2db7e92dcd4da9396368000a719542b9197c0f6d",
+  "piece_size_bytes": 20971520,
+  "piece_count": 10,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "d6ba447e2dd233194a98f66cb8a91f73a46677a26a33edf0a2e0c8acecbd7356"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "c820863563dcfea5954aafb355e63507640f303d3bfb78d08df67c1ebdafe6f1"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "7c753461e43b1fdaeab052df2eb865cf3c6f7c056e08713740aa219ac5c0230f"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "9dd1c02d571c5c7be99b729a5b56adb921aa28dd996d6d0e2f1a0957b45cf1b2"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "4fd3dad3b2a13a783978a998596fa4d1983ec9ca9049c7b919a354c6d97c3719"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "288d28096a68ae8b3266c5835537dcbfc537460522360579f5eff7b42c66484d"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "e54ff75898d4c89eb138ad2cc3bb63e471c631a8c7107438da6e688c3fd79a49"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "7499dcf781b5cb15958b7f716d5f45aba8f78810a27da72e009bbb5ca096284d"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "d69caafb551bfd6a379ddafbb107bec127b3f003a09604b4ab1cf72ce386b0db"
+    },
+    {
+      "name": "piece-009",
+      "size": 8746404,
+      "sha256": "ebabad117b7002f68405443eea8637730fdb3acd6d7e8e4f2e98d71275d3c998"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > malevola.glb), then verify sha256 matches this manifest."
+}

@@ -1,0 +1,87 @@
+{
+  "original_filename": "mandy.glb",
+  "total_size_bytes": 304964648,
+  "sha256": "3bcac411771495c4cdcfff3fb22d2815dca5b4590f1c968b23f6fff3fa19af7d",
+  "piece_size_bytes": 20971520,
+  "piece_count": 15,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "e740573b2a597bbc4ea5223df388f9e6b72b3c03b282a371432ae5fd499a0342"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "81f8a1b0cc9eb88043ab2afc2345ecf79ee2217fb14529be756073913a6efbc3"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "3576aeaa7a7bb4b65de1507a6dc2b287c21d72a314d7679421a45bef84f6f3df"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "ab95213e579a33d05850b0ceb5d3b0deb28c27ea80e56638cf5ed2214f90783a"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "97eb11667775e94e41bea8245b77119c1b4903adf71849d16f20028bc598ac54"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "fde2af1edb9525037f9f744a3a96caa556ef9172c44c13e9a477c1eb4dc7576a"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "4daee78fa2a908a675439593a948a1d2ba2270be3f48b6a95b7fcbaedf79cac5"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "a0f523bcc42efd04b9f91651f45b71a8f0453b222cfd4cc8be77749ff9278276"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "6580d5c5b6170619a738aa4dfb8aeba445b374bf0e4b08409f1ab3721f3f1ad7"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "d146108d74e86c3317aaa977cf956fbf84f6eb6411e0f262199f9d570559648a"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "b3876933d0ee1f345d5daa87346fef1ec4c7fd49491adb75be6ac6151a2cae5f"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "cd313b98b1793cf90723b96eb423b9415cc674dfc5538fee8102f2f42eca0475"
+    },
+    {
+      "name": "piece-012",
+      "size": 20971520,
+      "sha256": "adfd3bab92009888331ec7e81a0d342728db7b8162c9bc999e1b2582651a1d83"
+    },
+    {
+      "name": "piece-013",
+      "size": 20971520,
+      "sha256": "683131235c6b30995754671da3bbcd8864eb52a5c367876f5d7aa8c9dd298388"
+    },
+    {
+      "name": "piece-014",
+      "size": 11363368,
+      "sha256": "9ac0b706efee15f69267ff202337f26e4b7f1b20574b115f06d976446dfc4155"
+    }
+  ],
+  "reassemble": "cat piece-* > mandy.glb",
+  "landed": "2026-12-09",
+  "what": "Godot project models/mandy.glb (fix-pass session-3 generation, white-brow defect known, brow re-export owed). Over GitHub's 100MB whole-file limit, landed as pieces by the Dec 9 offload lane; project copy stays in the live project."
+}

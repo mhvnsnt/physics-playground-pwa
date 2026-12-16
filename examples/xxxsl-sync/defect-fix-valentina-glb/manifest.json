@@ -1,0 +1,57 @@
+{
+  "original_filename": "valentina.glb",
+  "total_size_bytes": 180973560,
+  "sha256": "b171a9d0d41935a57e474e5228f0128943f20228e2805efff296e4ddeb79d048",
+  "piece_size_bytes": 20971520,
+  "piece_count": 9,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "74ace21d1ec1fe1d19b13ffbe68b1a4fe511d5fe1af49495a5f3d76edaef9d75"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "5e3cbe52a22f2538cd7c34f67effae54420f0c48d6fb622b7ed2ddf9912a3920"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "b746d9b6c7b2f707a32cdbb6f622f5fe4e9b610cb37a73f1db5e38cf16ed8f24"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "aed86bc3bef87fc0400a46b3a43b7749fe1ccaa95caf6ffd623eb4c69bba84f9"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "4a085f119c0eb6748f983be32a45e396a4696974896fca3dc3c453037cf50256"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "285053b6765ef7000debed85ffa3c2a97a75442e3a49d55ee6cd5cac7412f44c"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "c36fb67c734515faf8325935ab24e65ea3dabefc389b1ed194d0023975a909c9"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "b8df967ba94f4665aaf97f67f1fa00a64d94ff8fd56e8962969281cf300a102c"
+    },
+    {
+      "name": "piece-008",
+      "size": 13201400,
+      "sha256": "dbd5c921744a72a939fde8daea6fd27c9f6d1572fffe33f3464f9b753ddae7b3"
+    }
+  ],
+  "reassemble": "cat piece-* > valentina.glb",
+  "landed": "2026-12-09",
+  "what": "Defect-study fix/out Valentina GLB generation (differs from both the broken export and the project copy). Evidence snapshot landed by the Dec 9 offload lane."
+}

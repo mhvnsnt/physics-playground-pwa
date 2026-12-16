@@ -1,0 +1,72 @@
+{
+  "original_filename": "lucia_hobossy.glb",
+  "total_size_bytes": 235684852,
+  "sha256": "b2bf8862f322d461ae5705dd4a9864044a2343d4155f8eb5dbaa2bc1ba397761",
+  "piece_size_bytes": 20971520,
+  "piece_count": 12,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "ba4950e56111e9e644fd5ea2595d95f11ab63c9dbff7bfa2defe6d7b00283a44"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "75142c9d6d063de5e814de7027e396c320a219efeba7a8631b09244981798698"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "ff9d8866789ce4acb2f5ef8556bf5d5889208e977a4a5692e75cffc7aeb09eaa"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "a812b7f3964fb004279f94f06633cef1f94f9d825fed94da27e1747f341ee210"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "031711799b1a2c46f2aaa2c66e10c0276ad806266b52a7147a1208b357d19afa"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "70d12ea6b3fbd4cd59ef12ac58aa12488ccc556a514dc31712168c2b261fb3df"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "165198617ad9df80e5d053ade6291b12800cca75794876dba3ad249da66094fe"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "ba43b6380f64892ec54cdb01aeed17f9c4718f67cc9a576043d4841fdf691864"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "d909485d806e3b1dc13384a73f9475bfe2d72acaeb6efd0811d204287330ca26"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "ecaa09ee5678b7a96caa835d53c26c5cbb9d7ec174a41c42a5a3ccd4496c30e6"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "2d2b08da758bea2c4a89f0ea4212f9a1346903df337584acbbb4d08a49c0d683"
+    },
+    {
+      "name": "piece-011",
+      "size": 4998132,
+      "sha256": "8cf3a65cb0e11930427a9589cdd98cb95084f289c8bcd433c76d9e11a46ec8d6"
+    }
+  ],
+  "reassemble": "cat piece-* > lucia_hobossy.glb",
+  "landed": "2026-12-09",
+  "what": "Godot project models/lucia_hobossy.glb (defect-study fix/out generation). Pieces landing (over 100MB limit), Dec 9 offload lane."
+}

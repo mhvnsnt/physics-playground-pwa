@@ -1,0 +1,55 @@
+{
+  "original_filename": "master_raven.glb",
+  "total_size_bytes": 168279296,
+  "sha256": "acace03b3fd10532747e77073b75eda7b1438f545ee74b5431e3a1a41dcebd51",
+  "piece_size_bytes": 20971520,
+  "piece_count": 9,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "b4012a1db74330e39f6a05435105467618ef406f941f48704da047e0ec41cf63"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "fbd2ac531a1787036a768d5a9e5618f9e7be7471f2689ce356f4abbbacd02a92"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "a487707d1fac68c3a899381267146af8fdc91ac47e1e84e75557866808c3fcf0"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "53185929882590b0367bc70a8cb0b17d10d49deb5a4997aa77f24c1b7fac89c8"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "36c87692fd36a85eb599f4a2aef9e572b629bb8f486dcb501bc50398066c5c6f"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "3df136c5a63b7e9863178f0f6fce114924bacbe0d2cd581c6348513f2cca07e8"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "7c831194b905b5e355e0191d4e88b326764756ba9834a7b835b02299710659b1"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "826fdb13ab32d733f5aa5ec7dcbe933e9eb33429b688d19750f3a5bd3595209d"
+    },
+    {
+      "name": "piece-008",
+      "size": 507136,
+      "sha256": "99d4f93b5e8a40bad2ab18d26faa2c67cfafafe1b745b582479ab00aab5a4234"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > master_raven.glb), then verify sha256 matches this manifest."
+}

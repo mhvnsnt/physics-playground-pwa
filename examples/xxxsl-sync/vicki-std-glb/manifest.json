@@ -1,0 +1,91 @@
+{
+ "slug": "vicki-std-glb",
+ "file": "vicki_std_v2.glb",
+ "size": 332086356,
+ "sha256": "87337f5bf657c1c21c49963194b984a82e50651143c3cc54643052f27e0e99a2",
+ "pieces": [
+  {
+   "name": "piece-000",
+   "size": 20971520,
+   "sha256": "e9f85c275c15311a0ef7c522eb231925de87fbfa8d5f263a35f44adced8d5a36"
+  },
+  {
+   "name": "piece-001",
+   "size": 20971520,
+   "sha256": "1e6aeeee4f46111eae8a2bd71d00ea9095eb6be2bc50a15da9ba6afaac363725"
+  },
+  {
+   "name": "piece-002",
+   "size": 20971520,
+   "sha256": "db46b1581a85a11802f7a25302d7bdae86137f75701baf99fbf0d06090a4c371"
+  },
+  {
+   "name": "piece-003",
+   "size": 20971520,
+   "sha256": "aacb82cb287ac036bf628e5421f3a949f2f679ac58866a4e1db820456873909c"
+  },
+  {
+   "name": "piece-004",
+   "size": 20971520,
+   "sha256": "06136ff9897e0cdb214f53594137c6178ae4ddec8bfde91b3db75255908c0ed3"
+  },
+  {
+   "name": "piece-005",
+   "size": 20971520,
+   "sha256": "18aa1e3686aefe4cd89ace0e001a5748d18ae40bfde20417f0c890c67cb105bf"
+  },
+  {
+   "name": "piece-006",
+   "size": 20971520,
+   "sha256": "a13e746ebe70ff835221a04f379a36948fb3113f7bd1880f1eeaa850906a089e"
+  },
+  {
+   "name": "piece-007",
+   "size": 20971520,
+   "sha256": "60316f761edaa26f704f97bb12991db255407261e343b52c15ba2b20128e175e"
+  },
+  {
+   "name": "piece-008",
+   "size": 20971520,
+   "sha256": "60315b7cd5cb01eef70b936e03c41b923e9254ff26c9860dbf36f587305cee3f"
+  },
+  {
+   "name": "piece-009",
+   "size": 20971520,
+   "sha256": "5dd4b897db9eeef308bfd1b35667ebf1603e6d03b0141b2858a8f5f2d51edd77"
+  },
+  {
+   "name": "piece-010",
+   "size": 20971520,
+   "sha256": "70e2ceff931b85a45b0d20b72d740af84a6da078f735ddff491c84abc5bdd663"
+  },
+  {
+   "name": "piece-011",
+   "size": 20971520,
+   "sha256": "015867a3ab1f089adaa00aba7edb02c279ca4968ae19715c8cee002b84bd0e2a"
+  },
+  {
+   "name": "piece-012",
+   "size": 20971520,
+   "sha256": "9e196bd838f355fac9384654e39bfbe8bd617314d240d285292d3a34fac807e4"
+  },
+  {
+   "name": "piece-013",
+   "size": 20971520,
+   "sha256": "7bfed5ee44545f6f0f43e5316f3ce5726660cbe50064fbf29c53d88458c9310c"
+  },
+  {
+   "name": "piece-014",
+   "size": 20971520,
+   "sha256": "dabf855dd4320b7f22c71ca076eb0ac21f8c700da6c28ffb6072c54815215cb4"
+  },
+  {
+   "name": "piece-015",
+   "size": 17513556,
+   "sha256": "b0c6b188f9109982d0454a2ec248cbdd05a259dce505452a9ecd4078b7173227"
+  }
+ ],
+ "what": "Vicki (hobossy) standard fix export v2: Blender 5.3.1 + Khronos glTF, Principled rewire with maker textures, embedded images, no UDIM merge. D0 bare body + Meredith submesh hair. FR1 scalp/particle hair and particle brows dropped; eye/gens/lash authored shader chains baked (source images pixel-identical to Mandy pack); hair diffuse+alpha combined; face diffuse baked with Eyelid_SSS_Fix band (head.png unconnected in source graph). Finger MASK modifier left exactly as authored, untouched per orders.",
+ "status": "CLEAN IN-ENGINE - visual gate passed Dec 10 2026 (D0 + authored-morph face + crops inspected). Preservation PASS: skins 387+36 joints, morphs body 556/eyes 4/teeth 87/eyelashes 87/hair 3.",
+ "source": "vicki.blend restored from repo pieces (slug vicki), rar 523,652,238 B sha256 f5b865b3...1ce996 verified"
+}

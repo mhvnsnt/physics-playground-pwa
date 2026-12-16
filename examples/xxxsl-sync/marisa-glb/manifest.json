@@ -1,0 +1,75 @@
+{
+  "original_filename": "marisa.glb",
+  "total_size_bytes": 269496780,
+  "sha256": "fba0c127c03274bfea9b77e960a877c5a7864224934bf5d5f6aa53405d288541",
+  "piece_size_bytes": 20971520,
+  "piece_count": 13,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "ca96f708c76bb53ba6f7908f07f3bd7a321b1fe9f85c1ebb734bbd9b01f807e4"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "8ee98a12e442ca4c8455bd38959d641a0da24b2780ee66e8dd234ef8de674477"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "cb2a9d02ce9d2bd06819c922161edb30e075446fe6ea7057679a7a640a5bcdfc"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "aafced96e804a58b82bada51c7791acb365e7d9320545919700585bbace6fc05"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "082519342a80080bf4b0c6ecd04a034232e46b28c4c578a34f68eaa4efbda00d"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "989bc53729d0a411cab4b57a15ef7908c4006f24f69ee9ae3d5f17ef38d22b78"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "9752d35422b1fea585e763cfa23eb910a14d91f883ff4b9966af72d7f1a503b2"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "fed7b033070bcefd7f53a9ffc8e19475ce977877d25e79b8e71a0da8e59b498c"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "daff461d3de252adc391cc403d6fbb8f334c7442da695c205cd425b2dc9a9967"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "7f4d5cd80726b24d0723127679efb5e1d82c6475e742ab666dddc65b6f546933"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "9618a6cdd8d5c3fb69c0070b201a7c1ee38b05ef6ac17adfb2f03e0be9ff1bee"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "f18fb37a04b663c97ce03b380afb14b8c5ca5e828e495c2fd01f5b84d53af10b"
+    },
+    {
+      "name": "piece-012",
+      "size": 17838540,
+      "sha256": "cf66b1f9b10c00f09e9411aeec806940b9f062796b8ee33a9a460f8a056eb103"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > marisa.glb), then verify sha256 matches this manifest."
+}

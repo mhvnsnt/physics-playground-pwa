@@ -1,0 +1,82 @@
+{
+  "original_filename": "vicki.glb",
+  "total_size_bytes": 273325144,
+  "sha256": "6a4286159521975ff3ce3bf019d1a65972f302116100bfbdcc59c3e33b2b8cd5",
+  "piece_size_bytes": 20971520,
+  "piece_count": 14,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "fec72420d12831dc5dd260c0bc57b87f6dd9f51d375b9d0937b6ce73f805696c"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "3e8a3ccc5f7c53b90981036167c8d6e040f980d52a997261dbdc551497eea6fb"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "6f2236e1029900819b10877b070d465dd3a17dee6af33a67806e382c00fe8f56"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "533281f06709fe2dc266466a310b15cce731f206cd7fa4934ab3b97438950835"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "2532e213cda32f54dd4d332b18bc3624643dfec21c6a5726baae1403ace54fa9"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "ac426a18b9b918598fd1bd196d2ae6e55b2141d6716b144c1e4f2aa7941e1a02"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "7b816d44fd87fc653ebdc128993790032d8fc9d7aa7bc1de6b7a1e942540a64e"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "bd7457bcf659cd1939b2da26178f7c721cf0c6620a2fbc7f529cdb5081b526e8"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "d470e2d9ddb8deec3ac406d60ee8ae2a9df7ed42b7d95a2eceb44d3101a711cf"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "b88c0d3f82e91ec7f5143f2e17dbcabe694875f1da262f3b4ac916b2d34bafbb"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "88e57126ed609bfea600f83585f03cf953bdee5d7aee8f81be4b6fd5b98b90c2"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "b878c04cac3d2b9665772cfc1129a038bbe13276090ee2e535b9477d2d62cb60"
+    },
+    {
+      "name": "piece-012",
+      "size": 20971520,
+      "sha256": "7d99ea5f71b0ff182cb4368ba1483a350e0e2b2e62e17177f885970d2a47852a"
+    },
+    {
+      "name": "piece-013",
+      "size": 695384,
+      "sha256": "9141eb91dc8624ecc390b83181ade671071f33720714c9b663e6423eb584a22b"
+    }
+  ],
+  "reassemble": "cat piece-* > vicki.glb",
+  "landed": "2026-12-09",
+  "what": "Godot project models/vicki.glb (defect-study fix/out generation). Pieces landing (over 100MB limit), Dec 9 offload lane."
+}

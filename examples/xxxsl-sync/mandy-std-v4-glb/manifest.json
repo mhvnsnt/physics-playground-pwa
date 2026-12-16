@@ -1,0 +1,80 @@
+{
+ "original_filename": "mandy_std_v4.glb",
+ "total_size_bytes": 271370932,
+ "sha256": "69f5d1c2f45f874b34d159cfe272c0040b11abbecdf14f444aec80dda2af0f48",
+ "piece_size_bytes": 20971520,
+ "piece_count": 13,
+ "pieces": [
+  {
+   "name": "piece-000",
+   "size": 20971520,
+   "sha256": "0bd9891831db4e564027b194e322a319cb10c42ba4a393fed480ccc21cca7aee"
+  },
+  {
+   "name": "piece-001",
+   "size": 20971520,
+   "sha256": "cb54624fb3b62bc2060d4103cde60375ef1a495c649e539e8ca46dd25ec4214d"
+  },
+  {
+   "name": "piece-002",
+   "size": 20971520,
+   "sha256": "1f5c415a18622e0c22b6baff52a3cf3b8fe2b9c3973a57705f1d01637949c714"
+  },
+  {
+   "name": "piece-003",
+   "size": 20971520,
+   "sha256": "6a87a67a3e3af192c680cd81531b5a658a40fec2dd4851f59726c77497f26c22"
+  },
+  {
+   "name": "piece-004",
+   "size": 20971520,
+   "sha256": "59e031c753282054ee94570fed45fab846ba58f3e5aa5607f3a29b22f4af4982"
+  },
+  {
+   "name": "piece-005",
+   "size": 20971520,
+   "sha256": "f49b3eaf60d375816af6d67aad0dcaa3fdc00e2bb04766106e657baafcb6835c"
+  },
+  {
+   "name": "piece-006",
+   "size": 20971520,
+   "sha256": "df76a4a4ad18d501a65b846f29c793de3afef808aff1a22dae31158b2bffc6bd"
+  },
+  {
+   "name": "piece-007",
+   "size": 20971520,
+   "sha256": "71fa0f6b03adf62577ad84683fa8e8b1f79808fab3a9d88af2834dc9be607a49"
+  },
+  {
+   "name": "piece-008",
+   "size": 20971520,
+   "sha256": "d92898d58e2d99fd82681ff56ba9d4b41a494b97c3c9e10f663187123fbb472e"
+  },
+  {
+   "name": "piece-009",
+   "size": 20971520,
+   "sha256": "19c36a02f2f4c36dfcda52e3f7eac54f843f591f1d34489db4c2796baf1d431c"
+  },
+  {
+   "name": "piece-010",
+   "size": 20971520,
+   "sha256": "2515cbf62b00a25797e293e60add06ad2bc4bb96d1582d104ca8c71011eaf947"
+  },
+  {
+   "name": "piece-011",
+   "size": 20971520,
+   "sha256": "202053e8a47b12d14c6b5738a9eedc574de9196f34fc10220b6bcda26a71e698"
+  },
+  {
+   "name": "piece-012",
+   "size": 19712692,
+   "sha256": "e05a48bd7f74c356401a39c16d4122c5764f3f525d2918465ea0f1e742d7838a"
+  }
+ ],
+ "girl": "mandy",
+ "what": "FIXED build (2026-12-10, visual gate passed: full-body D0 + zoomed crops face/eyes, hair, crotch, hands + authored-morph face close-up, all inspected). Root-cause fixes vs checkpoint mandy-std-glb: (1) foreign static FR1 head + brow strip removed from keep set (they overlaid her real head: painted closed eyes/red lips ghosting, nose streak); (2) eye textures rebound to G8F_UV + tile-normalized (cfg had wrong layer G8.1F_UV, UDIM-offset); (3) iris/sclera authored shader chains baked to textures (vertex-color ramps; raw texture read as glowing orange); (4) lashes = black + alpha-card bake (was normal-map RGB as diffuse); (5) hair Default material rewired with combined diffuse+alpha (was unrewired: alpha map bound as normal, opaque straw cards); (6) gens/anus authored blend baked (torso skin alpha-blend + HSV Value 0.45/0.35 darkening; raw Gens_D read as flat pink triangle with white prongs).",
+ "source": "restored original mandy.blend from repo pieces (mandy.rar), lean slim via library load (keep objects + armatures, heavy modifiers stripped in copy only), cfg_mandy4.json, Blender 5.3.1 + Khronos exporter, embedded images, no UDIM merge. Preservation: skins 387+36 joints IBM identical to checkpoint, morphs 555/2/3/87/3 identical; meshes 7->5 and materials 19->17 are exactly the removed FR1 head/brows.",
+ "report": "AGENT_COMMS.md 2026-12-10 fix-lane post",
+ "reassembly": "cat piece-* > mandy_std_v4.glb  # then verify sha256 == 69f5d1c2f45f874b34d159cfe272c0040b11abbecdf14f444aec80dda2af0f48",
+ "status": "FIXED - VISUAL GATE PASSED (see AGENT_COMMS post; note Godot ignores GLB morph default weights, so basis D0 shows closed lids - authored-morph capture proves open eyes)"
+}

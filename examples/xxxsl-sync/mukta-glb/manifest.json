@@ -1,0 +1,28 @@
+{
+ "landed": "2026-12-10",
+ "original_filename": "mukta.glb",
+ "piece_count": 3,
+ "piece_size_bytes": 20971520,
+ "pieces": [
+  {
+   "name": "piece-000",
+   "sha256": "e67902ac4c6e2bd7c0ead11c1e45c15be116449cfd7b0f236ea9bd7146424a89",
+   "size": 20971520
+  },
+  {
+   "name": "piece-001",
+   "sha256": "d3dc89d5901b98f61bf7c9453b8bdc1c27602b3b4b406badb18883d8ce19168e",
+   "size": 20971520
+  },
+  {
+   "name": "piece-002",
+   "sha256": "9252a9c1852505a7cc1860347b91565b8108a26aa9c4309eb9540cc3c77879f9",
+   "size": 6011612
+  }
+ ],
+ "reassemble": "cat piece-* > mukta.glb",
+ "sha256": "8dd941e4cf8d13b3a58707e4ce822416724565bd3ffb66eb281a286c9714dfed",
+ "source": "Built on this machine 2026-12-10 from the repo-landed source pack + Genesis 8 Female Starter Essentials base (IM00042071-01). Blender 5.3.1 + Diffeomorphic 5.3.0 import, morphs built from the maker's .dsf delta tables and baked at 1.0 with in-script verification, Principled material rebuild (skin bound by DAZ texture naming convention; the packs' MAT presets carry no image references), Khronos glTF export.",
+ "total_size_bytes": 47954652,
+ "what": "Mukta (ZaapZone, G8F) game-ready body GLB: 16,556 verts, 188-bone rig (167 vertex groups), ZZ Mukta Body+Head morphs baked at 1.0 (verified mean vertex delta 0.0022 m / max 0.0162 m vs base figure, matching the maker's .dsf tables), embedded texture images, Principled materials. Height in game 1.79 m. D0 captures: review/signings2/d0-mukta.png (Cycles) and review/signings2/ingame-d0-mukta.png (Godot). Build record: reports/G8F_QUEUE_BUILD_2026-12-10.md. Known gaps (all girls): no hair/lash geometry in these packs (D0 is bald by design), ERC bone formulas not applied, physics wiring still owed."
+}

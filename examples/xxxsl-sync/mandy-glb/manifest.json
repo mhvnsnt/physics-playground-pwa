@@ -1,0 +1,80 @@
+{
+  "original_filename": "mandy.glb",
+  "total_size_bytes": 285457816,
+  "sha256": "3bbbc944d9e703591b3c2e26667be3cfd96ebbf27ebb0d524c0747d5929d3a3b",
+  "piece_size_bytes": 20971520,
+  "piece_count": 14,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "461f624d06ded3fb0cfa4f8986047c8975c8211b2063255e6910df50b6238bb3"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "978cb6d72c16320529858a017745a1de3e748fecadca65e97b9818a746a04897"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "97ee9d5ad56864b3ee6b1af84a5ab222280ca4bd589aae9d0ae39e8df959f253"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "e811a9d891e75ac4338a7486668600d2db926e40e9e485b1e416202661828931"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "cf76050de2fafa93dc10d1d66f5b38e1b4464a5f514621a961acaed1c11a3896"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "764f90d8f637c0e3b4360cd24532f9d3768316a3dc4256a52ed48ffa5ebecbbc"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "b4fd2a8b9dc1148046d6cbb2d02bf95c26cc1c61e8f1ec07109176dc409a836e"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "099436e8b4ce52bf229674cfe63261b85fc3c4ac0c997ed2639ba0e8e404711f"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "65b26e4413f5eb94c1b049a8ce75e41b278a2ea4993ad8596b00c171d72f61cb"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "ad937f511ee12b411d805dc4db47e57828ba278364f3bbe78dc8bad650f97711"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "97dc301010705c34e5c502b2149f3c19251425ddaa9340c9edccaabf6253e3bc"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "11ff0767424e381ccd52e0ffd0c66d0ffba578ee71a3f407e072d198cdcfdb63"
+    },
+    {
+      "name": "piece-012",
+      "size": 20971520,
+      "sha256": "097683d11e6ab1ee860de50d348714f9c0c6a04e13e6efe916067389d9edab92"
+    },
+    {
+      "name": "piece-013",
+      "size": 12828056,
+      "sha256": "5dbb3e9d23db023bf4f11147ca54f8f2a0d253b72a37595146e0b6d9cb5f4fe7"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > mandy.glb), then verify sha256 matches this manifest."
+}

@@ -1,0 +1,79 @@
+{
+  "original_filename": "katarin_std.glb",
+  "total_size_bytes": 252814668,
+  "sha256": "9a0a3e67b2757bb1c83642ccc382a68013f8cfdbf20f4045fe42d019dfb426a7",
+  "piece_size_bytes": 20971520,
+  "piece_count": 13,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "dbcc90631934dd7ccb798cfa735c6fbfdf6396e135990fb42ca3cb6159aea334"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "c499c487ee0613127c07801ff7503fd8c6d975a0bf853db92cb2a7668bad85be"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "e459c0871b7824f1db9ff904c7bd0e2a49792406ea0d630c56582dbd0847b2c7"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "b741dfba57640adf3dfb27e028c9688d81ba4501456a06156ffba6fc8b847d54"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "1ecd36b7aa36c9600f16adc428126aebc363fa8857a7b62e71015835e1f65016"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "5752bc0e72d16f38c7365e1762e125a3b97a3916ff06457ab229ea010d0348fd"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "e7ba0d93b2d5b82c465af87b3dbbd067df535863928c74e2a2b6a69d73fc39ab"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "353d1f210d91284f8fb76ac6e219e9f9ee940378713b8ad54cb506bac936fe3d"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "9a03f12b03b619548f1a9e3660eda1bb5b22bc58fce313d1c11e8389ade31985"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "7a60a9b01d6d5102b5d69e7721b79feed9e298cf50cac5f1942cbdf42635a777"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "14119569f1863ba41ed140a46cee9c5629fec89141939e9ee93b39269bd5eed8"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "110db654c609ee16e4efa0360299df145203e5721b1e0689bd55ae48c5157a4a"
+    },
+    {
+      "name": "piece-012",
+      "size": 1156428,
+      "sha256": "4fd400cfe3c64ba83d4b309d49166bc835b717d2a7de47da172b589e393f9ec6"
+    }
+  ],
+  "girl": "Katarin",
+  "what": "Fixed in-engine D0 GLB from the 2026-12-08 in-engine fix pass: standard Principled material rewire (true diffuse/normal sets, scalar roughness 0.55, no SSS/translucency maps) exported from Katarin.blend with the official Blender 5.3.1 Khronos glTF exporter (embedded images). Preservation: 308 joints, 270 morph targets. In-engine D0 capture PASS (ingame-d0-katarin.png) \u2014 IN GAME. Supersedes the earlier chalk-white materials export (models/katarin.glb).",
+  "source": "Export copy of Katarin.blend (Keoming/Eteeming, SmutBase project b454e4e6-07df-41f9-bc26-4a6b9afa3232); source archive at binaries-pieces/katarin/",
+  "report": "INGAME_FIX_PASS_REPORT.md (repo root)",
+  "reassembly": "cat piece-* > katarin_std.glb  # then verify: sha256sum katarin_std.glb == 9a0a3e67b2757bb1c83642ccc382a68013f8cfdbf20f4045fe42d019dfb426a7"
+}

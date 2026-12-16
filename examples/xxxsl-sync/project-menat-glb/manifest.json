@@ -1,0 +1,47 @@
+{
+  "original_filename": "menat.glb",
+  "total_size_bytes": 142720284,
+  "sha256": "bd07639d3a38c5d5822a9213d11174ab74fb3c67a2ed244a2db2624edf1b7904",
+  "piece_size_bytes": 20971520,
+  "piece_count": 7,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "bd5ce36c24b1024b5b62e6cbf1bf602120580a73f1eec9576ca32bbc5dcff794"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "df52833969374d0e935747929700428ae7e52e6f1038ee80a206494e6bcb9b12"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "079433bd9e948be9ba7b567ee53125d049ab41538676bfa8593ba62353179db5"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "1725a9300cfc036a2f38e2765c98f456568bfa9de1b7860408a281d348c3632f"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "f05c2069b780f551e3f7216b17c1cac971b49db071c2acb6675d928f26f02072"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "532c8cfec7949a71c550ee688f891cd91717398262b794694c63064a42b125a9"
+    },
+    {
+      "name": "piece-006",
+      "size": 16891164,
+      "sha256": "f39efb230cf1cf5c1df8b6f09ee87cbb83224d3a62a1bc5e6435f94e84287e17"
+    }
+  ],
+  "reassemble": "cat piece-* > menat.glb",
+  "landed": "2026-12-09",
+  "what": "Godot project models/menat.glb. Pieces landing (over 100MB limit), Dec 9 offload lane."
+}

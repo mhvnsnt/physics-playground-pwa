@@ -1,0 +1,72 @@
+{
+  "original_filename": "katarin_cmu_09_01_run.glb",
+  "total_size_bytes": 233758252,
+  "sha256": "1c88ed7f8b062d2034da95f20feb65534e14c0d5789e164ef50c4aad559a1993",
+  "piece_size_bytes": 20971520,
+  "piece_count": 12,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "92cbd2a5b72e2553f87b350ae4068bf514dfaf5e145a4759c0daa84afea368bf"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "b47c5080c9389f7fb2c2003bf91e174786f3ddea078b472932c0c05eb2a80698"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "279c92fdb1b5128acf5d031e2d14a736c8eed538c16a6133f2a258baae677e38"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "5d9d2dee747e8a482fb38fbc77ec162eefe5c186fe0bc97f1e8cfe964714a709"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "5c9a5df77d7a8966470478c753894b42b49df7277f06d1cb907d1bf64a5e2383"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "2902bb893b981f6cadbb0573b91d8c28c0f335ce0e3d48ed4a08f902f448bf14"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "9f82831bcfd0f438c536f86ae32c9d9fc28a3f7564951adc4ae1f7efa97b81db"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "7238d95b10c8b9bfeb52d9169fd2f124499851fe14ecfb5cb4ed9f72757b3510"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "4a7f0b9dd46995aa19bb25ddb7591228c5c12c4d76b169f93f771bf88308d67e"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "9ad6ca099871ba16cb866ba40cc7aab059eb7dc5ef9c0a3330afd4dd4c631d87"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "bb8a58f483969944ccafac31eb347ef561e865ce5f639fdd0f2f2421c5ad55c6"
+    },
+    {
+      "name": "piece-011",
+      "size": 3071532,
+      "sha256": "d5cf372bd8b9535cc25efdcfc33a6f117db2bf6288bd24e9b4fe98be630f6362"
+    }
+  ],
+  "reassemble": "cat piece-* > katarin_cmu_09_01_run.glb",
+  "landed": "2026-12-09",
+  "what": "Godot project models/anims/cmu_girls/katarin_cmu_09_01_run.glb (per-girl CMU bake). Pieces landing (over 100MB limit), Dec 9 offload lane."
+}

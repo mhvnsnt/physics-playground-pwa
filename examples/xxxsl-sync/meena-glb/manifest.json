@@ -1,0 +1,28 @@
+{
+ "landed": "2026-12-10",
+ "original_filename": "meena.glb",
+ "piece_count": 3,
+ "piece_size_bytes": 20971520,
+ "pieces": [
+  {
+   "name": "piece-000",
+   "sha256": "6976383d2f279a86ac6b8c7604591f74891efcc5a64aae44dc78441ea5db61c1",
+   "size": 20971520
+  },
+  {
+   "name": "piece-001",
+   "sha256": "ecd5a08eaf34bd5484efa2c39e84512b530d460142c136752b2dfa59ccde5695",
+   "size": 20971520
+  },
+  {
+   "name": "piece-002",
+   "sha256": "ceef47392ca22d101b58165b45c6f662afb8fa24cfd3f6c05c8d0020deead6c7",
+   "size": 5044624
+  }
+ ],
+ "reassemble": "cat piece-* > meena.glb",
+ "sha256": "c3ceb02b8395e4b28fd6080f8aa751723243dbe668afa403a060d038251e4688",
+ "source": "Built on this machine 2026-12-10 from the repo-landed source pack + Genesis 8 Female Starter Essentials base (IM00042071-01). Blender 5.3.1 + Diffeomorphic 5.3.0 import, morphs built from the maker's .dsf delta tables and baked at 1.0 with in-script verification, Principled material rebuild (skin bound by DAZ texture naming convention; the packs' MAT presets carry no image references), Khronos glTF export.",
+ "total_size_bytes": 46987664,
+ "what": "Meena (ZaapZone, G8F) game-ready body GLB: 16,556 verts, 188-bone rig (167 vertex groups), ZZ Meena Body+Head morphs baked at 1.0 (verified mean vertex delta 0.0234 m / max 0.0614 m vs base figure, matching the maker's .dsf tables), embedded texture images, Principled materials. Height in game 1.82 m. D0 captures: review/signings2/d0-meena.png (Cycles) and review/signings2/ingame-d0-meena.png (Godot). Build record: reports/G8F_QUEUE_BUILD_2026-12-10.md. Known gaps (all girls): no hair/lash geometry in these packs (D0 is bald by design), ERC bone formulas not applied, physics wiring still owed."
+}

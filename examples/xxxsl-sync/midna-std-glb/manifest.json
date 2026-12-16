@@ -1,0 +1,29 @@
+{
+  "original_filename": "midna_std.glb",
+  "total_size_bytes": 43704004,
+  "sha256": "0055076d1db604ac079169198ba282becc5d199d24dc8403f755cc074311c81a",
+  "piece_size_bytes": 20971520,
+  "piece_count": 3,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "4c7746066c4946afbf15f99c4354edd253d4173eac3c1b63e9bc5d15929e9732"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "3243a6d97c0bdec9fb3673d026fb98cb3ff515c7d54e179d0d521e0ec33f9810"
+    },
+    {
+      "name": "piece-002",
+      "size": 1760964,
+      "sha256": "a80b6c0bf81e065f1c7e6ff0e55711519d1eeb7a99a02263c1df30d356677048"
+    }
+  ],
+  "girl": "Midna",
+  "what": "Fixed in-engine D0 GLB from the 2026-12-08 in-engine fix pass (session 3): standard Principled material rewire from Midna-2.3.blend \u2014 stray emissive zeroed (body [1,0,0], hair white-x-map), true diffuse/normal sets, hair bangs restored (variant hide-drivers stripped in the working copy only; source untouched). Preservation: Midna.rig 1208 joints + Dolly_Rig 5 (source rig 532 also exported as an extra skin), morphs body 11 / eyes 12 / brows 8, matching the previous shipped GLB; IBM check clean. Official Blender 5.3.1 Khronos export (embedded images) + official Godot import; capture ingame-d0-midna.png. NAMED MINOR DEFECT: the painted iris/pupil detail is procedural in the source Tiny Eye group shader (its diffuse bake is black; the visible red comes from non-diffuse shading) and does not survive Principled conversion; eyes render in the maker's own sclera colour [0.815,0.584,0.05]. Body/hair/materials PASS.",
+  "source": "Export copy of Midna-2.3.blend (PalewdasArts Midna 2.3, SmutBase); source archive at binaries-pieces/midna/",
+  "report": "INGAME_FIX_PASS_REPORT.md (repo root)",
+  "reassembly": "cat piece-* > midna_std.glb  # then verify sha256 == 0055076d1db604ac079169198ba282becc5d199d24dc8403f755cc074311c81a"
+}

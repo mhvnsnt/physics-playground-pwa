@@ -1,0 +1,65 @@
+{
+  "original_filename": "thrud.glb",
+  "total_size_bytes": 215840292,
+  "sha256": "e36da3325946e104af33f66343bd09386cea0fa79da8b1b6e2a77ac18c8f2a8d",
+  "piece_size_bytes": 20971520,
+  "piece_count": 11,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "eff4549c444141b7ba57287e247dc6c47fc0fdf85da3786676f45c1394094a8a"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "e676f86c7a4a21b23de0e56654411664a2035f0784acd5d4d9223fffd7167108"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "98a22427ccd364572d481d58a20b5a513c78724afe9d75c5ac28a6644c3a5852"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "6ac7e4e4b2c4c1375a1506924455dd513e0aa7ec1ddc91d48e6bda00b50f5ffa"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "1e307051f3b3938b4e11cf5a1f4ea5d28338923693bf48af892c9397d9827de5"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "38b86aab9cf0e590ab451cdda8de99e214db88662ae125f4349074bc5bc923cc"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "25db385c25faaa17cc03c69db59f5b4f734901e8fd03d26a28745ab05b253ae4"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "5ff83b52f60726a19c61ca386fbf52d3aeb3b6928aa3a1ac6ee8a61e3654d613"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "f0ceed88bc3092eb8446910adf6261897e9058a04d5a01ac5ceeacdeed70fbf7"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "c132ea8d44003bbe21754502812c5158c5f3f917f4a4b825fc9ffcfde717c7c6"
+    },
+    {
+      "name": "piece-010",
+      "size": 6125092,
+      "sha256": "a9ce8996022a5f5b865d7db15c2eccf53630a69b72cd256d3cff20314fb5cad5"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > thrud.glb), then verify sha256 matches this manifest."
+}

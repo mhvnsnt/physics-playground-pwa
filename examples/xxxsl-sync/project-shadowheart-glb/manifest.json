@@ -1,0 +1,67 @@
+{
+  "original_filename": "shadowheart.glb",
+  "total_size_bytes": 214150157,
+  "sha256": "b26569a558b46aa4a7314b2fa664e5470b73b241722a7f720ab07fe9efc52861",
+  "piece_size_bytes": 20971520,
+  "piece_count": 11,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "d38bf568734c6cdfb0d32adebc62c9318ef525d43c67ee97a3fb9d7af8d8197f"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "cefbc40f67926f6358a6cdea0a9c844582bd792ccd277322f4044c6ddb7ba48c"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "54c192cef7cd7bea34500703abce41d58ea943381ef0dd0ee2d9ec1752f0c272"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "2eac52f184875406b8ad986d53a125919315cb39b85ce036e5534dca1245c78d"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "77759d38b568a15fb154fc90b2f72543eba6a761f48bfac6f72692f65e2f0c3a"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "a58cba014c4137a1d2d400b978b68a1af08401aafe0fca83ed38efba7983fa4a"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "20ba86ce9995fa918460dfa4273e8e04ffcef16e95c72ad2ad1a017047faa7a3"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "7e20a02c488ab8c40cf44dbadb321df5692cac623c2d6f996b4670dff4999ee5"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "de2a063cd84c2e04b27a21eecccfb039c20dcda82ac2fb293d4d88ed6585284b"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "498a3277e46c4b88812a029633c78f9efe97e8b0b494e84772ad80614f6e18f9"
+    },
+    {
+      "name": "piece-010",
+      "size": 4434957,
+      "sha256": "b215df68951e6efcdcea3babc9bab19331df772b8d9e531bd811b9b3a55d61f9"
+    }
+  ],
+  "reassemble": "cat piece-* > shadowheart.glb",
+  "landed": "2026-12-09",
+  "what": "Godot project models/shadowheart.glb (fix-pass work generation). Pieces landing (over 100MB limit), Dec 9 offload lane."
+}

@@ -1,0 +1,77 @@
+{
+  "original_filename": "katarin_baked.glb",
+  "total_size_bytes": 261036256,
+  "sha256": "a3e2719ca3c058f19a6ae1a5e6b104919327ffc6fcb0d87ba819149d786402d5",
+  "piece_size_bytes": 20971520,
+  "piece_count": 13,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "4ad1e206f7971349034eba02c4a4a4f992ff7ea54b77e3fc387d148317a34377"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "91adfa5b87c4c81afbe3a1c8db638e3a6933ab0ae3659f22f42cca600973cf84"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "ad6ccef7f2361b562034ede6e73b95d6ad6254e86f901c8035c9ab84c2f8ae36"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "f936be1b17b9a18521dddddc094ec3247f96952e0cea0d547700c3e76d72689e"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "1fa5edf12f4ba7b314b7082416a8295b521bb06326375adf796702e5d4439000"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "15ba15eda90324fc5245959419b762de78040e0fc596eab26cc76a8b8ee31649"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "01940e609c36f45409fd29da0d13c465d41b3eba40d1eaf6174f1e8f150e11d6"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "ec02047d99e6da42bdf4704ee3b55d491425b13f736f642bb86c74ad1da6d215"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "a34b3da00a8800871e9cd82f06ed78edb845ad7fe3559843129115907a16703c"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "ba86e75bc7fe4bd6a0ba3ff8fe35c096c2c5c89906dac536d7770dc14c7fd134"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "169968eb80152bcfe9afaef5b2131871b37651b7dede775c09f1ef53cc545a53"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "860ab641851fd9cf0f8cbda4683c7172b5b5c4581bdedc0407ccdf50cdf766cc"
+    },
+    {
+      "name": "piece-012",
+      "size": 9378016,
+      "sha256": "c71bc9b7576cde1f63d50cda1f570bc70da2a9ab9649b5a85056367af8da345d"
+    }
+  ],
+  "reassemble": "cat piece-* > katarin_baked.glb",
+  "landed": "2026-12-09",
+  "what": "Godot project models/katarin_baked.glb (CMU-baked Katarin). Pieces landing (over 100MB limit), Dec 9 offload lane."
+}

@@ -1,0 +1,90 @@
+{
+  "original_filename": "mandy_std.glb",
+  "total_size_bytes": 304964816,
+  "sha256": "955f7addbca47358020f73f8866bbe06c90ab5e163da46ada3752b60564d42d6",
+  "piece_size_bytes": 20971520,
+  "piece_count": 15,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "37a61ee3ee60d2dbbb5f3a6b1ab5de25afb60acec44ddcd9678c3d5e53c3e893"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "83599a9201ba70d583cb8db9b1eff64c847f614ede2eea0a4ef8122cb89b61c4"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "3da9d2d1c7228759263ed4e7ff7e05da24aa0be494826f10ef55f67772b711ac"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "a696be011d19c08a58d1a158736e9ba85aec6d650289a9f8efd06955239efeee"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "9e2091c1ea50fdce4ddb52568f5cfe3be5d3b3c4ef9025d09061ffd307cb4bd0"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "9a46fb60b301df9e8d3cc030a5f4350fa83c7af50898a53530a83ecc116d2d26"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "be80f878659150ac19fca26a58b4ad0059225fbef563e23e4556daa24ca40f13"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "86100dc160cef1758e9889c8089403165e6c99bb1a699c5cbad03d1063c47cd8"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "1c32c549d8e536587924b88eb021472a6e279b8ee778cfbfaa06660c80cda3fa"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "523538b9884428507366a5258be8451e531e0bb808ba892531f2c64eb2f37b00"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "b2d1ca6f051fb4ae4ebe6015ce64a7c112cb6ccfe923a081fd663c6731e34048"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "9ec86c39e6ef414ef6ff4811edfce39f2c876443567446f99450a8e6e8dc0544"
+    },
+    {
+      "name": "piece-012",
+      "size": 20971520,
+      "sha256": "e766e07277927d67b3aa956cff9cf20a3b2a3e8370f19f3d5925659f1f94696a"
+    },
+    {
+      "name": "piece-013",
+      "size": 20971520,
+      "sha256": "bd7f34d21864c20dac65090efcd22d43ce3a4c4cdb93ee6389e594848d5549b9"
+    },
+    {
+      "name": "piece-014",
+      "size": 11363536,
+      "sha256": "aa84d7ca59433a41c55d16f04f0a0a86ff4b523c226d53a95c657ceb2e9f1dca"
+    }
+  ],
+  "girl": "mandy",
+  "what": "CHECKPOINT ONLY (user visual inspection 2026-12-10): brow colour fixed at file level, but DEFECTIVE in-engine - eyes/brows/lashes render as dark smears, hair spiky/straw-like with scalp show-through, gens/crotch area flat pink patch with white spike artifacts. Landed as a checkpoint, not a fix. Mandy is back on the bench for source-level diagnosis (eye materials/lashes, hair material/geometry, gens texture/material binding).",
+  "source": "restored original mandy.blend from repo pieces (mandy.rar SHA-256 2870fd4f...), slim working copy, Blender 5.3.1 + Khronos exporter, embedded images, no UDIM merge",
+  "report": "INGAME_FIX_PASS_REPORT.md (repo root)",
+  "reassembly": "cat piece-* > mandy_std.glb  # then verify sha256 == 955f7addbca47358020f73f8866bbe06c90ab5e163da46ada3752b60564d42d6",
+  "status": "CHECKPOINT - NOT CLEAN IN-ENGINE - DO NOT COUNT AS FIXED"
+}

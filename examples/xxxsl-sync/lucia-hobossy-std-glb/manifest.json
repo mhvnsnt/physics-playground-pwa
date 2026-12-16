@@ -1,0 +1,86 @@
+{
+ "slug": "lucia-hobossy-std-glb",
+ "file": "lucia_hobossy_std_v3.glb",
+ "size": 301023904,
+ "sha256": "5a15a429d39b088d52d118697295e4d88cd5a1163ade8dfdfed5d43422fa1fc5",
+ "pieces": [
+  {
+   "name": "piece-000",
+   "size": 20971520,
+   "sha256": "0c2265ac49d52497630cc63ce1f93a01bb203934afa6b5e1994b4640edac9554"
+  },
+  {
+   "name": "piece-001",
+   "size": 20971520,
+   "sha256": "a7f9a9e195570a2ab0ead97d3e4c54f28cbc74831d0e64c65f792d566e866d68"
+  },
+  {
+   "name": "piece-002",
+   "size": 20971520,
+   "sha256": "84937abd717ed80192ad5130d18e2b8b937158bf738c5802fc386143d265b58b"
+  },
+  {
+   "name": "piece-003",
+   "size": 20971520,
+   "sha256": "cf9f422074f7352c153432a73f6377baef4c40a0de47f5234e35688d4d65bb3b"
+  },
+  {
+   "name": "piece-004",
+   "size": 20971520,
+   "sha256": "bfdb206238c5e26e5bedd65b31a7230da68bcd075182e920e159b54dc63513ea"
+  },
+  {
+   "name": "piece-005",
+   "size": 20971520,
+   "sha256": "9a4c5ede312588c316fb8c4ffcbfcf05f08bd74746f36a0f11e3786af50f0ab5"
+  },
+  {
+   "name": "piece-006",
+   "size": 20971520,
+   "sha256": "6e8132a6464e0bb1cc247fc7f1fdf17a1a323d0d272c526f7a4bea7a7a0a1be1"
+  },
+  {
+   "name": "piece-007",
+   "size": 20971520,
+   "sha256": "6ef2a12980f62627a6a56a1c718a6d2920734479a3cc24cb6579832f01dec9ef"
+  },
+  {
+   "name": "piece-008",
+   "size": 20971520,
+   "sha256": "c10c15ed62f2b42269a4c8b041dd782c94679b39e87a7f450699318b07daee3e"
+  },
+  {
+   "name": "piece-009",
+   "size": 20971520,
+   "sha256": "f65da29402b7544b4b66abdbb1ce4ccbc4cde72b4294db54a3bdcbbde722bedd"
+  },
+  {
+   "name": "piece-010",
+   "size": 20971520,
+   "sha256": "fdbc32ab4e8b136e821b1381d280806a612eac0878621d8609178919a100f048"
+  },
+  {
+   "name": "piece-011",
+   "size": 20971520,
+   "sha256": "674ed1c2dd1dd16541dc7cc4e339d5f28eca94109b0f7f72314ec341eb56fb29"
+  },
+  {
+   "name": "piece-012",
+   "size": 20971520,
+   "sha256": "b9f6bbaa5e5b78a6b64275f041d95d800b5c6bf615e95b8672000781d7c01814"
+  },
+  {
+   "name": "piece-013",
+   "size": 20971520,
+   "sha256": "e50d1bd0468dcb223f05c6a1b68b1e959d9d75f0ee35341e046600e1d710f599"
+  },
+  {
+   "name": "piece-014",
+   "size": 7422624,
+   "sha256": "7c4ec953b82352aecf493f9b506b04cd4cc307669fb04af97a03c972a8c0ca3d"
+  }
+ ],
+ "what": "Lucia (hobossy) standard fix export v3: Blender 5.3.1 + Khronos glTF, Principled rewire with maker textures, embedded images, no UDIM merge. D0 bare body + Ashley_Hair_01. FR1 fitting head/brows dropped; duplicate Meredith submesh hair dropped (double-hair mess over Ashley_Hair_01); eye/gens/lash authored shader chains baked to textures (shared Ashley base, source images pixel-identical to Mandy pack); Ashley_Hair HSV+ATOS alpha baked; face diffuse baked with Eyelid_SSS_Fix band darkening (head makeup texture is unconnected in source graph).",
+ "status": "CLEAN IN-ENGINE - visual gate passed Dec 10 2026 (D0 + authored-morph face + crops inspected). Preservation PASS: skins 765+36 joints, morphs body 555/cornea 2/eyes 3/teeth 88/hair 1; v3 vs v1 delta is exactly the removed submesh.",
+ "source": "Lucia.blend (hobossy) restored from repo pieces, rar sha256 c275401f...bcfe8a"
+}

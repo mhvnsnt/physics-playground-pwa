@@ -1,0 +1,39 @@
+{
+  "original_filename": "marisa_std.glb",
+  "total_size_bytes": 99397536,
+  "sha256": "c9cc330f9a6cf9e0aaace6306bd7b610310313d9a1e3b65250c17ad07c4ecbd0",
+  "piece_size_bytes": 20971520,
+  "piece_count": 5,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "3ead6d4b557d9f6246bb54ec36149c41271afbd1c9c44d9e72ef35b0c6388709"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "4b967b97bdc967dd992ccbf9c147489bd8be9d56ab257fd359f4ea2684f28a4d"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "8c524a02a950bc5751340de7708377423138c7b191cb679c438e13ea5d9763f6"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "fdf2550c338e930a98cd00a51e607c6fac561c68f8fc41b9a7f8519d21698017"
+    },
+    {
+      "name": "piece-004",
+      "size": 15511456,
+      "sha256": "0baf6e15ced4ffd8642dc84af1451ee6f39d1f65bb5962634cce86fe19fb0174"
+    }
+  ],
+  "girl": "Marisa",
+  "what": "Fixed in-engine D0 GLB from the 2026-12-08 in-engine fix pass (session 3): standard Principled material rewire from SF6_Marisa_v1.0.blend \u2014 head/eye materials now carry the true albd diffuse maps instead of the colour-mask (cmask) maps that produced the black face and glowing eyes; hair uses a colourized bake of the maker's own shader tint (MixRGB COLOR [0.125,0.009,0.001] over the grayscale hair_albd, baked in linear space) so her hair renders her signature red instead of white. Preservation: Rig.Body 877 joints, body morph targets 4, IBM check clean. Official Blender 5.3.1 Khronos export (embedded images) + official Godot import; capture ingame-d0-marisa.png PASS (complete textured body, real face, normal eyes, red hair, gens textured).",
+  "source": "Export copy of SF6_Marisa_v1.0.blend (SF6 Marisa port, SmutBase); source archive at binaries-pieces/marisa/",
+  "report": "INGAME_FIX_PASS_REPORT.md (repo root)",
+  "reassembly": "cat piece-* > marisa_std.glb  # then verify sha256 == c9cc330f9a6cf9e0aaace6306bd7b610310313d9a1e3b65250c17ad07c4ecbd0"
+}

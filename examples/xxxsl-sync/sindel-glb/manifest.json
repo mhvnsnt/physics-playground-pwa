@@ -1,0 +1,95 @@
+{
+  "original_filename": "sindel.glb",
+  "total_size_bytes": 354402308,
+  "sha256": "2ae56ed4bf94c363617c66ffac3c4db197113d510927f19f63fac8b2e712229f",
+  "piece_size_bytes": 20971520,
+  "piece_count": 17,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "cac5f16865a58bb726f2052ac34d8b8ae178697c564ca06887a9d414b77c4f1b"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "30e7a570b6e091ae5e8f64ffa4e562ebef1ecb96fbd3faec900cbcba278c8907"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "67974ff9fb4b644aceab3792e6faae0438512e80af7892151a45968011ff96a5"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "89e8a9d102741cee267b43db63ec3ac3881fb8b15ecdfdccecdfd8e73a4fec50"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "486700e913565cfa7353a3cdfc4c40318a535dabca9561982f86b391717b8556"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "c8faa0aa0c3c084d90a3a66a6f2d3bd7f231fe3a74514b77b47cb11e72e911fe"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "9ceb1893ed6d9c39642bf09a5bb9705dc413f682a6c103d849f3a78ca219dc23"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "af250f226b6227629285c8ac732902fdd61bdda4489db3eba239f460acc31f79"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "92391018d257495911c07b99f5a0c5bebd60f19b90de828f5a420a66ccd6537b"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "78f4e4cb79b778ccf1153a221fe8cf20025a8b50822c2ee17651f1f81862507f"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "f3a9d765b9a82c15a497bcd14030bc3502d07aeace31f2c81388403005bbac18"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "ba19bd9e9dc02af473ddb1ac53b4adc9d01778a211788292ef85c7b0e24e9589"
+    },
+    {
+      "name": "piece-012",
+      "size": 20971520,
+      "sha256": "3d0b32416c0a8cea7b67406bce25ff23c972e09b4835415cc84704294f2f014b"
+    },
+    {
+      "name": "piece-013",
+      "size": 20971520,
+      "sha256": "a418ccdd1548ae04bf13a590b9151ec1bc710a80de8f99274a825db9dbc74c4a"
+    },
+    {
+      "name": "piece-014",
+      "size": 20971520,
+      "sha256": "83b94c46d77f0620e3ab4146f0afab09b44fbed1486244f935cddaabf354fd7c"
+    },
+    {
+      "name": "piece-015",
+      "size": 20971520,
+      "sha256": "4b0e7fab1cdaaec3f918c09a5a09db12de94dbfe23ac393ca2ead64ed7d83906"
+    },
+    {
+      "name": "piece-016",
+      "size": 18857988,
+      "sha256": "bbd54c633a11b3cc95e0bac847c18d502ea6d873e8bea692e6d1934b94af166c"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > sindel.glb), then verify sha256 matches this manifest."
+}

@@ -1,0 +1,87 @@
+{
+  "original_filename": "valentina.glb",
+  "total_size_bytes": 300838384,
+  "sha256": "42e35532831872c1c4c62d44e117bfab557c3c3b19990564ebb9c74aefee0016",
+  "piece_size_bytes": 20971520,
+  "piece_count": 15,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "6c7d6083d88fe2b205278588b10a46615be7a0d47f477dd65c109b413d2247d9"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "8e9e28a82101211a325aaff9621ad5327b9d2cedef70e78da18b449ead79b6e2"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "76acdbe19089ed214f16c9c56835eb0dad8b5924ec38504a4cd77a26940c977e"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "d37f5fffe7cda50bcaccd86339772e242f2610e24ab7b6f1373444f7acbcfff9"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "329508ffd572ec4958fde36d36e9b08fc0bd0998291fe5a36aa86fb44592e3bb"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "acb23108a51f2f37bb4d44010be0e38012db5c8770cb74bc7e455b05b3604602"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "3e5714675f1764f3764772dcf2e1f7a06ad100ffc778861d3fe6c31c76005ab7"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "6dc5a875e22df44d62deb074ac45c17d893af3df943fe29ec605a48485c302fb"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "1e2e00f6d50feca5e8a195e1378f88b90fa4dd302dd8ff5235613cae155c7a65"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "669df8e83eefd2f991f0871e4564ef66071c567b6bcdfbb55f209c6c38ff61d6"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "21f9a9a78fe35a92d0d22daa87a84d631a60a36e3a169d1a03fc0ab05a6ea938"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "45bc61285441fc880154754610bb59a35b7098cfce96b85e8fceac2577cfffb5"
+    },
+    {
+      "name": "piece-012",
+      "size": 20971520,
+      "sha256": "abff33b57e06d3425bca25368d9063579b68e34d896f67abc029bf97234c4e0c"
+    },
+    {
+      "name": "piece-013",
+      "size": 20971520,
+      "sha256": "3671be0ef7dfc4842042657d2b13a90525bedf1347e508a1dc4e35bf0a796963"
+    },
+    {
+      "name": "piece-014",
+      "size": 7237104,
+      "sha256": "323a0d6c5fbb7f9049a112cc1ad8daa7a344d23ff1d6a4d2dfb578b369753b1f"
+    }
+  ],
+  "reassemble": "cat piece-* > valentina.glb",
+  "landed": "2026-12-09",
+  "what": "Godot project models/valentina.glb. Pieces landing (over 100MB limit), Dec 9 offload lane."
+}

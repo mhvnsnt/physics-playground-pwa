@@ -1,0 +1,70 @@
+{
+  "original_filename": "menat.glb",
+  "total_size_bytes": 232891900,
+  "sha256": "198ec4f6e63cc2d490d7fd40483ee9100231bd957d47e5ead925f9367942ca0e",
+  "piece_size_bytes": 20971520,
+  "piece_count": 12,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "487765efeaa3ef8ea47b69b6a9198bcfc10f9d85b7b06172f6378713ac51569f"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "87edb62ce65b27bdb1d17ac515f56868851cdc9255682fe3f13a9feed71ca247"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "4b7277f7153d7fa38adf6fa7007463d6d6bf3010b68254532915cfef41ac478c"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "2a2e065608419f12e08b9a6a24dc1d88c435bb1060b2995ba822484ce244862a"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "8f9b038367755be33512c260d44f1cbc8734f2d5252231570838df248a5658f6"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "d7a78e7b9dfd1e3dbff6be8636a68fe3cf751b8b211f8f0ba715007cefb6f9db"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "58d9e3c7993736fb46a8050bbd5c32bceb5ad6e980929573df2d92994295d6cf"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "1ee2099410942dd1e510085d011d5f49a298358e81fea1441ee79b56fadc93e5"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "96d95c3d65368ef58a15166f7327b5a1936f38962ed71ead7c51809227c8cb7e"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "83c5ffc6a783248d2ed44734479fa8e7a93dcdef6ab9e7f63de3a4aa15d16da9"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "b1c597ebc5e1b59a2b2c4ac0ef57d8fa34f94fbcbca974f9a456a153d6cb0cb7"
+    },
+    {
+      "name": "piece-011",
+      "size": 2205180,
+      "sha256": "27caf2fe7e7a8a99836b9009827fe38cedf4261e486929f9ad5d0dd280b537f1"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > menat.glb), then verify sha256 matches this manifest."
+}

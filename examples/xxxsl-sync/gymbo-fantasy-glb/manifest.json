@@ -1,0 +1,18 @@
+{
+ "landed": "2026-12-10",
+ "original_filename": "gymbo-fantasy.glb",
+ "piece_count": 1,
+ "piece_size_bytes": 20971520,
+ "pieces": [
+  {
+   "name": "piece-000",
+   "sha256": "957e0109c6a3cdd224b6f88180c88200cd19099da2ba3e40f703034825c8f835",
+   "size": 10257484
+  }
+ ],
+ "reassemble": "cat piece-* > gymbo-fantasy.glb",
+ "sha256": "957e0109c6a3cdd224b6f88180c88200cd19099da2ba3e40f703034825c8f835",
+ "source": "Built on this machine 2026-12-10 from the repo-landed source pack + Genesis 8 Female Starter Essentials base (IM00042071-01). Blender 5.3.1 + Diffeomorphic 5.3.0 import, morphs built from the maker's .dsf delta tables and baked at 1.0 with in-script verification, Principled material rebuild (skin bound by DAZ texture naming convention; the packs' MAT presets carry no image references), Khronos glTF export.",
+ "total_size_bytes": 10257484,
+ "what": "Gymbo Fantasy FBB dial on G8F base game-ready body GLB: 16,556 verts, 188-bone rig (167 vertex groups), Fantasy Female Bodybuilder Morph baked at 1.0 (verified mean vertex delta 0.0947 m / max 0.2173 m vs base figure, matching the maker's .dsf tables), embedded texture images, Principled materials. Height in game 1.89 m. D0 captures: review/signings2/d0-gymbo-fantasy.png (Cycles) and review/signings2/ingame-d0-gymbo-fantasy.png (Godot). Build record: reports/G8F_QUEUE_BUILD_2026-12-10.md. Known gaps (all girls): no hair/lash geometry in these packs (D0 is bald by design), ERC bone formulas not applied, physics wiring still owed."
+}

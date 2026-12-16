@@ -1,0 +1,90 @@
+{
+  "original_filename": "vicki.glb",
+  "total_size_bytes": 316870980,
+  "sha256": "7ac7a674705a34dc989d4d1510b67d33cb8580d7be835fde16e3ed71c6b45d58",
+  "piece_size_bytes": 20971520,
+  "piece_count": 16,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "d84ccf2afb83770fa4945966b77d41f93a5b173fc5038560014d09441fd26476"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "367df93dacc989b579f322c8066fad7d5eafc5ac02dd381a92828efeb28450fc"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "5f23bb7ed6fd0437f1c81d7f4eee0f272d003bbddefff2afa3842b5fe688492f"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "be2c85dd23ba2a965129a7e0a3d6d5edceeb7a49417366914fca99c499b3521f"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "efa5ba30c22690e3451ed235b7ddbf618f8195852bb8f54e656cb2c1dbeccdf9"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "5ae7f4c8e6c653f776fd95fb5ab39c19af390ed8817fc770990ca084b0a2c887"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "9daa77324bcd84c600f7fb78ba9bd58f2a64e12e3c4449e572f22d54e735c21c"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "48820ee6d31fc00424483c9782fe8a34249b1bf68cdc6df63358a99a1c45b541"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "0e540bf2b512246e0c5f0ca2530e9150c5827a96033ecc3cb99b0eff80812ff7"
+    },
+    {
+      "name": "piece-009",
+      "size": 20971520,
+      "sha256": "4685acd03b8e0d10c25f89b4b77313b21560000e23b65e61e6585333c3376220"
+    },
+    {
+      "name": "piece-010",
+      "size": 20971520,
+      "sha256": "2705f5b766d35196910859c76fd147ee52469b5604fb4928e43e85b24a921e63"
+    },
+    {
+      "name": "piece-011",
+      "size": 20971520,
+      "sha256": "206260b0a6edd1cc99a210395a0269dad37afc8154a6ca4744d23ed148ca1c81"
+    },
+    {
+      "name": "piece-012",
+      "size": 20971520,
+      "sha256": "dce219f0b13cde14f0cfa6d1c9e14fa5ab96f0f0f5d3aa5631a1b149836beb57"
+    },
+    {
+      "name": "piece-013",
+      "size": 20971520,
+      "sha256": "6aa3d287e495a877671ab117c5e89ffc4fa135aec92c719e79cc9fc4260a01b9"
+    },
+    {
+      "name": "piece-014",
+      "size": 20971520,
+      "sha256": "3f8e26b5e6d253eddcf975a67fcffc69e6a8a70f64d9ea2299d5f1ab1cda2309"
+    },
+    {
+      "name": "piece-015",
+      "size": 2298180,
+      "sha256": "c56607dd0f78d80cc9ce987ae97de8a2a3c652850e342b8c4e060c7509804a42"
+    }
+  ],
+  "reassembly": "Concatenate the pieces in numeric order into the original file (e.g. cat piece-* > vicki.glb), then verify sha256 matches this manifest."
+}

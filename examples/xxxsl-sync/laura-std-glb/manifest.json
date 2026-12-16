@@ -1,0 +1,29 @@
+{
+  "original_filename": "laura_std.glb",
+  "total_size_bytes": 46429648,
+  "sha256": "de077f98a4a2d7d63c41551bd77e03408dbfeb936eb01efa71b0604a580f730e",
+  "piece_size_bytes": 20971520,
+  "piece_count": 3,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "17363e77c4caa6d8999860797a984cf236a468b28fcc6d9e92af6431ad98fa53"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "0ac077d24560a2824d786b18c5925073eae9b350df21c20329a1901f43d659a2"
+    },
+    {
+      "name": "piece-002",
+      "size": 4486608,
+      "sha256": "16f839233b8369e5e74b153c90198e3117c6dad2e94a08e0cd04f10521b43f49"
+    }
+  ],
+  "girl": "Laura Matsuda",
+  "what": "Fixed in-engine D0 GLB from the 2026-12-08 in-engine fix pass (session 3): torso geometry RESTORED. Mechanism isolated: with images embedded, the Khronos exporter splits a material that uses a UDIM image into per-tile materials and drops faces (Body 47,755 -> 37,536 tris; losses concentrated in UDIM tile 1001 and part of 1003 \u2014 the pelvis/breast zones). Repair: the tile split is done in the working copy instead (laura_prep.py) \u2014 one Principled material per UDIM tile (BodyT1001..1004) with that tile's own image, faces reassigned by UVMap tile; geometry, shape keys and vertex groups untouched, only material indices changed. Result: Body 47,755/47,755 tris, 36 morph targets per prim (parity with shipped), skins metarig 174 + Rig_2.0 949, IBM clean. Materials per the session-2 cfg (true diffuse sets, scalar roughness); the green fingernail/toenail colour is the source file's own authored polish ([0.024,0.337,0.009], no texture), not a defect. Official Blender 5.3.1 Khronos export + Godot import; FRONT capture ingame-d0-laura.png PASS (complete torso; replaces the earlier mislabeled back view).",
+  "source": "Working copy of SFV_LAURA_BIKINI1.blend (SFV Laura port, SmutBase) prepared by laura_prep.py; source archive at binaries-pieces/laura-matsuda/",
+  "report": "INGAME_FIX_PASS_REPORT.md (repo root)",
+  "reassembly": "cat piece-* > laura_std.glb  # then verify sha256 == de077f98a4a2d7d63c41551bd77e03408dbfeb936eb01efa71b0604a580f730e"
+}

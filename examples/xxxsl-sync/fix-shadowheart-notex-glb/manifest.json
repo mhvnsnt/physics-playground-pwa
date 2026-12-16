@@ -1,0 +1,62 @@
+{
+  "original_filename": "shadowheart_notex.glb",
+  "total_size_bytes": 198631220,
+  "sha256": "b24f7a84a22392074a07b7d6b1783efe92d6a18de08de49996066cab65cc697d",
+  "piece_size_bytes": 20971520,
+  "piece_count": 10,
+  "pieces": [
+    {
+      "name": "piece-000",
+      "size": 20971520,
+      "sha256": "546e8c01274bda01a5369a236046b58553838ea66c63fca577a58e55b4471168"
+    },
+    {
+      "name": "piece-001",
+      "size": 20971520,
+      "sha256": "e0d43dd167b860f408981e4d2f9916d6e2e0f6ffdd3a617db6a7b6c5c5420106"
+    },
+    {
+      "name": "piece-002",
+      "size": 20971520,
+      "sha256": "d2e846a092811ffac027e1d580cbba4245d1a3e95ec62eb9eb50e0b7fbeeb644"
+    },
+    {
+      "name": "piece-003",
+      "size": 20971520,
+      "sha256": "a00301395970f9d36127c3ec0bc9e6298026c38035bfb6bd8f3d8413485a0b42"
+    },
+    {
+      "name": "piece-004",
+      "size": 20971520,
+      "sha256": "6fe74999c425af0650ad7fc35dd0e7a053e7bba2cfe105aee7d5c12a68974062"
+    },
+    {
+      "name": "piece-005",
+      "size": 20971520,
+      "sha256": "9af68608a7abddc78be4e25e602b173aa698a4b20f62dde685ef69fc3458dd53"
+    },
+    {
+      "name": "piece-006",
+      "size": 20971520,
+      "sha256": "a4924aff94e931408f4626e0db3b45db261876335f32276b76496fa0cb952ad3"
+    },
+    {
+      "name": "piece-007",
+      "size": 20971520,
+      "sha256": "a7859daee3eec40902185a3f9c322a91efb30407ffac6da4b6a37527067fab77"
+    },
+    {
+      "name": "piece-008",
+      "size": 20971520,
+      "sha256": "8f356912ae92e6f511d7fb8de6cc57e13d766c745b6e4de34536bdff55f76334"
+    },
+    {
+      "name": "piece-009",
+      "size": 9887540,
+      "sha256": "a0b314ef788fcae79f70596fb42a82e3a0a37deb2be7e5c7bac277055f0c0096"
+    }
+  ],
+  "reassemble": "cat piece-* > shadowheart_notex.glb",
+  "landed": "2026-12-09",
+  "what": "Fix-pass lane Shadowheart no-textures intermediate GLB (diagnostic generation), Dec 8, 2026. Preserved by the Dec 9 offload lane."
+}

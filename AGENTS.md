@@ -10,6 +10,18 @@ Add an entry whenever you work something out worth keeping, for example:
 
 It starts empty and is meant to grow slowly. Don't pad it; a short, accurate file beats a long, stale one.
 
+## PINNED 2026-11-05 — Jay's source-first method (overrides Muse workarounds)
+
+Muse's T-pose guard, "not playable" labels, fallback-to-another-character, and a breathing driver covering a frozen clip are **not fixes**. They are hand-tooled workarounds. Do not add more of them. Do not keep them as what the player gets. Full method: `WORKING-METHOD.md`.
+
+- **Models are not the bug.** Qhala, Adri, Kiriko and the rest come from their SmutBase (or already-collected) base `.blend` files. If those originals load right, the model is fine. Muse's conversion/export is what breaks clips, textures, and poses. Do not blame the source file. Do not regenerate a model that already loads perfect (`docs/no-regeneration-pipeline.md`).
+- **Use real files and real software.** Open the original `.blend` in current Blender LTS. Use Unreal Engine (not Unity) and its real project files for the Unreal lane. Use official exporters and retargeters (glTF/FBX/USD, Unreal IK Retargeter, Blender, Diffeomorphic for Daz content Jay owns). Use real game files to measure how studio games actually work — menus, timing, flow, animation method — then rebuild that behavior in our own code on our own models. Do not replace any of that with handwritten JavaScript "life."
+- **Protected assets stay protected.** No commercial characters, logos, dialogue, art, meshes, or animation files copied into this repo. Games are studied and measured; SmutBase plus already-collected models are the characters. Open-licensed templates (Lyra, Godot, etc.) may be adapted fully into Jay's project.
+- **A clip counts only if the clip data moves bones.** Measuring arm pose and bone motion is a QA check on an export, not a reason to hide a character. If the clip is a T-pose or frozen: go back to the original `.blend` (or retarget a real library/mocap clip onto that original rig in Blender or Unreal) and export again. Do not mark the character unplayable. Do not swap them for Adri. Do not leave a select-screen dummy that only "breathes."
+- **Breathing/sway may sit on top of a real moving clip.** It must never be the only motion while claiming the character works.
+- **Start from the first screen the player sees** and work forward. Character select shows the real model with real clip motion. Same path for every collected model.
+
+
 ## Mocap animation library + archive rule (2026-11-04, Jay)
 
 - **Every video Jay sends gets mocap, organized into animations that attach to models.** Track body, face, eyes, lips, hands, and body parameters; convert tracking into an organized animation library (per video, per model mapping, quality flags, improvement flags), view and test the animations ON the models, and improve the mocap where a test shows it is weak. Nothing counts as an animation until it is seen moving on a model.

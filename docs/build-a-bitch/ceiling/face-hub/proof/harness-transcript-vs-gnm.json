@@ -1,0 +1,444 @@
+{
+  "meta": {
+    "harness": "face-accuracy-harness.mjs",
+    "fps": 30,
+    "framesCompared": 192,
+    "recorded": "proof/track-transcript.json",
+    "render": "proof/vielra-gnm-track.json",
+    "recordedMeta": {
+      "kind": "openfacefx-transcript",
+      "transcript": "Hello world, this is a test of the face. Audio drives my smile.",
+      "fps": 30,
+      "frames": 192,
+      "duration": 6.4,
+      "guessedWords": [],
+      "seed": 1337
+    },
+    "renderMeta": {
+      "kind": "openfacefx-vielra-gnm",
+      "model": "Vielra.glb",
+      "mapping": "arkit52_vielra.json glb_def (DEF-bone translation/rotation)",
+      "source_track": "proof/track-transcript.json",
+      "fps": 30,
+      "frames": 192,
+      "summary": {
+        "frames": 192,
+        "max_jawOpen_applied": 0.9485335639068313,
+        "max_jawOpen_measured_mm": 1.251,
+        "mean_measured_mm_at_jawOpen_gt_0.5": 1.0312826086956521,
+        "frames_jawOpen_gt_0.5": 46,
+        "jaw_direction_gate": "PASS",
+        "note": "jaw direction gate: chin must move DOWN (-Z) when jawOpen>0.5"
+      },
+      "chunks_merged": [
+        "vielra-gnm-track-f0000-0007.json",
+        "vielra-gnm-track-f0008-0015.json",
+        "vielra-gnm-track-f0016-0023.json",
+        "vielra-gnm-track-f0024-0031.json",
+        "vielra-gnm-track-f0032-0039.json",
+        "vielra-gnm-track-f0040-0047.json",
+        "vielra-gnm-track-f0048-0055.json",
+        "vielra-gnm-track-f0056-0063.json",
+        "vielra-gnm-track-f0064-0071.json",
+        "vielra-gnm-track-f0072-0079.json",
+        "vielra-gnm-track-f0080-0087.json",
+        "vielra-gnm-track-f0088-0095.json",
+        "vielra-gnm-track-f0096-0103.json",
+        "vielra-gnm-track-f0104-0111.json",
+        "vielra-gnm-track-f0112-0119.json",
+        "vielra-gnm-track-f0120-0127.json",
+        "vielra-gnm-track-f0128-0135.json",
+        "vielra-gnm-track-f0136-0143.json",
+        "vielra-gnm-track-f0144-0151.json",
+        "vielra-gnm-track-f0152-0159.json",
+        "vielra-gnm-track-f0160-0167.json",
+        "vielra-gnm-track-f0168-0175.json",
+        "vielra-gnm-track-f0176-0183.json",
+        "vielra-gnm-track-f0184-0191.json"
+      ]
+    },
+    "offsetSearchFrames": 5,
+    "bestOffsetFrames": 0,
+    "bestOffsetSeconds": 0
+  },
+  "overall": {
+    "meanMAE": 0,
+    "meanRMSE": 0,
+    "worstTrack": "eyeBlinkLeft",
+    "worstMAE": 0,
+    "pass": 52,
+    "warn": 0,
+    "fail": 0,
+    "verdict": "PASS"
+  },
+  "perTrack": {
+    "eyeBlinkLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeLookDownLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeLookInLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeLookOutLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeLookUpLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeSquintLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeWideLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeBlinkRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeLookDownRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeLookInRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeLookOutRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeLookUpRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeSquintRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "eyeWideRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "jawForward": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "jawLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "jawRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "jawOpen": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthClose": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthFunnel": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthPucker": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthSmileLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthSmileRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthFrownLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthFrownRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthDimpleLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthDimpleRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthStretchLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthStretchRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthRollLower": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthRollUpper": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthShrugLower": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthShrugUpper": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthPressLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthPressRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthLowerDownLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthLowerDownRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthUpperUpLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "mouthUpperUpRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "browDownLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "browDownRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "browInnerUp": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "browOuterUpLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "browOuterUpRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "cheekPuff": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "cheekSquintLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "cheekSquintRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "noseSneerLeft": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "noseSneerRight": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    },
+    "tongueOut": {
+      "mae": 0,
+      "rmse": 0,
+      "max": 0,
+      "p95": 0,
+      "verdict": "PASS"
+    }
+  },
+  "landmarks": {
+    "status": "unavailable",
+    "reason": "recorded take carries no landmark tracks"
+  }
+}

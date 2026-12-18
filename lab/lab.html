@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab — instrument panel (clean-room demo)</title>
+<style>body{background:#05070a;color:#c8d2e0;font:14px monospace;margin:16px} .note{color:#7d8aa0;max-width:960px}</style>
+</head>
+<body>
+<h1>Lab — instrument panel</h1>
+<p class="note">Clean-room re-implementation of the film lab's <code>drawLab</code>
+instrument panel (pressure/volume plots + telemetry rows). The verbatim film
+source was not recoverable — see the header of <code>lab-draw.js</code>.
+The waveform below is SYNTHETIC demo data, not measured physiology.</p>
+<canvas id="labCv" width="960" height="540"></canvas>
+<script src="lab-draw.js"></script>
+<script>
+var lab = LabDraw.createLab(document.getElementById('labCv'));
+var t0 = performance.now() / 1000;
+function frame(now) {
+  var t = now / 1000 - t0;
+  lab.draw(LabDraw.demoState(t));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

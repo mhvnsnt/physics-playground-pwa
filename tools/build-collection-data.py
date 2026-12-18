@@ -75,6 +75,21 @@ LABELS = {
     "dishware_glass_8oz_a01": "Glass 8oz (GSO scan)",
     "dishware_plastic_smallPlate_a01": "Small Plate (GSO scan)",
     "food_beverage_beerBottle_a01": "Beer Bottle (GSO scan)",
+    # L6c (CEILING) — rooms beyond 5, 2026-11-17
+    "drawer_cabinet": "Drawer Cabinet",
+    "modern_ceiling_lamp_01": "Modern Ceiling Lamp 01",
+    "potted_plant_04": "Potted Plant 04",
+    "sofa_02": "Sofa 02",
+    "coffee_table_round_01": "Coffee Table (Round) 01",
+    "modern_wooden_cabinet": "Modern Wooden Cabinet",
+    "painted_wooden_cabinet_02": "Painted Wooden Cabinet 02",
+    "street_lamp_01": "Street Lamp 01",
+    "modular_street_seating": "Modular Street Seating",
+    "rollershutter_door": "Rollershutter Door",
+    "Shelf_01": "Shelf 01",
+    "GothicCabinet_01": "Gothic Cabinet 01",
+    "Barrel_01": "Barrel 01",
+    "hanging_industrial_lamp": "Hanging Industrial Lamp",
 }
 SPARES = {"Rockingchair_01", "brass_vase_01"}
 SCENE_ORDER = ["brown_photostudio_02", "blue_photo_studio", "art_studio",

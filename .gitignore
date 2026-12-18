@@ -16,6 +16,9 @@ downloaded-videos/
 *.png
 !content/menu-portraits/
 !content/menu-portraits/**
+# texture-standards reference images (round 8 fetch): *.png/*.jpg above would swallow them
+!docs/build-a-bitch/ceiling/texture-standards/images/
+!docs/build-a-bitch/ceiling/texture-standards/images/**
 *.jpg
 cookies/
 *.cookie

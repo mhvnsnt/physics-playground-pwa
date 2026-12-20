@@ -5,7 +5,7 @@ on:
     branches: [main]
 jobs:
   test:
-    runs-on: [self-hosted, physics-pwa]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -19,7 +19,7 @@ jobs:
           D=$(git diff --diff-filter=D --name-only origin/${{ github.base_ref }}...HEAD)
           if [ -n "$D" ]; then echo "Deleted files:"; echo "$D"; exit 1; fi
   e2e:
-    runs-on: [self-hosted, physics-pwa]
+    runs-on: ubuntu-24.04 # Playwright 1.57 has no chromium build for ubuntu26.04 (ubuntu-latest)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

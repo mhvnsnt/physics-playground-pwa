@@ -28,7 +28,7 @@ jobs:
     # (GitHub-hosted runners unavailable for this repo — run 44925692393).
     # NOTE: oracle-ppp is serial — this job queues behind whatever it is
     # running (a CI e2e job has held it since 15:47Z); be patient.
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:

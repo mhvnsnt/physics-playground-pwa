@@ -2,6 +2,11 @@ name: Oracle staged clips pull (release assets, no artifacts)
 on:
   workflow_dispatch:
     inputs:
+      source_dir:
+        description: "staged source dir on oracle (allowlisted bakedfileNN under /data/2k/extracted/2k26-subsets)"
+        required: true
+        default: "/data/2k/extracted/2k26-subsets/bakedfile03"
+        type: string
       batch_start:
         description: "0-based index into sorted .clips list"
         required: true
@@ -31,6 +36,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          SOURCE_DIR: ${{ inputs.source_dir }}
           BATCH_START: ${{ inputs.batch_start }}
           BATCH_COUNT: ${{ inputs.batch_count }}
           RELEASE_TAG: ${{ inputs.release_tag }}
@@ -38,25 +44,40 @@ jobs:
           set -euo pipefail
           echo "host=$(hostname) user=$(whoami) runner=$RUNNER_NAME repo=$GITHUB_REPOSITORY"
           df -h / /dev/shm
-          SRC=/data/2k/extracted/2k26-subsets/bakedfile03
+          SRC="$SOURCE_DIR"
           [ -d "$SRC" ] || { echo "::error::staged dir not found: $SRC"; exit 1; }
           python3 - <<'PY'
-          import hashlib, http.client, json, os, shutil, sys, time, urllib.parse, urllib.request
-          SRC = "/data/2k/extracted/2k26-subsets/bakedfile03"
+          import hashlib, http.client, json, os, re, shutil, sys, time, urllib.parse, urllib.request
+          SRC = os.path.realpath(os.environ["SOURCE_DIR"])
+          if os.path.dirname(SRC) != "/data/2k/extracted/2k26-subsets" or not re.fullmatch(r"bakedfile[0-9]+", os.path.basename(SRC)):
+              sys.exit(f"ABORT source_dir not allowlisted: {SRC}")
+          print(f"source_dir={SRC}")
           REPO = os.environ["GITHUB_REPOSITORY"]; TOKEN = os.environ["GH_TOKEN"]; TAG = os.environ["RELEASE_TAG"]
           START = int(os.environ["BATCH_START"]); COUNT = int(os.environ["BATCH_COUNT"])
           for path in ("/", SRC):
               free = shutil.disk_usage(path).free
               print(f"free_bytes[{path}]={free}")
               if free < 150 * 1024 * 1024: sys.exit(f"ABORT low disk on {path}: {free} bytes free (<150MB)")
-          files = []
+          files = []; census = {}; census_bytes = {}
           for root, dirs, names in os.walk(SRC):
               dirs.sort()
               for n in sorted(names):
+                  p = os.path.join(root, n); size = os.path.getsize(p)
+                  ext = os.path.splitext(n)[1].lower() or "(no extension)"
+                  census[ext] = census.get(ext, 0) + 1; census_bytes[ext] = census_bytes.get(ext, 0) + size
                   if n.endswith(".clips"):
-                      p = os.path.join(root, n); files.append((os.path.relpath(p, SRC), p, os.path.getsize(p)))
+                      files.append((os.path.relpath(p, SRC), p, size))
           files.sort(); total = sum(s for _, _, s in files)
+          for ext in sorted(census):
+              print(f"census extension={ext} files={census[ext]} bytes={census_bytes[ext]}")
+          print(f"census={json.dumps(census, sort_keys=True)}")
           print(f"staged_files={len(files)} staged_bytes={total}")
+          seen_assets = {}
+          for relpath, _p, _s in files:
+              asset = relpath.replace("/", "__")
+              if asset in seen_assets: sys.exit(f"ABORT asset collision: {asset} from {seen_assets[asset]} and {relpath}")
+              seen_assets[asset] = relpath
+          print(f"asset_collision_check=ok assets={len(seen_assets)}")
           def api(method, path, body=None):
               req = urllib.request.Request(f"https://api.github.com{path}", method=method, data=json.dumps(body).encode() if body is not None else None, headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "oracle-clips-pull"})
               try:
@@ -64,7 +85,7 @@ jobs:
               except urllib.error.HTTPError as e: return e.code, json.loads(e.read() or b"{}")
           status, rel = api("GET", f"/repos/{REPO}/releases/tags/{urllib.parse.quote(TAG, safe='')}")
           if status == 404:
-              status, rel = api("POST", f"/repos/{REPO}/releases", {"tag_name": TAG, "name": "Oracle bakedfile03 staged clips (storage)", "body": "290 staged .clips files streamed read-only from bannon-oracle-vm. Asset name = relpath with / -> __. Batch manifests carry relpath, bytes, sha256, asset name.", "prerelease": True})
+              status, rel = api("POST", f"/repos/{REPO}/releases", {"tag_name": TAG, "name": f"Oracle {os.path.basename(SRC)} staged clips (storage)", "body": f"{len(files)} staged .clips files streamed read-only from bannon-oracle-vm source_dir={SRC}. Asset name = relpath with / -> __. Batch manifests carry relpath, bytes, sha256, asset name.", "prerelease": True})
           if status not in (200, 201) or "id" not in rel: sys.exit(f"release lookup/create failed: {status} {rel}")
           rid = rel["id"]; existing = {}; page = 1
           while True:
@@ -110,6 +131,6 @@ jobs:
                       if r == "uploaded": uploaded += 1; up_bytes += size
                       else: skipped += 1
           upload(manifest_name, manifest_path, os.path.getsize(manifest_path), sha256_of(manifest_path))
-          print(f"RESULT batch_start={START} batch_files={len(batch)} uploaded={uploaded} skipped={skipped} uploaded_bytes={up_bytes} manifest={manifest_name}")
+          print(f"RESULT source_dir={SRC} batch_start={START} batch_files={len(batch)} uploaded={uploaded} skipped={skipped} uploaded_bytes={up_bytes} manifest={manifest_name}")
           PY
           df -h / /dev/shm

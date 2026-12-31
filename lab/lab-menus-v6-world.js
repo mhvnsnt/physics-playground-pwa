@@ -2037,7 +2037,31 @@
      * world. Keep them over the canvas: right edge 252 px out
      * (240 px sidebar + 12 px gap). In portrait there is no side
      * sidebar, so the base right:12px stands. */
-    '@media (orientation: landscape){.v6-hud,.v6-switchbar{right:252px}.v6-minimap,.v6-digest{right:252px}}'
+    '@media (orientation: landscape){.v6-hud,.v6-switchbar{right:252px}.v6-minimap,.v6-digest{right:252px}}',
+    /* SCREEN-1 FIX 2026-12-31 (audit Change 3): portrait re-dock
+     * only — no window, bar or button is deleted and no JS
+     * behaviour changes. The 260px left rail assumed landscape;
+     * on a phone it covered 67% of the width. Portrait grammar:
+     * HUD = one small full-width top row (scrolls sideways),
+     * the open window / people / digest = ONE bottom sheet over
+     * the edge bars (close it and the bars are back), and the
+     * room list, god-hand, switch bar and dock are full-width
+     * single-row edge strips stacked at the bottom, each
+     * scrolling sideways so every control stays one tap away. */
+    '@media (orientation: portrait){'
+    + '.v6-hud{left:8px;right:8px;top:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;min-height:0;padding:6px 8px;gap:6px}'
+    + '.v6-hud .v6-textbox{flex:0 0 auto;padding:4px 8px;font-size:11px;white-space:nowrap}'
+    + '.v6-hud .v6-btn{min-height:36px;padding:4px 10px;font-size:12px}'
+    + '.v6-window,.v6-people{left:8px;right:8px;top:auto;bottom:8px;width:auto;min-width:0;max-width:none;max-height:46vh;padding:12px}'
+    + '.v6-digest{left:8px;right:8px;top:auto;bottom:8px;width:auto;min-width:0;max-width:none;max-height:46vh}'
+    + '.v6-minimap{left:8px;right:8px;bottom:200px;max-width:none;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:6px;gap:6px}'
+    + '.v6-godhand{left:8px;right:8px;bottom:136px;max-width:none;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:6px;gap:6px}'
+    + '.v6-switchbar{left:8px;right:8px;bottom:72px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:6px 8px;gap:6px}'
+    + '.v6-dock{left:8px;right:8px;bottom:8px;width:auto;min-width:0;max-width:none;padding:6px;min-height:0;max-height:56px}'
+    + '.v6-minimap .v6-btn,.v6-godhand .v6-btn,.v6-switchbar .v6-btn,.v6-dock .v6-btn{min-height:44px;padding:6px 10px;font-size:13px;white-space:nowrap}'
+    + '.v6-switchbar .v6-textbox{flex:0 0 auto;padding:6px 8px;font-size:12px;white-space:nowrap}'
+    + '.v6-loading{left:8px;right:8px;top:116px;max-width:none}'
+    + '}'
   ].join('\n');
 
   /* Window content, as plain data the DOM builder and the tests

@@ -221,11 +221,41 @@
        * the picker even though Lab.order already listed them. They
        * load here with the rest, on the first Lab tab click; the
        * picker rebuilds once all of them finish. */
-      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('biology'), loadGroup('capture'), loadGroup('face'), loadGroup('anatomy'), loadGroup('scaling'), loadGroup('extras'), loadGroup('menus-legacy')]) /* studio group HELD, see above */.then(function () {
+      /* SCREEN-1 FIX 2026-12-31 (audit Change 5): 'extras' and
+       * 'menus-legacy' no longer load on the first Lab click. Extras
+       * auto-builds the immersive-menus launch pill and the cleanui
+       * HUD on load, so both ambushed the opening world screen;
+       * menus-legacy is the superseded v3/v4 menu set. Neither
+       * group or any file in them is deleted: both load the first
+       * time the lab picker is opened (the << Labs button, see
+       * loadDeferredLabGroups below), then the picker refreshes so
+       * their labs appear. The world groups load here as before. */
+      Promise.all([loadGroup('lab-menus'), loadGroup('physics'), loadGroup('biology'), loadGroup('capture'), loadGroup('face'), loadGroup('anatomy'), loadGroup('scaling')]) /* studio group HELD, see above */.then(function () {
         refreshLabPicker();
       });
     }
     if (btn.dataset.tab === 'tab-demos') { loadGroup('demos'); }
+  }, true);
+
+  /* SCREEN-1 FIX 2026-12-31 (audit Change 5): deferred groups.
+   * Opening the lab picker (the << Labs back button) is the first
+   * moment the extras / legacy labs are actually wanted, so that
+   * tap loads them and refreshes the picker when they land. The
+   * picker Retry button in lab/lab.js also still loads every
+   * group, so there are two working paths in. loadGroup caches,
+   * so repeat taps cost nothing. */
+  var deferredLabGroupsStarted = false;
+  function loadDeferredLabGroups() {
+    if (deferredLabGroupsStarted) return;
+    deferredLabGroupsStarted = true;
+    Promise.all([loadGroup('extras'), loadGroup('menus-legacy')]).then(function () {
+      refreshLabPicker();
+    });
+  }
+  window.PerfLoad.loadDeferredLabGroups = loadDeferredLabGroups;
+  document.addEventListener('click', function (e) {
+    var back = e.target && e.target.closest ? e.target.closest('#labBack') : null;
+    if (back) loadDeferredLabGroups();
   }, true);
 
   /* ---------- 4. Boot shell: hide it once the first frame is ready ---------- */

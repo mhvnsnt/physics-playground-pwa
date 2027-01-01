@@ -170,7 +170,12 @@ if (window.ModelPrep) {
   });
 }
 scene.background = new THREE.Color(0xbfd4ff); /* live fix: bright lab canvas, never a black screen */
-var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+/* SCREEN-1 FIX 2026-12-31: far plane 100 -> 2000. Live World v6's
+ * Invisible God camera sits at y=220, z=280 (~356 units from the
+ * town), so with far=100 the whole town was clipped and the world
+ * screen was empty sky behind the panels. Model labs frame their
+ * subject a few units away and are unaffected. */
+var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 2000);
 camera.position.set(0, 1.6, 4.2);
 var controls = new THREE.OrbitControls(camera, canvas);
 controls.enableDamping = true;
@@ -641,6 +646,10 @@ var modelListEl = document.getElementById('labModelList');
 var activeLab = null, activeLabName = null;
 
 function exitLab() {
+  /* SCREEN-1 FIX 2026-12-31 (audit Change 4): leaving a lab always
+   * restores the normal Lab tab chrome (see enterLab). */
+  var tabLabEl = document.getElementById('tab-lab');
+  if (tabLabEl) tabLabEl.classList.remove('tab-lab--world');
   if (activeLab && activeLab.exit) { try { activeLab.exit(ctx); } catch (e) {} }
   activeLab = null; activeLabName = null;
   resetView();
@@ -660,6 +669,12 @@ function enterLab(name) {
   function go() {
     exitLab();
     activeLab = lab; activeLabName = name;
+    /* SCREEN-1 FIX 2026-12-31 (audit Change 4): Live World v6 gets
+     * the full-height canvas in portrait (styles.css
+     * .tab-lab--world); every other lab keeps the normal sheet.
+     * Gated strictly on menusv6, removed in exitLab above. */
+    var tabLabEl2 = document.getElementById('tab-lab');
+    if (tabLabEl2) tabLabEl2.classList.toggle('tab-lab--world', name === 'menusv6');
     if (pickerEl) pickerEl.classList.add('is-hidden');
     if (activeEl) activeEl.classList.remove('is-hidden');
     if (titleEl) titleEl.textContent = lab.title || Lab.titles[name] || name;

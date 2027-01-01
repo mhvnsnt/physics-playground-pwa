@@ -485,13 +485,23 @@
     var hi = document.getElementById('pl2-hud-initials'); if (hi) hi.textContent = initials(state.selected.name);
     var root = document.getElementById('pl2-root'); if (root) root.style.display = '';
     var fl = document.getElementById('pl2-float-menu'); if (fl) fl.classList.add('is-hidden');
+    /* SCREEN-1 FIX 2026-12-31: while a pl2 screen is up, the app
+     * shell (header / tab bar / model sheet) must not stack under
+     * it in portrait — styles.css keys that off body.pl2-open.
+     * dismissToApp() removes the class and the shell returns. */
+    if (document.body) document.body.classList.add('pl2-open');
   }
   /* Hide this whole menu and show the real app underneath. */
   /* RESTORE-GLASS 2026-11-03 (staged): dismissing the bright menu must NOT strand the player on the bare old shell (Models/Lab/Library/Archive/About tab bar, 'Pick a model, then a lab'). It goes to the Lab tab and enters Live World v6, so glass windows sit over the always-active world. Fallback is the Lab tab alone, never a silent bare shell. */
   function dismissToApp() {
     var root = document.getElementById('pl2-root'); if (root) root.style.display = 'none';
-    if (window.PhysiqueLabGlassEntry && window.PhysiqueLabGlassEntry.enterGlassWorld) { try { window.PhysiqueLabGlassEntry.enterGlassWorld(); return; } catch (e) {} }
+    if (document.body) document.body.classList.remove('pl2-open');
+    /* SCREEN-1 FIX 2026-12-31: the float Menu pill is the way back
+     * to this menu once it is dismissed, so it shows FIRST. It used
+     * to sit after the glass-entry early return below and never
+     * appeared on the live path. */
     var fl = document.getElementById('pl2-float-menu'); if (fl) fl.classList.remove('is-hidden');
+    if (window.PhysiqueLabGlassEntry && window.PhysiqueLabGlassEntry.enterGlassWorld) { try { window.PhysiqueLabGlassEntry.enterGlassWorld(); return; } catch (e) {} }
   }
   function goTab(tabId) {
     var btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
@@ -769,6 +779,19 @@
       else fallbackBootLoad(def, 'Her row did not appear in the Models list.');
     })();
   }
+  /* SCREEN-1 FIX 2026-12-31: the boot screen is a title screen —
+   * the character stands in the viewer behind the logo while it
+   * loads (reference rule: boot is the loading state of the same
+   * screen, never a panel over an empty grid). So the boot pick
+   * starts loading when the boot screen first shows, exactly the
+   * load Tap to start used to start; this guard keeps the tap
+   * from starting it twice. */
+  var bootPickStarted = false;
+  function startBootPickOnce() {
+    if (bootPickStarted) return;
+    bootPickStarted = true;
+    try { autoLoadDefaultIntoViewer(bootPick()); } catch (e) {}
+  }
   function watchBootLoad(def) {
     var seen = 0;
     (function tick() {
@@ -900,7 +923,7 @@
     fl.innerHTML = ICON.home + ' Menu'; fl.addEventListener('click', function () { show('menu'); });
     document.body.appendChild(fl);
     var style = document.createElement('style');
-    style.textContent = '#pl2-root{position:fixed;inset:0;z-index:9999;background:transparent;color:#ffffff;font-family:system-ui,sans-serif;overflow:auto;pointer-events:none}.pl2-screen{pointer-events:auto;background:rgba(10,16,28,0.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.28);border-radius:20px;position:fixed;top:12px;left:12px;bottom:12px;width:min(28vw,320px);min-width:260px;max-width:320px;max-height:none;margin:0;overflow-y:auto;transition:opacity 300ms ease,transform 300ms ease}@supports not (backdrop-filter:blur(1px)){.pl2-screen{background:rgba(10,16,28,0.88)}}.pl2-screen{position:relative;box-sizing:border-box;padding:20px}.pl2-screen.is-hidden{display:none}.pl2-boot-text,.pl2-menu-col{position:relative;z-index:2}.pl2-boot-text h1,.pl2-menu-col h1,.pl2-screen h1{font-size:22px;letter-spacing:1px;color:#ffffff}.pl2-bigbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0;padding:16px 28px;font-size:19px;font-weight:700;color:#fff;background:#2f7fe0;border:2px solid #2f7fe0;border-radius:16px;cursor:pointer}.pl2-bigbtn svg,.pl2-menubtn svg,.pl2-bottomnav svg,.pl2-iconbtn svg{width:22px;height:22px;flex-shrink:0}.pl2-menubtn{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;margin:8px 0;padding:12px 14px;min-height:48px;font-size:15px;color:#ffffff;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.28);border-radius:14px;text-align:left;cursor:pointer}.pl2-bottomnav{position:sticky;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-around;gap:2px;padding:8px 4px;margin-top:12px;background:rgba(255,255,255,0.12);border-top:1px solid rgba(255,255,255,0.22);border-radius:12px;font-size:11px;box-sizing:border-box}.pl2-bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:#ffffff;font-size:11px;cursor:pointer;padding:6px 4px}.pl2-select-head{display:flex;gap:12px;align-items:center}.pl2-avatar{width:56px;height:56px;border-radius:50%;background:#2f7fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}.pl2-avatar-lg{width:84px;height:84px;font-size:26px}.pl2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pl2-card{background:#ffffff;border:1.5px solid #c7d3e2;border-radius:14px;overflow:hidden;color:#16202e;text-align:left;padding:12px;cursor:pointer}.pl2-card-name{display:block;font-weight:700;padding:8px 0 0}.pl2-card-status{display:block;font-size:12px;color:#4a5a6e;padding:2px 0 0}.pl2-hudtop{display:flex;gap:12px;align-items:center;background:#ffffff;border:1px solid #c7d3e2;border-radius:14px;padding:10px}.pl2-hudbars{flex:1}.pl2-bar{height:12px;background:#dbe3ec;border-radius:8px;overflow:hidden;margin:5px 0}.pl2-bar i{display:block;height:100%;background:#22c55e}.pl2-bar2 i{background:#f59e0b}.pl2-iconbtn{display:inline-flex;background:#ffffff;color:#16202e;border:1px solid #c7d3e2;border-radius:12px;padding:10px 14px;cursor:pointer}.pl2-row{display:block;margin:14px 0;font-size:18px}.pl2-hint{color:rgba(255,255,255,0.78);font-size:13px}#pl2-status{position:fixed;inset:0;z-index:10002;display:flex;align-items:flex-start;justify-content:flex-start;padding:24px 24px 24px calc(min(28vw,320px) + 28px);background:transparent;pointer-events:none}.pl2-status-card{pointer-events:auto}.pl2-status-card{background:#fff;border:2px solid #2f7fe0;border-radius:12px;padding:20px;max-width:420px;color:#16202e}.pl2-status-actions{display:flex;flex-direction:column;gap:8px}.pl2-float-menu{position:fixed;right:14px;bottom:86px;z-index:9998;padding:12px 18px;border-radius:999px;border:0;background:#2f7fe0;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.pl2-float-menu.is-hidden{display:none}.pl2-float-menu svg{width:20px;height:20px}.pl2-hero-img{width:84px;height:84px;border-radius:50%;object-fit:cover;display:none;flex-shrink:0}.pl2-card.is-selected{outline:3px solid #2f7fe0;outline-offset:1px}.pl2-build{margin:14px 0 0;font-size:12px;color:rgba(255,255,255,0.6)}';
+    style.textContent = '#pl2-root{position:fixed;inset:0;z-index:9999;background:transparent;color:#ffffff;font-family:system-ui,sans-serif;overflow:auto;pointer-events:none}.pl2-screen{pointer-events:auto;background:rgba(10,16,28,0.55);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,0.28);border-radius:20px;position:fixed;top:12px;left:12px;bottom:12px;width:min(28vw,320px);min-width:260px;max-width:320px;max-height:none;margin:0;overflow-y:auto;box-sizing:border-box;padding:20px;transition:opacity 300ms ease,transform 300ms ease}@supports not (backdrop-filter:blur(1px)){.pl2-screen{background:rgba(10,16,28,0.88)}}.pl2-screen.is-hidden{display:none}.pl2-boot-text,.pl2-menu-col{position:relative;z-index:2}.pl2-boot-text h1,.pl2-menu-col h1,.pl2-screen h1{font-size:22px;letter-spacing:1px;color:#ffffff}.pl2-bigbtn{display:inline-flex;align-items:center;gap:8px;margin:14px 0;padding:16px 28px;font-size:19px;font-weight:700;color:#fff;background:#2f7fe0;border:2px solid #2f7fe0;border-radius:16px;cursor:pointer}.pl2-bigbtn svg,.pl2-menubtn svg,.pl2-bottomnav svg,.pl2-iconbtn svg{width:22px;height:22px;flex-shrink:0}.pl2-menubtn{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;margin:8px 0;padding:12px 14px;min-height:48px;font-size:15px;color:#ffffff;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.28);border-radius:14px;text-align:left;cursor:pointer}.pl2-bottomnav{position:sticky;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-around;gap:2px;padding:8px 4px;margin-top:12px;background:rgba(255,255,255,0.12);border-top:1px solid rgba(255,255,255,0.22);border-radius:12px;font-size:11px;box-sizing:border-box}.pl2-bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:0;color:#ffffff;font-size:11px;cursor:pointer;padding:6px 4px}.pl2-select-head{display:flex;gap:12px;align-items:center}.pl2-avatar{width:56px;height:56px;border-radius:50%;background:#2f7fe0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}.pl2-avatar-lg{width:84px;height:84px;font-size:26px}.pl2-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pl2-card{background:#ffffff;border:1.5px solid #c7d3e2;border-radius:14px;overflow:hidden;color:#16202e;text-align:left;padding:12px;cursor:pointer}.pl2-card-name{display:block;font-weight:700;padding:8px 0 0}.pl2-card-status{display:block;font-size:12px;color:#4a5a6e;padding:2px 0 0}.pl2-hudtop{display:flex;gap:12px;align-items:center;background:#ffffff;border:1px solid #c7d3e2;border-radius:14px;padding:10px}.pl2-hudbars{flex:1}.pl2-bar{height:12px;background:#dbe3ec;border-radius:8px;overflow:hidden;margin:5px 0}.pl2-bar i{display:block;height:100%;background:#22c55e}.pl2-bar2 i{background:#f59e0b}.pl2-iconbtn{display:inline-flex;background:#ffffff;color:#16202e;border:1px solid #c7d3e2;border-radius:12px;padding:10px 14px;cursor:pointer}.pl2-row{display:block;margin:14px 0;font-size:18px}.pl2-hint{color:rgba(255,255,255,0.78);font-size:13px}#pl2-status{position:fixed;inset:0;z-index:10002;display:flex;align-items:flex-start;justify-content:flex-start;padding:24px 24px 24px calc(min(28vw,320px) + 28px);background:transparent;pointer-events:none}.pl2-status-card{pointer-events:auto}.pl2-status-card{background:#fff;border:2px solid #2f7fe0;border-radius:12px;padding:20px;max-width:420px;color:#16202e}.pl2-status-actions{display:flex;flex-direction:column;gap:8px}.pl2-float-menu{position:fixed;right:14px;bottom:86px;z-index:9998;padding:12px 18px;border-radius:999px;border:0;background:#2f7fe0;color:#fff;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.pl2-float-menu.is-hidden{display:none}.pl2-float-menu svg{width:20px;height:20px}.pl2-hero-img{width:84px;height:84px;border-radius:50%;object-fit:cover;display:none;flex-shrink:0}.pl2-card.is-selected{outline:3px solid #2f7fe0;outline-offset:1px}.pl2-build{margin:14px 0 0;font-size:12px;color:rgba(255,255,255,0.6)}@media (orientation:portrait){.pl2-screen{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));top:auto;width:auto;min-width:0;max-width:none;max-height:55vh;padding:16px}#pl2-status{padding:16px;align-items:flex-end}.pl2-bottomnav{position:static}.pl2-float-menu{top:calc(8px + env(safe-area-inset-top,0px));right:12px;bottom:auto;min-height:44px;padding:10px 16px}#pl2-screen-boot{left:0;right:0;top:0;bottom:0;width:auto;min-width:0;max-width:none;max-height:none;background:transparent;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:hidden;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px));pointer-events:none}#pl2-screen-boot::before{content:\'\';position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to bottom,rgba(5,10,20,0),rgba(5,10,20,0.62));pointer-events:none}#pl2-screen-boot .pl2-boot-text{display:flex;flex-direction:column;height:100%}#pl2-screen-boot h1{font-size:40px;letter-spacing:3px;text-align:center;margin:5vh 0 2px;text-shadow:0 2px 18px rgba(0,0,0,0.55)}#pl2-screen-boot .pl2-boot-text p{text-align:center;text-shadow:0 1px 10px rgba(0,0,0,0.6)}#pl2-boot-start{margin-top:auto}#pl2-boot-app{background:transparent;border-color:transparent;justify-content:center;color:rgba(255,255,255,0.88);text-shadow:0 1px 10px rgba(0,0,0,0.6)}#pl2-screen-boot .pl2-build{text-align:center;font-size:11px;margin-top:4px}}#pl2-boot-start{width:100%;min-height:64px;justify-content:center;font-size:21px;pointer-events:auto;box-shadow:0 10px 28px rgba(0,0,0,0.35)}#pl2-boot-app{pointer-events:auto}';
     document.head.appendChild(style);
     document.getElementById('pl2-boot-start').onclick = function () {
       /* SINGLE BOOT PATH 2026-11-05: "Tap to start" enters Live World
@@ -912,14 +935,19 @@
        * shows at once — neither step blocks it. The world canvas
        * renders behind this left glass rail (the root is transparent
        * with pointer-events:none outside the rail). */
-      try { autoLoadDefaultIntoViewer(bootPick()); } catch (e) {}
+      startBootPickOnce();
       try { openLabWorld(); } catch (e) {}
-      show('menu');
+      /* SCREEN-1 FIX 2026-12-31 (audit Change 1): no show('menu')
+       * here. It re-displayed this menu root on top of the live
+       * world openLabWorld() had just entered — the stacked
+       * rail-over-window-over-room-list screen from the owner's
+       * 2026-12-31 playtest. Tap to start now lands in the world;
+       * the float Menu pill is the way back to the main menu. */
     };
     document.getElementById('pl2-boot-app').onclick = function () {
       /* Same never-empty rule for "Go to the app": the Models tab
        * she lands on already has the boot pick loading. */
-      try { autoLoadDefaultIntoViewer(bootPick()); } catch (e) {}
+      startBootPickOnce();
       dismissToApp();
     };
     document.getElementById('pl2-m-play').onclick = loadSelected;
@@ -987,7 +1015,9 @@
     renderSelect();
     updateHero(state.selected);
     var hash = (location.hash || '').replace('#', '');
-    show(['boot', 'menu', 'select', 'hud', 'settings', 'saves', 'pause'].indexOf(hash) >= 0 ? hash : 'boot');
+    var firstScreen = ['boot', 'menu', 'select', 'hud', 'settings', 'saves', 'pause'].indexOf(hash) >= 0 ? hash : 'boot';
+    show(firstScreen);
+    if (firstScreen === 'boot') startBootPickOnce();
     refreshServedFromModelsJson();
     window.PhysiqueLabMainMenuV2 = { show: show, dismissToApp: dismissToApp, loadSelected: loadSelected, favorites: FAVORITES, defaultFavorite: defaultFavorite, bestAlive: bestAliveFavorite };
   }
